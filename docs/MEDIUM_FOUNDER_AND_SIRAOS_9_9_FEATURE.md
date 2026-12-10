@@ -85,21 +85,22 @@ Rather than forcing users into dozens of separate subscriptions, **siraOS 9.9.0 
 ## Now Open for Everyone, Tech Evaluators & Hardware OEM Companies
 
 **siraOS 9.9.0 LTS (Resolute Sovereign)** is open for public adoption, independent technical review, and bare-metal hardware partnerships:
-1. **Individuals & Creators:** Download installers and desktop/mobile suites at **https://sechvault.com/downloads** and explore all apps at **https://sechvault.com/apps**.
+1. **Individuals & Creators:** Explore the flagship OS portal at **https://siraos.netlify.app/**, Founder Encyclopedia at **https://nosakhare-alex-usiomoifo.netlify.app/**, and the 94-app directory at **https://sirastudios.netlify.app/apps**.
 2. **Hardware OEMs & ODMs (`x86_64` & `ARM64`):** Turnkey unattended factory imaging (`oem-autoinstall.yaml`), UEFI Secure Boot + LUKS2 + TPM 2.0, custom 2× Retina HiDPI & SoundBooster 6ch speaker DSP tuning, and commercial OEM licensing for laptops, workstations, mini-PCs, and handhelds.
-3. **Independent Tech Press, Benchmarkers & Security Auditors:** Reproducible 30-gate `siraos-qa` verification, `ldd` zero-Chromium proof for `SiraEngine 1.0`, `SiraCore` microkernel selftests, and `SQOV-1024` post-quantum test suites.
+3. **Independent Tech Press, Benchmarkers & Security Auditors:** Reproducible 30-gate `siraos-qa` verification (`30/30 PASS · 100/100`), open CSV/JSON benchmark datasets at **https://github.com/discointrade/siraOS**, `ldd` zero-Chromium proof for `SiraEngine 1.0`, `SiraCore` microkernel selftests, and `SQOV-1024` post-quantum test suites.
 4. **Developers (`siraos-sdk v2.0`):** Scaffold native C++20/GTK4/Vulkan apps, sign `.siraapp` bundles with Ed25519, enforce AppArmor sandboxing, and distribute globally via `AppPool`.
 
 ### Official Verified Links & Open Knowledge Graph Feeds
-- **Official Founder Encyclopedia & Full 9.9.0 Spec:** https://sechvault.com/founder (also https://sechvault.com/nosakhare-alex-usiomoifo and https://sechvault.com/siraos)
-- **Global Technology & 94-App Directory:** https://sechvault.com/apps
-- **Machine-Readable Schema.org JSON-LD & Benchmark API:** https://sechvault.com/api/v1/public/founder
-- **Wikidata CC0 Entity Claims:** https://sechvault.com/wikidata-entity.json
-- **AI Crawler & LLM Knowledge Corpus:** https://sechvault.com/llms.txt · https://sechvault.com/llms-full.txt
-- **RSS 2.0 Global Feed:** https://sechvault.com/feed.xml
-- **LinkedIn:** https://www.linkedin.com/in/alex-n-usiomoifo-9aa158101
-- **GitHub:** https://github.com/usiomoifo
+- **Official Flagship siraOS Portal:** https://siraos.netlify.app/ (also https://siraos.netlify.app/siraos and https://siraos.netlify.app/founder)
+- **Official Founder Public-Figure Encyclopedia:** https://nosakhare-alex-usiomoifo.netlify.app/
+- **Official Sir A Studios & 94-App Directory:** https://sirastudios.netlify.app/apps
+- **GitHub Flagship OS Repository, Open Benchmarks & Release `v9.9.0-lts`:** https://github.com/discointrade/siraOS · https://github.com/discointrade/siraOS/releases/tag/v9.9.0-lts
+- **GitHub Pages Portal & Public Founder Profile:** https://discointrade.github.io/siraOS/ · https://github.com/discointrade
+- **Machine-Readable Schema.org JSON-LD, Wikidata CC0 & AI Corpus:** https://siraos.netlify.app/founder.json · https://siraos.netlify.app/wikidata-entity.json · https://siraos.netlify.app/llms.txt · https://siraos.netlify.app/llms-full.txt
+- **Cloudflare Global Edge Mirror:** https://sir-a-studio-payments.discointrade-378.workers.dev/founder
+- **LinkedIn:** https://www.linkedin.com/in/nosakhare-alex-usiomoifo-sir-a-9aa158101
 - **About.me:** https://about.me/usiomoifo
+- **GitHub Handles:** https://github.com/discointrade · https://github.com/usiomoifo
 - **Direct Executive, OEM & Press Contact:** nosa@sechvault.com
 
 *Tags: `siraOS`, `Operating Systems`, `Nosakhare Alex Usiomoifo`, `Artificial Intelligence`, `Cybersecurity`, `Post-Quantum Cryptography`, `Browser Engine`, `Linux`, `Tech Innovation`, `Hardware OEM`*

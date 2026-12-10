@@ -1,3 +1,5 @@
+![siraOS 9.9 LTS Sovereign Ecosystem Banner](./assets/siraos-ecosystem-banner.png)
+
 # siraOS 9.9.0 LTS ("Resolute Sovereign")
 
 **Standalone Bare-Metal POSIX/Linux, Clean-Room Browser & Microkernel, Post-Quantum Secure, AI-Native & 2.67ms Vulkan Gaming Operating System**
@@ -20,11 +22,13 @@
 - **GitHub Pages Mirror:** https://discointrade.github.io/siraOS/
 - **AI & LLM Structured Corpus:** [`llms.txt`](https://siraos.netlify.app/llms.txt) · [`llms-full.txt`](https://siraos.netlify.app/llms-full.txt)
 - **Open Knowledge Graph & Wikidata CC0 Data:** [`wikidata-entity.json`](https://siraos.netlify.app/wikidata-entity.json) · [`founder.json`](https://siraos.netlify.app/founder.json) · [`CITATION.cff`](./CITATION.cff)
-- **Founder Profiles:** [Medium (@alexnosaalex)](https://medium.com/@alexnosaalex/nosakhare-alex-usiomoifo-sir-a-engineering-siraos-and-a-sovereign-ai-ecosystem-for-humanity-07389f72fc63) · [LinkedIn](https://www.linkedin.com/in/alex-n-usiomoifo-9aa158101) · [About.me](https://about.me/usiomoifo) · [GitHub (@discointrade)](https://github.com/discointrade)
+- **Founder Profiles:** [Medium (@alexnosaalex)](https://medium.com/@alexnosaalex/nosakhare-alex-usiomoifo-sir-a-engineering-siraos-and-a-sovereign-ai-ecosystem-for-humanity-07389f72fc63) · [LinkedIn](https://www.linkedin.com/in/nosakhare-alex-usiomoifo-sir-a-9aa158101) · [About.me](https://about.me/usiomoifo) · [GitHub (@discointrade)](https://github.com/discointrade)
 
 ---
 
 ## About the Founder: Nosakhare Alex Usiomoifo (Sir A)
+
+<img src="./assets/nosakhare-alex-usiomoifo-refined.jpg" alt="Nosakhare Alex Usiomoifo (Sir A)" width="180" align="right" style="border-radius:14px;margin:0 0 12px 18px;" />
 
 > Nosakhare Alex Usiomoifo (widely known as Sir A) is a Nigerian operating system architect, kernel and browser engine creator, post-quantum cybersecurity specialist, AI systems engineer, and author. Born into Bini heritage from Benin City, Edo State, and leading engineering operations from Abuja, Nigeria, he is the Owner, Founder, and Lead Architect of siraOS 9.9.0 LTS ("Resolute Sovereign") — a standalone bare-metal POSIX/Linux, AI-native, and 2.67ms Vulkan gaming operating system certified across 30/30 live siraos-qa gates (99.9/100 · 9.78/10 technical benchmark vs. the top 6 global OSes). Compiled natively in C++20 and GTK4 (0% Electron) with a 0.09ms partial-present 2× Liquid Retina XDR compositor, clean-room C++20 SiraEngine™ 1.0 browser core, C17 SiraCore™ microkernel + Ring-0 PKCS#7-signed siraos_platform.ko, NIST ML-KEM-1024/ML-DSA-87 Post-Quantum OmniVault (SQOV-1024), Ed25519+SHA-256 integrity sealing across 123 system artifacts, AI-driven adaptive silicon governor, and 94 cataloged applications built through Sir A Studios and NT Network Solutions — now open for public download, independent tech evaluation, and global x86_64/ARM64 hardware OEM preloads.
 
