@@ -1,0 +1,31 @@
+# siraOS 9.9.0 LTS ("Resolute Sovereign") — Reference Hardware OEM / ODM Unattended Factory Provisioning
+version: 1
+product: siraOS-9.9.0-LTS-Resolute-Sovereign
+architectures:
+  - x86_64-uefi
+  - arm64-uefi
+security:
+  uefi_secure_boot: required
+  tpm2_auto_unlock: true
+  disk_encryption: luks2-aes-256-xts-sha512
+  ed25519_integrity_seal: verify-on-first-boot
+  post_quantum_vault: sqov-1024-ml-kem-1024-ml-dsa-87
+  apparmor_enforcing_profiles: 110
+  firewall: nftables-default-drop
+storage:
+  filesystem: btrfs
+  atomic_subvolumes:
+    - "@"
+    - "@home"
+    - "@snapshots"
+    - "@var-log"
+  ota_rollback: atomic-single-step
+desktop_and_audio:
+  default_theme: sovereign-graphite
+  compositor: siraos-wm-cpp20-2x-retina
+  audio_pipeline: pipewire-32bit-float-soundbooster-6ch
+  power_governor: siraos-ai-governor-adaptive
+verification:
+  run_post_install_qa: /usr/local/sbin/siraos-qa
+  minimum_pass_gates: 30
+  oem_contact: nosausiomoifo@gmail.com
