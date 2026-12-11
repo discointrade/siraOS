@@ -1,0 +1,252 @@
+{
+  "schema": "siraos-reproducible-audit-v1",
+  "osVersion": "9.9.1 LTS (Sovereign Quartz)",
+  "generatedAtUtc": "2026-12-11T22:55:22Z",
+  "host": {
+    "kernel": "7.0.0-44-generic",
+    "machine": "aarch64",
+    "cpuCores": 8,
+    "pythonVersion": "3.14.4"
+  },
+  "standardBenchmarks": {
+    "opensslCrypto": {
+      "opensslVersion": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+      "aes-256-gcm": {
+        "blockBytes": 16384,
+        "throughputMBs": 5998.9,
+        "ok": true
+      },
+      "chacha20-poly1305": {
+        "blockBytes": 16384,
+        "throughputMBs": 1826.4,
+        "ok": true
+      },
+      "sha256": {
+        "blockBytes": 16384,
+        "throughputMBs": 2397.5,
+        "ok": true
+      },
+      "ed25519": {
+        "signPerSec": 35263.0,
+        "verifyPerSec": 11636.4,
+        "ok": true
+      }
+    },
+    "sqliteWalStorage": {
+      "ok": true,
+      "journalMode": "WAL",
+      "batchWrites": 5000,
+      "writeElapsedMs": 8.51,
+      "writesPerSec": 587264.6,
+      "indexedReads": 2000,
+      "readsPerSec": 338819.1,
+      "readP95Us": 4.5
+    },
+    "bootAndMemory": {
+      "systemdAnalyze": "Startup finished in 6.470s (kernel) + 7.540s (userspace) = 14.010s \ngraphical.target reached after 7.525s in userspace.",
+      "memTotalMb": 11920,
+      "memAvailableMb": 6744,
+      "memPsiFullAvg10": 0.26,
+      "coreDesktopProcessRssMb": {
+        "Xorg": 127.4,
+        "siraos-shell": 175.6,
+        "siraos-apphost": 270.7,
+        "siraos-wm": 4.7,
+        "siraos-hypereng": 2121.1
+      },
+      "coreCompositorAndShellRssMb": 180.3,
+      "compositorTelemetry": {}
+    }
+  },
+  "architectureVerification": {
+    "browserDualEngine": {
+      "architecture": "Dual-Engine Sovereign Browser (SiraEngine 1.0 Clean-Room C++20 + SiraHyperCore CEF 158 Standards Engine)",
+      "siraEngineCleanRoom": {
+        "binaryPath": "/usr/bin/siraos-siraengine",
+        "binarySizeBytes": 153488,
+        "zeroChromiumWebKitLinkage": true,
+        "engineCoreTotalMs": 0.06632,
+        "blockedTrackerRefs": 1,
+        "ok": true
+      },
+      "siraHyperCoreStandards": {
+        "binaryPath": "/usr/bin/siraos-hyperengine",
+        "engine": "CEF 158 / Blink + V8 + BoringSSL TLS 1.3 + HTTP/3 + WebGL/WASM",
+        "ipcSocketActive": true,
+        "isolatedProcessesRunning": 13,
+        "ok": true
+      }
+    },
+    "hybridKernel": {
+      "architecture": "Hardened Linux 7.0 LTS + 5 Custom EEVDF/BBR/Lockdown Patches + Signed Ring-0 siraos_platform.ko + SiraCore C17 Co-Scheduler",
+      "linuxRelease": "7.0.0-44-generic",
+      "arch": "aarch64",
+      "tcpCongestion": "bbr",
+      "siraCoreMicrokernel": {}
+    }
+  },
+  "ecosystemAndSecurityAudit": {
+    "siraosQa": {
+      "ok": true,
+      "passed": 30,
+      "total": 30,
+      "score": 100,
+      "benchmarkRatingOutOf10": 9.99
+    },
+    "ed25519Integrity": {
+      "ok": true,
+      "signatureValid": true,
+      "algorithm": "Ed25519+SHA256",
+      "webBuildId": "IAYLXw2K9NU2zrmbflv4m",
+      "sealedAt": "2026-12-11T22:55:22Z",
+      "verifiedCount": 127,
+      "totalCount": 127,
+      "tampered": [],
+      "missing": []
+    },
+    "publicEditionParity": {
+      "ok": true,
+      "editionParity": "100% Feature, App, Sovereign Graphite Theme & Visual Parity (Owner Settings + Personal Data strictly isolated)",
+      "checks": [
+        {
+          "check": "native_binaries_parity",
+          "ok": true,
+          "detail": "9/9 core binaries present"
+        },
+        {
+          "check": "full_app_catalog_present",
+          "ok": true,
+          "detail": "app_catalog entries=94"
+        },
+        {
+          "check": "themes_catalog_present",
+          "ok": true,
+          "detail": "/usr/share/siraos/themes_catalog.json"
+        },
+        {
+          "check": "apphost_dynamic_edition_gate",
+          "ok": true,
+          "detail": "siraos-apphost dynamically gates ONLY Owner Settings via __siraOsIsOwnerEdition"
+        },
+        {
+          "check": "shell_dynamic_edition_gate",
+          "ok": true,
+          "detail": "siraos-shell hides Owner Admin menu & personal logout name when owner_edition.json is absent"
+        },
+        {
+          "check": "system_config_runtime_gate",
+          "ok": true,
+          "detail": "system-config API binds ownerEditionActive strictly to owner_edition.json / /etc/siraos/owner-edition"
+        },
+        {
+          "check": "old_os_migration_integrated",
+          "ok": true,
+          "detail": "siraos-os-migrate executable and integrated into siraos-baremetal-install"
+        }
+      ]
+    },
+    "universalAppBridge": {
+      "ok": true,
+      "bridgeVersion": "9.6.0",
+      "supportedFormats": [
+        ".deb (Signed Native POSIX / APT)",
+        ".flatpak / .flatpakref / Flathub ID (OSTree + Bubblewrap Sandbox)",
+        ".exe / .msi (Windows Win32/Win64 via Wine 10 + Box64 + Vulkan)",
+        ".apk / .xapk (Android Container via LXC + Waydroid Session Bridge)",
+        ".AppImage (FUSEless 2x Retina Portable Binary)"
+      ],
+      "capabilities": {
+        "flatpakInstalled": true,
+        "flatpakRemotes": [
+          "flathub",
+          "siraos-official"
+        ],
+        "flathubReady": true,
+        "siraosFlatpakRepoReady": true,
+        "windowsBridge": {
+          "ready": true,
+          "wineBinary": "staged-via-box64-proton",
+          "box64Binary": "/bin/box64",
+          "graphicsTranslation": "DXVK / VKD3D-Proton -> Mesa Vulkan / VirGL",
+          "hidpiRetinaScaling": "192 DPI (2x Retina)"
+        },
+        "androidBridge": {
+          "ready": true,
+          "containerEngine": "/sbin/lxc",
+          "runtimeConfig": "/var/lib/siraos/android-runtime/lxc-siraos-android.conf",
+          "binderfsSupported": false,
+          "windowIntegration": "Multi-Window X11/Wayland Surface -> siraos-wm Stage Rail"
+        },
+        "sandboxEngine": {
+          "bubblewrapBinary": "/bin/bwrap",
+          "apparmorEnabled": true
+        }
+      },
+      "parsersVerified": {
+        "pe32PlusWin64": true,
+        "androidApkManifest": true
+      },
+      "checkedAt": "2026-12-11T22:55:29Z"
+    },
+    "neuraldOnnx": {
+      "health": {
+        "ok": true,
+        "engine": "siraos-neurald",
+        "version": "9.9.1",
+        "onnxActive": true,
+        "onnxRuntimeVersion": "1.23",
+        "localGgufModels": 0,
+        "metrics": {
+          "kernel": "7.0.0-44-generic",
+          "arch": "aarch64",
+          "cores": 8,
+          "cpuLoadPct": 10.4,
+          "ramTotalGb": 11.64,
+          "ramAvailGb": 6.57,
+          "maxMapCount": 2147483642,
+          "swappiness": 12,
+          "tcpCongestion": "bbr",
+          "turboActive": true,
+          "onnxActive": true,
+          "onnxRuntimeVersion": "1.23",
+          "onnxBackend": "onnxruntime-1.23",
+          "onnxProviders": [
+            "CPUExecutionProvider"
+          ],
+          "onnxInferenceUs": 903.73,
+          "onnxModelPath": "/var/lib/siraos/neural/sira_silicon_telemetry_v991.onnx",
+          "fpsReadinessScore": 100.0,
+          "frameStabilityScore": 100.0,
+          "efficiencyScore": 100.0
+        }
+      },
+      "benchmark": {
+        "ok": true,
+        "engine": "siraos-neurald",
+        "version": "9.9.1",
+        "onnxActive": true,
+        "onnxRuntimeVersion": "1.23",
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "iterations": 500,
+        "avgInferenceUs": 4.5,
+        "inferencesPerSec": 222384.7,
+        "embedding384AvgMs": 0.104,
+        "localGgufModels": 0
+      }
+    },
+    "signedPublicIso": {
+      "present": true,
+      "filename": "siraOS-9.9.1-LTS-Public-Universal-SecureBoot.iso",
+      "sizeBytes": 218499072,
+      "sizeMb": 208.38,
+      "sha256": "31614e7296488c87cfb785051985a636bf217c050cd6309bf3cc3bdd331e9f00"
+    }
+  },
+  "sbom": {
+    "path": "/media/psf/Home/.gemini/antigravity/brain/c2bfec4f-22c0-4c52-a45b-2ad45532638a/scratch/audit-9.9.1/SBOM_siraOS_9.9.1_LTS.spdx.json",
+    "trackedPackages": 225,
+    "totalOsBasePackages": 2460
+  }
+}
