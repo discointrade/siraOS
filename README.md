@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25105582.svg)](https://doi.org/10.5281/zenodo.25105582)
+
 ![siraOS 9.9 LTS Sovereign Ecosystem Banner](./assets/siraos-ecosystem-banner.png)
 
 # siraOS 9.9.0 LTS ("Resolute Sovereign")
@@ -132,3 +134,6 @@ This repository ships standard open metadata for researchers, journalists, searc
 - [`benchmarks/siraos-9.9-vs-top6-os-benchmark.csv`](./benchmarks/siraos-9.9-vs-top6-os-benchmark.csv) — Open 10-pillar OS benchmark table
 
 © 2026 Nosakhare Alex Usiomoifo (Sir A) · Sir A Studios. & NT Network Solutions. Public documentation, benchmark datasets, and open entity metadata licensed CC0 / CC-BY-4.0 for unrestricted indexing and citation.
+
+### Archival DOI (CERN / Zenodo)
+- **Permanent Software DOI:** [10.5281/zenodo.25105582](https://doi.org/10.5281/zenodo.25105582) · [Zenodo Record 25105582](https://zenodo.org/records/25105582)
