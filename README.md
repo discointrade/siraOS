@@ -137,3 +137,4 @@ This repository ships standard open metadata for researchers, journalists, searc
 
 ### Archival DOI (CERN / Zenodo)
 - **Permanent Software DOI:** [10.5281/zenodo.25105582](https://doi.org/10.5281/zenodo.25105582) · [Zenodo Record 25105582](https://zenodo.org/records/25105582)
+- **SourceForge Official Project Page:** [sourceforge.net/projects/siraos](https://sourceforge.net/projects/siraos/)
