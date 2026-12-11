@@ -6,6 +6,7 @@
 
 **Created, Owned & Architected by [Nosakhare Alex Usiomoifo (Sir A)](https://siraos.netlify.app/founder)** — Founder of **Sir A Studios.** & **NT Network Solutions.** (Benin City heritage · Abuja, Nigeria · Global Operations)
 
+[![Wikidata Founder](https://img.shields.io/badge/Wikidata_Founder-Q142464121-006699?style=for-the-badge)](https://www.wikidata.org/wiki/Q142464121) [![Wikidata siraOS](https://img.shields.io/badge/Wikidata_siraOS-Q142464120-006699?style=for-the-badge)](https://www.wikidata.org/wiki/Q142464120)
 [![Live Official Portal](https://img.shields.io/badge/Official_Portal-siraos.netlify.app-1d4e89?style=for-the-badge)](https://siraos.netlify.app/founder)
 [![Sir A Studios Hub](https://img.shields.io/badge/Sir_A_Studios-sirastudios.netlify.app-0f766e?style=for-the-badge)](https://sirastudios.netlify.app/founder)
 [![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-discointrade.github.io%2FsiraOS-7c5821?style=for-the-badge)](https://discointrade.github.io/siraOS/)
@@ -15,6 +16,8 @@
 ---
 
 ## Live Authoritative Links & AI-Readable Data Endpoints
+
+- **Permanent Wikidata Knowledge Graph Q-IDs:** [Nosakhare Alex Usiomoifo (`Q142464121`)](https://www.wikidata.org/wiki/Q142464121) · [siraOS (`Q142464120`)](https://www.wikidata.org/wiki/Q142464120) · [Sir A Studios (`Q142464119`)](https://www.wikidata.org/wiki/Q142464119) · [NT Network Solutions (`Q142464122`)](https://www.wikidata.org/wiki/Q142464122)
 
 - **Official Founder Encyclopedia, Full Spec & Top-6 Benchmark:** https://siraos.netlify.app/founder (aliases: `/siraos`, `/nosakhare-alex-usiomoifo`)
 - **Official Sir A Studios Global Hub:** https://sirastudios.netlify.app/founder
