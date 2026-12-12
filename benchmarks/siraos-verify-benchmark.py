@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 siraos-verify-benchmark (Apache-2.0) — Open-Source, Independently Reproducible
-Benchmark, Architecture & Cryptographic Audit Suite for siraOS 9.9.1 LTS.
+Benchmark, Architecture & Cryptographic Audit Suite for siraOS 10.0.0 LTS.
 
 Any independent evaluator, journalist, OEM partner, or security auditor can run
 this script on a booted siraOS Public Edition ISO or VM to reproduce every
@@ -440,7 +440,7 @@ def generate_spdx_sbom(out_path: Path) -> dict[str, Any]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="siraOS 9.9.1 LTS Reproducible Benchmark & Audit Harness")
+    ap = argparse.ArgumentParser(description="siraOS 10.0.0 LTS Reproducible Benchmark & Audit Harness")
     ap.add_argument("--out-dir", default="/tmp/siraos-audit", help="Output directory for JSON/MD/SPDX audit bundle")
     args = ap.parse_args()
 
@@ -450,7 +450,7 @@ def main() -> None:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     report = {
         "schema": "siraos-reproducible-audit-v1",
-        "osVersion": "9.9.1 LTS (Sovereign Quartz)",
+        "osVersion": "10.0.0 LTS (Sovereign Quartz)",
         "generatedAtUtc": now,
         "host": {
             "kernel": platform.release(),
@@ -489,7 +489,7 @@ def main() -> None:
     hw = report["standardBenchmarks"].get("hardwareCapabilities") or {}
     cef_rss = bm["coreDesktopProcessRssMb"].get("siraos-hypereng", 0.0)
 
-    md = f"""# siraOS 9.9.2 LTS — Reproducible Benchmark & Cryptographic Audit Report
+    md = f"""# siraOS 10.0.0 LTS — Reproducible Benchmark & Cryptographic Audit Report
 
 - **Generated (UTC):** `{now}`
 - **Kernel & Hardware:** `Linux {report['host']['kernel']}` (`{report['host']['machine']}`, `{report['host']['cpuCores']}` CPU cores)
