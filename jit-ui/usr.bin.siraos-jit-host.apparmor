@@ -1,0 +1,22 @@
+#include <tunables/global>
+
+profile siraos-jit-host /usr/bin/siraos-jit-host flags=(complain) {
+  #include <abstractions/base>
+  #include <abstractions/fonts>
+  #include <abstractions/X>
+
+  /usr/bin/siraos-jit-host mr,
+  /proc/self/statm r,
+  /proc/self/maps r,
+  /proc/sys/vm/** r,
+  /usr/share/** r,
+  /etc/fonts/** r,
+  /run/siraos/capability-broker.sock rw,
+  /run/user/*/wayland-* rw,
+  /tmp/.X11-unix/* rw,
+  network inet stream,
+  network unix stream,
+  deny /etc/shadow r,
+  deny /root/** rw,
+  deny /home/*/.ssh/** rw,
+}

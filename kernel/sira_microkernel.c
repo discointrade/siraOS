@@ -249,3 +249,86 @@ int sira_pages_free(sira_kernel_t* k, uint32_t domain_id, uint32_t start_page, u
   k->free_pages += count;
   return 0;
 }
+
+static uint64_t sqov_mul_mod(uint64_t a, uint64_t b, uint64_t mod) {
+  return (uint64_t)(((__uint128_t)(a % mod) * (__uint128_t)(b % mod)) % mod);
+}
+
+static uint64_t sqov_pow_mod(uint64_t base, uint64_t exp, uint64_t mod) {
+  uint64_t result = 1ULL;
+  uint64_t b = base % mod;
+  while (exp > 0ULL) {
+    if (exp & 1ULL) result = sqov_mul_mod(result, b, mod);
+    b = sqov_mul_mod(b, b, mod);
+    exp >>= 1;
+  }
+  return result;
+}
+
+int sira_sqov_commit(sira_kernel_t* k, uint32_t domain_id, uint64_t secret_val, sira_sqov_commit_t* out_commit) {
+  if (!k || !out_commit || domain_id == 0 || domain_id > SIRA_MAX_DOMAINS) return -1;
+  const sira_domain_t* dom = &k->domains[domain_id - 1];
+  if (!dom->active || dom->quarantined || !(dom->rights_mask & SIRA_RIGHT_SQOV_ZKP)) {
+    k->capability_denials++;
+    return -1;
+  }
+  uint64_t r = (sira_xorshift64(&k->rng_state) % (SIRA_SQOV_PRIME - 2ULL)) + 1ULL;
+  uint64_t gv = sqov_pow_mod(SIRA_SQOV_GEN_G, secret_val % (SIRA_SQOV_PRIME - 1ULL), SIRA_SQOV_PRIME);
+  uint64_t hr = sqov_pow_mod(SIRA_SQOV_GEN_H, r, SIRA_SQOV_PRIME);
+  out_commit->commitment = sqov_mul_mod(gv, hr, SIRA_SQOV_PRIME);
+  out_commit->blinding_nonce = r;
+  out_commit->domain_id = domain_id;
+  out_commit->verified = true;
+  return 0;
+}
+
+bool sira_sqov_verify_aggregate(sira_kernel_t* k, const sira_sqov_commit_t* commits, size_t count, uint64_t claimed_sum) {
+  if (!k || !commits || count == 0) return false;
+  uint64_t agg_c = 1ULL;
+  uint64_t agg_r = 0ULL;
+  const uint64_t order = SIRA_SQOV_PRIME - 1ULL;
+  for (size_t i = 0; i < count; ++i) {
+    if (!commits[i].verified) return false;
+    agg_c = sqov_mul_mod(agg_c, commits[i].commitment, SIRA_SQOV_PRIME);
+    agg_r = (uint64_t)(((__uint128_t)agg_r + (__uint128_t)(commits[i].blinding_nonce % order)) % order);
+  }
+  uint64_t expected_gv = sqov_pow_mod(SIRA_SQOV_GEN_G, claimed_sum % order, SIRA_SQOV_PRIME);
+  uint64_t expected_hr = sqov_pow_mod(SIRA_SQOV_GEN_H, agg_r, SIRA_SQOV_PRIME);
+  uint64_t rhs = sqov_mul_mod(expected_gv, expected_hr, SIRA_SQOV_PRIME);
+  bool ok = (agg_c == rhs);
+  if (ok) k->sqov_zkp_verifications++;
+  return ok;
+}
+
+bool sira_immune_verify_bounds(sira_kernel_t* k, uint32_t domain_id, uint64_t base_addr, uint64_t region_len, uint64_t access_offset, uint64_t access_len) {
+  if (!k || domain_id == 0 || domain_id > SIRA_MAX_DOMAINS) return false;
+  sira_domain_t* dom = &k->domains[domain_id - 1];
+  if (!dom->active || dom->quarantined) {
+    k->immune_bounds_blocks++;
+    return false;
+  }
+  // Overflow-safe bounds verification against integer wraparound & OOB memory write exploits
+  if (access_len == 0 || access_offset > region_len || access_len > (region_len - access_offset) || (base_addr + region_len) < base_addr) {
+    k->immune_bounds_blocks++;
+    sira_immune_quarantine_domain(k, domain_id);
+    return false;
+  }
+  return true;
+}
+
+int sira_immune_quarantine_domain(sira_kernel_t* k, uint32_t domain_id) {
+  if (!k || domain_id == 0 || domain_id > SIRA_MAX_DOMAINS || !k->domains[domain_id - 1].active) return -1;
+  k->domains[domain_id - 1].quarantined = true;
+  // Immediately freeze all tasks & revoke all capabilities belonging to quarantined domain
+  for (uint32_t i = 0; i < SIRA_MAX_TASKS; ++i) {
+    if (k->tasks[i].domain_id == domain_id && k->tasks[i].state != SIRA_TASK_FREE) {
+      k->tasks[i].state = SIRA_TASK_CRYO;
+    }
+  }
+  for (uint32_t i = 0; i < SIRA_MAX_CAPS; ++i) {
+    if (k->caps[i].valid && k->caps[i].owner_domain_id == domain_id) {
+      k->caps[i].valid = false;
+    }
+  }
+  return 0;
+}

@@ -1,0 +1,456 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""
+siraos-ai-governor (v9.9.0 Sovereign)
+AI-Driven Real-Time Adaptive Silicon, Thermal, Latency & SQLite WAL Governor for siraOS.
+
+Reads live kernel PSI, compositor frame telemetry, OOM-guard pressure, and running
+app isolation inventory to dynamically select the optimal `siraos-powerctl` profile
+with hysteresis (zero profile flapping), and performs non-blocking SQLite WAL
+checkpointing + `PRAGMA optimize` across `~/.sira_os_enterprise` databases.
+"""
+import argparse
+import glob
+import json
+import os
+import signal
+import sqlite3
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+STATE_PATH = Path("/run/siraos/ai_governor.json")
+CEF_PROFILE_PATH = Path("/run/siraos/cef_memory_profile.json")
+BIO_STATE_PATH = Path("/run/siraos/bio_cognitive_state.json")
+BIO_SIGNALS_IN = Path("/run/siraos/bio_signals_input.json")
+POWERCTL_BIN = "/usr/local/sbin/siraos-powerctl"
+WM_TELEMETRY_PATH = Path("/run/user/1000/siraos-wm-telemetry.json")
+APP_PROCS_PATH = Path("/run/user/1000/siraos-app-procs.json")
+OOM_TELEMETRY_PATH = Path("/run/siraos/oom_guard_telemetry.json")
+CPU_PSI_PATH = Path("/proc/pressure/cpu")
+KERNEL_TELEM_PATH = Path("/proc/siraos/kernel_telemetry")
+ENTERPRISE_DIR = Path("/home/sira/.sira_os_enterprise")
+
+POLL_INTERVAL_SEC = 8.0
+SQLITE_OPT_INTERVAL_SEC = 1800.0
+HYSTERESIS_TICKS = 2
+
+_stop = False
+
+
+def _handle_sig(_signum, _frame):
+    global _stop
+    _stop = True
+
+
+def read_json(path: Path) -> dict:
+    try:
+        if path.exists():
+            return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    return {}
+
+
+def read_cpu_psi() -> float:
+    try:
+        txt = CPU_PSI_PATH.read_text(encoding="utf-8")
+        for line in txt.splitlines():
+            if line.startswith("some "):
+                for tok in line.split():
+                    if tok.startswith("avg10="):
+                        return float(tok.split("=", 1)[1])
+    except Exception:
+        pass
+    return 0.0
+
+
+def read_loadavg() -> float:
+    try:
+        return float(Path("/proc/loadavg").read_text(encoding="utf-8").split()[0])
+    except Exception:
+        return 0.0
+
+
+def evaluate_cef_ram_tier_profile() -> dict:
+    """Automatic RAM-tier CEF 158 governance profiles for 4 GB, 8 GB, and 12 GB+ laptops."""
+    mem_total_mb = 8192
+    try:
+        for line in Path("/proc/meminfo").read_text(encoding="utf-8").splitlines():
+            if line.startswith("MemTotal:"):
+                mem_total_mb = int(line.split()[1]) // 1024
+                break
+    except Exception:
+        pass
+
+    cef_rss_mb = 0.0
+    cef_procs = 0
+    try:
+        p = subprocess.run(["ps", "-eo", "comm=,rss="], capture_output=True, text=True, timeout=4)
+        for line in p.stdout.splitlines():
+            parts = line.split()
+            if len(parts) == 2 and parts[0] == "siraos-hypereng" and parts[1].isdigit():
+                cef_rss_mb += int(parts[1]) / 1024.0
+                cef_procs += 1
+    except Exception:
+        pass
+    cef_rss_mb = round(cef_rss_mb, 1)
+
+    if mem_total_mb <= 4608:
+        tier = "tier-4gb-ultralight"
+        cfg = {
+            "rendererProcessLimit": 3,
+            "v8MaxOldSpaceMb": 256,
+            "diskCacheMb": 128,
+            "backgroundTabHibernateSec": 15,
+            "staleTabDiscardSec": 60,
+            "lowEndDeviceMode": True,
+            "rssBudgetMb": 650,
+        }
+    elif mem_total_mb <= 9216:
+        tier = "tier-8gb-balanced"
+        cfg = {
+            "rendererProcessLimit": 4,
+            "v8MaxOldSpaceMb": 384,
+            "diskCacheMb": 256,
+            "backgroundTabHibernateSec": 30,
+            "staleTabDiscardSec": 120,
+            "lowEndDeviceMode": True,
+            "rssBudgetMb": 950,
+        }
+    else:
+        tier = "tier-12gb-workstation"
+        cfg = {
+            "rendererProcessLimit": 5,
+            "v8MaxOldSpaceMb": 512,
+            "diskCacheMb": 320,
+            "backgroundTabHibernateSec": 45,
+            "staleTabDiscardSec": 180,
+            "lowEndDeviceMode": False,
+            "rssBudgetMb": 1250,
+        }
+
+    profile = {
+        "ok": True,
+        "memTotalMb": mem_total_mb,
+        "activeTier": tier,
+        "liveCefRssMb": cef_rss_mb,
+        "liveCefProcesses": cef_procs,
+        "withinBudget": cef_rss_mb <= cfg["rssBudgetMb"],
+        **cfg,
+        "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    try:
+        CEF_PROFILE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        CEF_PROFILE_PATH.write_text(json.dumps(profile, indent=2) + "\n", encoding="utf-8")
+        os.chmod(CEF_PROFILE_PATH, 0o644)
+    except Exception:
+        pass
+    return profile
+
+
+def evaluate_bio_cognitive_state(uptime_sec: float) -> dict:
+    """Strictly on-device Bio-Cognitive Load-Adaptive Environment governor."""
+    sig = read_json(BIO_SIGNALS_IN)
+    typing_var = float(sig.get("typingCadenceVariance", 0.20))
+    cursor_jitter = float(sig.get("cursorJitterIndex", 0.14))
+    session_min = float(sig.get("continuousSessionMinutes", min(120.0, uptime_sec / 60.0)))
+    hrv_ms = float(sig.get("wearableHrvMs", 64.0))
+
+    load_idx = min(
+        1.0,
+        max(
+            0.0,
+            0.35 * typing_var
+            + 0.25 * cursor_jitter
+            + 0.25 * min(1.0, session_min / 180.0)
+            + 0.15 * max(0.0, (70.0 - hrv_ms) / 50.0),
+        ),
+    )
+    if load_idx >= 0.65:
+        adaptive_state = "cognitive-recovery"
+        adaptations = {
+            "compositorColorTempK": 4200,
+            "notificationPolicy": "critical-only",
+            "uiDensity": "calm-minimal",
+            "soundBoosterDspProfile": "binaural-focus-calm",
+        }
+    elif load_idx >= 0.38:
+        adaptive_state = "deep-flow-protected"
+        adaptations = {
+            "compositorColorTempK": 5400,
+            "notificationPolicy": "batched-non-intrusive",
+            "uiDensity": "focused",
+            "soundBoosterDspProfile": "studio-neutral",
+        }
+    else:
+        adaptive_state = "peak-clarity"
+        adaptations = {
+            "compositorColorTempK": 6500,
+            "notificationPolicy": "standard",
+            "uiDensity": "full-workstation",
+            "soundBoosterDspProfile": "titan-reference",
+        }
+
+    bio = {
+        "ok": True,
+        "processingLocality": "100%-on-device-zero-cloud",
+        "cognitiveLoadIndex": round(load_idx, 3),
+        "adaptiveState": adaptive_state,
+        "osAdaptations": adaptations,
+        "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    try:
+        BIO_STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        BIO_STATE_PATH.write_text(json.dumps(bio, indent=2) + "\n", encoding="utf-8")
+        os.chmod(BIO_STATE_PATH, 0o644)
+    except Exception:
+        pass
+    return bio
+
+
+def detect_active_app_ids() -> list[str]:
+    data = read_json(APP_PROCS_PATH)
+    out = []
+    if isinstance(data, dict):
+        apps = data.get("apps") or data.get("processes") or data
+        if isinstance(apps, dict):
+            for k, v in apps.items():
+                if isinstance(v, dict) and v.get("pid"):
+                    out.append(str(k).lower())
+                elif isinstance(v, int) and v > 0:
+                    out.append(str(k).lower())
+        elif isinstance(apps, list):
+            for item in apps:
+                if isinstance(item, dict):
+                    aid = item.get("appId") or item.get("id") or item.get("name")
+                    if aid:
+                        out.append(str(aid).lower())
+    return sorted(set(out))
+
+
+def classify_workload(active_apps: list[str], wm: dict, cpu_psi: float, load1: float) -> tuple[str, str]:
+    app_str = " ".join(active_apps)
+    if any(k in app_str for k in ("gamehub", "game", "steam", "wine", "proton", "vulkan")):
+        return "gaming-rt", "gaming_workload_detected"
+    if any(k in app_str for k in ("soundbooster", "pulse", "studio", "daw", "prismfx", "music")):
+        return "ultra-studio", "studio_audio_dsp_active"
+    avg_frame = float(wm.get("avgFrameMs", 0.0) or 0.0)
+    if cpu_psi >= 8.0 or load1 >= 3.5 or avg_frame >= 10.0:
+        return "ultra-studio", f"adaptive_latency_boost(psi={cpu_psi:.2f},load={load1:.2f},frame={avg_frame:.2f}ms)"
+    if not active_apps and load1 < 0.35 and cpu_psi < 0.2:
+        return "efficiency", "idle_thermal_efficiency"
+    return "balanced", "interactive_desktop_workstation"
+
+
+def apply_power_profile(mode: str) -> bool:
+    if not Path(POWERCTL_BIN).exists():
+        return False
+    try:
+        res = subprocess.run(
+            [POWERCTL_BIN, mode],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        return res.returncode == 0
+    except Exception:
+        return False
+
+
+SQLITE_WORKER_CODE = r"""
+import glob, json, sqlite3, sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+edir = Path(sys.argv[1])
+summary = {
+    "scanned": 0,
+    "optimized": 0,
+    "walEnabled": 0,
+    "walBytesBefore": 0,
+    "walBytesAfter": 0,
+    "databases": [],
+    "lastRunAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+}
+paths = sorted(glob.glob(str(edir / "*.db")) + glob.glob(str(edir / "*.sqlite")))
+for db_path in paths:
+    p = Path(db_path)
+    if not p.is_file() or p.stat().st_size == 0:
+        continue
+    summary["scanned"] += 1
+    wal_path = Path(db_path + "-wal")
+    wal_before = wal_path.stat().st_size if wal_path.exists() else 0
+    summary["walBytesBefore"] += wal_before
+    entry = {"name": p.name, "sizeKb": round(p.stat().st_size / 1024.0, 1), "ok": False}
+    conn = None
+    try:
+        conn = sqlite3.connect(f"file:{db_path}", uri=True, timeout=1.5)
+        cur = conn.cursor()
+        cur.execute("PRAGMA busy_timeout=1500;")
+        jm = cur.execute("PRAGMA journal_mode;").fetchone()
+        mode = (jm[0] if jm else "").lower()
+        if mode != "wal":
+            jm2 = cur.execute("PRAGMA journal_mode=WAL;").fetchone()
+            mode = (jm2[0] if jm2 else mode).lower()
+        if mode == "wal":
+            summary["walEnabled"] += 1
+        cur.execute("PRAGMA synchronous=NORMAL;")
+        cur.execute("PRAGMA wal_checkpoint(PASSIVE);")
+        cur.execute("PRAGMA optimize;")
+        conn.commit()
+        entry["journalMode"] = mode
+        entry["ok"] = True
+        summary["optimized"] += 1
+    except Exception as exc:
+        entry["error"] = str(exc)[:120]
+    finally:
+        if conn is not None:
+            try:
+                conn.close()
+            except Exception:
+                pass
+    wal_after = wal_path.stat().st_size if wal_path.exists() else 0
+    summary["walBytesAfter"] += wal_after
+    entry["walKbBefore"] = round(wal_before / 1024.0, 1)
+    entry["walKbAfter"] = round(wal_after / 1024.0, 1)
+    summary["databases"].append(entry)
+print(json.dumps(summary))
+"""
+
+
+def optimize_sqlite_databases() -> dict:
+    fallback = {
+        "scanned": 0,
+        "optimized": 0,
+        "walEnabled": 0,
+        "walBytesBefore": 0,
+        "walBytesAfter": 0,
+        "databases": [],
+        "lastRunAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    if not ENTERPRISE_DIR.exists():
+        return fallback
+    try:
+        st = ENTERPRISE_DIR.stat()
+        kwargs = {"capture_output": True, "text": True, "timeout": 20, "check": False}
+        if os.geteuid() == 0 and st.st_uid != 0:
+            kwargs["user"] = st.st_uid
+            kwargs["group"] = st.st_gid
+        res = subprocess.run([sys.executable, "-c", SQLITE_WORKER_CODE, str(ENTERPRISE_DIR)], **kwargs)
+        if res.returncode == 0 and res.stdout.strip():
+            return json.loads(res.stdout.strip())
+    except Exception as exc:
+        fallback["error"] = str(exc)[:120]
+    return fallback
+
+
+def write_state(payload: dict) -> None:
+    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    tmp = STATE_PATH.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, STATE_PATH)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="siraOS AI Adaptive Silicon & Storage Governor")
+    parser.add_argument("--once", action="store_true", help="Run one telemetry + optimization cycle and exit")
+    args = parser.parse_args()
+
+    signal.signal(signal.SIGTERM, _handle_sig)
+    signal.signal(signal.SIGINT, _handle_sig)
+
+    current_profile = "balanced"
+    pending_profile = None
+    pending_ticks = 0
+    profile_switches = 0
+    last_sqlite_ts = 0.0
+    sqlite_report = {}
+
+    while not _stop:
+        now = time.monotonic()
+        wm = read_json(WM_TELEMETRY_PATH)
+        oom = read_json(OOM_TELEMETRY_PATH)
+        ring0 = read_json(KERNEL_TELEM_PATH)
+        cpu_psi = read_cpu_psi()
+        load1 = read_loadavg()
+        active_apps = detect_active_app_ids()
+
+        desired_profile, reason = classify_workload(active_apps, wm, cpu_psi, load1)
+
+        if args.once:
+            if desired_profile != current_profile:
+                if apply_power_profile(desired_profile):
+                    current_profile = desired_profile
+                    profile_switches += 1
+        else:
+            if desired_profile == current_profile:
+                pending_profile = None
+                pending_ticks = 0
+            elif desired_profile == pending_profile:
+                pending_ticks += 1
+                if pending_ticks >= HYSTERESIS_TICKS:
+                    if apply_power_profile(desired_profile):
+                        current_profile = desired_profile
+                        profile_switches += 1
+                    pending_profile = None
+                    pending_ticks = 0
+            else:
+                pending_profile = desired_profile
+                pending_ticks = 1
+
+        if (now - last_sqlite_ts) >= SQLITE_OPT_INTERVAL_SEC or last_sqlite_ts == 0.0:
+            sqlite_report = optimize_sqlite_databases()
+            last_sqlite_ts = now
+
+        cef_profile = evaluate_cef_ram_tier_profile()
+        try:
+            uptime_sec = float(Path("/proc/uptime").read_text(encoding="utf-8").split()[0])
+        except Exception:
+            uptime_sec = 600.0
+        bio_state = evaluate_bio_cognitive_state(uptime_sec)
+
+        state = {
+            "ok": True,
+            "service": "siraos-ai-governor",
+            "version": "10.0.0-sovereign-biocognitive",
+            "activeProfile": current_profile,
+            "desiredProfile": desired_profile,
+            "reason": reason,
+            "profileSwitches": profile_switches,
+            "activeApps": active_apps,
+            "signals": {
+                "cpuPsiSomeAvg10": round(cpu_psi, 3),
+                "loadAvg1m": round(load1, 2),
+                "wmAvgFrameMs": wm.get("avgFrameMs", 0.0),
+                "wmP95FrameMs": wm.get("p95FrameMs", 0.0),
+                "wmPartialPresentPct": wm.get("partialPresentPct", 0),
+                "memPsiFullAvg10": oom.get("psiFullAvg10", 0.0),
+                "memAvailablePct": oom.get("memAvailablePct", 0),
+                "ring0ModuleLoaded": bool(ring0.get("ok")),
+            },
+            "cefRamTierGovernance": cef_profile,
+            "bioCognitiveGovernor": bio_state,
+            "sqliteWal": sqlite_report,
+            "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        }
+        write_state(state)
+
+        if args.once:
+            print(json.dumps(state))
+            return 0
+
+        for _ in range(int(POLL_INTERVAL_SEC * 2)):
+            if _stop:
+                break
+            time.sleep(0.5)
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

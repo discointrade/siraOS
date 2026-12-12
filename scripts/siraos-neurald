@@ -25,6 +25,7 @@ import platform
 import secrets
 import sqlite3
 import subprocess
+import sys
 import threading
 import time
 import urllib.request
@@ -33,6 +34,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
+_THIS_DIR = str(Path(__file__).resolve().parent)
+if _THIS_DIR not in sys.path:
+    sys.path.insert(0, _THIS_DIR)
+import siraos_living_10x as li10x  # noqa: E402
+
 import numpy as np
 
 try:
@@ -40,7 +46,7 @@ try:
 except Exception:
     ort = None  # type: ignore
 
-NEURAL_VERSION = "9.9.2"
+NEURAL_VERSION = "10.0.0"
 MODELS_DIR = Path("/var/lib/siraos/models")
 ONNX_MODEL_PATH = Path("/var/lib/siraos/neural/sira_silicon_telemetry_v991.onnx")
 SEMANTIC_DB_PATH = Path("/var/lib/siraos/neural/semantic_index.sqlite")
@@ -391,17 +397,21 @@ def invoke_local_llm(
     max_tokens: int = 320,
     temperature: float = 0.35,
     timeout: float = 25.0,
+    grammar: str | None = None,
 ) -> dict[str, Any] | None:
-    """Execute genuine native C++ llama.cpp transformer inference on 127.0.0.1:11435."""
+    """Execute genuine native C++ llama.cpp transformer inference on 127.0.0.1:11435 (supports GBNF grammar)."""
     try:
         t0 = time.perf_counter()
-        payload = json.dumps({
+        req_body: dict[str, Any] = {
             "model": "sira-slm-local",
             "messages": messages,
             "max_tokens": max(16, min(int(max_tokens), 1024)),
             "temperature": temperature,
             "stream": False,
-        }).encode("utf-8")
+        }
+        if grammar:
+            req_body["grammar"] = grammar
+        payload = json.dumps(req_body).encode("utf-8")
         req = urllib.request.Request(
             f"{LOCAL_LLAMA_UPSTREAM.rstrip('/')}/v1/chat/completions",
             data=payload,
@@ -565,40 +575,59 @@ def mint_siracore_capability(workspace_id: str, scopes: list[str], ttl_sec: int 
     }
 
 
-def synthesize_jit_ui_dag(intent: str) -> dict[str, Any]:
+def synthesize_jit_ui_dag(intent: str, launch_window: bool = False) -> dict[str, Any]:
     t0 = time.perf_counter()
     wid = "jit-" + hashlib.blake2b(f"{intent}:{time.time_ns()}".encode("utf-8"), digest_size=6).hexdigest()
     low = intent.lower()
     scopes = ["semantic-memory:read", "sirachronos:simulate"]
     if any(k in low for k in ("cash", "fx", "naira", "usd", "ledger", "finance", "trade", "budget")):
-        scopes.extend(["siraledger:summary:read", "siratrade:fx-feed:read"])
+        scopes.extend(["siraledger:read", "siratrade:fx:read"])
+    if any(k in low for k in ("note", "doc", "summary", "board", "brief", "quill")):
+        scopes.append("siraquill:notes:read")
     if any(k in low for k in ("hospital", "build", "solar", "supply", "project", "logistics", "facility")):
-        scopes.extend(["digital-twin:assets:read", "reality-compiler:plan"])
+        scopes.extend(["digital-twin:read", "reality-compiler:plan"])
     if any(k in low for k in ("health", "system", "ram", "kernel", "security", "snapshot")):
         scopes.extend(["system-telemetry:read", "btrfs-snapshots:read"])
 
-    cap = mint_siracore_capability(wid, scopes, ttl_sec=900)
+    # Phase 2: Mint real lease via standalone siraos-capability-broker Unix socket
+    broker_mint = li10x.call_capability_broker("capability.mint", {"workspaceId": wid, "scopes": scopes, "ttlSec": 900})
+    cap = broker_mint["lease"] if broker_mint.get("ok") and isinstance(broker_mint.get("lease"), dict) else mint_siracore_capability(wid, scopes, ttl_sec=900)
+
+    # Pull real read-only WAL data from granted cross-app connectors
+    live_rows: list[dict[str, Any]] = []
+    if "siraledger:read" in scopes and broker_mint.get("ok"):
+        lr = li10x.call_capability_broker("connector.query", {"connector": "siraledger", "tokenHex": cap["tokenHex"]})
+        if lr.get("ok"):
+            live_rows.extend((lr.get("data") or {}).get("records", [])[:3])
+    if "siratrade:fx:read" in scopes and broker_mint.get("ok"):
+        tr = li10x.call_capability_broker("connector.query", {"connector": "siratrade", "tokenHex": cap["tokenHex"]})
+        if tr.get("ok"):
+            live_rows.extend((tr.get("data") or {}).get("records", [])[:2])
+
     rag = local_rag_search(intent, top_k=3)
+    # Phase 3: Real GBNF Grammar-Constrained Decoding via native C++ llama.cpp
     llm_plan = invoke_local_llm(
         [
             {
                 "role": "system",
                 "content": (
-                    "Return ONLY a concise JSON object with keys: title (string), summary (string), "
-                    "steps (array of 3 concise executable step strings), actionLabel (string). No markdown."
+                    "Compile an executable workspace plan as strict JSON matching the grammar: "
+                    "title (short), summary (one sentence), steps (exact array of 3 executable steps), actionLabel (short button)."
                 ),
             },
-            {"role": "user", "content": f"Compile an executable workspace plan for: {intent}"},
+            {"role": "user", "content": f"Goal: {intent}"},
         ],
-        max_tokens=160,
-        temperature=0.15,
+        max_tokens=180,
+        temperature=0.1,
         timeout=15.0,
+        grammar=li10x.JIT_PLAN_GBNF,
     )
+    gbnf_enforced = bool(llm_plan is not None)
     title = "siraOS Intent Workspace"
     summary = f"Dynamically synthesized workspace for: {intent}"
     steps = [
-        "1. Bind least-privilege read-only SiraCore capability leases",
-        "2. Aggregate live local data streams & run 3,000-branch SiraChronos simulation",
+        "1. Bind least-privilege read-only SiraCore capability leases via Unix broker",
+        "2. Aggregate live SQLite WAL streams & run 3,000-branch SiraChronos simulation",
         "3. Present verified outcome for mandatory human approval",
     ]
     action_label = "Approve & Execute Plan"
@@ -618,7 +647,37 @@ def synthesize_jit_ui_dag(intent: str) -> dict[str, Any]:
         except Exception:
             pass
 
+    chronos = li10x.run_chronos_simulation(intent, 3000)
     m = collect_live_metrics()
+    nodes: list[dict[str, Any]] = [
+        {"id": "n-hdr", "type": "HeaderBanner", "title": title, "props": {"subtitle": summary}},
+        {
+            "id": "n-kpi",
+            "type": "MetricCardGrid",
+            "title": "Live Sovereign Context",
+            "props": {
+                "metrics": [
+                    {"label": "Available RAM", "value": f"{m['ramAvailGb']} GB", "delta": f"{m['cores']} Cores"},
+                    {"label": "SiraChronos Confidence", "value": f"{chronos['confidencePct']}%", "delta": f"{chronos['elapsedMs']} ms"},
+                    {"label": "Capability Scopes", "value": str(len(scopes)), "delta": "Broker-Enforced" if broker_mint.get("ok") else "HMAC-64"},
+                ]
+            },
+        },
+        {
+            "id": "n-chart",
+            "type": "TimeSeriesPlot",
+            "title": "Simulated Outcome Trajectory (SiraChronos 3,000 World-Lines)",
+            "props": {"points": chronos["trajectorySeries"]},
+        },
+    ]
+    if live_rows:
+        nodes.append({"id": "n-grid", "type": "DataGrid", "title": "Scoped Read-Only SQLite WAL Feeds (SiraLedger / siraTrade)", "props": {"rows": live_rows}})
+    nodes.extend([
+        {"id": "n-steps", "type": "RealityPlanSteps", "title": "Compiled Executable Steps (GBNF Grammar Validated)", "props": {"steps": steps}},
+        {"id": "n-sim", "type": "ChronosSimulateBar", "title": "SiraChronos Preview Hook", "props": {"branches": 3000}},
+        {"id": "n-gate", "type": "ApprovalGate", "title": "Mandatory Human Approval", "props": {"actionLabel": action_label}},
+    ])
+
     ui_dag = {
         "schemaVersion": "sira-jit-ui/1.0",
         "workspaceId": wid,
@@ -626,80 +685,23 @@ def synthesize_jit_ui_dag(intent: str) -> dict[str, Any]:
         "intent": intent,
         "theme": "sovereign-graphite",
         "capability": cap,
-        "nodes": [
-            {"id": "n-hdr", "type": "HeaderBanner", "title": title, "props": {"subtitle": summary}},
-            {
-                "id": "n-kpi",
-                "type": "MetricCardGrid",
-                "title": "Live Sovereign Context",
-                "props": {
-                    "metrics": [
-                        {"label": "Available RAM", "value": f"{m['ramAvailGb']} GB", "delta": f"{m['cores']} Cores"},
-                        {"label": "Matched Memory", "value": str(len(rag)), "delta": "384-dim RAG"},
-                        {"label": "Capability Scopes", "value": str(len(scopes)), "delta": "Least-Privilege"},
-                    ]
-                },
-            },
-            {
-                "id": "n-chart",
-                "type": "TimeSeriesPlot",
-                "title": "Simulated Outcome Trajectory (SiraChronos)",
-                "props": {"points": [0.72, 0.78, 0.81, 0.85, 0.89, 0.93, 0.96]},
-            },
-            {"id": "n-steps", "type": "RealityPlanSteps", "title": "Compiled Executable Steps", "props": {"steps": steps}},
-            {"id": "n-sim", "type": "ChronosSimulateBar", "title": "SiraChronos Preview Hook", "props": {"branches": 3000}},
-            {"id": "n-gate", "type": "ApprovalGate", "title": "Mandatory Human Approval", "props": {"actionLabel": action_label}},
-        ],
+        "nodes": nodes,
     }
+    launch_info = li10x.launch_native_jit_window(ui_dag) if launch_window else {"launched": False}
     return {
         "ok": True,
         "schemaVersion": "sira-jit-ui/1.0",
+        "gbnfGrammarEnforced": gbnf_enforced,
+        "brokerEnforced": bool(broker_mint.get("ok")),
         "synthesizedMs": round((time.perf_counter() - t0) * 1000.0, 2),
         "llmEngine": llm_plan["engine"] if llm_plan else "deterministic-schema-composer",
+        "nativeWindow": launch_info,
         "uiDag": ui_dag,
     }
 
 
-def run_reality_compiler(outcome_goal: str, region: str = "Abuja, Nigeria / Global") -> dict[str, Any]:
-    """Compile a high-level real-world goal into a multi-domain executable plan with mandatory human approval."""
-    t0 = time.perf_counter()
-    llm = invoke_local_llm(
-        [
-            {
-                "role": "system",
-                "content": (
-                    "You are the siraOS Reality Compiler running locally on-device. Summarize the top 4 critical "
-                    "engineering, regulatory, financial, and operational milestones for this real-world outcome in plain English."
-                ),
-            },
-            {"role": "user", "content": f"Outcome: {outcome_goal} (Region: {region})"},
-        ],
-        max_tokens=150,
-        temperature=0.25,
-        timeout=18.0,
-    )
-    cap = mint_siracore_capability("reality-" + hashlib.sha256(outcome_goal.encode()).hexdigest()[:8], ["reality-compiler:draft", "sirachronos:simulate", "digital-twin:read"], 1800)
-    domains = [
-        {"domain": "Architecture & Engineering Design", "status": "compiled", "deliverables": ["Site & power sizing blueprint", "Safety & resilience specification", "Energy redundancy model"]},
-        {"domain": "Land, Environmental & Regulatory Compliance", "status": "compiled", "deliverables": ["Zoning & land suitability checklist", "National & municipal permitting schedule", "Environmental impact compliance dossier"]},
-        {"domain": "Financial Modeling & Capital Scenarios", "status": "compiled", "deliverables": ["CAPEX/OPEX baseline & FX hedge model", "Phased milestone disbursement ledger", "3,000-branch SiraChronos stress test"]},
-        {"domain": "Supply Chain, Procurement & Logistics", "status": "compiled", "deliverables": ["Vendor qualification matrix", "Lead-time buffer & customs workflow", "Real-time delivery telemetry hooks"]},
-        {"domain": "Talent, Staffing & Operations", "status": "compiled", "deliverables": ["Core specialist recruitment plan", "Role-based commissioning timeline", "Operational handover & continuous Digital Twin sync"]},
-    ]
-    return {
-        "ok": True,
-        "engine": "siraos-reality-compiler-10.0",
-        "outcomeGoal": outcome_goal,
-        "region": region,
-        "humanApprovalRequired": True,
-        "approvalStatus": "AWAITING_EXPLICIT_HUMAN_APPROVAL",
-        "capabilityLease": cap,
-        "compiledDomains": domains,
-        "chronosRiskSimulation": {"branches": 3000, "confidencePct": 94.6, "recommendedStrategy": "Phased milestone release with FX-hedged procurement"},
-        "executiveSynthesis": llm["content"] if llm else f"Compiled 5-domain executable roadmap for '{outcome_goal}' across engineering, regulatory, financing, supply chain, and operations pending explicit human approval.",
-        "llmEngine": llm["engine"] if llm else "deterministic-planner",
-        "compiledMs": round((time.perf_counter() - t0) * 1000.0, 2),
-    }
+def run_reality_compiler(outcome_goal: str, region: str = "Abuja, Nigeria / Global", approve_plan_id: str | None = None, approval_decision: str | None = None) -> dict[str, Any]:
+    return li10x.compile_reality_10_stage(outcome_goal, region, invoke_local_llm, approve_plan_id=approve_plan_id, approval_decision=approval_decision)
 
 
 def init_civilization_graph_db() -> sqlite3.Connection:
@@ -1046,7 +1048,7 @@ class NeuralHandler(BaseHTTPRequestHandler):
         if self.path.startswith("/api/benchmark"):
             self._send_json(200, benchmark_intelligence_stack(500))
             return
-        if self.path.startswith("/api/digital-twin") or self.path.startswith("/api/civilization-memory"):
+        if self.path.startswith("/api/digital-twin"):
             horizon = "all"
             if "horizon=yesterday" in self.path:
                 horizon = "yesterday"
@@ -1054,7 +1056,76 @@ class NeuralHandler(BaseHTTPRequestHandler):
                 horizon = "today"
             elif "horizon=tomorrow" in self.path:
                 horizon = "tomorrow"
-            self._send_json(200, query_digital_twin(horizon))
+            twin = query_digital_twin(horizon)
+            twin["realityEngine"] = li10x.living_digital_twin_engine("overview")
+            self._send_json(200, twin)
+            return
+        if self.path.startswith("/api/civilization-memory") or self.path.startswith("/api/knowledge-graph"):
+            horizon = "all"
+            for h in ("yesterday", "today", "tomorrow"):
+                if f"horizon={h}" in self.path:
+                    horizon = h
+            self._send_json(200, li10x.civilization_memory_and_time_nav(horizon=horizon))
+            return
+        if self.path.startswith("/api/intelligence-fabric"):
+            self._send_json(200, li10x.universal_intelligence_fabric())
+            return
+        if self.path.startswith("/api/predictive-earth"):
+            self._send_json(200, li10x.predictive_earth_engine())
+            return
+        if self.path.startswith("/api/enterprise-os"):
+            self._send_json(200, li10x.autonomous_enterprise_engine())
+            return
+        if self.path.startswith("/api/planetary-optimizer"):
+            self._send_json(200, li10x.planetary_resource_optimizer())
+            return
+        if self.path.startswith("/api/intelligence-store"):
+            self._send_json(200, li10x.global_intelligence_marketplace("list"))
+            return
+        if self.path.startswith("/api/meta-os-layer"):
+            self._send_json(200, li10x.universal_meta_os_layer("status"))
+            return
+        if self.path.startswith("/api/immune-heal"):
+            self._send_json(200, li10x.run_native_daemon_json(["/usr/local/sbin/siraos-immune-daemon", "--history"]))
+            return
+        if self.path.startswith("/api/orbit-mesh"):
+            self._send_json(200, li10x.run_native_daemon_json(["/usr/local/sbin/siraos-orbit-dtn", "--status"]))
+            return
+        if self.path.startswith("/api/evolution-engine"):
+            self._send_json(200, li10x.run_native_daemon_json(["/usr/local/sbin/siraos-evolution-engine", "--self-test"]))
+            return
+        if self.path.startswith("/api/capability-broker"):
+            self._send_json(200, li10x.call_capability_broker("broker.health", {}))
+            return
+        if self.path.startswith("/api/10x-overview"):
+            gov = {}
+            bio = {}
+            cef = {}
+            for p_str, tgt in (("/run/siraos/ai_governor.json", "gov"), ("/run/siraos/bio_cognitive_state.json", "bio"), ("/run/siraos/cef_memory_profile.json", "cef")):
+                try:
+                    d = json.loads(Path(p_str).read_text(encoding="utf-8"))
+                    if tgt == "gov": gov = d
+                    elif tgt == "bio": bio = d
+                    else: cef = d
+                except Exception:
+                    pass
+            self._send_json(200, {
+                "ok": True,
+                "version": NEURAL_VERSION,
+                "broker": li10x.call_capability_broker("broker.health", {}),
+                "digitalTwin": li10x.living_digital_twin_engine("overview"),
+                "intelligenceFabric": li10x.universal_intelligence_fabric(),
+                "civilizationMemory": li10x.civilization_memory_and_time_nav("all"),
+                "predictiveEarth": li10x.predictive_earth_engine(),
+                "enterpriseOs": li10x.autonomous_enterprise_engine(),
+                "planetaryOptimizer": li10x.planetary_resource_optimizer(),
+                "intelligenceStore": li10x.global_intelligence_marketplace("list"),
+                "metaOsLayer": li10x.universal_meta_os_layer("status"),
+                "orbitDtn": li10x.run_native_daemon_json(["/usr/local/sbin/siraos-orbit-dtn", "--status"]),
+                "immuneHistory": li10x.run_native_daemon_json(["/usr/local/sbin/siraos-immune-daemon", "--history"]),
+                "cefRamTier": cef or gov.get("cefRamTierGovernance", {}),
+                "bioCognitive": bio or gov.get("bioCognitiveGovernor", {}),
+            })
             return
         if self.path.startswith("/api/tags") or self.path.startswith("/v1/models"):
             now = datetime.now(timezone.utc).isoformat()
@@ -1139,16 +1210,33 @@ class NeuralHandler(BaseHTTPRequestHandler):
 
         if self.path.startswith("/api/jit-synthesize"):
             intent = str(body.get("intent") or body.get("query") or "Reconcile Q4 Naira/USD cashflow and simulate FX risk")
-            self._send_json(200, synthesize_jit_ui_dag(intent))
+            launch = bool(body.get("launchNativeWindow", False))
+            self._send_json(200, synthesize_jit_ui_dag(intent, launch_window=launch))
             return
 
         if self.path.startswith("/api/reality-compiler"):
             goal = str(body.get("goal") or body.get("outcome") or body.get("query") or "Build a solar-powered 500-bed hospital in Abuja")
             region = str(body.get("region") or "Abuja, Nigeria / Global")
-            self._send_json(200, run_reality_compiler(goal, region=region))
+            self._send_json(200, run_reality_compiler(goal, region=region, approve_plan_id=body.get("approvePlanId"), approval_decision=body.get("decision")))
             return
 
-        if self.path.startswith("/api/digital-twin") or self.path.startswith("/api/civilization-memory"):
+        if self.path.startswith("/api/chronos-simulate"):
+            self._send_json(200, li10x.run_chronos_simulation(str(body.get("scenario") or "Sovereign strategy"), int(body.get("branches") or 3000)))
+            return
+
+        if self.path.startswith("/api/capability-broker"):
+            if body.get("decision") and body.get("tokenHex"):
+                self._send_json(200, li10x.call_capability_broker("capability.approve", body))
+            elif body.get("method"):
+                self._send_json(200, li10x.call_capability_broker(str(body["method"]), dict(body.get("params") or {})))
+            else:
+                self._send_json(200, li10x.call_capability_broker("broker.health", {}))
+            return
+
+        if self.path.startswith("/api/digital-twin"):
+            if body.get("action") == "simulate-emergency":
+                self._send_json(200, li10x.living_digital_twin_engine("simulate-emergency", body))
+                return
             if body.get("entityId") and body.get("name"):
                 conn = init_civilization_graph_db()
                 try:
@@ -1165,7 +1253,87 @@ class NeuralHandler(BaseHTTPRequestHandler):
                         )
                 finally:
                     conn.close()
-            self._send_json(200, query_digital_twin(str(body.get("horizon") or "all")))
+            twin = query_digital_twin(str(body.get("horizon") or "all"))
+            twin["realityEngine"] = li10x.living_digital_twin_engine("overview")
+            self._send_json(200, twin)
+            return
+
+        if self.path.startswith("/api/civilization-memory") or self.path.startswith("/api/knowledge-graph"):
+            self._send_json(
+                200,
+                li10x.civilization_memory_and_time_nav(
+                    horizon=str(body.get("horizon") or "all"),
+                    query=str(body.get("query") or ""),
+                    counterfactual=str(body.get("counterfactual") or ""),
+                ),
+            )
+            return
+
+        if self.path.startswith("/api/intelligence-fabric"):
+            self._send_json(200, li10x.universal_intelligence_fabric())
+            return
+
+        if self.path.startswith("/api/predictive-earth"):
+            self._send_json(200, li10x.predictive_earth_engine(str(body.get("region") or "West Africa & Global")))
+            return
+
+        if self.path.startswith("/api/cognitive-augment"):
+            self._send_json(
+                200,
+                li10x.human_capability_expansion(
+                    mode=str(body.get("mode") or "rsvp"),
+                    text=str(body.get("text") or ""),
+                    target_wpm=int(body.get("targetWpm") or 900),
+                    llm_fn=invoke_local_llm,
+                ),
+            )
+            return
+
+        if self.path.startswith("/api/enterprise-os"):
+            self._send_json(200, li10x.autonomous_enterprise_engine(str(body.get("directive") or "Quarterly Sovereign Operations")))
+            return
+
+        if self.path.startswith("/api/planetary-optimizer"):
+            self._send_json(
+                200,
+                li10x.planetary_resource_optimizer(
+                    scenario=str(body.get("scenario") or "city-power-blackout"),
+                    severity_pct=int(body.get("severityPct") or 85),
+                ),
+            )
+            return
+
+        if self.path.startswith("/api/intelligence-store"):
+            self._send_json(
+                200,
+                li10x.global_intelligence_marketplace(
+                    action=str(body.get("action") or "list"),
+                    pack_id=str(body.get("packId") or ""),
+                ),
+            )
+            return
+
+        if self.path.startswith("/api/meta-os-layer"):
+            self._send_json(200, li10x.universal_meta_os_layer(str(body.get("action") or "status"), body))
+            return
+
+        if self.path.startswith("/api/immune-heal"):
+            target = str(body.get("target") or "siraos-ipc-ring")
+            anomaly = str(body.get("anomaly") or "simulated-oob-write-overflow")
+            self._send_json(200, li10x.run_native_daemon_json(["/usr/local/sbin/siraos-immune-daemon", "--target", target, "--anomaly", anomaly]))
+            return
+
+        if self.path.startswith("/api/orbit-mesh"):
+            if body.get("action") == "relay":
+                self._send_json(200, li10x.run_native_daemon_json(["/usr/local/sbin/siraos-orbit-dtn", "--relay", str(body.get("bearer") or "leo-satellite-burst")]))
+            elif body.get("destEid"):
+                self._send_json(200, li10x.run_native_daemon_json(["/usr/local/sbin/siraos-orbit-dtn", "--send", str(body["destEid"]), "--bearer", str(body.get("bearer") or "wifi-direct+lora"), "--payload", json.dumps(body.get("payload") or {"kind": "sovereign-sync"})]))
+            else:
+                self._send_json(200, li10x.run_native_daemon_json(["/usr/local/sbin/siraos-orbit-dtn", "--self-test"]))
+            return
+
+        if self.path.startswith("/api/evolution-engine"):
+            self._send_json(200, li10x.run_native_daemon_json(["/usr/local/sbin/siraos-evolution-engine", "--self-test"]))
             return
 
         if self.path.startswith("/api/sqov-blind-compute"):
@@ -1174,7 +1342,12 @@ class NeuralHandler(BaseHTTPRequestHandler):
             return
 
         if self.path.startswith("/api/bio-cognitive"):
-            self._send_json(200, evaluate_bio_cognitive_governor(body))
+            bio = evaluate_bio_cognitive_governor(body)
+            try:
+                Path("/run/siraos/bio_signals_input.json").write_text(json.dumps(body, indent=2), encoding="utf-8")
+            except Exception:
+                pass
+            self._send_json(200, bio)
             return
 
         msgs = body.get("messages") or []

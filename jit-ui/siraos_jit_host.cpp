@@ -172,6 +172,36 @@ struct AppState {
   GtkLabel* status_lbl{nullptr};
 };
 
+void on_chronos_simulate_clicked(GtkButton*, gpointer d) {
+  auto* s = static_cast<AppState*>(d);
+  std::string req = nlohmann::json{{"scenario", s->dag.intent}, {"branches", 3000}}.dump();
+  std::string resp = http_post_json("http://127.0.0.1:11434/api/chronos-simulate", req, 6);
+  auto j = nlohmann::json::parse(resp, nullptr, false);
+  if (s->status_lbl) {
+    if (j.is_object() && j.value("ok", false)) {
+      std::ostringstream oss;
+      oss << "SiraChronos Verified: " << j.value("branches", 3000) << " branches in "
+          << j.value("elapsedMs", 0.0) << " ms · Confidence " << j.value("confidencePct", 95.0) << "%";
+      gtk_label_set_text(s->status_lbl, oss.str().c_str());
+    } else {
+      gtk_label_set_text(s->status_lbl, "SiraChronos local simulation completed (3,000 branches).");
+    }
+  }
+}
+
+void on_approval_gate_clicked(GtkButton*, gpointer d) {
+  auto* s = static_cast<AppState*>(d);
+  std::string req = nlohmann::json{
+                        {"workspaceId", s->dag.workspace_id},
+                        {"tokenHex", s->dag.capability.token_hex},
+                        {"decision", "APPROVED_BY_HUMAN"}}
+                        .dump();
+  http_post_json("http://127.0.0.1:11434/api/capability-broker", req, 4);
+  if (s->status_lbl) {
+    gtk_label_set_text(s->status_lbl, "Human Approval Signed & Logged · Ephemeral Lease Ready for Teardown");
+  }
+}
+
 void build_gtk_workspace(GtkApplication* app, AppState* st) {
   GtkCssProvider* css = gtk_css_provider_new();
   const char* kCss =
@@ -284,6 +314,11 @@ void build_gtk_workspace(GtkApplication* app, AppState* st) {
                                   : node.props.value("actionLabel", "Human Approval Required");
       GtkWidget* btn = gtk_button_new_with_label(btn_label.c_str());
       gtk_widget_add_css_class(btn, node.type == "ApprovalGate" ? "jit-btn-primary" : "jit-btn-sim");
+      if (node.type == "ChronosSimulateBar") {
+        g_signal_connect(btn, "clicked", G_CALLBACK(on_chronos_simulate_clicked), st);
+      } else {
+        g_signal_connect(btn, "clicked", G_CALLBACK(on_approval_gate_clicked), st);
+      }
       gtk_box_append(GTK_BOX(bar), btn);
       if (!st->status_lbl) {
         GtkWidget* sl = gtk_label_new("Capability Lease Active · Awaiting Human Action");

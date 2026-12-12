@@ -17,7 +17,7 @@
 extern "C" {
 #endif
 
-#define SIRA_KERNEL_VERSION "1.0.0-sovereign-arm64"
+#define SIRA_KERNEL_VERSION "10.0.0-sovereign-zkp-immune"
 #define SIRA_MAX_DOMAINS 64
 #define SIRA_MAX_TASKS 256
 #define SIRA_MAX_CAPS 512
@@ -50,7 +50,20 @@ typedef enum {
 #define SIRA_RIGHT_AUDIO_RT (1u << 4)
 #define SIRA_RIGHT_NET_CLIENT (1u << 5)
 #define SIRA_RIGHT_AI_ENGINE (1u << 6)
+#define SIRA_RIGHT_SQOV_ZKP (1u << 7)
 #define SIRA_RIGHT_ADMIN (1u << 31)
+
+// SQOV-Compute Ring-0/IPC Zero-Knowledge Additive Pedersen Commitment over Mersenne prime P = 2^61 - 1
+#define SIRA_SQOV_PRIME 2305843009213693951ULL
+#define SIRA_SQOV_GEN_G 5ULL
+#define SIRA_SQOV_GEN_H 7ULL
+
+typedef struct {
+  uint64_t commitment;
+  uint64_t blinding_nonce;
+  uint32_t domain_id;
+  bool verified;
+} sira_sqov_commit_t;
 
 typedef struct {
   uint32_t domain_id;
@@ -59,6 +72,7 @@ typedef struct {
   uint32_t page_quota;
   uint32_t pages_used;
   bool active;
+  bool quarantined;
 } sira_domain_t;
 
 typedef struct {
@@ -107,6 +121,8 @@ typedef struct {
   uint32_t free_pages;
   uint64_t context_switches;
   uint64_t capability_denials;
+  uint64_t immune_bounds_blocks;
+  uint64_t sqov_zkp_verifications;
   uint8_t page_bitmap[SIRA_MAX_PAGES / 8];
   uint16_t page_owner[SIRA_MAX_PAGES];
   sira_domain_t domains[SIRA_MAX_DOMAINS];
@@ -125,6 +141,14 @@ int sira_ipc_send(sira_kernel_t* k, uint32_t caller_domain, uint64_t cap_token, 
 int sira_ipc_recv(sira_kernel_t* k, uint32_t caller_domain, uint64_t cap_token, sira_ipc_msg_t* out_msg);
 int32_t sira_pages_alloc(sira_kernel_t* k, uint32_t domain_id, uint32_t count);
 int sira_pages_free(sira_kernel_t* k, uint32_t domain_id, uint32_t start_page, uint32_t count);
+
+// SQOV-Compute Native C17 Additive Homomorphic Pedersen Commitments (Zero Raw Decryption)
+int sira_sqov_commit(sira_kernel_t* k, uint32_t domain_id, uint64_t secret_val, sira_sqov_commit_t* out_commit);
+bool sira_sqov_verify_aggregate(sira_kernel_t* k, const sira_sqov_commit_t* commits, size_t count, uint64_t claimed_sum);
+
+// Autonomous Immune Kernel Bounds-Check & Domain Quarantine Guard
+bool sira_immune_verify_bounds(sira_kernel_t* k, uint32_t domain_id, uint64_t base_addr, uint64_t region_len, uint64_t access_offset, uint64_t access_len);
+int sira_immune_quarantine_domain(sira_kernel_t* k, uint32_t domain_id);
 
 #ifdef __cplusplus
 }

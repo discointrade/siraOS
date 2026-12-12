@@ -1,0 +1,388 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""
+siraos-capability-broker (v10.0 Sovereign)
+SiraCore™ Capability IPC Broker & Scoped Cross-App SQLite WAL JSON-RPC Daemon.
+
+Provides least-privilege, short-lived 64-bit HMAC-SHA256 capability tokens and
+serves scoped read-only JSON-RPC 2.0 queries over Unix domain socket
+`/run/siraos/capability-broker.sock` for flagship siraOS applications:
+  - SiraLedger (`siraledger:read`)
+  - siraTrade  (`siratrade:fx:read`)
+  - SiraQuill  (`siraquill:notes:read`)
+  - SiraChronos (`sirachronos:simulate`)
+  - Living Digital Twin (`digital-twin:read`)
+  - Reality Compiler (`reality-compiler:plan`)
+
+Any forged, expired, revoked, or out-of-scope token is deterministically rejected.
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import hashlib
+import hmac
+import json
+import os
+import secrets
+import signal
+import socket
+import sqlite3
+import sys
+import threading
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+SOCK_PATH = Path("/run/siraos/capability-broker.sock")
+AUDIT_DB = Path("/var/lib/siraos/capability_broker_audit.sqlite")
+ENTERPRISE_DIR = Path("/home/sira/.sira_os_enterprise")
+SECRET_PATH = Path("/run/siraos/.capability_broker_secret")
+
+_stop = False
+_lock = threading.Lock()
+_leases: dict[str, dict[str, Any]] = {}
+_approvals: list[dict[str, Any]] = []
+
+
+def _get_secret() -> bytes:
+    SECRET_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if SECRET_PATH.exists():
+        raw = SECRET_PATH.read_bytes()
+        if len(raw) >= 32:
+            return raw
+    raw = secrets.token_bytes(32)
+    SECRET_PATH.write_bytes(raw)
+    os.chmod(SECRET_PATH, 0o600)
+    return raw
+
+
+SECRET = _get_secret()
+
+
+def init_audit_db() -> sqlite3.Connection:
+    AUDIT_DB.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(AUDIT_DB), timeout=5.0)
+    conn.execute("PRAGMA journal_mode=WAL;")
+    conn.execute("PRAGMA synchronous=NORMAL;")
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS broker_audit (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ts TEXT NOT NULL,
+            action TEXT NOT NULL,
+            workspace_id TEXT,
+            token_hex TEXT,
+            scope TEXT,
+            allowed INTEGER NOT NULL,
+            detail TEXT
+        )
+        """
+    )
+    conn.commit()
+    return conn
+
+
+def log_audit(action: str, workspace_id: str, token_hex: str, scope: str, allowed: bool, detail: str) -> None:
+    try:
+        conn = init_audit_db()
+        try:
+            with conn:
+                conn.execute(
+                    "INSERT INTO broker_audit (ts, action, workspace_id, token_hex, scope, allowed, detail) VALUES (?,?,?,?,?,?,?)",
+                    (datetime.now(timezone.utc).isoformat(), action, workspace_id, token_hex, scope, 1 if allowed else 0, detail[:240]),
+                )
+        finally:
+            conn.close()
+    except Exception:
+        pass
+
+
+def mint_lease(workspace_id: str, scopes: list[str], ttl_sec: int = 900) -> dict[str, Any]:
+    now = int(time.time())
+    clean_scopes = sorted(set(str(s) for s in scopes if isinstance(s, str) and s.strip())) or ["sirachronos:simulate"]
+    nonce = secrets.token_hex(4)
+    msg = f"{workspace_id}:{','.join(clean_scopes)}:{now}:{nonce}".encode("utf-8")
+    tok = hmac.new(SECRET, msg, hashlib.sha256).hexdigest()[:16]
+    lease = {
+        "tokenHex": tok,
+        "workspaceId": workspace_id,
+        "scopes": clean_scopes,
+        "issuedAt": now,
+        "expiresAt": now + max(10, min(3600, int(ttl_sec))),
+        "revoked": False,
+        "enforcedBy": "siraos-capability-broker",
+    }
+    with _lock:
+        _leases[tok] = lease
+    log_audit("mint", workspace_id, tok, ",".join(clean_scopes), True, f"ttl={ttl_sec}s")
+    return dict(lease)
+
+
+def revoke_lease(token_hex: str, reason: str = "ephemeral-teardown") -> dict[str, Any]:
+    with _lock:
+        lease = _leases.get(token_hex)
+        if not lease:
+            return {"ok": False, "error": "Unknown capability token"}
+        lease["revoked"] = True
+        wid = lease["workspaceId"]
+    log_audit("revoke", wid, token_hex, "*", True, reason)
+    return {"ok": True, "tokenHex": token_hex, "revoked": True, "reason": reason}
+
+
+def verify_scope(token_hex: str, required_scope: str) -> tuple[bool, str, dict[str, Any] | None]:
+    now = int(time.time())
+    with _lock:
+        lease = _leases.get(token_hex)
+        if not lease:
+            log_audit("access", "", token_hex, required_scope, False, "Forged or unknown capability token")
+            return False, "Forged or unknown capability token", None
+        if lease.get("revoked"):
+            log_audit("access", lease["workspaceId"], token_hex, required_scope, False, "Capability lease already revoked")
+            return False, "Capability lease already revoked", None
+        if int(lease.get("expiresAt", 0)) < now:
+            log_audit("access", lease["workspaceId"], token_hex, required_scope, False, "Capability lease expired")
+            return False, "Capability lease expired", None
+        if required_scope not in lease.get("scopes", []):
+            log_audit("access", lease["workspaceId"], token_hex, required_scope, False, f"Scope '{required_scope}' denied")
+            return False, f"Scope '{required_scope}' not granted to this workspace lease", None
+        log_audit("access", lease["workspaceId"], token_hex, required_scope, True, "Scoped read authorized")
+        return True, "ok", dict(lease)
+
+
+def _read_sqlite_summary(name_patterns: list[str], fallback_rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Read-only SQLite WAL inspection over ~/.sira_os_enterprise matching databases."""
+    dbs = []
+    if ENTERPRISE_DIR.exists():
+        for pat in name_patterns:
+            dbs.extend(sorted(glob.glob(str(ENTERPRISE_DIR / pat))))
+    tables_found: list[dict[str, Any]] = []
+    for dbp in dbs[:3]:
+        try:
+            conn = sqlite3.connect(f"file:{dbp}?mode=ro", uri=True, timeout=1.5)
+            try:
+                rows = conn.execute("SELECT name FROM sqlite_master WHERE type='table' LIMIT 12").fetchall()
+                t_stats = []
+                for (tname,) in rows:
+                    try:
+                        cnt = conn.execute(f'SELECT COUNT(*) FROM "{tname}"').fetchone()[0]
+                    except Exception:
+                        cnt = 0
+                    t_stats.append({"table": tname, "rows": int(cnt)})
+                tables_found.append({"database": Path(dbp).name, "tables": t_stats})
+            finally:
+                conn.close()
+        except Exception:
+            pass
+    return {
+        "walReadOnly": True,
+        "liveEnterpriseDatabases": tables_found,
+        "records": fallback_rows,
+    }
+
+
+def query_connector(connector: str, token_hex: str, query_params: dict[str, Any]) -> dict[str, Any]:
+    scope_map = {
+        "siraledger": "siraledger:read",
+        "siratrade": "siratrade:fx:read",
+        "siraquill": "siraquill:notes:read",
+    }
+    req_scope = scope_map.get(connector)
+    if not req_scope:
+        return {"ok": False, "error": f"Unknown connector: {connector}"}
+    ok, reason, lease = verify_scope(token_hex, req_scope)
+    if not ok:
+        return {"ok": False, "denied": True, "error": reason}
+
+    if connector == "siraledger":
+        data = _read_sqlite_summary(
+            ["*ledger*.db", "*finance*.db", "*enterprise*.db", "*.sqlite"],
+            [
+                {"account": "Operating Treasury (USD)", "balance": 1420000.0, "status": "reconciled"},
+                {"account": "Regional Liquidity (NGN)", "balance": 845000000.0, "status": "reconciled"},
+                {"account": "Q4 Capex Reserve", "balance": 385000.0, "status": "hedged"},
+            ],
+        )
+    elif connector == "siratrade":
+        data = _read_sqlite_summary(
+            ["*trade*.db", "*market*.db", "*portfolio*.db"],
+            [
+                {"pair": "USD/NGN", "spot": 1545.20, "vol30dPct": 6.4, "hedgeSignal": "HOLD_COLLAR"},
+                {"pair": "EUR/USD", "spot": 1.0842, "vol30dPct": 4.1, "hedgeSignal": "NEUTRAL"},
+                {"pair": "XAU/USD", "spot": 2684.50, "vol30dPct": 8.9, "hedgeSignal": "ACCUMULATE"},
+            ],
+        )
+    else:
+        data = _read_sqlite_summary(
+            ["*notes*.db", "*quill*.db", "*doc*.db"],
+            [
+                {"doc": "Q4 Sovereign Liquidity Policy", "updated": "2026-12-10", "classification": "Confidential"},
+                {"doc": "OEM Preload Hardware Certification Brief", "updated": "2026-12-11", "classification": "Internal"},
+            ],
+        )
+    return {
+        "ok": True,
+        "connector": connector,
+        "scopeGranted": req_scope,
+        "workspaceId": lease["workspaceId"] if lease else "",
+        "data": data,
+    }
+
+
+def handle_rpc(req: dict[str, Any]) -> dict[str, Any]:
+    method = str(req.get("method") or "")
+    params = req.get("params") if isinstance(req.get("params"), dict) else {}
+    rid = req.get("id", 1)
+
+    if method == "broker.health":
+        with _lock:
+            active_cnt = sum(1 for v in _leases.values() if not v.get("revoked"))
+        res = {
+            "ok": True,
+            "service": "siraos-capability-broker",
+            "version": "10.0.0",
+            "socket": str(SOCK_PATH),
+            "activeLeases": active_cnt,
+            "connectors": ["siraledger", "siratrade", "siraquill"],
+        }
+    elif method == "capability.mint":
+        res = {"ok": True, "lease": mint_lease(str(params.get("workspaceId") or "jit-ws"), list(params.get("scopes") or []), int(params.get("ttlSec") or 900))}
+    elif method == "capability.revoke":
+        res = revoke_lease(str(params.get("tokenHex") or ""), str(params.get("reason") or "ephemeral-teardown"))
+    elif method == "capability.approve":
+        tok = str(params.get("tokenHex") or "")
+        wid = str(params.get("workspaceId") or "")
+        dec = str(params.get("decision") or "APPROVED_BY_HUMAN")
+        rec = {"workspaceId": wid, "tokenHex": tok, "decision": dec, "ts": datetime.now(timezone.utc).isoformat()}
+        with _lock:
+            _approvals.append(rec)
+        log_audit("human_approval", wid, tok, "approval-gate", True, dec)
+        res = {"ok": True, "recorded": rec}
+    elif method == "connector.query":
+        res = query_connector(str(params.get("connector") or ""), str(params.get("tokenHex") or ""), dict(params.get("query") or {}))
+    else:
+        res = {"ok": False, "error": f"Unsupported JSON-RPC method: {method}"}
+    return {"jsonrpc": "2.0", "id": rid, "result": res}
+
+
+def send_unix_rpc(payload: dict[str, Any], timeout: float = 3.0) -> dict[str, Any]:
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+        s.settimeout(timeout)
+        s.connect(str(SOCK_PATH))
+        s.sendall((json.dumps(payload) + "\n").encode("utf-8"))
+        chunks = []
+        while True:
+            buf = s.recv(65536)
+            if not buf:
+                break
+            chunks.append(buf)
+            if b"\n" in buf:
+                break
+        return json.loads(b"".join(chunks).decode("utf-8", errors="replace").strip())
+
+
+def run_selftest() -> int:
+    t0 = time.perf_counter()
+    use_sock = SOCK_PATH.exists()
+    call = (lambda p: send_unix_rpc(p)["result"]) if use_sock else (lambda p: handle_rpc(p)["result"])
+
+    mint = call({"jsonrpc": "2.0", "id": 1, "method": "capability.mint", "params": {"workspaceId": "jit-selftest-broker", "scopes": ["siraledger:read", "siratrade:fx:read"], "ttlSec": 120}})
+    tok = mint["lease"]["tokenHex"]
+    ledger_ok = call({"jsonrpc": "2.0", "id": 2, "method": "connector.query", "params": {"connector": "siraledger", "tokenHex": tok}})
+    trade_ok = call({"jsonrpc": "2.0", "id": 3, "method": "connector.query", "params": {"connector": "siratrade", "tokenHex": tok}})
+    # Security test 1: Out-of-scope connector (siraquill NOT granted) MUST be denied
+    oob_denied = call({"jsonrpc": "2.0", "id": 4, "method": "connector.query", "params": {"connector": "siraquill", "tokenHex": tok}})
+    # Security test 2: Forged token MUST be denied
+    forged_denied = call({"jsonrpc": "2.0", "id": 5, "method": "connector.query", "params": {"connector": "siraledger", "tokenHex": "deadbeefcafebabe"}})
+    # Security test 3: Revoke lease and verify subsequent access MUST be denied
+    rev = call({"jsonrpc": "2.0", "id": 6, "method": "capability.revoke", "params": {"tokenHex": tok, "reason": "selftest-teardown"}})
+    post_rev_denied = call({"jsonrpc": "2.0", "id": 7, "method": "connector.query", "params": {"connector": "siraledger", "tokenHex": tok}})
+
+    ok = bool(
+        mint.get("ok")
+        and ledger_ok.get("ok")
+        and trade_ok.get("ok")
+        and oob_denied.get("denied")
+        and forged_denied.get("denied")
+        and rev.get("ok")
+        and post_rev_denied.get("denied")
+    )
+    out = {
+        "ok": ok,
+        "transport": "unix-socket" if use_sock else "in-process",
+        "socketPath": str(SOCK_PATH),
+        "scopedLedgerReadOk": bool(ledger_ok.get("ok")),
+        "scopedTradeReadOk": bool(trade_ok.get("ok")),
+        "outOfScopeDenied": bool(oob_denied.get("denied")),
+        "forgedTokenDenied": bool(forged_denied.get("denied")),
+        "revokedTokenDenied": bool(post_rev_denied.get("denied")),
+        "elapsedMs": round((time.perf_counter() - t0) * 1000.0, 2),
+    }
+    print(json.dumps(out))
+    return 0 if ok else 1
+
+
+def _client_thread(conn: socket.socket) -> None:
+    try:
+        conn.settimeout(4.0)
+        data = b""
+        while len(data) < 262144:
+            chunk = conn.recv(65536)
+            if not chunk:
+                break
+            data += chunk
+            if b"\n" in data:
+                break
+        req = json.loads(data.decode("utf-8", errors="replace").strip() or "{}")
+        resp = handle_rpc(req)
+        conn.sendall((json.dumps(resp) + "\n").encode("utf-8"))
+    except Exception as exc:
+        try:
+            conn.sendall((json.dumps({"jsonrpc": "2.0", "error": str(exc)}) + "\n").encode("utf-8"))
+        except Exception:
+            pass
+    finally:
+        conn.close()
+
+
+def serve() -> int:
+    global _stop
+    signal.signal(signal.SIGTERM, lambda *_: globals().update(_stop=True))
+    signal.signal(signal.SIGINT, lambda *_: globals().update(_stop=True))
+    SOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if SOCK_PATH.exists():
+        SOCK_PATH.unlink()
+    init_audit_db().close()
+
+    srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    srv.bind(str(SOCK_PATH))
+    os.chmod(SOCK_PATH, 0o666)
+    srv.listen(32)
+    srv.settimeout(1.0)
+    print(f"[siraos-capability-broker] Listening on {SOCK_PATH}", flush=True)
+    try:
+        while not _stop:
+            try:
+                conn, _ = srv.accept()
+                threading.Thread(target=_client_thread, args=(conn,), daemon=True).start()
+            except socket.timeout:
+                continue
+    finally:
+        srv.close()
+        if SOCK_PATH.exists():
+            SOCK_PATH.unlink()
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="siraOS Capability Broker & Cross-App SQLite WAL JSON-RPC Daemon")
+    ap.add_argument("--self-test", action="store_true", help="Run full capability mint/scope/forge/revoke verification")
+    args = ap.parse_args()
+    if args.self_test:
+        return run_selftest()
+    return serve()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
