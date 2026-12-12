@@ -17,6 +17,13 @@
 
 ---
 
+
+## Official Video Showcase — Sir A Studio (siraOS)
+- **Official YouTube Channel:** [https://www.youtube.com/@siraOS_official](https://www.youtube.com/@siraOS_official)
+- **siraOS 10.0.0 LTS Full 1080p 60 fps Live Desktop & App Showcase:** [https://youtu.be/ZevoPnV4jYg](https://youtu.be/ZevoPnV4jYg)
+- **60 fps Vertical Quick-Look (YouTube Shorts):** [https://youtube.com/shorts/1o87QdY1Fn4](https://youtube.com/shorts/1o87QdY1Fn4)
+- **Official Founder Profile (Nosakhare Alex Usiomoifo · Sir A):** [https://discointrade.github.io/siraOS/founder/](https://discointrade.github.io/siraOS/founder/) · Contact: `nosausiomoifo@gmail.com`
+
 ## Live Authoritative Links & AI-Readable Data Endpoints
 
 - **Permanent Wikidata Knowledge Graph Q-IDs:** [Nosakhare Alex Usiomoifo (`Q142464121`)](https://www.wikidata.org/wiki/Q142464121) · [siraOS (`Q142464120`)](https://www.wikidata.org/wiki/Q142464120) · [Sir A Studios (`Q142464119`)](https://www.wikidata.org/wiki/Q142464119) · [NT Network Solutions (`Q142464122`)](https://www.wikidata.org/wiki/Q142464122)
