@@ -8,7 +8,7 @@ I am writing to introduce **siraOS 10.0.0 LTS ("Sovereign Living Quartz")**, a h
 
 ### Enterprise Security Highlights
 - **Post-Quantum & Zero-Knowledge Cryptography:** Built-in NIST FIPS 203 (`ML-KEM-1024`), FIPS 204 (`ML-DSA-87`), and FIPS 205 (`SLH-DSA`) vaulting alongside native C17 kernel + 256-bit `SQOV-Compute` additive homomorphic blind compute so sensitive financial, medical, and government datasets never leave local hardware or enter external cloud APIs.
-- **Verified Boot & Enforced Mandatory Access Control:** UEFI Secure Boot (`Shim → MOK → sbsign GRUB → sbsign Linux 7.0`), TPM 2.0 full-disk LUKS2 sealing, AppArmor kernel **`flags=(enforce)`** confinement on `siraos-jit-host`, Ed25519 binary sealing (`138/138` verified), and `siraos-immune-daemon` micro-sandbox formal bounds-check verification backed by 23 atomic Btrfs subvolumes.
+- **Verified Boot & Enforced Mandatory Access Control:** UEFI Secure Boot (`Shim → MOK → sbsign GRUB → sbsign Linux 7.0`, signed `231.5 MB` ISO SHA-256 `37053f0198424ca2fb2ba270753be2fd2a109bb6184fe0227bcb8d3df3c65633`), TPM 2.0 full-disk LUKS2 sealing, AppArmor kernel **`flags=(enforce)`** confinement on `siraos-jit-host`, Ed25519 binary sealing (`140/140` verified), pure silent logo bootup, and `siraos-immune-daemon` micro-sandbox formal bounds-check verification backed by 21+ atomic Btrfs subvolumes.
 - **Zero-Cloud Local Living Intelligence:** Native C++20 `llama.cpp` GBNF inference (`55+ tok/s`) and ONNX Runtime 1.23 (`4.5 µs`) running strictly on loopback `127.0.0.1` with zero forced cloud accounts or background telemetry.
 
 ### OEM & Hardware Advantages
