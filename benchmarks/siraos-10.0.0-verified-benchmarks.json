@@ -1,0 +1,735 @@
+{
+  "schema": "siraos-reproducible-audit-v1",
+  "osVersion": "10.0.0 LTS (Sovereign Living Quartz)",
+  "generatedAtUtc": "2026-12-12T00:36:57Z",
+  "host": {
+    "kernel": "7.0.0-44-generic",
+    "machine": "aarch64",
+    "cpuCores": 8,
+    "pythonVersion": "3.14.4"
+  },
+  "standardBenchmarks": {
+    "opensslCrypto": {
+      "opensslVersion": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+      "aes-256-gcm": {
+        "blockBytes": 16384,
+        "throughputMBs": 1716.6,
+        "ok": true
+      },
+      "chacha20-poly1305": {
+        "blockBytes": 16384,
+        "throughputMBs": 398.5,
+        "ok": true
+      },
+      "sha256": {
+        "blockBytes": 16384,
+        "throughputMBs": 364.5,
+        "ok": true
+      },
+      "ed25519": {
+        "signPerSec": 8086.3,
+        "verifyPerSec": 2825.8,
+        "ok": true
+      }
+    },
+    "sqliteWalStorage": {
+      "ok": true,
+      "journalMode": "WAL",
+      "batchWrites": 5000,
+      "writeElapsedMs": 97.38,
+      "writesPerSec": 51346.9,
+      "indexedReads": 2000,
+      "readsPerSec": 82413.0,
+      "readP95Us": 18.42
+    },
+    "bootAndMemory": {
+      "systemdAnalyze": "Startup finished in 7.647s (kernel) + 7.419s (userspace) = 15.067s \ngraphical.target reached after 7.356s in userspace.",
+      "memTotalMb": 11920,
+      "memAvailableMb": 2939,
+      "memPsiFullAvg10": 6.51,
+      "coreDesktopProcessRssMb": {
+        "Xorg": 359.8,
+        "siraos-apphost": 261.9,
+        "siraos-shell": 238.1,
+        "siraos-wm": 4.7,
+        "siraos-hypereng": 6511.1
+      },
+      "coreCompositorAndShellRssMb": 242.8,
+      "compositorTelemetry": {}
+    },
+    "hardwareCapabilities": {
+      "arch": "aarch64",
+      "acpiPowerStates": "freeze mem",
+      "acpiMemSleepModes": "[s2idle]",
+      "wifiInterfaces": [],
+      "vulkanSummary": [
+        "apiVersion         = 1.4.335",
+        "deviceName         = llvmpipe (LLVM 21.1.8, 128 bits)"
+      ],
+      "cefRamTierGovernance": {
+        "ok": true,
+        "memTotalMb": 11920,
+        "activeTier": "tier-12gb-workstation",
+        "liveCefPssMb": 3124.7,
+        "liveCefRssMb": 6527.0,
+        "liveCefProcesses": 29,
+        "withinBudget": true,
+        "rendererProcessLimit": 5,
+        "v8MaxOldSpaceMb": 512,
+        "diskCacheMb": 320,
+        "backgroundTabHibernateSec": 45,
+        "staleTabDiscardSec": 180,
+        "lowEndDeviceMode": false,
+        "pssBudgetMb": 4096,
+        "updatedAt": "2026-12-12T00:36:53Z"
+      },
+      "bioCognitiveGovernor": {
+        "ok": true,
+        "processingLocality": "100%-on-device-zero-cloud",
+        "cognitiveLoadIndex": 0.141,
+        "adaptiveState": "peak-clarity",
+        "osAdaptations": {
+          "compositorColorTempK": 6500,
+          "notificationPolicy": "standard",
+          "uiDensity": "full-workstation",
+          "soundBoosterDspProfile": "titan-reference"
+        },
+        "updatedAt": "2026-12-12T00:36:53Z"
+      }
+    }
+  },
+  "architectureVerification": {
+    "browserDualEngine": {
+      "architecture": "Dual-Engine Sovereign Browser (SiraEngine 1.0 Clean-Room C++20 + SiraHyperCore CEF 158 Standards Engine)",
+      "siraEngineCleanRoom": {
+        "binaryPath": "/usr/bin/siraos-siraengine",
+        "binarySizeBytes": 153488,
+        "zeroChromiumWebKitLinkage": true,
+        "engineCoreTotalMs": 0.354522,
+        "blockedTrackerRefs": 1,
+        "ok": true
+      },
+      "siraHyperCoreStandards": {
+        "binaryPath": "/usr/bin/siraos-hyperengine",
+        "engine": "CEF 158 / Blink + V8 + BoringSSL TLS 1.3 + HTTP/3 + WebGL/WASM (RAM-Tier Adaptive Tab Hibernation)",
+        "ipcSocketActive": true,
+        "isolatedProcessesRunning": 29,
+        "ok": true
+      }
+    },
+    "jitIntentUiEngine": {
+      "capabilityRevokedOnExit": true,
+      "capabilityScopes": [
+        "siraledger:q4-summary:read",
+        "siratrade:fx-feed:read",
+        "sirachronos:simulate"
+      ],
+      "capabilityTokenHex": "9a4f7c2e108b5d31",
+      "compileAndValidateMs": 0.694,
+      "engine": "siraos-jit-host",
+      "ok": true,
+      "privateRssMb": 3.37,
+      "schemaVersion": "sira-jit-ui/1.0",
+      "totalRssMb": 20.03,
+      "untrustedPrimitiveBlocked": true,
+      "validatedNodes": 6,
+      "version": "10.0.0-preview",
+      "workspaceId": "jit-selftest-sovereign-01",
+      "zeroElectronWebKit": true
+    },
+    "hybridKernel": {
+      "architecture": "Hardened Linux 7.0 LTS + 5 Custom EEVDF/BBR/Lockdown Patches + Signed Ring-0 siraos_platform.ko + SiraCore C17 Co-Scheduler",
+      "linuxRelease": "7.0.0-44-generic",
+      "arch": "aarch64",
+      "tcpCongestion": "bbr",
+      "siraCoreMicrokernel": {
+        "ok": true,
+        "kernelVersion": "10.0.0-sovereign-zkp-immune",
+        "schedRtPreemptOk": true,
+        "capIpcOk": true,
+        "capForgeDenied": true,
+        "memQuotaEnforced": true,
+        "crossDomainFreeDenied": true,
+        "sqovBlindComputeOk": true,
+        "immuneBoundsGuardOk": true,
+        "capDenialsRecorded": 2,
+        "immuneBoundsBlocks": 1,
+        "sqovVerifications": 1,
+        "avgIpcSchedNs": 289.5,
+        "totalTestMs": 3.14
+      }
+    }
+  },
+  "ecosystemAndSecurityAudit": {
+    "siraosQa": {
+      "ok": true,
+      "passed": 35,
+      "total": 35,
+      "score": 100,
+      "benchmarkRatingOutOf10": 9.99
+    },
+    "ed25519Integrity": {
+      "ok": true,
+      "signatureValid": true,
+      "algorithm": "Ed25519+SHA256",
+      "webBuildId": "NTvcKTfHmxNhrBON7iaP7",
+      "sealedAt": "2026-12-12T00:36:33Z",
+      "verifiedCount": 139,
+      "totalCount": 139,
+      "tampered": [],
+      "missing": []
+    },
+    "publicEditionParity": {
+      "ok": true,
+      "editionParity": "100% Feature, App, Sovereign Graphite Theme & Visual Parity (Owner Settings + Personal Data strictly isolated)",
+      "checks": [
+        {
+          "check": "native_binaries_parity",
+          "ok": true,
+          "detail": "9/9 core binaries present"
+        },
+        {
+          "check": "full_app_catalog_present",
+          "ok": true,
+          "detail": "app_catalog entries=94"
+        },
+        {
+          "check": "themes_catalog_present",
+          "ok": true,
+          "detail": "/usr/share/siraos/themes_catalog.json"
+        },
+        {
+          "check": "apphost_dynamic_edition_gate",
+          "ok": true,
+          "detail": "siraos-apphost dynamically gates ONLY Owner Settings via __siraOsIsOwnerEdition"
+        },
+        {
+          "check": "shell_dynamic_edition_gate",
+          "ok": true,
+          "detail": "siraos-shell hides Owner Admin menu & personal logout name when owner_edition.json is absent"
+        },
+        {
+          "check": "system_config_runtime_gate",
+          "ok": true,
+          "detail": "system-config API binds ownerEditionActive strictly to owner_edition.json / /etc/siraos/owner-edition"
+        },
+        {
+          "check": "old_os_migration_integrated",
+          "ok": true,
+          "detail": "siraos-os-migrate executable and integrated into siraos-baremetal-install"
+        }
+      ]
+    },
+    "universalAppBridge": {
+      "ok": true,
+      "bridgeVersion": "10.0.0",
+      "supportedFormats": [
+        ".deb (Signed Native POSIX / APT)",
+        ".flatpak / .flatpakref / Flathub ID (OSTree + Bubblewrap Sandbox)",
+        ".exe / .msi (Windows Win32/Win64 via Wine 10 + Box64 + Vulkan)",
+        ".apk / .xapk (Android Container via LXC + Waydroid Session Bridge)",
+        ".AppImage (FUSEless 2x Retina Portable Binary)",
+        "OCI / Docker Containers (Rootless Podman Engine)",
+        "Multi-Distro .rpm / AUR / PPA Apps (Distrobox Seamless Bridge)"
+      ],
+      "capabilities": {
+        "flatpakInstalled": true,
+        "flatpakRemotes": [
+          "flathub",
+          "siraos-official"
+        ],
+        "flathubReady": true,
+        "siraosFlatpakRepoReady": true,
+        "windowsBridge": {
+          "ready": true,
+          "wineBinary": "staged-via-box64-proton",
+          "box64Binary": "/bin/box64",
+          "graphicsTranslation": "DXVK / VKD3D-Proton -> Mesa Vulkan / VirGL",
+          "hidpiRetinaScaling": "192 DPI (2x Retina)"
+        },
+        "androidBridge": {
+          "ready": true,
+          "containerEngine": "/sbin/lxc",
+          "runtimeConfig": "/var/lib/siraos/android-runtime/lxc-siraos-android.conf",
+          "binderfsSupported": false,
+          "windowIntegration": "Multi-Window X11/Wayland Surface -> siraos-wm Stage Rail"
+        },
+        "ociContainerBridge": {
+          "ready": true,
+          "engineBinary": "/bin/podman",
+          "mode": "Rootless OCI / Docker-Compatible Containers"
+        },
+        "multiDistroBridge": {
+          "ready": true,
+          "distroboxBinary": "/bin/distrobox",
+          "supportedEcosystems": [
+            "Fedora .rpm",
+            "Arch AUR",
+            "Ubuntu PPA",
+            "Debian",
+            "Alpine"
+          ]
+        },
+        "sandboxEngine": {
+          "bubblewrapBinary": "/bin/bwrap",
+          "apparmorEnabled": true
+        }
+      },
+      "parsersVerified": {
+        "pe32PlusWin64": true,
+        "androidApkManifest": true
+      },
+      "checkedAt": "2026-12-12T00:37:19Z"
+    },
+    "neuraldOnnx": {
+      "health": {
+        "ok": true,
+        "engine": "siraos-neurald",
+        "version": "10.0.0",
+        "onnxActive": true,
+        "onnxRuntimeVersion": "1.23",
+        "localLlmActive": true,
+        "localLlmEngine": "llama.cpp-native-cpp20",
+        "localGgufModels": 1,
+        "semanticIndex": {
+          "ok": true,
+          "indexedFiles": 29,
+          "scannedThisPass": 29,
+          "elapsedMs": 62.93,
+          "dbPath": "/var/lib/siraos/neural/semantic_index.sqlite",
+          "lastIndexedAt": "2026-12-12T00:34:18.182422+00:00"
+        },
+        "metrics": {
+          "kernel": "7.0.0-44-generic",
+          "arch": "aarch64",
+          "cores": 8,
+          "cpuLoadPct": 100.0,
+          "ramTotalGb": 11.64,
+          "ramAvailGb": 3.09,
+          "maxMapCount": 2147483642,
+          "swappiness": 8,
+          "tcpCongestion": "bbr",
+          "turboActive": true,
+          "onnxActive": true,
+          "onnxRuntimeVersion": "1.23",
+          "onnxBackend": "onnxruntime-1.23",
+          "onnxProviders": [
+            "CPUExecutionProvider"
+          ],
+          "onnxInferenceUs": 1294.5,
+          "localLlmActive": true,
+          "localLlmEngine": "llama.cpp-native-cpp20",
+          "semanticIndexedFiles": 29,
+          "fpsReadinessScore": 100.0,
+          "frameStabilityScore": 100.0,
+          "efficiencyScore": 100.0
+        }
+      },
+      "benchmark": {
+        "ok": true,
+        "engine": "siraos-neurald",
+        "version": "10.0.0",
+        "onnxActive": true,
+        "onnxRuntimeVersion": "1.23",
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "iterations": 500,
+        "avgInferenceUs": 7.51,
+        "inferencesPerSec": 133199.9,
+        "embedding384AvgMs": 0.143,
+        "semanticIndexStats": {
+          "ok": true,
+          "indexedFiles": 29,
+          "scannedThisPass": 29,
+          "elapsedMs": 62.93,
+          "dbPath": "/var/lib/siraos/neural/semantic_index.sqlite",
+          "lastIndexedAt": "2026-12-12T00:34:18.182422+00:00"
+        },
+        "localGgufModels": 1,
+        "localTransformerLlm": {
+          "online": true,
+          "engine": "llama.cpp-native-cpp20",
+          "model": "sira-slm-local",
+          "tokensPerSec": 31.64,
+          "promptTokensPerSec": 23.61,
+          "completionTokens": 27,
+          "elapsedMs": 877.16,
+          "sampleOutput": "Local on-device inference is faster and more private because it operates in the same environment as the data, reducing latency and improving performance."
+        }
+      },
+      "livingAgentToolCall": {
+        "ok": true,
+        "mode": "local-native-slm-with-os-tools",
+        "engine": "llama.cpp-native-cpp20",
+        "model": "sira-slm-local",
+        "tokensPerSec": 55.02,
+        "elapsedMs": 1672.73,
+        "toolsExecuted": [
+          "search_files",
+          "inspect_system_health",
+          "list_btrfs_snapshots"
+        ],
+        "toolData": [
+          {
+            "tool": "search_files",
+            "results": [
+              {
+                "source": "/home/sira/Downloads/siraOS-System-Report-9.9.1_LTS.json",
+                "category": "downloads",
+                "title": "siraOS-System-Report-9.9.1_LTS.json",
+                "sizeBytes": 5115,
+                "score": 0.3356,
+                "excerpt": "{\n  \"identity\": {\n    \"productName\": \"siraOS\",\n    \"productFullName\": \"Sir A Operating System\",\n    \"etymology\": \"Derived from \\\"Sir A Operating System\\\"\",\n    \"edition\": \"Sovereign Commercial & Gaming Edition \u00b7 1:1 Liqu"
+              },
+              {
+                "source": "/run/siraos/ai_governor.json",
+                "category": "telemetry",
+                "title": "ai_governor.json",
+                "sizeBytes": 2770,
+                "score": 0.2785,
+                "excerpt": "{\n  \"ok\": true,\n  \"service\": \"siraos-ai-governor\",\n  \"version\": \"10.0.0-sovereign-biocognitive\",\n  \"activeProfile\": \"balanced\",\n  \"desiredProfile\": \"balanced\",\n  \"reason\": \"interactive_desktop_workstation\",\n  \"profileSwi"
+              },
+              {
+                "source": "/home/sira/Documents/Living-Workspaces/siraOS-Architecture-Specs/Native-App-Framework-Spec.sql",
+                "category": "documents",
+                "title": "Native-App-Framework-Spec.sql",
+                "sizeBytes": 245,
+                "score": 0.2051,
+                "excerpt": "CREATE TABLE IF NOT EXISTS native_app_sandboxes (\n  app_id TEXT PRIMARY KEY,\n  enclave_level TEXT NOT NULL DEFAULT 'isolated-ed25519',\n  offline_ready INTEGER NOT NULL DEFAULT 1,\n  living_memory_scope TEXT NOT NULL DEFAU"
+              }
+            ]
+          },
+          {
+            "tool": "inspect_system_health",
+            "ok": true,
+            "metrics": {
+              "kernel": "7.0.0-44-generic",
+              "arch": "aarch64",
+              "cores": 8,
+              "cpuLoadPct": 100.0,
+              "ramTotalGb": 11.64,
+              "ramAvailGb": 3.09,
+              "maxMapCount": 2147483642,
+              "swappiness": 8,
+              "tcpCongestion": "bbr",
+              "turboActive": true,
+              "onnxActive": true,
+              "onnxRuntimeVersion": "1.23",
+              "onnxBackend": "onnxruntime-1.23",
+              "onnxProviders": [
+                "CPUExecutionProvider"
+              ],
+              "onnxInferenceUs": 202.42,
+              "localLlmActive": true,
+              "localLlmEngine": "llama.cpp-native-cpp20",
+              "semanticIndexedFiles": 29,
+              "fpsReadinessScore": 100.0,
+              "frameStabilityScore": 100.0,
+              "efficiencyScore": 100.0
+            },
+            "oomGuard": {
+              "ok": true,
+              "psiSomeAvg10": 3.16,
+              "psiFullAvg10": 2.82,
+              "memAvailablePct": 25,
+              "memAvailableMb": 3044,
+              "memTotalMb": 11920,
+              "orphansReaped": 0,
+              "psiTrimsTriggered": 0,
+              "qosIsolated": true,
+              "updatedAt": "2026-12-12T00:37:16Z"
+            }
+          },
+          {
+            "tool": "list_btrfs_snapshots",
+            "ok": true,
+            "count": 20,
+            "snapshots": [
+              "ID 256 gen 45125 top level 5 path @home",
+              "ID 257 gen 45120 top level 5 path @snapshots",
+              "ID 258 gen 45125 top level 5 path @var_log",
+              "ID 270 gen 45125 top level 5 path @",
+              "ID 767 gen 25723 top level 257 path @snapshots/@siraos_post_r282_clean",
+              "ID 768 gen 25961 top level 257 path @snapshots/@siraos_post_r284_tahoe26_singleline_dew_vapor",
+              "ID 769 gen 26003 top level 257 path @snapshots/@siraos_post_r288_tahoe26_white_smoke",
+              "ID 771 gen 26791 top level 257 path @snapshots/@siraos_post_r289_dock_click_fix",
+              "ID 775 gen 27486 top level 257 path @snapshots/@siraos_post_r290_mac_files_books_notes",
+              "ID 777 gen 28484 top level 257 path @snapshots/@siraos_post_r292_unified_audio_music_installer",
+              "ID 793 gen 40122 top level 257 path @snapshots/21/snapshot",
+              "ID 794 gen 42204 top level 257 path @snapshots/22/snapshot"
+            ]
+          }
+        ],
+        "answer": "The system has 3.09 GB free of 11.64 GB (PSI full 2.82%), 20 atomic subvolumes and 2 snapshots available."
+      },
+      "sqovBlindCompute": {
+        "ok": true,
+        "protocol": "SQOV-Compute Additive Homomorphic Pedersen Commitment + ZKP Verification",
+        "primeField": "GF(2^255 - 19)",
+        "participatingNodes": 3,
+        "partyCommitments": [
+          {
+            "party": "node-1",
+            "commitmentHex": "0x30087b30b00cf9463e7b1964...",
+            "rawDataRevealed": false
+          },
+          {
+            "party": "node-2",
+            "commitmentHex": "0xa290cb31b18b6cab8af815c1...",
+            "rawDataRevealed": false
+          },
+          {
+            "party": "node-3",
+            "commitmentHex": "0x4ce281741e2c63cbc8abc2c3...",
+            "rawDataRevealed": false
+          }
+        ],
+        "aggregateCommitmentHex": "0xf29d7301b27a90121d5fcd70fe6e0fb7...",
+        "homomorphicSumVerified": true,
+        "zeroRawInputsDecrypted": true,
+        "elapsedMs": 0.932
+      },
+      "livingDigitalTwin": {
+        "ok": true,
+        "entityCount": 4,
+        "causalEdgeCount": 3
+      }
+    },
+    "tenXNativeDaemons": {
+      "capabilityBroker": {
+        "ok": true,
+        "transport": "unix-socket",
+        "socketPath": "/run/siraos/capability-broker.sock",
+        "scopedLedgerReadOk": true,
+        "scopedTradeReadOk": true,
+        "outOfScopeDenied": true,
+        "forgedTokenDenied": true,
+        "revokedTokenDenied": true,
+        "elapsedMs": 77.5
+      },
+      "immuneKernel": {
+        "ok": true,
+        "engine": "siraos-immune-daemon-10.0",
+        "targetComponent": "siraos-ipc-ring",
+        "anomalyKind": "simulated-oob-write-overflow",
+        "compiler": "/bin/cc",
+        "formalVerification": {
+          "formalInvariantsPassed": true,
+          "validAllow": true,
+          "oobRejected": true,
+          "wrapRejected": true,
+          "zeroRejected": true
+        },
+        "patchSha256": "c2746308e4a3c88d6043d9678f234d04c8c41224e3741e17cf0091c110183492",
+        "ed25519SignatureVerified": true,
+        "btrfsAtomicSubvolumesReady": 20,
+        "hotSwapReadyWithoutReboot": true,
+        "elapsedMs": 89.33
+      },
+      "orbitDtnMesh": {
+        "ok": true,
+        "protocol": "RFC-9171-BPv7",
+        "bundleCreated": {
+          "ok": true,
+          "protocol": "RFC-9171-BPv7",
+          "bundleId": "bpv7-8862f3b53bc4ab09",
+          "sourceEid": "dtn://siraos-sovereign-node/orbit",
+          "destEid": "dtn://abuja-clinic-01/records",
+          "bearer": "lora-subghz",
+          "payloadSha256": "7717960f9bf3ba32dcae3d2f3c51048950b59f9e216112dec8f5e166f116f4a2",
+          "ed25519Verified": true,
+          "custodyStatus": "CUSTODY_STORED"
+        },
+        "burstRelay": {
+          "ok": true,
+          "contactBearer": "leo-satellite-burst",
+          "relayedCount": 1,
+          "relayed": [
+            {
+              "bundleId": "bpv7-8862f3b53bc4ab09",
+              "destEid": "dtn://abuja-clinic-01/records",
+              "verified": true,
+              "bearer": "leo-satellite-burst"
+            }
+          ]
+        },
+        "totalBundlesInCustodyDb": 12,
+        "elapsedMs": 28.72
+      },
+      "evolutionEngine": {
+        "ok": true,
+        "engine": "siraos-evolution-engine-10.0",
+        "generation": 12,
+        "sandboxSimulationVerified": true,
+        "approvalPolicy": "HUMAN_APPROVAL_REQUIRED_FOR_KERNEL_OR_ARCHITECTURE_DEPLOY",
+        "liveTelemetrySnapshot": {
+          "wmAvgFrameMs": 0.38,
+          "memPsiFullAvg10": 1.54,
+          "memAvailablePct": 26.0,
+          "cefRssMb": 6398.0,
+          "governorProfile": "ultra-studio"
+        },
+        "proposals": [
+          {
+            "subsystem": "SiraHyperCore CEF Governance",
+            "change": "Tighten background tab hibernation timeout from 45s to 20s and cap idle renderer pool",
+            "sandboxInvariant": "Zero active tab drop \u00b7 RAM reduction >= 18%",
+            "sandboxPassed": true,
+            "projectedGainPct": 18.5
+          },
+          {
+            "subsystem": "EEVDF / SiraCore Co-Scheduler",
+            "change": "Preserve 0.5 ms RT_UI quantum with dynamic affinity pinning for siraos-wm & audio DSP",
+            "sandboxInvariant": "WM frame 0.38 ms <= 8.0 ms \u00b7 PSI 1.54% < 10%",
+            "sandboxPassed": true,
+            "projectedGainPct": 6.8
+          },
+          {
+            "subsystem": "SQLite WAL & Semantic Memory Fabric",
+            "change": "Enable incremental 384-dim delta indexing on file write events to eliminate periodic scans",
+            "sandboxInvariant": "WAL write latency < 10 ms \u00b7 zero read lock contention",
+            "sandboxPassed": true,
+            "projectedGainPct": 11.4
+          }
+        ],
+        "projectedEfficiencyGainPct": 12.2,
+        "elapsedMs": 57.12
+      },
+      "driverHub10Class": {
+        "ok": true,
+        "engine": "siraos-driver-hub-10.0",
+        "kernel": "7.0.0-44-generic",
+        "arch": "aarch64",
+        "classesReady": 10,
+        "totalClasses": 10,
+        "classes": [
+          {
+            "classId": 1,
+            "name": "GPU, Vulkan 1.4 & Hardware Graphics",
+            "ready": true,
+            "stack": "Mesa / Vulkan 1.4 / DRM KMS (NVIDIA Open, AMD RADV, Intel Xe, ARM64 VirtIO)",
+            "details": {
+              "drmCards": [
+                "card1"
+              ],
+              "vulkanBinary": "/bin/vulkaninfo",
+              "vulkanSummary": [
+                "apiVersion         = 1.4.335",
+                "deviceName         = llvmpipe (LLVM 21.1.8, 128 bits)"
+              ]
+            }
+          },
+          {
+            "classId": 2,
+            "name": "Wi-Fi 7 (nl80211/MLO), Ethernet & Bluetooth 5.4",
+            "ready": true,
+            "stack": "NetworkManager + nl80211/iwlwifi/ath12k/mt7925 + BlueZ 5.x",
+            "details": {
+              "nmcli": true,
+              "iw": true,
+              "bluetoothctl": true
+            }
+          },
+          {
+            "classId": 3,
+            "name": "PipeWire Pro Audio & 6ch SoundBooster DSP",
+            "ready": true,
+            "stack": "PipeWire 1.x + WirePlumber + 2.67ms GameCore / 5.3ms Studio DSP",
+            "details": {
+              "pipewireTools": true,
+              "siraosAudioDsp": true
+            }
+          },
+          {
+            "classId": 4,
+            "name": "LVFS Firmware (fwupd), UEFI Secure Boot & TPM 2.0",
+            "ready": true,
+            "stack": "fwupd LVFS + sbsign Shim/MOK + tpm2-tools LUKS2 sealing",
+            "details": {
+              "fwupdmgr": true,
+              "tpm2Tools": true,
+              "secureBootPkiPresent": false
+            }
+          },
+          {
+            "classId": 5,
+            "name": "Driverless Printing (CUPS IPP/AirPrint) & Scanning (SANE AirScan)",
+            "ready": true,
+            "stack": "CUPS IPP Everywhere + SANE + eSCL/WSD AirScan (10,000+ driverless printers/scanners)",
+            "details": {
+              "cupsLpstat": true,
+              "saneScanimage": true,
+              "airscanDriverless": true
+            }
+          },
+          {
+            "classId": 6,
+            "name": "Display HiDPI 2x, Multi-Monitor & Thunderbolt/USB4 Docking",
+            "ready": true,
+            "stack": "SiraQuartz 2x Retina Compositor + bolt Thunderbolt/USB4 authorization + xrandr",
+            "details": {
+              "boltctl": true,
+              "xrandr": true
+            }
+          },
+          {
+            "classId": 7,
+            "name": "Multitouch Input, Biometric Fingerprint (fprintd) & Gamepads",
+            "ready": true,
+            "stack": "libinput precision gestures + fprintd biometric enclave + hidraw Xbox/DualSense/Switch udev",
+            "details": {
+              "fprintd": true,
+              "udevRulesDir": true
+            }
+          },
+          {
+            "classId": 8,
+            "name": "Camera Portal & Hardware Video Codecs (H.264/HEVC/AV1)",
+            "ready": true,
+            "stack": "PipeWire Camera Portal + VA-API / Vulkan Video + FFmpeg",
+            "details": {
+              "driVideoDrivers": true,
+              "ffmpeg": true
+            }
+          },
+          {
+            "classId": 9,
+            "name": "NVMe Storage, Atomic Btrfs CoW & ACPI Suspend/Resume",
+            "ready": true,
+            "stack": "Btrfs atomic subvolumes + LUKS2 + ACPI s2idle/S3 + siraos-ai-governor",
+            "details": {
+              "btrfsTools": true,
+              "acpiPowerStates": "freeze mem"
+            }
+          },
+          {
+            "classId": 10,
+            "name": "OEM Unattended Factory Preload & Old-OS Migration",
+            "ready": true,
+            "stack": "siraos-baremetal-install + oem-autoinstall.yaml + siraos-os-migrate + siraos-public-edition-build",
+            "details": {
+              "baremetalInstaller": true,
+              "osMigrate": true
+            }
+          }
+        ],
+        "elapsedMs": 54.39,
+        "checkedAt": "2026-12-12T00:37:23Z"
+      },
+      "jitHostAppArmorMode": "enforce"
+    },
+    "signedPublicIso": {
+      "present": true,
+      "filename": "siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso",
+      "sizeBytes": 237535232,
+      "sizeMb": 226.53,
+      "sha256": "997eadea53e62b0bb5272472d0dbd06cbe7d082de59645fa10dec0325d1f237f"
+    }
+  },
+  "sbom": {
+    "path": "/media/psf/Home/.gemini/antigravity/brain/c2bfec4f-22c0-4c52-a45b-2ad45532638a/scratch/audit-9.9.1/SBOM_siraOS_9.9.1_LTS.spdx.json",
+    "trackedPackages": 236,
+    "totalOsBasePackages": 2472
+  }
+}

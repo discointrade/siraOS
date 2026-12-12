@@ -1,0 +1,105 @@
+name: Build, Verify & Sign siraOS Release
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-verify-sign:
+    name: Build C17/C++20 Core, Enforce AppArmor & Sign Release
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout siraOS Repository
+        uses: actions/checkout@v4
+
+      - name: Install Native Build Toolchains (GTK4, Cairo, Curl, nlohmann-json, OpenSSL)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config \
+            libgtk-4-dev libcairo2-dev libcurl4-openssl-dev \
+            nlohmann-json3-dev openssl gnupg
+
+      - name: Verify AppArmor Profile Is Strictly Enforced
+        run: |
+          grep -q 'flags=(enforce)' jit-ui/usr.bin.siraos-jit-host.apparmor
+          ! grep -q 'flags=(complain)' jit-ui/usr.bin.siraos-jit-host.apparmor
+          echo "✓ AppArmor profile verified in strict flags=(enforce) mode."
+
+      - name: Compile & Self-Test SiraCore™ C17 Microkernel (ZKP + Immune Bounds Guard)
+        run: |
+          mkdir -p dist
+          gcc -std=c17 -O3 -Wall -Wextra -fstack-protector-strong \
+            kernel/sira_microkernel.c kernel/kernel_selftest.c \
+            -Ikernel -o dist/siraos-siracore-linux-x86_64
+          ./dist/siraos-siracore-linux-x86_64 | tee dist/siracore-selftest.json
+
+      - name: Compile & Self-Test siraos-jit-host (Pure C++20/GTK4/Cairo, Zero Electron/WebKit)
+        run: |
+          g++ -std=c++20 -O2 -Wall -Wextra \
+            jit-ui/siraos_jit_host.cpp -Ijit-ui \
+            $(pkg-config --cflags --libs gtk4 cairo libcurl) \
+            -o dist/siraos-jit-host-linux-x86_64
+          ./dist/siraos-jit-host-linux-x86_64 --self-test | tee dist/jit-host-selftest.json
+          ! ldd dist/siraos-jit-host-linux-x86_64 | grep -iE 'webkit|chromium|blink|electron'
+
+      - name: Verify All Python 10.x Daemons & Verification Harness Syntax
+        run: |
+          python3 -m py_compile \
+            scripts/siraos-neurald \
+            scripts/siraos_living_10x.py \
+            scripts/siraos-capability-broker \
+            scripts/siraos-immune-daemon \
+            scripts/siraos-orbit-dtn \
+            scripts/siraos-evolution-engine \
+            scripts/siraos-ai-governor \
+            scripts/siraos-driver-hub \
+            scripts/siraos-appbridge \
+            benchmarks/siraos-verify-benchmark.py
+
+      - name: Generate Reproducible SHA256SUMS.txt
+        run: |
+          sha256sum \
+            dist/siraos-siracore-linux-x86_64 \
+            dist/siraos-jit-host-linux-x86_64 \
+            audit/* \
+            benchmarks/* \
+            jit-ui/usr.bin.siraos-jit-host.apparmor \
+            > dist/SHA256SUMS.txt
+          cat dist/SHA256SUMS.txt
+
+      - name: GPG Detach-Sign Checksums & Audit Bundle (when GPG_PRIVATE_KEY secret is set)
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          if [ -n "$GPG_PRIVATE_KEY" ]; then
+            echo "$GPG_PRIVATE_KEY" | gpg --batch --import
+            gpg --batch --yes --pinentry-mode loopback --passphrase "${GPG_PASSPHRASE:-}" \
+              --detach-sign --armor -o dist/SHA256SUMS.txt.asc dist/SHA256SUMS.txt
+            for f in audit/*.md audit/*.json; do
+              [ -f "$f" ] && gpg --batch --yes --pinentry-mode loopback --passphrase "${GPG_PASSPHRASE:-}" \
+                --detach-sign --armor -o "dist/$(basename "$f").asc" "$f"
+            done
+            echo "✓ GPG detached ASCII-armored signatures generated."
+          else
+            echo "ℹ GPG_PRIVATE_KEY secret not configured; skipping CI GPG detach-sign step."
+          fi
+
+      - name: Publish Verified Binaries & Checksums to GitHub Release (on v* tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/siraos-siracore-linux-x86_64
+            dist/siraos-jit-host-linux-x86_64
+            dist/siracore-selftest.json
+            dist/jit-host-selftest.json
+            dist/SHA256SUMS.txt
+            dist/*.asc

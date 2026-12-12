@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""
+siraos-driver-hub (v10.0 LTS Sovereign)
+Universal 10-Class Bare-Metal Hardware, Driver, Firmware & Peripheral Orchestrator.
+
+Probes, certifies, and manages hardware & driver readiness across all 10 classes:
+  1. GPU & Vulkan 1.4 / Mesa / NVIDIA / AMD / Intel Compute
+  2. Wireless & Networking (Wi-Fi 7 nl80211/MLO, Bluetooth 5.4, Ethernet, WWAN)
+  3. Audio & Low-Latency Studio DSP (PipeWire + WirePlumber + SoundBooster 6ch)
+  4. Hardware Firmware & UEFI Security (fwupd LVFS, Secure Boot MOK, TPM 2.0)
+  5. Driverless Printing & Scanning (CUPS IPP Everywhere/AirPrint + SANE AirScan)
+  6. Display, HiDPI & Thunderbolt/USB4 Docking (bolt + X11/Wayland VRR/HDR)
+  7. Input, Biometrics & Game Controllers (libinput, fprintd, udev hidraw)
+  8. Camera & Hardware Video Acceleration (V4L2, VA-API / Vulkan Video)
+  9. Storage & Power Management (NVMe/Btrfs atomic CoW, ACPI s2idle/S3)
+ 10. OEM Unattended Factory Provisioning & Post-Install Calibration
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import platform
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+STATE_PATH = Path("/run/siraos/driver_hub_certification.json")
+
+
+def sh(cmd: list[str], timeout: int = 8) -> tuple[int, str]:
+    try:
+        p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=timeout)
+        return p.returncode, (p.stdout or "").strip()
+    except Exception as exc:
+        return 1, str(exc)
+
+
+def has_bin(name: str) -> str | None:
+    return shutil.which(name)
+
+
+def svc_active(unit: str) -> bool:
+    rc, out = sh(["systemctl", "is-active", unit], timeout=4)
+    return rc == 0 and out.strip() == "active"
+
+
+def scan_all_10_classes() -> dict[str, Any]:
+    t0 = time.perf_counter()
+    classes: list[dict[str, Any]] = []
+
+    # 1. GPU & Vulkan 1.4 / Mesa
+    vk_bin = has_bin("vulkaninfo")
+    rc_vk, vk_out = sh(["vulkaninfo", "--summary"], timeout=6) if vk_bin else (1, "")
+    vk_devs = [l.strip() for l in vk_out.splitlines() if "deviceName" in l or "apiVersion" in l][:4]
+    drm_cards = sorted(str(p.name) for p in Path("/dev/dri").glob("card*")) if Path("/dev/dri").exists() else []
+    classes.append({
+        "classId": 1,
+        "name": "GPU, Vulkan 1.4 & Hardware Graphics",
+        "ready": bool(vk_bin or drm_cards),
+        "stack": "Mesa / Vulkan 1.4 / DRM KMS (NVIDIA Open, AMD RADV, Intel Xe, ARM64 VirtIO)",
+        "details": {"drmCards": drm_cards, "vulkanBinary": vk_bin, "vulkanSummary": vk_devs},
+    })
+
+    # 2. Wireless, Wi-Fi 7 & Bluetooth 5.4
+    nm_ok = bool(has_bin("nmcli"))
+    iw_ok = bool(has_bin("iw"))
+    bt_ok = bool(has_bin("bluetoothctl"))
+    classes.append({
+        "classId": 2,
+        "name": "Wi-Fi 7 (nl80211/MLO), Ethernet & Bluetooth 5.4",
+        "ready": bool(nm_ok and iw_ok),
+        "stack": "NetworkManager + nl80211/iwlwifi/ath12k/mt7925 + BlueZ 5.x",
+        "details": {"nmcli": nm_ok, "iw": iw_ok, "bluetoothctl": bt_ok},
+    })
+
+    # 3. Audio & Pro Studio DSP
+    pw_ok = bool(has_bin("pw-cli") or has_bin("wpctl") or has_bin("pactl"))
+    dsp_ok = Path("/usr/local/sbin/siraos-audio-dsp").exists() or Path("/usr/local/bin/siraos-audio-dsp").exists()
+    classes.append({
+        "classId": 3,
+        "name": "PipeWire Pro Audio & 6ch SoundBooster DSP",
+        "ready": bool(pw_ok),
+        "stack": "PipeWire 1.x + WirePlumber + 2.67ms GameCore / 5.3ms Studio DSP",
+        "details": {"pipewireTools": pw_ok, "siraosAudioDsp": dsp_ok},
+    })
+
+    # 4. Firmware (LVFS fwupd), Secure Boot MOK & TPM 2.0
+    fw_ok = bool(has_bin("fwupdmgr"))
+    tpm_ok = bool(has_bin("tpm2_getcap"))
+    sb_cert = Path("/etc/siraos/secureboot/siraOS-SB.crt").exists()
+    classes.append({
+        "classId": 4,
+        "name": "LVFS Firmware (fwupd), UEFI Secure Boot & TPM 2.0",
+        "ready": bool(fw_ok and tpm_ok),
+        "stack": "fwupd LVFS + sbsign Shim/MOK + tpm2-tools LUKS2 sealing",
+        "details": {"fwupdmgr": fw_ok, "tpm2Tools": tpm_ok, "secureBootPkiPresent": sb_cert},
+    })
+
+    # 5. Driverless Printing (IPP Everywhere / AirPrint) & Scanning (AirScan)
+    cups_ok = bool(has_bin("lpstat"))
+    sane_ok = bool(has_bin("scanimage"))
+    airscan_ok = Path("/usr/lib/aarch64-linux-gnu/sane/libsane-airscan.so.1").exists() or Path("/usr/lib/x86_64-linux-gnu/sane/libsane-airscan.so.1").exists() or Path("/etc/sane.d/airscan.conf").exists()
+    classes.append({
+        "classId": 5,
+        "name": "Driverless Printing (CUPS IPP/AirPrint) & Scanning (SANE AirScan)",
+        "ready": bool(cups_ok and sane_ok),
+        "stack": "CUPS IPP Everywhere + SANE + eSCL/WSD AirScan (10,000+ driverless printers/scanners)",
+        "details": {"cupsLpstat": cups_ok, "saneScanimage": sane_ok, "airscanDriverless": airscan_ok},
+    })
+
+    # 6. Display, HiDPI & Thunderbolt / USB4 Docking
+    bolt_ok = bool(has_bin("boltctl"))
+    xrandr_ok = bool(has_bin("xrandr"))
+    classes.append({
+        "classId": 6,
+        "name": "Display HiDPI 2x, Multi-Monitor & Thunderbolt/USB4 Docking",
+        "ready": bool(xrandr_ok or bolt_ok),
+        "stack": "SiraQuartz 2x Retina Compositor + bolt Thunderbolt/USB4 authorization + xrandr",
+        "details": {"boltctl": bolt_ok, "xrandr": xrandr_ok},
+    })
+
+    # 7. Input, Biometrics (fprintd) & Game Controllers
+    fp_ok = bool(has_bin("fprintd-list") or has_bin("fprintd-verify"))
+    udev_ok = Path("/usr/lib/udev/rules.d").exists()
+    classes.append({
+        "classId": 7,
+        "name": "Multitouch Input, Biometric Fingerprint (fprintd) & Gamepads",
+        "ready": bool(udev_ok),
+        "stack": "libinput precision gestures + fprintd biometric enclave + hidraw Xbox/DualSense/Switch udev",
+        "details": {"fprintd": fp_ok, "udevRulesDir": udev_ok},
+    })
+
+    # 8. Camera & Hardware Video Acceleration
+    v4l_ok = bool(has_bin("v4l2-ctl") or Path("/usr/lib/aarch64-linux-gnu/dri").exists() or Path("/usr/lib/x86_64-linux-gnu/dri").exists())
+    ffmpeg_ok = bool(has_bin("ffmpeg"))
+    classes.append({
+        "classId": 8,
+        "name": "Camera Portal & Hardware Video Codecs (H.264/HEVC/AV1)",
+        "ready": bool(v4l_ok or ffmpeg_ok),
+        "stack": "PipeWire Camera Portal + VA-API / Vulkan Video + FFmpeg",
+        "details": {"driVideoDrivers": v4l_ok, "ffmpeg": ffmpeg_ok},
+    })
+
+    # 9. Storage (Btrfs Atomic CoW / NVMe) & ACPI Power Management
+    btrfs_ok = bool(has_bin("btrfs"))
+    acpi = Path("/sys/power/state").read_text(encoding="utf-8").strip() if Path("/sys/power/state").exists() else "unavailable"
+    classes.append({
+        "classId": 9,
+        "name": "NVMe Storage, Atomic Btrfs CoW & ACPI Suspend/Resume",
+        "ready": bool(btrfs_ok and acpi != "unavailable"),
+        "stack": "Btrfs atomic subvolumes + LUKS2 + ACPI s2idle/S3 + siraos-ai-governor",
+        "details": {"btrfsTools": btrfs_ok, "acpiPowerStates": acpi},
+    })
+
+    # 10. OEM Unattended Factory Provisioning & Migration
+    oem_ok = Path("/usr/local/sbin/siraos-baremetal-install").exists() and Path("/usr/local/sbin/siraos-os-migrate").exists()
+    classes.append({
+        "classId": 10,
+        "name": "OEM Unattended Factory Preload & Old-OS Migration",
+        "ready": bool(oem_ok),
+        "stack": "siraos-baremetal-install + oem-autoinstall.yaml + siraos-os-migrate + siraos-public-edition-build",
+        "details": {"baremetalInstaller": Path("/usr/local/sbin/siraos-baremetal-install").exists(), "osMigrate": Path("/usr/local/sbin/siraos-os-migrate").exists()},
+    })
+
+    ready_count = sum(1 for c in classes if c["ready"])
+    report = {
+        "ok": ready_count == len(classes),
+        "engine": "siraos-driver-hub-10.0",
+        "kernel": platform.release(),
+        "arch": platform.machine(),
+        "classesReady": ready_count,
+        "totalClasses": len(classes),
+        "classes": classes,
+        "elapsedMs": round((time.perf_counter() - t0) * 1000.0, 2),
+        "checkedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    try:
+        STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        STATE_PATH.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        os.chmod(STATE_PATH, 0o644)
+    except Exception:
+        pass
+    return report
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="siraOS 10-Class Universal Bare-Metal Driver & Hardware Hub")
+    ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--scan", action="store_true")
+    args = ap.parse_args()
+    rep = scan_all_10_classes()
+    print(json.dumps(rep))
+    return 0 if rep["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

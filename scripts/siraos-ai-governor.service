@@ -1,0 +1,18 @@
+[Unit]
+Description=siraOS AI-Driven Adaptive Silicon, Bio-Cognitive, RAM-Tier CEF & SQLite WAL Governor
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/siraos-ai-governor
+Restart=always
+RestartSec=3
+Nice=5
+MemoryMax=128M
+CPUQuota=30%
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/run/siraos /var/lib/siraos /etc/pipewire /proc/sys/vm /sys/devices/system/cpu /home/sira/.sira_os_enterprise
+
+[Install]
+WantedBy=multi-user.target

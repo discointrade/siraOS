@@ -1,0 +1,44 @@
+#cloud-config
+# siraOS 10.0.0 LTS ("Sovereign Living Quartz") — OEM Unattended Factory Preload Manifest
+# Supported Architectures: x86_64 (Intel Core Ultra / AMD Ryzen) & ARM64 (aarch64)
+# Usage: Pass via USB/PXE boot alongside siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso
+
+autoinstall:
+  version: 1
+  locale: en_US.UTF-8
+  keyboard:
+    layout: us
+  identity:
+    hostname: siraos-workstation
+    username: sira
+  storage:
+    layout:
+      name: btrfs-luks2-tpm2
+      encryption: luks2-aes-xts-plain64-512
+      tpm2_pcrs: "0+7"
+      subvolumes:
+        - "@"
+        - "@home"
+        - "@snapshots"
+        - "@var_log"
+        - "@var_lib_siraos"
+  security:
+    uefi_secure_boot: true
+    enroll_mok_der: /cdrom/EFI/BOOT/siraOS-MOK.der
+    apparmor_enforce:
+      - /etc/apparmor.d/usr.bin.siraos-jit-host
+    ed25519_integrity_verify: true
+  ecosystem:
+    enable_flatpak_flathub: true
+    enable_podman_rootless: true
+    enable_distrobox: true
+    enable_fwupd_lvfs: true
+    enable_cups_airprint: true
+    enable_sane_airscan: true
+  late-commands:
+    - curtin in-target -- /usr/local/sbin/siraos-hw-provision --apply
+    - curtin in-target -- /usr/local/sbin/siraos-driver-hub --self-test
+    - curtin in-target -- /usr/local/bin/siraos-appbridge selfcheck
+    - curtin in-target -- /usr/local/sbin/siraos-public-edition-build --verify-parity
+    - curtin in-target -- /usr/local/sbin/siraos-integrity verify
+    - curtin in-target -- /usr/local/sbin/siraos-qa
