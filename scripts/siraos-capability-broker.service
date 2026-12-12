@@ -1,0 +1,20 @@
+[Unit]
+Description=siraOS Capability Broker & Cross-App SQLite WAL JSON-RPC Daemon
+After=local-fs.target systemd-tmpfiles-setup.service
+
+[Service]
+Type=simple
+RuntimeDirectory=siraos
+RuntimeDirectoryPreserve=yes
+RuntimeDirectoryMode=0755
+StateDirectory=siraos
+ExecStart=/usr/local/sbin/siraos-capability-broker
+Restart=always
+RestartSec=2
+MemoryMax=128M
+TasksMax=64
+ProtectSystem=full
+ReadWritePaths=-/run/siraos -/var/lib/siraos
+
+[Install]
+WantedBy=multi-user.target
