@@ -1,25 +1,25 @@
 # Ready-to-Send Technical Press & Benchmarking Submission Brief
-*(Corrected with verified live GitHub repository `https://github.com/discointrade/siraOS` and Release `v9.9.1-lts`)*
+*(Updated for verified live Release `v10.0-lts` — `https://github.com/discointrade/siraOS/releases/tag/v10.0-lts`)*
 
 **Target Outlets:** Phoronix (`michael@phoronix.com`), LWN.net (`lwn@lwn.net`), DistroWatch (`submissions@distrowatch.com`), ItsFOSS, OMG! Linux, 9to5Linux, Security & Systems Reviewers.
 
 ---
 
-**Subject:** Release & Reproducible Audit: siraOS 9.9.2 LTS ("Sovereign Quartz") — 208 MB Secure Boot ISO, Native C++ Local SLM (`llama.cpp`), SPDX 2.3 SBOM & Open-Source Benchmark Suite
+**Subject:** Release & Benchmark Submission: siraOS 10.0.0 LTS ("Sovereign Living Quartz") — Native C++20/GTK4 Linux 7.0 OS, Enforced AppArmor, Open-Source Verification Harness & Signed Secure Boot ISO
 
 **Body:**
 
-Hello Editorial & Benchmarking Team,
+Hello Editors,
 
-I am writing to share **siraOS 9.9.2 LTS ("Sovereign Quartz")**, a bare-metal POSIX/Linux desktop operating system engineered around a pure native C++20/GTK4 desktop stack (`168.9 MB` core WM + Shell RSS, zero Electron), post-quantum local cryptography, native C++ on-device transformer intelligence, and cryptographically reproducible system telemetry.
+I am writing to share **siraOS 10.0.0 LTS ("Sovereign Living Quartz" · Build r280)**, a standalone Linux 7.0 desktop distribution built around a pure native C++20/GTK4 interface stack (zero Electron), a C17 capability microkernel co-scheduler (`SiraCore™` with native ZKP & immune bounds guards), a 10-class bare-metal driver hub (`siraos-driver-hub`), a 7-runtime universal app bridge (`siraos-appbridge v10.0` with Flathub, rootless Podman 5.7, Distrobox 1.8, Wine/Box64, Android LXC & AppImage), and a 100% offline local intelligence & post-quantum security architecture.
 
-Rather than asking reviewers to rely on self-reported claims, we have published the **signed bootable Public Edition UEFI Secure Boot Hybrid ISO (208.38 MB)**, **SPDX 2.3 SBOM**, **open-source core components (`SiraCore™`, `SiraEngine™ 1.0`, `siraos-jit-host`, `siraos-neurald`, `siraos-os-migrate`)**, and an **Apache-2.0 reproducible verification harness** directly on GitHub so your team can boot and benchmark it on your own x86_64 or ARM64 test hardware:
+To support independent hardware testing, we have published a **signed 227 MB UEFI Secure Boot Hybrid ISO (`siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso`, SHA-256 `997eadea53e62b0bb5272472d0dbd06cbe7d082de59645fa10dec0325d1f237f`, GPG `.asc` detached signature)**, a **236+ component SPDX 2.3 SBOM**, a **GitHub Actions CI/CD verification pipeline**, and an **Apache-2.0 reproducible benchmark script (`siraos-verify-benchmark.py`)** that measures OpenSSL 3.5.5, SQLite3 WAL, ONNX Runtime 1.23, local `llama.cpp` inference, AppArmor `flags=(enforce)` confinement, and `/proc` RSS footprints on booted hardware:
 
-- **GitHub Repository (Open-Source Core & Verification Suite):** https://github.com/discointrade/siraOS
-- **Signed Public Edition ISO Release (`v9.9.1-lts` — 208.38 MB + SHA-256 + GPG `.asc` + SPDX 2.3 SBOM):** https://github.com/discointrade/siraOS/releases/tag/v9.9.1-lts
+- **GitHub Repository (Open-Source Core, CI/CD & Verification Suite):** https://github.com/discointrade/siraOS
+- **Signed Public Edition ISO & Audit Bundle (`v10.0-lts`):** https://github.com/discointrade/siraOS/releases/tag/v10.0-lts
 - **Reproducible Open-Source Benchmark Script:** https://github.com/discointrade/siraOS/blob/main/benchmarks/siraos-verify-benchmark.py
-- **Live Cryptographic & Benchmark Audit Report:** https://github.com/discointrade/siraOS/blob/main/audit/CRYPTOGRAPHIC_SECURITY_AUDIT_9.9.1.md
-- **SPDX 2.3 SBOM (225 tracked core components / 2,460 OS packages):** https://github.com/discointrade/siraOS/blob/main/audit/SBOM_siraOS_9.9.1_LTS.spdx.json
+- **Live 35-Gate Cryptographic & Benchmark Audit Report:** https://github.com/discointrade/siraOS/blob/main/audit/CRYPTOGRAPHIC_SECURITY_AUDIT_10.0.0.md
+- **OEM Hardware & Factory Preload Datasheet:** https://github.com/discointrade/siraOS/blob/main/OEM_HARDWARE_AND_FACTORY_PRELOAD_DATASHEET.md
 - **Security Policy & External Audit Scope:** https://github.com/discointrade/siraOS/blob/main/audit/EXTERNAL_SECURITY_AUDIT_SCOPE.md
 - **Zenodo Archival DOI:** https://doi.org/10.5281/zenodo.25105582
 - **SourceForge Project Mirror:** https://sourceforge.net/projects/siraos/
@@ -47,5 +47,5 @@ We would welcome independent benchmarking on Intel Core Ultra / AMD Ryzen bare-m
 
 Best regards,  
 **Nosakhare Alex Usiomoifo (Sir A)**  
-Architect & Founder, siraOS · Sir A Studios & NT Network Solutions  
-https://github.com/discointrade/siraOS · https://discointrade.github.io/siraOS/
+Founder & Lead Architect, Sir A Studios / NT Network Solutions · `nosa@sechvault.com`  
+https://github.com/discointrade/siraOS · https://github.com/discointrade/siraOS/releases/tag/v10.0-lts
