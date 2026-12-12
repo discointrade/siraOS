@@ -13,7 +13,7 @@
 
 | Milestone | Status | Public Proof |
 | :--- | :--- | :--- |
-| **1. Public ISO & Open-Source Release** | **SHIPPED LIVE** | Signed 208.38 MB Public Edition UEFI Secure Boot ISO (`v9.9.1-lts`), SHA-256 + GPG `.asc`, SPDX 2.3 SBOM, plus open-source `SiraCore™` (`kernel/`), `SiraEngine™ 1.0` (`engine/`), `siraos-neurald`, `siraos-os-migrate`, `siraos-public-edition-build`, and `siraos-verify-benchmark` on GitHub. |
+| **1. Public ISO & Open-Source Release** | **SHIPPED LIVE** | Signed 208.38 MB Public Edition UEFI Secure Boot ISO (`v10.0-lts`), SHA-256 + GPG `.asc`, SPDX 2.3 SBOM, plus open-source `SiraCore™` (`kernel/`), `SiraEngine™ 1.0` (`engine/`), `siraos-neurald`, `siraos-os-migrate`, `siraos-public-edition-build`, and `siraos-verify-benchmark` on GitHub. |
 | **2. Independent Cryptographic & Security Audit Readiness** | **AUDIT-READY** | Published `SECURITY.md`, `audit/EXTERNAL_SECURITY_AUDIT_SCOPE.md`, `audit/CRYPTOGRAPHIC_SECURITY_AUDIT_9.9.1.md`, and automated verification suite ready for external cybersecurity firm engagement (banking, defense, government). |
 | **3. Tiered Dual-Engine Web Compatibility** | **SHIPPED LIVE** | `SiraEngine™ 1.0` clean-room C++20 (`0%` Chromium/WebKit `ldd`, `0.066 ms`) for ultra-fast reader/privacy sandboxing + isolated multi-process `SiraHyperCore` (CEF 158 / Blink + V8 + BoringSSL) for 100% banking, WebGL, WASM, and SPA compatibility. |
 | **4. Native C++ Local Privacy-First On-Device SLM & Living Intelligence** | **SHIPPED LIVE** | Native C++20 `siraos-llm-server` (`llama.cpp` ARM64 NEON/DotProd/BF16) running quantized open-weights `Qwen2.5-0.5B-Instruct Q4_K_M` + ONNX Runtime 1.23 + SQLite3 WAL semantic file index + autonomous OS tool-calling (`/api/agent`), 100% offline with zero cloud leakage. |

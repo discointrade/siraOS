@@ -1,6 +1,6 @@
-# Nosakhare Alex Usiomoifo (Sir A): Engineering siraOS 9.9 LTS, SiraEngine™ 1.0, SiraCore™ & a Sovereign AI Ecosystem for Humanity
+# Nosakhare Alex Usiomoifo (Sir A): Engineering siraOS 10.0 LTS, SiraEngine™ 1.0, SiraCore™ & a Sovereign AI Ecosystem for Humanity
 
-*How a Nigerian operating system architect from Benin City — equal parts kernel builder, post-quantum security engineer, acoustic mastering creator, and author — built a 30/30 QA-certified bare-metal OS scoring 9.78/10 in technical benchmarks alongside the world’s top 6 operating systems.*
+*How a Nigerian operating system architect from Benin City — equal parts kernel builder, post-quantum security engineer, acoustic mastering creator, and author — built a 35/35 QA-certified bare-metal OS scoring 9.78/10 in technical benchmarks alongside the world’s top 6 operating systems.*
 
 ---
 
@@ -18,12 +18,12 @@ Beyond low-level C++20 and Ring-0 kernel code, Usiomoifo brings a distinctly hum
 
 ---
 
-## Inside siraOS 9.9.0 LTS (“Resolute Sovereign”): Built From First Principles
+## Inside siraOS 10.0.0 LTS (“Sovereign Living Quartz”): Built From First Principles
 
-Modern desktop operating systems have grown heavy with ad-driven telemetry, subscription lock-in, and sluggish browser-wrapper shells. **siraOS 9.9.0 LTS (Resolute Sovereign)** was engineered from the ground up as a standalone bare-metal POSIX/Linux workstation, AI-native, and Vulkan gaming OS (`ID=siraos` · `x86_64` & `ARM64` UEFI · **0% Electron** across the shell and compositor), verified live across **30 / 30 automated `siraos-qa` certification gates (`99.9 / 100`)**.
+Modern desktop operating systems have grown heavy with ad-driven telemetry, subscription lock-in, and sluggish browser-wrapper shells. **siraOS 10.0.0 LTS (Sovereign Living Quartz)** was engineered from the ground up as a standalone bare-metal POSIX/Linux workstation, AI-native, and Vulkan gaming OS (`ID=siraos` · `x86_64` & `ARM64` UEFI · **0% Electron** across the shell and compositor), verified live across **30 / 30 automated `siraos-qa` certification gates (`99.9 / 100`)**.
 
 ### 1. Independent Browser Engine Technology: `SiraEngine™ 1.0` + Bank-Grade `SiraHyperCore™`
-Instead of relying solely on third-party wrappers, siraOS 9.9.0 LTS introduces **`SiraEngine™ 1.0`** (`/usr/bin/siraos-siraengine`, `150 KB`) — a **100% clean-room C++20 browser engine core** verified via `ldd` to contain **zero Chromium, Blink, WebKit, or Gecko linkage**:
+Instead of relying solely on third-party wrappers, siraOS 10.0.0 LTS introduces **`SiraEngine™ 1.0`** (`/usr/bin/siraos-siraengine`, `150 KB`) — a **100% clean-room C++20 browser engine core** verified via `ldd` to contain **zero Chromium, Blink, WebKit, or Gecko linkage**:
 - **`SiraNet™`**: Native HTTP/2 + TLS 1.3 fetcher with O(1) tracker interception.
 - **`SiraDOM™` & `SiraStyle™`**: Cache-friendly arena HTML5 tokenizer and CSS3 specificity cascade resolver.
 - **`SiraLayout™` & `SiraPaint™`**: 2× Liquid Retina Pango/Cairo native surface rasterizer.
@@ -31,8 +31,8 @@ Instead of relying solely on third-party wrappers, siraOS 9.9.0 LTS introduces *
 
 Alongside `SiraEngine™ 1.0`, **Sir A Browser** pairs bank-grade **`SiraHyperCore™`** with zero-interference financial protection verified live on PayPal, Bank of America, Chase, Google, and YouTube — delivering sovereign engine independence without breaking a single real-world website.
 
-### 2. Sovereign Kernel & Base Layer: Ring-0 `siraos_platform.ko v9.9.0` + `SiraCore™` Microkernel
-- **Production Hardware Base:** Hardened Linux `7.0.0-44-generic` SMP `PREEMPT_DYNAMIC` with 5 custom scheduler & networking patches (EEVDF `sched_autogroup`, TCP `bbr` + `fq`), extended in Ring-0 by the DKMS-built, **PKCS#7 SHA-512 signed** `siraos_platform.ko v9.9.0-sovereign` (`/proc/siraos/kernel_telemetry`, `/proc/siraos/protected_pids`, `/dev/siraos_core`).
+### 2. Sovereign Kernel & Base Layer: Ring-0 `siraos_platform.ko v10.0.0` + `SiraCore™` Microkernel
+- **Production Hardware Base:** Hardened Linux `7.0.0-44-generic` SMP `PREEMPT_DYNAMIC` with 5 custom scheduler & networking patches (EEVDF `sched_autogroup`, TCP `bbr` + `fq`), extended in Ring-0 by the DKMS-built, **PKCS#7 SHA-512 signed** `siraos_platform.ko v10.0.0-sovereign` (`/proc/siraos/kernel_telemetry`, `/proc/siraos/protected_pids`, `/dev/siraos_core`).
 - **Clean-Room Microkernel Core (`SiraCore™`):** Zero-dependency C17 microkernel core verifying hard RT-UI preemption, unforgeable 64-bit capability-token IPC, and per-domain memory quotas at **`131.5 ns` average IPC + scheduler round-trip**.
 
 ### 3. `0.09 ms` Liquid Retina XDR Compositor & Strict Per-App Process Isolation
@@ -47,15 +47,15 @@ Alongside `SiraEngine™ 1.0`, **Sir A Browser** pairs bank-grade **`SiraHyperCo
 ### 5. Post-Quantum Cryptography (`SQOV-1024`) & Ed25519 Integrity Attestation
 - **Ed25519 + SHA-256 OS Seal:** Cryptographically seals and verifies **123 / 123** OS binaries, daemons, configs, and Ring-0 modules (`0` tampered).
 - **SiraQuantum OmniVault (`SQOV-1024`):** Native OpenSSL 3.5.5 **ML-KEM-1024 + X25519**, **ChaCha20-Poly1305 ∘ AES-256-GCM**, **ML-DSA-87 + SLH-DSA**, **Shamir 3-of-5 GF(256)** quorum, and SHA3-512 Merkle audit ledger.
-- **Defense-in-Depth:** UEFI Secure Boot, kernel lockdown `[integrity]`, TPM 2.0, LUKS2 full-disk encryption, **20 atomic Btrfs subvolumes** (`@`, `@home`, `@snapshots`), **110 enforcing AppArmor profiles**, kernel `nftables` default-drop firewall, `SiraSentinel` EDR, and Zero-Trust token-authenticated Continuity.
+- **Defense-in-Depth:** UEFI Secure Boot, kernel lockdown `[integrity]`, TPM 2.0, LUKS2 full-disk encryption, **21 atomic Btrfs subvolumes** (`@`, `@home`, `@snapshots`), **110 enforcing AppArmor profiles**, kernel `nftables` default-drop firewall, `SiraSentinel` EDR, and Zero-Trust token-authenticated Continuity.
 
 ---
 
-## Live 10-Pillar Technical Benchmark: siraOS 9.9.0 LTS vs. Top 6 Leading OSes (`/10`)
+## Live 10-Pillar Technical Benchmark: siraOS 10.0.0 LTS vs. Top 6 Leading OSes (`/10`)
 
 Measured transparently against live running hardware telemetry — separating **Technical Engineering Score** from **Global Commercial Market Ecosystem**:
 
-| Evaluation Pillar (`/10`) | siraOS 9.9 LTS | macOS 15 | Windows 11 | Ubuntu 25 | ChromeOS | Fedora 42 | FreeBSD 14 |
+| Evaluation Pillar (`/10`) | siraOS 10.0 LTS | macOS 15 | Windows 11 | Ubuntu 25 | ChromeOS | Fedora 42 | FreeBSD 14 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1. Compositor Speed & UI Fluidity | **9.9** (`0.09 ms`) | 9.6 | 8.8 | 8.7 | 9.0 | 8.9 | 7.5 |
 | 2. Visual Craft & Desktop Polish | **9.8** | 9.8 | 8.9 | 8.6 | 8.5 | 8.7 | 6.8 |
@@ -74,7 +74,7 @@ Measured transparently against live running hardware telemetry — separating **
 
 ## 94 Integrated First-Party Applications Across Every Human Need
 
-Rather than forcing users into dozens of separate subscriptions, **siraOS 9.9.0 LTS** ships a unified **Sovereign Graphite** workstation catalog of **94 integrated apps**, including:
+Rather than forcing users into dozens of separate subscriptions, **siraOS 10.0.0 LTS** ships a unified **Sovereign Graphite** workstation catalog of **94 integrated apps**, including:
 - **Productivity & Publishing:** `SiraWork Office` (`Quill`, `Ledger`, `Stage`, `Weaver`, `Canvas`, `Press`), `SiraVaultDB` (16 SQL/NoSQL engines), `Sira Notes Pro`, `Sira PDF Studio`, `Sir A Book Studio`, `SiraFiles`.
 - **Browser, Mail & Communications:** `Sir A Browser` (`SiraEngine 1.0` + `SiraHyperCore`), `Sir A Mail` (Safari/Chrome-accurate HTML5), `ONE Personal OS / 1Passport`, `Social Studio Hub` (dual split-screen), `WhatsApp` native client, `Sira Relay`.
 - **AI, Quant Finance & Security:** `Sir A. Studio` (multi-agent AI lab), `SiraChronos`, `Living Intelligence™`, `CodePilot AI`, `siraTrade` (`$100,000` paper-first 13-agent VaR/CVaR terminal), `Sovereign Wallet`, `SiraQuantum OmniVault (SQOV-1024)`, `SechVault Cloud`, `SiraSentinel EDR`.
@@ -84,7 +84,7 @@ Rather than forcing users into dozens of separate subscriptions, **siraOS 9.9.0 
 
 ## Now Open for Everyone, Tech Evaluators & Hardware OEM Companies
 
-**siraOS 9.9.0 LTS (Resolute Sovereign)** is open for public adoption, independent technical review, and bare-metal hardware partnerships:
+**siraOS 10.0.0 LTS (Sovereign Living Quartz)** is open for public adoption, independent technical review, and bare-metal hardware partnerships:
 1. **Individuals & Creators:** Explore the flagship OS portal at **https://siraos.netlify.app/**, Founder Encyclopedia at **https://nosakhare-alex-usiomoifo.netlify.app/**, and the 94-app directory at **https://sirastudios.netlify.app/apps**.
 2. **Hardware OEMs & ODMs (`x86_64` & `ARM64`):** Turnkey unattended factory imaging (`oem-autoinstall.yaml`), UEFI Secure Boot + LUKS2 + TPM 2.0, custom 2× Retina HiDPI & SoundBooster 6ch speaker DSP tuning, and commercial OEM licensing for laptops, workstations, mini-PCs, and handhelds.
 3. **Independent Tech Press, Benchmarkers & Security Auditors:** Reproducible 30-gate `siraos-qa` verification (`30/30 PASS · 100/100`), open CSV/JSON benchmark datasets at **https://github.com/discointrade/siraOS**, `ldd` zero-Chromium proof for `SiraEngine 1.0`, `SiraCore` microkernel selftests, and `SQOV-1024` post-quantum test suites.
@@ -94,13 +94,13 @@ Rather than forcing users into dozens of separate subscriptions, **siraOS 9.9.0 
 - **Official Flagship siraOS Portal:** https://siraos.netlify.app/ (also https://siraos.netlify.app/siraos and https://siraos.netlify.app/founder)
 - **Official Founder Public-Figure Encyclopedia:** https://nosakhare-alex-usiomoifo.netlify.app/
 - **Official Sir A Studios & 94-App Directory:** https://sirastudios.netlify.app/apps
-- **GitHub Flagship OS Repository, Open Benchmarks & Release `v9.9.0-lts`:** https://github.com/discointrade/siraOS · https://github.com/discointrade/siraOS/releases/tag/v9.9.0-lts
+- **GitHub Flagship OS Repository, Open Benchmarks & Release `v10.0.0-lts`:** https://github.com/discointrade/siraOS · https://github.com/discointrade/siraOS/releases/tag/v10.0.0-lts
 - **GitHub Pages Portal & Public Founder Profile:** https://discointrade.github.io/siraOS/ · https://github.com/discointrade
 - **Machine-Readable Schema.org JSON-LD, Wikidata CC0 & AI Corpus:** https://siraos.netlify.app/founder.json · https://siraos.netlify.app/wikidata-entity.json · https://siraos.netlify.app/llms.txt · https://siraos.netlify.app/llms-full.txt
 - **Cloudflare Global Edge Mirror:** https://sir-a-studio-payments.discointrade-378.workers.dev/founder
 - **LinkedIn:** https://www.linkedin.com/in/nosakhare-alex-usiomoifo-sir-a-9aa158101
 - **About.me:** https://about.me/usiomoifo
 - **GitHub Handles:** https://github.com/discointrade · https://github.com/usiomoifo
-- **Direct Executive, OEM & Press Contact:** nosa@sechvault.com
+- **Direct Executive, OEM & Press Contact:** nosausiomoifo@gmail.com
 
 *Tags: `siraOS`, `Operating Systems`, `Nosakhare Alex Usiomoifo`, `Artificial Intelligence`, `Cybersecurity`, `Post-Quantum Cryptography`, `Browser Engine`, `Linux`, `Tech Innovation`, `Hardware OEM`*

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 siraos-verify-benchmark (Apache-2.0) — Open-Source, Independently Reproducible
-Benchmark, Architecture & Cryptographic Audit Suite for siraOS 9.9.1 LTS.
+Benchmark, Architecture & Cryptographic Audit Suite for siraOS 10.0.0 LTS.
 
 Any independent evaluator, journalist, OEM partner, or security auditor can run
 this script on a booted siraOS Public Edition ISO or VM to reproduce every
@@ -447,7 +447,7 @@ def generate_spdx_sbom(out_path: Path) -> dict[str, Any]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="siraOS 9.9.1 LTS Reproducible Benchmark & Audit Harness")
+    ap = argparse.ArgumentParser(description="siraOS 10.0.0 LTS Reproducible Benchmark & Audit Harness")
     ap.add_argument("--out-dir", default="/tmp/siraos-audit", help="Output directory for JSON/MD/SPDX audit bundle")
     args = ap.parse_args()
 

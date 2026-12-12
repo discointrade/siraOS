@@ -3,7 +3,7 @@
 ## 1. x86_64 Bare-Metal Hardware Benchmarking Protocol
 To extend the verified ARM64 (`aarch64`) dataset in `benchmarks/siraos-9.9.1-verified-benchmarks.json` across mainstream Intel Core Ultra and AMD Ryzen x86_64 PCs:
 
-1. **Flash the Signed Public ISO** (`v9.9.1-lts` from `https://github.com/discointrade/siraOS/releases/tag/v9.9.1-lts`):
+1. **Flash the Signed Public ISO** (`v10.0-lts` from `https://github.com/discointrade/siraOS/releases/tag/v10.0-lts`):
    ```bash
    sha256sum -c siraOS-9.9.1-LTS-Public-Universal-SecureBoot.iso.sha256
    sudo /usr/local/sbin/siraos-baremetal-install --flash-usb /dev/sdX --confirm-erase

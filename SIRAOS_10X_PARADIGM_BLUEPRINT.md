@@ -39,7 +39,7 @@ Today's operating systems remain passive application launchers bound by rigid fo
 6. **Multi-Reality Native Spatial Workspace:** Native Vulkan/Cairo 3D spatial rendering for medicine, engineering, architecture, and science.
 7. **Autonomous Enterprise Engine:** Unified ledger, compliance, HR, logistics, engineering, and executive intelligence inside one sovereign OS layer.
 8. **Planetary Resource Optimizer:** Coordinated energy, transit, healthcare, and emergency logistics optimization.
-9. **Autonomous Evolution & Self-Healing Kernel:** `SiraSentinel` EDR + `SiraChronos` sandboxed patch synthesis + `siraos-qa` invariant verification + Ed25519 hot-swap across 20 atomic Btrfs subvolumes.
+9. **Autonomous Evolution & Self-Healing Kernel:** `SiraSentinel` EDR + `SiraChronos` sandboxed patch synthesis + `siraos-qa` invariant verification + Ed25519 hot-swap across 21 atomic Btrfs subvolumes.
 10. **Universal Knowledge Graph & Causal Time Navigation:** Meaning-driven causal querying across past decisions, live state, and simulated future branches.
 11. **Global Intelligence Marketplace:** Verified, sandboxed domain decision models (engineering, medicine, agriculture, climate, finance, education).
 12. **Delay-Tolerant Planetary Mesh (RFC 9171 DTN):** Store-and-forward peer-to-peer signed bundles over Wi-Fi Direct, LoRa, and LEO satellite links for off-grid resilience.
