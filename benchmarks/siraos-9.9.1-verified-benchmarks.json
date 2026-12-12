@@ -1,7 +1,7 @@
 {
   "schema": "siraos-reproducible-audit-v1",
   "osVersion": "9.9.1 LTS (Sovereign Quartz)",
-  "generatedAtUtc": "2026-12-11T23:42:46Z",
+  "generatedAtUtc": "2026-12-12T00:15:04Z",
   "host": {
     "kernel": "7.0.0-44-generic",
     "machine": "aarch64",
@@ -13,22 +13,22 @@
       "opensslVersion": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
       "aes-256-gcm": {
         "blockBytes": 16384,
-        "throughputMBs": 4555.2,
+        "throughputMBs": 5844.7,
         "ok": true
       },
       "chacha20-poly1305": {
         "blockBytes": 16384,
-        "throughputMBs": 1591.2,
+        "throughputMBs": 1621.3,
         "ok": true
       },
       "sha256": {
         "blockBytes": 16384,
-        "throughputMBs": 2202.2,
+        "throughputMBs": 2324.5,
         "ok": true
       },
       "ed25519": {
-        "signPerSec": 29955.0,
-        "verifyPerSec": 9793.0,
+        "signPerSec": 31965.0,
+        "verifyPerSec": 10696.0,
         "ok": true
       }
     },
@@ -36,26 +36,65 @@
       "ok": true,
       "journalMode": "WAL",
       "batchWrites": 5000,
-      "writeElapsedMs": 7.44,
-      "writesPerSec": 671842.8,
+      "writeElapsedMs": 7.11,
+      "writesPerSec": 703426.6,
       "indexedReads": 2000,
-      "readsPerSec": 299212.7,
-      "readP95Us": 6.25
+      "readsPerSec": 402688.4,
+      "readP95Us": 2.54
     },
     "bootAndMemory": {
-      "systemdAnalyze": "Startup finished in 6.470s (kernel) + 7.540s (userspace) = 14.010s \ngraphical.target reached after 7.525s in userspace.",
+      "systemdAnalyze": "Startup finished in 6.485s (kernel) + 6.760s (userspace) = 13.245s \ngraphical.target reached after 6.696s in userspace.",
       "memTotalMb": 11920,
-      "memAvailableMb": 6078,
+      "memAvailableMb": 7721,
       "memPsiFullAvg10": 0.0,
       "coreDesktopProcessRssMb": {
-        "Xorg": 95.2,
-        "siraos-shell": 165.3,
-        "siraos-apphost": 237.2,
+        "Xorg": 103.2,
+        "siraos-shell": 209.9,
         "siraos-wm": 4.7,
-        "siraos-hypereng": 733.5
+        "siraos-hypereng": 738.3,
+        "siraos-apphost": 265.5
       },
-      "coreCompositorAndShellRssMb": 170.0,
+      "coreCompositorAndShellRssMb": 214.6,
       "compositorTelemetry": {}
+    },
+    "hardwareCapabilities": {
+      "arch": "aarch64",
+      "acpiPowerStates": "freeze mem",
+      "acpiMemSleepModes": "[s2idle]",
+      "wifiInterfaces": [],
+      "vulkanSummary": [
+        "apiVersion         = 1.4.335",
+        "deviceName         = llvmpipe (LLVM 21.1.8, 128 bits)"
+      ],
+      "cefRamTierGovernance": {
+        "ok": true,
+        "memTotalMb": 11920,
+        "activeTier": "tier-12gb-workstation",
+        "liveCefRssMb": 738.3,
+        "liveCefProcesses": 6,
+        "withinBudget": true,
+        "rendererProcessLimit": 5,
+        "v8MaxOldSpaceMb": 512,
+        "diskCacheMb": 320,
+        "backgroundTabHibernateSec": 45,
+        "staleTabDiscardSec": 180,
+        "lowEndDeviceMode": false,
+        "rssBudgetMb": 1250,
+        "updatedAt": "2026-12-12T00:15:02Z"
+      },
+      "bioCognitiveGovernor": {
+        "ok": true,
+        "processingLocality": "100%-on-device-zero-cloud",
+        "cognitiveLoadIndex": 0.134,
+        "adaptiveState": "peak-clarity",
+        "osAdaptations": {
+          "compositorColorTempK": 6500,
+          "notificationPolicy": "standard",
+          "uiDensity": "full-workstation",
+          "soundBoosterDspProfile": "titan-reference"
+        },
+        "updatedAt": "2026-12-12T00:15:02Z"
+      }
     }
   },
   "architectureVerification": {
@@ -65,7 +104,7 @@
         "binaryPath": "/usr/bin/siraos-siraengine",
         "binarySizeBytes": 153488,
         "zeroChromiumWebKitLinkage": true,
-        "engineCoreTotalMs": 0.104287,
+        "engineCoreTotalMs": 0.089159,
         "blockedTrackerRefs": 1,
         "ok": true
       },
@@ -85,12 +124,12 @@
         "sirachronos:simulate"
       ],
       "capabilityTokenHex": "9a4f7c2e108b5d31",
-      "compileAndValidateMs": 0.122,
+      "compileAndValidateMs": 0.102,
       "engine": "siraos-jit-host",
       "ok": true,
-      "privateRssMb": 3.37,
+      "privateRssMb": 3.36,
       "schemaVersion": "sira-jit-ui/1.0",
-      "totalRssMb": 20.02,
+      "totalRssMb": 20.01,
       "untrustedPrimitiveBlocked": true,
       "validatedNodes": 6,
       "version": "10.0.0-preview",
@@ -102,14 +141,29 @@
       "linuxRelease": "7.0.0-44-generic",
       "arch": "aarch64",
       "tcpCongestion": "bbr",
-      "siraCoreMicrokernel": {}
+      "siraCoreMicrokernel": {
+        "ok": true,
+        "kernelVersion": "10.0.0-sovereign-zkp-immune",
+        "schedRtPreemptOk": true,
+        "capIpcOk": true,
+        "capForgeDenied": true,
+        "memQuotaEnforced": true,
+        "crossDomainFreeDenied": true,
+        "sqovBlindComputeOk": true,
+        "immuneBoundsGuardOk": true,
+        "capDenialsRecorded": 2,
+        "immuneBoundsBlocks": 1,
+        "sqovVerifications": 1,
+        "avgIpcSchedNs": 105.4,
+        "totalTestMs": 1.24
+      }
     }
   },
   "ecosystemAndSecurityAudit": {
     "siraosQa": {
       "ok": true,
-      "passed": 31,
-      "total": 31,
+      "passed": 34,
+      "total": 34,
       "score": 100,
       "benchmarkRatingOutOf10": 9.99
     },
@@ -117,10 +171,10 @@
       "ok": true,
       "signatureValid": true,
       "algorithm": "Ed25519+SHA256",
-      "webBuildId": "IAYLXw2K9NU2zrmbflv4m",
-      "sealedAt": "2026-12-11T23:42:45Z",
-      "verifiedCount": 131,
-      "totalCount": 131,
+      "webBuildId": "jiHEzsIG3FOG3fu52Riyd",
+      "sealedAt": "2026-12-12T00:14:56Z",
+      "verifiedCount": 138,
+      "totalCount": 138,
       "tampered": [],
       "missing": []
     },
@@ -206,13 +260,13 @@
         "pe32PlusWin64": true,
         "androidApkManifest": true
       },
-      "checkedAt": "2026-12-11T23:42:52Z"
+      "checkedAt": "2026-12-12T00:15:16Z"
     },
     "neuraldOnnx": {
       "health": {
         "ok": true,
         "engine": "siraos-neurald",
-        "version": "9.9.2",
+        "version": "10.0.0",
         "onnxActive": true,
         "onnxRuntimeVersion": "1.23",
         "localLlmActive": true,
@@ -222,17 +276,17 @@
           "ok": true,
           "indexedFiles": 29,
           "scannedThisPass": 29,
-          "elapsedMs": 67.52,
+          "elapsedMs": 31.88,
           "dbPath": "/var/lib/siraos/neural/semantic_index.sqlite",
-          "lastIndexedAt": "2026-12-11T23:39:38.663671+00:00"
+          "lastIndexedAt": "2026-12-12T00:13:16.139772+00:00"
         },
         "metrics": {
           "kernel": "7.0.0-44-generic",
           "arch": "aarch64",
           "cores": 8,
-          "cpuLoadPct": 29.5,
+          "cpuLoadPct": 34.7,
           "ramTotalGb": 11.64,
-          "ramAvailGb": 6.12,
+          "ramAvailGb": 7.55,
           "maxMapCount": 2147483642,
           "swappiness": 12,
           "tcpCongestion": "bbr",
@@ -243,7 +297,7 @@
           "onnxProviders": [
             "CPUExecutionProvider"
           ],
-          "onnxInferenceUs": 110.12,
+          "onnxInferenceUs": 1332.09,
           "localLlmActive": true,
           "localLlmEngine": "llama.cpp-native-cpp20",
           "semanticIndexedFiles": 29,
@@ -255,34 +309,34 @@
       "benchmark": {
         "ok": true,
         "engine": "siraos-neurald",
-        "version": "9.9.2",
+        "version": "10.0.0",
         "onnxActive": true,
         "onnxRuntimeVersion": "1.23",
         "providers": [
           "CPUExecutionProvider"
         ],
         "iterations": 500,
-        "avgInferenceUs": 6.4,
-        "inferencesPerSec": 156218.1,
-        "embedding384AvgMs": 0.161,
+        "avgInferenceUs": 4.5,
+        "inferencesPerSec": 222299.0,
+        "embedding384AvgMs": 0.128,
         "semanticIndexStats": {
           "ok": true,
           "indexedFiles": 29,
           "scannedThisPass": 29,
-          "elapsedMs": 67.52,
+          "elapsedMs": 31.88,
           "dbPath": "/var/lib/siraos/neural/semantic_index.sqlite",
-          "lastIndexedAt": "2026-12-11T23:39:38.663671+00:00"
+          "lastIndexedAt": "2026-12-12T00:13:16.139772+00:00"
         },
         "localGgufModels": 1,
         "localTransformerLlm": {
           "online": true,
           "engine": "llama.cpp-native-cpp20",
           "model": "sira-slm-local",
-          "tokensPerSec": 61.98,
-          "promptTokensPerSec": 3.48,
-          "completionTokens": 26,
-          "elapsedMs": 720.44,
-          "sampleOutput": "Local on-device inference is faster and more private because it runs directly on the device, reducing latency and enabling real-time processing."
+          "tokensPerSec": 55.63,
+          "promptTokensPerSec": 166.93,
+          "completionTokens": 27,
+          "elapsedMs": 685.42,
+          "sampleOutput": "Local on-device inference is faster and more private because it operates in the same environment as the data, reducing latency and improving performance."
         }
       },
       "livingAgentToolCall": {
@@ -290,8 +344,8 @@
         "mode": "local-native-slm-with-os-tools",
         "engine": "llama.cpp-native-cpp20",
         "model": "sira-slm-local",
-        "tokensPerSec": 69.62,
-        "elapsedMs": 1101.35,
+        "tokensPerSec": 50.22,
+        "elapsedMs": 4456.77,
         "toolsExecuted": [
           "search_files",
           "inspect_system_health",
@@ -334,9 +388,9 @@
               "kernel": "7.0.0-44-generic",
               "arch": "aarch64",
               "cores": 8,
-              "cpuLoadPct": 29.5,
+              "cpuLoadPct": 34.7,
               "ramTotalGb": 11.64,
-              "ramAvailGb": 6.07,
+              "ramAvailGb": 7.55,
               "maxMapCount": 2147483642,
               "swappiness": 12,
               "tcpCongestion": "bbr",
@@ -347,7 +401,7 @@
               "onnxProviders": [
                 "CPUExecutionProvider"
               ],
-              "onnxInferenceUs": 101.16,
+              "onnxInferenceUs": 78.29,
               "localLlmActive": true,
               "localLlmEngine": "llama.cpp-native-cpp20",
               "semanticIndexedFiles": 29,
@@ -359,24 +413,24 @@
               "ok": true,
               "psiSomeAvg10": 0.0,
               "psiFullAvg10": 0.0,
-              "memAvailablePct": 51,
-              "memAvailableMb": 6125,
+              "memAvailablePct": 64,
+              "memAvailableMb": 7720,
               "memTotalMb": 11920,
               "orphansReaped": 0,
               "psiTrimsTriggered": 0,
               "qosIsolated": true,
-              "updatedAt": "2026-12-11T23:42:52Z"
+              "updatedAt": "2026-12-12T00:15:16Z"
             }
           },
           {
             "tool": "list_btrfs_snapshots",
             "ok": true,
-            "count": 20,
+            "count": 23,
             "snapshots": [
-              "ID 256 gen 45012 top level 5 path @home",
-              "ID 257 gen 44873 top level 5 path @snapshots",
-              "ID 258 gen 45012 top level 5 path @var_log",
-              "ID 270 gen 45012 top level 5 path @",
+              "ID 256 gen 45077 top level 5 path @home",
+              "ID 257 gen 45064 top level 5 path @snapshots",
+              "ID 258 gen 45077 top level 5 path @var_log",
+              "ID 270 gen 45077 top level 5 path @",
               "ID 767 gen 25723 top level 257 path @snapshots/@siraos_post_r282_clean",
               "ID 768 gen 25961 top level 257 path @snapshots/@siraos_post_r284_tahoe26_singleline_dew_vapor",
               "ID 769 gen 26003 top level 257 path @snapshots/@siraos_post_r288_tahoe26_white_smoke",
@@ -388,7 +442,7 @@
             ]
           }
         ],
-        "answer": "The system has 6.07 GB of free memory, 11.64 GB of available memory, and 20 Btrfs atomic subvolumes and snapshots available."
+        "answer": "The system has 7.55 GB free of 11.64 GB, with 23 Btrfs atomic subvolumes available, including @, @home, and @snapshots. The kernel version is Linux 7.0.0-44-generic (aarch64, 8 cores, TCP bbr). The ONNX Runtime is active."
       },
       "sqovBlindCompute": {
         "ok": true,
@@ -398,29 +452,130 @@
         "partyCommitments": [
           {
             "party": "node-1",
-            "commitmentHex": "0x2522960064dd033f030f5e79...",
+            "commitmentHex": "0x2d2569dde4a341af198e7609...",
             "rawDataRevealed": false
           },
           {
             "party": "node-2",
-            "commitmentHex": "0x24ee5710664e666e07a3e3b3...",
+            "commitmentHex": "0x4f5b90eeb2adddcd2665c61c...",
             "rawDataRevealed": false
           },
           {
             "party": "node-3",
-            "commitmentHex": "0xccc2f2bbc5de0bc5a8d985eb...",
+            "commitmentHex": "0x46236987ed47a0e851ffbdf0...",
             "rawDataRevealed": false
           }
         ],
-        "aggregateCommitmentHex": "0x1e3aabce46063c78887ffcf45d285300...",
+        "aggregateCommitmentHex": "0x5ff686a4d7bace679540cd18277779af...",
         "homomorphicSumVerified": true,
         "zeroRawInputsDecrypted": true,
-        "elapsedMs": 0.484
+        "elapsedMs": 0.83
       },
       "livingDigitalTwin": {
         "ok": true,
         "entityCount": 4,
         "causalEdgeCount": 3
+      }
+    },
+    "tenXNativeDaemons": {
+      "capabilityBroker": {
+        "ok": true,
+        "transport": "unix-socket",
+        "socketPath": "/run/siraos/capability-broker.sock",
+        "scopedLedgerReadOk": true,
+        "scopedTradeReadOk": true,
+        "outOfScopeDenied": true,
+        "forgedTokenDenied": true,
+        "revokedTokenDenied": true,
+        "elapsedMs": 39.99
+      },
+      "immuneKernel": {
+        "ok": true,
+        "engine": "siraos-immune-daemon-10.0",
+        "targetComponent": "siraos-ipc-ring",
+        "anomalyKind": "simulated-oob-write-overflow",
+        "compiler": "/bin/cc",
+        "formalVerification": {
+          "formalInvariantsPassed": true,
+          "validAllow": true,
+          "oobRejected": true,
+          "wrapRejected": true,
+          "zeroRejected": true
+        },
+        "patchSha256": "c2746308e4a3c88d6043d9678f234d04c8c41224e3741e17cf0091c110183492",
+        "ed25519SignatureVerified": true,
+        "btrfsAtomicSubvolumesReady": 23,
+        "hotSwapReadyWithoutReboot": true,
+        "elapsedMs": 55.67
+      },
+      "orbitDtnMesh": {
+        "ok": true,
+        "protocol": "RFC-9171-BPv7",
+        "bundleCreated": {
+          "ok": true,
+          "protocol": "RFC-9171-BPv7",
+          "bundleId": "bpv7-3169a65868c6083a",
+          "sourceEid": "dtn://siraos-sovereign-node/orbit",
+          "destEid": "dtn://abuja-clinic-01/records",
+          "bearer": "lora-subghz",
+          "payloadSha256": "7717960f9bf3ba32dcae3d2f3c51048950b59f9e216112dec8f5e166f116f4a2",
+          "ed25519Verified": true,
+          "custodyStatus": "CUSTODY_STORED"
+        },
+        "burstRelay": {
+          "ok": true,
+          "contactBearer": "leo-satellite-burst",
+          "relayedCount": 1,
+          "relayed": [
+            {
+              "bundleId": "bpv7-3169a65868c6083a",
+              "destEid": "dtn://abuja-clinic-01/records",
+              "verified": true,
+              "bearer": "leo-satellite-burst"
+            }
+          ]
+        },
+        "totalBundlesInCustodyDb": 4,
+        "elapsedMs": 22.71
+      },
+      "evolutionEngine": {
+        "ok": true,
+        "engine": "siraos-evolution-engine-10.0",
+        "generation": 4,
+        "sandboxSimulationVerified": true,
+        "approvalPolicy": "HUMAN_APPROVAL_REQUIRED_FOR_KERNEL_OR_ARCHITECTURE_DEPLOY",
+        "liveTelemetrySnapshot": {
+          "wmAvgFrameMs": 0.28,
+          "memPsiFullAvg10": 0.0,
+          "memAvailablePct": 64.0,
+          "cefRssMb": 738.3,
+          "governorProfile": "balanced"
+        },
+        "proposals": [
+          {
+            "subsystem": "SiraHyperCore CEF Governance",
+            "change": "Maintain optimal RAM-tier hibernation (live RSS 738.3 MB within sovereign envelope)",
+            "sandboxInvariant": "RSS < 900 MB \u00b7 0% compositor stall",
+            "sandboxPassed": true,
+            "projectedGainPct": 4.2
+          },
+          {
+            "subsystem": "EEVDF / SiraCore Co-Scheduler",
+            "change": "Preserve 0.5 ms RT_UI quantum with dynamic affinity pinning for siraos-wm & audio DSP",
+            "sandboxInvariant": "WM frame 0.28 ms <= 8.0 ms \u00b7 PSI 0.00% < 10%",
+            "sandboxPassed": true,
+            "projectedGainPct": 6.8
+          },
+          {
+            "subsystem": "SQLite WAL & Semantic Memory Fabric",
+            "change": "Enable incremental 384-dim delta indexing on file write events to eliminate periodic scans",
+            "sandboxInvariant": "WAL write latency < 10 ms \u00b7 zero read lock contention",
+            "sandboxPassed": true,
+            "projectedGainPct": 11.4
+          }
+        ],
+        "projectedEfficiencyGainPct": 7.5,
+        "elapsedMs": 15.52
       }
     },
     "signedPublicIso": {
@@ -433,7 +588,7 @@
   },
   "sbom": {
     "path": "/media/psf/Home/.gemini/antigravity/brain/c2bfec4f-22c0-4c52-a45b-2ad45532638a/scratch/audit-9.9.1/SBOM_siraOS_9.9.1_LTS.spdx.json",
-    "trackedPackages": 228,
+    "trackedPackages": 235,
     "totalOsBasePackages": 2460
   }
 }

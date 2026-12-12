@@ -181,6 +181,31 @@ def collect_boot_and_memory() -> dict[str, Any]:
     }
 
 
+def collect_hardware_capabilities() -> dict[str, Any]:
+    """Bare-metal x86_64 / ARM64 hardware verification probe: Wi-Fi 7/nl80211, Vulkan GPU, ACPI suspend & CEF/Bio Governor."""
+    acpi_states = Path("/sys/power/state").read_text(encoding="utf-8").strip() if Path("/sys/power/state").exists() else "unavailable"
+    mem_sleep = Path("/sys/power/mem_sleep").read_text(encoding="utf-8").strip() if Path("/sys/power/mem_sleep").exists() else "unavailable"
+    rc_iw, iw_out, _ = sh(["iw", "dev"], timeout=4)
+    wifi_ifaces = [l.strip() for l in iw_out.splitlines() if "Interface" in l] if rc_iw == 0 else []
+    rc_vk, vk_out, _ = sh(["vulkaninfo", "--summary"], timeout=6)
+    vk_devices = [l.strip() for l in vk_out.splitlines() if "deviceName" in l or "apiVersion" in l][:4] if rc_vk == 0 else []
+    gov = {}
+    if Path("/run/siraos/ai_governor.json").exists():
+        try:
+            gov = json.loads(Path("/run/siraos/ai_governor.json").read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {
+        "arch": platform.machine(),
+        "acpiPowerStates": acpi_states,
+        "acpiMemSleepModes": mem_sleep,
+        "wifiInterfaces": wifi_ifaces,
+        "vulkanSummary": vk_devices,
+        "cefRamTierGovernance": gov.get("cefRamTierGovernance", {}),
+        "bioCognitiveGovernor": gov.get("bioCognitiveGovernor", {}),
+    }
+
+
 def verify_dual_engine_and_hybrid_kernel() -> dict[str, Any]:
     # 1. Clean-room SiraEngine 1.0 check
     rc1, se_out, _ = sh(["/usr/bin/siraos-siraengine", "--self-test", "--no-render"], timeout=8)
@@ -273,6 +298,14 @@ def verify_ecosystem_and_security() -> dict[str, Any]:
         sqov_probe = {"ok": False, "error": str(e)}
 
     twin_probe = http_json("http://127.0.0.1:11434/api/digital-twin", timeout=10.0)
+    rc_brk, brk_out, _ = sh(["/usr/local/sbin/siraos-capability-broker", "--self-test"], timeout=8)
+    brk_json = json.loads(brk_out) if rc_brk == 0 and brk_out.startswith("{") else {"ok": False}
+    rc_imm, imm_out, _ = sh(["/usr/local/sbin/siraos-immune-daemon", "--self-test"], timeout=15)
+    imm_json = json.loads(imm_out) if rc_imm == 0 and imm_out.startswith("{") else {"ok": False}
+    rc_orb, orb_out, _ = sh(["/usr/local/sbin/siraos-orbit-dtn", "--self-test"], timeout=10)
+    orb_json = json.loads(orb_out) if rc_orb == 0 and orb_out.startswith("{") else {"ok": False}
+    rc_evo, evo_out, _ = sh(["/usr/local/sbin/siraos-evolution-engine", "--self-test"], timeout=10)
+    evo_json = json.loads(evo_out) if rc_evo == 0 and evo_out.startswith("{") else {"ok": False}
 
     # Find newest ISO
     iso_dir = Path("/var/lib/siraos/iso")
@@ -311,6 +344,12 @@ def verify_ecosystem_and_security() -> dict[str, Any]:
                 "causalEdgeCount": twin_probe.get("causalEdgeCount"),
             },
         },
+        "tenXNativeDaemons": {
+            "capabilityBroker": brk_json,
+            "immuneKernel": imm_json,
+            "orbitDtnMesh": orb_json,
+            "evolutionEngine": evo_json,
+        },
         "signedPublicIso": iso_info,
     }
 
@@ -328,6 +367,12 @@ def generate_spdx_sbom(out_path: Path) -> dict[str, Any]:
         "/usr/bin/siraos-llm-server",
         "/usr/bin/siraos-llm-cli",
         "/usr/local/sbin/siraos-neurald",
+        "/usr/local/sbin/siraos_living_10x.py",
+        "/usr/local/sbin/siraos-capability-broker",
+        "/usr/local/sbin/siraos-immune-daemon",
+        "/usr/local/sbin/siraos-orbit-dtn",
+        "/usr/local/sbin/siraos-evolution-engine",
+        "/usr/local/sbin/siraos-ai-governor",
         "/usr/local/sbin/siraos-oom-guard",
         "/usr/local/sbin/siraos-os-migrate",
         "/usr/local/sbin/siraos-public-edition-build",
@@ -417,6 +462,7 @@ def main() -> None:
             "opensslCrypto": bench_openssl(),
             "sqliteWalStorage": bench_sqlite_wal(),
             "bootAndMemory": collect_boot_and_memory(),
+            "hardwareCapabilities": collect_hardware_capabilities(),
         },
         "architectureVerification": verify_dual_engine_and_hybrid_kernel(),
         "ecosystemAndSecurityAudit": verify_ecosystem_and_security(),
@@ -439,6 +485,8 @@ def main() -> None:
     jit = arch.get("jitIntentUiEngine") or {}
     sqov = eco["neuraldOnnx"].get("sqovBlindCompute") or {}
     twin = eco["neuraldOnnx"].get("livingDigitalTwin") or {}
+    tenx = eco.get("tenXNativeDaemons") or {}
+    hw = report["standardBenchmarks"].get("hardwareCapabilities") or {}
     cef_rss = bm["coreDesktopProcessRssMb"].get("siraos-hypereng", 0.0)
 
     md = f"""# siraOS 9.9.2 LTS — Reproducible Benchmark & Cryptographic Audit Report
@@ -466,6 +514,11 @@ def main() -> None:
 | **JIT Intent-Synthesized UI Engine** | **{jit.get('compileAndValidateMs', 0)} ms** compile · **{jit.get('privateRssMb', 0)} MB** private RSS (0% WebKit/Electron) | `/usr/bin/siraos-jit-host --self-test` (`libSiraIntentSchema` C++20/GTK4) |
 | **SQOV-Compute Homomorphic ZKP** | **{sqov.get('elapsedMs', 0)} ms** (`homomorphicSumVerified={sqov.get('homomorphicSumVerified')}`) | Pedersen commitments over `GF(2^255 - 19)` (`SiraNeurald` `/api/sqov-blind-compute`) |
 | **Living Digital Twin Causal Graph** | **{twin.get('entityCount', 0)} entities · {twin.get('causalEdgeCount', 0)} causal edges** (`ok={twin.get('ok')}`) | SQLite3 WAL Civilizational Graph (`SiraNeurald` `/api/digital-twin`) |
+| **Capability Broker Unix RPC** | **ok=`{tenx.get('capabilityBroker',{}).get('ok')}`** (forged/out-of-scope/revoked denied in `{tenx.get('capabilityBroker',{}).get('elapsedMs',0)} ms`) | `/usr/local/sbin/siraos-capability-broker --self-test` |
+| **Autonomous Immune Kernel Patch** | **ok=`{tenx.get('immuneKernel',{}).get('ok')}`** (C17 bounds guard + Ed25519 verified in `{tenx.get('immuneKernel',{}).get('elapsedMs',0)} ms`) | `/usr/local/sbin/siraos-immune-daemon --self-test` |
+| **SiraOrbit RFC 9171 DTN Mesh** | **ok=`{tenx.get('orbitDtnMesh',{}).get('ok')}`** (BPv7 Ed25519 custody relay in `{tenx.get('orbitDtnMesh',{}).get('elapsedMs',0)} ms`) | `/usr/local/sbin/siraos-orbit-dtn --self-test` |
+| **Autonomous Evolution Engine** | **Gen #{tenx.get('evolutionEngine',{}).get('generation',0)}** · sandboxVerified=`{tenx.get('evolutionEngine',{}).get('sandboxSimulationVerified')}` (+`{tenx.get('evolutionEngine',{}).get('projectedEfficiencyGainPct',0)}%`) | `/usr/local/sbin/siraos-evolution-engine --self-test` |
+| **Hardware ACPI / Bio-Cognitive / CEF Tier** | ACPI=`{hw.get('acpiPowerStates','?')}` · Tier=`{hw.get('cefRamTierGovernance',{}).get('activeTier','?')}` · Bio=`{hw.get('bioCognitiveGovernor',{}).get('adaptiveState','?')}` | `siraos-ai-governor` v10.0 + `/sys/power/state` |
 | **Local 384-Dim Semantic Embedding** | **{nb.get('embedding384AvgMs', 0)} ms/doc** | `SiraNeurald` offline local RAG |
 | **Cold Boot Time (`systemd-analyze`)** | `{' | '.join(l.strip() for l in str(bm['systemdAnalyze']).splitlines() if l.strip())}` | `systemd-analyze` |
 | **Core WM + Shell RSS Footprint** | **`{bm['coreCompositorAndShellRssMb']} MB`** (`siraos-wm` + `siraos-shell`, PSI full `{bm['memPsiFullAvg10']}%`) | Linux `/proc` RSS |
