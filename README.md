@@ -20,8 +20,9 @@
 
 ## Official Video Showcase — Sir A Studio (siraOS)
 - **Official YouTube Channel:** [https://www.youtube.com/@siraOS_official](https://www.youtube.com/@siraOS_official)
-- **siraOS 10.0.0 LTS Full 1080p 60 fps Live Desktop & App Showcase:** [https://youtu.be/p9jK8Y8nGKU](https://youtu.be/p9jK8Y8nGKU)
-- **60 fps Vertical Quick-Look (YouTube Shorts):** [https://youtube.com/shorts/1o87QdY1Fn4](https://youtube.com/shorts/1o87QdY1Fn4)
+- **siraOS 10.0.0 LTS Full 4K UHD 60 fps Retina Live Desktop & App Showcase:** [https://youtu.be/d1kIfgESVk4](https://youtu.be/d1kIfgESVk4)
+- **4K 60 fps Vertical Quick-Look (YouTube Shorts):** [https://youtube.com/shorts/sHL8zAm5tLU](https://youtube.com/shorts/sHL8zAm5tLU)
+- **60 fps Launch Quick-Look (YouTube Shorts):** [https://youtube.com/shorts/1o87QdY1Fn4](https://youtube.com/shorts/1o87QdY1Fn4)
 - **Official Founder Profile (Nosakhare Alex Usiomoifo · Sir A):** [https://discointrade.github.io/siraOS/founder/](https://discointrade.github.io/siraOS/founder/) · Contact: `nosausiomoifo@gmail.com`
 
 ## Live Authoritative Links & AI-Readable Data Endpoints
