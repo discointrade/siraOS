@@ -18,50 +18,54 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="../">
-        <span class="brand-mark">S</span>
+        <img class="brand-logo" src="../media/brand/sira-os-logo.svg" alt="siraOS Official Logo" width="34" height="34">
         <span>siraOS</span>
         <span class="brand-sub">10.0.0 LTS</span>
       </a>
       <nav class="nav-links" id="mainNav" aria-label="Main navigation">
-        <a href="../">Overview</a>
-        <a href="../pricing/" class="active">Store &amp; Products</a>
-        <a href="../siraos/">Architecture &amp; Specs</a>
-        <a href="../partners/">Partners &amp; Shareholders</a>
-        <a href="../deck/">Investor Deck</a>
-        <a href="../founder/">Founder (Sir A)</a>
+        <a href="../">siraOS</a>
+        <a href="../pricing/" class="active">Store</a>
+        <a href="../siraos/">Specs</a>
+        <a href="../partners/">Partners</a>
+        <a href="../deck/">Investors</a>
+        <a href="../founder/">Founder</a>
       </nav>
       <div class="header-actions">
+        <span class="geo-chip" data-geo-pill title="Auto-detected visitor region">🇺🇸 US</span>
         <select class="curr-select" aria-label="Display currency">
           <option value="USD">$ USD</option>
-          <option value="NGN">₦ NGN</option>
           <option value="EUR">€ EUR</option>
           <option value="GBP">£ GBP</option>
           <option value="CAD">CA$ CAD</option>
           <option value="AED">AED</option>
+          <option value="NGN">₦ NGN</option>
         </select>
-        <button type="button" class="cart-trigger" data-open-cart>
-          <span>🛒 Cart</span>
+        <button type="button" class="cart-trigger" data-open-cart aria-label="Open order cart">
+          <span>🛒</span>
           <span class="cart-badge" data-cart-count>0</span>
         </button>
-        <a class="btn btn-shimmer btn-sm" href="../checkout/">Live Checkout</a>
+        <a class="btn btn-primary btn-sm" href="../checkout/">Checkout</a>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero" style="padding-bottom:32px;">
+    <section class="hero-stage" style="padding:48px 0 42px;">
       <div class="wrap" style="text-align:center;">
-        <div class="eyebrow"><span class="eyebrow-dot"></span><span>Direct Online Checkout · Square Live · PayPal Live · Web3 Crypto</span></div>
+        <div class="eyebrow">
+          <img src="../media/brand/sira-os-logo.svg" alt="siraOS" width="18" height="18" style="border-radius:4px;">
+          <span>Official siraOS Store · Live PayPal, Credit/Debit Card, Square &amp; Crypto Checkout</span>
+        </div>
         <h1 style="max-width:900px; margin:0 auto 14px;">Order <span class="grad-text">siraOS, Sovereign Hardware &amp; Apps</span> Directly Online.</h1>
         <p class="hero-lead" style="margin:0 auto 24px; max-width:740px;">
-          Every product is buyable immediately online through our live PCI-DSS Level 1 encrypted payment gateway — no waiting for manual invoices or payment links. Add multiple items to your cart or check out in one click.
+          Every edition, hardware workstation, and software license is buyable immediately online through our live U.S. &amp; global PCI-DSS Level 1 checkout — with PayPal Smart Buttons, Visa/Mastercard/Amex, Apple Pay, Google Pay, and Web3 settlement.
         </p>
         <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
           <a class="btn btn-primary" href="#os-plans">siraOS Editions</a>
           <a class="btn btn-outline" href="#hardware">Sovereign Hardware</a>
           <a class="btn btn-outline" href="#apps">Sir A Software Suite</a>
-          <a class="btn btn-soft" href="../partners/">Partner / Shareholder Portal →</a>
+          <a class="btn btn-soft" href="../">← Return to siraOS Main Website</a>
         </div>
       </div>
     </section>
@@ -161,8 +165,26 @@
       <div class="wrap">
         <div class="sec-head">
           <h2>Sir A Sovereign AI Workstations</h2>
-          <p>Pre-installed, Secure Boot sealed, offline AI calibrated &amp; ready to ship worldwide.</p>
+          <p>Pre-installed, Secure Boot sealed, offline AI calibrated &amp; shipped across the United States and worldwide.</p>
         </div>
+
+        <div class="hw-spotlight" data-reveal="scale" style="margin-bottom:32px;">
+          <div class="hw-spotlight-img">
+            <img src="../images/lifestyle/hardware-studio.jpg" alt="SiraBook Pro 14 laptop and SiraBox Sovereign Mini-PC running siraOS 10.0.0 LTS" loading="lazy">
+          </div>
+          <div style="padding:10px 6px;">
+            <span class="p-badge">Sovereign Hardware Series</span>
+            <h3 style="font-size:clamp(1.45rem,2.4vw,2rem); margin-bottom:10px;">Zero-Bloat Hardware Engineered for Offline AI.</h3>
+            <p style="color:var(--muted); margin:0 0 18px; font-size:0.95rem;">
+              Every SiraBox Mini-PC, SiraBook Pro 14", and SiraStation 32 GB workstation leaves our QA bench with siraOS 10.0.0 LTS Pro pre-sealed via UEFI Secure Boot, TPM 2.0 + LUKS2 encryption, and calibrated <code>llama.cpp</code> local models ready out of the box.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="SiraCommerce.buyNow('sirabook-pro-14')">Order SiraBook Pro 14"</button>
+              <button class="btn btn-outline" onclick="SiraCommerce.buyNow('sirabox-mini-pc')">Order SiraBox Mini-PC</button>
+            </div>
+          </div>
+        </div>
+
         <div class="grid-3">
           <article class="p-card" data-reveal="up">
             <span class="p-badge green">Compact Desktop</span>
@@ -171,8 +193,8 @@
             <div class="p-price-row"><span class="p-price" data-price-usd="499">$499</span><span class="p-unit">includes siraOS Pro</span></div>
             <ul class="p-list">
               <li>Offline <code>llama.cpp</code> AI &amp; CodePilot calibrated</li>
-              <li>Ideal for inverter/solar &amp; office deployments</li>
-              <li>1-year NT Network Solutions warranty</li>
+              <li>Ultra-quiet 15W design for home, studio &amp; edge offices</li>
+              <li>1-year Sir A Studios / NT Network Solutions warranty</li>
             </ul>
             <div class="p-actions">
               <button class="btn btn-primary" onclick="SiraCommerce.buyNow('sirabox-mini-pc')">Buy Online</button>
