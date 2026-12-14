@@ -19,7 +19,7 @@
 
   function getSiteRoot() {
     const p = location.pathname.replace(/^\/siraOS/i, '') || '/';
-    if (/^\/(pricing|partners|deck|checkout|founder|siraos|os|nosakhare-alex-usiomoifo)(\/|$)/i.test(p)) {
+    if (/^\/(apps|pricing|partners|deck|checkout|founder|siraos|os|directory|ecosystem|nosakhare-alex-usiomoifo)(\/|$)/i.test(p)) {
       return '../';
     }
     return './';
