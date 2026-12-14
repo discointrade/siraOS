@@ -20,6 +20,7 @@
 
 ## Official Video Showcase — Sir A Studio (siraOS)
 - **Commercial Pricing, siraOS Pro, Sovereign Hardware & Enterprise/OEM Pilots:** [https://discointrade.github.io/siraOS/pricing/](https://discointrade.github.io/siraOS/pricing/)
+- **Partner, Hardware OEM, Institutional & Equity Shareholder Portal:** [https://discointrade.github.io/siraOS/partners/](https://discointrade.github.io/siraOS/partners/)
 - **Pre-Seed 12-Slide Investor Pitch Deck (Web + PDF):** [https://discointrade.github.io/siraOS/deck/](https://discointrade.github.io/siraOS/deck/)
 - **Official YouTube Channel:** [https://www.youtube.com/@siraOS_official](https://www.youtube.com/@siraOS_official)
 - **siraOS 10.0.0 LTS Full 4K UHD 60 fps Retina Live Desktop & App Showcase:** [https://youtu.be/d1kIfgESVk4](https://youtu.be/d1kIfgESVk4)
