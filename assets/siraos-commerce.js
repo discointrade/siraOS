@@ -834,31 +834,88 @@
     const header = document.querySelector('.site-header');
     const progBar = document.getElementById('siraScrollProgress');
     const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+    const expandEls = Array.from(document.querySelectorAll('[data-scroll-expand]'));
+    const stackCards = Array.from(document.querySelectorAll('[data-paypal-stack] .stack-card'));
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function runScrollChoreography() {
+      const y = window.scrollY || 0;
+      const vh = window.innerHeight || 900;
+      const vw = window.innerWidth || 1280;
+      const max = Math.max(1, document.documentElement.scrollHeight - vh);
+      if (progBar) progBar.style.transform = `scaleX(${Math.min(1, y / max)})`;
+      if (header) header.classList.toggle('scrolled', y > 20);
+      if (reducedMotion) return;
+
+      // 1. GPU Parallax Elements
+      for (let i = 0; i < parallaxEls.length; i++) {
+        const el = parallaxEls[i];
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < -100 || rect.top > vh + 100) continue;
+        const speed = Number(el.getAttribute('data-parallax')) || 16;
+        const progress = ((rect.top + rect.height * 0.5) / vh) - 0.5;
+        const shift = Math.max(-speed, Math.min(speed, progress * speed * -1.4));
+        el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`;
+      }
+
+      // 2. PayPal.com Signature Center-to-Full-Width Scroll-Expanding Pictures
+      for (let i = 0; i < expandEls.length; i++) {
+        const el = expandEls[i];
+        const rect = el.getBoundingClientRect();
+        if (vw <= 768) {
+          el.style.setProperty('--expand-inset', '0');
+          el.style.setProperty('--expand-scale', '1');
+          el.style.setProperty('--expand-caption', '1');
+          continue;
+        }
+        const raw = (vh * 0.90 - rect.top) / (vh * 0.72);
+        const p = Math.max(0, Math.min(1, raw));
+        const eased = 1 - Math.pow(1 - p, 2.15);
+        const inset = (1 - eased) * 14.5;
+        const scale = 1.13 - eased * 0.13;
+        const cap = Math.max(0, Math.min(1, (eased - 0.25) / 0.75));
+        el.style.setProperty('--expand-inset', inset.toFixed(3));
+        el.style.setProperty('--expand-scale', scale.toFixed(4));
+        el.style.setProperty('--expand-caption', cap.toFixed(3));
+      }
+
+      // 3. PayPal.com Sharp-Edge Uniform-Size Sticky Zoom-Stacking Cards
+      if (stackCards.length && vw > 860) {
+        for (let i = 0; i < stackCards.length; i++) {
+          const card = stackCards[i];
+          const rect = card.getBoundingClientRect();
+          const enter = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.85)));
+          const imgZoom = 1.12 - enter * 0.12;
+          card.style.setProperty('--stack-img-zoom', imgZoom.toFixed(4));
+
+          const nextCard = stackCards[i + 1];
+          if (nextCard) {
+            const nRect = nextCard.getBoundingClientRect();
+            const overlap = Math.max(0, Math.min(1, (rect.bottom - nRect.top) / Math.max(1, rect.height)));
+            const scale = 1 - overlap * 0.085;
+            const bright = 1 - overlap * 0.38;
+            card.style.setProperty('--stack-scale', scale.toFixed(4));
+            card.style.setProperty('--stack-bright', bright.toFixed(3));
+          } else {
+            card.style.setProperty('--stack-scale', '1');
+            card.style.setProperty('--stack-bright', '1');
+          }
+        }
+      }
+    }
+
     let scrollTick = false;
-    window.addEventListener('scroll', () => {
+    function scheduleScrollUpdate() {
       if (scrollTick) return;
       scrollTick = true;
       requestAnimationFrame(() => {
-        const y = window.scrollY || 0;
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        if (progBar) progBar.style.transform = `scaleX(${Math.min(1, y / max)})`;
-        if (header) header.classList.toggle('scrolled', y > 20);
-        if (!reducedMotion && parallaxEls.length) {
-          const vh = window.innerHeight || 900;
-          for (let i = 0; i < parallaxEls.length; i++) {
-            const el = parallaxEls[i];
-            const rect = el.getBoundingClientRect();
-            if (rect.bottom < -80 || rect.top > vh + 80) continue;
-            const speed = Number(el.getAttribute('data-parallax')) || 16;
-            const progress = ((rect.top + rect.height * 0.5) / vh) - 0.5;
-            const shift = Math.max(-speed, Math.min(speed, progress * speed * -1.4));
-            el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`;
-          }
-        }
+        runScrollChoreography();
         scrollTick = false;
       });
-    }, { passive: true });
+    }
+    window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+    window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
+    runScrollChoreography();
 
     document.querySelectorAll('.curr-select').forEach(sel => {
       sel.value = currency;

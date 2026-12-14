@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>Secure App Checkout — Sir A Studios Unified Billing</title>
+  <script src="https://js.stripe.com/v3/"></script>
+  <style>
+    :root {
+      --bg: #07080d;
+      --card: #11131b;
+      --card2: #171a26;
+      --border: rgba(255,255,255,0.12);
+      --gold: #f59e0b;
+      --gold2: #fbbf24;
+      --emerald: #10b981;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --danger: #f43f5e;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100dvh;
+      background: radial-gradient(circle at 50% 0%, #24180d 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Roboto", sans-serif;
+    }
+    .wrap { max-width: 480px; margin: 0 auto; padding: 14px 14px 36px; display: flex; flex-direction: column; gap: 12px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .back-btn {
+      padding: 8px 12px; border-radius: 11px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06); color: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .secure-pill {
+      font-size: 10.5px; font-weight: 800; color: #6ee7b7;
+      background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.34);
+      padding: 5px 10px; border-radius: 999px;
+    }
+    .hero { text-align: center; padding: 4px 0; }
+    .app-icon {
+      width: 52px; height: 52px; margin: 0 auto 8px; border-radius: 16px;
+      background: linear-gradient(135deg, #fbbf24, #f97316 58%, #e11d48);
+      color: #09090b; font-size: 26px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 28px rgba(245,158,11,0.32);
+    }
+    .hero h1 { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+    .hero p { margin: 4px 0 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 15px; display: flex; flex-direction: column; gap: 11px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.55);
+    }
+    .sec-title { font-size: 13px; font-weight: 900; color: #fff; margin: 0; }
+    .sec-sub { font-size: 11px; color: var(--muted); margin: 2px 0 0; }
+    .plans { display: flex; flex-direction: column; gap: 8px; }
+    .plan {
+      width: 100%; text-align: left; cursor: pointer; color: inherit;
+      background: rgba(255,255,255,0.03); border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 11px 12px; display: flex; align-items: center; gap: 10px;
+      transition: border-color .15s, background .15s;
+    }
+    .plan.selected { border-color: var(--gold); background: rgba(245,158,11,0.14); }
+    .plan-radio {
+      width: 18px; height: 18px; border-radius: 999px; flex-shrink: 0;
+      border: 2px solid rgba(255,255,255,0.28); display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 900; color: #09090b;
+    }
+    .plan.selected .plan-radio { border-color: var(--gold2); background: var(--gold2); }
+    .plan-info { flex: 1; min-width: 0; }
+    .plan-name { font-size: 13px; font-weight: 900; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .plan-badge { font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 999px; background: var(--gold); color: #09090b; }
+    .plan-badge.bundle { background: #38bdf8; color: #04131e; }
+    .plan-sub { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .plan-price { text-align: right; flex-shrink: 0; }
+    .plan-price .amt { font-size: 15.5px; font-weight: 900; color: #fff; }
+    .plan-price .per { font-size: 10px; color: var(--muted); }
+    .included-pill {
+      font-size: 10.5px; color: #bae6fd; background: rgba(56,189,248,0.10);
+      border: 1px solid rgba(56,189,248,0.28); border-radius: 11px; padding: 8px 10px; line-height: 1.4;
+    }
+    .inp {
+      width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.48); color: #fff; padding: 11px 12px; font-size: 13.5px; outline: none;
+    }
+    .inp:focus { border-color: var(--gold2); }
+    .promo-box {
+      background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.25);
+      border-radius: 14px; padding: 11px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .promo-row { display: flex; gap: 7px; }
+    .promo-btn {
+      padding: 0 15px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.12); color: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .ok-banner {
+      font-size: 11.5px; font-weight: 700; color: #a7f3d0;
+      background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.38);
+      border-radius: 10px; padding: 8px 10px; line-height: 1.4;
+    }
+    .err-banner {
+      font-size: 11.5px; font-weight: 700; color: #fecdd3;
+      background: rgba(244,63,94,0.14); border: 1px solid rgba(244,63,94,0.42);
+      border-radius: 10px; padding: 9px 11px; line-height: 1.4;
+    }
+    .summary-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(0,0,0,0.42); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 12px; padding: 11px 12px;
+    }
+    .stripe-box {
+      border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
+      background: #0c0e14; padding: 13px 12px; min-height: 46px;
+    }
+    .btn {
+      width: 100%; border: none; border-radius: 14px; padding: 14px 16px;
+      font-size: 14px; font-weight: 900; cursor: pointer;
+      background: linear-gradient(135deg, #fbbf24, #f97316); color: #09090b;
+      box-shadow: 0 10px 28px rgba(245,158,11,0.28);
+    }
+    .btn.emerald { background: linear-gradient(135deg, #10b981, #34d399); color: #041f14; box-shadow: 0 10px 28px rgba(16,185,129,0.28); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .hidden { display: none !important; }
+    .foot { text-align: center; font-size: 10.5px; color: #71717a; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <button id="backBtn" type="button" class="back-btn hidden" onclick="goBackToApp()">← Back to App</button>
+      <span class="secure-pill">🔒 Unified Sir A Checkout · PCI Encrypted</span>
+    </div>
+
+    <div class="hero">
+      <div class="app-icon" id="appIcon">P</div>
+      <h1 id="appTitle">PulseStudio Mobile Pro</h1>
+      <p id="appTagline">Activate this exact installed app &amp; sync across your unified siraOS account.</p>
+    </div>
+
+    <div id="globalErr" class="err-banner hidden"></div>
+    <div id="globalOk" class="ok-banner hidden"></div>
+
+    <div class="card">
+      <div>
+        <div class="sec-title" id="plansHeading">1. Choose Your Plan</div>
+        <div class="sec-sub">Accurate plans for this app — or upgrade to the All-Apps Sovereign Bundle to auto-activate every Sir A app on login.</div>
+      </div>
+      <div id="plansList" class="plans"></div>
+      <div id="includedBox" class="included-pill"></div>
+
+      <div>
+        <div class="sec-title">2. Account Email (Unified siraOS Activation)</div>
+        <div class="sec-sub">Your purchase &amp; license attach directly to this account email across all installed apps.</div>
+      </div>
+      <input id="buyerName" class="inp" type="text" placeholder="Your Name or Channel Name" />
+      <input id="buyerEmail" class="inp" type="email" placeholder="you@domain.com" autocomplete="email" />
+
+      <div class="promo-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span style="font-size:12px;font-weight:900;color:#fcd34d;">3. Promo Code (Discount or Billing Bypass)</span>
+          <button id="removePromoBtn" type="button" class="hidden" onclick="clearPromo()" style="background:none;border:none;color:#a1a1aa;font-size:11px;font-weight:700;cursor:pointer;">Remove</button>
+        </div>
+        <div class="promo-row">
+          <input id="promoInput" class="inp" type="text" placeholder="e.g. SIRALIFE-VIP or LAUNCH50" style="text-transform:uppercase;font-family:monospace;font-weight:800;letter-spacing:.05em;" />
+          <button type="button" class="promo-btn" onclick="applyPromo()">Apply</button>
+        </div>
+        <div id="promoOk" class="ok-banner hidden"></div>
+        <div id="promoErr" class="err-banner hidden"></div>
+      </div>
+
+      <div class="summary-row">
+        <span id="summaryLabel" style="font-size:12.5px;font-weight:800;color:#d4d4d8;">Pro Annual</span>
+        <span id="summaryAmount" style="font-size:16px;font-weight:900;color:#fff;">$149.00</span>
+      </div>
+
+      <div id="cardSection" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="sec-title">4. Pay by Card (Instant Live Activation)</div>
+        <div id="stripeCardElement" class="stripe-box"></div>
+        <div id="stripeHint" style="font-size:10.5px;color:#a1a1aa;">Secured directly by Stripe Live PCI-DSS · Card numbers never touch Sir A servers.</div>
+      </div>
+
+      <button id="submitBtn" type="button" class="btn" onclick="handleCheckoutSubmit()">
+        Pay $149.00 &amp; Activate PulseStudio Mobile Pro →
+      </button>
+    </div>
+
+    <div class="foot">
+      Unified Sir A Studios &amp; siraOS Account Database · Any bundle purchase automatically activates all included apps on login.
+    </div>
+  </div>
+
+  <script>
+    const CLOUD_API = 'https://sir-a-studio-payments.discointrade-378.workers.dev';
+    const PROMO_REGISTRY_URL = 'https://discointrade.github.io/siraOS/downloads/promo-registry.json';
+
+    const APP_CATALOG = {
+      'pulsestudio-mobile': {
+        id: 'pulsestudio-mobile',
+        icon: 'P',
+        name: 'PulseStudio Mobile Pro',
+        tagline: 'AI Personality Reels, Deep/Big/Tiny Voices, Auto-Quote Rotation & Unified siraOS Sync.',
+        plans: [
+          { id: 'pulse-monthly', productId: 'pulsestudio-mobile', name: 'Creator Monthly', price: 19.99, per: '/mo', badge: '', sub: 'Unlimited HD Reels · 20 Personalities · 16 AI Voices · siraOS Sync', includes: ['PulseStudio Mobile Pro', 'PulseStudio Pro', 'siraOS Account Sync'] },
+          { id: 'pulse-annual', productId: 'pulsestudio-mobile', name: 'Pro Annual', price: 149.00, per: '/yr', badge: 'SAVE 38%', sub: '$12.42/mo · Full Mobile + Desktop Pro + Unified siraOS Activation', includes: ['PulseStudio Mobile Pro', 'PulseStudio Desktop Pro', 'siraOS Pro Sync'] },
+          { id: 'pulse-lifetime', productId: 'pulsestudio-mobile', name: 'Sovereign Lifetime', price: 249.00, per: 'once', badge: 'PERMANENT', sub: 'Pay once, own forever · Permanent PulseStudio + siraOS Unlock', includes: ['PulseStudio Mobile Pro (Forever)', 'PulseStudio Desktop Pro (Forever)', 'siraOS Sovereign Activation'] },
+          { id: 'sira-ecosystem-bundle', productId: 'sira-ecosystem-bundle', name: 'Sir A Complete Sovereign Bundle', price: 129.00, per: '/yr', badge: 'ALL APPS', isBundle: true, sub: 'Auto-activates PulseStudio, siraOS, Sir A Studio, Book Studio, Stock Trade, SoundBooster & GPS on login', includes: ['PulseStudio Mobile + Pro', 'siraOS Pro', 'Sir A. Studio', 'Book Studio', 'AI Stock Trade', 'SoundBooster', 'Sir A. GPS', 'SiraWork & SQOV'] },
+        ],
+      },
+      'siraos-pro': {
+        id: 'siraos-pro',
+        icon: '◎',
+        name: 'siraOS Sovereign Pro',
+        tagline: 'Native Sovereign Operating System & Unified Cloud Account Activation.',
+        plans: [
+          { id: 'siraos-pro', productId: 'siraos-pro', name: 'siraOS 10.0 LTS Pro', price: 39.00, per: 'once', badge: 'POPULAR', sub: 'Full siraOS Pro license & unified cloud sync', includes: ['siraOS Sovereign Pro', 'Sir A Browser'] },
+          { id: 'siraos-enterprise-seat', productId: 'siraos-pro', name: 'siraOS Enterprise Seat', price: 99.00, per: '/yr', badge: 'TEAM', sub: 'Includes siraOS Pro + PulseStudio Mobile + SiraWork', includes: ['siraOS Pro', 'PulseStudio Mobile Pro', 'SiraWork Suite'] },
+          { id: 'sira-ecosystem-bundle', productId: 'sira-ecosystem-bundle', name: 'Sir A Complete Sovereign Bundle', price: 129.00, per: '/yr', badge: 'ALL APPS', isBundle: true, sub: 'Auto-activates EVERY installed Sir A app on login', includes: ['All 14+ Sir A & siraOS Apps'] },
+        ],
+      },
+      'sira-studio': {
+        id: 'sira-studio',
+        icon: '✦',
+        name: 'Sir A. Studio',
+        tagline: 'Flagship AI Development & Creative Production Suite.',
+        plans: [
+          { id: 'sira-studio-monthly', productId: 'sira-studio', name: 'Studio Monthly', price: 9.99, per: '/mo', badge: '', sub: 'Full Studio workspace + unified login', includes: ['Sir A. Studio'] },
+          { id: 'sira-studio-annual', productId: 'sira-studio', name: 'Studio Annual', price: 79.99, per: '/yr', badge: 'SAVE 33%', sub: 'Includes Sir A. Studio + Book Studio', includes: ['Sir A. Studio', 'Book Studio'] },
+          { id: 'sira-studio-lifetime', productId: 'sira-studio', name: 'Studio Lifetime', price: 149.00, per: 'once', badge: 'PERMANENT', sub: 'Permanent Studio + Book Studio + PulseStudio Mobile', includes: ['Sir A. Studio', 'Book Studio', 'PulseStudio Mobile Pro'] },
+          { id: 'sira-ecosystem-bundle', productId: 'sira-ecosystem-bundle', name: 'Sir A Complete Sovereign Bundle', price: 129.00, per: '/yr', badge: 'ALL APPS', isBundle: true, sub: 'Auto-activates every installed Sir A app on login', includes: ['All 14+ Sir A & siraOS Apps'] },
+        ],
+      },
+      'sira-ecosystem-bundle': {
+        id: 'sira-ecosystem-bundle',
+        icon: '★',
+        name: 'Sir A Complete Sovereign Bundle',
+        tagline: 'One Unified Purchase Automatically Activates Every Installed Sir A App on Login.',
+        plans: [
+          { id: 'sira-ecosystem-bundle', productId: 'sira-ecosystem-bundle', name: 'Complete Sovereign Bundle', price: 129.00, per: '/yr', badge: 'ALL APPS', isBundle: true, sub: 'Auto-activates PulseStudio Mobile, siraOS, Studio, Book Studio, Trade, SoundBooster & GPS', includes: ['All 14+ Sir A & siraOS Apps'] },
+          { id: 'sovereign-enterprise-lifetime', productId: 'sovereign-enterprise-lifetime', name: 'All-Access Lifetime Bundle', price: 299.00, per: 'once', badge: 'PERMANENT', isBundle: true, sub: 'Pay once, own every Sir A app forever across all devices', includes: ['All 14+ Sir A & siraOS Apps Forever'] },
+        ],
+      },
+    };
+
+    const qs = new URLSearchParams(location.search);
+    const rawApp = (qs.get('app') || qs.get('product') || 'pulsestudio-mobile').toLowerCase();
+    const activeApp =
+      rawApp.includes('bundle') ? APP_CATALOG['sira-ecosystem-bundle']
+      : rawApp.includes('siraos') ? APP_CATALOG['siraos-pro']
+      : rawApp.includes('studio') && !rawApp.includes('pulse') ? APP_CATALOG['sira-studio']
+      : APP_CATALOG['pulsestudio-mobile'];
+
+    let selectedPlanId = qs.get('plan') || activeApp.plans[1]?.id || activeApp.plans[0].id;
+    if (!activeApp.plans.some((p) => p.id === selectedPlanId)) {
+      selectedPlanId = activeApp.plans[1]?.id || activeApp.plans[0].id;
+    }
+
+    let promoEntries = [];
+    let appliedPromo = null;
+    let stripeInstance = null;
+    let stripeCard = null;
+    let stripeReady = false;
+    let isSubmitting = false;
+
+    function isAndroidBridgeAvailable() {
+      return typeof window.PulseAndroidBridge !== 'undefined' && typeof window.PulseAndroidBridge.apiCall === 'function';
+    }
+
+    async function cloudApiCall(method, path, bodyObj) {
+      const fullUrl = path.startsWith('http') ? path : (CLOUD_API + path);
+      if (isAndroidBridgeAvailable()) {
+        const raw = window.PulseAndroidBridge.apiCall(method, fullUrl, bodyObj ? JSON.stringify(bodyObj) : '', '');
+        try { return JSON.parse(raw); } catch { return { ok: false, status: 500, data: { error: 'Invalid bridge response' } }; }
+      }
+      const res = await fetch(fullUrl, {
+        method,
+        headers: bodyObj ? { 'Content-Type': 'application/json' } : {},
+        body: bodyObj ? JSON.stringify(bodyObj) : undefined,
+      });
+      const data = await res.json().catch(() => ({}));
+      return { ok: res.ok, status: res.status, data };
+    }
+
+    function sha256Hex(ascii) {
+      function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+      var mw = Math.pow(2, 32), i, j, res = '', words = [], bitLen = ascii.length * 8;
+      var hash = sha256Hex.h = sha256Hex.h || [], k = sha256Hex.k = sha256Hex.k || [], pc = k.length, comp = {};
+      for (var c = 2; pc < 64; c++) {
+        if (!comp[c]) {
+          for (i = 0; i < 313; i += c) comp[i] = c;
+          hash[pc] = (Math.pow(c, 0.5) * mw) | 0;
+          k[pc++] = (Math.pow(c, 1 / 3) * mw) | 0;
+        }
+      }
+      var h = hash.slice(0, 8);
+      ascii += '\x80';
+      while (ascii.length % 64 - 56) ascii += '\x00';
+      for (i = 0; i < ascii.length; i++) words[i >> 2] |= ascii.charCodeAt(i) << ((3 - i) % 4) * 8;
+      words[words.length] = (bitLen / mw) | 0;
+      words[words.length] = bitLen;
+      for (j = 0; j < words.length;) {
+        var w = words.slice(j, j += 16), oh = h.slice(0);
+        for (i = 0; i < 64; i++) {
+          var w15 = w[i - 15], w2 = w[i - 2], a = h[0], e = h[4];
+          var t1 = h[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & h[5]) ^ ((~e) & h[6])) + k[i]
+            + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+          var t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+          h = [(t1 + t2) | 0].concat(h); h[4] = (h[4] + t1) | 0; h.pop();
+        }
+        for (i = 0; i < 8; i++) h[i] = (h[i] + oh[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) for (j = 3; j + 1; j--) {
+        var b = (h[i] >> (j * 8)) & 255;
+        res += ((b < 16) ? '0' : '') + b.toString(16);
+      }
+      return res;
+    }
+
+    function getPlan() {
+      return activeApp.plans.find((p) => p.id === selectedPlanId) || activeApp.plans[0];
+    }
+
+    function computeFinalPricing() {
+      const plan = getPlan();
+      if (!appliedPromo) {
+        return { base: plan.price, discount: 0, final: plan.price, bypassed: false, label: plan.name };
+      }
+      if (appliedPromo.bypassPayment) {
+        const pName =
+          appliedPromo.bypassPlanId === 'pulse-lifetime' ? 'Sovereign Lifetime (Permanent)'
+          : appliedPromo.bypassPlanId === 'pulse-annual' ? 'Pro Annual (1 Year)'
+          : appliedPromo.bypassPlanId === 'pulse-monthly' ? 'Creator Monthly (30 Days)'
+          : `${Math.round(appliedPromo.valueNum || 30)}-Day Pro Pass`;
+        return { base: plan.price, discount: plan.price, final: 0, bypassed: true, label: `${pName} · Paid by Promo` };
+      }
+      const disc = appliedPromo.promoType === 'fixed_off_usd'
+        ? Math.min(plan.price, Number(appliedPromo.valueNum || 0))
+        : (plan.price * Math.min(99, Number(appliedPromo.valueNum || 0))) / 100;
+      const fin = Math.max(0, Number((plan.price - disc).toFixed(2)));
+      return { base: plan.price, discount: Number(disc.toFixed(2)), final: fin, bypassed: fin <= 0, label: `${plan.name} (Promo: -$${disc.toFixed(2)})` };
+    }
+
+    function renderPlans() {
+      const box = document.getElementById('plansList');
+      box.innerHTML = '';
+      activeApp.plans.forEach((p) => {
+        const sel = p.id === selectedPlanId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'plan' + (sel ? ' selected' : '');
+        btn.onclick = () => { selectedPlanId = p.id; renderPlans(); updateSummary(); };
+        btn.innerHTML = `
+          <div class="plan-radio">${sel ? '✓' : ''}</div>
+          <div class="plan-info">
+            <div class="plan-name">${p.name}${p.badge ? `<span class="plan-badge${p.isBundle ? ' bundle' : ''}">${p.badge}</span>` : ''}</div>
+            <div class="plan-sub">${p.sub}</div>
+          </div>
+          <div class="plan-price">
+            <div class="amt">$${p.price.toFixed(p.price % 1 === 0 ? 0 : 2)}</div>
+            <div class="per">${p.per}</div>
+          </div>
+        `;
+        box.appendChild(btn);
+      });
+      const plan = getPlan();
+      document.getElementById('includedBox').innerHTML =
+        `<strong>Auto-Activates on Login:</strong> ${plan.includes.join(' · ')}`;
+    }
+
+    function updateSummary() {
+      const pr = computeFinalPricing();
+      const labelEl = document.getElementById('summaryLabel');
+      const amtEl = document.getElementById('summaryAmount');
+      const btn = document.getElementById('submitBtn');
+      const cardSec = document.getElementById('cardSection');
+
+      labelEl.textContent = pr.label;
+      if (pr.bypassed) {
+        amtEl.innerHTML = `<span style="text-decoration:line-through;color:#71717a;margin-right:6px;">$${pr.base.toFixed(2)}</span><span style="color:#34d399;">$0.00</span>`;
+        cardSec.classList.add('hidden');
+        btn.classList.add('emerald');
+        btn.textContent = `✦ Bypass Billing & Activate ${activeApp.name} ($0.00)`;
+      } else if (pr.discount > 0) {
+        amtEl.innerHTML = `<span style="text-decoration:line-through;color:#71717a;margin-right:6px;">$${pr.base.toFixed(2)}</span><span style="color:#fcd34d;">$${pr.final.toFixed(2)}</span>`;
+        cardSec.classList.remove('hidden');
+        btn.classList.remove('emerald');
+        btn.textContent = `Pay $${pr.final.toFixed(2)} & Activate ${activeApp.name} →`;
+      } else {
+        amtEl.textContent = `$${pr.final.toFixed(2)}`;
+        cardSec.classList.remove('hidden');
+        btn.classList.remove('emerald');
+        btn.textContent = `Pay $${pr.final.toFixed(2)} & Activate ${activeApp.name} →`;
+      }
+    }
+
+    function showErr(msg) {
+      const el = document.getElementById('globalErr');
+      if (!msg) { el.classList.add('hidden'); return; }
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function showOk(msg) {
+      const el = document.getElementById('globalOk');
+      if (!msg) { el.classList.add('hidden'); return; }
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    async function loadPromoRegistry() {
+      try {
+        const res = await fetch(PROMO_REGISTRY_URL + '?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const j = await res.json();
+          if (j && Array.isArray(j.entries)) promoEntries = j.entries;
+        }
+      } catch {}
+    }
+
+    async function applyPromo() {
+      const code = (document.getElementById('promoInput').value || '').trim().toUpperCase();
+      const okEl = document.getElementById('promoOk');
+      const errEl = document.getElementById('promoErr');
+      okEl.classList.add('hidden'); errEl.classList.add('hidden');
+      if (!code) return;
+      if (!promoEntries.length) await loadPromoRegistry();
+      const h = sha256Hex(code);
+      const found = promoEntries.find((e) => String(e.codeHash || '').toLowerCase() === h);
+      if (!found) {
+        appliedPromo = null;
+        document.getElementById('removePromoBtn').classList.add('hidden');
+        errEl.textContent = `Promo code "${code}" is invalid or expired.`;
+        errEl.classList.remove('hidden');
+        updateSummary();
+        return;
+      }
+      if (found.expiresAt && Date.now() > Date.parse(found.expiresAt)) {
+        appliedPromo = null;
+        errEl.textContent = `Promo code "${code}" has expired.`;
+        errEl.classList.remove('hidden');
+        updateSummary();
+        return;
+      }
+      appliedPromo = { ...found, code };
+      document.getElementById('removePromoBtn').classList.remove('hidden');
+      if (appliedPromo.bypassPayment && activeApp.plans.some((p) => p.id === appliedPromo.bypassPlanId)) {
+        selectedPlanId = appliedPromo.bypassPlanId;
+        renderPlans();
+      }
+      okEl.textContent = appliedPromo.bypassPayment
+        ? `✓ ${code}: Billing Bypassed — ${appliedPromo.label || 'Promo Pays Selected Plan ($0.00)'}`
+        : `✓ ${code}: ${appliedPromo.promoType === 'fixed_off_usd' ? '$' + appliedPromo.valueNum + ' OFF' : appliedPromo.valueNum + '% OFF'} applied!`;
+      okEl.classList.remove('hidden');
+      updateSummary();
+    }
+
+    function clearPromo() {
+      appliedPromo = null;
+      document.getElementById('promoInput').value = '';
+      document.getElementById('promoOk').classList.add('hidden');
+      document.getElementById('promoErr').classList.add('hidden');
+      document.getElementById('removePromoBtn').classList.add('hidden');
+      updateSummary();
+    }
+
+    async function initStripeElements() {
+      try {
+        const cfg = await cloudApiCall('GET', '/api/pay/bill/config', null);
+        const pk = cfg?.data?.publishableKey;
+        if (!pk || typeof window.Stripe !== 'function') {
+          document.getElementById('stripeHint').textContent = 'Live card gateway unavailable on this connection — retry or apply a promo code.';
+          return;
+        }
+        stripeInstance = window.Stripe(pk);
+        const elements = stripeInstance.elements();
+        stripeCard = elements.create('card', {
+          hidePostalCode: false,
+          style: {
+            base: {
+              color: '#f5f5f7',
+              fontFamily: '-apple-system, BlinkMacSystemFont, Roboto, sans-serif',
+              fontSize: '15px',
+              '::placeholder': { color: '#71717a' },
+            },
+            invalid: { color: '#fb7185' },
+          },
+        });
+        stripeCard.mount('#stripeCardElement');
+        stripeReady = true;
+      } catch (e) {
+        document.getElementById('stripeHint').textContent = 'Stripe live form could not load — check internet connection.';
+      }
+    }
+
+    function finishActivationAndReturn(payload) {
+      showOk(`✓ ${activeApp.name} activated for ${payload.email}! Opening app…`);
+      if (typeof window.PulseAndroidBridge !== 'undefined' && typeof window.PulseAndroidBridge.completeCheckoutActivation === 'function') {
+        setTimeout(() => window.PulseAndroidBridge.completeCheckoutActivation(JSON.stringify(payload)), 550);
+        return;
+      }
+      if (window.opener) {
+        try { window.opener.postMessage({ type: 'sira-unified-checkout-complete', ...payload }, '*'); } catch {}
+      }
+    }
+
+    async function handleCheckoutSubmit() {
+      if (isSubmitting) return;
+      showErr(''); showOk('');
+      const email = (document.getElementById('buyerEmail').value || '').trim().toLowerCase();
+      const name = (document.getElementById('buyerName').value || '').trim() || email.split('@')[0];
+      if (!email || !email.includes('@')) {
+        showErr('Please enter your account email address so your license attaches to your unified account.');
+        return;
+      }
+
+      const plan = getPlan();
+      const pr = computeFinalPricing();
+      const btn = document.getElementById('submitBtn');
+      isSubmitting = true;
+      btn.disabled = true;
+
+      try {
+        // 1. Promo Billing Bypass ($0.00)
+        if (pr.bypassed) {
+          btn.textContent = 'Activating via Promo Code…';
+          const tierId = appliedPromo?.bypassPlanId || plan.id;
+          const isLife = /lifetime|permanent/i.test(tierId) || appliedPromo?.promoType === 'lifetime_unlock';
+          finishActivationAndReturn({
+            email,
+            displayName: name,
+            appId: activeApp.id,
+            productId: plan.productId,
+            planId: tierId,
+            tier: isLife ? 'PRO LIFE' : 'PRO',
+            isLifetime: isLife,
+            promoCode: appliedPromo?.code || null,
+            orderRef: 'PROMO-' + Date.now().toString(36).toUpperCase(),
+            amountPaidUsd: 0,
+            activatedVia: 'promo-bypass',
+            activatedAt: new Date().toISOString(),
+          });
+          return;
+        }
+
+        // 2. Live Card Settlement via Stripe PaymentIntent (/api/pay/bill/intent -> confirmCardPayment -> /api/pay/stripe/confirm)
+        if (!stripeReady || !stripeInstance || !stripeCard) {
+          showErr('Live card input is still loading. Wait a moment and tap Pay again.');
+          return;
+        }
+        btn.textContent = `Processing $${pr.final.toFixed(2)} securely…`;
+        const noteTag = `${plan.productId}|${plan.id}${appliedPromo ? '|PROMO:' + appliedPromo.code : ''}`;
+        const intentRes = await cloudApiCall('POST', '/api/pay/bill/intent', {
+          amount: pr.final.toFixed(2),
+          email,
+          name,
+          note: noteTag,
+          billing: { name, country: 'US' },
+        });
+        if (!intentRes?.ok || !intentRes?.data?.clientSecret) {
+          showErr(intentRes?.data?.error || 'Could not initialize live payment intent. Nothing was charged.');
+          return;
+        }
+
+        const { ref, paymentIntentId, clientSecret } = intentRes.data;
+        const confirmed = await stripeInstance.confirmCardPayment(clientSecret, {
+          payment_method: {
+            card: stripeCard,
+            billing_details: { name, email },
+          },
+        });
+        if (confirmed.error) {
+          showErr(confirmed.error.message || 'Card payment was declined. Please check card details and try again.');
+          return;
+        }
+
+        btn.textContent = 'Verifying settlement & activating account…';
+        const verifyRes = await cloudApiCall('POST', '/api/pay/stripe/confirm', {
+          ref,
+          paymentIntentId: confirmed.paymentIntent?.id || paymentIntentId,
+        });
+        if (!verifyRes?.ok || !verifyRes?.data?.ok) {
+          showErr(verifyRes?.data?.error || 'Payment succeeded at card processor; verification is finalizing. Tap Verify in the app.');
+          return;
+        }
+
+        const isLife = /lifetime/i.test(plan.id);
+        finishActivationAndReturn({
+          email,
+          displayName: name,
+          appId: activeApp.id,
+          productId: plan.productId,
+          planId: plan.id,
+          tier: isLife ? 'PRO LIFE' : 'PRO',
+          isLifetime: isLife,
+          promoCode: appliedPromo?.code || null,
+          orderRef: ref,
+          transactionId: verifyRes.data.transactionId || paymentIntentId,
+          amountPaidUsd: pr.final,
+          activatedVia: plan.isBundle ? 'bundle-auto-activation' : 'direct-purchase',
+          activatedAt: new Date().toISOString(),
+        });
+      } finally {
+        isSubmitting = false;
+        btn.disabled = false;
+        updateSummary();
+      }
+    }
+
+    function goBackToApp() {
+      if (typeof window.PulseAndroidBridge !== 'undefined' && typeof window.PulseAndroidBridge.returnToAppHome === 'function') {
+        window.PulseAndroidBridge.returnToAppHome();
+      } else {
+        history.back();
+      }
+    }
+
+    // Boot
+    document.getElementById('appIcon').textContent = activeApp.icon;
+    document.getElementById('appTitle').textContent = activeApp.name;
+    document.getElementById('appTagline').textContent = activeApp.tagline;
+    if (qs.get('embedded') === '1' || isAndroidBridgeAvailable()) {
+      document.getElementById('backBtn').classList.remove('hidden');
+    }
+    if (qs.get('email')) document.getElementById('buyerEmail').value = qs.get('email');
+    if (qs.get('name')) document.getElementById('buyerName').value = qs.get('name');
+    renderPlans();
+    updateSummary();
+    loadPromoRegistry().then(() => {
+      const initialPromo = (qs.get('promo') || '').trim();
+      if (initialPromo) {
+        document.getElementById('promoInput').value = initialPromo.toUpperCase();
+        applyPromo();
+      }
+    });
+    initStripeElements();
+  </script>
+</body>
+</html>
