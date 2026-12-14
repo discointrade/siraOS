@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>PulseStudio Mobile Pro — Official Signed Android APK Download</title>
-  <meta name="description" content="Download the official release-signed PulseStudio Mobile Pro Android APK for monetized Facebook Reels, YouTube Shorts, Deep/Big/Tiny AI voices &amp; 20 iconic personalities." />
+  <title>PulseStudio Mobile Pro v10.1.0 — Official Signed Android APK Download</title>
+  <meta name="description" content="Download the official release-signed PulseStudio Mobile Pro v10.1.0 Android APK. Built-in Login, Buy &amp; Sign Up with Promo Code discount or Billing Bypass, 19 bundled HD portraits, Deep/Big/Tiny voices &amp; Reel video export." />
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -63,11 +63,21 @@
     .v { color: #fff; font-weight: 700; text-align: right; word-break: break-all; }
     code { font-size: 10.5px; color: #cbd5e1; word-break: break-all; display: block; margin-top: 4px; }
     .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-    .plan { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 10px 8px; text-align: center; }
-    .plan.best { border-color: #f59e0b; background: rgba(245,158,11,0.1); }
+    .plan {
+      background: rgba(255,255,255,0.04); border: 1.5px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 10px 8px; text-align: center;
+      cursor: pointer; color: inherit; transition: border-color .15s, background .15s;
+    }
+    .plan.selected { border-color: #f59e0b; background: rgba(245,158,11,0.16); }
     .plan .p-name { font-size: 10.5px; color: #d4d4d8; font-weight: 700; }
     .plan .p-price { font-size: 16px; font-weight: 900; color: #fff; margin: 3px 0; }
     .plan .p-sub { font-size: 9.5px; color: #a1a1aa; }
+    .buy-btn {
+      display: block; width: 100%; margin-top: 10px; padding: 11px 14px;
+      border-radius: 12px; border: 1px solid rgba(251,191,36,0.35);
+      background: rgba(251,191,36,0.14); color: #fde68a;
+      font-size: 12.5px; font-weight: 800; text-align: center; text-decoration: none;
+    }
     .foot { text-align: center; font-size: 11px; color: #71717a; margin-top: 14px; }
   </style>
 </head>
@@ -77,7 +87,7 @@
       <div class="hero">
         <div class="icon">P</div>
         <h1>PulseStudio Mobile Pro</h1>
-        <p class="sub">Official Release-Signed Android APK · Monetized Facebook Reels, YouTube Shorts, 16 AI Voices (Deep, Big, Tiny &amp; more) &amp; 20 Iconic Personalities.</p>
+        <p class="sub">Official Release-Signed Android APK (v10.1.0) · Self-Contained Interactive Reels Creator with Built-In Login, Buy &amp; Sign Up, Promo Code Billing Bypass, 19 Bundled HD Portraits &amp; Deep/Big/Tiny Voices.</p>
         <div class="badges">
           <span class="badge">✓ APK Signature Scheme v2 + v3</span>
           <span class="badge gold">✓ siraOS Unified Account Sync</span>
@@ -85,50 +95,53 @@
         </div>
       </div>
 
-      <a class="cta" href="../downloads/PulseStudio-Mobile-v10.0.0.apk" download="PulseStudio-Mobile-v10.0.0.apk">
-        ⬇ Direct Download Android APK (v10.0.0)
+      <a class="cta" href="./PulseStudio-Mobile-v10.1.0.apk" download="PulseStudio-Mobile-v10.1.0.apk">
+        ⬇ Direct Download Android APK (v10.1.0 · 1.08 MB)
       </a>
 
       <div class="mirrors">
-        <a class="mirror" href="https://sechvault.com/downloads/PulseStudio-Mobile-v10.0.0.apk">
+        <a class="mirror" href="https://sechvault.com/downloads/PulseStudio-Mobile-v10.1.0.apk">
           ☁ Backup Mirror (SechVault)
         </a>
-        <a class="mirror" href="https://sir-a-studio-payments.discointrade-378.workers.dev/downloads/PulseStudio-Mobile-v10.0.0.apk">
+        <a class="mirror" href="https://sir-a-studio-payments.discointrade-378.workers.dev/downloads/PulseStudio-Mobile-v10.1.0.apk">
           ⚡ Backup CDN (Cloudflare)
         </a>
       </div>
 
       <div class="box">
         <h2>Pricing &amp; Unified siraOS Email Activation</h2>
-        <div class="plans">
-          <div class="plan">
+        <div class="plans" id="planGrid">
+          <button type="button" class="plan" data-id="pulse-monthly" data-price="19.99" data-label="Creator Monthly ($19.99/mo)" onclick="selectPlan(this)">
             <div class="p-name">Monthly</div>
             <div class="p-price">$19.99</div>
             <div class="p-sub">per month</div>
-          </div>
-          <div class="plan best">
+          </button>
+          <button type="button" class="plan selected" data-id="pulse-annual" data-price="149" data-label="Pro Annual ($149/yr)" onclick="selectPlan(this)">
             <div class="p-name">Pro Annual</div>
             <div class="p-price">$149</div>
             <div class="p-sub">Save 38%</div>
-          </div>
-          <div class="plan">
+          </button>
+          <button type="button" class="plan" data-id="pulse-lifetime" data-price="249" data-label="Sovereign Lifetime ($249)" onclick="selectPlan(this)">
             <div class="p-name">Lifetime</div>
             <div class="p-price">$249</div>
             <div class="p-sub">Permanent</div>
-          </div>
+          </button>
         </div>
-        <p style="font-size:11px;color:#a1a1aa;margin:10px 0 0;">
-          Sign up inside the app with your email &amp; payment — or enter a <strong>Promo Code</strong> (including Permanent Lifetime Unlock codes issued from the siraOS Owner&rsquo;s Admin Panel) to activate both PulseStudio Mobile &amp; your siraOS account.
+        <a id="webBuyBtn" class="buy-btn" href="https://sir-a-studio-payments.discointrade-378.workers.dev/checkout.html?plan=pulse-annual&amp;amount=149" target="_blank" rel="noopener">
+          Proceed to Web Checkout · Pro Annual ($149/yr) →
+        </a>
+        <p style="font-size:11px;color:#a1a1aa;margin:10px 0 0;line-height:1.45;">
+          <strong>After installing &amp; opening the Android app:</strong> you go straight to <strong>Login to Activate</strong> or <strong>Buy &amp; Sign Up</strong> with interactive plan selection and <strong>Promo Code</strong> entry (discounts or instant billing bypass by plan type configured in the siraOS Owner&rsquo;s Admin Panel) — with zero download screens inside the app.
         </p>
       </div>
 
       <div class="box">
         <h2>Verified Release Signature &amp; Checksum</h2>
         <div class="row"><span class="k">Package ID</span><span class="v">com.sirastudio.pulseai</span></div>
-        <div class="row"><span class="k">Version</span><span class="v">10.0.0 (API 26 – 35+)</span></div>
-        <div class="row"><span class="k">File Size</span><span class="v">54119 bytes</span></div>
+        <div class="row"><span class="k">Version</span><span class="v">10.1.0 (versionCode 10100 · API 26–35+)</span></div>
+        <div class="row"><span class="k">File Size</span><span class="v">1,083,712 bytes (1.08 MB)</span></div>
         <div class="row"><span class="k">Signer</span><span class="v">Sir A Studios · NT Network Solutions</span></div>
-        <div style="margin-top:6px;font-size:11px;color:#a1a1aa;">SHA-256 Checksum:<code>d34fb8a8246aca9fdc33238cd0f5051a73358b70602551d00e5559371b6c5928</code></div>
+        <div style="margin-top:6px;font-size:11px;color:#a1a1aa;">SHA-256 Checksum:<code>6de8ce45cab487c698c0ec50a5656553f6a5c4a1ea18f90c61663791723a9bc5</code></div>
       </div>
 
       <div class="foot">
@@ -136,5 +149,17 @@
       </div>
     </div>
   </div>
+  <script>
+    function selectPlan(el) {
+      document.querySelectorAll('#planGrid .plan').forEach(function (b) { b.classList.remove('selected'); });
+      el.classList.add('selected');
+      var id = el.getAttribute('data-id');
+      var price = el.getAttribute('data-price');
+      var label = el.getAttribute('data-label');
+      var btn = document.getElementById('webBuyBtn');
+      btn.href = 'https://sir-a-studio-payments.discointrade-378.workers.dev/checkout.html?plan=' + encodeURIComponent(id) + '&amount=' + encodeURIComponent(price);
+      btn.textContent = 'Proceed to Web Checkout · ' + label + ' →';
+    }
+  </script>
 </body>
 </html>
