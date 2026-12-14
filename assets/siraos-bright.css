@@ -234,8 +234,8 @@ h1, h2, h3, h4 { margin: 0; letter-spacing: -0.03em; line-height: 1.12; color: v
 .trust-strip span { display: inline-flex; align-items: center; gap: 6px; }
 .trust-strip .chk { color: var(--emerald); font-weight: 900; }
 
-/* Hardware Frame & Telemetry Pills (No backdrop-filter flicker!) */
-.hero-visual { position: relative; }
+/* Hardware Frame & Telemetry Pills (No backdrop-filter flicker, zero overlap!) */
+.hero-visual { position: relative; padding-top: 44px; padding-bottom: 26px; }
 .device-frame {
   background: linear-gradient(160deg, #ffffff 0%, #edf3fc 100%);
   border: 1px solid rgba(10, 22, 51, 0.11);
@@ -262,13 +262,13 @@ h1, h2, h3, h4 { margin: 0; letter-spacing: -0.03em; line-height: 1.12; color: v
   position: absolute; z-index: 4;
   background: #ffffff;
   border: 1px solid rgba(0, 82, 255, 0.16); border-radius: 14px;
-  padding: 10px 14px; box-shadow: var(--shadow-md);
+  padding: 9px 14px; box-shadow: var(--shadow-md);
   display: flex; align-items: center; gap: 10px; font-size: 0.82rem; font-weight: 800; color: var(--ink);
 }
 .float-pill small { display: block; font-weight: 600; color: var(--muted); font-size: 0.73rem; }
-.float-pill.p-bottom { bottom: -18px; right: 16px; }
-.float-pill.p-top { top: -16px; left: 18px; }
-@media (max-width: 600px) { .float-pill.p-top { display: none; } }
+.float-pill.p-bottom { bottom: 0; right: 16px; }
+.float-pill.p-top { top: 0; left: 16px; }
+@media (max-width: 600px) { .hero-visual { padding-top: 0; } .float-pill.p-top { display: none; } }
 
 /* KPI Strip */
 .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-top: 52px; }
@@ -456,10 +456,15 @@ h1, h2, h3, h4 { margin: 0; letter-spacing: -0.03em; line-height: 1.12; color: v
   border-radius: 12px; padding: 10px 14px; margin-bottom: 16px;
   font-size: 0.83rem; font-weight: 600; color: var(--paypal-navy);
 }
-.phone-combo { display: flex; gap: 8px; }
-.phone-dial {
-  width: 92px; flex-shrink: 0; text-align: center; font-weight: 700;
+.phone-combo { display: flex; gap: 8px; align-items: stretch; width: 100%; }
+.field .phone-combo input.phone-dial,
+.phone-combo .phone-dial {
+  width: 82px !important; min-width: 82px; max-width: 82px; flex: 0 0 82px;
+  padding-inline: 6px; text-align: center; font-weight: 700;
   background: var(--bg-soft) !important; color: var(--paypal-navy) !important;
+}
+.field .phone-combo input:not(.phone-dial) {
+  flex: 1 1 auto; width: auto !important; min-width: 0;
 }
 
 /* Mini Cart Drawer */
