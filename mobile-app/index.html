@@ -1,0 +1,2584 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>PulseStudio Mobile Pro</title>
+  <style>
+    :root {
+      --bg: #07080d;
+      --surface: #11131b;
+      --surface2: #171a25;
+      --border: rgba(255, 255, 255, 0.11);
+      --ink: #f5f5f7;
+      --sub: #a1a1aa;
+      --gold: #f59e0b;
+      --gold2: #fbbf24;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100dvh; width: 100%; overflow-x: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Roboto", "Segoe UI", sans-serif;
+      touch-action: manipulation;
+    }
+    button, input, textarea, select { font-family: inherit; }
+    .hidden { display: none !important; }
+
+    /* Toast */
+    #toast {
+      position: fixed; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+      z-index: 999; max-width: 90vw; padding: 9px 16px; border-radius: 999px;
+      background: rgba(20, 22, 31, 0.96); border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a; font-size: 12px; font-weight: 700; box-shadow: 0 12px 30px rgba(0,0,0,0.65);
+      pointer-events: none; opacity: 0; transition: opacity 0.2s ease;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    #toast.show { opacity: 1; }
+
+    /* ── ACTIVATION / LOGIN / BUY GATE ─────────────────────────────── */
+    #gateScreen {
+      min-height: 100dvh; display: flex; flex-direction: column; align-items: center;
+      padding: max(22px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+      background: radial-gradient(circle at 50% 0%, #24180c 0%, #07080d 52%);
+    }
+    .gate-wrap { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 14px; }
+    .gate-hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .brand-icon {
+      width: 58px; height: 58px; border-radius: 18px;
+      background: linear-gradient(135deg, #fbbf24 0%, #f97316 55%, #e11d48 100%);
+      color: #09090b; font-size: 28px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 32px rgba(245, 158, 11, 0.32);
+    }
+    .gate-title { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
+    .gate-sub { margin: 0; font-size: 12.5px; color: var(--sub); line-height: 1.45; max-width: 340px; }
+    .seg-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px;
+      border-radius: 16px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .seg-btn {
+      border: none; border-radius: 12px; padding: 11px 8px; min-height: 44px;
+      background: transparent; color: #d4d4d8; font-size: 13px; font-weight: 800; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active { background: linear-gradient(135deg, #fbbf24, #f97316); color: #09090b; box-shadow: 0 6px 18px rgba(245,158,11,0.28); }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 16px; display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+    }
+    .card-h { margin: 0; font-size: 14.5px; font-weight: 800; color: #fff; }
+    .card-p { margin: 2px 0 0; font-size: 11.5px; color: var(--sub); }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11.5px; font-weight: 700; color: #d4d4d8; }
+    .inp {
+      width: 100%; min-height: 44px; padding: 10px 13px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14); background: #090a0f; color: #fff;
+      font-size: 14px; outline: none;
+    }
+    .inp:focus { border-color: var(--gold); }
+    .btn-primary {
+      width: 100%; min-height: 48px; padding: 13px 16px; border: none; border-radius: 14px;
+      background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+      color: #09090b; font-size: 14.5px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.25);
+    }
+    .btn-primary.emerald {
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.28);
+    }
+    .btn-primary:active { transform: scale(0.985); }
+    .btn-ghost {
+      width: 100%; min-height: 44px; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05);
+      color: #fde68a; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Selectable Plan Cards */
+    .plan-list { display: flex; flex-direction: column; gap: 8px; }
+    .plan-card {
+      border-radius: 16px; border: 1.5px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.38);
+      padding: 12px 13px; cursor: pointer; transition: all 0.14s ease; position: relative;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .plan-card.selected {
+      border-color: var(--gold); background: rgba(245, 158, 11, 0.14);
+      box-shadow: 0 0 0 1px rgba(245,158,11,0.35);
+    }
+    .plan-radio {
+      width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .plan-card.selected .plan-radio { border-color: var(--gold); background: var(--gold); color: #09090b; font-size: 12px; font-weight: 900; }
+    .plan-info { flex: 1; min-width: 0; }
+    .plan-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .plan-name { font-size: 13.5px; font-weight: 800; color: #fff; }
+    .plan-badge {
+      font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+      background: var(--gold); color: #09090b;
+    }
+    .plan-sub { font-size: 11px; color: var(--sub); margin-top: 2px; }
+    .plan-price-col { text-align: right; flex-shrink: 0; }
+    .plan-price { font-size: 16px; font-weight: 900; color: #fff; }
+    .plan-cycle { font-size: 10px; color: var(--sub); }
+
+    /* Promo Box */
+    .promo-box {
+      border-radius: 16px; border: 1px solid rgba(245,158,11,0.28); background: rgba(245,158,11,0.06);
+      padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .promo-row { display: flex; gap: 8px; }
+    .promo-row .inp { flex: 1; font-family: monospace; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px; }
+    .promo-apply {
+      min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.12); color: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer;
+      white-space: nowrap;
+    }
+    .banner-ok {
+      border-radius: 12px; border: 1px solid rgba(16,185,129,0.45); background: rgba(16,185,129,0.14);
+      padding: 9px 11px; font-size: 12px; font-weight: 700; color: #a7f3d0;
+    }
+    .banner-err {
+      border-radius: 12px; border: 1px solid rgba(244,63,94,0.45); background: rgba(244,63,94,0.14);
+      padding: 9px 11px; font-size: 12px; font-weight: 700; color: #fecdd3;
+    }
+    .price-summary {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px; border-radius: 12px; background: rgba(0,0,0,0.45);
+      font-size: 12.5px; font-weight: 700;
+    }
+
+    /* ── MAIN STUDIO APP (AFTER ACTIVATION) ───────────────────────── */
+    #studioScreen {
+      min-height: 100dvh; display: flex; flex-direction: column;
+      padding-bottom: calc(68px + env(safe-area-inset-bottom));
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+      background: rgba(9, 10, 15, 0.94); border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .mini-logo {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, #fbbf24, #f97316, #e11d48);
+      color: #09090b; font-size: 16px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    }
+    .pro-pill {
+      font-size: 9.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+      background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35);
+    }
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-sm {
+      border: none; border-radius: 999px; padding: 7px 12px; min-height: 34px;
+      font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .btn-sm.gold { background: linear-gradient(135deg, #fbbf24, #f97316); color: #09090b; }
+    .btn-sm.dark { background: rgba(255,255,255,0.08); color: #e4e4e7; border: 1px solid var(--border); }
+
+    .studio-body { padding: 12px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; width: 100%; margin: 0 auto; }
+
+    /* Prompt bar */
+    .prompt-bar {
+      display: flex; align-items: center; gap: 6px; padding: 5px;
+      border-radius: 16px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .prompt-bar input {
+      flex: 1; min-width: 0; background: transparent; border: none; color: #fff;
+      padding: 8px 10px; font-size: 13px; outline: none;
+    }
+    .prompt-bar button {
+      border: none; border-radius: 12px; padding: 9px 14px; min-height: 38px;
+      background: linear-gradient(135deg, #fbbf24, #f97316); color: #09090b;
+      font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap;
+    }
+
+    /* Live Stage */
+    .stage-card {
+      background: #040406; border: 1px solid var(--border); border-radius: 22px;
+      padding: 10px 12px 12px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .stage-meta {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 11.5px;
+    }
+    .ar-pills { display: flex; gap: 3px; background: rgba(255,255,255,0.07); padding: 3px; border-radius: 999px; }
+    .ar-pill {
+      border: none; border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 800;
+      background: transparent; color: #a1a1aa; cursor: pointer;
+    }
+    .ar-pill.active { background: var(--gold); color: #09090b; }
+    .canvas-box {
+      position: relative; overflow: hidden; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12);
+      background: #000; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.85);
+    }
+    #reelCanvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .rot-badge {
+      position: absolute; top: 8px; left: 8px; padding: 3px 9px; border-radius: 999px;
+      background: rgba(0,0,0,0.72); border: 1px solid rgba(255,255,255,0.15);
+      font-size: 10px; font-weight: 700; color: #e4e4e7; pointer-events: none;
+    }
+    .transport { width: 100%; display: flex; gap: 8px; }
+    .transport .t-play {
+      flex: 1; min-height: 42px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.08); color: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .transport .t-next {
+      min-height: 42px; padding: 0 13px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(245,158,11,0.12); color: #fde68a; font-size: 12px; font-weight: 800; cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Tab Content Cards */
+    .panel-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 14px; display: flex; flex-direction: column; gap: 11px;
+    }
+    .pills-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.05);
+      color: #d4d4d8; padding: 6px 11px; font-size: 11px; font-weight: 700; cursor: pointer;
+      min-height: 32px;
+    }
+    .chip.active { background: var(--gold); color: #09090b; border-color: var(--gold); font-weight: 900; }
+
+    /* Character Portrait Grid (true full-square!) */
+    .char-scroll { max-height: 430px; overflow-y: auto; padding-right: 2px; }
+    .char-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; grid-auto-rows: max-content; }
+    .char-card {
+      position: relative; aspect-ratio: 1 / 1; min-height: 150px; border-radius: 16px;
+      overflow: hidden; border: 1.5px solid rgba(255,255,255,0.12); background: #000; cursor: pointer;
+    }
+    .char-card.active { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(245,158,11,0.35); }
+    .char-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .char-scrim { position: absolute; inset: 45% 0 0 0; background: linear-gradient(to top, rgba(0,0,0,0.92), transparent); }
+    .char-cap { position: absolute; left: 9px; right: 9px; bottom: 8px; }
+    .char-name { font-size: 12.5px; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .char-role { font-size: 10px; color: #d4d4d8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .char-active-tag {
+      position: absolute; top: 7px; right: 7px; background: var(--gold); color: #09090b;
+      font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+    }
+
+    /* Voice & Style Grids */
+    .voice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 290px; overflow-y: auto; }
+    .voice-card {
+      border-radius: 14px; border: 1.5px solid rgba(255,255,255,0.1); background: #0b0c12;
+      padding: 10px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 4px;
+    }
+    .voice-card.active { border-color: var(--gold); background: rgba(245,158,11,0.14); }
+    .v-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .v-name { font-size: 12.5px; font-weight: 800; color: #fff; }
+    .v-badge { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .v-desc { font-size: 10.5px; color: var(--sub); line-height: 1.3; }
+
+    /* Quote Bank */
+    .q-list { display: flex; flex-direction: column; gap: 6px; max-height: 210px; overflow-y: auto; }
+    .q-item {
+      border-radius: 12px; border: 1px solid rgba(255,255,255,0.09); background: rgba(255,255,255,0.03);
+      padding: 9px 11px; cursor: pointer;
+    }
+    .q-item.active { border-color: var(--gold); background: rgba(245,158,11,0.11); }
+    .q-hook { font-size: 12px; font-weight: 800; color: #fff; }
+    .q-txt { font-size: 11px; color: #a1a1aa; margin-top: 2px; line-height: 1.35; }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: rgba(10, 11, 17, 0.96); border-top: 1px solid var(--border);
+      padding: 6px 8px max(8px, env(safe-area-inset-bottom));
+      backdrop-filter: blur(18px);
+    }
+    .bottom-grid { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+    .ota-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; background: linear-gradient(90deg, rgba(16,185,129,0.22), rgba(245,158,11,0.22));
+      border-bottom: 1px solid rgba(16,185,129,0.45); font-size: 11px; font-weight: 800; color: #ecfdf5;
+    }
+    .ota-bar button {
+      border: none; border-radius: 999px; background: #10b981; color: #042014;
+      padding: 5px 11px; font-size: 10.5px; font-weight: 900; cursor: pointer; white-space: nowrap;
+    }
+    .prompt-box-pro {
+      display: flex; flex-direction: column; gap: 8px;
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 18px; padding: 10px;
+    }
+    .prompt-box-pro textarea {
+      width: 100%; border: 1px solid rgba(255,255,255,0.12); background: #090a0f; color: #fff;
+      border-radius: 12px; padding: 9px 11px; font-size: 12.5px; line-height: 1.45; font-family: inherit;
+      resize: vertical; min-height: 70px; outline: none;
+    }
+    .prompt-box-pro textarea:focus { border-color: var(--gold); }
+    .b-tab {
+      border: none; border-radius: 12px; background: transparent; color: #a1a1aa;
+      padding: 6px 4px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 10.5px; font-weight: 800; gap: 2px; cursor: pointer;
+    }
+    .b-tab .ic { font-size: 16px; line-height: 1; }
+    .b-tab.active { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+
+    /* Checkout Verification Modal */
+    #checkoutModal {
+      position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.82);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      backdrop-filter: blur(8px);
+    }
+    .modal-box {
+      width: 100%; max-width: 420px; background: var(--surface); border: 1px solid rgba(245,158,11,0.4);
+      border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast"></div>
+  <input id="photoUpload" type="file" accept="image/*" class="hidden" />
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       SCREEN 1: REQUIRED LOGIN OR BUY & SIGN UP WITH PROMO CODE GATE
+       (Zero "Download APK" anything — clean native app activation!)
+  ══════════════════════════════════════════════════════════════════ -->
+  <div id="gateScreen">
+    <div class="gate-wrap">
+      <div class="gate-hero">
+        <div class="brand-icon">P</div>
+        <h1 class="gate-title">PulseStudio Pro</h1>
+        <p class="gate-sub">Sign in with your siraOS email to activate, or choose a plan &amp; sign up. Have a promo code? Apply it on the Buy page for a discount or instant payment bypass.</p>
+      </div>
+
+      <div class="seg-tabs">
+        <button id="tabLoginBtn" type="button" class="seg-btn active" onclick="setGateMode('login')">Login to Activate</button>
+        <button id="tabBuyBtn" type="button" class="seg-btn" onclick="setGateMode('buy')">Buy &amp; Sign Up</button>
+      </div>
+
+      <div id="gateError" class="banner-err hidden"></div>
+
+      <!-- LOGIN PANEL -->
+      <form id="loginPanel" class="card" onsubmit="handleLoginSubmit(event)">
+        <div>
+          <h2 class="card-h">Login with Activated Email</h2>
+          <p class="card-p">Synced with your unified siraOS &amp; PulseStudio user database</p>
+        </div>
+        <div class="field">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" class="inp" placeholder="you@domain.com" required />
+        </div>
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" class="inp" placeholder="Enter your password" required />
+        </div>
+        <button id="loginSubmitBtn" type="submit" class="btn-primary">Login &amp; Activate App →</button>
+        <button type="button" class="btn-ghost" onclick="setGateMode('buy')">New user? Buy Plan, Sign Up or Enter Promo Code →</button>
+      </form>
+
+      <!-- BUY & SIGN UP PANEL (WITH SELECTABLE PLANS + PROMO DISCOUNT / BYPASS) -->
+      <form id="buyPanel" class="card hidden" onsubmit="handleBuyOrBypassSubmit(event)">
+        <div>
+          <h2 class="card-h">1. Select Your Plan</h2>
+          <p class="card-p">Every plan activates both PulseStudio Mobile &amp; your siraOS email account</p>
+        </div>
+
+        <div id="planCards" class="plan-list"></div>
+
+        <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:9px;">
+          <h2 class="card-h">2. Create Your Account</h2>
+          <input id="buyName" type="text" class="inp" placeholder="Your Name or Channel Name" />
+          <input id="buyEmail" type="email" class="inp" placeholder="Email Address (siraOS Activation)" required />
+          <input id="buyPass" type="password" class="inp" placeholder="Create Password (8+ characters)" minlength="6" required />
+        </div>
+
+        <div class="promo-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:12px; font-weight:800; color:#fde68a;">3. Promo Code (Discount or Payment Bypass)</span>
+            <button id="clearPromoBtn" type="button" class="hidden" onclick="clearPromo()" style="background:none;border:none;color:#a1a1aa;font-size:11px;font-weight:700;cursor:pointer;">Remove</button>
+          </div>
+          <div class="promo-row">
+            <input id="promoCodeInput" type="text" class="inp" placeholder="Enter Promo Code" />
+            <button id="applyPromoBtn" type="button" class="promo-apply" onclick="applyPromoCode()">Apply</button>
+          </div>
+          <div id="promoOk" class="banner-ok hidden"></div>
+          <div id="promoErr" class="banner-err hidden"></div>
+        </div>
+
+        <div class="price-summary">
+          <span id="summaryLabel" style="color:#d4d4d8;">Pro Annual</span>
+          <span id="summaryAmount" style="font-size:15px; font-weight:900; color:#fff;">$149.00</span>
+        </div>
+
+        <button id="buySubmitBtn" type="submit" class="btn-primary">Buy &amp; Activate · $149.00 →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LIVE CHECKOUT VERIFICATION SHEET (WHEN PAYING VIA CARD/PAYPAL) -->
+  <div id="checkoutModal" class="hidden">
+    <div class="modal-box">
+      <h2 class="card-h">Complete Secure Payment</h2>
+      <p id="checkoutDesc" class="card-p" style="font-size:12.5px; line-height:1.45;"></p>
+      <button type="button" class="btn-primary" onclick="launchLiveCheckoutWindow()">Open Secure Payment Page (Card / PayPal) →</button>
+      <button type="button" class="btn-primary emerald" onclick="verifyPaidCheckoutOrder()">✓ I Completed Payment — Activate Now</button>
+      <button type="button" class="btn-ghost" onclick="closeCheckoutModal()">Back to Plans &amp; Promo Code</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       SCREEN 2: FULL PULSESTUDIO MOBILE REELS CREATOR (UNLOCKED)
+  ══════════════════════════════════════════════════════════════════ -->
+  <div id="studioScreen" class="hidden">
+    <div id="otaUpdateBar" class="ota-bar hidden">
+      <span id="otaUpdateMsg">⚡ New PulseStudio update available!</span>
+      <button type="button" onclick="triggerOtaUpdateNow()">Update Now</button>
+    </div>
+    <input id="musicUpload" type="file" accept="audio/*" class="hidden" />
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="mini-logo">P</div>
+        <div style="min-width:0;">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="font-size:14px; font-weight:900; color:#fff;">PulseStudio</span>
+            <span id="acctPlanBadge" class="pro-pill">PRO</span>
+          </div>
+          <div id="acctEmailLabel" style="font-size:10.5px; color:#a1a1aa; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:170px;"></div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="btn-sm gold" onclick="setStudioTab('share'); exportReelVideo(false);">Export Video</button>
+        <button type="button" class="btn-sm dark" onclick="signOutApp()">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="studio-body">
+      <!-- Standard Elaborate AI Video & Movie Prompt Box -->
+      <form class="prompt-box-pro" onsubmit="handleMagicPrompt(event)">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:10.5px;">
+          <strong style="color:#fcd34d;">✦ AI Video &amp; Movie Prompt Director</strong>
+          <span style="color:#a1a1aa;">Exact character · Scenario · Up to 30m</span>
+        </div>
+        <textarea id="magicPromptInput" rows="3" placeholder="Describe everything: exact character (e.g. Martin Luther King Jr. or your customer photo), scenario (walking, gathered with crowd, crossing water, live music video, faceless + music), style (e.g. YouTube 10 Brutal Strategies WtOM36NH5EM intro to end), and length (15s to 30 min)…"></textarea>
+        <div class="pills-row" style="gap:5px;">
+          <button type="button" class="chip" style="font-size:10px; padding:4px 8px;" onclick="setPromptQuick('Create a 30 minute YouTube video like WtOM36NH5EM from intro to Strategy 1-10 to end screen with Machiavelli on building wealth')">🎬 10-Strategy YT</button>
+          <button type="button" class="chip" style="font-size:10px; padding:4px 8px;" onclick="setPromptQuick('Martin Luther King Jr. gathered with people addressing a crowd using his real picture speaking about courage')">🎤 MLK + Crowd</button>
+          <button type="button" class="chip" style="font-size:10px; padding:4px 8px;" onclick="setPromptQuick('Walking and crossing the water at golden sunset speaking about resilience')">🌊 Crossing Water</button>
+          <button type="button" class="chip" style="font-size:10px; padding:4px 8px;" onclick="setPromptQuick('Create a live musical video on concert stage with customer photo and beat lights')">🎵 Music Video</button>
+          <button type="button" class="chip" style="font-size:10px; padding:4px 8px;" onclick="setPromptQuick('Create a faceless video with soft studio piano music and bold captions')">🎭 Faceless</button>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="submit" class="btn-primary" style="min-height:40px; padding:8px 12px; font-size:12px; flex:1;">✦ Direct Exact Video</button>
+          <button type="button" class="btn-sm gold" style="min-height:40px; padding:8px 11px; border-radius:12px;" onclick="buildYouTube10StrategyFilm()">🎬 10-Strategy Film</button>
+        </div>
+      </form>
+
+      <!-- Live 60fps Animated Stage -->
+      <section class="stage-card">
+        <div class="stage-meta">
+          <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+            <span id="stageDot" style="width:8px; height:8px; border-radius:50%; background:#f59e0b; flex-shrink:0;"></span>
+            <strong id="stagePersonaLabel" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Machiavelli</strong>
+            <span style="color:#71717a;">·</span>
+            <span id="stageVoiceLabel" style="color:#fcd34d; font-weight:700;">Deep Male</span>
+            <span id="stageScenarioBadge" style="font-size:9.5px; color:#38bdf8; font-weight:800;"></span>
+          </div>
+          <div class="ar-pills">
+            <button type="button" class="ar-pill active" data-ar="9:16" onclick="setAspect('9:16')">9:16</button>
+            <button type="button" class="ar-pill" data-ar="16:9" onclick="setAspect('16:9')">16:9</button>
+            <button type="button" class="ar-pill" data-ar="1:1" onclick="setAspect('1:1')">1:1</button>
+          </div>
+        </div>
+
+        <div id="canvasBox" class="canvas-box" style="width:210px; height:373px;">
+          <canvas id="reelCanvas"></canvas>
+          <div id="rotBadge" class="rot-badge">↻ Auto-Quote · 30s</div>
+        </div>
+
+        <div class="transport">
+          <button id="playBtn" type="button" class="t-play" onclick="togglePlayPreview()">▶ Play Studio Voice</button>
+          <button type="button" class="t-next" onclick="nextQuote(false)">↻ Next Quote</button>
+        </div>
+      </section>
+
+      <!-- TAB 1: SCRIPT, VIDEO MODE, DURATION (UP TO 30M) & MULTI-PAGE STORYBOARD -->
+      <section id="panel-quote" class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2 class="card-h">Script, Mode &amp; Multi-Page Movie</h2>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-sm gold" onclick="generateAiQuotesForCurrent()">✦ AI Script</button>
+            <button type="button" class="btn-sm dark" onclick="toggleAddQuoteBox()">+ My Quote</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:11px; font-weight:800; color:#d4d4d8; margin-bottom:5px;">🎬 Video Production Mode</div>
+          <div id="modePills" class="pills-row"></div>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800; color:#d4d4d8; margin-bottom:5px;">
+            <span>⏱ Video Length (Up to 30 Min YouTube)</span>
+            <span id="durBadge" style="color:#38bdf8;">30s</span>
+          </div>
+          <div id="durPills" class="pills-row"></div>
+        </div>
+
+        <div id="addQuoteBox" class="hidden" style="background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.3); border-radius:14px; padding:11px; display:flex; flex-direction:column; gap:8px;">
+          <input id="customHookInp" type="text" class="inp" placeholder="Short Hook Headline (e.g. Protect Your Peace)" />
+          <textarea id="customQuoteInp" rows="3" class="inp" placeholder="Type your custom script/quote here…"></textarea>
+          <button type="button" class="btn-primary" style="min-height:40px; padding:9px;" onclick="saveCustomQuote()">Save &amp; Use My Quote</button>
+        </div>
+
+        <div class="field">
+          <label for="hookInp">Top Hook Headline / Title</label>
+          <input id="hookInp" type="text" class="inp" oninput="state.hook=this.value" />
+        </div>
+        <div class="field">
+          <label for="quoteInp">Spoken Narration Script</label>
+          <textarea id="quoteInp" rows="3" class="inp" oninput="state.quote=this.value; rebuildBeats();"></textarea>
+        </div>
+        <div class="field">
+          <label for="wmInp">Your Channel Watermark</label>
+          <input id="wmInp" type="text" class="inp" value="PulseStudio" oninput="state.watermark=this.value" />
+        </div>
+
+        <!-- Multi-Page Storyboard (supports WtOM36NH5EM Intro -> Strategy 1..10 -> End Screen) -->
+        <div style="background:#0b0c12; border:1px solid var(--border); border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+            <strong id="pagesHeaderLabel" style="font-size:11.5px; color:#fff;">📑 Multi-Page Scenes (0)</strong>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="btn-sm gold" style="font-size:10px; padding:4px 8px;" onclick="buildYouTube10StrategyFilm()">✦ 10-Strategy Intro→End</button>
+              <button type="button" class="btn-sm dark" style="font-size:10px; padding:4px 8px;" onclick="addStoryboardPage()">+ Add Page</button>
+            </div>
+          </div>
+          <div id="pagesList" style="display:flex; flex-direction:column; gap:6px; max-height:175px; overflow-y:auto;"></div>
+          <label style="display:flex; align-items:center; gap:7px; font-size:11px; color:#d4d4d8; cursor:pointer;">
+            <input id="endScreenChk" type="checkbox" onchange="state.includeEndScreen=this.checked" />
+            Include YouTube Subscribe End-Screen Outro (WtOM36NH5EM)
+          </label>
+        </div>
+
+        <div>
+          <div style="font-size:11.5px; font-weight:800; color:#d4d4d8; margin-bottom:6px;">↻ Auto-Rotate Personality Quotes</div>
+          <div id="rotPills" class="pills-row"></div>
+        </div>
+
+        <div>
+          <div style="font-size:11.5px; font-weight:800; color:#a1a1aa; margin-bottom:6px;">Quote Library (Tap to load)</div>
+          <div id="quoteList" class="q-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CHARACTER (26 MALE/FEMALE ICONS + CUSTOMER PHOTO) & LIVE SCENARIO -->
+      <section id="panel-character" class="panel-card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <h2 class="card-h">Character &amp; Live Scenario</h2>
+            <p class="card-p">♂ Male &amp; ♀ Female icons synced with voice · Upload Customer Photo</p>
+          </div>
+          <button type="button" class="btn-sm dark" onclick="document.getElementById('photoUpload').click()">📷 Photo</button>
+        </div>
+
+        <div id="charGenderPills" class="pills-row"></div>
+
+        <div>
+          <div style="font-size:11px; font-weight:800; color:#fcd34d; margin-bottom:5px;">🎥 Character Scenario &amp; Behavior</div>
+          <div id="scenarioPills" class="pills-row"></div>
+        </div>
+
+        <div class="char-scroll">
+          <div id="charGrid" class="char-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CRYSTAL-CLEAR MALE & FEMALE VOICES (ZERO NOISE!) + CLEAN MUSIC / UPLOAD SONG -->
+      <section id="panel-voice" class="panel-card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <h2 class="card-h">♂ Male &amp; ♀ Female Studio Voices</h2>
+            <p class="card-p">Zero background noise · Male voice loads Male icons, Female loads Female</p>
+          </div>
+          <button type="button" class="btn-sm gold" onclick="togglePlayPreview()">🔊 Test</button>
+        </div>
+        <div id="voiceGenderPills" class="pills-row"></div>
+        <div id="voiceGrid" class="voice-grid"></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; background:#0b0c12; padding:10px; border-radius:14px; border:1px solid var(--border);">
+          <div class="field">
+            <label>Pitch (<span id="pitchVal">0%</span>)</label>
+            <input id="pitchRange" type="range" min="-0.12" max="0.18" step="0.02" value="0" oninput="state.pitchOffset=parseFloat(this.value); document.getElementById('pitchVal').textContent=Math.round(state.pitchOffset*100)+'%';" />
+          </div>
+          <div class="field">
+            <label>Speed (<span id="speedVal">1.0×</span>)</label>
+            <input id="speedRange" type="range" min="0.80" max="1.25" step="0.05" value="1" oninput="state.speed=parseFloat(this.value); document.getElementById('speedVal').textContent=state.speed.toFixed(2)+'×';" />
+          </div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:11.5px; font-weight:800; color:#d4d4d8;">Clean Music Score (Zero Buzz/Hum)</span>
+            <button type="button" class="btn-sm dark" style="font-size:10px; padding:4px 9px;" onclick="document.getElementById('musicUpload').click()">🎵 Upload Song</button>
+          </div>
+          <div id="musicPills" class="pills-row"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SCHEDULE UP TO 10 SUBSEQUENT POSTS AHEAD (DAYS, WEEKS, MONTHS!) -->
+      <section id="panel-schedule" class="panel-card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <h2 class="card-h">📅 Schedule Up to 10 Posts</h2>
+            <p class="card-p">Program 1–10 subsequent posts ahead across days, weeks, or months</p>
+          </div>
+          <span id="schedCountBadge" class="pro-pill">0 Queued</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; background:#0b0c12; padding:10px; border-radius:14px; border:1px solid var(--border);">
+          <div class="field">
+            <label>Posts Ahead (1–10)</label>
+            <input id="schedCountInp" type="number" min="1" max="10" value="5" class="inp" style="padding:8px 10px;" />
+          </div>
+          <div class="field">
+            <label>Every (Step)</label>
+            <input id="schedStepInp" type="number" min="1" max="30" value="2" class="inp" style="padding:8px 10px;" />
+          </div>
+          <div class="field">
+            <label>Interval Unit</label>
+            <select id="schedUnitInp" class="inp" style="padding:8px 10px;">
+              <option value="days">Days Ahead</option>
+              <option value="weeks">Weeks Ahead</option>
+              <option value="months">Months Ahead</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Start Date &amp; Time</label>
+            <input id="schedStartInp" type="datetime-local" class="inp" style="padding:8px 8px; font-size:11px;" />
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" style="min-height:42px; padding:10px;" onclick="programScheduledPosts()">✦ Program Upcoming Posts Queue</button>
+        <div id="schedList" style="display:flex; flex-direction:column; gap:7px; max-height:240px; overflow-y:auto;"></div>
+      </section>
+
+      <!-- TAB 5: STYLE, EXPORT & SHARE -->
+      <section id="panel-share" class="panel-card hidden">
+        <h2 class="card-h">12 Studio Templates &amp; Captions</h2>
+        <div id="stylePills" class="pills-row"></div>
+        <div id="captionPills" class="pills-row"></div>
+
+        <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:9px;">
+          <button id="exportBtn" type="button" class="btn-primary" onclick="exportReelVideo(false)">🎬 Export HD Video with Voiceover</button>
+          <button id="shareReelBtn" type="button" class="btn-primary emerald" onclick="exportReelVideo(true)">🚀 Export &amp; Share to YouTube / Facebook / TikTok</button>
+          <p id="exportStatus" class="card-p" style="text-align:center;"></p>
+        </div>
+
+        <div style="border-top:1px solid var(--border); padding-top:12px;">
+          <div style="font-size:12px; font-weight:800; color:#fff; margin-bottom:8px;">Quick Open Connected Social Composers</div>
+          <div class="pills-row">
+            <button type="button" class="chip" onclick="openSocial('https://business.facebook.com/latest/reels_composer')">Facebook Reels</button>
+            <button type="button" class="chip" onclick="openSocial('https://studio.youtube.com')">YouTube Studio</button>
+            <button type="button" class="chip" onclick="openSocial('https://www.instagram.com/')">Instagram</button>
+            <button type="button" class="chip" onclick="openSocial('https://www.tiktok.com/tiktokstudio/upload')">TikTok</button>
+            <button type="button" class="chip" onclick="shareCaptionOnly()">📤 Share Caption</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <div class="bottom-grid">
+        <button class="b-tab active" data-tab="quote" onclick="setStudioTab('quote')"><span class="ic">✦</span><span>Script</span></button>
+        <button class="b-tab" data-tab="character" onclick="setStudioTab('character')"><span class="ic">👤</span><span>Scene</span></button>
+        <button class="b-tab" data-tab="voice" onclick="setStudioTab('voice')"><span class="ic">🎙</span><span>Voice</span></button>
+        <button class="b-tab" data-tab="schedule" onclick="setStudioTab('schedule')"><span class="ic">📅</span><span>Queue</span></button>
+        <button class="b-tab" data-tab="share" onclick="setStudioTab('share')"><span class="ic">🚀</span><span>Export</span></button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    /* ── Pure-JS SHA-256 (works reliably in file:// Android WebView without requiring crypto.subtle) ── */
+    function sha256Hex(ascii) {
+      function rightRotate(v, a) { return (v >>> a) | (v << (32 - a)); }
+      var maxWord = Math.pow(2, 32), i, j, result = '';
+      var words = [], asciiBitLength = ascii.length * 8;
+      var hash = sha256Hex.h = sha256Hex.h || [], k = sha256Hex.k = sha256Hex.k || [], primeCounter = k.length;
+      var isComposite = {};
+      for (var cand = 2; primeCounter < 64; cand++) {
+        if (!isComposite[cand]) {
+          for (i = 0; i < 313; i += cand) isComposite[i] = cand;
+          hash[primeCounter] = (Math.pow(cand, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (Math.pow(cand, 1 / 3) * maxWord) | 0;
+        }
+      }
+      var h = hash.slice(0, 8);
+      ascii += '\x80';
+      while (ascii.length % 64 - 56) ascii += '\x00';
+      for (i = 0; i < ascii.length; i++) {
+        j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words.length] = ((asciiBitLength / maxWord) | 0);
+      words[words.length] = (asciiBitLength);
+      for (j = 0; j < words.length;) {
+        var w = words.slice(j, j += 16), oldHash = h.slice(0);
+        for (i = 0; i < 64; i++) {
+          var w15 = w[i - 15], w2 = w[i - 2];
+          var a = h[0], e = h[4];
+          var temp1 = h[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & h[5]) ^ ((~e) & h[6])) + k[i]
+            + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+          var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+          h = [(temp1 + temp2) | 0].concat(h);
+          h[4] = (h[4] + temp1) | 0;
+          h.pop();
+        }
+        for (i = 0; i < 8; i++) h[i] = (h[i] + oldHash[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          var b = (h[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    const APP_ID = 'pulsestudio-mobile';
+    const CLOUD_API = 'https://sir-a-studio-payments.discointrade-378.workers.dev';
+    const LIVE_CHECKOUT_URL = 'https://discointrade.github.io/siraOS/checkout/';
+    const LIVE_PROMO_URLS = [
+      'https://discointrade.github.io/siraOS/downloads/promo-registry.json',
+      'https://sechvault.com/downloads/promo-registry.json'
+    ];
+
+    async function cloudApiCall(method, path, bodyObj) {
+      const fullUrl = path.startsWith('http') ? path : (CLOUD_API + path);
+      if (window.PulseAndroidBridge && typeof window.PulseAndroidBridge.apiCall === 'function') {
+        try {
+          const raw = window.PulseAndroidBridge.apiCall(method, fullUrl, bodyObj ? JSON.stringify(bodyObj) : '', '');
+          return JSON.parse(raw);
+        } catch (e) {
+          return { ok: false, status: 0, data: {} };
+        }
+      }
+      try {
+        const res = await fetch(fullUrl, {
+          method,
+          headers: bodyObj ? { 'Content-Type': 'application/json' } : {},
+          body: bodyObj ? JSON.stringify(bodyObj) : undefined
+        });
+        const data = await res.json().catch(() => ({}));
+        return { ok: res.ok, status: res.status, data };
+      } catch (e) {
+        return { ok: false, status: 0, data: {} };
+      }
+    }
+
+    function evaluateOrderUnlocksThisApp(order) {
+      if (!order || !/paid|settled|complete|active/i.test(String(order.status || ''))) return null;
+      const pid = String(order.planId || order.plan_id || order.productId || '').toLowerCase();
+      if (!pid) return null;
+      if (pid.includes('sira-ecosystem-bundle') || pid.includes('sovereign-enterprise-lifetime') || pid.includes('unified-bundle')) {
+        return { matched: true, via: 'Sir A Complete Sovereign Bundle', isLifetime: pid.includes('lifetime'), badge: 'BUNDLE PRO' };
+      }
+      if (pid.includes('sovereign-2tb-elite')) {
+        return { matched: true, via: 'Sovereign 2TB Elite Bundle', isLifetime: false, badge: 'ELITE BUNDLE' };
+      }
+      if (pid === 'lifetime' || pid === 'studio-pro-yearly' || pid === 'studio-pro-monthly') {
+        return { matched: true, via: 'Sir A. Studio Pro Suite', isLifetime: pid === 'lifetime', badge: 'STUDIO SUITE' };
+      }
+      if (pid.includes('siraos-enterprise')) {
+        return { matched: true, via: 'siraOS Enterprise Seat', isLifetime: false, badge: 'ENTERPRISE' };
+      }
+      if (pid.includes('pulsestudio') || pid.includes('pulse-monthly') || pid.includes('pulse-annual') || pid.includes('pulse-lifetime')) {
+        const isLife = pid.includes('lifetime');
+        return { matched: true, via: isLife ? 'PulseStudio Sovereign Lifetime' : 'PulseStudio Mobile Pro', isLifetime: isLife, badge: isLife ? 'PRO LIFE' : 'PRO ACTIVE' };
+      }
+      return null;
+    }
+
+    /* Build-time embedded promo registry snapshot (auto-refreshed live from Owner Admin Panel CDN!) */
+    const EMBEDDED_PROMO_REGISTRY = /*__PROMO_REGISTRY_JSON__*/{"version":3,"updatedAt":"2026-12-14T23:20:48.485Z","entries":[{"codeHash":"035b2fcee2803bd184bbdf12290d6e55a52adf4da4b065aeba631da783ca126c","boundEmailHash":null,"label":"50% Off Creator Launch","promoType":"percent_off","valueNum":50,"productScope":"all","bypassPayment":false,"bypassPlanId":"pulse-lifetime","grantsSiraOsActivation":true,"maxUses":250,"usesCount":0,"expiresAt":null},{"codeHash":"d5ef54cc8c88fc25f510c46c95500a9027874356d2132832aa31c9a32f1968d4","boundEmailHash":null,"label":"Bypass Billing — Permanent Lifetime Unlock ($0.00)","promoType":"lifetime_unlock","valueNum":100,"productScope":"pulsestudio-mobile","bypassPayment":true,"bypassPlanId":"pulse-lifetime","grantsSiraOsActivation":true,"maxUses":2,"usesCount":0,"expiresAt":null},{"codeHash":"1656311721fc187ae8275d7684bd8457e71855f5fc8aa6bc53cc3a5f2ef2e38d","boundEmailHash":null,"label":"Bypass Billing — Permanent Lifetime Unlock ($0.00)","promoType":"lifetime_unlock","valueNum":100,"productScope":"all","bypassPayment":true,"bypassPlanId":"pulse-lifetime","grantsSiraOsActivation":false,"maxUses":0,"usesCount":0,"expiresAt":null},{"codeHash":"a19186d608259e5e863d021f42f71532b5d139ff8283bdfd052bf11d51e95ebd","boundEmailHash":null,"label":"VIP Permanent Lifetime Unlock","promoType":"lifetime_unlock","valueNum":100,"productScope":"all","bypassPayment":true,"bypassPlanId":"pulse-lifetime","grantsSiraOsActivation":true,"maxUses":50,"usesCount":0,"expiresAt":null}],"emailActivations":[{"codeHash":"8ed3f5a91e432e3b02ea83a2b2bf5eb9cda009036b79aa17b950460114a76fe9","pairHash":"3da9889967eb9dca4807f78993afeca7a1c07742e99048d47cb32fed26a4a08c","products":["sira-studio"],"planId":"mysql-verified-pro","isLifetime":true,"maxDevices":3,"maxActivations":5,"activationsUsed":0,"expiresAt":null},{"codeHash":"baacef2b6419c8466c3054c252e67363cd64c2e56c60e4cb8546196c249c3b6e","pairHash":"53acf93c27dcdc68bb8b0c9c40ea7e4e1186b90e3ebd1f4bb5d94b3419d754bd","products":["sira-studio"],"planId":"mysql-verified-pro","isLifetime":true,"maxDevices":3,"maxActivations":5,"activationsUsed":0,"expiresAt":null},{"codeHash":"34795911474469c11489a7c7fdc66b36c0292a8a14524da3ee79f48720d6547e","pairHash":"811fbd8dc6ca6ca2c09f0a2b0d01bbcb487720704549ef0288c92f9cf4f23cc3","products":["siraos-pro","pulsestudio-mobile","pulsestudio-pro"],"planId":"pulse-lifetime","isLifetime":true,"maxDevices":3,"maxActivations":5,"activationsUsed":0,"expiresAt":null},{"codeHash":"a0c904767ac21218b2be64c80d136a7e8061fe72b9a493abc592b2a13b932862","pairHash":"b94da7aa95d643273310fb1b0a3b4a1b703b1b3dca57ab484766a9acaee2a13b","products":["pulsestudio-mobile"],"planId":"promo-lifetime","isLifetime":true,"maxDevices":3,"maxActivations":5,"activationsUsed":0,"expiresAt":null}]}/*__END_PROMO_REGISTRY__*/;
+    let livePromoEntries = Array.isArray(EMBEDDED_PROMO_REGISTRY.entries) ? EMBEDDED_PROMO_REGISTRY.entries : [];
+    let liveEmailActivations = Array.isArray(EMBEDDED_PROMO_REGISTRY.emailActivations) ? EMBEDDED_PROMO_REGISTRY.emailActivations : [];
+
+    const PLANS = [
+      { id: 'pulse-monthly', name: 'Creator Monthly', price: 19.99, cycle: '/mo', badge: '', sub: 'Unlimited HD Reels · 20 Personalities · 16 Voices · siraOS Sync' },
+      { id: 'pulse-annual', name: 'Pro Annual', price: 149.0, cycle: '/yr', badge: 'SAVE 38%', sub: '$12.42/mo · Full Mobile + Desktop + Unified siraOS Activation' },
+      { id: 'pulse-lifetime', name: 'Sovereign Lifetime', price: 249.0, cycle: 'once', badge: 'PERMANENT', sub: 'Pay once, own forever · Permanent PulseStudio + siraOS Unlock' },
+      { id: 'sira-ecosystem-bundle', name: 'Sir A Complete Sovereign Bundle', price: 129.0, cycle: '/yr', badge: 'ALL APPS', sub: 'Auto-activates PulseStudio, siraOS, Sir A Studio, Book Studio, Stock Trade & GPS on login' }
+    ];
+
+    const VOICES = [
+      // Real Male Studio Voices (explicit gender='male' + distinct Android Voice variants + clean natural pitch!)
+      { id: 'orator', gender: 'male', variantIdx: 0, name: 'Resonant Male Orator', short: '♂ Orator', badge: 'MLK Style', pitch: 0.94, rate: 0.92, lang: 'en-US', desc: 'Commanding hall male baritone with crisp clarity' },
+      { id: 'deep', gender: 'male', variantIdx: 1, name: 'Deep Male Baritone', short: '♂ Deep', badge: 'Viral #1', pitch: 0.90, rate: 0.92, lang: 'en-US', desc: 'Rich clean male baritone authority (zero noise)' },
+      { id: 'big', gender: 'male', variantIdx: 2, name: 'Big Cinematic Male', short: '♂ Big', badge: 'Epic', pitch: 0.86, rate: 0.88, lang: 'en-US', desc: 'Bold movie-trailer male chest voice' },
+      { id: 'wise-elder', gender: 'male', variantIdx: 3, name: 'Wise Elder Male', short: '♂ Elder', badge: 'FB Reels', pitch: 0.92, rate: 0.86, lang: 'en-GB', desc: 'Warm seasoned grandfatherly wisdom' },
+      { id: 'noir', gender: 'male', variantIdx: 4, name: 'Dramatic Noir Male', short: '♂ Noir', badge: 'Strategy', pitch: 0.89, rate: 0.90, lang: 'en-GB', desc: 'Velvet low British male narration for Machiavelli' },
+      { id: 'stoic', gender: 'male', variantIdx: 5, name: 'Stoic Philosopher Male', short: '♂ Stoic', badge: 'Philosophy', pitch: 0.91, rate: 0.88, lang: 'en-US', desc: 'Calm weathered stoic male stillness' },
+      { id: 'documentary', gender: 'male', variantIdx: 0, name: 'British Doc Male', short: '♂ Doc UK', badge: 'YouTube 30m', pitch: 0.96, rate: 0.96, lang: 'en-GB', desc: 'Crisp BBC-style male documentary voice' },
+      { id: 'viral', gender: 'male', variantIdx: 1, name: 'Energetic Creator Male', short: '♂ Viral', badge: 'Fast', pitch: 1.02, rate: 1.06, lang: 'en-US', desc: 'Punchy male creator energy for Shorts & Music Videos' },
+      { id: 'tiny', gender: 'male', variantIdx: 2, name: 'Tiny Playful Male', short: '♂ Tiny', badge: 'Unique', pitch: 1.24, rate: 1.05, lang: 'en-US', desc: 'Bright miniature playful male voice' },
+      // Real Female Studio Voices (explicit gender='female' -> loads Female Characters!)
+      { id: 'female-warm', gender: 'female', variantIdx: 0, name: 'Warm Female Storyteller', short: '♀ Warm', badge: 'Maya Style', pitch: 1.00, rate: 0.92, lang: 'en-US', desc: 'Poetic warm soulful female storyteller' },
+      { id: 'female-pro', gender: 'female', variantIdx: 1, name: 'Crisp Female Studio', short: '♀ Studio', badge: 'Creator #1', pitch: 1.04, rate: 0.98, lang: 'en-US', desc: 'Ultra-clear modern female creator voice' },
+      { id: 'female-empress', gender: 'female', variantIdx: 2, name: 'Sovereign Empress UK', short: '♀ Empress', badge: 'Regal UK', pitch: 0.96, rate: 0.91, lang: 'en-GB', desc: 'Regal British female alto for Cleopatra & Elizabeth' },
+      { id: 'female-orator', gender: 'female', variantIdx: 3, name: 'Heroic Female Orator', short: '♀ Orator', badge: 'Heroic', pitch: 0.99, rate: 0.93, lang: 'en-US', desc: 'Passionate female courage voice for Harriet & Joan' },
+      { id: 'female-doc', gender: 'female', variantIdx: 4, name: 'Documentary Female', short: '♀ Doc UK', badge: 'YouTube 30m', pitch: 1.01, rate: 0.96, lang: 'en-GB', desc: 'Refined British female narrator for long-form films' },
+      { id: 'whisper', gender: 'female', variantIdx: 5, name: 'Midnight Velvet Female', short: '♀ Soft', badge: 'Calm', pitch: 0.98, rate: 0.86, lang: 'en-US', desc: 'Clear gentle late-night female reflection' },
+      { id: 'tiny-female', gender: 'female', variantIdx: 1, name: 'Tiny Spark Female', short: '♀ Tiny', badge: 'Playful', pitch: 1.24, rate: 1.05, lang: 'en-US', desc: 'Crisp high-energy playful female voice' }
+    ];
+
+    const PERSONALITIES = [
+      { id: 'mlk', gender: 'male', name: 'Martin Luther King Jr.', era: '1929 – 1968', role: 'Civil Rights Icon & Real Photo', img: 'portraits/mlk.jpg', accent: '#EAB308', style: 'orator-documentary', caption: 'classic-serif', voice: 'orator', scenario: 'gathered-crowd', quotes: [
+        { hook: 'Keep Moving Forward', text: 'If you cannot fly, then run. If you cannot run, then walk. If you cannot walk, then crawl. Whatever you do, keep moving forward.' },
+        { hook: 'Light Always Wins', text: 'Darkness cannot drive out darkness; only light can do that. Hate cannot drive out hate; only love can do that.' },
+        { hook: 'Take the First Step', text: 'Faith is taking the first step even when you do not see the whole staircase.' }
+      ]},
+      { id: 'machiavelli', gender: 'male', name: 'Niccolò Machiavelli', era: '1469 – 1527', role: 'Master of Strategy & Power', img: 'portraits/machiavelli.jpg', accent: '#F5B942', style: 'machiavelli-cinema', caption: 'machiavelli-caps', voice: 'deep', scenario: 'candlelit-study', quotes: [
+        { hook: 'Income Is Not Power', text: 'You were told to work hard and play by the rules. Yet quiet leverage builds kingdoms while loud obedience only earns enough to survive.' },
+        { hook: 'Be Respected, Never Begged', text: 'It is far safer to be respected than merely liked. Affection fades when favors stop, but calculated leverage endures every season.' },
+        { hook: 'Hide Your Next Move', text: 'Never reveal your ambition to those who cannot fund it or protect it. A plan spoken too early becomes a weapon in your rival’s hands.' }
+      ]},
+      { id: 'wise-elder', gender: 'male', name: 'The Wise Elder', era: 'Timeless Fireside Wisdom', role: '106K Viral FB Reels Style', img: 'portraits/wise-elder.jpg', accent: '#E5E7EB', style: 'fb-letterbox-wisdom', caption: 'clean-lowercase', voice: 'wise-elder', scenario: 'candlelit-study', quotes: [
+        { hook: "Don't Give Too Much", text: 'When you give too much, they will expect more. When you forgive too fast, they will hurt you again. Protect your quiet peace.' },
+        { hook: 'Stop Explaining Yourself', text: 'People committed to misunderstanding you will twist even your kindness. Say it once calmly, then let your distance speak.' }
+      ]},
+      { id: 'escobar', gender: 'male', name: 'Pablo Escobar', era: 'Historical Crime Drama', role: 'Noir Grit & Loyalty Archetype', img: 'portraits/escobar.jpg', accent: '#EF4444', style: 'noir-drama-portrait', caption: 'machiavelli-caps', voice: 'noir', scenario: 'rainy-noir', quotes: [
+        { hook: 'Silence Before Every Strike', text: 'Only fools announce what they are building before the foundation dries. Move in shadow, stay patient, and never show hunger.' },
+        { hook: 'Loyalty Beats Crowds', text: 'Surround yourself with loyal minds, because a small circle of truth beats a stadium of actors.' }
+      ]},
+      { id: 'marcus-aurelius', gender: 'male', name: 'Marcus Aurelius', era: '121 – 180 AD', role: 'Roman Emperor & Stoic', img: 'portraits/marcus-aurelius.jpg', accent: '#D4AF37', style: 'viral-karaoke-reel', caption: 'gold-karaoke', voice: 'stoic', scenario: 'mountain-sunrise', quotes: [
+        { hook: 'Own Your Mind First', text: 'You have power over your mind — not outside events. Realize this, and you will find unbreakable strength.' },
+        { hook: 'The Obstacle Is the Way', text: 'The impediment to action advances action. What stands in the way becomes the way.' }
+      ]},
+      { id: 'sun-tzu', gender: 'male', name: 'Sun Tzu', era: '544 – 496 BC', role: 'Author of The Art of War', img: 'portraits/sun-tzu.jpg', accent: '#14B8A6', style: 'machiavelli-cinema', caption: 'machiavelli-caps', voice: 'noir', scenario: 'crossing-water', quotes: [
+        { hook: 'Win Without Fighting', text: 'The supreme art of war is to subdue the enemy without fighting. True mastery wins through positioning before the battle begins.' }
+      ]},
+      { id: 'seneca', gender: 'male', name: 'Seneca', era: '4 BC – 65 AD', role: 'Stoic Statesman', img: 'portraits/seneca.jpg', accent: '#F59E0B', style: 'fb-letterbox-wisdom', caption: 'clean-lowercase', voice: 'deep', scenario: 'candlelit-study', quotes: [
+        { hook: 'Stop Suffering in Imagination', text: 'We suffer more often in imagination than in reality. Most of the storms you fear never arrive.' }
+      ]},
+      { id: 'nietzsche', gender: 'male', name: 'Friedrich Nietzsche', era: '1844 – 1900', role: 'Philosopher of Will', img: 'portraits/nietzsche.jpg', accent: '#FB923C', style: 'machiavelli-cinema', caption: 'machiavelli-caps', voice: 'big', scenario: 'mountain-sunrise', quotes: [
+        { hook: 'Find Your Why', text: 'He who has a why to live for can bear almost any how. Purpose turns pressure into fuel.' }
+      ]},
+      { id: 'einstein', gender: 'male', name: 'Albert Einstein', era: '1879 – 1955', role: 'Genius Physicist', img: 'portraits/einstein.jpg', accent: '#38BDF8', style: 'orator-documentary', caption: 'classic-serif', voice: 'documentary', scenario: 'candlelit-study', quotes: [
+        { hook: 'Imagination Beats Knowledge', text: 'Imagination is more important than knowledge. In the middle of difficulty lies opportunity.' }
+      ]},
+      { id: 'tesla', gender: 'male', name: 'Nikola Tesla', era: '1856 – 1943', role: 'Visionary Inventor', img: 'portraits/tesla.jpg', accent: '#60A5FA', style: 'viral-karaoke-reel', caption: 'gold-karaoke', voice: 'deep', scenario: 'rainy-noir', quotes: [
+        { hook: 'Secrets of the Universe', text: 'If you want to find the secrets of the universe, think in terms of energy, frequency, and vibration.' }
+      ]},
+      { id: 'mandela', gender: 'male', name: 'Nelson Mandela', era: '1918 – 2013', role: 'Statesman of Grit', img: 'portraits/mandela.jpg', accent: '#10B981', style: 'orator-documentary', caption: 'classic-serif', voice: 'orator', scenario: 'gathered-crowd', quotes: [
+        { hook: 'I Never Lose', text: 'I never lose. I either win, or I learn. It always seems impossible until it is done.' }
+      ]},
+      { id: 'malcolm-x', gender: 'male', name: 'Malcolm X', era: '1925 – 1965', role: 'Fearless Orator', img: 'portraits/malcolm-x.jpg', accent: '#F59E0B', style: 'noir-drama-portrait', caption: 'machiavelli-caps', voice: 'orator', scenario: 'gathered-crowd', quotes: [
+        { hook: 'Prepare Today for Tomorrow', text: 'Education is the passport to the future, for tomorrow belongs to those who prepare for it today.' }
+      ]},
+      { id: 'bruce-lee', gender: 'male', name: 'Bruce Lee', era: '1940 – 1973', role: 'Martial Philosopher', img: 'portraits/bruce-lee.jpg', accent: '#EF4444', style: 'viral-karaoke-reel', caption: 'gold-karaoke', voice: 'viral', scenario: 'crossing-water', quotes: [
+        { hook: 'Be Water, My Friend', text: 'Empty your mind, be formless, shapeless, like water. Water can flow or it can crash. Be water, my friend.' }
+      ]},
+      { id: 'steve-jobs', gender: 'male', name: 'Steve Jobs', era: '1955 – 2011', role: 'Visionary Builder', img: 'portraits/steve-jobs.jpg', accent: '#A1A1AA', style: 'viral-karaoke-reel', caption: 'gold-karaoke', voice: 'documentary', scenario: 'podcast-studio', quotes: [
+        { hook: 'Focus Means Saying No', text: 'Your time is limited, so do not waste it living someone else’s life. Stay hungry, stay foolish.' }
+      ]},
+      { id: 'napoleon', gender: 'male', name: 'Napoleon Bonaparte', era: '1769 – 1821', role: 'Imperial Strategist', img: 'portraits/napoleon.jpg', accent: '#F59E0B', style: 'machiavelli-cinema', caption: 'machiavelli-caps', voice: 'big', scenario: 'mountain-sunrise', quotes: [
+        { hook: 'Victory Belongs to Persistence', text: 'Never interrupt your enemy when he is making a mistake. Victory belongs to the most persevering.' }
+      ]},
+      { id: 'aristotle', gender: 'male', name: 'Aristotle', era: '384 – 322 BC', role: 'Architect of Habit', img: 'portraits/aristotle.jpg', accent: '#F59E0B', style: 'fb-letterbox-wisdom', caption: 'clean-lowercase', voice: 'documentary', scenario: 'walking', quotes: [
+        { hook: 'Excellence Is a Habit', text: 'We are what we repeatedly do. Excellence, then, is not an act, but a habit.' }
+      ]},
+      { id: 'churchill', gender: 'male', name: 'Winston Churchill', era: '1874 – 1965', role: 'Wartime Orator', img: 'portraits/churchill.jpg', accent: '#D97706', style: 'orator-documentary', caption: 'machiavelli-caps', voice: 'big', scenario: 'gathered-crowd', quotes: [
+        { hook: 'Keep Going Through the Storm', text: 'If you are going through hell, keep going. Success is not final, failure is not fatal: it is the courage to continue that counts.' }
+      ]},
+      // ── 8 ICONIC FEMALE PERSONALITIES (Loaded automatically with Female Voices!) ──
+      { id: 'maya-angelou', gender: 'female', name: 'Maya Angelou', era: '1928 – 2014', role: 'Poet of Courage', img: 'portraits/maya-angelou.jpg', accent: '#F472B6', style: 'orator-documentary', caption: 'classic-serif', voice: 'female-warm', scenario: 'gathered-crowd', quotes: [
+        { hook: 'Believe Them the First Time', text: 'When someone shows you who they are, believe them the first time. People never forget how you made them feel.' },
+        { hook: 'Still I Rise', text: 'You may encounter many defeats, but you must not be defeated. Let dignity be your daily rhythm.' }
+      ]},
+      { id: 'cleopatra', gender: 'female', name: 'Cleopatra VII', era: '69 – 30 BC', role: 'Sovereign of Influence', img: 'portraits/cleopatra.jpg', accent: '#FACC15', style: 'orator-documentary', caption: 'classic-serif', voice: 'female-empress', scenario: 'crossing-water', quotes: [
+        { hook: 'Presence Commands the Room', text: 'True influence does not beg for attention; it enters with preparation, poise, and strategy.' }
+      ]},
+      { id: 'marie-curie', gender: 'female', name: 'Marie Curie', era: '1867 – 1934', role: 'Two-Time Nobel Pioneer', img: 'portraits/marie-curie.jpg', accent: '#38BDF8', style: 'orator-documentary', caption: 'classic-serif', voice: 'female-pro', scenario: 'candlelit-study', quotes: [
+        { hook: 'Nothing Is to Be Feared', text: 'Nothing in life is to be feared, it is only to be understood. Now is the time to understand more, so that we may fear less.' }
+      ]},
+      { id: 'harriet-tubman', gender: 'female', name: 'Harriet Tubman', era: '1822 – 1913', role: 'Heroine of Freedom', img: 'portraits/harriet-tubman.jpg', accent: '#F59E0B', style: 'orator-documentary', caption: 'classic-serif', voice: 'female-orator', scenario: 'crossing-water', quotes: [
+        { hook: 'Keep Going Forward', text: 'Every great dream begins with a dreamer. Always remember, you have within you the strength, the patience, and the passion to reach for the stars.' }
+      ]},
+      { id: 'frida-kahlo', gender: 'female', name: 'Frida Kahlo', era: '1907 – 1954', role: 'Icon of Resilience', img: 'portraits/frida-kahlo.jpg', accent: '#EC4899', style: 'viral-karaoke-reel', caption: 'gold-karaoke', voice: 'female-warm', scenario: 'nature-forest', quotes: [
+        { hook: 'Wings to Fly', text: 'Feet, what do I need you for when I have wings to fly? Turn every challenge into art and courage.' }
+      ]},
+      { id: 'queen-elizabeth', gender: 'female', name: 'Queen Elizabeth I', era: '1533 – 1603', role: 'Golden Age Sovereign', img: 'portraits/queen-elizabeth.jpg', accent: '#FACC15', style: 'machiavelli-cinema', caption: 'classic-serif', voice: 'female-empress', scenario: 'gathered-crowd', quotes: [
+        { hook: 'I See Much, Say Little', text: 'I see, and I say nothing. Restraint and quiet preparation are the highest shield of lasting leadership.' }
+      ]},
+      { id: 'eleanor-roosevelt', gender: 'female', name: 'Eleanor Roosevelt', era: '1884 – 1962', role: 'Voice of Dignity', img: 'portraits/eleanor-roosevelt.jpg', accent: '#60A5FA', style: 'orator-documentary', caption: 'classic-serif', voice: 'female-doc', scenario: 'gathered-crowd', quotes: [
+        { hook: 'Own Your Consent', text: 'No one can make you feel inferior without your consent. The future belongs to those who believe in their dreams.' }
+      ]},
+      { id: 'joan-of-arc', gender: 'female', name: 'Joan of Arc', era: '1412 – 1431', role: 'Fearless Leader', img: 'portraits/joan-of-arc.jpg', accent: '#FB923C', style: 'live-human-movie', caption: 'machiavelli-caps', voice: 'female-orator', scenario: 'mountain-sunrise', quotes: [
+        { hook: 'Born to Be Fearless', text: 'I am not afraid; I was born to do this. Step boldly into the arena and conviction turns moments into history.' }
+      ]},
+      { id: 'custom', gender: 'any', name: 'Customer Photo / Live Person', era: 'Live Human Video', role: 'Upload Photo -> Live Movie', img: 'portraits/yt-scene-bridge.jpg', accent: '#38BDF8', style: 'live-human-movie', caption: 'gold-karaoke', voice: 'deep', scenario: 'walking', quotes: [
+        { hook: 'Your Story Comes Alive', text: 'Every unforgettable journey starts with a single bold step. Walk forward with clarity and let your vision shine.' }
+      ]}
+    ];
+
+    const YT_DIORAMAS = [
+      'portraits/yt-scene-study.jpg',
+      'portraits/yt-scene-vault.jpg',
+      'portraits/yt-scene-chess.jpg',
+      'portraits/yt-scene-bridge.jpg'
+    ];
+
+    const VIDEO_MODES = [
+      { id: 'personality-reel', label: 'Personality', tpl: 'orator-documentary', sc: 'gathered-crowd', ar: '9:16' },
+      { id: 'live-human-movie', label: 'Live Movie', tpl: 'live-human-movie', sc: 'walking', ar: '16:9' },
+      { id: 'faceless-music', label: 'Faceless + Music', tpl: 'faceless-luxury', sc: 'faceless-cinema', ar: '9:16' },
+      { id: 'music-video', label: 'Music Video', tpl: 'music-video-neon', sc: 'music-stage', ar: '16:9' },
+      { id: 'youtube-documentary', label: 'YouTube 30m', tpl: 'machiavelli-cinema', sc: 'candlelit-study', ar: '16:9' }
+    ];
+
+    const SCENARIOS = [
+      { id: 'gathered-crowd', label: '👥 With Crowd' },
+      { id: 'walking', label: '🚶 Walking' },
+      { id: 'crossing-water', label: '🌊 Crossing Water' },
+      { id: 'music-stage', label: '🎵 Music Stage' },
+      { id: 'mountain-sunrise', label: '🏔 Sunrise Peak' },
+      { id: 'rainy-noir', label: '🌧 Rainy Night' },
+      { id: 'candlelit-study', label: '🕯 Warm Study' },
+      { id: 'nature-forest', label: '🌲 Forest Walk' },
+      { id: 'podcast-studio', label: '🎙 Studio Desk' },
+      { id: 'faceless-cinema', label: '🎭 Faceless B-Roll' }
+    ];
+
+    const DURATIONS = [
+      { sec: 15, label: '15s' },
+      { sec: 30, label: '30s' },
+      { sec: 60, label: '60s' },
+      { sec: 180, label: '3m' },
+      { sec: 300, label: '5m' },
+      { sec: 600, label: '10m' },
+      { sec: 900, label: '15m' },
+      { sec: 1200, label: '20m' },
+      { sec: 1800, label: '30m YT' }
+    ];
+
+    const STYLES = [
+      { id: 'orator-documentary', label: 'Orator Documentary' },
+      { id: 'machiavelli-cinema', label: 'Machiavelli Gold Cinema' },
+      { id: 'live-human-movie', label: '35mm Live Movie' },
+      { id: 'fb-letterbox-wisdom', label: 'FB Letterbox Wisdom' },
+      { id: 'viral-karaoke-reel', label: 'Viral Word-Pop' },
+      { id: 'music-video-neon', label: 'Live Music Neon' },
+      { id: 'faceless-luxury', label: 'Faceless Luxury' },
+      { id: 'youtube-longform', label: 'YouTube 30m Doc' },
+      { id: 'noir-drama-portrait', label: 'Noir Crime Drama' },
+      { id: 'motivational-sunrise', label: 'Golden Sunrise' },
+      { id: 'podcast-executive', label: 'Podcast Waveform' },
+      { id: 'bright-creator-card', label: 'Editorial Studio' }
+    ];
+
+    const CAPTIONS = [
+      { id: 'machiavelli-caps', label: 'Machiavelli ALL-CAPS' },
+      { id: 'clean-lowercase', label: 'FB Clean Lowercase' },
+      { id: 'gold-karaoke', label: 'Gold Word-Pop' },
+      { id: 'classic-serif', label: 'Documentary Serif' }
+    ];
+
+    // ZERO buzzing oscillators! Soft melodic arpeggio notes only when selected; Pure Voice default!
+    const MUSICS = [
+      { id: 'none', label: '✓ Pure Voice (Zero Noise)', notes: [] },
+      { id: 'warm-piano', label: 'Soft Piano', notes: [261.63, 329.63, 392.0, 493.88, 220.0, 261.63, 329.63, 392.0] },
+      { id: 'epic-orator', label: 'Inspiring Harp', notes: [220.0, 277.18, 329.63, 440.0, 196.0, 246.94, 293.66, 392.0] },
+      { id: 'lofi-beat', label: 'Lo-Fi Chill', notes: [196.0, 233.08, 293.66, 349.23, 174.61, 220.0, 261.63, 329.63] },
+      { id: 'afro-cinema', label: 'Music Groove', notes: [220.0, 261.63, 329.63, 392.0, 174.61, 220.0, 261.63, 349.23] },
+      { id: 'dark-cello', label: 'Minor Keys', notes: [146.83, 220.0, 261.63, 329.63, 130.81, 196.0, 261.63, 329.63] },
+      { id: 'custom-track', label: '🎵 My Uploaded Song', notes: [] }
+    ];
+
+    const ROTATE_OPTS = [
+      { id: 0, label: 'Manual' },
+      { id: 15, label: '15s' },
+      { id: 30, label: '30s' },
+      { id: 60, label: '1 min' },
+      { id: 300, label: '5 min' },
+      { id: 3600, label: 'Hourly' }
+    ];
+
+    /* ── GATE & ACTIVATION STATE ───────────────────────────────────── */
+    let selectedPlanId = 'pulse-annual';
+    let appliedPromo = null;
+    let pendingCheckoutUrl = '';
+    let pendingAccount = null;
+
+    function storeRead(k) {
+      try {
+        if (window.PulseAndroidBridge && window.PulseAndroidBridge.getPref) {
+          const v = window.PulseAndroidBridge.getPref(k);
+          if (v) return v;
+        }
+      } catch (e) {}
+      try { return localStorage.getItem(k) || ''; } catch (e) { return ''; }
+    }
+
+    function storeWrite(k, v) {
+      try {
+        if (window.PulseAndroidBridge && window.PulseAndroidBridge.savePref) {
+          window.PulseAndroidBridge.savePref(k, v);
+        }
+      } catch (e) {}
+      try { localStorage.setItem(k, v); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function setGateError(msg) {
+      const el = document.getElementById('gateError');
+      if (!msg) { el.classList.add('hidden'); return; }
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function setGateMode(mode) {
+      setGateError('');
+      const isLogin = mode === 'login';
+      document.getElementById('tabLoginBtn').classList.toggle('active', isLogin);
+      document.getElementById('tabBuyBtn').classList.toggle('active', !isLogin);
+      document.getElementById('loginPanel').classList.toggle('hidden', !isLogin);
+      document.getElementById('buyPanel').classList.toggle('hidden', isLogin);
+    }
+
+    function renderPlanCards() {
+      const box = document.getElementById('planCards');
+      box.innerHTML = '';
+      PLANS.forEach((p) => {
+        const div = document.createElement('div');
+        div.className = 'plan-card' + (p.id === selectedPlanId ? ' selected' : '');
+        div.onclick = () => {
+          selectedPlanId = p.id;
+          renderPlanCards();
+          updatePriceSummary();
+        };
+        div.innerHTML = `
+          <div class="plan-radio">${p.id === selectedPlanId ? '✓' : ''}</div>
+          <div class="plan-info">
+            <div class="plan-name-row">
+              <span class="plan-name">${p.name}</span>
+              ${p.badge ? `<span class="plan-badge">${p.badge}</span>` : ''}
+            </div>
+            <div class="plan-sub">${p.sub}</div>
+          </div>
+          <div class="plan-price-col">
+            <div class="plan-price">$${p.price % 1 ? p.price.toFixed(2) : p.price}</div>
+            <div class="plan-cycle">${p.cycle}</div>
+          </div>
+        `;
+        box.appendChild(div);
+      });
+      updatePriceSummary();
+    }
+
+    function getSelectedPlan() {
+      return PLANS.find((p) => p.id === selectedPlanId) || PLANS[1];
+    }
+
+    function updatePriceSummary() {
+      const plan = getSelectedPlan();
+      const labelEl = document.getElementById('summaryLabel');
+      const amtEl = document.getElementById('summaryAmount');
+      const btn = document.getElementById('buySubmitBtn');
+
+      if (!appliedPromo) {
+        labelEl.textContent = plan.name;
+        amtEl.innerHTML = `$${plan.price.toFixed(2)}`;
+        btn.classList.remove('emerald');
+        btn.textContent = `Buy & Sign Up · $${plan.price.toFixed(2)} →`;
+        return;
+      }
+
+      if (appliedPromo.bypassPayment) {
+        const pName =
+          appliedPromo.bypassPlanId === 'pulse-lifetime' ? 'Sovereign Lifetime (Permanent)'
+          : appliedPromo.bypassPlanId === 'pulse-annual' ? 'Pro Annual (1 Year)'
+          : appliedPromo.bypassPlanId === 'pulse-monthly' ? 'Creator Monthly (30 Days)'
+          : `${Math.round(appliedPromo.valueNum || 30)}-Day Pro Pass`;
+        labelEl.textContent = `${pName} · Paid by Promo`;
+        amtEl.innerHTML = `<span style="text-decoration:line-through;color:#71717a;margin-right:6px;">$${plan.price.toFixed(2)}</span><span style="color:#34d399;">$0.00</span>`;
+        btn.classList.add('emerald');
+        btn.textContent = `✦ Bypass Billing & Activate ${pName} ($0.00)`;
+        return;
+      }
+
+      let disc = appliedPromo.promoType === 'fixed_off_usd'
+        ? Math.min(plan.price, appliedPromo.valueNum)
+        : (plan.price * Math.min(99, appliedPromo.valueNum)) / 100;
+      const finalAmt = Math.max(0, plan.price - disc);
+      labelEl.textContent = `${plan.name} (Promo: -$${disc.toFixed(2)})`;
+      amtEl.innerHTML = `<span style="text-decoration:line-through;color:#71717a;margin-right:6px;">$${plan.price.toFixed(2)}</span><span style="color:#fcd34d;">$${finalAmt.toFixed(2)}</span>`;
+      btn.classList.remove('emerald');
+      btn.textContent = `Buy & Sign Up · $${finalAmt.toFixed(2)} →`;
+    }
+
+    async function refreshLivePromoRegistry() {
+      for (const u of LIVE_PROMO_URLS) {
+        try {
+          const r = await fetch(u + '?t=' + Date.now(), { cache: 'no-store' });
+          if (r.ok) {
+            const j = await r.json();
+            if (j && Array.isArray(j.entries) && j.entries.length > 0) {
+              livePromoEntries = j.entries;
+              if (Array.isArray(j.emailActivations)) liveEmailActivations = j.emailActivations;
+              storeWrite('pulse_cached_promos_v3', JSON.stringify({ entries: livePromoEntries, emailActivations: liveEmailActivations }));
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+      try {
+        const cached = storeRead('pulse_cached_promos_v3');
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed?.entries) && parsed.entries.length > 0) livePromoEntries = parsed.entries;
+          if (Array.isArray(parsed?.emailActivations)) liveEmailActivations = parsed.emailActivations;
+        }
+      } catch (e) {}
+    }
+
+    function clearPromo() {
+      appliedPromo = null;
+      document.getElementById('promoCodeInput').value = '';
+      document.getElementById('promoOk').classList.add('hidden');
+      document.getElementById('promoErr').classList.add('hidden');
+      document.getElementById('clearPromoBtn').classList.add('hidden');
+      updatePriceSummary();
+    }
+
+    async function applyPromoCode() {
+      const raw = document.getElementById('promoCodeInput').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      const enteredEmail = (document.getElementById('buyEmail').value || '').trim().toLowerCase();
+      const okEl = document.getElementById('promoOk');
+      const errEl = document.getElementById('promoErr');
+      okEl.classList.add('hidden');
+      errEl.classList.add('hidden');
+      if (!raw) {
+        errEl.textContent = 'Enter a promo or activation code first.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const btn = document.getElementById('applyPromoBtn');
+      btn.textContent = '…';
+      await refreshLivePromoRegistry();
+      btn.textContent = 'Apply';
+
+      const hash = sha256Hex(raw);
+
+      // 1. Check Promo Codes (with optional email lock verification!)
+      const match = livePromoEntries.find((e) => e.codeHash === hash);
+      if (match) {
+        if (match.expiresAt && new Date(match.expiresAt).getTime() < Date.now()) {
+          appliedPromo = null;
+          errEl.textContent = `Promo code "${raw}" has expired.`;
+          errEl.classList.remove('hidden');
+          updatePriceSummary();
+          return;
+        }
+        if (match.maxUses > 0 && match.usesCount >= match.maxUses) {
+          appliedPromo = null;
+          errEl.textContent = `Promo code "${raw}" has reached maximum redemptions.`;
+          errEl.classList.remove('hidden');
+          updatePriceSummary();
+          return;
+        }
+        if (match.boundEmailHash) {
+          if (!enteredEmail || !enteredEmail.includes('@')) {
+            appliedPromo = null;
+            errEl.textContent = 'Enter your email address above first — this code is locked to an activated email.';
+            errEl.classList.remove('hidden');
+            updatePriceSummary();
+            return;
+          }
+          if (sha256Hex(enteredEmail) !== String(match.boundEmailHash).toLowerCase()) {
+            appliedPromo = null;
+            errEl.textContent = 'This promo code is locked to a different email address activated on the admin panel.';
+            errEl.classList.remove('hidden');
+            updatePriceSummary();
+            return;
+          }
+        }
+        appliedPromo = { ...match, rawCode: raw };
+        if (match.bypassPayment && (match.bypassPlanId === 'pulse-lifetime' || match.bypassPlanId === 'pulse-annual' || match.bypassPlanId === 'pulse-monthly')) {
+          selectedPlanId = match.bypassPlanId;
+          renderPlanCards();
+        }
+        document.getElementById('clearPromoBtn').classList.remove('hidden');
+        okEl.textContent = match.bypassPayment
+          ? `✓ ${raw}: Billing Bypassed — ${match.label || 'Full Plan Unlocked ($0.00)'}`
+          : `✓ ${raw}: ${match.promoType === 'fixed_off_usd' ? '$' + match.valueNum + ' OFF' : match.valueNum + '% OFF'} applied!`;
+        okEl.classList.remove('hidden');
+        updatePriceSummary();
+        return;
+      }
+
+      // 2. Check Email-Bound Admin Activation / License Codes!
+      const emailHits = liveEmailActivations.filter((e) => String(e.codeHash || '').toLowerCase() === hash);
+      if (emailHits.length > 0) {
+        if (!enteredEmail || !enteredEmail.includes('@')) {
+          appliedPromo = null;
+          errEl.textContent = 'Enter the email address activated on the admin panel above to verify this activation code.';
+          errEl.classList.remove('hidden');
+          updatePriceSummary();
+          return;
+        }
+        const pairHash = sha256Hex(raw + ':' + enteredEmail);
+        const verified = emailHits.find((e) => String(e.pairHash || '').toLowerCase() === pairHash);
+        if (!verified) {
+          appliedPromo = null;
+          errEl.textContent = 'This activation code belongs to a different email address. Enter the exact email activated on the admin panel.';
+          errEl.classList.remove('hidden');
+          updatePriceSummary();
+          return;
+        }
+        if (verified.maxActivations > 0 && verified.activationsUsed >= verified.maxActivations) {
+          appliedPromo = null;
+          errEl.textContent = 'Maximum activation uses reached for this email. Increase limits on the Admin Panel.';
+          errEl.classList.remove('hidden');
+          updatePriceSummary();
+          return;
+        }
+        const allowedProds = Array.isArray(verified.products) ? verified.products.map((x) => String(x).toLowerCase()) : [];
+        const isAllowedForPulse =
+          allowedProds.length === 0 ||
+          allowedProds.includes('all') ||
+          allowedProds.includes('sira-ecosystem-bundle') ||
+          allowedProds.includes('sovereign-enterprise-lifetime') ||
+          allowedProds.includes('sovereign-2tb-elite') ||
+          allowedProds.includes('pulsestudio-mobile') ||
+          allowedProds.includes('pulsestudio-pro');
+        if (!isAllowedForPulse) {
+          appliedPromo = null;
+          errEl.textContent = `This activation code for ${enteredEmail} is not authorized for PulseStudio Mobile. Update allowed products on the Owner Admin Panel.`;
+          errEl.classList.remove('hidden');
+          updatePriceSummary();
+          return;
+        }
+        const targetPlan = verified.isLifetime ? 'pulse-lifetime' : (/month/i.test(verified.planId || '') ? 'pulse-monthly' : 'pulse-annual');
+        appliedPromo = {
+          rawCode: raw,
+          bypassPayment: true,
+          bypassPlanId: targetPlan,
+          promoType: verified.isLifetime ? 'lifetime_unlock' : 'free_days',
+          valueNum: 100,
+          label: `Admin-Verified Activation for ${enteredEmail}`,
+          isEmailActivationCode: true,
+        };
+        selectedPlanId = targetPlan;
+        renderPlanCards();
+        document.getElementById('clearPromoBtn').classList.remove('hidden');
+        okEl.textContent = `✓ Verified Activation Code for ${enteredEmail} — Order Completed ($0.00)!`;
+        okEl.classList.remove('hidden');
+        updatePriceSummary();
+        return;
+      }
+
+      appliedPromo = null;
+      errEl.textContent = `Code "${raw}" is invalid, paused, or expired.`;
+      errEl.classList.remove('hidden');
+      updatePriceSummary();
+    }
+
+    function getLocalAccountsMap() {
+      try { return JSON.parse(storeRead('pulse_activated_accounts_v2') || '{}'); } catch (e) { return {}; }
+    }
+
+    function saveLocalActivatedAccount(acct) {
+      const map = getLocalAccountsMap();
+      map[acct.email.toLowerCase()] = acct;
+      storeWrite('pulse_activated_accounts_v2', JSON.stringify(map));
+      storeWrite('pulse_active_session_v2', JSON.stringify(acct));
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      setGateError('');
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.textContent = 'Verifying Account…';
+      btn.disabled = true;
+
+      try {
+        // 1. Check live unified Sir A / siraOS account DB (via native bridge -> ZERO CORS!)
+        try {
+          const res = await cloudApiCall('POST', '/api/auth/login', { email, password: pass });
+          const data = res?.data || {};
+          if (res.ok && data && data.ok) {
+            const localMap = getLocalAccountsMap();
+            const existing = localMap[email];
+            const orders = Array.isArray(data.orders) ? data.orders : [];
+            const unlockedApps = Array.isArray(data.unlockedApps) ? data.unlockedApps : [];
+
+            // Automatic activation if account owns PulseStudio OR ANY bundle/plan that includes PulseStudio!
+            let matchedInfo = null;
+            for (const o of orders) {
+              const hit = evaluateOrderUnlocksThisApp(o);
+              if (hit) { matchedInfo = hit; break; }
+            }
+            if (!matchedInfo && unlockedApps.includes(APP_ID)) {
+              matchedInfo = { matched: true, via: 'Unified Sir A Account Bundle', isLifetime: false, badge: 'BUNDLE PRO' };
+            }
+
+            if (matchedInfo || (existing && existing.active)) {
+              const sess = matchedInfo ? {
+                email,
+                name: data.user?.name || email.split('@')[0],
+                planId: matchedInfo.isLifetime ? 'pulse-lifetime' : 'pulse-annual',
+                planLabel: matchedInfo.badge,
+                isLifetime: matchedInfo.isLifetime,
+                activatedVia: matchedInfo.via,
+                passHash: sha256Hex(pass + ':' + email),
+                active: true,
+                siraOsSynced: true,
+                activatedAt: new Date().toISOString()
+              } : existing;
+              saveLocalActivatedAccount(sess);
+              showToast(`✓ Auto-Activated via ${sess.activatedVia || sess.planLabel}!`);
+              enterStudio(sess);
+              return;
+            }
+            // Account verified in unified DB, but does not yet own PulseStudio Mobile or an including bundle
+            setGateMode('buy');
+            document.getElementById('buyName').value = data.user?.name || email.split('@')[0];
+            document.getElementById('buyEmail').value = email;
+            document.getElementById('buyPass').value = pass;
+            setGateError('Signed in! Your account does not include PulseStudio Mobile yet — select a PulseStudio plan, All-Apps Bundle, or apply a Promo Code below.');
+            return;
+          }
+        } catch (err) {}
+
+        // 2. Check verified local activated account DB (for promo/paid activations stored on device)
+        const localMap = getLocalAccountsMap();
+        const acct = localMap[email];
+        if (acct && acct.active && acct.passHash === sha256Hex(pass + ':' + email)) {
+          if (acct.expiresAt && new Date(acct.expiresAt).getTime() < Date.now()) {
+            setGateMode('buy');
+            document.getElementById('buyEmail').value = email;
+            setGateError('Your previous plan expired. Choose a plan or enter a Promo Code to reactivate.');
+            return;
+          }
+          storeWrite('pulse_active_session_v2', JSON.stringify(acct));
+          enterStudio(acct);
+          return;
+        }
+
+        setGateError('No active paid account found for that email & password. Tap "Buy & Sign Up" to activate with payment or a Promo Code.');
+      } finally {
+        btn.textContent = 'Login & Activate App →';
+        btn.disabled = false;
+      }
+    }
+
+    async function handleBuyOrBypassSubmit(e) {
+      e.preventDefault();
+      setGateError('');
+      const name = document.getElementById('buyName').value.trim() || 'Creator';
+      const email = document.getElementById('buyEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('buyPass').value;
+      if (!email || !email.includes('@')) { setGateError('Enter a valid email address.'); return; }
+      if (!pass || pass.length < 8) { setGateError('Password must be at least 8 characters.'); return; }
+
+      const plan = getSelectedPlan();
+      const btn = document.getElementById('buySubmitBtn');
+      const prevText = btn.textContent;
+      btn.textContent = 'Preparing Account…';
+      btn.disabled = true;
+
+      try {
+        // Register or verify email in unified Cloud DB (via native bridge -> ZERO CORS!)
+        try {
+          await cloudApiCall('POST', '/api/auth/register', { email, name, password: pass });
+        } catch (err) {}
+
+        // PATH A: PROMO CODE BYPASSES BILLING -> ACTIVATE IMMEDIATELY WITH TARGET PLAN TYPE!
+        if (appliedPromo && appliedPromo.bypassPayment) {
+          const targetPlan = appliedPromo.bypassPlanId || 'pulse-lifetime';
+          const isLife = targetPlan === 'pulse-lifetime';
+          const days = targetPlan === 'pulse-annual' ? 365 : targetPlan === 'pulse-monthly' ? 30 : Math.max(1, Math.round(appliedPromo.valueNum || 30));
+          const expiresAt = isLife ? null : new Date(Date.now() + days * 86400 * 1000).toISOString();
+          const badge = isLife ? 'PRO LIFE' : targetPlan === 'pulse-annual' ? 'PRO ANNUAL' : 'PRO';
+          const acct = {
+            email, name, planId: targetPlan, planLabel: badge, isLifetime: isLife,
+            promoCode: appliedPromo.rawCode, passHash: sha256Hex(pass + ':' + email),
+            active: true, siraOsSynced: true, activatedVia: `Promo ${appliedPromo.rawCode}`,
+            activatedAt: new Date().toISOString(), expiresAt
+          };
+          saveLocalActivatedAccount(acct);
+          showToast(`✦ Activated ${badge} via ${appliedPromo.rawCode} ($0.00)!`);
+          enterStudio(acct);
+          return;
+        }
+
+        // PATH B: PAID CHECKOUT — OPEN ACCURATE APP-SPECIFIC HTTPS CHECKOUT RIGHT INSIDE THE APP!
+        let finalAmt = plan.price;
+        let promoNote = '';
+        if (appliedPromo) {
+          const disc = appliedPromo.promoType === 'fixed_off_usd'
+            ? Math.min(plan.price, appliedPromo.valueNum)
+            : (plan.price * Math.min(99, appliedPromo.valueNum)) / 100;
+          finalAmt = Math.max(1, Number((plan.price - disc).toFixed(2)));
+          promoNote = `&promo=${encodeURIComponent(appliedPromo.rawCode)}`;
+        }
+        pendingAccount = {
+          email, name, planId: plan.id,
+          planLabel: plan.id === 'pulse-lifetime' ? 'PRO LIFE' : plan.id === 'sira-ecosystem-bundle' ? 'BUNDLE PRO' : plan.id === 'pulse-annual' ? 'PRO ANNUAL' : 'PRO',
+          isLifetime: plan.id === 'pulse-lifetime',
+          passHash: sha256Hex(pass + ':' + email),
+          amountUsd: finalAmt
+        };
+        pendingCheckoutUrl = `${LIVE_CHECKOUT_URL}?app=${encodeURIComponent(APP_ID)}&plan=${encodeURIComponent(plan.id)}&email=${encodeURIComponent(email)}&name=${encodeURIComponent(name)}&embedded=1${promoNote}`;
+        if (window.PulseAndroidBridge && typeof window.PulseAndroidBridge.openInAppCheckout === 'function') {
+          window.PulseAndroidBridge.openInAppCheckout(pendingCheckoutUrl);
+          return;
+        }
+        document.getElementById('checkoutDesc').innerHTML =
+          `App: <strong>PulseStudio Mobile Pro</strong><br/>Plan: <strong>${plan.name}</strong><br/>Account Email: <strong>${email}</strong><br/>Total Due: <strong style="color:#fcd34d;">$${finalAmt.toFixed(2)} USD</strong>${appliedPromo ? ` (Promo <code>${appliedPromo.rawCode}</code> applied)` : ''}`;
+        document.getElementById('checkoutModal').classList.remove('hidden');
+      } finally {
+        btn.textContent = prevText;
+        btn.disabled = false;
+      }
+    }
+
+    function launchLiveCheckoutWindow() {
+      if (!pendingCheckoutUrl) return;
+      if (window.PulseAndroidBridge && typeof window.PulseAndroidBridge.openInAppCheckout === 'function') {
+        window.PulseAndroidBridge.openInAppCheckout(pendingCheckoutUrl);
+      } else {
+        window.open(pendingCheckoutUrl, '_blank');
+      }
+    }
+
+    async function verifyPaidCheckoutOrder() {
+      if (!pendingAccount) return;
+      showToast('Checking live payment settlement…');
+      try {
+        const res = await cloudApiCall('POST', '/api/auth/login', {
+          email: pendingAccount.email,
+          password: document.getElementById('buyPass').value
+        });
+        const d = res?.data || {};
+        const orders = Array.isArray(d.orders) ? d.orders : [];
+        let matched = null;
+        for (const o of orders) {
+          const hit = evaluateOrderUnlocksThisApp(o);
+          if (hit) { matched = hit; break; }
+        }
+        if (matched) {
+          const acct = { ...pendingAccount, planLabel: matched.badge, isLifetime: matched.isLifetime, activatedVia: matched.via, active: true, siraOsSynced: true, activatedAt: new Date().toISOString(), expiresAt: matched.isLifetime ? null : new Date(Date.now() + 365 * 86400 * 1000).toISOString() };
+          saveLocalActivatedAccount(acct);
+          closeCheckoutModal();
+          showToast(`✓ Verified! Activated via ${matched.via}`);
+          enterStudio(acct);
+          return;
+        }
+      } catch (e) {}
+      showToast('Payment not confirmed yet. Complete checkout or apply a Bypass Promo Code.');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+    }
+
+    function enterStudio(acct) {
+      document.getElementById('gateScreen').classList.add('hidden');
+      document.getElementById('studioScreen').classList.remove('hidden');
+      document.getElementById('acctEmailLabel').textContent = acct.email;
+      document.getElementById('acctPlanBadge').textContent = acct.planLabel || 'PRO';
+      initStudio();
+    }
+
+    function signOutApp() {
+      stopPreview();
+      storeWrite('pulse_active_session_v2', '');
+      document.getElementById('studioScreen').classList.add('hidden');
+      document.getElementById('gateScreen').classList.remove('hidden');
+      setGateMode('login');
+      showToast('Signed out');
+    }
+
+    /* ── STUDIO ENGINE (60FPS CANVAS + NATIVE ANDROID TTS + WEB AUDIO MUSIC + VIDEO EXPORT) ── */
+    const state = {
+      personaIdx: 0,
+      quoteIdx: 0,
+      hook: PERSONALITIES[0].quotes[0].hook,
+      quote: PERSONALITIES[0].quotes[0].text,
+      watermark: 'PulseStudio',
+      aspect: '9:16',
+      style: PERSONALITIES[0].style,
+      caption: PERSONALITIES[0].caption,
+      voice: PERSONALITIES[0].voice,
+      music: 'none',
+      customMusicUrl: '',
+      customMusicName: '',
+      genderFilter: 'all',
+      videoMode: 'personality-reel',
+      scenario: PERSONALITIES[0].scenario || 'gathered-crowd',
+      targetDurationSec: 30,
+      includeEndScreen: false,
+      pages: [],
+      activePageIdx: 0,
+      scheduledPosts: [],
+      pitchOffset: 0,
+      speed: 1.0,
+      rotateSec: 30,
+      rotateLeft: 30,
+      playing: false,
+      playStartMs: 0,
+      durationSec: 10,
+      beats: [],
+      customQuotes: {},
+      customPortraits: {},
+    };
+
+    let studioInitialized = false;
+    let activePortraitImg = new Image();
+    let audioCtx = null;
+    let musicTimer = null;
+    let musicAudioEl = null;
+    let musicDest = null;
+    let pendingOtaManifest = null;
+
+    function getPersona() { return PERSONALITIES[state.personaIdx] || PERSONALITIES[0]; }
+    function getVoice() { return VOICES.find((v) => v.id === state.voice) || VOICES[0]; }
+    function getQuotePool(p) {
+      return [...(state.customQuotes[p.id] || []), ...p.quotes];
+    }
+
+    function rebuildBeats() {
+      const clean = (state.quote || '').replace(/\s+/g, ' ').trim();
+      const clauses = clean.split(/(?<=[.!?—;:])\s+|\s*,\s*/).map((s) => s.trim()).filter(Boolean);
+      const out = [];
+      clauses.forEach((c) => {
+        const words = c.split(' ');
+        if (words.length <= 7) out.push(c);
+        else { for (let i = 0; i < words.length; i += 6) out.push(words.slice(i, i + 6).join(' ')); }
+      });
+      state.beats = out.length ? out : [clean];
+      const wordCount = clean.split(/\s+/).filter(Boolean).length;
+      state.durationSec = Math.max(6, Math.min(45, wordCount / (2.3 * state.speed) + 1.8));
+    }
+
+    function loadPersona(idx, resetStyle) {
+      stopPreview();
+      state.personaIdx = idx;
+      state.quoteIdx = 0;
+      const p = getPersona();
+      if (resetStyle) {
+        state.style = p.style;
+        state.caption = p.caption;
+        state.voice = p.voice;
+        if (p.scenario) state.scenario = p.scenario;
+        if (p.gender === 'male' || p.gender === 'female') state.genderFilter = p.gender;
+      }
+      const pool = getQuotePool(p);
+      state.hook = pool[0].hook;
+      state.quote = pool[0].text;
+      rebuildBeats();
+      activePortraitImg = new Image();
+      activePortraitImg.src = state.customPortraits[p.id] || p.img;
+      syncStudioUI();
+      showToast(`${p.name} loaded (${getVoice().name})`);
+    }
+
+    function selectVoiceType(voiceId) {
+      const v = VOICES.find((x) => x.id === voiceId);
+      if (!v) return;
+      state.voice = v.id;
+      state.genderFilter = v.gender;
+      const curP = getPersona();
+      if (curP.gender !== 'any' && curP.gender !== v.gender) {
+        const matchIdx = PERSONALITIES.findIndex((p) => p.gender === v.gender);
+        if (matchIdx >= 0) {
+          state.personaIdx = matchIdx;
+          const np = PERSONALITIES[matchIdx];
+          state.quoteIdx = 0;
+          state.hook = np.quotes[0].hook;
+          state.quote = np.quotes[0].text;
+          activePortraitImg = new Image();
+          activePortraitImg.src = state.customPortraits[np.id] || np.img;
+          rebuildBeats();
+          syncStudioUI();
+          showToast(`${v.name} loaded ${np.name}`);
+          return;
+        }
+      }
+      syncStudioUI();
+      showToast(`Voice: ${v.name} (Crystal Studio Clear)`);
+    }
+
+    function setGenderFilter(g) {
+      state.genderFilter = g;
+      if (g === 'male' || g === 'female') {
+        const vMatch = VOICES.find((v) => v.gender === g);
+        if (vMatch) state.voice = vMatch.id;
+        const curP = getPersona();
+        if (curP.gender !== 'any' && curP.gender !== g) {
+          const pIdx = PERSONALITIES.findIndex((p) => p.gender === g);
+          if (pIdx >= 0) {
+            state.personaIdx = pIdx;
+            const np = PERSONALITIES[pIdx];
+            state.hook = np.quotes[0].hook;
+            state.quote = np.quotes[0].text;
+            activePortraitImg = new Image();
+            activePortraitImg.src = state.customPortraits[np.id] || np.img;
+            rebuildBeats();
+          }
+        }
+      }
+      syncStudioUI();
+    }
+
+    function setPromptQuick(txt) {
+      document.getElementById('magicPromptInput').value = txt;
+    }
+
+    function buildYouTube10StrategyFilm(topicOverride) {
+      stopPreview();
+      const rawTopic = (topicOverride || document.getElementById('magicPromptInput').value || '').trim();
+      const cleanTopic = rawTopic
+        .replace(/https?:\/\/\S+/gi, '')
+        .replace(/^(create|make|generate|build|write|a|an|the|youtube|video|film|like|exactly|as|on|about|for)\s+/gi, '')
+        .trim() || 'Build Wealth on a Low Income';
+      const p = getPersona();
+      const arcs = [
+        { card: '', title: 'Intro: The Dangerous Illusion', sc: 'candlelit-study', img: p.img, text: `Let me guess: you were told to work hard and play by the rules. Yet income alone is not power — control is. Here are ${p.name}'s 10 brutal strategies on ${cleanTopic}.` },
+        { card: 'Strategy 1', title: 'Strategy 1: Pay Yourself First', sc: 'candlelit-study', img: YT_DIORAMAS[0], text: 'Before anyone else touches what you earned, lock away your own reserve first. Control begins with your own treasury.' },
+        { card: 'Strategy 2', title: 'Strategy 2: Expose Invisible Leaks', sc: 'walking', img: YT_DIORAMAS[1], text: 'Audit every silent drain on your focus, time, and money until nothing leaves your hands without permission.' },
+        { card: 'Strategy 3', title: 'Strategy 3: Practice Stealth Wealth', sc: 'crossing-water', img: YT_DIORAMAS[3], text: 'Never broadcast what you are building before the foundation dries. Quiet wealth compounds unseen across the water.' },
+        { card: 'Strategy 4', title: 'Strategy 4: Build Asymmetric Leverage', sc: 'gathered-crowd', img: YT_DIORAMAS[2], text: 'Master rare high-value skills and systems so one deliberate decision produces ten times the output.' },
+        { card: 'Strategy 5', title: 'Strategy 5: Escape Status Traps', sc: 'rainy-noir', img: YT_DIORAMAS[1], text: 'Reject status theater, protect your margin, and own assets that pay you back in silence.' },
+        { card: 'Strategy 6', title: 'Strategy 6: Patience Over Impulse', sc: 'candlelit-study', img: YT_DIORAMAS[0], text: 'Wait calmly like a grandmaster studying the chessboard until momentum shifts into your hands.' },
+        { card: 'Strategy 7', title: 'Strategy 7: Build Strong Alliances', sc: 'gathered-crowd', img: YT_DIORAMAS[2], text: 'Surround yourself with disciplined builders whose standards sharpen your execution every single week.' },
+        { card: 'Strategy 8', title: 'Strategy 8: Protect Your Downside', sc: 'mountain-sunrise', img: YT_DIORAMAS[3], text: 'Keep reserves, survive every storm calmly, and never trade long-term freedom for empty hype.' },
+        { card: 'Strategy 9', title: 'Strategy 9: Compound Daily Discipline', sc: 'walking', img: YT_DIORAMAS[0], text: 'Small unapplauded habits repeated for twelve months rewrite an entire destiny.' },
+        { card: 'Strategy 10', title: 'Strategy 10: Automate Your System', sc: 'crossing-water', img: YT_DIORAMAS[1], text: 'Automate your savings and execution so freedom becomes predictable mathematics.' },
+        { card: 'Final Verdict', title: 'Conclusion & Subscribe Outro', sc: 'mountain-sunrise', img: p.img, text: `Apply these ten strategies starting tonight. Subscribe now and watch the next strategy video on screen.` }
+      ];
+      state.videoMode = 'youtube-documentary';
+      state.style = 'machiavelli-cinema';
+      state.caption = 'machiavelli-caps';
+      state.includeEndScreen = true;
+      state.targetDurationSec = Math.max(state.targetDurationSec, 600);
+      setAspect('16:9');
+      state.pages = arcs.map((a, i) => ({ id: 'pg_' + Date.now() + '_' + i, title: a.title, chapterCard: a.card, scenario: a.sc, img: a.img, text: a.text }));
+      state.activePageIdx = 0;
+      state.hook = cleanTopic;
+      state.quote = arcs[0].text;
+      rebuildBeats();
+      syncStudioUI();
+      showToast('🎬 Built 12-Page YouTube 10-Strategy Film (Intro → Strategy 1–10 → End Screen)!');
+    }
+
+    function addStoryboardPage() {
+      const n = state.pages.length + 1;
+      const p = getPersona();
+      state.pages.push({
+        id: 'pg_' + Date.now() + '_' + n,
+        title: `Scene ${n}`,
+        chapterCard: n > 1 ? `Strategy ${n - 1}` : '',
+        scenario: state.scenario,
+        img: state.customPortraits[p.id] || p.img,
+        text: state.quote
+      });
+      syncStudioUI();
+      showToast(`Added Page ${n} to multi-page storyboard`);
+    }
+
+    function programScheduledPosts() {
+      const count = Math.max(1, Math.min(10, parseInt(document.getElementById('schedCountInp').value || '5', 10)));
+      const step = Math.max(1, Math.min(30, parseInt(document.getElementById('schedStepInp').value || '2', 10)));
+      const unit = document.getElementById('schedUnitInp').value || 'days';
+      const startVal = document.getElementById('schedStartInp').value;
+      const baseDt = startVal ? new Date(startVal) : new Date(Date.now() + 86400000);
+      const p = getPersona();
+      const pool = getQuotePool(p);
+      for (let i = 0; i < count; i++) {
+        const dt = new Date(baseDt.getTime());
+        if (unit === 'months') dt.setMonth(dt.getMonth() + step * i);
+        else if (unit === 'weeks') dt.setDate(dt.getDate() + step * 7 * i);
+        else dt.setDate(dt.getDate() + step * i);
+        const q = pool[i % pool.length];
+        const pg = state.pages[i];
+        state.scheduledPosts.push({
+          id: 'sp_' + Date.now() + '_' + i,
+          title: (pg && pg.title) || `${q.hook} — ${p.name} (Post ${i + 1}/${count})`,
+          character: p.name,
+          voice: getVoice().name,
+          scenario: state.scenario,
+          durationSec: state.targetDurationSec,
+          scheduledFor: dt.toISOString(),
+          status: 'scheduled'
+        });
+      }
+      state.scheduledPosts = state.scheduledPosts.slice(0, 30);
+      storeWrite('pulse_scheduled_posts_v1', JSON.stringify(state.scheduledPosts));
+      syncStudioUI();
+      showToast(`📅 Programmed ${count} upcoming post(s) every ${step} ${unit}!`);
+    }
+
+    function removeScheduledPost(id) {
+      state.scheduledPosts = state.scheduledPosts.filter((x) => x.id !== id);
+      storeWrite('pulse_scheduled_posts_v1', JSON.stringify(state.scheduledPosts));
+      syncStudioUI();
+    }
+
+    async function checkForOtaUpdates() {
+      try {
+        const curCode = (window.PulseAndroidBridge && window.PulseAndroidBridge.getAppVersionCode)
+          ? Number(window.PulseAndroidBridge.getAppVersionCode())
+          : 10400;
+        const resp = await cloudApiCall('GET', 'https://discointrade.github.io/siraOS/downloads/pulsestudio-android-manifest.json?t=' + Date.now(), null);
+        const m = resp && resp.data;
+        if (m && Number(m.versionCode || 0) > curCode && m.primaryGithubDirectUrl) {
+          pendingOtaManifest = m;
+          document.getElementById('otaUpdateMsg').textContent = `⚡ PulseStudio v${m.version} Update Available — Auto-Install Now`;
+          document.getElementById('otaUpdateBar').classList.remove('hidden');
+        }
+      } catch (e) {}
+    }
+
+    function triggerOtaUpdateNow() {
+      if (!pendingOtaManifest || !pendingOtaManifest.primaryGithubDirectUrl) return;
+      if (window.PulseAndroidBridge && window.PulseAndroidBridge.downloadAndInstallUpdate) {
+        window.PulseAndroidBridge.downloadAndInstallUpdate(pendingOtaManifest.primaryGithubDirectUrl, pendingOtaManifest.version || 'latest');
+      } else {
+        window.open(pendingOtaManifest.primaryGithubDirectUrl, '_blank');
+      }
+    }
+
+    function nextQuote(silent) {
+      const pool = getQuotePool(getPersona());
+      state.quoteIdx = (state.quoteIdx + 1) % pool.length;
+      state.hook = pool[state.quoteIdx].hook;
+      state.quote = pool[state.quoteIdx].text;
+      rebuildBeats();
+      syncStudioUI();
+      if (!silent) showToast(`Quote ${state.quoteIdx + 1}/${pool.length}: ${state.hook}`);
+    }
+
+    function setAspect(ar) {
+      state.aspect = ar;
+      document.querySelectorAll('.ar-pill').forEach((b) => b.classList.toggle('active', b.dataset.ar === ar));
+      const box = document.getElementById('canvasBox');
+      if (ar === '9:16') { box.style.width = '210px'; box.style.height = '373px'; }
+      else if (ar === '16:9') { box.style.width = '100%'; box.style.height = '195px'; }
+      else { box.style.width = '280px'; box.style.height = '280px'; }
+    }
+
+    function setStudioTab(tab) {
+      ['quote', 'character', 'voice', 'schedule', 'share'].forEach((id) => {
+        const el = document.getElementById('panel-' + id);
+        if (el) el.classList.toggle('hidden', id !== tab);
+      });
+      document.querySelectorAll('.b-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+    }
+
+    function toggleAddQuoteBox() {
+      document.getElementById('addQuoteBox').classList.toggle('hidden');
+    }
+
+    function saveCustomQuote() {
+      const h = document.getElementById('customHookInp').value.trim() || `${getPersona().name} Wisdom`;
+      const q = document.getElementById('customQuoteInp').value.trim();
+      if (!q) { showToast('Write your quote first'); return; }
+      const p = getPersona();
+      if (!state.customQuotes[p.id]) state.customQuotes[p.id] = [];
+      state.customQuotes[p.id].unshift({ hook: h, text: q, custom: true });
+      storeWrite('pulse_custom_quotes_apk', JSON.stringify(state.customQuotes));
+      state.hook = h; state.quote = q; state.quoteIdx = 0;
+      rebuildBeats();
+      document.getElementById('customHookInp').value = '';
+      document.getElementById('customQuoteInp').value = '';
+      document.getElementById('addQuoteBox').classList.add('hidden');
+      syncStudioUI();
+      showToast('Custom quote saved & active!');
+    }
+
+    // Strict Exact Character Matcher — NEVER randomly swaps characters on generic words like "water" or "dream"!
+    const EXACT_CHAR_PATTERNS = [
+      { id: 'mlk', rx: /\b(martin\s+luther\s+king|dr\.?\s*king|mlk|martin\s+luther)\b/i },
+      { id: 'machiavelli', rx: /\b(machiavelli|niccol[oò])\b/i },
+      { id: 'escobar', rx: /\b(pablo\s+escobar|escobar|pablo)\b/i },
+      { id: 'wise-elder', rx: /\b(wise\s+elder|old\s+wise\s+man)\b/i },
+      { id: 'marcus-aurelius', rx: /\b(marcus\s+aurelius|aurelius)\b/i },
+      { id: 'sun-tzu', rx: /\b(sun\s+tzu)\b/i },
+      { id: 'seneca', rx: /\b(seneca)\b/i },
+      { id: 'nietzsche', rx: /\b(nietzsche)\b/i },
+      { id: 'einstein', rx: /\b(albert\s+einstein|einstein)\b/i },
+      { id: 'tesla', rx: /\b(nikola\s+tesla|tesla)\b/i },
+      { id: 'maya-angelou', rx: /\b(maya\s+angelou|angelou)\b/i },
+      { id: 'mandela', rx: /\b(nelson\s+mandela|mandela)\b/i },
+      { id: 'malcolm-x', rx: /\b(malcolm\s*x)\b/i },
+      { id: 'bruce-lee', rx: /\b(bruce\s+lee)\b/i },
+      { id: 'steve-jobs', rx: /\b(steve\s+jobs)\b/i },
+      { id: 'napoleon', rx: /\b(napoleon|bonaparte)\b/i },
+      { id: 'cleopatra', rx: /\b(cleopatra)\b/i },
+      { id: 'aristotle', rx: /\b(aristotle)\b/i },
+      { id: 'churchill', rx: /\b(churchill)\b/i },
+      { id: 'marie-curie', rx: /\b(marie\s+curie|curie)\b/i },
+      { id: 'harriet-tubman', rx: /\b(harriet\s+tubman|tubman|harriet)\b/i },
+      { id: 'frida-kahlo', rx: /\b(frida\s+kahlo|frida|kahlo)\b/i },
+      { id: 'queen-elizabeth', rx: /\b(queen\s+elizabeth|elizabeth\s+i)\b/i },
+      { id: 'eleanor-roosevelt', rx: /\b(eleanor\s+roosevelt)\b/i },
+      { id: 'joan-of-arc', rx: /\b(joan\s+of\s+arc)\b/i }
+    ];
+
+    function handleMagicPrompt(e) {
+      e.preventDefault();
+      const txt = document.getElementById('magicPromptInput').value.trim();
+      if (!txt) { generateAiQuotesForCurrent(); return; }
+      const low = txt.toLowerCase();
+
+      // 1. Exact character matching ONLY
+      let explicitIdx = -1;
+      for (const item of EXACT_CHAR_PATTERNS) {
+        if (item.rx.test(txt)) {
+          explicitIdx = PERSONALITIES.findIndex((p) => p.id === item.id);
+          break;
+        }
+      }
+      if (explicitIdx >= 0) {
+        loadPersona(explicitIdx, true);
+      } else if (/\b(customer\s+photo|customer\s+picture|my\s+photo|my\s+picture|a\s+(?:young|smiling|woman|man|singer|person))\b/i.test(txt)) {
+        const cIdx = PERSONALITIES.findIndex((p) => p.id === 'custom');
+        if (cIdx >= 0) loadPersona(cIdx, false);
+        if (/\b(woman|female|lady|girl)\b/i.test(low)) selectVoiceType('female-pro');
+      }
+
+      // 2. Scenario detection (walking, crowd, crossing water, music stage, rain, faceless, etc.)
+      if (/water|river|ocean|lake|bridge|crossing|boat|sea/.test(low)) state.scenario = 'crossing-water';
+      else if (/crowd|gathered|people|audience|rally|speech|addressing|march/.test(low)) state.scenario = 'gathered-crowd';
+      else if (/walk|walking|street|city|road|footsteps|stroll/.test(low)) state.scenario = 'walking';
+      else if (/music\s+video|musical|concert|singing|stage|dance/.test(low)) { state.scenario = 'music-stage'; state.videoMode = 'music-video'; state.style = 'music-video-neon'; }
+      else if (/faceless|no\s+face|b-?roll/.test(low)) { state.scenario = 'faceless-cinema'; state.videoMode = 'faceless-music'; state.style = 'faceless-luxury'; }
+      else if (/rain|storm|midnight|neon|noir/.test(low)) state.scenario = 'rainy-noir';
+      else if (/mountain|sunrise|sunset|peak/.test(low)) state.scenario = 'mountain-sunrise';
+      else if (/forest|woods|trees|nature/.test(low)) state.scenario = 'nature-forest';
+
+      // 3. Duration detection (up to 30 min!)
+      const mm = low.match(/\b(\d{1,2})\s*(?:min|mins|minute|minutes)\b/);
+      if (mm) {
+        state.targetDurationSec = Math.max(15, Math.min(1800, parseInt(mm[1], 10) * 60));
+        if (state.targetDurationSec >= 180) setAspect('16:9');
+      }
+
+      // 4. WtOM36NH5EM 10-Strategy Full Intro->End YouTube Film trigger!
+      if (/wtom36nh5em|10\s+(?:brutal\s+)?strateg|intro\s+to\s+(?:the\s+)?end|youtube\s+(?:video|film|documentary)|30\s*min/i.test(txt)) {
+        buildYouTube10StrategyFilm(txt);
+        return;
+      }
+
+      generateAiQuotesForCurrent(txt);
+    }
+
+    function generateAiQuotesForCurrent(topicRaw) {
+      const p = getPersona();
+      const topic = (topicRaw || document.getElementById('magicPromptInput').value || 'quiet discipline').trim();
+      const cleanTopic = topic.replace(/^(make|create|write|build|a|an|reel|video|about|on)\s+/i, '').trim() || 'quiet mastery';
+      const titleTopic = cleanTopic.split(' ').slice(0, 5).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+      const newQ = {
+        hook: titleTopic,
+        text: `${p.name} reflects on ${cleanTopic.toLowerCase()}. Every deliberate step taken with clarity, courage, and discipline transforms quiet vision into lasting reality.`,
+        custom: true
+      };
+      if (!state.customQuotes[p.id]) state.customQuotes[p.id] = [];
+      state.customQuotes[p.id].unshift(newQ);
+      state.hook = newQ.hook; state.quote = newQ.text; state.quoteIdx = 0;
+      rebuildBeats();
+      syncStudioUI();
+      showToast(`✦ Directed ${p.name} (${state.scenario})!`);
+    }
+
+    // CLEAN MELODIC ARPEGGIO SYNTHESIZER (ZERO BUZZING DRONES! Soft decaying piano notes ONLY when selected!)
+    function startMusicBed() {
+      stopMusicBed();
+      if (state.music === 'none') return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (!musicDest) musicDest = audioCtx.createMediaStreamDestination();
+
+        if (state.music === 'custom-track' && state.customMusicUrl) {
+          musicAudioEl = new Audio(state.customMusicUrl);
+          musicAudioEl.loop = true;
+          musicAudioEl.volume = 0.25;
+          try {
+            const srcNode = audioCtx.createMediaElementSource(musicAudioEl);
+            srcNode.connect(audioCtx.destination);
+            srcNode.connect(musicDest);
+          } catch (e) {}
+          musicAudioEl.play().catch(() => {});
+          return;
+        }
+
+        const m = MUSICS.find((x) => x.id === state.music);
+        if (!m || !m.notes || !m.notes.length) return;
+        let step = 0;
+        const playPluck = () => {
+          if (!state.playing || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const freq = m.notes[step % m.notes.length];
+          step++;
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          // Crisp soft piano envelope: gentle attack -> smooth exponential decay (ZERO buzz!)
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.032, now + 0.025);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+          osc.connect(g);
+          g.connect(audioCtx.destination);
+          g.connect(musicDest);
+          osc.start(now);
+          osc.stop(now + 1.2);
+        };
+        playPluck();
+        musicTimer = setInterval(playPluck, 560);
+      } catch (e) {}
+    }
+
+    function stopMusicBed() {
+      if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+      if (musicAudioEl) { try { musicAudioEl.pause(); musicAudioEl = null; } catch (e) {} }
+    }
+
+    function pickWebVoiceByGender(gender, variantIdx) {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
+      if (!voices.length) return null;
+      const maleRe = /\b(daniel|reed|eddy|rocko|ralph|grandpa|fred|alex|aaron|arthur|guy|matthew|david|mark|male)\b/i;
+      const femaleRe = /\b(samantha|flo|sandy|shelley|kathy|grandma|karen|moira|victoria|zira|aria|jenny|sonia|female)\b/i;
+      const pool = gender === 'female' ? voices.filter((v) => femaleRe.test(v.name)) : voices.filter((v) => maleRe.test(v.name));
+      return pool.length ? pool[variantIdx % pool.length] : voices[0];
+    }
+
+    function togglePlayPreview() {
+      if (state.playing) { stopPreview(); return; }
+      state.playing = true;
+      state.playStartMs = performance.now();
+      document.getElementById('playBtn').textContent = '⏹ Stop Preview';
+      startMusicBed();
+
+      const v = getVoice();
+      const p = Math.max(0.82, Math.min(1.28, v.pitch + state.pitchOffset));
+      const r = Math.max(0.76, Math.min(1.35, v.rate * state.speed));
+      if (window.PulseAndroidBridge && window.PulseAndroidBridge.speakVoicePro) {
+        window.PulseAndroidBridge.speakVoicePro(state.quote, v.gender, v.variantIdx || 0, p, r, v.lang);
+      } else if (window.PulseAndroidBridge && window.PulseAndroidBridge.speakVoice) {
+        window.PulseAndroidBridge.speakVoice(state.quote, p, r, v.lang);
+      } else if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(state.quote);
+          const matched = pickWebVoiceByGender(v.gender, v.variantIdx || 0);
+          if (matched) u.voice = matched;
+          u.pitch = p; u.rate = r;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+    }
+
+    function stopPreview() {
+      state.playing = false;
+      document.getElementById('playBtn').textContent = `▶ Play (${getVoice().short} · ${Math.round(state.durationSec)}s)`;
+      stopMusicBed();
+      if (window.PulseAndroidBridge && window.PulseAndroidBridge.stopVoice) {
+        window.PulseAndroidBridge.stopVoice();
+      }
+      if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    }
+
+    async function exportReelVideo(shareAfter) {
+      const canvas = document.getElementById('reelCanvas');
+      const statusEl = document.getElementById('exportStatus');
+      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+        showToast('Preparing share…');
+        shareCaptionOnly();
+        return;
+      }
+      statusEl.textContent = '🎙 Synthesizing studio Male/Female voiceover & HD video…';
+      showToast('Recording HD Video with Voiceover…');
+
+      let voiceBufSrc = null;
+      let recordDurMs = Math.min(18000, Math.max(5500, state.durationSec * 1000));
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        musicDest = audioCtx.createMediaStreamDestination();
+
+        // Synthesize REAL crisp Android Male/Female TTS WAV directly into the exported video's audio track!
+        const v = getVoice();
+        const p = Math.max(0.82, Math.min(1.28, v.pitch + state.pitchOffset));
+        const r = Math.max(0.76, Math.min(1.35, v.rate * state.speed));
+        const speakText = state.pages.length > 0 ? state.pages.slice(0, 3).map((x) => x.text).join(' ') : state.quote;
+        if (window.PulseAndroidBridge && window.PulseAndroidBridge.synthesizeVoiceToWavBase64) {
+          const wavDataUrl = window.PulseAndroidBridge.synthesizeVoiceToWavBase64(speakText, v.gender, v.variantIdx || 0, p, r, v.lang);
+          if (wavDataUrl && wavDataUrl.startsWith('data:audio/')) {
+            const resp = await fetch(wavDataUrl);
+            const arr = await resp.arrayBuffer();
+            const decoded = await audioCtx.decodeAudioData(arr);
+            voiceBufSrc = audioCtx.createBufferSource();
+            voiceBufSrc.buffer = decoded;
+            voiceBufSrc.connect(musicDest);
+            voiceBufSrc.connect(audioCtx.destination);
+            recordDurMs = Math.min(25000, Math.max(4500, decoded.duration * 1000 + 600));
+          }
+        }
+      } catch (e) {}
+
+      startMusicBed();
+      state.playing = true;
+      state.playStartMs = performance.now();
+      if (voiceBufSrc) { try { voiceBufSrc.start(); } catch (e) {} }
+
+      try {
+        const vStream = canvas.captureStream(24);
+        const tracks = [...vStream.getVideoTracks()];
+        if (musicDest && musicDest.stream.getAudioTracks().length) {
+          tracks.push(...musicDest.stream.getAudioTracks());
+        }
+        const combined = new MediaStream(tracks);
+        const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+        const rec = new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 3200000 });
+        const chunks = [];
+        rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+        const donePromise = new Promise((resolve) => { rec.onstop = resolve; });
+        rec.start();
+        await new Promise((r) => setTimeout(r, recordDurMs));
+        rec.stop();
+        await donePromise;
+        stopPreview();
+        if (voiceBufSrc) { try { voiceBufSrc.stop(); } catch (e) {} }
+
+        const blob = new Blob(chunks, { type: 'video/webm' });
+        const fileName = `PulseStudio-${getPersona().id}-${Date.now()}.webm`;
+        const caption = `${state.hook}\n"${state.quote}"\n#${getPersona().id} #PulseStudio #Reels`;
+
+        if (window.PulseAndroidBridge && window.PulseAndroidBridge.saveBase64Video) {
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const res = window.PulseAndroidBridge.saveBase64Video(reader.result, fileName, 'video/webm', shareAfter, caption);
+            statusEl.textContent = res.startsWith('ERR:') ? res : `✓ Saved ${fileName} with voiceover to Downloads/PulseStudio!`;
+          };
+          reader.readAsDataURL(blob);
+        } else {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = fileName; a.click();
+          statusEl.textContent = `✓ Exported ${fileName}!`;
+        }
+      } catch (err) {
+        stopPreview();
+        statusEl.textContent = 'Export error: ' + err.message;
+      }
+    }
+
+    function openSocial(url) {
+      const cap = `${state.hook}\n"${state.quote}"\n#PulseStudio #Reels`;
+      try { navigator.clipboard.writeText(cap); } catch (e) {}
+      showToast('Caption copied — opening social app!');
+      if (window.PulseAndroidBridge && window.PulseAndroidBridge.openExternalUrl) {
+        window.PulseAndroidBridge.openExternalUrl(url);
+      } else { window.open(url, '_blank'); }
+    }
+
+    function shareCaptionOnly() {
+      const cap = `${state.hook}\n\n"${state.quote}"\n\n— ${getPersona().name} #PulseStudio #Reels`;
+      if (window.PulseAndroidBridge && window.PulseAndroidBridge.shareTextAndLink) {
+        window.PulseAndroidBridge.shareTextAndLink(state.hook, cap);
+      } else { showToast('Caption copied!'); }
+    }
+
+    function syncStudioUI() {
+      const p = getPersona();
+      const v = getVoice();
+      document.getElementById('stageDot').style.background = p.accent;
+      document.getElementById('stagePersonaLabel').textContent = p.name;
+      document.getElementById('stageVoiceLabel').textContent = v.short;
+      const scObj = SCENARIOS.find((s) => s.id === state.scenario);
+      const scBadge = document.getElementById('stageScenarioBadge');
+      if (scBadge) scBadge.textContent = scObj ? `· ${scObj.label}` : '';
+      document.getElementById('hookInp').value = state.hook;
+      document.getElementById('quoteInp').value = state.quote;
+      if (!state.playing) document.getElementById('playBtn').textContent = `▶ Play (${v.short} · ${Math.round(state.durationSec)}s)`;
+      const endChk = document.getElementById('endScreenChk');
+      if (endChk) endChk.checked = Boolean(state.includeEndScreen);
+
+      // Video Modes
+      const modP = document.getElementById('modePills');
+      if (modP) {
+        modP.innerHTML = '';
+        VIDEO_MODES.forEach((m) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip' + (state.videoMode === m.id ? ' active' : '');
+          b.textContent = m.label;
+          b.onclick = () => {
+            state.videoMode = m.id;
+            state.style = m.tpl;
+            state.scenario = m.sc;
+            setAspect(m.ar);
+            if (m.id === 'youtube-documentary') state.includeEndScreen = true;
+            syncStudioUI();
+          };
+          modP.appendChild(b);
+        });
+      }
+
+      // Duration Pills (15s to 30m YouTube)
+      const durP = document.getElementById('durPills');
+      const durBadge = document.getElementById('durBadge');
+      if (durBadge) durBadge.textContent = state.targetDurationSec >= 60 ? `${Math.round(state.targetDurationSec / 60)} min` : `${state.targetDurationSec}s`;
+      if (durP) {
+        durP.innerHTML = '';
+        DURATIONS.forEach((d) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip' + (state.targetDurationSec === d.sec ? ' active' : '');
+          b.textContent = d.label;
+          b.onclick = () => { state.targetDurationSec = d.sec; if (d.sec >= 180) setAspect('16:9'); syncStudioUI(); };
+          durP.appendChild(b);
+        });
+      }
+
+      // Multi-Page Storyboard List
+      const pgHdr = document.getElementById('pagesHeaderLabel');
+      const pgList = document.getElementById('pagesList');
+      if (pgHdr) pgHdr.textContent = `📑 Multi-Page Scenes (${state.pages.length})`;
+      if (pgList) {
+        pgList.innerHTML = '';
+        state.pages.forEach((pg, idx) => {
+          const row = document.createElement('div');
+          row.className = 'q-item' + (idx === state.activePageIdx ? ' active' : '');
+          row.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong style="font-size:11px;color:#fcd34d;">P${idx + 1}: ${pg.title} ${pg.chapterCard ? '[' + pg.chapterCard + ']' : ''}</strong><button type="button" style="background:none;border:none;color:#fb7185;font-weight:900;cursor:pointer;" onclick="event.stopPropagation(); state.pages.splice(${idx},1); syncStudioUI();">✕</button></div><div class="q-txt">${pg.text}</div>`;
+          row.onclick = () => {
+            state.activePageIdx = idx;
+            state.hook = pg.title;
+            state.quote = pg.text;
+            state.scenario = pg.scenario || state.scenario;
+            if (pg.img) { activePortraitImg = new Image(); activePortraitImg.src = pg.img; }
+            rebuildBeats();
+            syncStudioUI();
+          };
+          pgList.appendChild(row);
+        });
+      }
+
+      // Rotation pills
+      const rp = document.getElementById('rotPills');
+      rp.innerHTML = '';
+      ROTATE_OPTS.forEach((o) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (state.rotateSec === o.id ? ' active' : '');
+        b.textContent = o.label;
+        b.onclick = () => { state.rotateSec = o.id; state.rotateLeft = o.id; syncStudioUI(); };
+        rp.appendChild(b);
+      });
+      document.getElementById('rotBadge').classList.toggle('hidden', state.rotateSec === 0);
+
+      // Quote bank
+      const ql = document.getElementById('quoteList');
+      ql.innerHTML = '';
+      getQuotePool(p).forEach((q, idx) => {
+        const d = document.createElement('div');
+        d.className = 'q-item' + (q.text === state.quote ? ' active' : '');
+        d.innerHTML = `<div class="q-hook">${q.hook}</div><div class="q-txt">${q.text}</div>`;
+        d.onclick = () => { state.quoteIdx = idx; state.hook = q.hook; state.quote = q.text; rebuildBeats(); syncStudioUI(); };
+        ql.appendChild(d);
+      });
+
+      // Gender filter pills on BOTH Character & Voice tabs
+      ['charGenderPills', 'voiceGenderPills'].forEach((cid) => {
+        const el = document.getElementById(cid);
+        if (!el) return;
+        el.innerHTML = '';
+        [
+          { id: 'all', label: 'All (♂ & ♀)' },
+          { id: 'male', label: '♂ Male Voices & Icons' },
+          { id: 'female', label: '♀ Female Voices & Icons' }
+        ].forEach((g) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip' + (state.genderFilter === g.id ? ' active' : '');
+          b.textContent = g.label;
+          b.onclick = () => setGenderFilter(g.id);
+          el.appendChild(b);
+        });
+      });
+
+      // Scenario Pills
+      const scP = document.getElementById('scenarioPills');
+      if (scP) {
+        scP.innerHTML = '';
+        SCENARIOS.forEach((sc) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip' + (state.scenario === sc.id ? ' active' : '');
+          b.textContent = sc.label;
+          b.onclick = () => { state.scenario = sc.id; syncStudioUI(); };
+          scP.appendChild(b);
+        });
+      }
+
+      // Characters grid (strictly filtered by active Male / Female voice gender!)
+      const cg = document.getElementById('charGrid');
+      cg.innerHTML = '';
+      PERSONALITIES.forEach((per, idx) => {
+        if (state.genderFilter !== 'all' && per.gender !== 'any' && per.gender !== state.genderFilter) return;
+        const d = document.createElement('div');
+        d.className = 'char-card' + (idx === state.personaIdx ? ' active' : '');
+        d.innerHTML = `
+          <img src="${state.customPortraits[per.id] || per.img}" alt="${per.name}" loading="lazy" />
+          <div class="char-scrim"></div>
+          ${idx === state.personaIdx ? '<div class="char-active-tag">ACTIVE</div>' : ''}
+          <div class="char-cap"><div class="char-name">${per.name}</div><div class="char-role">${per.role}</div></div>
+        `;
+        d.onclick = () => loadPersona(idx, true);
+        cg.appendChild(d);
+      });
+
+      // Voices grid (filtered by Male / Female gender)
+      const vg = document.getElementById('voiceGrid');
+      vg.innerHTML = '';
+      VOICES.filter((vo) => state.genderFilter === 'all' || vo.gender === state.genderFilter).forEach((vo) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'voice-card' + (vo.id === state.voice ? ' active' : '');
+        b.innerHTML = `<div class="v-head"><span class="v-name">${vo.short}</span><span class="v-badge">${vo.badge}</span></div><div class="v-desc">${vo.desc}</div>`;
+        b.onclick = () => selectVoiceType(vo.id);
+        vg.appendChild(b);
+      });
+
+      // Music pills
+      const mp = document.getElementById('musicPills');
+      mp.innerHTML = '';
+      MUSICS.forEach((m) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (m.id === state.music ? ' active' : '');
+        b.textContent = m.id === 'custom-track' && state.customMusicName ? `🎵 ${state.customMusicName.slice(0, 14)}` : m.label;
+        b.onclick = () => {
+          if (m.id === 'custom-track' && !state.customMusicUrl) {
+            document.getElementById('musicUpload').click();
+            return;
+          }
+          state.music = m.id;
+          syncStudioUI();
+        };
+        mp.appendChild(b);
+      });
+
+      // Scheduled Posts Queue (Up to 10 Upcoming Posts)
+      const sBadge = document.getElementById('schedCountBadge');
+      const sList = document.getElementById('schedList');
+      if (sBadge) sBadge.textContent = `${state.scheduledPosts.length} Queued`;
+      if (sList) {
+        sList.innerHTML = '';
+        if (!state.scheduledPosts.length) {
+          sList.innerHTML = '<div class="card-p" style="text-align:center; padding:12px;">No scheduled posts yet. Pick 1–10 posts ahead (days, weeks, or months) above.</div>';
+        } else {
+          state.scheduledPosts.forEach((sp) => {
+            const el = document.createElement('div');
+            el.className = 'q-item';
+            el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong style="font-size:11.5px;color:#fff;">${sp.title}</strong><button type="button" style="background:none;border:none;color:#fb7185;font-weight:900;cursor:pointer;" onclick="removeScheduledPost('${sp.id}')">✕</button></div><div class="q-txt">📅 ${new Date(sp.scheduledFor).toLocaleString()} · ${sp.character} · ${sp.voice}</div>`;
+            sList.appendChild(el);
+          });
+        }
+      }
+
+      // Style & Caption pills
+      const sp = document.getElementById('stylePills');
+      sp.innerHTML = '';
+      STYLES.forEach((s) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (s.id === state.style ? ' active' : '');
+        b.textContent = s.label;
+        b.onclick = () => { state.style = s.id; syncStudioUI(); };
+        sp.appendChild(b);
+      });
+      const cp = document.getElementById('captionPills');
+      cp.innerHTML = '';
+      CAPTIONS.forEach((c) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (c.id === state.caption ? ' active' : '');
+        b.textContent = c.label;
+        b.onclick = () => { state.caption = c.id; syncStudioUI(); };
+        cp.appendChild(b);
+      });
+    }
+
+    function wrapLines(ctx, txt, maxW) {
+      const words = (txt || '').split(/\s+/).filter(Boolean);
+      if (!words.length) return [];
+      const lines = []; let cur = words[0];
+      for (let i = 1; i < words.length; i++) {
+        if (ctx.measureText(cur + ' ' + words[i]).width <= maxW) cur += ' ' + words[i];
+        else { lines.push(cur); cur = words[i]; }
+      }
+      lines.push(cur);
+      return lines;
+    }
+
+    function startCanvasLoop() {
+      const particles = Array.from({ length: 24 }, (_, i) => ({
+        x: ((i * 137.5) % 100) / 100, y: ((i * 71.3) % 100) / 100,
+        r: 1.4 + (i % 4) * 0.7, vy: 0.02 + (i % 5) * 0.006, ph: i
+      }));
+      function frame(now) {
+        const canvas = document.getElementById('reelCanvas');
+        if (canvas && !document.getElementById('studioScreen').classList.contains('hidden')) {
+          const cw = state.aspect === '16:9' ? 960 : 540;
+          const ch = state.aspect === '9:16' ? 960 : 540;
+          if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+          const ctx = canvas.getContext('2d');
+          const p = getPersona();
+          const t = state.playing ? (now - state.playStartMs) / 1000 : ((now / 1000) % Math.max(5, state.durationSec));
+          if (state.playing && t >= state.durationSec) stopPreview();
+          const prog = Math.min(1, t / Math.max(1, state.durationSec));
+          const sRef = Math.min(cw, ch) / 540;
+
+          ctx.fillStyle = '#000';
+          ctx.fillRect(0, 0, cw, ch);
+
+          let bx = 0, by = 0, bw = cw, bh = ch;
+          if (state.style === 'fb-letterbox-wisdom') {
+            if (cw > ch) { bh = ch * 0.64; bw = bh * 0.95; bx = (cw - bw) / 2; by = ch * 0.16; }
+            else if (cw === ch) { bw = cw * 0.66; bh = ch * 0.60; bx = (cw - bw) / 2; by = ch * 0.18; }
+            else { bw = cw * 0.88; bh = bw * 1.06; bx = (cw - bw) / 2; by = ch * 0.23; }
+          }
+
+          const isFaceless = state.videoMode === 'faceless-music' || state.scenario === 'faceless-cinema' || state.style === 'faceless-luxury';
+          ctx.save();
+          ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.clip();
+          if (isFaceless) {
+            const bgG = ctx.createLinearGradient(0, 0, cw, ch);
+            bgG.addColorStop(0, '#090a12'); bgG.addColorStop(0.5, p.accent + '44'); bgG.addColorStop(1, '#050609');
+            ctx.fillStyle = bgG; ctx.fillRect(0, 0, cw, ch);
+          } else if (activePortraitImg && activePortraitImg.complete && activePortraitImg.naturalWidth > 0) {
+            let zoom = 1.03 + 0.08 * Math.sin(prog * Math.PI);
+            let pxO = Math.sin(t * 0.5) * 10;
+            let pyO = 0;
+            if (state.scenario === 'walking') { pxO = Math.sin(t * 0.9) * 16; pyO = Math.abs(Math.sin(t * 3.1)) * 8; }
+            else if (state.scenario === 'crossing-water') { pxO = Math.sin(t * 0.55) * 15; pyO = Math.sin(t * 1.4) * 6; }
+            else if (state.scenario === 'music-stage') { zoom = 1.04 + 0.055 * Math.abs(Math.sin(t * 3.4)); }
+            const sc = Math.max(bw / activePortraitImg.naturalWidth, bh / activePortraitImg.naturalHeight) * zoom;
+            const dw = activePortraitImg.naturalWidth * sc, dh = activePortraitImg.naturalHeight * sc;
+            ctx.drawImage(activePortraitImg, bx + (bw - dw) / 2 + pxO, by + (bh - dh) * 0.22 + pyO, dw, dh);
+          }
+          ctx.restore();
+
+          // Live Scenario Choreography Overlays (Crossing Water, Gathered Crowd, Walking, Music Stage, Rain, Podcast!)
+          ctx.save();
+          if (state.scenario === 'crossing-water') {
+            const wy = ch * 0.68;
+            ctx.fillStyle = 'rgba(6, 36, 56, 0.58)'; ctx.fillRect(0, wy, cw, ch - wy);
+            ctx.strokeStyle = 'rgba(125, 225, 255, 0.5)'; ctx.lineWidth = 2 * sRef;
+            for (let wi = 0; wi < 10; wi++) {
+              const ry = wy + (wi / 10) * (ch - wy);
+              const rx = cw * 0.5 + Math.sin(t * 2.1 + wi) * cw * 0.26;
+              const rw = (22 + (wi % 4) * 14) * sRef;
+              ctx.beginPath(); ctx.moveTo(rx - rw, ry); ctx.lineTo(rx + rw, ry); ctx.stroke();
+            }
+          } else if (state.scenario === 'gathered-crowd') {
+            ctx.fillStyle = 'rgba(255, 224, 140, 0.09)';
+            ctx.beginPath(); ctx.moveTo(cw * 0.16, 0); ctx.lineTo(cw * 0.58, ch); ctx.lineTo(cw * 0.34, ch); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = 'rgba(7, 7, 11, 0.72)';
+            for (let ci = 0; ci < 9; ci++) {
+              const cxC = ((ci + 0.5) / 9) * cw;
+              const hr = (12 + (ci % 3) * 3) * sRef;
+              const cyC = ch - 11 * sRef + Math.sin(t * 1.9 + ci) * 3 * sRef;
+              ctx.beginPath(); ctx.arc(cxC, cyC - hr, hr, 0, Math.PI * 2); ctx.fill();
+              ctx.beginPath(); ctx.ellipse(cxC, cyC + hr * 0.4, hr * 1.7, hr * 1.1, 0, 0, Math.PI * 2); ctx.fill();
+            }
+          } else if (state.scenario === 'rainy-noir') {
+            ctx.strokeStyle = 'rgba(185, 215, 255, 0.45)'; ctx.lineWidth = 1.4 * sRef;
+            for (let ri = 0; ri < 26; ri++) {
+              const rx = ((ri * 73.1 + t * 90) % (cw + 40)) - 20;
+              const ry = ((ri * 97.3 + t * 380) % (ch + 40)) - 20;
+              ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 8 * sRef, ry + 22 * sRef); ctx.stroke();
+            }
+          } else if (state.scenario === 'music-stage' || state.style === 'music-video-neon') {
+            ctx.fillStyle = 'rgba(236, 72, 153, 0.16)';
+            const b1 = cw * (0.5 + 0.35 * Math.sin(t * 2.3));
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(b1, ch); ctx.lineTo(b1 + 60 * sRef, ch); ctx.closePath(); ctx.fill();
+            for (let bi = 0; bi < 14; bi++) {
+              const bxE = cw * 0.14 + bi * ((cw * 0.72) / 14);
+              const bhE = (7 + 22 * Math.abs(Math.sin(t * 5.2 + bi * 0.6))) * sRef;
+              ctx.fillStyle = p.accent; ctx.fillRect(bxE, ch - 16 * sRef - bhE, 7 * sRef, bhE);
+            }
+          } else if (state.scenario === 'walking') {
+            for (let wi = 0; wi < 9; wi++) {
+              const bxW = (((wi * 121 - t * 55) % (cw + 80)) + cw + 80) % (cw + 80) - 40;
+              ctx.fillStyle = 'rgba(255, 214, 128, 0.24)';
+              ctx.beginPath(); ctx.arc(bxW, ch * (0.28 + (wi % 4) * 0.12), (6 + (wi % 3) * 4) * sRef, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+          if (state.style === 'live-human-movie') {
+            ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cw, ch * 0.065); ctx.fillRect(0, ch * 0.935, cw, ch * 0.065);
+          }
+          ctx.restore();
+
+          if (state.style !== 'fb-letterbox-wisdom') {
+            const g = ctx.createLinearGradient(0, ch * 0.45, 0, ch);
+            g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.92)');
+            ctx.fillStyle = g; ctx.fillRect(0, ch * 0.45, cw, ch * 0.55);
+            particles.forEach((pt) => {
+              const px = ((pt.x + Math.sin(t * 0.7 + pt.ph) * 0.025) % 1) * cw;
+              const py = (((pt.y - t * pt.vy) % 1) + 1) % 1 * ch;
+              ctx.fillStyle = p.accent; ctx.globalAlpha = 0.45;
+              ctx.beginPath(); ctx.arc(px, py, pt.r * sRef, 0, Math.PI * 2); ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+          }
+
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          if (state.style === 'fb-letterbox-wisdom') {
+            ctx.save();
+            ctx.font = `700 ${Math.round(33 * sRef)}px -apple-system, Roboto, sans-serif`;
+            ctx.shadowColor = 'rgba(255,255,255,0.85)'; ctx.shadowBlur = 14 * sRef; ctx.fillStyle = '#ECEEF2';
+            const hl = wrapLines(ctx, state.hook, cw * 0.86).slice(0, 2);
+            let hy = ch * (cw > ch ? 0.08 : 0.13);
+            hl.forEach((l) => { ctx.fillText(l, cw / 2, hy); hy += 38 * sRef; });
+            ctx.restore();
+            ctx.font = `500 ${Math.round(12 * sRef)}px sans-serif`;
+            ctx.fillStyle = 'rgba(255,255,255,0.5)';
+            ctx.fillText(state.watermark, cw / 2, by + bh - 12 * sRef);
+          } else {
+            ctx.fillStyle = p.accent;
+            ctx.fillRect(cw / 2 - 22 * sRef, ch * 0.875, 44 * sRef, 2 * sRef);
+            ctx.font = `700 ${Math.round(16 * sRef)}px Georgia, serif`;
+            ctx.fillStyle = '#FAF3E0';
+            ctx.fillText(p.name.toUpperCase(), cw / 2, ch * 0.90);
+            ctx.font = `500 ${Math.round(11 * sRef)}px sans-serif`;
+            ctx.fillStyle = p.accent;
+            ctx.fillText(p.era, cw / 2, ch * 0.925);
+          }
+
+          const beatIdx = Math.min(state.beats.length - 1, Math.floor(prog * state.beats.length));
+          const beatTxt = state.beats[beatIdx] || state.quote;
+          const subY = state.style === 'fb-letterbox-wisdom' ? by + bh + ch * 0.09 : ch * 0.74;
+          ctx.save();
+          if (state.caption === 'machiavelli-caps') {
+            ctx.font = `900 ${Math.round(27 * sRef)}px "Arial Black", Roboto, sans-serif`;
+            const ls = wrapLines(ctx, beatTxt.toUpperCase(), cw * 0.86);
+            ctx.lineWidth = 5 * sRef; ctx.strokeStyle = '#000'; ctx.fillStyle = '#fff';
+            let y = subY - ((ls.length - 1) * 34 * sRef) / 2;
+            ls.forEach((l) => { ctx.strokeText(l, cw / 2, y); ctx.fillText(l, cw / 2, y); y += 34 * sRef; });
+          } else if (state.caption === 'classic-serif') {
+            ctx.font = `700 ${Math.round(24 * sRef)}px Georgia, serif`;
+            const ls = wrapLines(ctx, `“${beatTxt}”`, cw * 0.84);
+            ctx.lineWidth = 3.5 * sRef; ctx.strokeStyle = '#000'; ctx.fillStyle = '#FCF6E8';
+            let y = subY - ((ls.length - 1) * 32 * sRef) / 2;
+            ls.forEach((l) => { ctx.strokeText(l, cw / 2, y); ctx.fillText(l, cw / 2, y); y += 32 * sRef; });
+          } else {
+            ctx.font = `600 ${Math.round(26 * sRef)}px -apple-system, Roboto, sans-serif`;
+            const disp = state.caption === 'clean-lowercase' ? beatTxt.toLowerCase().replace(/\.$/, '') : beatTxt;
+            const ls = wrapLines(ctx, disp, cw * 0.86);
+            ctx.lineWidth = 2.5 * sRef; ctx.strokeStyle = '#000'; ctx.fillStyle = state.caption === 'gold-karaoke' ? '#FDE047' : '#fff';
+            let y = subY - ((ls.length - 1) * 33 * sRef) / 2;
+            ls.forEach((l) => { ctx.strokeText(l, cw / 2, y); ctx.fillText(l, cw / 2, y); y += 33 * sRef; });
+          }
+          ctx.restore();
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function initStudio() {
+      if (studioInitialized) return;
+      studioInitialized = true;
+      try {
+        const savedQ = storeRead('pulse_custom_quotes_apk');
+        if (savedQ) state.customQuotes = JSON.parse(savedQ) || {};
+        const savedSched = storeRead('pulse_scheduled_posts_v1');
+        if (savedSched) state.scheduledPosts = JSON.parse(savedSched) || [];
+      } catch (e) {}
+      const startEl = document.getElementById('schedStartInp');
+      if (startEl && !startEl.value) {
+        const tm = new Date(Date.now() + 86400000); tm.setMinutes(0, 0, 0);
+        startEl.value = tm.toISOString().slice(0, 16);
+      }
+      document.getElementById('photoUpload').addEventListener('change', (ev) => {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          state.customPortraits[getPersona().id] = r.result;
+          activePortraitImg = new Image();
+          activePortraitImg.src = r.result;
+          syncStudioUI();
+          showToast('Customer photo loaded into live movie stage!');
+        };
+        r.readAsDataURL(f);
+      });
+      const musicEl = document.getElementById('musicUpload');
+      if (musicEl) {
+        musicEl.addEventListener('change', (ev) => {
+          const f = ev.target.files && ev.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            state.customMusicUrl = r.result;
+            state.customMusicName = f.name;
+            state.music = 'custom-track';
+            syncStudioUI();
+            showToast(`🎵 Loaded song: ${f.name}`);
+          };
+          r.readAsDataURL(f);
+        });
+      }
+      activePortraitImg.src = getPersona().img;
+      rebuildBeats();
+      syncStudioUI();
+      startCanvasLoop();
+      checkForOtaUpdates();
+
+      setInterval(() => {
+        if (state.rotateSec <= 0 || state.playing || document.getElementById('studioScreen').classList.contains('hidden')) return;
+        state.rotateLeft -= 1;
+        if (state.rotateLeft <= 0) {
+          nextQuote(true);
+          state.rotateLeft = state.rotateSec;
+        }
+        document.getElementById('rotBadge').textContent = `↻ Auto-Quote · ${state.rotateLeft}s`;
+      }, 1000);
+    }
+
+    /* ── APP BOOTSTRAP ─────────────────────────────────────────────── */
+    (function boot() {
+      renderPlanCards();
+      refreshLivePromoRegistry();
+      try {
+        const savedSess = storeRead('pulse_active_session_v2');
+        if (savedSess) {
+          const acct = JSON.parse(savedSess);
+          if (acct && acct.active && (!acct.expiresAt || new Date(acct.expiresAt).getTime() > Date.now())) {
+            enterStudio(acct);
+            return;
+          }
+        }
+      } catch (e) {}
+      setGateMode('login');
+    })();
+  </script>
+</body>
+</html>
