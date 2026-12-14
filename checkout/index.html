@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f9fd">
+  <title>Live Secure Checkout — siraOS 10.0.0 LTS &amp; Sir A Studios</title>
+  <meta name="description" content="Encrypted live online checkout for siraOS 10.0.0 LTS, Sovereign AI Hardware &amp; Sir A Studios products — Live PayPal Minimal SDK, Credit &amp; Debit Cards, Apple Pay, Google Pay &amp; Crypto.">
+  <link rel="canonical" href="https://discointrade.github.io/siraOS/checkout/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.paypal.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/siraos-bright.css">
+  <style>
+    body {
+      background:
+        radial-gradient(950px 520px at 0% 0%, rgba(0, 156, 222, 0.12), transparent 58%),
+        radial-gradient(900px 520px at 100% 10%, rgba(0, 82, 255, 0.10), transparent 56%),
+        #f4f7fc;
+      min-height: 100vh;
+    }
+    .co-header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .co-header-inner {
+      max-width: 1180px; margin: 0 auto; padding: 13px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .co-main { max-width: 1180px; margin: 0 auto; padding: 34px 24px 72px; }
+    .co-grid { display: grid; grid-template-columns: 1.28fr 0.92fr; gap: 28px; align-items: start; }
+    @media (max-width: 920px) { .co-grid { grid-template-columns: 1fr; } }
+
+    .co-panel {
+      background: #ffffff;
+      border: 1px solid rgba(7, 19, 48, 0.09);
+      border-radius: 26px;
+      padding: 30px 30px;
+      box-shadow: 0 24px 64px -28px rgba(0, 48, 135, 0.15), 0 2px 6px rgba(7, 19, 48, 0.04);
+    }
+    .co-summary-pin { position: sticky; top: 86px; }
+    .co-step-head {
+      display: flex; align-items: center; gap: 11px; margin-bottom: 16px;
+    }
+    .co-step-badge {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: linear-gradient(135deg, #003087, #0052ff);
+      color: #fff; font-size: 0.82rem; font-weight: 800;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .co-divider { height: 1px; background: var(--line); margin: 24px 0; }
+
+    /* Sovereign In-App Live Payment Mode Tabs */
+    .live-pill-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: #f0f6ff; border: 1px solid rgba(0, 82, 255, 0.16);
+      border-radius: 14px; padding: 10px 14px; margin-bottom: 18px;
+    }
+    .live-dot {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.78rem; font-weight: 800; color: #059669; letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .live-dot::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; background: #059669;
+      box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.18);
+    }
+    .method-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 560px) { .method-tabs { grid-template-columns: 1fr; } }
+    .method-tab {
+      text-align: left; padding: 14px 16px; border-radius: 16px;
+      border: 1.5px solid var(--line-strong); background: #f8fbff; cursor: pointer;
+      transition: all .18s var(--ease-out-expo);
+    }
+    .method-tab:hover { border-color: var(--blue); background: #fff; }
+    .method-tab.active {
+      border-color: var(--blue); background: #ffffff;
+      box-shadow: 0 12px 28px -14px rgba(0, 82, 255, 0.34);
+    }
+    .method-tab strong { display: block; font-size: 0.93rem; color: var(--ink); margin-bottom: 3px; }
+    .method-tab span { font-size: 0.78rem; color: var(--muted); display: block; }
+
+    /* Sovereign Minimal PayPal & Card Container */
+    .sovereign-pay-box {
+      background: #fbfdff;
+      border: 1.5px solid rgba(0, 82, 255, 0.14);
+      border-radius: 20px;
+      padding: 20px 20px 18px;
+    }
+    .card-brand-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+    }
+    .card-brand-icons { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card-brand-icons img { height: 20px; width: auto; }
+
+    #paypal-button-container { min-height: 160px; }
+    .sdk-loading {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 28px 16px; color: var(--muted); font-size: 0.9rem; font-weight: 600;
+    }
+    .spinner {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 2.5px solid rgba(0, 82, 255, 0.18); border-top-color: var(--blue);
+      animation: spin .75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .co-alert {
+      display: none; margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+      font-size: 0.86rem; font-weight: 600; line-height: 1.45;
+    }
+    .co-alert.err { display: block; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+    .co-alert.info { display: block; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+
+    .return-footer-bar {
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 0.86rem;
+    }
+
+    /* Quick-Add Pills for Empty Cart or Upsells */
+    .quick-add-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .quick-add-btn {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(0,82,255,0.22);
+      background: #eff5ff; color: var(--paypal-navy); font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; transition: all .15s;
+    }
+    .quick-add-btn:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    /* Verified Paid Receipt View */
+    .receipt-shell {
+      max-width: 720px; margin: 16px auto; background: #fff;
+      border: 1.5px solid rgba(5, 150, 105, 0.35); border-radius: 28px;
+      padding: 36px; box-shadow: var(--shadow-lg);
+    }
+    .receipt-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.92rem; }
+    .receipt-table td { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .receipt-table td:last-child { text-align: right; font-weight: 700; color: var(--ink); }
+  </style>
+</head>
+<body>
+  <!-- CLEAN FOCUSED CHECKOUT TOP BAR WITH PROMINENT RETURN TO MAIN SITE -->
+  <header class="co-header">
+    <div class="co-header-inner">
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <a class="brand" href="../">
+          <span class="brand-mark">S</span>
+          <span>siraOS</span>
+          <span class="brand-sub">Live Checkout</span>
+        </a>
+        <a class="btn btn-outline btn-sm" href="../">← Return to siraOS Main Website</a>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <a class="btn btn-soft btn-sm" href="../pricing/">Edit Products in Store</a>
+        <select class="curr-select" aria-label="Display currency">
+          <option value="USD">$ USD</option>
+          <option value="NGN">₦ NGN</option>
+          <option value="EUR">€ EUR</option>
+          <option value="GBP">£ GBP</option>
+          <option value="CAD">CA$ CAD</option>
+          <option value="AED">AED</option>
+        </select>
+        <span style="font-size:0.8rem; font-weight:800; color:var(--emerald); background:var(--emerald-soft); padding:6px 12px; border-radius:999px; border:1px solid rgba(5,150,105,0.2);">🔒 Live PCI-DSS · TLS 1.3</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="co-main">
+    <!-- ACTIVE CHECKOUT WORKSPACE -->
+    <div id="checkoutWorkspace">
+      <div style="margin-bottom:24px; display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px;"><span class="eyebrow-dot"></span><span>SIRAOS IN-APP ORDER LIVE · Sovereign Live Payment Checkout</span></div>
+          <h1 style="font-size:clamp(1.75rem,3vw,2.4rem);">Complete Your Order Securely Online</h1>
+        </div>
+        <a href="../" style="font-size:0.9rem; font-weight:700; color:var(--muted);">Cancel &amp; return to main page ↗</a>
+      </div>
+
+      <div class="co-grid">
+        <!-- LEFT COLUMN: BUYER DETAILS + LIVE SOVEREIGN PAYMENT STACK -->
+        <div class="co-panel">
+          <!-- Step 1: Buyer Details -->
+          <div class="co-step-head">
+            <span class="co-step-badge">1</span>
+            <div>
+              <h2 style="font-size:1.18rem;">Customer &amp; Instant Delivery Details</h2>
+              <div style="font-size:0.84rem; color:var(--muted);">Your official paid receipt, license key, and download links are issued immediately upon payment.</div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="buyerName">Full Name / Company *</label>
+              <input id="buyerName" type="text" required placeholder="e.g., Daniel Okafor / Apex Systems">
+            </div>
+            <div class="field">
+              <label for="buyerEmail">Email for Receipt &amp; License *</label>
+              <input id="buyerEmail" type="email" required placeholder="you@company.com">
+            </div>
+            <div class="field full" id="shippingFieldWrap" style="display:none;">
+              <label for="buyerAddress">Hardware Shipping Address (Street, City, Country &amp; Phone) *</label>
+              <input id="buyerAddress" type="text" placeholder="Full delivery address + phone for DHL / FedEx dispatch">
+            </div>
+            <div class="field full">
+              <label for="buyerNote">Order Note (Optional — Hardware Arch, Seat Count or Company Reference)</label>
+              <input id="buyerNote" type="text" placeholder="e.g., x86_64 Intel workstation or enterprise PO reference">
+            </div>
+          </div>
+
+          <div class="co-divider"></div>
+
+          <!-- Step 2: Live Sovereign Payment Methods -->
+          <div class="co-step-head">
+            <span class="co-step-badge">2</span>
+            <div>
+              <h2 style="font-size:1.18rem;">Select Live Payment Method</h2>
+              <div style="font-size:0.84rem; color:var(--muted);">Identical live PayPal Minimal SDK &amp; Credit/Debit Card stack used in siraOS Sovereign Wallet Live Funding.</div>
+            </div>
+          </div>
+
+          <div class="live-pill-bar">
+            <span class="live-dot">Live Production Processing Active</span>
+            <span style="font-size:0.78rem; font-weight:700; color:var(--paypal-navy);">Instant Capture · Zero Demo Mode</span>
+          </div>
+
+          <div class="method-tabs" role="tablist">
+            <button type="button" class="method-tab active" id="tabPaypalStack" onclick="selectPayTab('paypal')">
+              <strong>PayPal · Pay Later · Credit &amp; Debit Card</strong>
+              <span>Live PayPal Minimal SDK (Visa, MC, Amex, Discover, Venmo)</span>
+            </button>
+            <button type="button" class="method-tab" id="tabSquareCrypto" onclick="selectPayTab('square')">
+              <strong>Square Live Card · Apple/Google Pay · Crypto</strong>
+              <span>Direct Square POS Live Terminal &amp; USDT / USDC / BTC / SOL</span>
+            </button>
+          </div>
+
+          <!-- TAB 1: LIVE PAYPAL MINIMAL PAYMENT SDK + INLINE DEBIT/CREDIT CARD -->
+          <div id="panelPaypalStack" class="sovereign-pay-box">
+            <div class="card-brand-row">
+              <div>
+                <div style="font-size:0.9rem; font-weight:800; color:var(--ink);">PayPal Minimal Checkout &amp; Credit / Debit Card</div>
+                <div style="font-size:0.78rem; color:var(--muted);">Pay with PayPal, Pay Later, Venmo, or enter any Visa / Mastercard / Amex / Discover card directly below — no PayPal account required.</div>
+              </div>
+              <div class="card-brand-icons">
+                <img src="../media/brand/paypal.svg" alt="PayPal">
+                <img src="../media/brand/visa.svg" alt="Visa">
+                <img src="../media/brand/mastercard.svg" alt="Mastercard">
+                <img src="../media/brand/american_express.svg" alt="American Express">
+                <img src="../media/brand/discover.svg" alt="Discover">
+              </div>
+            </div>
+
+            <!-- Official Live PayPal Minimal Smart Buttons + Inline Debit/Credit Card Container -->
+            <div id="paypal-button-container">
+              <div class="sdk-loading">
+                <span class="spinner"></span>
+                <span>Loading Live PayPal Minimal Payment SDK &amp; Credit/Debit Card…</span>
+              </div>
+            </div>
+
+            <div id="paypalAlert" class="co-alert"></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px; font-size:0.77rem; color:var(--muted);">
+              <span>🔒 Card data encrypted directly by PayPal PCI-DSS Level 1 servers</span>
+              <span>Settled live in USD · Instant Order Receipt</span>
+            </div>
+          </div>
+
+          <!-- TAB 2: LIVE SQUARE DIRECT CARD / APPLE PAY / GOOGLE PAY / WEB3 CRYPTO -->
+          <div id="panelSquareCrypto" class="sovereign-pay-box" style="display:none;">
+            <div class="card-brand-row">
+              <div>
+                <div style="font-size:0.9rem; font-weight:800; color:var(--ink);">Square Live Direct Card · Apple Pay · Google Pay · Web3 Crypto</div>
+                <div style="font-size:0.78rem; color:var(--muted);">Prefer Square Live card processing, Apple Pay, Google Pay, or USDT / USDC / BTC / ETH / SOL? Launch your pre-filled live terminal below.</div>
+              </div>
+              <div class="card-brand-icons">
+                <img src="../media/brand/apple_pay.svg" alt="Apple Pay">
+                <img src="../media/brand/google_pay.svg" alt="Google Pay">
+                <img src="../media/brand/usdt.svg" alt="USDT">
+                <img src="../media/brand/usdc.svg" alt="USDC">
+                <img src="../media/brand/bitcoin.svg" alt="Bitcoin">
+                <img src="../media/brand/solana.svg" alt="Solana">
+              </div>
+            </div>
+            <p style="font-size:0.88rem; color:var(--muted); margin:0 0 16px;">
+              Your exact order amount (<strong id="sqExactAmount">$0.00 USD</strong>) and verified order code will be pre-filled automatically on your encrypted Sir A Live Square &amp; Crypto Payment Terminal.
+            </p>
+            <button type="button" class="btn btn-navy btn-block btn-lg" onclick="launchSquareCryptoTerminal()">
+              Pay <span id="sqBtnAmt">$0.00</span> via Square Live / Apple Pay / Crypto →
+            </button>
+          </div>
+
+          <!-- PROMINENT RETURN TO MAIN WEBSITE / CANCEL OPTION -->
+          <div class="return-footer-bar">
+            <a href="../" style="color:var(--muted); font-weight:700; display:inline-flex; align-items:center; gap:6px;">
+              ← Don't want to pay right now? Return to siraOS Main Website
+            </a>
+            <a href="../pricing/" style="color:var(--blue); font-weight:700;">Browse Store &amp; Products →</a>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: STICKY ORDER SUMMARY & BUYER PROTECTION -->
+        <aside class="co-panel co-summary-pin">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h2 style="font-size:1.18rem;">Order Summary</h2>
+            <span id="summaryItemCount" style="font-size:0.8rem; font-weight:800; color:var(--blue); background:var(--blue-soft); padding:4px 10px; border-radius:999px;">0 items</span>
+          </div>
+
+          <div id="summaryItems"></div>
+
+          <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--line);">
+            <div style="display:flex; justify-content:space-between; font-size:0.9rem; color:var(--muted); margin-bottom:6px;">
+              <span>Digital Delivery / Encryption Seal</span>
+              <span style="color:var(--emerald); font-weight:700;">Instant · Free</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:10px;">
+              <div>
+                <strong style="font-size:1.05rem;">Total Due Today</strong>
+                <div id="summaryUsdNote" style="font-size:0.78rem; color:var(--muted);">Charged in USD</div>
+              </div>
+              <strong id="summaryTotalDisplay" style="font-size:1.85rem; color:var(--paypal-navy); letter-spacing:-0.03em;">$0.00</strong>
+            </div>
+          </div>
+
+          <div style="margin-top:18px; padding:14px; border-radius:14px; background:#f5f9ff; border:1px solid rgba(0,82,255,0.12); font-size:0.82rem; color:var(--ink-2);">
+            <div style="font-weight:800; margin-bottom:6px; color:var(--paypal-navy);">Sir A Sovereign Buyer Guarantee</div>
+            <div>✓ Live verified capture ID &amp; printable invoice receipt</div>
+            <div>✓ Immediate access to signed 231.5 MB Secure Boot ISO</div>
+            <div>✓ Direct founder &amp; NT Network Solutions support desk</div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted);">Quick Add to Order:</div>
+            <div class="quick-add-row">
+              <button type="button" class="quick-add-btn" onclick="SiraCommerce.addToCart('siraos-pro')">+ siraOS Pro ($39)</button>
+              <button type="button" class="quick-add-btn" onclick="SiraCommerce.addToCart('sqov-enterprise')">+ SQOV-1024 ($59)</button>
+              <button type="button" class="quick-add-btn" onclick="SiraCommerce.addToCart('pulsestudio-pro')">+ PulseStudio ($29)</button>
+              <button type="button" class="quick-add-btn" onclick="SiraCommerce.addToCart('sirabook-pro-14')">+ SiraBook 14" ($699)</button>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;">
+            <a class="btn btn-outline btn-block btn-sm" href="../">← Cancel &amp; Return to siraOS Home</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- VERIFIED LIVE PAID RECEIPT VIEW (SHOWN AUTOMATICALLY AFTER LIVE PAYPAL CAPTURE) -->
+    <div id="receiptWorkspace" style="display:none;"></div>
+  </main>
+
+  <script src="../assets/siraos-commerce.js"></script>
+  <script>
+    let paypalSdkLoaded = false;
+    let paypalSdkLoading = false;
+    let activePayTab = 'paypal';
+    let lastRenderedTotal = '';
+
+    function showPaypalAlert(msg, type = 'err') {
+      const el = document.getElementById('paypalAlert');
+      if (!el) return;
+      if (!msg) { el.className = 'co-alert'; el.textContent = ''; return; }
+      el.className = 'co-alert ' + type;
+      el.textContent = msg;
+    }
+
+    function selectPayTab(tab) {
+      activePayTab = tab;
+      document.getElementById('tabPaypalStack').classList.toggle('active', tab === 'paypal');
+      document.getElementById('tabSquareCrypto').classList.toggle('active', tab === 'square');
+      document.getElementById('panelPaypalStack').style.display = tab === 'paypal' ? 'block' : 'none';
+      document.getElementById('panelSquareCrypto').style.display = tab === 'square' ? 'block' : 'none';
+    }
+
+    function syncCheckoutUI() {
+      const cart = SiraCommerce.getCart();
+      const totalUsd = SiraCommerce.cartSubtotalUsd();
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('summaryItemCount').textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+      document.getElementById('summaryTotalDisplay').textContent = SiraCommerce.formatMoney(totalUsd);
+      document.getElementById('summaryUsdNote').textContent =
+        SiraCommerce.getCurrency() === 'USD'
+          ? 'Live settlement in USD'
+          : `Settled live in USD: ${SiraCommerce.formatUsdExact(totalUsd)}`;
+      document.getElementById('sqExactAmount').textContent = `${SiraCommerce.formatUsdExact(totalUsd)} USD`;
+      document.getElementById('sqBtnAmt').textContent = SiraCommerce.formatUsdExact(totalUsd);
+
+      const hasHw = cart.some(i => SiraCommerce.CATALOG[i.id]?.cat === 'hardware');
+      document.getElementById('shippingFieldWrap').style.display = hasHw ? 'flex' : 'none';
+
+      const container = document.getElementById('summaryItems');
+      if (!cart.length) {
+        container.innerHTML = `
+          <div style="text-align:center; padding:26px 12px; background:var(--bg); border-radius:14px; border:1px dashed var(--line-strong);">
+            <div style="font-weight:800; margin-bottom:6px;">No products selected yet</div>
+            <p style="font-size:0.84rem; color:var(--muted); margin:0 0 12px;">Add a product below or browse the full store.</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="SiraCommerce.addToCart('siraos-pro')">Add siraOS 10.0.0 LTS Pro ($39)</button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = cart.map(item => {
+          const p = SiraCommerce.CATALOG[item.id];
+          return `
+            <div class="cart-item">
+              <div style="flex:1; min-width:0;">
+                <div style="font-weight:700; font-size:0.92rem; color:var(--ink);">${p.name}</div>
+                <div style="font-size:0.78rem; color:var(--muted);">${SiraCommerce.formatMoney(p.priceUsd)} · ${p.unit}</div>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+                <div style="font-weight:800; font-size:0.94rem; color:var(--paypal-navy);">${SiraCommerce.formatMoney(p.priceUsd * item.qty)}</div>
+                <div class="qty-box">
+                  <button type="button" onclick="SiraCommerce.changeQty('${item.id}', -1)" aria-label="Decrease">−</button>
+                  <span style="font-size:0.82rem; font-weight:700; min-width:16px; text-align:center;">${item.qty}</span>
+                  <button type="button" onclick="SiraCommerce.changeQty('${item.id}', 1)" aria-label="Increase">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const key = totalUsd.toFixed(2);
+      if (paypalSdkLoaded && key !== lastRenderedTotal) {
+        renderPayPalMinimalButtons();
+      }
+    }
+
+    function loadLivePayPalSdk() {
+      if (paypalSdkLoaded || paypalSdkLoading) return;
+      paypalSdkLoading = true;
+      const clientId = SiraCommerce.PAYPAL_LIVE_CLIENT_ID;
+      // Official Live PayPal Minimal SDK with PayPal, Pay Later, Venmo & inline Debit/Credit Card
+      const src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(clientId)}&currency=USD&intent=capture&enable-funding=paylater,venmo,card&components=buttons`;
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = () => {
+        paypalSdkLoaded = true;
+        paypalSdkLoading = false;
+        renderPayPalMinimalButtons();
+      };
+      s.onerror = () => {
+        paypalSdkLoading = false;
+        document.getElementById('paypal-button-container').innerHTML = '';
+        showPaypalAlert('Could not load PayPal SDK right now (check internet connection or ad-blocker), or switch to Square Live Card / Crypto above.', 'err');
+      };
+      document.head.appendChild(s);
+    }
+
+    function renderPayPalMinimalButtons() {
+      const host = document.getElementById('paypal-button-container');
+      if (!host) return;
+      const totalUsd = SiraCommerce.cartSubtotalUsd();
+      lastRenderedTotal = totalUsd.toFixed(2);
+
+      if (totalUsd < 1) {
+        host.innerHTML = `<div style="padding:18px; text-align:center; color:var(--muted); font-size:0.9rem; font-weight:600;">Add at least one item in the Order Summary to activate live PayPal &amp; Credit/Debit Card checkout.</div>`;
+        return;
+      }
+      if (!window.paypal || typeof window.paypal.Buttons !== 'function') return;
+
+      host.innerHTML = '';
+      showPaypalAlert('');
+
+      window.paypal.Buttons({
+        style: {
+          layout: 'vertical',
+          color: 'blue',
+          shape: 'pill',
+          label: 'paypal',
+          height: 46,
+          tagline: false
+        },
+        onClick: function (data, actions) {
+          showPaypalAlert('');
+          const name = (document.getElementById('buyerName')?.value || '').trim();
+          const email = (document.getElementById('buyerEmail')?.value || '').trim();
+          if (name.length < 2) {
+            document.getElementById('buyerName')?.focus();
+            showPaypalAlert('Please enter your Full Name or Company in Step 1 before continuing.', 'err');
+            return actions.reject();
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            document.getElementById('buyerEmail')?.focus();
+            showPaypalAlert('Please enter a valid Email Address in Step 1 so we can deliver your receipt & license.', 'err');
+            return actions.reject();
+          }
+          try {
+            localStorage.setItem('siraos_buyer_name', name);
+            localStorage.setItem('siraos_buyer_email', email);
+          } catch (_) {}
+          return actions.resolve();
+        },
+        createOrder: function (data, actions) {
+          const cart = SiraCommerce.getCart();
+          const total = SiraCommerce.cartSubtotalUsd().toFixed(2);
+          const orderCode = 'SIRA-' + Date.now().toString(36).toUpperCase().slice(-6);
+          window.__activeOrderCode = orderCode;
+          const desc = (`Sir A Studios (${orderCode}): ` + cart.map(i => `${i.qty}x ${SiraCommerce.CATALOG[i.id].name}`).join(', ')).slice(0, 127);
+          const items = cart.map(i => {
+            const p = SiraCommerce.CATALOG[i.id];
+            return {
+              name: p.name.slice(0, 120),
+              quantity: String(i.qty),
+              unit_amount: { currency_code: 'USD', value: Number(p.priceUsd).toFixed(2) }
+            };
+          });
+          return actions.order.create({
+            intent: 'CAPTURE',
+            application_context: {
+              brand_name: 'Sir A Studios · siraOS',
+              shipping_preference: 'NO_SHIPPING',
+              user_action: 'PAY_NOW'
+            },
+            purchase_units: [{
+              reference_id: orderCode,
+              custom_id: orderCode,
+              description: desc,
+              amount: {
+                currency_code: 'USD',
+                value: total,
+                breakdown: { item_total: { currency_code: 'USD', value: total } }
+              },
+              items
+            }]
+          });
+        },
+        onApprove: function (data, actions) {
+          showPaypalAlert('Finalizing live payment capture with PayPal…', 'info');
+          return actions.order.capture().then(function (details) {
+            const captureId = details?.purchase_units?.[0]?.payments?.captures?.[0]?.id || details?.id || data.orderID;
+            const paidAmount = details?.purchase_units?.[0]?.amount?.value || SiraCommerce.cartSubtotalUsd().toFixed(2);
+            const payerName = (document.getElementById('buyerName')?.value || '').trim() ||
+              [details?.payer?.name?.given_name, details?.payer?.name?.surname].filter(Boolean).join(' ') || 'Valued Customer';
+            const payerEmail = (document.getElementById('buyerEmail')?.value || '').trim() || details?.payer?.email_address || '';
+            const address = (document.getElementById('buyerAddress')?.value || '').trim();
+            const note = (document.getElementById('buyerNote')?.value || '').trim();
+            const orderCode = window.__activeOrderCode || ('SIRA-' + Date.now().toString(36).toUpperCase().slice(-6));
+            const purchasedItems = SiraCommerce.getCart().map(i => `${i.qty} × ${SiraCommerce.CATALOG[i.id].name} ($${SiraCommerce.CATALOG[i.id].priceUsd})`);
+
+            // Log verified paid order receipt to founder inbox
+            try {
+              fetch('https://formsubmit.co/ajax/nosausiomoifo@gmail.com', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({
+                  _subject: `[PAID LIVE] Order ${orderCode} — $${paidAmount} USD (PayPal ${captureId})`,
+                  _template: 'table',
+                  orderCode,
+                  paymentStatus: details?.status || 'COMPLETED',
+                  paypalCaptureId: captureId,
+                  amountPaidUsd: `$${paidAmount} USD`,
+                  customerName: payerName,
+                  customerEmail: payerEmail,
+                  shippingAddress: address || 'Digital Delivery',
+                  items: purchasedItems.join(' | '),
+                  note: note || 'None'
+                })
+              }).catch(() => {});
+            } catch (_) {}
+
+            showVerifiedPaidReceipt({ orderCode, captureId, paidAmount, payerName, payerEmail, purchasedItems, status: details?.status || 'COMPLETED' });
+            SiraCommerce.clearCart();
+          });
+        },
+        onCancel: function () {
+          showPaypalAlert('Payment was cancelled — nothing was charged. You can retry anytime or return to the siraOS main website.', 'info');
+        },
+        onError: function (err) {
+          console.error('PayPal live checkout error:', err);
+          showPaypalAlert('PayPal could not complete that payment attempt. Nothing was charged. Please verify your card/PayPal details or try Square Live / Crypto.', 'err');
+        }
+      }).render('#paypal-button-container');
+    }
+
+    function showVerifiedPaidReceipt({ orderCode, captureId, paidAmount, payerName, payerEmail, purchasedItems, status }) {
+      document.getElementById('checkoutWorkspace').style.display = 'none';
+      const rw = document.getElementById('receiptWorkspace');
+      rw.style.display = 'block';
+      rw.innerHTML = `
+        <div class="receipt-shell">
+          <div style="display:inline-flex; align-items:center; gap:8px; background:var(--emerald-soft); color:var(--emerald); padding:6px 14px; border-radius:999px; font-size:0.8rem; font-weight:800; margin-bottom:14px;">
+            ✓ LIVE PAYMENT CONFIRMED (${status})
+          </div>
+          <h1 style="font-size:2rem; margin-bottom:8px;">Thank you, ${payerName.replace(/</g, '&lt;')}!</h1>
+          <p style="color:var(--muted); margin:0 0 18px;">Your payment has been captured live. Save or print this official receipt for your records.</p>
+          <table class="receipt-table">
+            <tr><td>Order Reference</td><td><code>${orderCode}</code></td></tr>
+            <tr><td>Live Transaction / Capture ID</td><td><code>${captureId}</code></td></tr>
+            <tr><td>Customer Email</td><td>${payerEmail.replace(/</g, '&lt;')}</td></tr>
+            <tr><td>Items Ordered</td><td>${purchasedItems.join('<br>')}</td></tr>
+            <tr><td>Total Paid</td><td style="font-size:1.25rem; color:var(--emerald);">$${paidAmount} USD</td></tr>
+          </table>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:22px;">
+            <a class="btn btn-primary" href="https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso">⬇ Download siraOS 10.0.0 LTS ISO</a>
+            <button type="button" class="btn btn-outline" onclick="window.print()">Print / Save PDF Receipt</button>
+            <a class="btn btn-soft" href="../">← Return to siraOS Main Website</a>
+          </div>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function launchSquareCryptoTerminal() {
+      const cart = SiraCommerce.getCart();
+      const totalUsd = SiraCommerce.cartSubtotalUsd();
+      if (!cart.length || totalUsd < 1) {
+        SiraCommerce.showToast('Add a product to your order first.');
+        return;
+      }
+      const name = (document.getElementById('buyerName')?.value || '').trim();
+      const email = (document.getElementById('buyerEmail')?.value || '').trim();
+      const address = (document.getElementById('buyerAddress')?.value || '').trim();
+      const note = (document.getElementById('buyerNote')?.value || '').trim();
+      const orderCode = 'SIRA-' + Date.now().toString(36).toUpperCase().slice(-6);
+      const summary = `${orderCode}: ${cart.map(i => `${i.qty}x ${i.id}`).join(', ')}${note ? ' | ' + note : ''}`.slice(0, 80);
+
+      if (name || email || address) {
+        try {
+          fetch('https://formsubmit.co/ajax/nosausiomoifo@gmail.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              _subject: `[SQUARE/CRYPTO CHECKOUT] ${orderCode} — $${totalUsd.toFixed(2)} USD`,
+              orderCode, customerName: name, customerEmail: email,
+              shippingAddress: address || 'Digital Delivery',
+              items: cart.map(i => `${i.qty}x ${SiraCommerce.CATALOG[i.id].name}`).join('; '),
+              totalUsd: `$${totalUsd.toFixed(2)} USD`
+            }),
+            keepalive: true
+          }).catch(() => {});
+        } catch (_) {}
+      }
+      const qs = new URLSearchParams({ amount: totalUsd.toFixed(2), note: summary });
+      window.location.href = `${SiraCommerce.WORKER_ORIGIN}/paybill?${qs.toString()}`;
+    }
+
+    // Bootstrap Checkout Page
+    document.addEventListener('DOMContentLoaded', () => {
+      // Auto-populate saved customer details
+      const savedName = localStorage.getItem('siraos_buyer_name') || '';
+      const savedEmail = localStorage.getItem('siraos_buyer_email') || '';
+      if (savedName) document.getElementById('buyerName').value = savedName;
+      if (savedEmail) document.getElementById('buyerEmail').value = savedEmail;
+
+      // Support ?sku=<product_id> direct links
+      const sku = new URLSearchParams(location.search).get('sku');
+      if (sku && SiraCommerce.CATALOG[sku] && !SiraCommerce.getCart().some(i => i.id === sku)) {
+        SiraCommerce.addToCart(sku, false);
+      }
+      // If cart is completely empty, pre-select flagship siraOS Pro ($39) so live checkout is immediately ready
+      if (!SiraCommerce.getCart().length) {
+        SiraCommerce.addToCart('siraos-pro', false);
+      }
+
+      window.onSiraCartChange = syncCheckoutUI;
+      syncCheckoutUI();
+      loadLivePayPalSdk();
+    });
+  </script>
+</body>
+</html>

@@ -1,10 +1,11 @@
 /* ==========================================================================
-   siraOS 10.0.0 LTS — Live Commerce, Multi-Currency, Shopping Cart,
-   Live Payment Gateway Checkout (Square / PayPal / Stripe / Authorize.Net /
-   Crypto via sir-a-studio-payments Worker) & Partner / Shareholder Engine
+   siraOS 10.0.0 LTS — Shared Live Commerce, Multi-Currency, Cart,
+   Dedicated Split-Screen Checkout Routing, Scroll Animations & Partner Engine
    ========================================================================== */
 (function () {
   const WORKER_ORIGIN = 'https://sir-a-studio-payments.discointrade-378.workers.dev';
+  const PAYPAL_LIVE_CLIENT_ID = 'AT0qwFYSEt_bnxjRJMq3m7WXGyqh4Gk65zh9fvFh9Wcc4MhQ9X3IX99uVPEPNtlG8dol7ww1Z3fwxkjQ';
+
   const IS_SAME_ORIGIN_WORKER =
     location.hostname === 'sechvault.com' ||
     location.hostname === 'www.sechvault.com' ||
@@ -13,7 +14,15 @@
     location.hostname === '127.0.0.1';
   const API_BASE = IS_SAME_ORIGIN_WORKER ? '' : WORKER_ORIGIN;
 
-  // Complete siraOS + Sir A Ecosystem Buyable Catalog (OS leads #1!)
+  // Smart site root resolution (works on /siraOS/ GitHub Pages AND custom root domains!)
+  function getSiteRoot() {
+    const p = location.pathname;
+    if (/\/(pricing|partners|deck|checkout|founder|siraos)\/?/i.test(p)) {
+      return '../';
+    }
+    return './';
+  }
+
   const CATALOG = {
     'siraos-pro': {
       id: 'siraos-pro',
@@ -40,7 +49,7 @@
       unit: 'flat 90-day pilot',
       priceUsd: 15000,
       badge: 'Turnkey Pilot',
-      desc: 'Full office/bank/ministry deployment with on-site or remote migration, security attestation report, and executive ROI review.'
+      desc: 'Full office/bank/ministry deployment with migration, security attestation report, and executive ROI review.'
     },
     'siraos-oem-starter': {
       id: 'siraos-oem-starter',
@@ -49,7 +58,7 @@
       unit: 'pilot SKU certification',
       priceUsd: 2500,
       badge: 'Hardware OEM',
-      desc: 'Custom UEFI Secure Boot MOK signing, unattended oem-autoinstall.yaml calibration, and x86_64/ARM64 driver certification for 1 laptop or mini-PC SKU.'
+      desc: 'Custom UEFI Secure Boot MOK signing, unattended oem-autoinstall.yaml calibration, and x86_64/ARM64 driver certification for 1 hardware SKU.'
     },
     'sirabox-mini-pc': {
       id: 'sirabox-mini-pc',
@@ -94,7 +103,7 @@
       unit: 'one-time license',
       priceUsd: 29,
       badge: 'Creative Studio',
-      desc: 'Native C++20/GTK4 4K non-linear editor and multi-track studio DAW with hardware-accelerated export and zero Electron lag.'
+      desc: 'Native C++20/GTK4 4K non-linear editor and multi-track studio DAW with hardware-accelerated export.'
     },
     'soundbooster-pro': {
       id: 'soundbooster-pro',
@@ -129,9 +138,8 @@
       name: 'siraTrade AI Stock Trade — Starter (Monthly)',
       unit: '/ month',
       priceUsd: 49,
-      workerCheckout: { product: 'trade', plan: 'trade-starter-monthly' },
       badge: 'Quant Trading',
-      desc: '13-agent risk-gated quantitative research & live paper/broker workspace with strict risk guardrails.'
+      desc: '13-agent risk-gated quantitative research & live paper/broker workspace with deterministic risk guardrails.'
     },
     'gps-lifetime': {
       id: 'gps-lifetime',
@@ -139,19 +147,8 @@
       name: 'Sir A. GPS Sovereign Navigation — Lifetime',
       unit: 'one-time license',
       priceUsd: 79,
-      workerCheckout: { product: 'gps', plan: 'lifetime' },
       badge: 'Mobile & GPS',
       desc: 'Private live family map, offline vector routing, and Location Lab with zero ad tracking.'
-    },
-    'studio-plus-monthly': {
-      id: 'studio-plus-monthly',
-      cat: 'apps',
-      name: 'Sir A. Studio Plus — Enterprise AI Workbench',
-      unit: '/ month',
-      priceUsd: 574.75,
-      workerCheckout: { product: 'studio', plan: 'premium-monthly' },
-      badge: 'Enterprise Lab',
-      desc: 'Full multi-model AI engineering workbench with deep research pipelines and team workspace.'
     }
   };
 
@@ -172,19 +169,6 @@
     const saved = JSON.parse(localStorage.getItem('siraos_cart_v1') || '[]');
     if (Array.isArray(saved)) cart = saved.filter(i => CATALOG[i.id] && i.qty > 0);
   } catch (_) {}
-
-  let liveGatewayConfig = {
-    defaultGateway: 'square',
-    secondGateway: 'paypal',
-    thirdGateway: 'crypto',
-    gateways: {
-      square: { enabled: true, mode: 'live' },
-      paypal: { enabled: true, mode: 'live' },
-      crypto: { enabled: true, mode: 'live' }
-    },
-    inlineAllowed: IS_SAME_ORIGIN_WORKER
-  };
-  let selectedMethod = 'card';
 
   function saveCart() {
     try { localStorage.setItem('siraos_cart_v1', JSON.stringify(cart)); } catch (_) {}
@@ -215,30 +199,25 @@
     window.__siraToastTimer = setTimeout(() => t.classList.remove('show'), 3200);
   }
 
-  function refreshAllPrices() {
-    document.querySelectorAll('[data-price-usd]').forEach(el => {
-      const usd = Number(el.getAttribute('data-price-usd'));
-      if (Number.isFinite(usd)) {
-        el.textContent = usd === 0 ? 'Free' : formatMoney(usd);
-      }
-    });
-    document.querySelectorAll('.curr-select').forEach(sel => { sel.value = currency; });
-    renderCartDrawer();
-  }
-
-  function cartCount() {
-    return cart.reduce((sum, item) => sum + item.qty, 0);
-  }
-  function cartSubtotalUsd() {
-    return cart.reduce((sum, item) => sum + (CATALOG[item.id]?.priceUsd || 0) * item.qty, 0);
-  }
+  function cartCount() { return cart.reduce((s, i) => s + i.qty, 0); }
+  function cartSubtotalUsd() { return cart.reduce((s, i) => s + (CATALOG[i.id]?.priceUsd || 0) * i.qty, 0); }
 
   function updateCartBadges() {
     const cnt = cartCount();
     document.querySelectorAll('[data-cart-count]').forEach(el => { el.textContent = String(cnt); });
   }
 
-  function addToCart(id, openAfter = false) {
+  function refreshAllPrices() {
+    document.querySelectorAll('[data-price-usd]').forEach(el => {
+      const usd = Number(el.getAttribute('data-price-usd'));
+      if (Number.isFinite(usd)) el.textContent = usd === 0 ? 'Free' : formatMoney(usd);
+    });
+    document.querySelectorAll('.curr-select').forEach(sel => { sel.value = currency; });
+    renderMiniCart();
+    if (typeof window.onSiraCartChange === 'function') window.onSiraCartChange();
+  }
+
+  function addToCart(id, openDrawer = false) {
     const prod = CATALOG[id];
     if (!prod) return;
     const existing = cart.find(i => i.id === id);
@@ -246,11 +225,13 @@
     else cart.push({ id, qty: 1 });
     saveCart();
     updateCartBadges();
-    renderCartDrawer();
-    if (openAfter) openCheckoutDrawer();
-    else showToast(`Added "${prod.name}" to your order cart`);
+    renderMiniCart();
+    if (typeof window.onSiraCartChange === 'function') window.onSiraCartChange();
+    if (openDrawer) openMiniCart();
+    else showToast(`Added "${prod.name}" to cart`);
   }
 
+  // Buy Now routes directly into our dedicated bright split-screen Live Checkout page!
   function buyNow(id) {
     const prod = CATALOG[id];
     if (!prod) return;
@@ -259,8 +240,11 @@
       saveCart();
       updateCartBadges();
     }
-    renderCartDrawer();
-    openCheckoutDrawer();
+    window.location.href = `${getSiteRoot()}checkout/?sku=${encodeURIComponent(id)}`;
+  }
+
+  function goToCheckout() {
+    window.location.href = `${getSiteRoot()}checkout/`;
   }
 
   function changeQty(id, delta) {
@@ -270,81 +254,54 @@
     if (cart[idx].qty <= 0) cart.splice(idx, 1);
     saveCart();
     updateCartBadges();
-    renderCartDrawer();
+    renderMiniCart();
+    if (typeof window.onSiraCartChange === 'function') window.onSiraCartChange();
   }
 
   function clearCart() {
     cart = [];
     saveCart();
     updateCartBadges();
-    renderCartDrawer();
+    renderMiniCart();
+    if (typeof window.onSiraCartChange === 'function') window.onSiraCartChange();
   }
 
-  // Probe live payment gateway settings (auto-syncs with OS / Admin Payment Gateway Settings)
-  async function probeLiveGateway() {
-    try {
-      const res = await fetch(`${API_BASE}/api/pay/config`, { cache: 'no-store', headers: { Accept: 'application/json' } });
-      if (res.ok) {
-        const cfg = await res.json();
-        if (cfg && cfg.ok) {
-          liveGatewayConfig = { ...cfg, inlineAllowed: true };
-          renderGatewayPills();
-        }
-      }
-    } catch (_) {
-      // Cross-origin pre-CORS fallback: we STILL route straight to live same-origin gateway terminal
-      liveGatewayConfig.inlineAllowed = false;
-      renderGatewayPills();
-    }
-  }
+  function getCart() { return cart.slice(); }
+  function getCurrency() { return currency; }
 
-  function activeGatewaySummary() {
-    const g = liveGatewayConfig.gateways || {};
-    const names = [];
-    const primary = liveGatewayConfig.cardGateway || liveGatewayConfig.defaultGateway || 'square';
-    const labelMap = { square: 'Square Live Cards + Apple/Google Pay', stripe: 'Stripe Live Cards', authorizeNet: 'Authorize.Net Live' };
-    if (g[primary]?.enabled !== false) names.push(labelMap[primary] || 'Card Gateway Live');
-    if (g.paypal?.enabled !== false) names.push('PayPal Live');
-    if (g.crypto?.enabled !== false) names.push('Crypto Live');
-    return names.join(' · ') || 'Square Live · PayPal Live · Crypto Live';
-  }
-
-  function renderGatewayPills() {
-    const el = document.getElementById('gwLivePillText');
-    if (el) el.textContent = 'Live Gateway Active: ' + activeGatewaySummary();
-  }
-
+  // Lightweight slide-over Cart preview drawer (proceeds straight to dedicated /checkout/ page)
   function ensureDrawerMarkup() {
     if (document.getElementById('siraCartDrawer')) return;
     const wrap = document.createElement('div');
     wrap.innerHTML = `
       <div class="drawer-backdrop" id="siraDrawerBackdrop"></div>
-      <aside class="drawer" id="siraCartDrawer" role="dialog" aria-modal="true" aria-label="Online Order Checkout">
+      <aside class="drawer" id="siraCartDrawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
         <div class="drawer-head">
           <div>
-            <h3>Online Order &amp; Checkout</h3>
-            <div style="font-size:0.78rem; color:var(--muted);">Instant encrypted checkout via Sir A Payment Gateway</div>
+            <h3>Your Order Cart</h3>
+            <div style="font-size:0.78rem; color:var(--muted);">Live PayPal · Credit/Debit Card · Apple/Google Pay · Crypto</div>
           </div>
-          <button class="icon-close" id="siraDrawerClose" aria-label="Close checkout">×</button>
+          <button class="icon-close" id="siraDrawerClose" aria-label="Close cart">×</button>
         </div>
         <div class="drawer-body" id="siraDrawerBody"></div>
         <div class="drawer-foot" id="siraDrawerFoot"></div>
       </aside>
     `;
     document.body.appendChild(wrap);
-    document.getElementById('siraDrawerBackdrop').addEventListener('click', closeCheckoutDrawer);
-    document.getElementById('siraDrawerClose').addEventListener('click', closeCheckoutDrawer);
+    document.getElementById('siraDrawerBackdrop').addEventListener('click', closeMiniCart);
+    document.getElementById('siraDrawerClose').addEventListener('click', closeMiniCart);
   }
 
-  function openCheckoutDrawer() {
+  function openMiniCart() {
+    if (location.pathname.includes('/checkout/')) return;
     ensureDrawerMarkup();
-    renderCartDrawer();
+    renderMiniCart();
     document.getElementById('siraDrawerBackdrop').classList.add('open');
     document.getElementById('siraCartDrawer').classList.add('open');
     document.body.style.overflow = 'hidden';
   }
 
-  function closeCheckoutDrawer() {
+  function closeMiniCart() {
     const bd = document.getElementById('siraDrawerBackdrop');
     const dr = document.getElementById('siraCartDrawer');
     if (bd) bd.classList.remove('open');
@@ -352,7 +309,8 @@
     document.body.style.overflow = '';
   }
 
-  function renderCartDrawer() {
+  function renderMiniCart() {
+    if (location.pathname.includes('/checkout/')) return;
     ensureDrawerMarkup();
     const body = document.getElementById('siraDrawerBody');
     const foot = document.getElementById('siraDrawerFoot');
@@ -360,21 +318,21 @@
 
     if (!cart.length) {
       body.innerHTML = `
-        <div style="text-align:center; padding:42px 12px;">
-          <div style="font-size:2.4rem; margin-bottom:10px;">🛒</div>
+        <div style="text-align:center; padding:48px 14px;">
+          <div style="font-size:2.5rem; margin-bottom:10px;">🛒</div>
           <h4 style="margin-bottom:8px;">Your order cart is empty</h4>
-          <p style="color:var(--muted); font-size:0.9rem; margin-bottom:20px;">
-            Select <strong>siraOS Pro</strong>, turnkey <strong>Sovereign Hardware</strong>, <strong>Enterprise / OEM licenses</strong>, or any Sir A Studios app to check out online right away.
+          <p style="color:var(--muted); font-size:0.9rem; margin-bottom:22px;">
+            Explore <strong>siraOS Editions</strong>, turnkey <strong>Sovereign AI Hardware</strong>, and the complete <strong>Sir A Product Suite</strong> to place your live online order.
           </p>
-          <button class="btn btn-primary btn-sm" onclick="SiraCommerce.addToCart('siraos-pro', true)">Add siraOS 10.0.0 LTS Pro (${formatMoney(39)})</button>
+          <a class="btn btn-primary btn-sm" href="${getSiteRoot()}pricing/">Enter siraOS Store &amp; Product Suite →</a>
         </div>
       `;
-      foot.innerHTML = `<button class="btn btn-outline btn-block" onclick="SiraCommerce.closeCheckout()">Continue Browsing Products</button>`;
+      foot.innerHTML = `<button class="btn btn-outline btn-block" onclick="SiraCommerce.closeCheckout()">Continue Browsing</button>`;
       return;
     }
 
     const totalUsd = cartSubtotalUsd();
-    const itemsHtml = cart.map(item => {
+    body.innerHTML = cart.map(item => {
       const p = CATALOG[item.id];
       return `
         <div class="cart-item">
@@ -392,146 +350,30 @@
           </div>
         </div>
       `;
-    }).join('');
-
-    const hasHardware = cart.some(i => CATALOG[i.id]?.cat === 'hardware');
-    const savedName = localStorage.getItem('siraos_buyer_name') || '';
-    const savedEmail = localStorage.getItem('siraos_buyer_email') || '';
-
-    body.innerHTML = `
-      <div class="gw-live-pill"><span>●</span> <span id="gwLivePillText">Live Gateway Active: ${activeGatewaySummary()}</span></div>
-      ${itemsHtml}
-      <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted); margin:6px 0 18px;">
-        <span>Instant digital license delivery &amp; order tracking</span>
-        <button type="button" onclick="SiraCommerce.clearCart()" style="border:none; background:none; color:var(--danger); font-weight:700; cursor:pointer; padding:0;">Clear cart</button>
+    }).join('') + `
+      <div style="text-align:right; margin-top:6px;">
+        <button type="button" onclick="SiraCommerce.clearCart()" style="border:none; background:none; color:var(--danger); font-weight:700; font-size:0.8rem; cursor:pointer;">Clear cart</button>
       </div>
-
-      <div style="font-size:0.86rem; font-weight:800; color:var(--ink); margin-bottom:6px;">1. Select Live Payment Method</div>
-      <div class="gw-selector">
-        <button type="button" class="gw-opt ${selectedMethod === 'card' ? 'active' : ''}" onclick="SiraCommerce.setMethod('card')">
-          💳 Card / Apple &amp; Google Pay<br><span style="font-weight:500; font-size:0.72rem; color:var(--muted);">Square / Stripe Live</span>
-        </button>
-        <button type="button" class="gw-opt ${selectedMethod === 'paypal' ? 'active' : ''}" onclick="SiraCommerce.setMethod('paypal')">
-          🅿️ PayPal<br><span style="font-weight:500; font-size:0.72rem; color:var(--muted);">Account or Card</span>
-        </button>
-        <button type="button" class="gw-opt ${selectedMethod === 'crypto' ? 'active' : ''}" onclick="SiraCommerce.setMethod('crypto')">
-          ₿ Web3 Crypto<br><span style="font-weight:500; font-size:0.72rem; color:var(--muted);">USDT · USDC · BTC · SOL</span>
-        </button>
-      </div>
-
-      <form id="siraCheckoutForm" onsubmit="SiraCommerce.processOnlineOrder(event)">
-        <div style="font-size:0.86rem; font-weight:800; color:var(--ink); margin-bottom:10px;">2. Customer &amp; Delivery Information</div>
-        <div class="form-grid" style="gap:11px;">
-          <div class="field full">
-            <label for="coName">Full Name / Company</label>
-            <input id="coName" type="text" required value="${savedName.replace(/"/g, '&quot;')}" placeholder="e.g., David Okafor / Horizon Tech Ltd">
-          </div>
-          <div class="field full">
-            <label for="coEmail">Receipt &amp; License Email</label>
-            <input id="coEmail" type="email" required value="${savedEmail.replace(/"/g, '&quot;')}" placeholder="you@company.com">
-          </div>
-          ${hasHardware ? `
-          <div class="field full">
-            <label for="coAddress">Hardware Shipping Address (City, State, Country &amp; Phone)</label>
-            <input id="coAddress" type="text" required placeholder="Street address, City, Country + Phone for DHL/FedEx">
-          </div>` : ''}
-          <div class="field full">
-            <label for="coNote">Order Note (Optional — Hardware Arch / Custom SKU / Seat Count)</label>
-            <input id="coNote" type="text" placeholder="e.g., x86_64 Intel laptop, NGN billing info, or PO ref">
-          </div>
-        </div>
-        <div id="coInlineError" style="display:none; margin-top:12px; padding:10px 12px; border-radius:10px; background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; font-size:0.84rem; font-weight:600;"></div>
-      </form>
     `;
 
     foot.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px;">
         <div>
-          <span style="font-size:0.86rem; color:var(--muted); font-weight:600;">Order Total</span>
-          ${currency !== 'USD' ? `<div style="font-size:0.75rem; color:var(--muted);">Settled in USD: <strong>${formatUsdExact(totalUsd)}</strong></div>` : ''}
+          <span style="font-size:0.86rem; color:var(--muted); font-weight:600;">Subtotal</span>
+          ${currency !== 'USD' ? `<div style="font-size:0.75rem; color:var(--muted);">USD Total: <strong>${formatUsdExact(totalUsd)}</strong></div>` : ''}
         </div>
-        <strong style="font-size:1.5rem; color:var(--ink); letter-spacing:-0.02em;">${formatMoney(totalUsd)}</strong>
+        <strong style="font-size:1.5rem; color:var(--ink);">${formatMoney(totalUsd)}</strong>
       </div>
-      <button type="submit" form="siraCheckoutForm" id="coPayBtn" class="btn btn-primary btn-block btn-lg">
-        Complete Order &amp; Pay ${formatUsdExact(totalUsd)} Online →
+      <button type="button" class="btn btn-primary btn-block btn-lg" onclick="SiraCommerce.goToCheckout()">
+        Proceed to Live Secure Checkout →
       </button>
-      <div style="text-align:center; font-size:0.75rem; color:var(--muted); margin-top:9px;">
-        🔒 256-bit TLS 1.3 · PCI-DSS Level 1 · Real-Time Gateway Settlement (Square · PayPal · Crypto)
+      <div style="text-align:center; font-size:0.75rem; color:var(--muted); margin-top:8px;">
+        🔒 Live PayPal Minimal SDK · Credit &amp; Debit Card · Apple/Google Pay · Crypto
       </div>
     `;
   }
 
-  function setMethod(m) {
-    selectedMethod = m;
-    renderCartDrawer();
-  }
-
-  async function processOnlineOrder(e) {
-    e.preventDefault();
-    if (!cart.length) return;
-    const name = (document.getElementById('coName')?.value || '').trim();
-    const email = (document.getElementById('coEmail')?.value || '').trim();
-    const address = (document.getElementById('coAddress')?.value || '').trim();
-    const noteExtra = (document.getElementById('coNote')?.value || '').trim();
-
-    try {
-      localStorage.setItem('siraos_buyer_name', name);
-      localStorage.setItem('siraos_buyer_email', email);
-    } catch (_) {}
-
-    const totalUsd = Number(cartSubtotalUsd().toFixed(2));
-    const orderCode = 'SIRA-' + Date.now().toString(36).toUpperCase().slice(-6);
-    const itemsSummary = cart.map(i => `${i.qty}x ${CATALOG[i.id].id}`).join(', ');
-    const fullNote = `${orderCode}: ${itemsSummary}${noteExtra ? ' | ' + noteExtra : ''}`.slice(0, 80);
-
-    // Check if single-item native subscription plan exists on worker /checkout
-    if (cart.length === 1 && cart[0].qty === 1 && CATALOG[cart[0].id]?.workerCheckout) {
-      const wc = CATALOG[cart[0].id].workerCheckout;
-      const qs = new URLSearchParams({
-        product: wc.product,
-        plan: wc.plan,
-        method: selectedMethod === 'paypal' ? 'paypal' : (selectedMethod === 'crypto' ? 'crypto' : 'card')
-      });
-      const targetUrl = `${WORKER_ORIGIN}/checkout?${qs.toString()}`;
-      showToast('Opening encrypted live checkout terminal…');
-      window.location.href = targetUrl;
-      return;
-    }
-
-    // Record hardware shipping / customer manifest asynchronously via live FormSubmit if shipping address included (non-blocking)
-    if (address || name) {
-      try {
-        fetch('https://formsubmit.co/ajax/nosausiomoifo@gmail.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            _subject: `New Online Checkout Started: ${orderCode} ($${totalUsd.toFixed(2)})`,
-            orderCode,
-            customerName: name,
-            customerEmail: email,
-            shippingAddress: address || 'Digital Delivery',
-            items: cart.map(i => `${i.qty} x ${CATALOG[i.id].name} ($${CATALOG[i.id].priceUsd})`).join('; '),
-            totalUsd: `$${totalUsd.toFixed(2)}`,
-            paymentMethod: selectedMethod,
-            note: noteExtra || 'None'
-          }),
-          keepalive: true
-        }).catch(() => {});
-      } catch (_) {}
-    }
-
-    // Launch the user's LIVE production encrypted payment terminal pre-filled with exact cart amount & order reference!
-    // Supports Square Live (Visa/MC/Amex/Apple Pay/Google Pay), PayPal Live, Stripe/Authorize.Net Live & Crypto Live!
-    const qs = new URLSearchParams({
-      amount: totalUsd.toFixed(2),
-      note: fullNote
-    });
-    const payTerminalUrl = `${WORKER_ORIGIN}/paybill?${qs.toString()}`;
-    showToast(`Launching live encrypted payment gateway for ${formatUsdExact(totalUsd)}…`);
-    window.location.href = payTerminalUrl;
-  }
-
-  // Partner / Investor / Shareholder Online Application Submission Engine
+  // Partner / Investor / Shareholder Online Application Submission
   async function submitPartnershipApplication(formEl, resultEl) {
     const fd = new FormData(formEl);
     const data = Object.fromEntries(fd.entries());
@@ -547,10 +389,8 @@
     const origBtnTxt = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = 'Submitting Application Securely…'; }
 
-    let workerSaved = false;
-    // 1. Attempt direct D1 storage on live Cloudflare Worker (/api/projects)
     try {
-      const r = await fetch(`${API_BASE}/api/projects`, {
+      await fetch(`${API_BASE}/api/projects`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
@@ -563,46 +403,27 @@
           country: data.country || '',
           budget: data.commitment || '',
           timeline: data.timeline || '',
-          description: `[${appRef}] Role/Type: ${data.entityType || ''} | Track: ${data.trackLabel || track} | Instrument/Scope: ${data.instrument || ''} | Website: ${data.orgUrl || ''} | Notes: ${data.notes || ''}`
+          description: `[${appRef}] ${data.entityType || ''} | ${data.instrument || ''} | ${data.orgUrl || ''} | ${data.notes || ''}`
         })
       });
-      if (r.ok) {
-        const j = await r.json().catch(() => ({}));
-        if (j.ok) workerSaved = true;
-      }
     } catch (_) {}
 
-    // 2. Always deliver structured HTTPS AJAX submission to Founder inbox (nosausiomoifo@gmail.com)
-    let formSubmitOk = false;
     try {
-      const r2 = await fetch('https://formsubmit.co/ajax/nosausiomoifo@gmail.com', {
+      await fetch('https://formsubmit.co/ajax/nosausiomoifo@gmail.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: `[${appRef}] New ${data.trackLabel || track} Application — ${data.organization || data.fullName}`,
+          _subject: `[${appRef}] New ${data.trackLabel || track} — ${data.organization || data.fullName}`,
           _template: 'table',
           applicationRef: appRef,
-          track: data.trackLabel || track,
-          fullName: data.fullName,
-          email: data.email,
-          organization: data.organization || 'Individual',
-          entityType: data.entityType || '',
-          country: data.country || '',
-          phone: data.phone || '',
-          commitmentOrVolume: data.commitment || '',
-          instrumentOrScope: data.instrument || '',
-          timeline: data.timeline || '',
-          websiteOrLinkedIn: data.orgUrl || '',
-          notes: data.notes || ''
+          ...data
         })
       });
-      if (r2.ok) formSubmitOk = true;
     } catch (_) {}
 
-    // Persist local receipt so user can review/print anytime
     try {
       const prev = JSON.parse(localStorage.getItem('siraos_partner_apps') || '[]');
-      prev.unshift({ appRef, ...data, submittedAt: new Date().toISOString(), workerSaved, formSubmitOk });
+      prev.unshift({ appRef, ...data, submittedAt: new Date().toISOString() });
       localStorage.setItem('siraos_partner_apps', JSON.stringify(prev.slice(0, 10)));
     } catch (_) {}
 
@@ -612,74 +433,127 @@
     resultEl.innerHTML = `
       <div class="confirm-card">
         <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">✓ Application Received &amp; Logged</div>
-        <h3 style="margin:0 0 8px; color:#064e3b;">Thank you, ${data.fullName.replace(/</g, '&lt;')} — Reference <code style="background:#fff; padding:2px 8px; border-radius:6px;">${appRef}</code></h3>
+        <h3 style="margin:0 0 8px; color:#064e3b;">Thank you, ${String(data.fullName || '').replace(/</g, '&lt;')} — Reference <code style="background:#fff; padding:2px 8px; border-radius:6px;">${appRef}</code></h3>
         <p style="margin:0 0 14px; font-size:0.94rem;">
-          Your <strong>${(data.trackLabel || track).replace(/</g, '&lt;')}</strong> dossier has been submitted directly to <strong>Nosakhare Alex Usiomoifo (Sir A)</strong> at Sir A Studios &amp; NT Network Solutions. You now have immediate access to the Investor Data Room and Signed ISO evaluation bundle below.
+          Your <strong>${String(data.trackLabel || track).replace(/</g, '&lt;')}</strong> dossier has been submitted directly to <strong>Nosakhare Alex Usiomoifo (Sir A)</strong>. You have immediate access to the Investor Data Room and Signed ISO evaluation bundle below.
         </p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a class="btn btn-primary btn-sm" href="${location.pathname.includes('/partners/') ? '../deck/' : './deck/'}">Open 12-Slide Investor Deck →</a>
+          <a class="btn btn-primary btn-sm" href="${getSiteRoot()}deck/">Open 12-Slide Investor Deck →</a>
           <a class="btn btn-outline btn-sm" href="https://github.com/discointrade/siraOS/releases/tag/v10.0-lts" target="_blank" rel="noopener">Download Signed ISO &amp; SBOM</a>
-          <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print Confirmation Dossier</button>
-          <button type="button" class="btn btn-soft btn-sm" onclick="location.reload()">Submit Another Application</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print Confirmation</button>
+          <a class="btn btn-soft btn-sm" href="${getSiteRoot()}">← Return to siraOS Home</a>
         </div>
       </div>
     `;
-    showToast(`Application ${appRef} submitted successfully!`);
+    showToast(`Application ${appRef} submitted!`);
   }
 
-  // Reveal animations & nav wiring
-  function initUI() {
+  // PayPal-Style Scroll Choreography, Animated Counters & Header Polish
+  function initMotionAndUI() {
     updateCartBadges();
     refreshAllPrices();
-    probeLiveGateway();
 
+    // Inject scroll progress ribbon
+    if (!document.getElementById('siraScrollProgress')) {
+      const bar = document.createElement('div');
+      bar.id = 'siraScrollProgress';
+      bar.className = 'scroll-progress';
+      document.body.prepend(bar);
+    }
+
+    const header = document.querySelector('.site-header');
+    const progBar = document.getElementById('siraScrollProgress');
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY || 0;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progBar) progBar.style.width = `${Math.min(100, (y / max) * 100)}%`;
+        if (header) header.classList.toggle('scrolled', y > 24);
+        ticking = false;
+      });
+    }, { passive: true });
+
+    // Currency switcher
     document.querySelectorAll('.curr-select').forEach(sel => {
       sel.value = currency;
       sel.addEventListener('change', (e) => {
         currency = e.target.value;
         try { localStorage.setItem('siraos_currency', currency); } catch (_) {}
         refreshAllPrices();
-        showToast(`Display currency updated to ${currency}`);
+        showToast(`Display currency switched to ${currency}`);
       });
     });
 
     document.querySelectorAll('[data-open-cart]').forEach(btn => {
-      btn.addEventListener('click', openCheckoutDrawer);
+      btn.addEventListener('click', openMiniCart);
     });
 
     const toggle = document.getElementById('menuToggle');
     const nav = document.getElementById('mainNav');
-    if (toggle && nav) {
-      toggle.addEventListener('click', () => nav.classList.toggle('open'));
-    }
+    if (toggle && nav) toggle.addEventListener('click', () => nav.classList.toggle('open'));
 
+    // Directional Scroll Reveals + Count-Up KPI Numbers
+    const revealEls = document.querySelectorAll('.reveal, [data-reveal]');
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach(en => {
-          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+          if (en.isIntersecting) {
+            en.target.classList.add('in');
+            // Trigger any animated counters inside
+            en.target.querySelectorAll('[data-count-to]').forEach(animateCounter);
+            if (en.target.hasAttribute('data-count-to')) animateCounter(en.target);
+            io.unobserve(en.target);
+          }
         });
-      }, { threshold: 0.08 });
-      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(el => io.observe(el));
     } else {
-      document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+      revealEls.forEach(el => el.classList.add('in'));
     }
   }
 
+  function animateCounter(el) {
+    if (el.dataset.counted) return;
+    el.dataset.counted = '1';
+    const target = parseFloat(el.getAttribute('data-count-to') || '0');
+    const prefix = el.getAttribute('data-prefix') || '';
+    const suffix = el.getAttribute('data-suffix') || '';
+    const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    const dur = 1100;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 4);
+      const val = target * eased;
+      el.textContent = prefix + (decimals > 0 ? val.toFixed(decimals) : Math.round(val).toLocaleString('en-US')) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
   window.SiraCommerce = {
+    WORKER_ORIGIN,
+    PAYPAL_LIVE_CLIENT_ID,
     CATALOG,
+    getCart,
+    getCurrency,
+    cartSubtotalUsd,
     addToCart,
     buyNow,
+    goToCheckout,
     changeQty,
     clearCart,
-    openCheckout: openCheckoutDrawer,
-    closeCheckout: closeCheckoutDrawer,
-    setMethod,
-    processOnlineOrder,
+    openCheckout: openMiniCart,
+    closeCheckout: closeMiniCart,
     submitPartnershipApplication,
     formatMoney,
+    formatUsdExact,
     showToast
   };
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initUI);
-  else initUI();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMotionAndUI);
+  else initMotionAndUI();
 })();
