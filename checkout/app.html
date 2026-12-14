@@ -255,6 +255,7 @@
     }
 
     let promoEntries = [];
+    let emailActivations = [];
     let appliedPromo = null;
     let stripeInstance = null;
     let stripeCard = null;
@@ -412,44 +413,119 @@
         if (res.ok) {
           const j = await res.json();
           if (j && Array.isArray(j.entries)) promoEntries = j.entries;
+          if (j && Array.isArray(j.emailActivations)) emailActivations = j.emailActivations;
         }
       } catch {}
     }
 
     async function applyPromo() {
-      const code = (document.getElementById('promoInput').value || '').trim().toUpperCase();
+      const code = (document.getElementById('promoInput').value || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      const enteredEmail = (document.getElementById('buyerEmail').value || '').trim().toLowerCase();
       const okEl = document.getElementById('promoOk');
       const errEl = document.getElementById('promoErr');
       okEl.classList.add('hidden'); errEl.classList.add('hidden');
       if (!code) return;
-      if (!promoEntries.length) await loadPromoRegistry();
+      await loadPromoRegistry();
       const h = sha256Hex(code);
+
+      // 1. Check Promo Codes (with optional boundEmailHash check!)
       const found = promoEntries.find((e) => String(e.codeHash || '').toLowerCase() === h);
-      if (!found) {
-        appliedPromo = null;
-        document.getElementById('removePromoBtn').classList.add('hidden');
-        errEl.textContent = `Promo code "${code}" is invalid or expired.`;
-        errEl.classList.remove('hidden');
+      if (found) {
+        if (found.expiresAt && Date.now() > Date.parse(found.expiresAt)) {
+          appliedPromo = null;
+          errEl.textContent = `Promo code "${code}" has expired.`;
+          errEl.classList.remove('hidden');
+          updateSummary();
+          return;
+        }
+        if (found.maxUses > 0 && found.usesCount >= found.maxUses) {
+          appliedPromo = null;
+          errEl.textContent = `Promo code "${code}" has reached maximum uses.`;
+          errEl.classList.remove('hidden');
+          updateSummary();
+          return;
+        }
+        if (found.boundEmailHash) {
+          if (!enteredEmail || !enteredEmail.includes('@')) {
+            appliedPromo = null;
+            errEl.textContent = 'Enter your email address above first — this code is locked to an activated email.';
+            errEl.classList.remove('hidden');
+            updateSummary();
+            return;
+          }
+          if (sha256Hex(enteredEmail) !== String(found.boundEmailHash).toLowerCase()) {
+            appliedPromo = null;
+            errEl.textContent = 'This code belongs to a different email address activated on the admin panel.';
+            errEl.classList.remove('hidden');
+            updateSummary();
+            return;
+          }
+        }
+        appliedPromo = { ...found, code };
+        document.getElementById('removePromoBtn').classList.remove('hidden');
+        if (appliedPromo.bypassPayment && activeApp.plans.some((p) => p.id === appliedPromo.bypassPlanId)) {
+          selectedPlanId = appliedPromo.bypassPlanId;
+          renderPlans();
+        }
+        okEl.textContent = appliedPromo.bypassPayment
+          ? `✓ ${code}: Billing Bypassed — ${appliedPromo.label || 'Promo Pays Selected Plan ($0.00)'}`
+          : `✓ ${code}: ${appliedPromo.promoType === 'fixed_off_usd' ? '$' + appliedPromo.valueNum + ' OFF' : appliedPromo.valueNum + '% OFF'} applied!`;
+        okEl.classList.remove('hidden');
         updateSummary();
         return;
       }
-      if (found.expiresAt && Date.now() > Date.parse(found.expiresAt)) {
-        appliedPromo = null;
-        errEl.textContent = `Promo code "${code}" has expired.`;
-        errEl.classList.remove('hidden');
+
+      // 2. Check Email-Bound Admin Activation / License Codes!
+      const emailMatches = emailActivations.filter((e) => String(e.codeHash || '').toLowerCase() === h);
+      if (emailMatches.length > 0) {
+        if (!enteredEmail || !enteredEmail.includes('@')) {
+          appliedPromo = null;
+          errEl.textContent = 'Enter the email address activated on the admin panel above to verify this activation code.';
+          errEl.classList.remove('hidden');
+          updateSummary();
+          return;
+        }
+        const pairHash = sha256Hex(code + ':' + enteredEmail);
+        const verified = emailMatches.find((e) => String(e.pairHash || '').toLowerCase() === pairHash);
+        if (!verified) {
+          appliedPromo = null;
+          errEl.textContent = 'This activation code belongs to a different email address. Enter the exact email activated on the admin panel.';
+          errEl.classList.remove('hidden');
+          updateSummary();
+          return;
+        }
+        if (verified.maxActivations > 0 && verified.activationsUsed >= verified.maxActivations) {
+          appliedPromo = null;
+          errEl.textContent = 'Maximum activation uses reached for this email. Increase limits in the Owner Admin Panel.';
+          errEl.classList.remove('hidden');
+          updateSummary();
+          return;
+        }
+        const targetPlan = verified.isLifetime ? 'pulse-lifetime' : (/month/i.test(verified.planId || '') ? 'pulse-monthly' : 'pulse-annual');
+        appliedPromo = {
+          code,
+          bypassPayment: true,
+          bypassPlanId: targetPlan,
+          promoType: verified.isLifetime ? 'lifetime_unlock' : 'free_days',
+          valueNum: 100,
+          label: `Verified Admin Activation for ${enteredEmail}`,
+          isEmailActivationCode: true,
+        };
+        document.getElementById('removePromoBtn').classList.remove('hidden');
+        if (activeApp.plans.some((p) => p.id === targetPlan)) {
+          selectedPlanId = targetPlan;
+          renderPlans();
+        }
+        okEl.textContent = `✓ Verified Activation Code for ${enteredEmail} — Order Completed ($0.00)!`;
+        okEl.classList.remove('hidden');
         updateSummary();
         return;
       }
-      appliedPromo = { ...found, code };
-      document.getElementById('removePromoBtn').classList.remove('hidden');
-      if (appliedPromo.bypassPayment && activeApp.plans.some((p) => p.id === appliedPromo.bypassPlanId)) {
-        selectedPlanId = appliedPromo.bypassPlanId;
-        renderPlans();
-      }
-      okEl.textContent = appliedPromo.bypassPayment
-        ? `✓ ${code}: Billing Bypassed — ${appliedPromo.label || 'Promo Pays Selected Plan ($0.00)'}`
-        : `✓ ${code}: ${appliedPromo.promoType === 'fixed_off_usd' ? '$' + appliedPromo.valueNum + ' OFF' : appliedPromo.valueNum + '% OFF'} applied!`;
-      okEl.classList.remove('hidden');
+
+      appliedPromo = null;
+      document.getElementById('removePromoBtn').classList.add('hidden');
+      errEl.textContent = `Code "${code}" is invalid or expired.`;
+      errEl.classList.remove('hidden');
       updateSummary();
     }
 

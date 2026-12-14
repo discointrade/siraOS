@@ -835,6 +835,7 @@
     const progBar = document.getElementById('siraScrollProgress');
     const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
     const expandEls = Array.from(document.querySelectorAll('[data-scroll-expand]'));
+    const splitEls = Array.from(document.querySelectorAll('[data-paypal-split]'));
     const stackCards = Array.from(document.querySelectorAll('[data-paypal-stack] .stack-card'));
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -879,21 +880,39 @@
         el.style.setProperty('--expand-caption', cap.toFixed(3));
       }
 
-      // 3. PayPal.com Sharp-Edge Uniform-Size Sticky Zoom-Stacking Cards
-      if (stackCards.length && vw > 860) {
+      // 3. PayPal.com "Transfer Quickly" Left/Right Corner-Sliding Full-Width Headline
+      for (let i = 0; i < splitEls.length; i++) {
+        const el = splitEls[i];
+        const rect = el.getBoundingClientRect();
+        const raw = (vh * 0.94 - rect.top) / (vh * 0.76);
+        const p = Math.max(0, Math.min(1, raw));
+        const eased = 1 - Math.pow(1 - p, 2.5);
+        const travel = vw <= 768 ? 14 : 26;
+        const leftShift = -(1 - eased) * travel;
+        const rightShift = (1 - eased) * travel;
+        const zoom = 1.09 - eased * 0.09;
+        const fade = Math.max(0.15, Math.min(1, (eased - 0.18) / 0.72));
+        el.style.setProperty('--split-left', leftShift.toFixed(3));
+        el.style.setProperty('--split-right', rightShift.toFixed(3));
+        el.style.setProperty('--split-zoom', zoom.toFixed(4));
+        el.style.setProperty('--split-fade', fade.toFixed(3));
+      }
+
+      // 4. PayPal.com "Pay in Installments" Sharp-Edge Split Sticky Zoom-Stacking Cards
+      if (stackCards.length && vw > 900) {
         for (let i = 0; i < stackCards.length; i++) {
           const card = stackCards[i];
           const rect = card.getBoundingClientRect();
           const enter = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.85)));
-          const imgZoom = 1.12 - enter * 0.12;
+          const imgZoom = 1.10 - enter * 0.10;
           card.style.setProperty('--stack-img-zoom', imgZoom.toFixed(4));
 
           const nextCard = stackCards[i + 1];
           if (nextCard) {
             const nRect = nextCard.getBoundingClientRect();
             const overlap = Math.max(0, Math.min(1, (rect.bottom - nRect.top) / Math.max(1, rect.height)));
-            const scale = 1 - overlap * 0.085;
-            const bright = 1 - overlap * 0.38;
+            const scale = 1 - overlap * 0.075;
+            const bright = 1 - overlap * 0.30;
             card.style.setProperty('--stack-scale', scale.toFixed(4));
             card.style.setProperty('--stack-bright', bright.toFixed(3));
           } else {

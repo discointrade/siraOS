@@ -770,97 +770,232 @@ table.sira-table tr.hi td { background: var(--blue-soft); font-weight: 700; colo
   .zoom-expand-frame { clip-path: inset(0 0 0 0) !important; }
 }
 
-/* ---------- PayPal.com Sharp-Edge Uniform-Height Sticky Zoom-Stacking Cards ---------- */
+/* ---------- PayPal.com "Transfer Quickly" Full-Width Kinetic Split-Text Section ---------- */
+.paypal-split-sec {
+  position: relative; width: 100%;
+  min-height: clamp(580px, 84vh, 780px);
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: #001435; color: #ffffff;
+}
+.paypal-split-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 28%;
+  transform: scale(var(--split-zoom, 1.06));
+  will-change: transform;
+  z-index: 0;
+}
+.paypal-split-scrim {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 14, 42, 0.44) 0%, rgba(0, 14, 42, 0.24) 44%, rgba(0, 14, 42, 0.72) 100%);
+}
+.paypal-split-inner {
+  position: relative; z-index: 3; width: 100%;
+  max-width: 1320px; margin: 0 auto; padding: 80px 28px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 36px;
+  min-height: clamp(580px, 84vh, 780px);
+}
+.paypal-split-words {
+  margin-top: 28px;
+  display: flex; flex-direction: column; gap: 6px;
+  pointer-events: none;
+}
+.paypal-split-word {
+  font-family: var(--font-display); font-weight: 900;
+  font-size: clamp(3.1rem, 8.6vw, 7.6rem);
+  line-height: 0.92; letter-spacing: -0.052em; color: #ffffff;
+  text-shadow: 0 18px 48px rgba(0, 10, 34, 0.42);
+  will-change: transform;
+}
+.paypal-split-word.from-left {
+  text-align: left;
+  transform: translate3d(calc(var(--split-left, 0) * 1vw), 0, 0);
+}
+.paypal-split-word.from-right {
+  text-align: right;
+  color: #e0f2fe;
+  transform: translate3d(calc(var(--split-right, 0) * 1vw), 0, 0);
+}
+.paypal-split-foot {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  opacity: var(--split-fade, 1);
+  transform: translate3d(0, calc((1 - var(--split-fade, 1)) * 20px), 0);
+  will-change: opacity, transform;
+}
+.paypal-split-foot p {
+  max-width: 560px; margin: 0;
+  font-size: clamp(1rem, 1.35vw, 1.16rem); line-height: 1.55;
+  color: rgba(255, 255, 255, 0.94); font-weight: 500;
+}
+
+/* ---------- PayPal.com "Pay in Installments" Exact Split Sticky Zoom-Stack Cards ---------- */
 .sticky-stack-sec {
-  padding: 96px 0 0;
+  padding: 104px 0 112px;
   background: #ffffff;
   position: relative;
 }
 .stack-deck {
-  display: flex; flex-direction: column;
-  gap: 0;
-  width: 100%;
+  max-width: 1280px; margin: 0 auto; padding: 0 28px;
+  display: flex; flex-direction: column; gap: 36px;
   position: relative;
 }
 .stack-card {
   position: sticky;
-  top: 64px;
+  top: 84px;
   z-index: calc(10 + var(--stack-i, 0));
   width: 100%;
-  height: clamp(580px, 82vh, 740px);
-  min-height: 580px;
+  height: 556px;
   border-radius: 0 !important;
   overflow: hidden;
-  background: #020919;
-  color: #ffffff;
+  background: transparent;
 }
 .stack-card-inner {
   position: relative; width: 100%; height: 100%;
+  display: grid; grid-template-columns: 1fr 1fr;
   transform-origin: center top;
   transform: scale(var(--stack-scale, 1));
   filter: brightness(var(--stack-bright, 1));
   will-change: transform, filter;
-  display: flex; align-items: center;
-  overflow: hidden;
+  box-shadow: 0 28px 68px -28px rgba(0, 20, 53, 0.32);
+}
+.stack-copy-col {
+  padding: clamp(34px, 4.4vw, 58px);
+  display: flex; flex-direction: column; justify-content: space-between;
+  color: #ffffff;
+}
+.stack-card.sc-blue .stack-copy-col { background: #002984; }
+.stack-card.sc-azure .stack-copy-col { background: #006ce1; }
+.stack-card.sc-emerald .stack-copy-col { background: #044e44; }
+.stack-card.sc-obsidian .stack-copy-col { background: #0d172a; }
+
+.stack-photo-col {
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  background: #0a1428;
 }
 .stack-bg-img {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: 62% center;
+  object-fit: cover; object-position: center 22%;
   transform: scale(var(--stack-img-zoom, 1.04));
   will-change: transform;
-  z-index: 0;
-}
-.stack-scrim {
-  position: absolute; inset: 0; z-index: 1; pointer-events: none;
-}
-.stack-card.sc-blue .stack-scrim {
-  background: linear-gradient(96deg, rgba(0, 20, 62, 0.90) 0%, rgba(0, 32, 96, 0.68) 40%, rgba(0, 32, 96, 0.16) 72%, rgba(0, 20, 62, 0.10) 100%);
-}
-.stack-card.sc-emerald .stack-scrim {
-  background: linear-gradient(96deg, rgba(2, 24, 30, 0.90) 0%, rgba(4, 52, 54, 0.66) 40%, rgba(4, 52, 54, 0.15) 72%, rgba(2, 24, 30, 0.10) 100%);
-}
-.stack-card.sc-violet .stack-scrim {
-  background: linear-gradient(96deg, rgba(16, 8, 42, 0.90) 0%, rgba(42, 18, 96, 0.68) 40%, rgba(42, 18, 96, 0.16) 72%, rgba(16, 8, 42, 0.10) 100%);
-}
-.stack-card.sc-obsidian .stack-scrim {
-  background: linear-gradient(96deg, rgba(3, 10, 26, 0.92) 0%, rgba(8, 28, 66, 0.68) 40%, rgba(8, 28, 66, 0.15) 72%, rgba(3, 10, 26, 0.10) 100%);
-}
-.stack-content-wrap {
-  position: relative; z-index: 3; width: 100%;
-  max-width: 1260px; margin: 0 auto; padding: 0 28px;
-}
-.stack-copy {
-  max-width: 600px;
 }
 .stack-card h3 {
   font-family: var(--font-display); font-weight: 900; color: #ffffff;
-  font-size: clamp(2.05rem, 4vw, 3.4rem);
+  font-size: clamp(2rem, 3.3vw, 3rem);
   line-height: 1.01; letter-spacing: -0.042em;
   margin-bottom: 16px;
 }
 .stack-card p {
-  color: rgba(242, 247, 255, 0.90); font-size: 1.05rem;
-  margin: 0 0 22px; line-height: 1.58; font-weight: 500;
+  color: rgba(242, 247, 255, 0.92); font-size: 1.02rem;
+  margin: 0 0 20px; line-height: 1.56; font-weight: 500;
 }
-.stack-tag {
+.stack-kicker {
   display: inline-flex; align-items: center; gap: 9px;
-  padding: 6px 14px; border-radius: 999px; margin-bottom: 16px;
-  background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  font-size: 0.77rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #ffffff;
+  font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.84); margin-bottom: 14px;
 }
-.stack-bullets {
-  list-style: none; padding: 0; margin: 0 0 26px;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 9px 18px;
-  font-size: 0.89rem; font-weight: 700; color: rgba(255, 255, 255, 0.94);
+.stack-kicker img { width: 22px; height: 22px; border-radius: 5px; }
+.stack-footnote {
+  font-size: 0.79rem; font-weight: 600; color: rgba(255, 255, 255, 0.72);
+  margin-top: 16px; line-height: 1.45;
 }
-@media (max-width: 600px) { .stack-bullets { grid-template-columns: 1fr; } }
-.stack-bullets li::before { content: "✦ "; color: #7dd3fc; }
+@media (max-width: 900px) {
+  .stack-deck { padding: 0 18px; gap: 24px; }
+  .stack-card { position: relative; top: auto; height: auto; }
+  .stack-card-inner { grid-template-columns: 1fr; }
+  .stack-photo-col { aspect-ratio: 4 / 3; }
+}
+
+/* ---------- PayPal.com "A Security Always Active" Asymmetric Editorial Section ---------- */
+.paypal-security-sec {
+  background: #ffffff;
+  padding: 112px 0;
+  border-top: 1px solid #edf1f7;
+}
+.paypal-sec-title {
+  margin-bottom: 52px;
+}
+.paypal-sec-title h2 {
+  font-family: var(--font-display); font-weight: 900;
+  font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+  line-height: 0.96; letter-spacing: -0.048em; color: #000000;
+}
+.paypal-sec-title h2 span {
+  display: block; color: #003087;
+}
+.paypal-sec-grid {
+  display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 4.5vw, 64px);
+  align-items: start;
+}
+.paypal-sec-portrait {
+  position: relative; overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #eef3fb;
+}
+.paypal-sec-portrait img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center top;
+}
+.paypal-sec-right {
+  padding-top: clamp(0px, 4vw, 48px);
+  display: flex; flex-direction: column; gap: 36px;
+}
+.paypal-sec-copy {
+  max-width: 540px;
+}
+.paypal-sec-copy p {
+  font-size: clamp(1.06rem, 1.4vw, 1.2rem); line-height: 1.58;
+  color: #1a2842; font-weight: 500; margin: 0 0 24px;
+}
+.paypal-sec-facts {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px;
+}
+.paypal-sec-facts span {
+  padding: 7px 14px; background: #f3f6fb; border: 1px solid #e1e8f3;
+  font-size: 0.81rem; font-weight: 800; color: #001435;
+}
+.paypal-sec-landscape {
+  position: relative; overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #f5f7fa;
+}
+.paypal-sec-landscape img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+}
 @media (max-width: 860px) {
-  .stack-card { height: auto; min-height: 540px; top: 58px; }
-  .stack-card-inner { padding: 48px 0; }
-  .stack-bg-img { object-position: 70% center; }
-  .stack-card .stack-scrim { background: rgba(2, 10, 28, 0.78) !important; }
+  .paypal-security-sec { padding: 76px 0; }
+  .paypal-sec-grid { grid-template-columns: 1fr; }
+  .paypal-sec-right { padding-top: 0; }
+}
+
+/* ---------- Pure-White Editorial Bridge Section (Between Enterprise Zoom & Hardware) ---------- */
+.hw-bridge-sec {
+  background: #ffffff;
+  padding: 96px 0;
+}
+.hw-bridge-grid {
+  display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: end;
+  margin-bottom: 42px;
+}
+@media (max-width: 880px) { .hw-bridge-grid { grid-template-columns: 1fr; gap: 20px; } }
+.hw-bridge-grid h2 {
+  font-family: var(--font-display); font-weight: 900;
+  font-size: clamp(2.15rem, 4.2vw, 3.5rem);
+  line-height: 1.01; letter-spacing: -0.044em; color: #000000;
+}
+.hw-bridge-grid p {
+  font-size: 1.08rem; line-height: 1.62; color: var(--muted); margin: 0; font-weight: 500;
+}
+.hw-bridge-pillars {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  padding-top: 34px; border-top: 1px solid #e6ebf2;
+}
+@media (max-width: 780px) { .hw-bridge-pillars { grid-template-columns: 1fr; } }
+.hw-bridge-pillar strong {
+  display: block; font-family: var(--font-display); font-size: 1.18rem; font-weight: 900;
+  color: #000000; margin-bottom: 6px; letter-spacing: -0.025em;
+}
+.hw-bridge-pillar span {
+  display: block; font-size: 0.93rem; color: var(--muted); line-height: 1.56;
 }
 
 /* ---------- Full-Width Edge-to-Edge Photographic Feature Band ---------- */
