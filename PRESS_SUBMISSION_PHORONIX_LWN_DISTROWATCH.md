@@ -47,5 +47,5 @@ We would welcome independent benchmarking on Intel Core Ultra / AMD Ryzen bare-m
 
 Best regards,  
 **Nosakhare Alex Usiomoifo (Sir A)**  
-Founder & Lead Architect, Sir A Studios / NT Network Solutions · `nosausiomoifo@gmail.com`  
+Founder & Lead Architect, Sir A Studios / NT Network Solutions · `nosa.telecom@msn.com`  
 https://github.com/discointrade/siraOS · https://github.com/discointrade/siraOS/releases/tag/v10.0-lts

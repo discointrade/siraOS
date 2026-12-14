@@ -14,9 +14,7 @@
   const IS_SAME_ORIGIN_WORKER =
     location.hostname === 'sechvault.com' ||
     location.hostname === 'www.sechvault.com' ||
-    location.hostname.endsWith('.workers.dev') ||
-    location.hostname === 'localhost' ||
-    location.hostname === '127.0.0.1';
+    location.hostname.endsWith('.workers.dev');
   const API_BASE = IS_SAME_ORIGIN_WORKER ? '' : WORKER_ORIGIN;
 
   function getSiteRoot() {
@@ -737,7 +735,7 @@
     } catch (_) {}
 
     try {
-      await fetch('https://formsubmit.co/ajax/nosausiomoifo@gmail.com', {
+      await fetch('https://formsubmit.co/ajax/nosa.telecom@msn.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
@@ -835,6 +833,8 @@
 
     const header = document.querySelector('.site-header');
     const progBar = document.getElementById('siraScrollProgress');
+    const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let scrollTick = false;
     window.addEventListener('scroll', () => {
       if (scrollTick) return;
@@ -844,6 +844,18 @@
         const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         if (progBar) progBar.style.transform = `scaleX(${Math.min(1, y / max)})`;
         if (header) header.classList.toggle('scrolled', y > 20);
+        if (!reducedMotion && parallaxEls.length) {
+          const vh = window.innerHeight || 900;
+          for (let i = 0; i < parallaxEls.length; i++) {
+            const el = parallaxEls[i];
+            const rect = el.getBoundingClientRect();
+            if (rect.bottom < -80 || rect.top > vh + 80) continue;
+            const speed = Number(el.getAttribute('data-parallax')) || 16;
+            const progress = ((rect.top + rect.height * 0.5) / vh) - 0.5;
+            const shift = Math.max(-speed, Math.min(speed, progress * speed * -1.4));
+            el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`;
+          }
+        }
         scrollTick = false;
       });
     }, { passive: true });

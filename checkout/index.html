@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://www.paypal.com" crossorigin>
   <link rel="preconnect" href="https://web.squarecdn.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/siraos-bright.css">
+  <link rel="stylesheet" href="../assets/siraos-bright.css?v=5.0">
   <style>
     body {
       background:
@@ -542,10 +542,10 @@
     <div id="receiptWorkspace" style="display:none;"></div>
   </main>
 
-  <script src="../assets/siraos-commerce.js"></script>
+  <script src="../assets/siraos-commerce.js?v=5.0"></script>
   <script>
     let paypalSdkLoaded = false, paypalSdkLoading = false, lastRenderedTotal = '';
-    let squareSdkPromise = null, squarePayments = null, squareCard = null, squareMounted = false;
+    let squareSdkPromise = null, squarePayments = null, squareCard = null, squareMounted = false, squareMountPromise = null;
     let squareApplePay = null, squareGooglePay = null, walletsInitialized = false;
     let selectedCoin = 'USDT', liveRatesUsd = { USDT: 1, USDC: 1, BTC: 96500, ETH: 3450, SOL: 215 };
     let activeSquareOrderRef = '';
@@ -682,28 +682,33 @@
 
     async function mountSquareInlineCard() {
       if (squareMounted) return;
+      if (squareMountPromise) return squareMountPromise;
       const badge = document.getElementById('sqMountBadge');
       const host = document.getElementById('square-card-container');
       if (!host) return;
-      try {
-        const payments = await getSquarePaymentsInstance();
-        host.innerHTML = '';
-        squareCard = await payments.card({
-          style: {
-            '.input-container': { borderColor: '#cbd5e1', borderRadius: '10px' },
-            '.input-container.is-focus': { borderColor: '#0052ff' },
-            '.input-container.is-error': { borderColor: '#dc2626' },
-            input: { backgroundColor: '#ffffff', color: '#0a1633', fontSize: '14px' },
-            'input::placeholder': { color: '#6d7d99' }
-          }
-        });
-        await squareCard.attach('#square-card-container');
-        squareMounted = true;
-        if (badge) { badge.textContent = '● Live Square Card Ready'; badge.style.color = 'var(--emerald)'; }
-      } catch (err) {
-        if (badge) { badge.textContent = 'Unavailable'; badge.style.color = 'var(--danger)'; }
-        setAlert('squareCardAlert', `Could not initialize Square Live Card input: ${String(err?.message || err)}. Try PayPal Express above.`, 'err');
-      }
+      squareMountPromise = (async () => {
+        try {
+          const payments = await getSquarePaymentsInstance();
+          host.innerHTML = '';
+          // Zero custom style arg: avoids Square SDK Safari/WebKit style-validator crash ("undefined is not an object (evaluating 'e.length')")!
+          squareCard = await payments.card();
+          await squareCard.attach('#square-card-container');
+          squareMounted = true;
+          setAlert('squareCardAlert', '');
+          if (badge) { badge.textContent = '● Live Square Card Ready'; badge.style.color = 'var(--emerald)'; }
+        } catch (err) {
+          if (badge) { badge.textContent = 'Unavailable'; badge.style.color = 'var(--danger)'; }
+          setAlert('squareCardAlert', `Could not initialize Square Live Card input: ${String(err?.message || err)}. Try Live Crypto or PayPal above.`, 'err');
+        } finally {
+          squareMountPromise = null;
+        }
+      })();
+      return squareMountPromise;
+    }
+
+    function getWorkerApiBase() {
+      if (SiraCommerce && typeof SiraCommerce.API_BASE === 'string') return SiraCommerce.API_BASE;
+      return 'https://sir-a-studio-payments.discointrade-378.workers.dev';
     }
 
     async function createWorkerOrder(gatewayName) {
@@ -713,7 +718,7 @@
       const orderCode = 'SIRA-' + Date.now().toString(36).toUpperCase().slice(-6);
       const itemSummary = cart.map(i => `${i.qty}x ${SiraCommerce.CATALOG[i.id].name}`).join(', ');
       const noteText = `[${orderCode}] ${itemSummary}${b.note ? ' | ' + b.note : ''}`.slice(0, 120);
-      const res = await fetch(`${SiraCommerce.API_BASE}/api/pay/bill/order`, {
+      const res = await fetch(`${getWorkerApiBase()}/api/pay/bill/order`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
@@ -750,20 +755,7 @@
       btn.innerHTML = `<span class="spinner" style="border-color:rgba(255,255,255,0.3); border-top-color:#fff;"></span> Authorizing Live Card with Square…`;
 
       try {
-        const verificationDetails = {
-          amount: totalUsd.toFixed(2),
-          currencyCode: 'USD',
-          intent: 'CHARGE',
-          billingContact: {
-            givenName: b.name.split(/\s+/)[0] || b.name,
-            familyName: b.name.split(/\s+/).slice(1).join(' ') || 'Customer',
-            email: b.email,
-            countryCode: b.countryCode || 'US',
-            city: b.city || undefined,
-            postalCode: b.postal || undefined
-          }
-        };
-        const tokRes = await squareCard.tokenize(verificationDetails);
+        const tokRes = await squareCard.tokenize();
         if (tokRes.status !== 'OK' || !tokRes.token) {
           const msg = (tokRes.errors || []).map(e => e.message).join(' ') || 'Please verify your card number, expiry, CVV, and postal code.';
           setAlert('squareCardAlert', `Card check failed: ${msg}`, 'err');
@@ -773,7 +765,7 @@
 
         // Tokenized live on Square PCI servers! Now settle via Cloudflare Worker /api/pay/square
         const ord = await createWorkerOrder('square');
-        const payRes = await fetch(`${SiraCommerce.API_BASE}/api/pay/square`, {
+        const payRes = await fetch(`${getWorkerApiBase()}/api/pay/square`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ ref: ord.ref, token: tokRes.token })
@@ -858,7 +850,7 @@
         const tokRes = await inst.tokenize();
         if (tokRes.status !== 'OK' || !tokRes.token) throw new Error('Wallet authorization was cancelled.');
         const ord = await createWorkerOrder('square');
-        const payRes = await fetch(`${SiraCommerce.API_BASE}/api/pay/square`, {
+        const payRes = await fetch(`${getWorkerApiBase()}/api/pay/square`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ref: ord.ref, token: tokRes.token })
         });
@@ -934,7 +926,7 @@
       btn.textContent = `Generating live ${selectedCoin} deposit address…`;
       try {
         const ord = await createWorkerOrder('crypto');
-        const res = await fetch(`${SiraCommerce.API_BASE}/api/pay/crypto/create`, {
+        const res = await fetch(`${getWorkerApiBase()}/api/pay/crypto/create`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ref: ord.ref, coin: selectedCoin })
         });
@@ -973,7 +965,7 @@
       const txid = (document.getElementById('inlineCryptoTxId')?.value || '').trim();
       if (!txid) { setAlert('cryptoInlineAlert', 'Paste your blockchain transaction hash (TXID) first.', 'err'); return; }
       try {
-        const r = await fetch(`${SiraCommerce.API_BASE}/api/pay/crypto/verify`, {
+        const r = await fetch(`${getWorkerApiBase()}/api/pay/crypto/verify`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ref, txid })
         });
@@ -1077,11 +1069,15 @@
           setAlert('paypalAlert', 'PayPal window closed — nothing was charged. You can retry anytime or pay with the inline Square Live Card tab.', 'info');
         },
         onError: function (err) {
-          const detail = err && err.message ? String(err.message).slice(0, 180) : '';
+          const detail = err && err.message ? String(err.message) : '';
+          const isRestricted = /PAYEE_ACCOUNT_RESTRICTED|422|merchant account is restricted/i.test(detail);
           setAlert(
             'paypalAlert',
-            `PayPal could not complete that session (${detail || 'browser popup or account check'}). Nothing was charged. ` +
-            `<div style="margin-top:8px;"><button type="button" class="btn btn-primary btn-sm" onclick="selectPayTab('square')">Pay Inline with Square Live Card →</button></div>`,
+            isRestricted
+              ? `<strong>PayPal is temporarily restricted on this merchant account</strong> (PayPal Resolution Center verification pending). <strong>Nothing was charged.</strong> Complete your order immediately using our inline <strong>Square Live Card</strong> or <strong>Live Crypto</strong> rails right here on this page, or email <a href="mailto:nosa.telecom@msn.com">nosa.telecom@msn.com</a>.` +
+                `<div style="margin-top:10px;"><button type="button" class="btn btn-primary btn-sm" onclick="selectPayTab('square')">Switch to Inline Card / Crypto →</button></div>`
+              : `PayPal could not complete that session (${detail.slice(0, 160) || 'popup closed or account check'}). Nothing was charged. ` +
+                `<div style="margin-top:8px;"><button type="button" class="btn btn-primary btn-sm" onclick="selectPayTab('square')">Pay Inline with Square Live Card →</button></div>`,
             'err'
           );
         }
@@ -1092,7 +1088,7 @@
       const b = getBuyerDetails();
       const purchasedItems = SiraCommerce.getCart().map(i => `${i.qty} × ${SiraCommerce.CATALOG[i.id].name} ($${SiraCommerce.CATALOG[i.id].priceUsd})`);
       try {
-        fetch('https://formsubmit.co/ajax/nosausiomoifo@gmail.com', {
+        fetch('https://formsubmit.co/ajax/nosa.telecom@msn.com', {
           method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             _subject: `[PAID LIVE] Order ${orderCode} — $${paidAmount} USD (${provider})`,

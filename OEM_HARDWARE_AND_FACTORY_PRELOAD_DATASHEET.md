@@ -39,4 +39,4 @@
 
 - **Signed Public ISO, SBOM & Verification Harness (`v10.0-lts`):** https://github.com/discointrade/siraOS/releases/tag/v10.0-lts
 - **Open-Source Core Repository:** https://github.com/discointrade/siraOS
-- **OEM / Enterprise Inquiries:** Nosakhare Alex Usiomoifo (Sir A) — Sir A Studios / NT Network Solutions (`nosausiomoifo@gmail.com`)
+- **OEM / Enterprise Inquiries:** Nosakhare Alex Usiomoifo (Sir A) — Sir A Studios / NT Network Solutions (`nosa.telecom@msn.com`)

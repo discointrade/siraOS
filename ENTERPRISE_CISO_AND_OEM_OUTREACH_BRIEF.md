@@ -27,4 +27,4 @@ We invite your security or hardware engineering team to inspect our open-source 
 Best regards,  
 **Nosakhare Alex Usiomoifo (Sir A)**  
 Founder & Lead Operating System Architect, Sir A Studios / NT Network Solutions  
-`nosausiomoifo@gmail.com`
+`nosa.telecom@msn.com`

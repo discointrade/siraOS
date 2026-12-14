@@ -513,6 +513,200 @@ table.sira-table tr.hi td { background: var(--blue-soft); font-weight: 700; colo
 .site-footer ul a:hover { color: var(--blue); }
 .footer-bottom { border-top: 1px solid var(--line); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.82rem; }
 
+/* ---------- Full-Width Rich Colorful Hero Slider (v5.0 Masterclass) ---------- */
+.hero-slider-wrap {
+  position: relative; width: 100%; overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.hero-slides {
+  position: relative; width: 100%;
+  min-height: 600px;
+}
+.hero-slide {
+  position: absolute; inset: 0; width: 100%;
+  opacity: 0; pointer-events: none; z-index: 1;
+  transition: opacity .55s var(--ease), transform .65s var(--ease);
+  transform: scale(1.015);
+  padding: 54px 0 88px;
+  display: flex; align-items: center;
+}
+.hero-slide.active {
+  position: relative; opacity: 1; pointer-events: auto; z-index: 3;
+  transform: scale(1);
+}
+.hero-slide.theme-cobalt {
+  background:
+    radial-gradient(960px 540px at 88% 12%, rgba(0, 156, 222, 0.30), transparent 58%),
+    radial-gradient(820px 500px at 8% 88%, rgba(5, 150, 105, 0.18), transparent 56%),
+    linear-gradient(135deg, #061538 0%, #0a2a75 48%, #0052ff 100%);
+  color: #ffffff;
+}
+.hero-slide.theme-emerald {
+  background:
+    radial-gradient(920px 520px at 85% 15%, rgba(45, 212, 191, 0.30), transparent 56%),
+    radial-gradient(760px 460px at 10% 90%, rgba(0, 82, 255, 0.28), transparent 58%),
+    linear-gradient(135deg, #041d2e 0%, #064e52 48%, #047857 100%);
+  color: #ffffff;
+}
+.hero-slide.theme-violet {
+  background:
+    radial-gradient(920px 520px at 86% 18%, rgba(244, 63, 94, 0.32), transparent 56%),
+    radial-gradient(760px 460px at 8% 85%, rgba(251, 191, 36, 0.22), transparent 56%),
+    linear-gradient(135deg, #160c3b 0%, #371b8a 50%, #6d28d9 100%);
+  color: #ffffff;
+}
+.hero-slide.theme-quantum {
+  background:
+    radial-gradient(920px 520px at 84% 16%, rgba(56, 189, 248, 0.34), transparent 56%),
+    radial-gradient(760px 460px at 12% 88%, rgba(16, 185, 129, 0.22), transparent 58%),
+    linear-gradient(135deg, #071226 0%, #0c2c5e 52%, #0284c7 100%);
+  color: #ffffff;
+}
+.hero-slide h1, .hero-slide h2 { color: #ffffff; font-size: clamp(2.15rem, 4.1vw, 3.45rem); line-height: 1.06; margin-bottom: 16px; font-weight: 800; }
+.hero-slide .slide-lead { color: rgba(241, 246, 255, 0.90); font-size: clamp(1rem, 1.35vw, 1.14rem); margin: 0 0 24px; max-width: 570px; line-height: 1.58; }
+.hero-slide .slide-eyebrow {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 6px 14px; border-radius: 999px; margin-bottom: 16px;
+  background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.26);
+  color: #ffffff; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.02em;
+}
+.hero-slide .slide-hl {
+  background: linear-gradient(95deg, #7dd3fc 0%, #ffffff 48%, #6ee7b7 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-slide.theme-violet .slide-hl {
+  background: linear-gradient(95deg, #fde68a 0%, #ffffff 50%, #fda4af 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-slide .slide-trust {
+  display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.81rem; font-weight: 700; color: rgba(255,255,255,0.86);
+}
+.hero-slide .slide-trust span { display: inline-flex; align-items: center; gap: 5px; }
+.hero-slide .slide-trust i { font-style: normal; color: #6ee7b7; font-weight: 900; }
+
+.slide-visual-card {
+  position: relative; border-radius: 24px; overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 36px 88px -22px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255,255,255,0.08);
+  aspect-ratio: 16 / 10; background: #081226;
+}
+.slide-visual-card img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.slide-stat-chip {
+  position: absolute; bottom: 14px; right: 14px; z-index: 4;
+  background: rgba(255, 255, 255, 0.96); color: var(--ink);
+  border-radius: 14px; padding: 9px 14px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  display: flex; align-items: center; gap: 9px; font-size: 0.79rem; font-weight: 800;
+}
+.slide-stat-chip small { display: block; font-size: 0.7rem; font-weight: 600; color: var(--muted); }
+
+.btn-glass-light {
+  background: rgba(255, 255, 255, 0.16); color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.34);
+}
+.btn-glass-light:hover { background: rgba(255, 255, 255, 0.26); color: #ffffff; }
+
+/* Slider Navigation Dock */
+.hero-slider-controls {
+  position: absolute; bottom: 18px; left: 0; right: 0; z-index: 12;
+}
+.slider-dock {
+  max-width: 1240px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.slider-pills {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: rgba(6, 18, 46, 0.55); border: 1px solid rgba(255, 255, 255, 0.20);
+  padding: 6px; border-radius: 999px;
+}
+.slider-pill {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 14px; border-radius: 999px; border: 0;
+  background: transparent; color: rgba(255, 255, 255, 0.80);
+  font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all .2s ease;
+}
+.slider-pill:hover { color: #ffffff; background: rgba(255, 255, 255, 0.12); }
+.slider-pill.active { background: #ffffff; color: var(--paypal-navy); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); }
+.slider-pill img { width: 18px; height: 18px; border-radius: 4px; }
+.slider-arrows { display: flex; gap: 8px; }
+.slider-arrow {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(6, 18, 46, 0.55); border: 1px solid rgba(255, 255, 255, 0.26);
+  color: #ffffff; font-size: 1rem; font-weight: 800; cursor: pointer;
+  display: grid; place-items: center; transition: background .18s ease, transform .18s ease;
+}
+.slider-arrow:hover { background: #ffffff; color: var(--paypal-navy); transform: scale(1.06); }
+@media (max-width: 980px) {
+  .hero-slide { padding: 38px 0 116px; text-align: center; }
+  .hero-slide .slide-lead { margin-inline: auto; }
+  .hero-slide .slide-trust { justify-content: center; }
+  .slider-dock { justify-content: center; }
+  .slider-arrows { display: none; }
+}
+
+/* ---------- PayPal-Style Sticky Stacking Product Cards ---------- */
+.sticky-stack-sec {
+  padding: 88px 0 96px;
+  background:
+    radial-gradient(900px 420px at 10% 0%, rgba(0, 82, 255, 0.08), transparent 60%),
+    radial-gradient(820px 420px at 90% 100%, rgba(5, 150, 105, 0.08), transparent 60%),
+    #f2f6fd;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.stack-deck {
+  display: flex; flex-direction: column; gap: 34px;
+  position: relative;
+}
+.stack-card {
+  position: sticky;
+  top: calc(82px + var(--stack-i, 0) * 18px);
+  z-index: calc(10 + var(--stack-i, 0));
+  border-radius: 30px; overflow: hidden;
+  padding: clamp(28px, 4vw, 48px);
+  color: #ffffff;
+  box-shadow: 0 32px 76px -24px rgba(6, 20, 56, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.16) inset;
+  transition: transform .25s var(--ease);
+}
+.stack-card.sc-blue { background: linear-gradient(135deg, #002366 0%, #0047e1 52%, #009cde 100%); }
+.stack-card.sc-emerald { background: linear-gradient(135deg, #042f2e 0%, #047857 52%, #0ea5e9 100%); }
+.stack-card.sc-violet { background: linear-gradient(135deg, #1e104c 0%, #6d28d9 50%, #e11d48 100%); }
+.stack-card.sc-obsidian { background: linear-gradient(135deg, #091224 0%, #102a5c 50%, #0284c7 100%); }
+
+.stack-card-grid {
+  display: grid; grid-template-columns: 0.98fr 1.08fr; gap: 36px; align-items: center;
+}
+@media (max-width: 900px) {
+  .stack-card { position: relative; top: auto; }
+  .stack-card-grid { grid-template-columns: 1fr; }
+}
+.stack-card h3 { color: #ffffff; font-size: clamp(1.65rem, 3vw, 2.45rem); line-height: 1.1; margin-bottom: 12px; }
+.stack-card p { color: rgba(255, 255, 255, 0.90); font-size: 0.99rem; margin: 0 0 20px; line-height: 1.6; }
+.stack-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 13px; border-radius: 999px; margin-bottom: 14px;
+  background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.76rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+}
+.stack-bullets {
+  list-style: none; padding: 0; margin: 0 0 22px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px;
+  font-size: 0.86rem; font-weight: 600; color: rgba(255, 255, 255, 0.94);
+}
+@media (max-width: 560px) { .stack-bullets { grid-template-columns: 1fr; } }
+.stack-bullets li::before { content: "✦ "; color: #fde68a; }
+.stack-media {
+  border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 10;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.24);
+}
+.stack-media img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+
+/* Parallax Smooth Image Container */
+[data-parallax] { will-change: transform; }
+
 /* Postal Live Detection Pill */
 .postal-live-pill {
   display: none; align-items: center; gap: 6px; margin-top: 6px;
