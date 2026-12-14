@@ -58,8 +58,9 @@ a { color: var(--blue); text-decoration: none; }
 a:hover { text-decoration: underline; }
 button, input, select, textarea { font-family: inherit; }
 
-.wrap { max-width: 1260px; margin: 0 auto; padding: 0 28px; }
-.wrap-narrow { max-width: 940px; margin: 0 auto; padding: 0 28px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.wrap-narrow { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+@media (max-width: 640px) { .wrap, .wrap-narrow { padding: 0 20px; } }
 
 /* ---------- Scroll Progress Ribbon (GPU scaleX — Zero Layout Thrash) ---------- */
 .scroll-progress {
@@ -83,9 +84,9 @@ button, input, select, textarea { font-family: inherit; }
   border-bottom-color: rgba(0, 20, 53, 0.10);
 }
 .header-inner {
-  max-width: 1320px; width: 100%; margin: 0 auto;
-  padding: 13px 28px;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1120px; width: 100%; margin: 0 auto;
+  padding: 13px 32px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
   min-width: 0;
 }
 .brand {
@@ -488,25 +489,76 @@ h1 { font-weight: 900; letter-spacing: -0.044em; }
   flex: 1 1 auto; width: auto !important; min-width: 0;
 }
 
-/* Mini Cart Drawer */
-.drawer-backdrop { position: fixed; inset: 0; background: rgba(10, 22, 51, 0.45); z-index: 120; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+/* Modern Floating Frosted-Glass Cart Command Sheet (Replaces Old Slide-In Drawer) */
+.drawer-backdrop {
+  position: fixed; inset: 0; z-index: 120;
+  background: rgba(0, 14, 42, 0.56);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  opacity: 0; pointer-events: none; transition: opacity .24s ease;
+}
 .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 .drawer {
-  position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 100vw);
-  background: var(--surface); z-index: 125; box-shadow: -20px 0 60px rgba(10, 22, 51, 0.22);
-  transform: translateX(100%); transition: transform .26s var(--ease);
-  display: flex; flex-direction: column;
+  position: fixed; top: 50%; left: 50%; z-index: 125;
+  width: min(540px, calc(100vw - 28px));
+  max-height: min(86vh, 720px);
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(0, 20, 53, 0.12);
+  border-radius: 26px;
+  box-shadow: 0 42px 110px -24px rgba(0, 12, 38, 0.52), 0 0 0 1px rgba(255,255,255,0.6) inset;
+  transform: translate(-50%, -46%) scale(0.94);
+  opacity: 0; pointer-events: none;
+  transition: transform .3s var(--ease), opacity .24s ease;
+  display: flex; flex-direction: column; overflow: hidden;
 }
-.drawer.open { transform: translateX(0); }
-.drawer-head { padding: 20px 24px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
-.drawer-head h3 { font-size: 1.18rem; }
-.icon-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font-size: 1.2rem; cursor: pointer; display: grid; place-items: center; }
-.drawer-body { flex: 1; overflow-y: auto; padding: 20px 24px; }
-.drawer-foot { padding: 18px 24px; border-top: 1px solid var(--line); background: var(--surface-tint); }
-.cart-item { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); margin-bottom: 10px; }
-.qty-box { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px 6px; }
-.qty-box button { border: none; background: transparent; width: 24px; height: 24px; font-weight: 800; cursor: pointer; color: var(--ink); border-radius: 50%; }
-.qty-box button:hover { background: var(--blue-soft); color: var(--blue); }
+.drawer.open {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1; pointer-events: auto;
+}
+.drawer-head {
+  padding: 20px 24px 18px;
+  background: linear-gradient(135deg, #001435 0%, #002984 100%);
+  color: #ffffff;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.drawer-head h3 { color: #ffffff; font-size: 1.24rem; font-weight: 900; letter-spacing: -0.03em; }
+.drawer-head-sub { font-size: 0.78rem; color: rgba(224, 238, 255, 0.82); font-weight: 600; margin-top: 2px; }
+.icon-close {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.12); color: #ffffff;
+  font-size: 1.2rem; cursor: pointer; display: grid; place-items: center;
+  transition: background .16s ease, transform .16s ease;
+}
+.icon-close:hover { background: #ffffff; color: #000000; transform: rotate(90deg); }
+.drawer-body { flex: 1; overflow-y: auto; padding: 20px 24px; background: #f8fafd; }
+.drawer-foot {
+  padding: 18px 24px 20px; border-top: 1px solid #e6ebf2; background: #ffffff;
+}
+.cart-item {
+  display: flex; gap: 14px; align-items: center; justify-content: space-between;
+  padding: 14px 16px; border: 1px solid #e2e8f2; border-radius: 16px;
+  background: #ffffff; margin-bottom: 10px;
+  box-shadow: 0 6px 18px -12px rgba(0, 20, 53, 0.14);
+}
+.cart-item-icon {
+  width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+  background: #f1f5fc; border: 1px solid #e2e8f2;
+  display: grid; place-items: center; font-size: 1.15rem;
+}
+.cart-item-icon img { width: 26px; height: 26px; object-fit: contain; }
+.cart-upsell-bar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-top: 12px; padding-top: 12px; border-top: 1px dashed #d5dfed;
+}
+.cart-upsell-chip {
+  border: 1px solid #d5dfed; background: #ffffff; color: #001435;
+  padding: 6px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+  cursor: pointer; transition: all .15s ease;
+}
+.cart-upsell-chip:hover { border-color: #000000; background: #000000; color: #ffffff; }
+.qty-box { display: inline-flex; align-items: center; gap: 6px; background: #f3f6fb; border: 1px solid #dde4ef; border-radius: 999px; padding: 2px 6px; }
+.qty-box button { border: none; background: transparent; width: 24px; height: 24px; font-weight: 800; cursor: pointer; color: #001435; border-radius: 50%; }
+.qty-box button:hover { background: #000000; color: #ffffff; }
 
 .confirm-card { background: var(--emerald-soft); border: 1.5px solid rgba(5, 150, 105, 0.35); border-radius: 18px; padding: 24px; color: #064e3b; }
 .toast {
@@ -632,7 +684,7 @@ table.sira-table tr.hi td { background: var(--blue-soft); font-weight: 700; colo
   position: absolute; bottom: 22px; left: 0; right: 0; z-index: 12;
 }
 .slider-dock {
-  max-width: 1260px; margin: 0 auto; padding: 0 28px;
+  max-width: 1120px; margin: 0 auto; padding: 0 32px;
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
 }
 .slider-pills {
@@ -754,7 +806,7 @@ table.sira-table tr.hi td { background: var(--blue-soft); font-weight: 700; colo
   will-change: opacity, transform;
 }
 .zoom-expand-caption-inner {
-  max-width: 1260px; margin: 0 auto; padding: 0 28px;
+  max-width: 1120px; margin: 0 auto; padding: 0 32px;
   display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
 }
 .zoom-expand-caption h3 {
@@ -770,17 +822,17 @@ table.sira-table tr.hi td { background: var(--blue-soft); font-weight: 700; colo
   .zoom-expand-frame { clip-path: inset(0 0 0 0) !important; }
 }
 
-/* ---------- PayPal.com "Transfer Quickly" Full-Width Kinetic Split-Text Section ---------- */
+/* ---------- PayPal.com "Transfer Quickly" Towering Top/Middle/Bottom Kinetic Section ---------- */
 .paypal-split-sec {
   position: relative; width: 100%;
-  min-height: clamp(580px, 84vh, 780px);
+  min-height: clamp(820px, 108vh, 960px);
   overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
+  display: flex; align-items: stretch; justify-content: center;
   background: #001435; color: #ffffff;
 }
 .paypal-split-bg {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: center 28%;
+  object-fit: cover; object-position: center 22%;
   transform: scale(var(--split-zoom, 1.06));
   will-change: transform;
   z-index: 0;
@@ -788,25 +840,21 @@ table.sira-table tr.hi td { background: var(--blue-soft); font-weight: 700; colo
 .paypal-split-scrim {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(0, 14, 42, 0.44) 0%, rgba(0, 14, 42, 0.24) 44%, rgba(0, 14, 42, 0.72) 100%);
+    linear-gradient(180deg, rgba(0, 14, 42, 0.56) 0%, rgba(0, 14, 42, 0.30) 38%, rgba(0, 14, 42, 0.44) 64%, rgba(0, 14, 42, 0.78) 100%);
 }
 .paypal-split-inner {
   position: relative; z-index: 3; width: 100%;
-  max-width: 1320px; margin: 0 auto; padding: 80px 28px;
+  max-width: 1120px; margin: 0 auto; padding: 64px 32px 68px;
   display: flex; flex-direction: column; justify-content: space-between; gap: 36px;
-  min-height: clamp(580px, 84vh, 780px);
-}
-.paypal-split-words {
-  margin-top: 28px;
-  display: flex; flex-direction: column; gap: 6px;
-  pointer-events: none;
+  min-height: clamp(820px, 108vh, 960px);
 }
 .paypal-split-word {
   font-family: var(--font-display); font-weight: 900;
-  font-size: clamp(3.1rem, 8.6vw, 7.6rem);
-  line-height: 0.92; letter-spacing: -0.052em; color: #ffffff;
-  text-shadow: 0 18px 48px rgba(0, 10, 34, 0.42);
+  font-size: clamp(3.4rem, 8.8vw, 7.8rem);
+  line-height: 0.90; letter-spacing: -0.052em; color: #ffffff;
+  text-shadow: 0 18px 52px rgba(0, 10, 34, 0.48);
   will-change: transform;
+  pointer-events: none;
 }
 .paypal-split-word.from-left {
   text-align: left;
@@ -814,38 +862,68 @@ table.sira-table tr.hi td { background: var(--blue-soft); font-weight: 700; colo
 }
 .paypal-split-word.from-right {
   text-align: right;
-  color: #e0f2fe;
+  color: #ffffff;
   transform: translate3d(calc(var(--split-right, 0) * 1vw), 0, 0);
 }
-.paypal-split-foot {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+/* PayPal Middle Interactive Glass Card (Sandwiched Between Top & Bottom Words!) */
+.paypal-split-center {
+  max-width: 540px;
+  margin: auto 0;
+  background: rgba(0, 16, 48, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  padding: 28px 30px;
   opacity: var(--split-fade, 1);
-  transform: translate3d(0, calc((1 - var(--split-fade, 1)) * 20px), 0);
+  transform: translate3d(0, calc((1 - var(--split-fade, 1)) * 22px), 0);
   will-change: opacity, transform;
+  box-shadow: 0 28px 70px -22px rgba(0, 8, 28, 0.56);
 }
-.paypal-split-foot p {
-  max-width: 560px; margin: 0;
-  font-size: clamp(1rem, 1.35vw, 1.16rem); line-height: 1.55;
-  color: rgba(255, 255, 255, 0.94); font-weight: 500;
+.paypal-split-center .psc-lead {
+  font-size: 1.06rem; font-weight: 600; color: rgba(255, 255, 255, 0.94);
+  line-height: 1.5; margin: 0 0 18px;
+}
+.paypal-mode-pills {
+  display: inline-flex; gap: 4px;
+  background: rgba(255, 255, 255, 0.14); border-radius: 999px;
+  padding: 4px; margin-bottom: 16px;
+}
+.paypal-mode-pill {
+  border: 0; background: transparent; color: rgba(255, 255, 255, 0.86);
+  padding: 7px 18px; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+  cursor: pointer; transition: all .18s ease;
+}
+.paypal-mode-pill.active { background: #ffffff; color: #000000; }
+.paypal-mode-pane { display: none; }
+.paypal-mode-pane.active { display: block; }
+.paypal-mode-pane strong {
+  display: block; font-family: var(--font-display); font-size: 1.32rem; font-weight: 900;
+  color: #ffffff; margin-bottom: 6px; letter-spacing: -0.025em;
+}
+.paypal-mode-pane p {
+  font-size: 0.93rem; color: rgba(235, 245, 255, 0.88); margin: 0 0 16px; line-height: 1.52;
+}
+.paypal-split-actions {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
 }
 
-/* ---------- PayPal.com "Pay in Installments" Exact Split Sticky Zoom-Stack Cards ---------- */
+/* ---------- PayPal.com "Pay in Installments" Exact Compact Sharp Sticky Stack ---------- */
 .sticky-stack-sec {
   padding: 104px 0 112px;
   background: #ffffff;
   position: relative;
 }
 .stack-deck {
-  max-width: 1280px; margin: 0 auto; padding: 0 28px;
-  display: flex; flex-direction: column; gap: 36px;
+  max-width: 1020px; margin: 0 auto; padding: 0 24px;
+  display: flex; flex-direction: column; gap: 32px;
   position: relative;
 }
 .stack-card {
   position: sticky;
-  top: 84px;
+  top: 86px;
   z-index: calc(10 + var(--stack-i, 0));
   width: 100%;
-  height: 556px;
+  height: 492px;
   border-radius: 0 !important;
   overflow: hidden;
   background: transparent;
@@ -857,10 +935,10 @@ table.sira-table tr.hi td { background: var(--blue-soft); font-weight: 700; colo
   transform: scale(var(--stack-scale, 1));
   filter: brightness(var(--stack-bright, 1));
   will-change: transform, filter;
-  box-shadow: 0 28px 68px -28px rgba(0, 20, 53, 0.32);
+  box-shadow: 0 28px 68px -28px rgba(0, 20, 53, 0.30);
 }
 .stack-copy-col {
-  padding: clamp(34px, 4.4vw, 58px);
+  padding: clamp(28px, 3.6vw, 48px);
   display: flex; flex-direction: column; justify-content: space-between;
   color: #ffffff;
 }
@@ -881,13 +959,13 @@ table.sira-table tr.hi td { background: var(--blue-soft); font-weight: 700; colo
 }
 .stack-card h3 {
   font-family: var(--font-display); font-weight: 900; color: #ffffff;
-  font-size: clamp(2rem, 3.3vw, 3rem);
-  line-height: 1.01; letter-spacing: -0.042em;
-  margin-bottom: 16px;
+  font-size: clamp(1.85rem, 2.9vw, 2.65rem);
+  line-height: 1.02; letter-spacing: -0.042em;
+  margin-bottom: 14px;
 }
 .stack-card p {
-  color: rgba(242, 247, 255, 0.92); font-size: 1.02rem;
-  margin: 0 0 20px; line-height: 1.56; font-weight: 500;
+  color: rgba(242, 247, 255, 0.92); font-size: 0.96rem;
+  margin: 0 0 18px; line-height: 1.54; font-weight: 500;
 }
 .stack-kicker {
   display: inline-flex; align-items: center; gap: 9px;
@@ -1013,8 +1091,8 @@ table.sira-table tr.hi td { background: var(--blue-soft); font-weight: 700; colo
   background: linear-gradient(96deg, rgba(2, 10, 26, 0.86) 0%, rgba(2, 10, 26, 0.58) 44%, rgba(2, 10, 26, 0.16) 78%, rgba(2, 10, 26, 0.10) 100%);
 }
 .fullbleed-feature-body {
-  position: relative; z-index: 3; max-width: 1260px; width: 100%;
-  margin: 0 auto; padding: 72px 28px;
+  position: relative; z-index: 3; max-width: 1120px; width: 100%;
+  margin: 0 auto; padding: 72px 32px;
 }
 .fullbleed-feature-copy { max-width: 600px; }
 .fullbleed-feature-copy h2 {
@@ -1086,6 +1164,40 @@ table.sira-table tr.hi td { background: var(--blue-soft); font-weight: 700; colo
   background: #ffffff;
   border-color: rgba(255, 255, 255, 0.22);
   box-shadow: 0 38px 90px -24px rgba(0, 0, 0, 0.58);
+}
+
+/* Refined PayPal.com Architectural Minimalist Footer */
+.site-footer.footer-paypal-clean {
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  padding: 58px 0 44px;
+  color: var(--muted);
+}
+.pp-foot-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  padding-bottom: 24px; border-bottom: 1px solid #e6ebf2;
+}
+.pp-foot-primary {
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+  padding: 20px 0; border-bottom: 1px solid #e6ebf2;
+}
+.pp-foot-primary a {
+  color: #001435; font-size: 0.91rem; font-weight: 800; letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.pp-foot-primary a:hover { color: #0052ff; text-decoration: underline; }
+.pp-foot-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  padding: 20px 0 14px; font-size: 0.84rem;
+}
+.pp-foot-links {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+}
+.pp-foot-links a { color: #4b5a73; font-weight: 600; text-decoration: none; }
+.pp-foot-links a:hover { color: #000000; text-decoration: underline; }
+.pp-foot-legal {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  font-size: 0.8rem; color: #687791; padding-top: 8px;
 }
 
 /* Deep PayPal Midnight Solid Footer */

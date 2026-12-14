@@ -650,15 +650,30 @@
     if (typeof window.onSiraCartChange === 'function') window.onSiraCartChange();
   }
 
+  function getSkuIcon(id, root) {
+    if (id.includes('trade')) return `${root}media/apps/sira-trade-logo.svg`;
+    if (id.includes('pulse')) return `${root}media/apps/pulse-studio.svg`;
+    if (id.includes('sound')) return `${root}media/apps/soundbooster.svg`;
+    if (id.includes('sqov')) return `${root}media/apps/sira-vault-logo.svg`;
+    return `${root}media/apps/sira-os-logo.svg`;
+  }
+
   function ensureDrawerMarkup() {
     if (document.getElementById('siraCartDrawer')) return;
+    const root = getSiteRoot();
     const wrap = document.createElement('div');
     wrap.innerHTML = `
       <div class="drawer-backdrop" id="siraDrawerBackdrop"></div>
-      <aside class="drawer" id="siraCartDrawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+      <aside class="drawer" id="siraCartDrawer" role="dialog" aria-modal="true" aria-label="Sovereign Order Bag">
         <div class="drawer-head">
-          <div><h3>Your Order Cart</h3><div style="font-size:0.78rem; color:var(--muted);">Live PayPal · Square Card · Apple/Google Pay · Crypto</div></div>
-          <button class="icon-close" id="siraDrawerClose" aria-label="Close cart">×</button>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <img src="${root}media/brand/sira-os-logo.svg" alt="siraOS" width="32" height="32" style="border-radius:8px; background:#fff; padding:2px;">
+            <div>
+              <h3 id="siraDrawerTitle">Sovereign Order Bag</h3>
+              <div class="drawer-head-sub" id="siraDrawerSub">Instant PCI-DSS Checkout · Square · Apple Pay · Crypto · PayPal</div>
+            </div>
+          </div>
+          <button class="icon-close" id="siraDrawerClose" aria-label="Close bag">×</button>
         </div>
         <div class="drawer-body" id="siraDrawerBody"></div>
         <div class="drawer-foot" id="siraDrawerFoot"></div>
@@ -666,6 +681,9 @@
     document.body.appendChild(wrap);
     document.getElementById('siraDrawerBackdrop').addEventListener('click', closeMiniCart);
     document.getElementById('siraDrawerClose').addEventListener('click', closeMiniCart);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('siraCartDrawer')?.classList.contains('open')) closeMiniCart();
+    });
   }
 
   function openMiniCart() {
@@ -684,28 +702,79 @@
   function renderMiniCart() {
     if (location.pathname.includes('/checkout/')) return;
     ensureDrawerMarkup();
+    const root = getSiteRoot();
     const body = document.getElementById('siraDrawerBody');
     const foot = document.getElementById('siraDrawerFoot');
+    const title = document.getElementById('siraDrawerTitle');
     if (!body || !foot) return;
 
+    const itemCount = cart.reduce((s, i) => s + i.qty, 0);
+    if (title) title.textContent = itemCount ? `Order Bag · ${itemCount} ${itemCount === 1 ? 'Item' : 'Items'}` : 'Sovereign Order Bag';
+
     if (!cart.length) {
-      body.innerHTML = `<div style="text-align:center; padding:44px 14px;"><div style="font-size:2.4rem; margin-bottom:10px;">🛒</div><h4 style="margin-bottom:8px;">Your cart is empty</h4><p style="color:var(--muted); font-size:0.9rem; margin-bottom:20px;">Explore siraOS Editions, Sovereign Hardware &amp; the Complete Product Suite.</p><a class="btn btn-primary btn-sm" href="${getSiteRoot()}pricing/">Enter siraOS Store →</a></div>`;
-      foot.innerHTML = `<button class="btn btn-outline btn-block" onclick="SiraCommerce.closeCheckout()">Continue Browsing</button>`;
+      body.innerHTML = `
+        <div style="text-align:center; padding:26px 12px 16px;">
+          <div style="width:58px; height:58px; margin:0 auto 14px; border-radius:18px; background:#eaf1ff; display:grid; place-items:center;">
+            <img src="${root}media/brand/sira-os-logo.svg" alt="siraOS" width="32" height="32">
+          </div>
+          <h4 style="font-family:var(--font-display); font-size:1.3rem; font-weight:900; margin-bottom:6px; color:#000;">Your order bag is ready</h4>
+          <p style="color:var(--muted); font-size:0.9rem; margin:0 0 20px;">Add any siraOS edition, Sovereign Hardware laptop, or flagship studio app for instant online checkout.</p>
+          <div class="cart-upsell-bar" style="justify-content:center; border-top:0; padding-top:0;">
+            <button type="button" class="cart-upsell-chip" onclick="SiraCommerce.addToCart('siraos-pro', true)">+ siraOS Pro ($39)</button>
+            <button type="button" class="cart-upsell-chip" onclick="SiraCommerce.addToCart('sirabook-pro-14', true)">+ SiraBook 14" ($699)</button>
+            <button type="button" class="cart-upsell-chip" onclick="SiraCommerce.addToCart('pulsestudio-pro', true)">+ PulseStudio ($29)</button>
+          </div>
+        </div>`;
+      foot.innerHTML = `
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-black btn-block" href="${root}pricing/">Explore Store &amp; Product Suite →</a>
+        </div>`;
       return;
     }
 
     const totalUsd = cartSubtotalUsd();
     body.innerHTML = cart.map(item => {
       const p = CATALOG[item.id];
-      return `<div class="cart-item"><div style="flex:1; min-width:0;"><div style="font-weight:700; font-size:0.94rem;">${p.name}</div><div style="font-size:0.8rem; color:var(--muted);">${formatMoney(p.priceUsd)} · ${p.unit}</div></div><div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;"><div style="font-weight:800; color:var(--paypal-navy);">${formatMoney(p.priceUsd * item.qty)}</div><div class="qty-box"><button type="button" onclick="SiraCommerce.changeQty('${item.id}', -1)">−</button><span style="font-size:0.84rem; font-weight:700; min-width:16px; text-align:center;">${item.qty}</span><button type="button" onclick="SiraCommerce.changeQty('${item.id}', 1)">+</button></div></div></div>`;
-    }).join('') + `<div style="text-align:right;"><button type="button" onclick="SiraCommerce.clearCart()" style="border:none; background:none; color:var(--danger); font-weight:700; font-size:0.8rem; cursor:pointer;">Clear cart</button></div>`;
+      return `
+        <div class="cart-item">
+          <div class="cart-item-icon"><img src="${getSkuIcon(item.id, root)}" alt="${p.name}"></div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-weight:800; font-size:0.93rem; color:#000000; line-height:1.25;">${p.name}</div>
+            <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">${formatMoney(p.priceUsd)} · ${p.unit}</div>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+            <div style="font-family:var(--font-display); font-weight:900; font-size:1.02rem; color:#001435;">${formatMoney(p.priceUsd * item.qty)}</div>
+            <div class="qty-box">
+              <button type="button" onclick="SiraCommerce.changeQty('${item.id}', -1)" aria-label="Decrease">−</button>
+              <span style="font-size:0.82rem; font-weight:800; min-width:16px; text-align:center;">${item.qty}</span>
+              <button type="button" onclick="SiraCommerce.changeQty('${item.id}', 1)" aria-label="Increase">+</button>
+            </div>
+          </div>
+        </div>`;
+    }).join('') + `
+      <div class="cart-upsell-bar">
+        <span style="font-size:0.74rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;">Quick Add:</span>
+        <button type="button" class="cart-upsell-chip" onclick="SiraCommerce.addToCart('sqov-enterprise', true)">+ SQOV-1024 ($59)</button>
+        <button type="button" class="cart-upsell-chip" onclick="SiraCommerce.addToCart('pulsestudio-pro', true)">+ PulseStudio ($29)</button>
+        <button type="button" onclick="SiraCommerce.clearCart()" style="margin-left:auto; border:none; background:none; color:var(--danger); font-weight:800; font-size:0.76rem; cursor:pointer;">Clear bag</button>
+      </div>`;
 
     foot.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px;">
-        <div><span style="font-size:0.86rem; color:var(--muted); font-weight:600;">Subtotal</span>${currency !== 'USD' ? `<div style="font-size:0.75rem; color:var(--muted);">USD Total: <strong>${formatUsdExact(totalUsd)}</strong></div>` : ''}</div>
-        <strong style="font-size:1.45rem;">${formatMoney(totalUsd)}</strong>
+        <div>
+          <span style="font-size:0.82rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Total Due</span>
+          ${currency !== 'USD' ? `<div style="font-size:0.75rem; color:var(--muted);">Settled live in USD: <strong>${formatUsdExact(totalUsd)}</strong></div>` : '<div style="font-size:0.75rem; color:var(--emerald); font-weight:700;">Instant license &amp; receipt delivery</div>'}
+        </div>
+        <strong style="font-family:var(--font-display); font-size:1.68rem; font-weight:900; color:#000000; letter-spacing:-0.03em;">${formatMoney(totalUsd)}</strong>
       </div>
-      <button type="button" class="btn btn-primary btn-block btn-lg" onclick="SiraCommerce.goToCheckout()">Proceed to Live Secure Checkout →</button>`;
+      <button type="button" class="btn btn-black btn-block btn-lg" onclick="SiraCommerce.goToCheckout()">Proceed to Instant Checkout →</button>
+      <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-top:11px; opacity:0.86;">
+        <img src="${root}media/brand/visa.svg" alt="Visa" style="height:16px;">
+        <img src="${root}media/brand/mastercard.svg" alt="Mastercard" style="height:16px;">
+        <img src="${root}media/brand/apple_pay.svg" alt="Apple Pay" style="height:16px;">
+        <img src="${root}media/brand/paypal.svg" alt="PayPal" style="height:16px;">
+        <img src="${root}media/brand/usdt.svg" alt="USDT" style="height:16px;">
+      </div>`;
   }
 
   async function submitPartnershipApplication(formEl, resultEl) {

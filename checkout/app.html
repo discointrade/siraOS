@@ -501,6 +501,23 @@
           updateSummary();
           return;
         }
+        const allowedProds = Array.isArray(verified.products) ? verified.products.map((x) => String(x).toLowerCase()) : [];
+        const targetId = String(activeApp.id || '').toLowerCase();
+        const isAllowedForApp =
+          allowedProds.length === 0 ||
+          allowedProds.includes('all') ||
+          allowedProds.includes('sira-ecosystem-bundle') ||
+          allowedProds.includes('sovereign-enterprise-lifetime') ||
+          allowedProds.includes(targetId) ||
+          (targetId === 'pulsestudio-mobile' && allowedProds.includes('pulsestudio-pro')) ||
+          (allowedProds.includes('sovereign-2tb-elite') && ['siraos-pro', 'pulsestudio-mobile', 'pulsestudio-pro', 'sira-studio', 'book-studio', 'media-studio'].includes(targetId));
+        if (!isAllowedForApp) {
+          appliedPromo = null;
+          errEl.textContent = `This activation code for ${enteredEmail} does not include ${activeApp.name}. Add this product under "Edit Code & Products" in the Owner Admin Panel.`;
+          errEl.classList.remove('hidden');
+          updateSummary();
+          return;
+        }
         const targetPlan = verified.isLifetime ? 'pulse-lifetime' : (/month/i.test(verified.planId || '') ? 'pulse-monthly' : 'pulse-annual');
         appliedPromo = {
           code,
