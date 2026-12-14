@@ -905,6 +905,7 @@
     const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
     const expandEls = Array.from(document.querySelectorAll('[data-scroll-expand]'));
     const splitEls = Array.from(document.querySelectorAll('[data-paypal-split]'));
+    const zoomBandEls = Array.from(document.querySelectorAll('[data-scroll-zoom]'));
     const stackCards = Array.from(document.querySelectorAll('[data-paypal-stack] .stack-card'));
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -928,7 +929,7 @@
         el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`;
       }
 
-      // 2. PayPal.com Signature Center-to-Full-Width Scroll-Expanding Pictures
+      // 2. PayPal.com Signature Center-to-Full-Width Scroll-Expanding Live Video/Media
       for (let i = 0; i < expandEls.length; i++) {
         const el = expandEls[i];
         const rect = el.getBoundingClientRect();
@@ -942,32 +943,57 @@
         const p = Math.max(0, Math.min(1, raw));
         const eased = 1 - Math.pow(1 - p, 2.15);
         const inset = (1 - eased) * 14.5;
-        const scale = 1.13 - eased * 0.13;
+        const scale = 1.14 - eased * 0.14;
         const cap = Math.max(0, Math.min(1, (eased - 0.25) / 0.75));
         el.style.setProperty('--expand-inset', inset.toFixed(3));
         el.style.setProperty('--expand-scale', scale.toFixed(4));
         el.style.setProperty('--expand-caption', cap.toFixed(3));
       }
 
-      // 3. PayPal.com "Transfer Quickly" Left/Right Corner-Sliding Full-Width Headline
+      // 3. PayPal.com "Transfer Quickly" INDEPENDENT Top-Left & Bottom-Right Word Edge Slides
       for (let i = 0; i < splitEls.length; i++) {
         const el = splitEls[i];
         const rect = el.getBoundingClientRect();
-        const raw = (vh * 0.94 - rect.top) / (vh * 0.76);
-        const p = Math.max(0, Math.min(1, raw));
-        const eased = 1 - Math.pow(1 - p, 2.5);
-        const travel = vw <= 768 ? 14 : 26;
-        const leftShift = -(1 - eased) * travel;
-        const rightShift = (1 - eased) * travel;
-        const zoom = 1.09 - eased * 0.09;
-        const fade = Math.max(0.15, Math.min(1, (eased - 0.18) / 0.72));
+        const travel = vw <= 768 ? 16 : 32;
+
+        // Track TOP word ("Boot & Run") against its own viewport entry
+        const leftWord = el.querySelector('.from-left');
+        const lRect = leftWord ? leftWord.getBoundingClientRect() : rect;
+        const pL = Math.max(0, Math.min(1, (vh * 0.98 - lRect.top) / (vh * 0.68)));
+        const eL = 1 - Math.pow(1 - pL, 2.3);
+        const leftShift = -(1 - eL) * travel;
+
+        // Track BOTTOM word ("Instantly.") against its OWN viewport entry so it slides live right in front of the user!
+        const rightWord = el.querySelector('.from-right');
+        const rRect = rightWord ? rightWord.getBoundingClientRect() : rect;
+        const pR = Math.max(0, Math.min(1, (vh * 1.04 - rRect.top) / (vh * 0.56)));
+        const eR = 1 - Math.pow(1 - pR, 2.3);
+        const rightShift = (1 - eR) * travel;
+
+        // Smooth background lens zoom & center card fade across the towering band
+        const pMid = Math.max(0, Math.min(1, (vh * 0.90 - rect.top) / (vh * 0.72)));
+        const eMid = 1 - Math.pow(1 - pMid, 2.2);
+        const zoom = 1.10 - eMid * 0.10;
+        const fade = Math.max(0.18, Math.min(1, (eMid - 0.10) / 0.72));
+
         el.style.setProperty('--split-left', leftShift.toFixed(3));
         el.style.setProperty('--split-right', rightShift.toFixed(3));
         el.style.setProperty('--split-zoom', zoom.toFixed(4));
         el.style.setProperty('--split-fade', fade.toFixed(3));
       }
 
-      // 4. PayPal.com "Pay in Installments" Sharp-Edge Split Sticky Zoom-Stacking Cards
+      // 4. Continuous Scroll-Linked Zoom In / Zoom Out Band (Sovereign Hardware Lineup!)
+      for (let i = 0; i < zoomBandEls.length; i++) {
+        const el = zoomBandEls[i];
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > vh + 120) continue;
+        // Scrub continuously from 0 (entering bottom) -> 1 (exiting top): zooms smoothly 1.00 -> 1.26 and reverses smoothly scrolling up!
+        const p = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+        const zoom = 1.00 + p * 0.26;
+        el.style.setProperty('--hw-zoom', zoom.toFixed(4));
+      }
+
+      // 5. Curved-Edge PayPal Sticky Zoom-Stacking Cards
       if (stackCards.length && vw > 900) {
         for (let i = 0; i < stackCards.length; i++) {
           const card = stackCards[i];
@@ -980,8 +1006,8 @@
           if (nextCard) {
             const nRect = nextCard.getBoundingClientRect();
             const overlap = Math.max(0, Math.min(1, (rect.bottom - nRect.top) / Math.max(1, rect.height)));
-            const scale = 1 - overlap * 0.075;
-            const bright = 1 - overlap * 0.30;
+            const scale = 1 - overlap * 0.068;
+            const bright = 1 - overlap * 0.28;
             card.style.setProperty('--stack-scale', scale.toFixed(4));
             card.style.setProperty('--stack-bright', bright.toFixed(3));
           } else {
@@ -990,6 +1016,35 @@
           }
         }
       }
+    }
+
+    // 6. Zero-Control Silent Continuous Auto-Play Safeguard for All Live Background Videos
+    const bgVideos = Array.from(document.querySelectorAll('video.live-bg-video'));
+    if (bgVideos.length) {
+      bgVideos.forEach(v => {
+        v.muted = true;
+        v.defaultMuted = true;
+        v.loop = true;
+        v.playsInline = true;
+        v.controls = false;
+        v.removeAttribute('controls');
+        v.play().catch(() => {});
+      });
+      if ('IntersectionObserver' in window) {
+        const vio = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            const v = en.target;
+            if (en.isIntersecting) {
+              v.muted = true;
+              v.play().catch(() => {});
+            }
+          });
+        }, { threshold: 0.01 });
+        bgVideos.forEach(v => vio.observe(v));
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) bgVideos.forEach(v => { v.muted = true; v.play().catch(() => {}); });
+      });
     }
 
     let scrollTick = false;
