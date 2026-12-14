@@ -1,0 +1,539 @@
+{
+  "schemaVersion": "4.0.0",
+  "updatedAt": "2026-12-14T20:15:00Z",
+  "brand": {
+    "name": "siraOS",
+    "fullName": "siraOS 10.0.0 LTS (Sovereign Living Quartz)",
+    "publisher": "Sir A Studios & NT Network Solutions",
+    "founder": "Nosakhare Alex Usiomoifo (Sir A)",
+    "contactEmail": "nosausiomoifo@gmail.com",
+    "youtubeUrl": "https://www.youtube.com/@siraOS_official",
+    "flagshipVideoUrl": "https://youtu.be/d1kIfgESVk4",
+    "repoUrl": "https://github.com/discointrade/siraOS",
+    "wikidataIds": {
+      "siraOS": "Q142464120",
+      "founder": "Q142464121",
+      "sirAStudios": "Q142464119",
+      "ntNetworkSolutions": "Q142464122"
+    }
+  },
+  "release": {
+    "version": "10.0.0 LTS",
+    "codename": "Sovereign Living Quartz",
+    "tag": "v10.0-lts",
+    "isoSizeMb": 231.5,
+    "isoFile": "siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso",
+    "isoUrl": "https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso",
+    "releaseUrl": "https://github.com/discointrade/siraOS/releases/tag/v10.0-lts",
+    "githubLatestApi": "https://api.github.com/repos/discointrade/siraOS/releases/latest",
+    "qaPassed": 35,
+    "qaTotal": 35,
+    "sbomComponents": 235,
+    "ed25519Artifacts": 140
+  },
+  "gateways": {
+    "workerOrigin": "https://sir-a-studio-payments.discointrade-378.workers.dev",
+    "paypal": {
+      "enabled": true,
+      "mode": "live",
+      "clientId": "AT0qwFYSEt_bnxjRJMq3m7WXGyqh4Gk65zh9fvFh9Wcc4MhQ9X3IX99uVPEPNtlG8dol7ww1Z3fwxkjQ",
+      "currency": "USD"
+    },
+    "square": {
+      "enabled": true,
+      "mode": "live",
+      "applicationId": "sq0idp-2YkICXtZYu0MsHTqx2pJjw",
+      "locationId": "LJ0JSXRCSKM79",
+      "sdkUrl": "https://web.squarecdn.com/v1/square.js",
+      "wallets": { "applePay": true, "googlePay": true }
+    },
+    "crypto": {
+      "enabled": true,
+      "mode": "live",
+      "coins": [
+        { "symbol": "USDT", "name": "Tether", "network": "TRC-20 / ERC-20", "icon": "media/brand/usdt.svg", "fallbackRateUsd": 1.0, "decimals": 2 },
+        { "symbol": "USDC", "name": "USD Coin", "network": "ERC-20 / Base / SOL", "icon": "media/brand/usdc.svg", "fallbackRateUsd": 1.0, "decimals": 2 },
+        { "symbol": "BTC", "name": "Bitcoin", "network": "Bitcoin Mainnet", "icon": "media/brand/bitcoin.svg", "fallbackRateUsd": 96500, "decimals": 6 },
+        { "symbol": "ETH", "name": "Ethereum", "network": "Ethereum Mainnet", "icon": "media/brand/ethereum.svg", "fallbackRateUsd": 3450, "decimals": 5 },
+        { "symbol": "SOL", "name": "Solana", "network": "Solana Mainnet", "icon": "media/brand/solana.svg", "fallbackRateUsd": 215, "decimals": 4 }
+      ]
+    }
+  },
+  "kpis": [
+    { "value": 231.5, "decimals": 1, "prefix": "", "suffix": " MB", "label": "Signed Universal Secure Boot ISO" },
+    { "value": 240, "decimals": 0, "prefix": "~", "suffix": " MB", "label": "Pure C++20/GTK4 Idle RAM" },
+    { "value": 94, "decimals": 0, "prefix": "", "suffix": "+ Apps", "label": "Native Suite + 65,950+ AppBridge" },
+    { "value": 5999, "decimals": 0, "prefix": "", "suffix": " MB/s", "label": "OpenSSL 3.5.5 AES-256-GCM" },
+    { "value": 55.6, "decimals": 1, "prefix": "", "suffix": " tok/s", "label": "Offline Local llama.cpp on CPU" },
+    { "value": 35, "decimals": 0, "prefix": "", "suffix": " / 35", "label": "Automated QA Gates Passing" }
+  ],
+  "architectureBento": [
+    {
+      "id": "kernel-base",
+      "logo": "media/apps/sira-core.svg",
+      "kicker": "Kernel & Ring-0 Base",
+      "metric": "131.5 ns IPC",
+      "title": "Hardened Linux 7.0 + SiraCore™ C17 Microkernel",
+      "summary": "Custom PREEMPT_DYNAMIC EEVDF scheduler and TCP BBR+fq patches paired with PKCS#7 SHA-512 signed Ring-0 siraos_platform.ko telemetry and a clean-room C17 capability microkernel co-scheduler.",
+      "highlights": ["x86_64 & ARM64 Bare-Metal UEFI", "Per-app cgroups v2 process isolation", "Zero-hang PSI OOM guard (0.02% stall)"],
+      "span": "wide"
+    },
+    {
+      "id": "offline-ai",
+      "logo": "media/apps/living-intelligence.svg",
+      "kicker": "100% On-Device AI",
+      "metric": "0.102 ms JIT UI",
+      "title": "SiraNeurald Offline LLM + Intent-Compiled Interfaces",
+      "summary": "Native llama.cpp (55.63 tok/s) and ONNX Runtime 1.23 (222K inf/s) run directly on standard CPUs without cloud telemetry or expensive 40-TOPS NPUs, paired with siraos-jit-host compiling native GTK4 task UIs in 0.102 ms.",
+      "highlights": ["Zero cloud API fees or tracking", "RAM-tier governor cuts browser RAM 66%", "Bio-cognitive adaptive desktop pacing"],
+      "span": "wide"
+    },
+    {
+      "id": "post-quantum",
+      "logo": "media/apps/sira-vault-logo.svg",
+      "kicker": "Post-Quantum Security",
+      "metric": "140 / 140 Sealed",
+      "title": "SQOV-1024 NIST PQC + 21 Atomic Btrfs Subvolumes",
+      "summary": "Built-in NIST FIPS 203 ML-KEM-1024 & ML-DSA-87 vault, UEFI Secure Boot + TPM 2.0 + LUKS2 full-disk encryption, 110 kernel-enforced AppArmor profiles, and instant zero-downtime Btrfs rollback.",
+      "highlights": ["Shamir 3-of-5 GF(256) quorum", "Ed25519 binary integrity seal", "nftables default-drop firewall"],
+      "span": "normal"
+    },
+    {
+      "id": "dual-browser",
+      "logo": "media/apps/sira-browser-badge.svg",
+      "kicker": "Independent Browser Tech",
+      "metric": "0.072 ms AI-DOM",
+      "title": "SiraEngine™ 1.0 Clean-Room + Bank-Grade SiraHyperCore™",
+      "summary": "Independent 150 KB C++20 SiraEngine™ 1.0 (0% Chromium/WebKit linkage) paired seamlessly with SiraHyperCore™ for verified bank-grade compatibility across PayPal, Bank of America, Chase, Google & YouTube.",
+      "highlights": ["0% Chromium core in SiraEngine 1.0", "Chrome MV3 extensions & split-view", "RAM-tier automatic tab hibernation"],
+      "span": "normal"
+    },
+    {
+      "id": "os-migrate",
+      "logo": "media/apps/sira-installer.svg",
+      "kicker": "Zero Switching Friction",
+      "metric": "7 App Runtimes",
+      "title": "Auto Windows/macOS File Migration & 65,950+ Apps",
+      "summary": "Installing siraOS automatically detects existing Windows, macOS, or Linux partitions, secures user files, and places Documents, Photos, Videos, Music & Projects into their native siraOS folders automatically.",
+      "highlights": ["siraos-os-migrate safe auto-import", ".deb, Flathub, Podman, Wine, Android LXC", "Unattended OEM oem-autoinstall.yaml"],
+      "span": "normal"
+    }
+  ],
+  "inbuiltApps": [
+    {
+      "id": "sira-browser",
+      "name": "Sir A Browser",
+      "tagline": "SiraEngine™ 1.0 + Bank-Grade SiraHyperCore™",
+      "category": "core",
+      "logo": "media/apps/sira-browser-badge.svg",
+      "metric": "0.072 ms Core",
+      "desc": "Dual-engine sovereign browser uniting clean-room C++20 rendering with verified bank-grade compatibility, native tracker blocking, split view, and MV3 extensions.",
+      "status": "Built-in · Free",
+      "sku": ""
+    },
+    {
+      "id": "living-intelligence",
+      "name": "SiraNeurald & CodePilot AI",
+      "tagline": "100% Offline Local LLM & Native AI IDE",
+      "category": "ai",
+      "logo": "media/apps/living-intelligence.svg",
+      "metric": "55.63 tok/s CPU",
+      "desc": "On-device llama.cpp + ONNX Runtime 1.23 inference engine integrated with GtkSourceView5 CodePilot IDE and 0.102 ms native JIT UI synthesis.",
+      "status": "Built-in · Offline",
+      "sku": ""
+    },
+    {
+      "id": "sira-chronos",
+      "name": "SiraChronos Cognitive Twin",
+      "tagline": "3,000-Branch Parallel-Future Simulator",
+      "category": "ai",
+      "logo": "media/apps/sira-chronos.svg",
+      "metric": "21.9 ms Monte-Carlo",
+      "desc": "Simulates 3-branch × 1,000 stochastic strategic world-lines for business launches, engineering roadmaps, and capital allocation completely privately on-device.",
+      "status": "Pro Pack · $39 OS",
+      "sku": "siraos-pro"
+    },
+    {
+      "id": "sira-studio",
+      "name": "Sir A. Studio",
+      "tagline": "Multimodal AI & DAG Engineering Workbench",
+      "category": "ai",
+      "logo": "media/apps/sira-studio-logo.svg",
+      "metric": "Multi-Agent DAG",
+      "desc": "Flagship research, architecture, document synthesis, and quantization lab consolidating fragmented cloud AI subscriptions into one local-first studio.",
+      "status": "Built-in · Studio",
+      "sku": "sira-ecosystem-bundle"
+    },
+    {
+      "id": "sqov-vault",
+      "name": "SQOV-1024 Quantum Vault",
+      "tagline": "NIST ML-KEM-1024 & Shamir 3-of-5 Bank",
+      "category": "security",
+      "logo": "media/apps/sira-vault-logo.svg",
+      "metric": "NIST FIPS 203",
+      "desc": "Dual-cascade ChaCha20-Poly1305 ∘ AES-256-GCM encryption, hybrid ML-KEM-1024 + X25519 KEM, ML-DSA-87 signatures, and SHA3-512 Merkle audit ledger.",
+      "status": "Pro Vault · $59",
+      "sku": "sqov-enterprise"
+    },
+    {
+      "id": "sechvault-sentinel",
+      "name": "SechVault & SiraSentinel EDR",
+      "tagline": "Behavioral EDR, Integrity Seal & VPN",
+      "category": "security",
+      "logo": "media/apps/sechvault-logo.svg",
+      "metric": "140/140 Ed25519",
+      "desc": "Real-time behavioral threat detection, 110 kernel-enforced AppArmor profiles, self-healing anti-hang supervisor, and encrypted TimeVault backups.",
+      "status": "Built-in · Ring-0",
+      "sku": ""
+    },
+    {
+      "id": "sira-keyvault",
+      "name": "Sira KeyVault & Passkeys",
+      "tagline": "Hardware WebAuthn, TOTP & LUKS2 Sealing",
+      "category": "security",
+      "logo": "media/apps/sira-keyvault.svg",
+      "metric": "TPM 2.0 Sealed",
+      "desc": "Zero-knowledge credential vault storing FIDO2 passkeys, SSH keys, TOTP authenticators, and recovery shares anchored in TPM 2.0 hardware.",
+      "status": "Built-in · Free",
+      "sku": ""
+    },
+    {
+      "id": "sira-office",
+      "name": "SiraWork Office Suite",
+      "tagline": "Quill, Ledger, Stage, Canvas & Press",
+      "category": "productivity",
+      "logo": "media/apps/sira-office.svg",
+      "metric": "0% Subscription",
+      "desc": "Complete native office suite for contracts, formula spreadsheets, 16:9 keynote decks, vector architecture diagrams, and desktop publishing.",
+      "status": "Pro Suite · $29",
+      "sku": "sirawork-enterprise"
+    },
+    {
+      "id": "sira-vaultdb",
+      "name": "SiraVaultDB & PDF Studio",
+      "tagline": "16-Engine SQL/NoSQL & E-Sign PDF Suite",
+      "category": "productivity",
+      "logo": "media/apps/sira-vaultdb.svg",
+      "metric": "587K writes/s",
+      "desc": "Encrypted SQLite WAL, PostgreSQL, and NoSQL visual workbench paired with native PDF redaction, annotations, and cryptographic e-signatures.",
+      "status": "Pro Suite · $29",
+      "sku": "sirawork-enterprise"
+    },
+    {
+      "id": "sira-mail",
+      "name": "Sir A Mail & Relay",
+      "tagline": "Multi-Account Mail & Offline Vault Sync",
+      "category": "productivity",
+      "logo": "media/apps/sira-mail-logo.svg",
+      "metric": "HTML5 Accurate",
+      "desc": "Unifies Gmail, Outlook, iCloud, and enterprise IMAP domains with pixel-accurate newsletter rendering, protected accounts, and offline search.",
+      "status": "Built-in · Free",
+      "sku": ""
+    },
+    {
+      "id": "pulse-studio",
+      "name": "PulseStudio 4K Creator Pro",
+      "tagline": "Native 4K NLE Video & Multi-Track DAW",
+      "category": "creative",
+      "logo": "media/apps/pulse-studio.svg",
+      "metric": "4K 60fps Native",
+      "desc": "Pure C++20/GTK4 non-linear 4K video editor, teleprompter, storyboard composer, and vocal/melodic production studio without subscription bloat.",
+      "status": "Pro DAW · $29",
+      "sku": "pulsestudio-pro"
+    },
+    {
+      "id": "soundbooster",
+      "name": "SoundBooster 6ch Studio DSP",
+      "tagline": "32-Bit Float PipeWire Acoustic Mastering",
+      "category": "creative",
+      "logo": "media/apps/soundbooster.svg",
+      "metric": "5.3 ms Quantum",
+      "desc": "Hardware-integrated 6-channel parametric EQ, soft-ceiling loudness limiter, and spatial 3D staging built directly into the siraOS top bar.",
+      "status": "Pro DSP · $19",
+      "sku": "soundbooster-pro"
+    },
+    {
+      "id": "sira-gamehub",
+      "name": "SiraGameHub & SaveVault",
+      "tagline": "Vulkan 1.4, Box64/Proton & CoW Saves",
+      "category": "creative",
+      "logo": "media/apps/sira-gamehub.svg",
+      "metric": "2.67 ms Latency",
+      "desc": "Native ELF64 gaming studio with Mesa 26 Vulkan 1.4, Gamescope FSR, Wine/Proton/Box64 Windows gaming, and <15 ms Btrfs Copy-on-Write save checkpoints.",
+      "status": "Built-in · Vulkan",
+      "sku": ""
+    },
+    {
+      "id": "sira-paint",
+      "name": "SiraPaint & PrismFX XDR",
+      "tagline": "XDR LUT Grading & Vector/Raster Studio",
+      "category": "creative",
+      "logo": "media/apps/sira-paint.svg",
+      "metric": "2× Retina XDR",
+      "desc": "Hardware Liquid Retina XDR color calibration, HDR shader LUT pipelines, and native layer illustration with instant on-device subject isolation.",
+      "status": "Built-in · Free",
+      "sku": ""
+    },
+    {
+      "id": "sira-trade",
+      "name": "siraTrade Quant Terminal",
+      "tagline": "13-Agent Risk-Gated Research & Simulator",
+      "category": "fintech",
+      "logo": "media/apps/sira-trade-logo.svg",
+      "metric": "$100K Paper Sim",
+      "desc": "Multi-asset stocks, options, FX & crypto analytics terminal featuring walk-forward Monte-Carlo backtesting, ATR position sizing, and emergency kill-switches.",
+      "status": "Starter · $49/mo",
+      "sku": "trade-starter-monthly"
+    },
+    {
+      "id": "apppool",
+      "name": "AppPool 7-Runtime Bridge",
+      "tagline": "Universal Storefront for 65,950+ Apps",
+      "category": "core",
+      "logo": "media/apps/apppool.svg",
+      "metric": "7 Runtimes",
+      "desc": "Discover and install Ed25519-verified native .siraapp, .deb, Flathub, Podman, Distrobox, Wine/Box64 Windows, and Android LXC packages in one click.",
+      "status": "Built-in · 65.9K+",
+      "sku": ""
+    },
+    {
+      "id": "sira-gps",
+      "name": "Sir A. GPS & Atlas Geo-Intel",
+      "tagline": "Private Family/Fleet Nav & RFC 9171 DTN",
+      "category": "fintech",
+      "logo": "media/apps/sira-gps-logo.svg",
+      "metric": "Zero Ad Tracking",
+      "desc": "Real-time private family/fleet tracking, offline vector routing, 360° telemetry compass, and off-grid SiraOrbit store-and-forward mesh messaging.",
+      "status": "Lifetime · $79",
+      "sku": "gps-lifetime"
+    },
+    {
+      "id": "siraphone-taskmgr",
+      "name": "siraPhone & Task Manager",
+      "tagline": "iOS/Android Continuity & Live Process Audit",
+      "category": "core",
+      "logo": "media/apps/siraphone.svg",
+      "metric": "Strict Isolation",
+      "desc": "Bridge iOS and Android companions wirelessly with SMS/call continuity while auditing every standalone isolated app process, daemon, and cgroup slice.",
+      "status": "Built-in · Free",
+      "sku": ""
+    }
+  ],
+  "catalog": [
+    {
+      "id": "siraos-community",
+      "cat": "os",
+      "name": "Community LTS",
+      "badge": "Free · Open",
+      "badgeClass": "green",
+      "logo": "media/apps/sira-os-logo.svg",
+      "priceUsd": 0,
+      "unit": "231.5 MB Signed ISO",
+      "desc": "Complete bare-metal OS for individuals, students, developers & independent hardware reviewers.",
+      "features": [
+        "Universal x86_64 & ARM64 UEFI Secure Boot",
+        "94 native apps + 7-runtime AppPool bridge",
+        "100% offline local AI (llama.cpp + ONNX)",
+        "Auto Windows & macOS user-file migration"
+      ],
+      "downloadUrl": "https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso"
+    },
+    {
+      "id": "siraos-pro",
+      "cat": "os",
+      "featured": true,
+      "name": "siraOS 10.0.0 LTS Pro Edition",
+      "badge": "★ Most Popular",
+      "badgeClass": "",
+      "logo": "media/apps/sira-os-logo.svg",
+      "priceUsd": 39,
+      "unit": "one-time · 10.x LTS",
+      "desc": "Commercial license, Pro workspace packs (PulseStudio, SiraWork, siraTrade, SiraChronos) & priority bare-metal setup.",
+      "features": [
+        "Everything in Community + full commercial rights",
+        "Pro PulseStudio, SiraWork & siraTrade packs",
+        "SiraChronos Sovereign Twin pro templates",
+        "Priority bare-metal & migration support"
+      ]
+    },
+    {
+      "id": "siraos-enterprise-seat",
+      "cat": "os",
+      "name": "Enterprise & Sovereign Seat",
+      "badge": "B2B / Sovereign",
+      "badgeClass": "navy",
+      "logo": "media/apps/sechvault-logo.svg",
+      "priceUsd": 99,
+      "unit": "/ seat / year",
+      "desc": "Managed Windows/macOS migration, SQOV-1024 post-quantum compliance, LUKS2 + TPM 2.0 & 24/7 SLA.",
+      "features": [
+        "Revive existing 4–8 GB corporate PCs",
+        "Eliminate Windows, M365 & antivirus taxes",
+        "NIST ML-KEM-1024 + 21 Btrfs subvolumes",
+        "90-Day 100-Seat Pilot ($15,000) available"
+      ],
+      "secondarySku": "siraos-enterprise-pilot",
+      "secondaryLabel": "+ 90-Day Pilot"
+    },
+    {
+      "id": "siraos-oem-starter",
+      "cat": "os",
+      "name": "OEM Factory Certification",
+      "badge": "Hardware OEM",
+      "badgeClass": "gold",
+      "logo": "media/apps/sira-core.svg",
+      "priceUsd": 2500,
+      "unit": "per SKU pack",
+      "desc": "Unattended factory preload calibration & MOK signing ($5–$15/unit volume licensing for PC manufacturers).",
+      "features": [
+        "Unattended oem-autoinstall.yaml imaging",
+        "Cut laptop OS costs 60%–85% vs Windows",
+        "Offline AI without expensive NPU silicon",
+        "Automated 35-gate factory QA harness"
+      ],
+      "partnerUrl": "../partners/?track=hardware-oem"
+    },
+    {
+      "id": "siraos-enterprise-pilot",
+      "cat": "enterprise",
+      "hiddenInGrid": true,
+      "name": "Enterprise 90-Day Sovereign Pilot (Up to 100 Seats)",
+      "badge": "Turnkey Pilot",
+      "badgeClass": "navy",
+      "logo": "media/apps/sechvault-logo.svg",
+      "priceUsd": 15000,
+      "unit": "flat 90-day pilot",
+      "desc": "Full enterprise/bank/ministry migration, security attestation report, and executive ROI review."
+    },
+    {
+      "id": "sirabox-mini-pc",
+      "cat": "hardware",
+      "name": "SiraBox Sovereign Mini-PC",
+      "badge": "Compact Desktop",
+      "badgeClass": "green",
+      "logo": "media/apps/sira-os-logo.svg",
+      "specs": "Intel N100/N97 · 16 GB RAM · 512 GB NVMe · Dual 4K · 15W Silent",
+      "priceUsd": 499,
+      "unit": "includes siraOS Pro",
+      "desc": "Ultra-quiet 15W desktop pre-installed with siraOS 10.0.0 LTS Pro, offline llama.cpp AI & dual 4K HDMI.",
+      "features": [
+        "Offline llama.cpp AI & CodePilot calibrated",
+        "Ultra-quiet 15W design for home, studio & edge offices",
+        "1-year Sir A Studios / NT Network Solutions warranty"
+      ]
+    },
+    {
+      "id": "sirabook-pro-14",
+      "cat": "hardware",
+      "featured": true,
+      "name": "SiraBook Pro 14-Inch Sovereign Laptop",
+      "badge": "★ Flagship Laptop",
+      "badgeClass": "",
+      "logo": "media/apps/sira-os-logo.svg",
+      "specs": "Core i5/i7 or Ryzen · 16 GB RAM · 512 GB NVMe · TPM 2.0 + LUKS2",
+      "priceUsd": 699,
+      "unit": "ready to ship",
+      "desc": "Enterprise metal-chassis laptop certified for siraOS 10.0.0 LTS with TPM 2.0 + LUKS2 sealing & Vulkan GPU.",
+      "features": [
+        "Certified bare-metal Wi-Fi, Vulkan & deep sleep",
+        "Full disk encryption pre-sealed out of the box",
+        "Includes siraOS Pro + 1-on-1 migration help"
+      ]
+    },
+    {
+      "id": "sirastation-pro-32gb",
+      "cat": "hardware",
+      "name": "SiraStation Pro 32 GB Workstation",
+      "badge": "Pro Local LLM",
+      "badgeClass": "gold",
+      "logo": "media/apps/living-intelligence.svg",
+      "specs": "Ryzen 7 / Core Ultra · 32 GB DDR5 · 1 TB Gen4 NVMe · Vulkan 1.4",
+      "priceUsd": 1199,
+      "unit": "custom calibrated",
+      "desc": "High-performance workstation calibrated for 7B–14B offline LLMs, 4K 60fps PulseStudio & Vulkan 1.4 gaming.",
+      "features": [
+        "Runs 7B–14B local LLMs 100% offline",
+        "4K 60fps PulseStudio & SiraGameHub tuned",
+        "Includes siraOS Pro + priority support line"
+      ]
+    },
+    {
+      "id": "sira-ecosystem-bundle",
+      "cat": "apps",
+      "featured": true,
+      "name": "Complete Sovereign Ecosystem Bundle",
+      "badge": "Save 35% · All-Access",
+      "badgeClass": "gold",
+      "logo": "media/apps/sira-studio-logo.svg",
+      "priceUsd": 129,
+      "unit": "one-time bundle",
+      "desc": "siraOS Pro + PulseStudio Pro + SoundBooster 6ch + SiraWork Pro + SQOV-1024 + Sir A. GPS Lifetime."
+    },
+    {
+      "id": "pulsestudio-pro",
+      "cat": "apps",
+      "name": "PulseStudio 4K Pro",
+      "badge": "Creative DAW & 4K",
+      "badgeClass": "",
+      "logo": "media/apps/pulse-studio.svg",
+      "priceUsd": 29,
+      "unit": "one-time license",
+      "desc": "Native C++20/GTK4 4K non-linear video editor and multi-track acoustic workstation."
+    },
+    {
+      "id": "sqov-enterprise",
+      "cat": "apps",
+      "name": "SQOV-1024 Quantum Vault Pro",
+      "badge": "Post-Quantum",
+      "badgeClass": "navy",
+      "logo": "media/apps/sira-vault-logo.svg",
+      "priceUsd": 59,
+      "unit": "one-time license",
+      "desc": "NIST FIPS 203 ML-KEM-1024 hybrid vault, Shamir 3-of-5 recovery & SHA3-512 Merkle ledger."
+    },
+    {
+      "id": "sirawork-enterprise",
+      "cat": "apps",
+      "name": "SiraWork Office & SiraVaultDB Pro",
+      "badge": "Office & DB",
+      "badgeClass": "green",
+      "logo": "media/apps/sira-office.svg",
+      "priceUsd": 29,
+      "unit": "one-time license",
+      "desc": "Local-first native Office suite (Quill, Ledger, Stage, Canvas, PDF) + encrypted SQLite WAL vault."
+    },
+    {
+      "id": "soundbooster-pro",
+      "cat": "apps",
+      "name": "SoundBooster 6ch Studio DSP Pro",
+      "badge": "6ch Audio DSP",
+      "badgeClass": "",
+      "logo": "media/apps/soundbooster.svg",
+      "priceUsd": 19,
+      "unit": "one-time license",
+      "desc": "32-bit float 6-channel parametric EQ & spatial acoustic mastering engine for PipeWire."
+    },
+    {
+      "id": "trade-starter-monthly",
+      "cat": "apps",
+      "name": "siraTrade AI Stock Trade — Starter",
+      "badge": "Quant Trading",
+      "badgeClass": "gold",
+      "logo": "media/apps/sira-trade-logo.svg",
+      "priceUsd": 49,
+      "unit": "/ month",
+      "desc": "13-agent risk-gated quantitative research & live paper/broker workspace with deterministic guardrails."
+    },
+    {
+      "id": "gps-lifetime",
+      "cat": "apps",
+      "name": "Sir A. GPS Sovereign Navigation",
+      "badge": "Mobile & Atlas",
+      "badgeClass": "green",
+      "logo": "media/apps/sira-gps-logo.svg",
+      "priceUsd": 79,
+      "unit": "one-time lifetime",
+      "desc": "Private live family/fleet map, offline vector routing, and SiraOrbit off-grid mesh with zero tracking."
+    }
+  ]
+}

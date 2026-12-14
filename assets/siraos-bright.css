@@ -513,6 +513,127 @@ table.sira-table tr.hi td { background: var(--blue-soft); font-weight: 700; colo
 .site-footer ul a:hover { color: var(--blue); }
 .footer-bottom { border-top: 1px solid var(--line); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.82rem; }
 
+/* Postal Live Detection Pill */
+.postal-live-pill {
+  display: none; align-items: center; gap: 6px; margin-top: 6px;
+  padding: 5px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+  width: fit-content;
+}
+.postal-live-pill.checking { background: #eff6ff; color: var(--blue); border: 1px solid rgba(0,82,255,0.16); }
+.postal-live-pill.matched { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(5,150,105,0.22); }
+
+/* Tactile Satin Specular Hover (Zero blur-lag, 120fps GPU clean!) */
+[data-specular] {
+  position: relative;
+  overflow: hidden;
+}
+[data-specular]::before {
+  content: "";
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(0, 82, 255, 0.065), transparent 65%);
+  opacity: 0; transition: opacity .25s ease;
+}
+[data-specular]:hover::before { opacity: 1; }
+
+/* Official App Icon Porcelain Squircle */
+.app-squircle {
+  width: 54px; height: 54px; border-radius: 16px; flex-shrink: 0;
+  background: linear-gradient(155deg, #ffffff 0%, #eff4fc 100%);
+  border: 1px solid rgba(10, 22, 51, 0.09);
+  box-shadow: 0 8px 18px -8px rgba(0, 48, 135, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  display: grid; place-items: center;
+  transition: transform .22s var(--ease), box-shadow .22s ease;
+}
+.app-squircle.sm { width: 40px; height: 40px; border-radius: 12px; }
+.app-squircle img { width: 38px; height: 38px; object-fit: contain; }
+.app-squircle.sm img { width: 26px; height: 26px; }
+
+/* Mature Hero Native Ecosystem Ribbon */
+.hero-app-strip {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 22px; padding: 10px 14px; border-radius: 18px;
+  background: rgba(255, 255, 255, 0.85); border: 1px solid var(--line);
+  box-shadow: var(--shadow-xs); width: fit-content;
+}
+@media (max-width: 980px) { .hero-app-strip { margin-inline: auto; justify-content: center; } }
+.hero-app-strip-icons { display: flex; align-items: center; gap: 7px; }
+.hero-app-strip-icons img {
+  width: 28px; height: 28px; border-radius: 8px;
+  transition: transform .18s var(--ease);
+  filter: drop-shadow(0 2px 5px rgba(10, 22, 51, 0.12));
+}
+.hero-app-strip-icons img:hover { transform: translateY(-3px) scale(1.1); }
+.hero-app-strip-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); padding-left: 4px; }
+
+/* Deep Architecture Bento Grid (Apple / Microsoft Executive Grade) */
+.bento-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px;
+}
+.bento-card {
+  grid-column: span 2;
+  background: #ffffff; border: 1px solid var(--line); border-radius: 24px;
+  padding: 26px 26px 24px; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column;
+  transition: transform .24s var(--ease), box-shadow .24s ease, border-color .24s ease;
+}
+.bento-card.bento-wide {
+  grid-column: span 3;
+  background: linear-gradient(155deg, #ffffff 0%, #f5f9ff 100%);
+  border-color: rgba(0, 82, 255, 0.14);
+}
+@media (max-width: 980px) { .bento-card, .bento-card.bento-wide { grid-column: span 6; } }
+.bento-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(0, 82, 255, 0.28); }
+.bento-card:hover .app-squircle { transform: scale(1.05); box-shadow: 0 12px 24px -8px rgba(0, 82, 255, 0.25); }
+.bento-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.bento-metric {
+  font-family: var(--mono); font-size: 0.75rem; font-weight: 800;
+  color: var(--paypal-navy); background: var(--blue-soft);
+  border: 1px solid rgba(0, 82, 255, 0.16); padding: 5px 11px; border-radius: 999px;
+}
+.bento-kicker { font-size: 0.73rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 6px; }
+.bento-card h3 { font-size: 1.24rem; margin-bottom: 8px; }
+.bento-card p { font-size: 0.91rem; color: var(--muted); margin: 0 0 16px; flex: 1; }
+.bento-checks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; font-weight: 600; color: var(--ink-2); }
+.bento-checks li { display: flex; gap: 8px; align-items: center; }
+.bento-checks li::before { content: "✓"; color: var(--emerald); font-weight: 900; }
+
+/* Inbuilt Apps & Products Showcase Grid */
+.apps-showcase-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+@media (max-width: 1020px) { .apps-showcase-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .apps-showcase-grid { grid-template-columns: 1fr; } }
+.app-showcase-card {
+  background: #ffffff; border: 1px solid var(--line); border-radius: 22px;
+  padding: 22px; box-shadow: var(--shadow-xs);
+  display: flex; flex-direction: column;
+  transition: transform .22s var(--ease), box-shadow .22s ease, border-color .22s ease;
+}
+.app-showcase-card:hover {
+  transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(0, 82, 255, 0.26);
+}
+.app-showcase-card:hover .app-squircle { transform: translateY(-2px) scale(1.06); }
+.app-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.app-metric-chip {
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 700;
+  color: var(--ink-2); background: var(--bg-soft); border: 1px solid var(--line);
+  padding: 4px 10px; border-radius: 999px;
+}
+.app-showcase-card h3 { font-size: 1.08rem; margin-bottom: 3px; }
+.app-tagline { font-size: 0.79rem; font-weight: 700; color: var(--blue); margin-bottom: 10px; }
+.app-showcase-card p { font-size: 0.87rem; color: var(--muted); margin: 0 0 16px; flex: 1; line-height: 1.55; }
+.app-card-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-top: 12px; border-top: 1px solid var(--line);
+}
+.app-status-tag { font-size: 0.76rem; font-weight: 800; color: var(--emerald); }
+.app-action-link {
+  border: 0; background: none; padding: 0; font-size: 0.81rem; font-weight: 800;
+  color: var(--paypal-navy); cursor: pointer; text-decoration: none !important;
+  transition: color .15s ease;
+}
+.app-action-link:hover { color: var(--blue); }
+
 /* Founder & Spec Editorial Components */
 .founder-hero-grid { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 42px; align-items: center; }
 @media (max-width: 960px) { .founder-hero-grid { grid-template-columns: 1fr; } }

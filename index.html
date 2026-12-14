@@ -127,6 +127,19 @@
               <span><span class="chk">✓</span> Auto Windows &amp; macOS Migration</span>
               <span><span class="chk">✓</span> Zero Cloud Telemetry</span>
             </div>
+            <a class="hero-app-strip" href="#apps-showcase" style="text-decoration:none;" title="Explore all 18 flagship inbuilt siraOS apps &amp; products">
+              <div class="hero-app-strip-icons">
+                <img src="./media/apps/sira-browser-badge.svg" alt="Sir A Browser" width="28" height="28">
+                <img src="./media/apps/living-intelligence.svg" alt="SiraNeurald Offline AI" width="28" height="28">
+                <img src="./media/apps/sira-chronos.svg" alt="SiraChronos" width="28" height="28">
+                <img src="./media/apps/sira-vault-logo.svg" alt="SQOV-1024 Quantum Vault" width="28" height="28">
+                <img src="./media/apps/sira-office.svg" alt="SiraWork Office" width="28" height="28">
+                <img src="./media/apps/pulse-studio.svg" alt="PulseStudio 4K" width="28" height="28">
+                <img src="./media/apps/soundbooster.svg" alt="SoundBooster 6ch" width="28" height="28">
+                <img src="./media/apps/apppool.svg" alt="AppPool Bridge" width="28" height="28">
+              </div>
+              <span class="hero-app-strip-label">94 Native Apps Included →</span>
+            </a>
           </div>
 
           <div class="hero-visual" data-reveal="right">
@@ -295,6 +308,52 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEEP ARCHITECTURE BENTO GRID (DATABASE-DRIVEN) -->
+    <section class="sec sec-alt" id="architecture-bento">
+      <div class="wrap">
+        <div class="sec-head" data-reveal="up">
+          <div class="eyebrow">
+            <img src="./media/apps/sira-core.svg" alt="SiraCore" width="18" height="18" style="border-radius:4px;">
+            <span>Core Systems Engineering · Database-Driven Telemetry</span>
+          </div>
+          <h2>Vertically Engineered From <span class="grad-text">Ring-0 Silicon to Liquid Retina</span></h2>
+          <p>Every kernel patch, post-quantum cipher, local AI engine, and native GTK4 interface is architected together for uncompromising speed and sovereignty.</p>
+        </div>
+        <div class="bento-grid" id="siraBentoMount"></div>
+      </div>
+    </section>
+
+    <!-- INBUILT APPS & SIR A PRODUCTS SHOWCASE WITH OFFICIAL LOGOS (DATABASE-DRIVEN) -->
+    <section class="sec" id="apps-showcase">
+      <div class="wrap">
+        <div class="sec-head" data-reveal="up">
+          <div class="eyebrow">
+            <img src="./media/apps/apppool.svg" alt="AppPool" width="18" height="18" style="border-radius:4px;">
+            <span>94 Native Inbuilt Apps &amp; Sir A Flagship Products · Zero Electron</span>
+          </div>
+          <h2>Everything You Need Built Right In — <span class="grad-text">Native, Offline &amp; Beautiful</span></h2>
+          <p>Compiled directly to C++20/GTK4 ELF64 binaries inside isolated OS processes. Filter our flagship inbuilt apps and products below.</p>
+        </div>
+
+        <div class="tab-pills" id="appFilterPills" role="tablist" aria-label="Filter inbuilt siraOS apps">
+          <button type="button" class="tab-pill active" onclick="filterApps('all', this)">All 18 Flagship Apps</button>
+          <button type="button" class="tab-pill" onclick="filterApps('ai', this)">AI &amp; Intelligence</button>
+          <button type="button" class="tab-pill" onclick="filterApps('security', this)">Security &amp; Vault</button>
+          <button type="button" class="tab-pill" onclick="filterApps('productivity', this)">Office, Mail &amp; DB</button>
+          <button type="button" class="tab-pill" onclick="filterApps('creative', this)">Creative, Audio &amp; Gaming</button>
+          <button type="button" class="tab-pill" onclick="filterApps('fintech', this)">FinTech &amp; Atlas GPS</button>
+          <button type="button" class="tab-pill" onclick="filterApps('core', this)">Browser, AppPool &amp; Core</button>
+        </div>
+
+        <div class="apps-showcase-grid" id="siraAppsMount"></div>
+
+        <div style="text-align:center; margin-top:34px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="./pricing/">Explore All Editions &amp; Pro Bundles →</a>
+          <a class="btn btn-outline" href="./siraos/">Inspect Complete 35/35 QA Specification</a>
         </div>
       </div>
     </section>
@@ -598,6 +657,12 @@
       bank: { leg: 480, sira: 149, note: 'Adds NIST ML-KEM-1024 post-quantum encryption, TPM 2.0 + LUKS2 sealing, and zero-cloud AI compliance for regulated institutions.' },
       oem:  { leg: 65,  sira: 12,  note: 'Direct per-unit factory margin expansion (replaces Windows Pro OEM fees and unlocks offline AI without 40-TOPS NPU chips).' }
     };
+    function filterApps(cat, btn) {
+      document.querySelectorAll('#appFilterPills .tab-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      SiraCommerce.renderInbuiltApps(cat);
+    }
+
     function setRoiMode(m, btn) {
       roiMode = m;
       document.querySelectorAll('#roi .tab-pill').forEach(b => b.classList.remove('active'));

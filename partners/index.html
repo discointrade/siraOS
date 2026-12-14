@@ -192,7 +192,8 @@
               </div>
               <div class="field">
                 <label for="pPostal" id="pPostalLabel">ZIP Code</label>
-                <input id="pPostal" name="postal" type="text" placeholder="94105">
+                <input id="pPostal" name="postal" type="text" placeholder="94105" autocomplete="postal-code">
+                <div id="pPostalStatus" class="postal-live-pill"></div>
               </div>
               <div class="field">
                 <label for="pCity">City</label>
@@ -328,6 +329,7 @@
         cityInputId: 'pCity',
         postalLabelId: 'pPostalLabel',
         postalInputId: 'pPostal',
+        postalStatusId: 'pPostalStatus',
         geoBannerId: 'partnerGeoBanner'
       });
       const qTrack = new URLSearchParams(location.search).get('track');

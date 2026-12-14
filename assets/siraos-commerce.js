@@ -1,11 +1,15 @@
 /* ==========================================================================
-   siraOS 10.0.0 LTS — US-First Global Commerce, Automated IP Geolocation,
-   Country-Aware Form Automation (Phone Dial, Postal->City/State Auto-Fill),
-   Persistent Cart, Dedicated Checkout & Zero-Lag Scroll Engine
+   siraOS 10.0.0 LTS — Database-Driven Commerce Engine v4.0
+   • Centralized JSON Database (data/siraos-db.json) + Live GitHub/Gateway Sync
+   • US-First Global Automation + Visitor IP Geolocation
+   • Intelligent Cross-Country Postal/ZIP -> City, State & Auto-Country Resolver
+   • Persistent Cart, Live Multi-Currency Display & Zero-Lag Scroll / Specular FX
    ========================================================================== */
 (function () {
   const WORKER_ORIGIN = 'https://sir-a-studio-payments.discointrade-378.workers.dev';
   const PAYPAL_LIVE_CLIENT_ID = 'AT0qwFYSEt_bnxjRJMq3m7WXGyqh4Gk65zh9fvFh9Wcc4MhQ9X3IX99uVPEPNtlG8dol7ww1Z3fwxkjQ';
+  const SQUARE_LIVE_APP_ID = 'sq0idp-2YkICXtZYu0MsHTqx2pJjw';
+  const SQUARE_LIVE_LOC_ID = 'LJ0JSXRCSKM79';
 
   const IS_SAME_ORIGIN_WORKER =
     location.hostname === 'sechvault.com' ||
@@ -23,59 +27,50 @@
     return './';
   }
 
-  // Comprehensive Global Country Registry (United States Default!)
+  // Comprehensive 34-Country Registry (United States Default!)
   const COUNTRIES = [
-    { code: 'US', name: 'United States', flag: '🇺🇸', dial: '+1', phoneEx: '(415) 555-0192', stateLabel: 'State', postalLabel: 'ZIP Code', postalEx: '94105', currency: 'USD', zipApi: true },
-    { code: 'CA', name: 'Canada', flag: '🇨🇦', dial: '+1', phoneEx: '(416) 555-0148', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: 'M5V 2T6', currency: 'CAD', zipApi: true },
-    { code: 'GB', name: 'United Kingdom', flag: '🇬🇧', dial: '+44', phoneEx: '20 7946 0958', stateLabel: 'County / Region', postalLabel: 'Postcode', postalEx: 'SW1A 1AA', currency: 'GBP', zipApi: true },
-    { code: 'DE', name: 'Germany', flag: '🇩🇪', dial: '+49', phoneEx: '30 12345678', stateLabel: 'State (Bundesland)', postalLabel: 'Postal Code (PLZ)', postalEx: '10115', currency: 'EUR', zipApi: true },
-    { code: 'FR', name: 'France', flag: '🇫🇷', dial: '+33', phoneEx: '1 42 68 53 00', stateLabel: 'Region', postalLabel: 'Code Postal', postalEx: '75001', currency: 'EUR', zipApi: true },
-    { code: 'NL', name: 'Netherlands', flag: '🇳🇱', dial: '+31', phoneEx: '20 794 0100', stateLabel: 'Province', postalLabel: 'Postcode', postalEx: '1012', currency: 'EUR', zipApi: true },
-    { code: 'ES', name: 'Spain', flag: '🇪🇸', dial: '+34', phoneEx: '91 123 45 67', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '28001', currency: 'EUR', zipApi: true },
-    { code: 'IT', name: 'Italy', flag: '🇮🇹', dial: '+39', phoneEx: '06 5550 1234', stateLabel: 'Province', postalLabel: 'CAP', postalEx: '00118', currency: 'EUR', zipApi: true },
-    { code: 'CH', name: 'Switzerland', flag: '🇨🇭', dial: '+41', phoneEx: '44 555 01 99', stateLabel: 'Canton', postalLabel: 'Postal Code', postalEx: '8001', currency: 'EUR', zipApi: true },
-    { code: 'SE', name: 'Sweden', flag: '🇸🇪', dial: '+46', phoneEx: '8 555 01 23', stateLabel: 'County', postalLabel: 'Postal Code', postalEx: '111 22', currency: 'EUR', zipApi: true },
-    { code: 'IE', name: 'Ireland', flag: '🇮🇪', dial: '+353', phoneEx: '1 555 0199', stateLabel: 'County', postalLabel: 'Eircode', postalEx: 'D02 X285', currency: 'EUR', zipApi: false },
-    { code: 'AU', name: 'Australia', flag: '🇦🇺', dial: '+61', phoneEx: '2 9374 4000', stateLabel: 'State / Territory', postalLabel: 'Postcode', postalEx: '2000', currency: 'USD', zipApi: true },
-    { code: 'NZ', name: 'New Zealand', flag: '🇳🇿', dial: '+64', phoneEx: '9 555 0199', stateLabel: 'Region', postalLabel: 'Postcode', postalEx: '1010', currency: 'USD', zipApi: true },
-    { code: 'JP', name: 'Japan', flag: '🇯🇵', dial: '+81', phoneEx: '3-5550-1920', stateLabel: 'Prefecture', postalLabel: 'Postal Code', postalEx: '100-0001', currency: 'USD', zipApi: true },
-    { code: 'SG', name: 'Singapore', flag: '🇸🇬', dial: '+65', phoneEx: '6555 0192', stateLabel: 'District', postalLabel: 'Postal Code', postalEx: '018956', currency: 'USD', zipApi: false },
-    { code: 'KR', name: 'South Korea', flag: '🇰🇷', dial: '+82', phoneEx: '2-555-0192', stateLabel: 'Province / City', postalLabel: 'Postal Code', postalEx: '04524', currency: 'USD', zipApi: false },
+    { code: 'US', name: 'United States', flag: '🇺🇸', dial: '+1', phoneEx: '(415) 555-0192', stateLabel: 'State', postalLabel: 'ZIP Code', postalEx: '94105', currency: 'USD', zipApi: true, zipRe: /^\d{5}(?:-\d{4})?$/ },
+    { code: 'CA', name: 'Canada', flag: '🇨🇦', dial: '+1', phoneEx: '(416) 555-0148', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: 'M5V 2T6', currency: 'CAD', zipApi: true, zipRe: /^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]\s*\d[ABCEGHJ-NPRSTV-Z]\d$/i },
+    { code: 'GB', name: 'United Kingdom', flag: '🇬🇧', dial: '+44', phoneEx: '20 7946 0958', stateLabel: 'County / Region', postalLabel: 'Postcode', postalEx: 'SW1A 1AA', currency: 'GBP', zipApi: true, zipRe: /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i },
+    { code: 'DE', name: 'Germany', flag: '🇩🇪', dial: '+49', phoneEx: '30 12345678', stateLabel: 'State (Bundesland)', postalLabel: 'Postal Code (PLZ)', postalEx: '10115', currency: 'EUR', zipApi: true, zipRe: /^\d{5}$/ },
+    { code: 'FR', name: 'France', flag: '🇫🇷', dial: '+33', phoneEx: '1 42 68 53 00', stateLabel: 'Region', postalLabel: 'Code Postal', postalEx: '75001', currency: 'EUR', zipApi: true, zipRe: /^\d{5}$/ },
+    { code: 'NL', name: 'Netherlands', flag: '🇳🇱', dial: '+31', phoneEx: '20 794 0100', stateLabel: 'Province', postalLabel: 'Postcode', postalEx: '1012 AB', currency: 'EUR', zipApi: true, zipRe: /^\d{4}\s*[A-Z]{0,2}$/i },
+    { code: 'ES', name: 'Spain', flag: '🇪🇸', dial: '+34', phoneEx: '91 123 45 67', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '28001', currency: 'EUR', zipApi: true, zipRe: /^\d{5}$/ },
+    { code: 'IT', name: 'Italy', flag: '🇮🇹', dial: '+39', phoneEx: '06 5550 1234', stateLabel: 'Province', postalLabel: 'CAP', postalEx: '00118', currency: 'EUR', zipApi: true, zipRe: /^\d{5}$/ },
+    { code: 'CH', name: 'Switzerland', flag: '🇨🇭', dial: '+41', phoneEx: '44 555 01 99', stateLabel: 'Canton', postalLabel: 'Postal Code', postalEx: '8001', currency: 'EUR', zipApi: true, zipRe: /^\d{4}$/ },
+    { code: 'SE', name: 'Sweden', flag: '🇸🇪', dial: '+46', phoneEx: '8 555 01 23', stateLabel: 'County', postalLabel: 'Postal Code', postalEx: '111 22', currency: 'EUR', zipApi: true, zipRe: /^\d{3}\s*\d{2}$/ },
+    { code: 'IE', name: 'Ireland', flag: '🇮🇪', dial: '+353', phoneEx: '1 555 0199', stateLabel: 'County', postalLabel: 'Eircode', postalEx: 'D02 X285', currency: 'EUR', zipApi: false, zipRe: /^[AC-FHKNPRTV-Y]\d{2}\s*[0-9AC-FHKNPRTV-Y]{4}$/i },
+    { code: 'AU', name: 'Australia', flag: '🇦🇺', dial: '+61', phoneEx: '2 9374 4000', stateLabel: 'State / Territory', postalLabel: 'Postcode', postalEx: '2000', currency: 'USD', zipApi: true, zipRe: /^\d{4}$/ },
+    { code: 'NZ', name: 'New Zealand', flag: '🇳🇿', dial: '+64', phoneEx: '9 555 0199', stateLabel: 'Region', postalLabel: 'Postcode', postalEx: '1010', currency: 'USD', zipApi: true, zipRe: /^\d{4}$/ },
+    { code: 'JP', name: 'Japan', flag: '🇯🇵', dial: '+81', phoneEx: '3-5550-1920', stateLabel: 'Prefecture', postalLabel: 'Postal Code', postalEx: '100-0001', currency: 'USD', zipApi: true, zipRe: /^\d{3}-\d{4}$/ },
+    { code: 'SG', name: 'Singapore', flag: '🇸🇬', dial: '+65', phoneEx: '6555 0192', stateLabel: 'District', postalLabel: 'Postal Code', postalEx: '018956', currency: 'USD', zipApi: false, zipRe: /^\d{6}$/ },
+    { code: 'KR', name: 'South Korea', flag: '🇰🇷', dial: '+82', phoneEx: '2-555-0192', stateLabel: 'Province / City', postalLabel: 'Postal Code', postalEx: '04524', currency: 'USD', zipApi: false, zipRe: /^\d{5}$/ },
     { code: 'AE', name: 'United Arab Emirates', flag: '🇦🇪', dial: '+971', phoneEx: '4 555 0192', stateLabel: 'Emirate', postalLabel: 'PO Box / Postal', postalEx: '00000', currency: 'AED', zipApi: false },
     { code: 'SA', name: 'Saudi Arabia', flag: '🇸🇦', dial: '+966', phoneEx: '11 555 0192', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '11564', currency: 'USD', zipApi: false },
-    { code: 'IN', name: 'India', flag: '🇮🇳', dial: '+91', phoneEx: '22 5550 1920', stateLabel: 'State', postalLabel: 'PIN Code', postalEx: '400001', currency: 'USD', zipApi: true },
-    { code: 'BR', name: 'Brazil', flag: '🇧🇷', dial: '+55', phoneEx: '11 5555-0192', stateLabel: 'State', postalLabel: 'CEP', postalEx: '01001-000', currency: 'USD', zipApi: true },
-    { code: 'MX', name: 'Mexico', flag: '🇲🇽', dial: '+52', phoneEx: '55 5555 0192', stateLabel: 'State', postalLabel: 'Código Postal', postalEx: '06600', currency: 'USD', zipApi: true },
-    { code: 'ZA', name: 'South Africa', flag: '🇿🇦', dial: '+27', phoneEx: '11 555 0192', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '2001', currency: 'USD', zipApi: true },
-    { code: 'NG', name: 'Nigeria', flag: '🇳🇬', dial: '+234', phoneEx: '800 555 0192', stateLabel: 'State / FCT', postalLabel: 'Postal Code', postalEx: '900001', currency: 'NGN', zipApi: false },
+    { code: 'IN', name: 'India', flag: '🇮🇳', dial: '+91', phoneEx: '22 5550 1920', stateLabel: 'State', postalLabel: 'PIN Code', postalEx: '400001', currency: 'USD', zipApi: true, zipRe: /^\d{6}$/ },
+    { code: 'BR', name: 'Brazil', flag: '🇧🇷', dial: '+55', phoneEx: '11 5555-0192', stateLabel: 'State', postalLabel: 'CEP', postalEx: '01001-000', currency: 'USD', zipApi: true, zipRe: /^\d{5}-\d{3}$/ },
+    { code: 'MX', name: 'Mexico', flag: '🇲🇽', dial: '+52', phoneEx: '55 5555 0192', stateLabel: 'State', postalLabel: 'Código Postal', postalEx: '06600', currency: 'USD', zipApi: true, zipRe: /^\d{5}$/ },
+    { code: 'ZA', name: 'South Africa', flag: '🇿🇦', dial: '+27', phoneEx: '11 555 0192', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '2001', currency: 'USD', zipApi: true, zipRe: /^\d{4}$/ },
+    { code: 'NG', name: 'Nigeria', flag: '🇳🇬', dial: '+234', phoneEx: '800 555 0192', stateLabel: 'State / FCT', postalLabel: 'Postal Code', postalEx: '900001', currency: 'NGN', zipApi: false, zipRe: /^\d{6}$/ },
     { code: 'KE', name: 'Kenya', flag: '🇰🇪', dial: '+254', phoneEx: '20 555 0192', stateLabel: 'County', postalLabel: 'Postal Code', postalEx: '00100', currency: 'USD', zipApi: false },
     { code: 'GH', name: 'Ghana', flag: '🇬🇭', dial: '+233', phoneEx: '30 555 0192', stateLabel: 'Region', postalLabel: 'Digital Address', postalEx: 'GA-183', currency: 'USD', zipApi: false },
-    { code: 'PT', name: 'Portugal', flag: '🇵🇹', dial: '+351', phoneEx: '21 555 0192', stateLabel: 'District', postalLabel: 'Código Postal', postalEx: '1100-148', currency: 'EUR', zipApi: true },
-    { code: 'PL', name: 'Poland', flag: '🇵🇱', dial: '+48', phoneEx: '22 555 01 92', stateLabel: 'Voivodeship', postalLabel: 'Postal Code', postalEx: '00-001', currency: 'EUR', zipApi: true },
-    { code: 'NO', name: 'Norway', flag: '🇳🇴', dial: '+47', phoneEx: '21 55 01 92', stateLabel: 'County', postalLabel: 'Postnummer', postalEx: '0150', currency: 'EUR', zipApi: true },
-    { code: 'DK', name: 'Denmark', flag: '🇩🇰', dial: '+45', phoneEx: '32 55 01 92', stateLabel: 'Region', postalLabel: 'Postnummer', postalEx: '1050', currency: 'EUR', zipApi: true },
-    { code: 'BE', name: 'Belgium', flag: '🇧🇪', dial: '+32', phoneEx: '2 555 01 92', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '1000', currency: 'EUR', zipApi: true },
-    { code: 'AT', name: 'Austria', flag: '🇦🇹', dial: '+43', phoneEx: '1 555 0192', stateLabel: 'State', postalLabel: 'PLZ', postalEx: '1010', currency: 'EUR', zipApi: true },
+    { code: 'PT', name: 'Portugal', flag: '🇵🇹', dial: '+351', phoneEx: '21 555 0192', stateLabel: 'District', postalLabel: 'Código Postal', postalEx: '1100-148', currency: 'EUR', zipApi: true, zipRe: /^\d{4}-\d{3}$/ },
+    { code: 'PL', name: 'Poland', flag: '🇵🇱', dial: '+48', phoneEx: '22 555 01 92', stateLabel: 'Voivodeship', postalLabel: 'Postal Code', postalEx: '00-001', currency: 'EUR', zipApi: true, zipRe: /^\d{2}-\d{3}$/ },
+    { code: 'NO', name: 'Norway', flag: '🇳🇴', dial: '+47', phoneEx: '21 55 01 92', stateLabel: 'County', postalLabel: 'Postnummer', postalEx: '0150', currency: 'EUR', zipApi: true, zipRe: /^\d{4}$/ },
+    { code: 'DK', name: 'Denmark', flag: '🇩🇰', dial: '+45', phoneEx: '32 55 01 92', stateLabel: 'Region', postalLabel: 'Postnummer', postalEx: '1050', currency: 'EUR', zipApi: true, zipRe: /^\d{4}$/ },
+    { code: 'BE', name: 'Belgium', flag: '🇧🇪', dial: '+32', phoneEx: '2 555 01 92', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '1000', currency: 'EUR', zipApi: true, zipRe: /^\d{4}$/ },
+    { code: 'AT', name: 'Austria', flag: '🇦🇹', dial: '+43', phoneEx: '1 555 0192', stateLabel: 'State', postalLabel: 'PLZ', postalEx: '1010', currency: 'EUR', zipApi: true, zipRe: /^\d{4}$/ },
     { code: 'TW', name: 'Taiwan', flag: '🇹🇼', dial: '+886', phoneEx: '2 2555 0192', stateLabel: 'City / County', postalLabel: 'Postal Code', postalEx: '100', currency: 'USD', zipApi: false },
     { code: 'IL', name: 'Israel', flag: '🇮🇱', dial: '+972', phoneEx: '3-555-0192', stateLabel: 'District', postalLabel: 'Postal Code', postalEx: '61000', currency: 'USD', zipApi: false },
-    { code: 'TR', name: 'Turkey', flag: '🇹🇷', dial: '+90', phoneEx: '212 555 0192', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '34000', currency: 'USD', zipApi: true }
+    { code: 'TR', name: 'Turkey', flag: '🇹🇷', dial: '+90', phoneEx: '212 555 0192', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '34000', currency: 'USD', zipApi: true, zipRe: /^\d{5}$/ }
   ];
   const COUNTRY_MAP = Object.fromEntries(COUNTRIES.map(c => [c.code, c]));
 
-  // Live IP Geolocation State (Defaults to United States!)
-  let visitorGeo = {
-    code: 'US',
-    name: 'United States',
-    city: '',
-    region: '',
-    postal: '',
-    detected: false
-  };
+  // Default US visitor context; refined automatically by live IP lookup
+  let visitorGeo = { code: 'US', name: 'United States', city: '', region: '', postal: '', detected: false };
   try {
-    const cachedGeo = JSON.parse(sessionStorage.getItem('siraos_geo_v1') || 'null');
-    if (cachedGeo && cachedGeo.code && COUNTRY_MAP[cachedGeo.code]) {
-      visitorGeo = cachedGeo;
-    }
+    const cached = JSON.parse(sessionStorage.getItem('siraos_geo_v2') || 'null');
+    if (cached && cached.code && COUNTRY_MAP[cached.code]) visitorGeo = cached;
   } catch (_) {}
 
   async function detectVisitorGeo() {
@@ -84,41 +79,37 @@
       return visitorGeo;
     }
     const sources = [
-      async () => {
-        const r = await fetch('https://ipwho.is/', { headers: { Accept: 'application/json' } });
-        const d = await r.json();
-        if (d && d.success && d.country_code) {
-          return { code: String(d.country_code).toUpperCase(), city: d.city || '', region: d.region || '', postal: d.postal || '' };
-        }
-        return null;
+      {
+        url: 'https://ipwho.is/',
+        parse: d => (d && d.success && d.country_code) ? { code: String(d.country_code).toUpperCase(), city: d.city || '', region: d.region || '', postal: d.postal || '' } : null
       },
-      async () => {
-        const r = await fetch('https://ipapi.co/json/', { headers: { Accept: 'application/json' } });
-        const d = await r.json();
-        if (d && d.country_code) {
-          return { code: String(d.country_code).toUpperCase(), city: d.city || '', region: d.region || '', postal: d.postal || '' };
-        }
-        return null;
+      {
+        url: 'https://ipapi.co/json/',
+        parse: d => (d && d.country_code && !d.error) ? { code: String(d.country_code).toUpperCase(), city: d.city || '', region: d.region || '', postal: d.postal || '' } : null
       }
     ];
-    for (const fn of sources) {
+    for (const s of sources) {
       try {
-        const hit = await fn();
-        if (hit && COUNTRY_MAP[hit.code]) {
-          const meta = COUNTRY_MAP[hit.code];
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 3200);
+        const r = await fetch(s.url, { signal: ctrl.signal, headers: { Accept: 'application/json' } });
+        clearTimeout(tid);
+        if (!r.ok) continue;
+        const parsed = s.parse(await r.json());
+        if (parsed && parsed.code) {
+          const matched = COUNTRY_MAP[parsed.code] ? parsed.code : 'US';
           visitorGeo = {
-            code: hit.code,
-            name: meta.name,
-            city: hit.city,
-            region: hit.region,
-            postal: hit.postal,
+            code: matched,
+            name: COUNTRY_MAP[matched].name,
+            city: parsed.city || '',
+            region: parsed.region || '',
+            postal: parsed.postal || '',
             detected: true
           };
-          try { sessionStorage.setItem('siraos_geo_v1', JSON.stringify(visitorGeo)); } catch (_) {}
-          // Auto-set currency ONLY if visitor hasn't manually picked a currency yet
-          if (!localStorage.getItem('siraos_currency_manual') && CURRENCIES[meta.currency]) {
-            currency = meta.currency;
-            refreshAllPrices();
+          try { sessionStorage.setItem('siraos_geo_v2', JSON.stringify(visitorGeo)); } catch (_) {}
+          if (!localStorage.getItem('siraos_currency_manual')) {
+            const c = COUNTRY_MAP[matched].currency;
+            if (CURRENCIES[c]) { currency = c; refreshAllPrices(); }
           }
           broadcastGeoUpdate();
           return visitorGeo;
@@ -139,7 +130,123 @@
     window.dispatchEvent(new CustomEvent('sira-geo-ready', { detail: { ...visitorGeo, meta } }));
   }
 
-  // Populate any <select data-country-select> and wire automatic phone/state/postal/ZIP lookup!
+  // ---------- INTELLIGENT MULTI-COUNTRY POSTAL/ZIP -> CITY, STATE & COUNTRY RESOLVER ----------
+  const postalCache = new Map();
+
+  function formatPostalForZipApi(code, raw) {
+    const clean = raw.trim().toUpperCase();
+    if (code === 'US') return clean.split('-')[0].replace(/\D/g, '').slice(0, 5);
+    if (code === 'CA') return clean.replace(/\s+/g, '').slice(0, 3);
+    if (code === 'GB') {
+      const compact = clean.replace(/\s+/g, '');
+      return compact.length > 3 ? compact.slice(0, compact.length - 3) : compact;
+    }
+    if (code === 'NL') return clean.replace(/\D/g, '').slice(0, 4);
+    if (code === 'SE') return clean.replace(/\s+/g, '');
+    return clean;
+  }
+
+  async function queryZippopotam(code, raw) {
+    const queryVal = formatPostalForZipApi(code, raw);
+    if (!queryVal || queryVal.length < 3) return null;
+    const key = `${code}:${queryVal}`;
+    if (postalCache.has(key)) return postalCache.get(key);
+    try {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), 3500);
+      const r = await fetch(`https://api.zippopotam.us/${code.toLowerCase()}/${encodeURIComponent(queryVal)}`, { signal: ctrl.signal });
+      clearTimeout(tid);
+      if (!r.ok) {
+        postalCache.set(key, null);
+        return null;
+      }
+      const d = await r.json();
+      const place = d?.places?.[0];
+      if (!place) {
+        postalCache.set(key, null);
+        return null;
+      }
+      const hit = {
+        country: code,
+        city: String(place['place name'] || '').trim(),
+        state: String(place['state abbreviation'] || place['state'] || '').trim(),
+        stateFull: String(place['state'] || '').trim()
+      };
+      postalCache.set(key, hit);
+      return hit;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function detectPatternCountry(raw) {
+    const s = raw.trim().toUpperCase();
+    if (/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/.test(s)) return 'GB';
+    if (/^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]\s*\d[ABCEGHJ-NPRSTV-Z]\d$/.test(s)) return 'CA';
+    if (/^\d{4}\s*[A-Z]{2}$/.test(s)) return 'NL';
+    if (/^\d{5}-\d{3}$/.test(s)) return 'BR';
+    if (/^\d{4}-\d{3}$/.test(s)) return 'PT';
+    if (/^\d{3}-\d{4}$/.test(s)) return 'JP';
+    if (/^\d{2}-\d{3}$/.test(s)) return 'PL';
+    if (/^\d{5}-\d{4}$/.test(s)) return 'US';
+    if (/^[AC-FHKNPRTV-Y]\d{2}\s*[0-9AC-FHKNPRTV-Y]{4}$/.test(s)) return 'IE';
+    return null;
+  }
+
+  async function smartResolvePostal(rawPostal, currentCountryCode) {
+    const raw = String(rawPostal || '').trim();
+    if (raw.length < 3) return null;
+
+    // 1. Unambiguous international format pattern (e.g. UK SW1A 1AA, CA M5V 2T6, NL 1012 AB, BR 01001-000, PT 1100-148, JP 100-0001)
+    const patternCC = detectPatternCountry(raw);
+    if (patternCC) {
+      if (COUNTRY_MAP[patternCC]?.zipApi) {
+        const hit = await queryZippopotam(patternCC, raw);
+        if (hit) return { ...hit, switchedCountry: patternCC !== currentCountryCode };
+      }
+      return { country: patternCC, city: '', state: '', switchedCountry: patternCC !== currentCountryCode, patternOnly: true };
+    }
+
+    // 2. Try currently selected country FIRST if it supports lookup AND the format is valid for it
+    const curMeta = COUNTRY_MAP[currentCountryCode];
+    const compact = raw.replace(/\s+/g, '');
+    if (curMeta && curMeta.zipApi && (!curMeta.zipRe || curMeta.zipRe.test(raw))) {
+      const directHit = await queryZippopotam(currentCountryCode, raw);
+      if (directHit) return { ...directHit, switchedCountry: false };
+    }
+
+    // 3. Selected country either does not have this postal format (e.g. NG/AE/SG) or returned 404 ->
+    //    Automatically probe compatible countries in priority order and switch Country on hit!
+    let candidates = [];
+    if (/^\d{5}$/.test(compact)) {
+      candidates = ['US', 'DE', 'FR', 'ES', 'IT', 'MX', 'SE', 'TR'];
+    } else if (/^\d{6}$/.test(compact)) {
+      candidates = ['IN'];
+    } else if (/^\d{4}$/.test(compact)) {
+      candidates = ['AU', 'CH', 'AT', 'BE', 'NO', 'DK', 'ZA', 'NZ', 'NL'];
+    } else if (/^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]$/i.test(compact)) {
+      candidates = ['CA'];
+    } else if (/^[A-Z]{1,2}\d[A-Z\d]?$/i.test(compact)) {
+      candidates = ['GB'];
+    }
+
+    candidates = candidates.filter(cc => cc !== currentCountryCode && COUNTRY_MAP[cc]?.zipApi);
+    if (!candidates.length) return null;
+
+    // Query top 4 candidates in parallel, preserving priority order
+    const topBatch = candidates.slice(0, 4);
+    const results = await Promise.all(topBatch.map(cc => queryZippopotam(cc, raw)));
+    const firstHit = results.find(Boolean);
+    if (firstHit) return { ...firstHit, switchedCountry: firstHit.country !== currentCountryCode };
+
+    if (candidates.length > 4) {
+      const nextResults = await Promise.all(candidates.slice(4).map(cc => queryZippopotam(cc, raw)));
+      const secondHit = nextResults.find(Boolean);
+      if (secondHit) return { ...secondHit, switchedCountry: secondHit.country !== currentCountryCode };
+    }
+    return null;
+  }
+
   function bindCountryAutomation({
     countrySelectId,
     dialInputId,
@@ -149,6 +256,7 @@
     cityInputId,
     postalLabelId,
     postalInputId,
+    postalStatusId,
     geoBannerId
   }) {
     const cSel = document.getElementById(countrySelectId);
@@ -159,8 +267,18 @@
     ).join('');
 
     let userTouchedCountry = false;
+    let lookupSeq = 0;
 
-    function applyCountry(code, isAuto = false) {
+    function setPostalStatus(msg, tone = '') {
+      const el = postalStatusId ? document.getElementById(postalStatusId) : null;
+      if (!el) return;
+      if (!msg) { el.style.display = 'none'; el.textContent = ''; return; }
+      el.style.display = 'inline-flex';
+      el.className = 'postal-live-pill' + (tone ? ' ' + tone : '');
+      el.textContent = msg;
+    }
+
+    function applyCountry(code, mode = 'auto') {
       const meta = COUNTRY_MAP[code] || COUNTRY_MAP.US;
       cSel.value = meta.code;
       const dialEl = dialInputId ? document.getElementById(dialInputId) : null;
@@ -169,6 +287,8 @@
       const pLbl = postalLabelId ? document.getElementById(postalLabelId) : null;
       const pInp = postalInputId ? document.getElementById(postalInputId) : null;
       const banner = geoBannerId ? document.getElementById(geoBannerId) : null;
+      const cityEl = cityInputId ? document.getElementById(cityInputId) : null;
+      const stEl = stateInputId ? document.getElementById(stateInputId) : null;
 
       if (dialEl) dialEl.value = meta.dial;
       if (phoneEl) phoneEl.placeholder = meta.phoneEx;
@@ -178,190 +298,316 @@
 
       if (banner) {
         const detectedMeta = COUNTRY_MAP[visitorGeo.code] || COUNTRY_MAP.US;
-        if (isAuto && visitorGeo.detected) {
-          banner.innerHTML = `<span>📍 Auto-detected location: <strong>${detectedMeta.flag} ${detectedMeta.name}</strong>${visitorGeo.city ? ' (' + visitorGeo.city + ')' : ''}</span><span style="color:var(--muted); font-weight:500;">You can change your country below if your residence or company differs.</span>`;
+        if (mode === 'auto' && visitorGeo.detected) {
+          banner.innerHTML = `<span>📍 Auto-detected region: <strong>${detectedMeta.flag} ${detectedMeta.name}</strong>${visitorGeo.city ? ' (' + visitorGeo.city + ')' : ''}</span><span style="color:var(--muted); font-weight:500;">Enter any ZIP/postal code or change Country below to auto-adapt instantly.</span>`;
+        } else if (mode === 'postal') {
+          banner.innerHTML = `<span>✨ Auto-matched from ZIP/Postal Code: <strong>${meta.flag} ${meta.name} (${meta.dial})</strong></span><span style="color:var(--muted); font-weight:500;">City, state, phone code &amp; country synchronized automatically.</span>`;
         } else {
           banner.innerHTML = `<span>🌍 Selected Residence / Billing Country: <strong>${meta.flag} ${meta.name} (${meta.dial})</strong></span><span style="color:var(--muted); font-weight:500;">Phone format, state &amp; postal code updated automatically.</span>`;
         }
       }
 
-      const cityEl = cityInputId ? document.getElementById(cityInputId) : null;
-      const stEl = stateInputId ? document.getElementById(stateInputId) : null;
-
-      if (isAuto && visitorGeo.code === meta.code) {
+      if (mode === 'auto' && visitorGeo.code === meta.code) {
         if (cityEl && !cityEl.value && visitorGeo.city) { cityEl.value = visitorGeo.city; cityEl.dataset.geoAuto = '1'; }
         if (stEl && !stEl.value && visitorGeo.region) { stEl.value = visitorGeo.region; stEl.dataset.geoAuto = '1'; }
         if (pInp && !pInp.value && visitorGeo.postal) { pInp.value = visitorGeo.postal; pInp.dataset.geoAuto = '1'; }
-      } else if (!isAuto) {
+      } else if (mode === 'manual') {
         [cityEl, stEl, pInp].forEach(el => {
           if (el && el.dataset.geoAuto === '1') {
             el.value = '';
             delete el.dataset.geoAuto;
           }
         });
+        setPostalStatus('');
       }
     }
+
+    async function runPostalDetection() {
+      const pInp = postalInputId ? document.getElementById(postalInputId) : null;
+      if (!pInp) return;
+      const val = pInp.value.trim();
+      if (val.length < 3) { setPostalStatus(''); return; }
+      const mySeq = ++lookupSeq;
+      setPostalStatus('🔍 Detecting city, state & country…', 'checking');
+
+      const hit = await smartResolvePostal(val, cSel.value || 'US');
+      if (mySeq !== lookupSeq) return;
+      if (!hit) {
+        setPostalStatus('');
+        return;
+      }
+
+      const cityEl = cityInputId ? document.getElementById(cityInputId) : null;
+      const stEl = stateInputId ? document.getElementById(stateInputId) : null;
+      const matchedMeta = COUNTRY_MAP[hit.country] || COUNTRY_MAP.US;
+
+      if (hit.switchedCountry) {
+        userTouchedCountry = true;
+        applyCountry(hit.country, 'postal');
+      }
+      if (cityEl && hit.city) { cityEl.value = hit.city; delete cityEl.dataset.geoAuto; }
+      if (stEl && (hit.state || hit.stateFull)) { stEl.value = hit.state || hit.stateFull; delete stEl.dataset.geoAuto; }
+
+      const locText = [hit.city, hit.state].filter(Boolean).join(', ');
+      if (hit.switchedCountry) {
+        setPostalStatus(`✓ ${locText ? locText + ' · ' : ''}Country updated to ${matchedMeta.flag} ${matchedMeta.name} (${matchedMeta.dial})`, 'matched');
+      } else if (locText) {
+        setPostalStatus(`✓ Auto-filled ${locText} · ${matchedMeta.flag} ${matchedMeta.name}`, 'matched');
+      } else {
+        setPostalStatus(`✓ Matched ${matchedMeta.flag} ${matchedMeta.name}`, 'matched');
+      }
+    }
+
+    cSel.addEventListener('change', () => {
+      userTouchedCountry = true;
+      applyCountry(cSel.value, 'manual');
+      const pInp = postalInputId ? document.getElementById(postalInputId) : null;
+      if (pInp && pInp.value.trim().length >= 3) runPostalDetection();
+    });
 
     [cityInputId, stateInputId, postalInputId].forEach(id => {
       const el = id ? document.getElementById(id) : null;
       if (el) el.addEventListener('input', () => { delete el.dataset.geoAuto; });
     });
 
-    cSel.addEventListener('change', () => {
-      userTouchedCountry = true;
-      applyCountry(cSel.value, false);
-    });
-
-    // Automatic Postal/ZIP -> City & State auto-fill (Amazon / PayPal UX!)
     const pInp = postalInputId ? document.getElementById(postalInputId) : null;
     if (pInp) {
       let zipTimer = null;
       pInp.addEventListener('input', () => {
         clearTimeout(zipTimer);
-        zipTimer = setTimeout(async () => {
-          const code = cSel.value || 'US';
-          const meta = COUNTRY_MAP[code];
-          const val = pInp.value.trim();
-          if (!meta || !meta.zipApi || val.length < 3) return;
-          const queryPostal = code === 'CA' || code === 'GB' ? val.split(/\s+/)[0] : val.replace(/\s+/g, '');
-          try {
-            const r = await fetch(`https://api.zippopotam.us/${code.toLowerCase()}/${encodeURIComponent(queryPostal)}`);
-            if (!r.ok) return;
-            const d = await r.json();
-            const place = d?.places?.[0];
-            if (place) {
-              const cityEl = cityInputId ? document.getElementById(cityInputId) : null;
-              const stEl = stateInputId ? document.getElementById(stateInputId) : null;
-              if (cityEl && place['place name']) cityEl.value = place['place name'];
-              if (stEl && (place['state abbreviation'] || place['state'])) {
-                stEl.value = place['state abbreviation'] || place['state'];
-              }
-            }
-          } catch (_) {}
-        }, 420);
+        if (pInp.value.trim().length < 3) { setPostalStatus(''); return; }
+        zipTimer = setTimeout(runPostalDetection, 340);
+      });
+      pInp.addEventListener('blur', () => {
+        clearTimeout(zipTimer);
+        if (pInp.value.trim().length >= 3) runPostalDetection();
       });
     }
 
-    // Apply immediately with US/cached geo, then refine when async IP lookup finishes
-    applyCountry(visitorGeo.code || 'US', true);
+    applyCountry(visitorGeo.code || 'US', 'auto');
     window.addEventListener('sira-geo-ready', () => {
-      if (!userTouchedCountry) applyCountry(visitorGeo.code || 'US', true);
+      if (!userTouchedCountry) applyCountry(visitorGeo.code || 'US', 'auto');
     });
   }
 
+  // ---------- CENTRALIZED DATABASE STATE (Hydrated Live from data/siraos-db.json) ----------
   const CATALOG = {
-    'siraos-pro': {
-      id: 'siraos-pro', cat: 'os', name: 'siraOS 10.0.0 LTS Pro Edition',
-      unit: 'one-time · 10.x LTS', priceUsd: 39, badge: 'Flagship OS',
-      desc: 'Commercial license, Pro workspace packs (PulseStudio, SiraWork, siraTrade, SiraChronos), priority setup & zero-downtime migration support.'
-    },
-    'siraos-enterprise-seat': {
-      id: 'siraos-enterprise-seat', cat: 'enterprise', name: 'siraOS Enterprise & Sovereign Seat',
-      unit: '/ seat / year', priceUsd: 99, badge: 'B2B / Gov',
-      desc: 'Managed Windows/macOS migration, SQOV-1024 post-quantum compliance, LUKS2 + TPM 2.0 fleet policy, and 24/7 SLA via NT Network Solutions.'
-    },
-    'siraos-enterprise-pilot': {
-      id: 'siraos-enterprise-pilot', cat: 'enterprise', name: 'Enterprise 90-Day Sovereign Pilot (Up to 100 Seats)',
-      unit: 'flat 90-day pilot', priceUsd: 15000, badge: 'Turnkey Pilot',
-      desc: 'Full office/bank/ministry deployment with migration, security attestation report, and executive ROI review.'
-    },
-    'siraos-oem-starter': {
-      id: 'siraos-oem-starter', cat: 'enterprise', name: 'Hardware OEM Factory Certification & Preload Pack',
-      unit: 'pilot SKU certification', priceUsd: 2500, badge: 'Hardware OEM',
-      desc: 'Custom UEFI Secure Boot MOK signing, unattended oem-autoinstall.yaml calibration, and x86_64/ARM64 driver certification for 1 hardware SKU.'
-    },
-    'sirabox-mini-pc': {
-      id: 'sirabox-mini-pc', cat: 'hardware', name: 'SiraBox Sovereign AI Mini-PC (16 GB / 512 GB NVMe)',
-      unit: 'ready to ship', priceUsd: 499, badge: 'Best Value Hardware',
-      desc: 'Ultra-quiet 15W Intel N100/N97 desktop pre-installed with siraOS 10.0.0 LTS Pro, offline llama.cpp AI & dual 4K HDMI.'
-    },
-    'sirabook-pro-14': {
-      id: 'sirabook-pro-14', cat: 'hardware', name: 'SiraBook Pro 14" Sovereign Laptop (16 GB / 512 GB)',
-      unit: 'ready to ship', priceUsd: 699, badge: 'Flagship Laptop',
-      desc: 'Enterprise metal-chassis laptop certified for siraOS 10.0.0 LTS with TPM 2.0 + LUKS2 sealing, Wi-Fi 6/7, Vulkan GPU & siraOS Pro.'
-    },
-    'sirastation-pro-32gb': {
-      id: 'sirastation-pro-32gb', cat: 'hardware', name: 'SiraStation Pro 32 GB / 1 TB AI Workstation',
-      unit: 'custom calibrated', priceUsd: 1199, badge: 'Pro AI & 4K',
-      desc: 'Ryzen 7 / Core Ultra workstation calibrated for 7B–14B offline LLMs, 4K 60fps PulseStudio mastering & Vulkan 1.4 gaming.'
-    },
-    'sira-ecosystem-bundle': {
-      id: 'sira-ecosystem-bundle', cat: 'apps', name: 'Sir A Complete Sovereign Ecosystem Bundle',
-      unit: 'all-access license', priceUsd: 129, badge: 'Best Bundle',
-      desc: 'siraOS Pro + PulseStudio Pro + SoundBooster 6ch DSP + SiraWork Enterprise + SQOV-1024 Quantum Vault + Sir A. GPS Lifetime.'
-    },
-    'pulsestudio-pro': {
-      id: 'pulsestudio-pro', cat: 'apps', name: 'PulseStudio 4K Video & Audio DAW Pro',
-      unit: 'one-time license', priceUsd: 29, badge: 'Creative Studio',
-      desc: 'Native C++20/GTK4 4K non-linear editor and multi-track studio DAW with hardware-accelerated export.'
-    },
-    'soundbooster-pro': {
-      id: 'soundbooster-pro', cat: 'apps', name: 'SoundBooster 6ch 32-Bit Float Studio DSP',
-      unit: 'one-time license', priceUsd: 19, badge: 'Audio Mastering',
-      desc: '6-channel parametric EQ, spatial imaging, and low-latency PipeWire acoustic mastering engine.'
-    },
-    'sqov-enterprise': {
-      id: 'sqov-enterprise', cat: 'apps', name: 'SQOV-1024 Post-Quantum OmniVault Pro',
-      unit: 'one-time license', priceUsd: 59, badge: 'Post-Quantum',
-      desc: 'NIST FIPS 203 ML-KEM-1024 + X25519 hybrid encryption, Shamir 3-of-5 recovery & SHA3-512 Merkle audit ledger.'
-    },
-    'sirawork-enterprise': {
-      id: 'sirawork-enterprise', cat: 'apps', name: 'SiraWork Office & SiraVaultDB Pro Suite',
-      unit: 'one-time license', priceUsd: 29, badge: 'Productivity',
-      desc: 'Complete local-first Office suite (Quill, Ledger, Stage, Canvas, Sira PDF) + encrypted SQLite WAL relational workspace.'
-    },
-    'trade-starter-monthly': {
-      id: 'trade-starter-monthly', cat: 'apps', name: 'siraTrade AI Stock Trade — Starter (Monthly)',
-      unit: '/ month', priceUsd: 49, badge: 'Quant Trading',
-      desc: '13-agent risk-gated quantitative research & live paper/broker workspace with deterministic risk guardrails.'
-    },
-    'gps-lifetime': {
-      id: 'gps-lifetime', cat: 'apps', name: 'Sir A. GPS Sovereign Navigation — Lifetime',
-      unit: 'one-time license', priceUsd: 79, badge: 'Mobile & GPS',
-      desc: 'Private live family map, offline vector routing, and Location Lab with zero ad tracking.'
-    }
+    'siraos-pro': { id: 'siraos-pro', cat: 'os', name: 'siraOS 10.0.0 LTS Pro Edition', unit: 'one-time · 10.x LTS', priceUsd: 39, badge: 'Flagship OS', logo: 'media/apps/sira-os-logo.svg', desc: 'Commercial license, Pro workspace packs & priority bare-metal setup.' },
+    'siraos-enterprise-seat': { id: 'siraos-enterprise-seat', cat: 'enterprise', name: 'Enterprise & Sovereign Seat', unit: '/ seat / year', priceUsd: 99, badge: 'B2B / Gov', logo: 'media/apps/sechvault-logo.svg', desc: 'Managed migration, SQOV-1024 compliance, LUKS2 + TPM 2.0 & 24/7 SLA.' },
+    'siraos-enterprise-pilot': { id: 'siraos-enterprise-pilot', cat: 'enterprise', name: 'Enterprise 90-Day Sovereign Pilot (Up to 100 Seats)', unit: 'flat 90-day pilot', priceUsd: 15000, badge: 'Turnkey Pilot', logo: 'media/apps/sechvault-logo.svg', desc: 'Full enterprise/bank/ministry migration & security attestation.' },
+    'siraos-oem-starter': { id: 'siraos-oem-starter', cat: 'enterprise', name: 'OEM Factory Certification Pack', unit: 'per SKU pack', priceUsd: 2500, badge: 'Hardware OEM', logo: 'media/apps/sira-core.svg', desc: 'Unattended oem-autoinstall.yaml calibration & MOK signing.' },
+    'sirabox-mini-pc': { id: 'sirabox-mini-pc', cat: 'hardware', name: 'SiraBox Sovereign Mini-PC', unit: 'includes siraOS Pro', priceUsd: 499, badge: 'Compact Desktop', logo: 'media/apps/sira-os-logo.svg', desc: 'Ultra-quiet 15W desktop pre-installed with siraOS Pro & offline AI.' },
+    'sirabook-pro-14': { id: 'sirabook-pro-14', cat: 'hardware', name: 'SiraBook Pro 14-Inch Sovereign Laptop', unit: 'ready to ship', priceUsd: 699, badge: 'Flagship Laptop', logo: 'media/apps/sira-os-logo.svg', desc: 'Certified metal-chassis laptop with TPM 2.0 + LUKS2 & siraOS Pro.' },
+    'sirastation-pro-32gb': { id: 'sirastation-pro-32gb', cat: 'hardware', name: 'SiraStation Pro 32 GB Workstation', unit: 'custom calibrated', priceUsd: 1199, badge: 'Pro Local LLM', logo: 'media/apps/living-intelligence.svg', desc: 'Workstation calibrated for 7B-14B offline LLMs & 4K PulseStudio.' },
+    'sira-ecosystem-bundle': { id: 'sira-ecosystem-bundle', cat: 'apps', name: 'Complete Sovereign Ecosystem Bundle', unit: 'one-time bundle', priceUsd: 129, badge: 'All-Access', logo: 'media/apps/sira-studio-logo.svg', desc: 'siraOS Pro + PulseStudio + SoundBooster + SiraWork + SQOV-1024 + GPS.' },
+    'pulsestudio-pro': { id: 'pulsestudio-pro', cat: 'apps', name: 'PulseStudio 4K Pro', unit: 'one-time license', priceUsd: 29, badge: 'Creative DAW & 4K', logo: 'media/apps/pulse-studio.svg', desc: 'Native C++20/GTK4 4K video editor and multi-track acoustic workstation.' },
+    'soundbooster-pro': { id: 'soundbooster-pro', cat: 'apps', name: 'SoundBooster 6ch Studio DSP Pro', unit: 'one-time license', priceUsd: 19, badge: 'Audio DSP', logo: 'media/apps/soundbooster.svg', desc: '6-channel 32-bit float parametric EQ & spatial audio mastering engine.' },
+    'sqov-enterprise': { id: 'sqov-enterprise', cat: 'apps', name: 'SQOV-1024 Quantum Vault Pro', unit: 'one-time license', priceUsd: 59, badge: 'Post-Quantum', logo: 'media/apps/sira-vault-logo.svg', desc: 'NIST ML-KEM-1024 hybrid vault, Shamir 3-of-5 recovery & Merkle ledger.' },
+    'sirawork-enterprise': { id: 'sirawork-enterprise', cat: 'apps', name: 'SiraWork Office & SiraVaultDB Pro', unit: 'one-time license', priceUsd: 29, badge: 'Office & DB', logo: 'media/apps/sira-office.svg', desc: 'Local-first Office suite (Quill, Ledger, Stage, Canvas, PDF) & SQLite WAL.' },
+    'trade-starter-monthly': { id: 'trade-starter-monthly', cat: 'apps', name: 'siraTrade AI Stock Trade — Starter', unit: '/ month', priceUsd: 49, badge: 'Quant Trading', logo: 'media/apps/sira-trade-logo.svg', desc: '13-agent risk-gated quantitative research & live simulator.' },
+    'gps-lifetime': { id: 'gps-lifetime', cat: 'apps', name: 'Sir A. GPS Sovereign Navigation', unit: 'one-time lifetime', priceUsd: 79, badge: 'Mobile & GPS', logo: 'media/apps/sira-gps-logo.svg', desc: 'Private family/fleet map, offline routing & SiraOrbit off-grid mesh.' }
   };
+
+  let siraDb = null;
+  let siraDbPromise = null;
+
+  async function loadDatabase() {
+    if (siraDb) return siraDb;
+    if (siraDbPromise) return siraDbPromise;
+    siraDbPromise = (async () => {
+      try {
+        const res = await fetch(`${getSiteRoot()}data/siraos-db.json`, { cache: 'no-cache' });
+        if (res.ok) {
+          siraDb = await res.json();
+          if (Array.isArray(siraDb.catalog)) {
+            siraDb.catalog.forEach(item => {
+              if (item && item.id && item.priceUsd > 0) CATALOG[item.id] = item;
+            });
+          }
+          hydrateDynamicDbMounts(siraDb);
+          window.dispatchEvent(new CustomEvent('sira-db-ready', { detail: siraDb }));
+          syncLiveGitHubRelease(siraDb);
+          return siraDb;
+        }
+      } catch (_) {}
+      return null;
+    })();
+    return siraDbPromise;
+  }
+
+  async function syncLiveGitHubRelease(db) {
+    const api = db?.release?.githubLatestApi;
+    if (!api) return;
+    try {
+      const cached = JSON.parse(sessionStorage.getItem('siraos_gh_rel_v1') || 'null');
+      let rel = cached;
+      if (!rel || Date.now() - (rel._ts || 0) > 600_000) {
+        const r = await fetch(api, { headers: { Accept: 'application/vnd.github+json' } });
+        if (r.ok) {
+          const data = await r.json();
+          const isoAsset = (data.assets || []).find(a => /\.iso$/i.test(a.name || ''));
+          rel = {
+            tag: data.tag_name || db.release.tag,
+            isoUrl: isoAsset?.browser_download_url || db.release.isoUrl,
+            isoSizeMb: isoAsset?.size ? Number((isoAsset.size / (1024 * 1024)).toFixed(1)) : db.release.isoSizeMb,
+            downloads: (data.assets || []).reduce((s, a) => s + Number(a.download_count || 0), 0),
+            _ts: Date.now()
+          };
+          sessionStorage.setItem('siraos_gh_rel_v1', JSON.stringify(rel));
+        }
+      }
+      if (rel) {
+        document.querySelectorAll('[data-db-iso-link]').forEach(a => { a.href = rel.isoUrl; });
+        document.querySelectorAll('[data-db-iso-size]').forEach(el => { el.textContent = `${rel.isoSizeMb} MB`; });
+      }
+    } catch (_) {}
+  }
+
+  function hydrateDynamicDbMounts(db) {
+    const root = getSiteRoot();
+    // 1. Architecture Bento Grid (Homepage)
+    const bentoMount = document.getElementById('siraBentoMount');
+    if (bentoMount && Array.isArray(db.architectureBento)) {
+      bentoMount.innerHTML = db.architectureBento.map((b, idx) => `
+        <article class="bento-card${b.span === 'wide' ? ' bento-wide' : ''}" data-specular data-reveal="up" data-delay="${(idx % 3) + 1}">
+          <div class="bento-top">
+            <div class="app-squircle"><img src="${root}${b.logo}" alt="${b.title} Logo" width="38" height="38" loading="lazy"></div>
+            <span class="bento-metric">${b.metric}</span>
+          </div>
+          <div class="bento-kicker">${b.kicker}</div>
+          <h3>${b.title}</h3>
+          <p>${b.summary}</p>
+          <ul class="bento-checks">${(b.highlights || []).map(h => `<li>${h}</li>`).join('')}</ul>
+        </article>`).join('');
+      bindSpecularCards(bentoMount);
+      observeReveals(bentoMount);
+    }
+
+    // 2. Flagship Inbuilt Apps Showcase (Homepage)
+    const appsMount = document.getElementById('siraAppsMount');
+    if (appsMount && Array.isArray(db.inbuiltApps)) {
+      renderInbuiltApps('all');
+    }
+
+    // 3. Dynamic Store Catalog Mounts (/pricing/)
+    const osMount = document.getElementById('storeOsGrid');
+    const hwMount = document.getElementById('storeHwGrid');
+    const swMount = document.getElementById('storeSwGrid');
+    if ((osMount || hwMount || swMount) && Array.isArray(db.catalog)) {
+      const renderStoreCard = (item) => {
+        const badgeCls = item.badgeClass ? `p-badge ${item.badgeClass}` : 'p-badge';
+        const priceHtml = item.priceUsd === 0
+          ? `<span class="p-price" data-price-usd="0">Free</span>`
+          : `<span class="p-price" data-price-usd="${item.priceUsd}">${formatMoney(item.priceUsd)}</span>`;
+        let actionsHtml = '';
+        if (item.downloadUrl) {
+          actionsHtml = `<a class="btn btn-outline btn-block" href="${item.downloadUrl}">⬇ Download ISO Direct</a>`;
+        } else if (item.partnerUrl) {
+          actionsHtml = `<div class="p-actions"><button class="btn btn-navy" onclick="SiraCommerce.buyNow('${item.id}')">Order Pack</button><a class="btn btn-outline" href="${item.partnerUrl}">OEM Form</a></div>`;
+        } else if (item.secondarySku) {
+          actionsHtml = `<div class="p-actions"><button class="btn btn-primary" onclick="SiraCommerce.buyNow('${item.id}')">Order Online</button><button class="btn btn-outline" onclick="SiraCommerce.addToCart('${item.secondarySku}')">${item.secondaryLabel || '+ Pilot'}</button></div>`;
+        } else {
+          actionsHtml = `<div class="p-actions"><button class="btn btn-primary" onclick="SiraCommerce.buyNow('${item.id}')">Buy Online</button><button class="btn btn-outline" onclick="SiraCommerce.addToCart('${item.id}')">+ Cart</button></div>`;
+        }
+        return `
+          <article class="p-card${item.featured ? ' featured' : ''}" data-specular data-reveal="up">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+              <span class="${badgeCls}" style="margin:0;">${item.badge}</span>
+              ${item.logo ? `<div class="app-squircle sm"><img src="${root}${item.logo}" alt="${item.name}" width="26" height="26" loading="lazy"></div>` : ''}
+            </div>
+            <h3>${item.name}</h3>
+            ${item.specs ? `<div class="p-specs">${item.specs}</div>` : `<p class="p-desc">${item.desc}</p>`}
+            <div class="p-price-row">${priceHtml}<span class="p-unit">${item.unit}</span></div>
+            ${Array.isArray(item.features) ? `<ul class="p-list">${item.features.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
+            ${actionsHtml}
+          </article>`;
+      };
+      if (osMount) {
+        osMount.innerHTML = db.catalog.filter(i => i.cat === 'os' && !i.hiddenInGrid).map(renderStoreCard).join('');
+        bindSpecularCards(osMount); observeReveals(osMount);
+      }
+      if (hwMount) {
+        hwMount.innerHTML = db.catalog.filter(i => i.cat === 'hardware' && !i.hiddenInGrid).map(renderStoreCard).join('');
+        bindSpecularCards(hwMount); observeReveals(hwMount);
+      }
+      if (swMount) {
+        swMount.innerHTML = db.catalog.filter(i => i.cat === 'apps' && !i.hiddenInGrid).map(renderStoreCard).join('');
+        bindSpecularCards(swMount); observeReveals(swMount);
+      }
+      refreshAllPrices();
+    }
+  }
+
+  function renderInbuiltApps(category = 'all') {
+    const mount = document.getElementById('siraAppsMount');
+    if (!mount || !siraDb || !Array.isArray(siraDb.inbuiltApps)) return;
+    const root = getSiteRoot();
+    const list = category === 'all'
+      ? siraDb.inbuiltApps
+      : siraDb.inbuiltApps.filter(a => a.category === category);
+
+    mount.innerHTML = list.map((app) => `
+      <article class="app-showcase-card" data-specular>
+        <div class="app-card-head">
+          <div class="app-squircle"><img src="${root}${app.logo}" alt="${app.name} Official Logo" width="40" height="40" loading="lazy"></div>
+          <span class="app-metric-chip">${app.metric}</span>
+        </div>
+        <h3>${app.name}</h3>
+        <div class="app-tagline">${app.tagline}</div>
+        <p>${app.desc}</p>
+        <div class="app-card-foot">
+          <span class="app-status-tag">${app.status}</span>
+          ${app.sku
+            ? `<button type="button" class="app-action-link" onclick="SiraCommerce.buyNow('${app.sku}')">Order Pro →</button>`
+            : `<a class="app-action-link" href="${root}siraos/">Included in ISO →</a>`}
+        </div>
+      </article>`).join('');
+    bindSpecularCards(mount);
+  }
 
   const CURRENCIES = {
-    USD: { sym: '$', rate: 1, code: 'USD' },
-    EUR: { sym: '€', rate: 0.92, code: 'EUR' },
-    GBP: { sym: '£', rate: 0.79, code: 'GBP' },
-    CAD: { sym: 'CA$', rate: 1.38, code: 'CAD' },
-    AED: { sym: 'AED ', rate: 3.67, code: 'AED' },
-    NGN: { sym: '₦', rate: 1580, code: 'NGN' }
+    USD: { symbol: '$', rate: 1, decimals: 2 },
+    EUR: { symbol: '€', rate: 0.93, decimals: 0 },
+    GBP: { symbol: '£', rate: 0.79, decimals: 0 },
+    CAD: { symbol: 'CA$', rate: 1.40, decimals: 0 },
+    AED: { symbol: 'AED ', rate: 3.67, decimals: 0 },
+    NGN: { symbol: '₦', rate: 1580, decimals: 0 }
   };
 
-  let currency = localStorage.getItem('siraos_currency') || 'USD';
-  if (!CURRENCIES[currency]) currency = 'USD';
+  let currency = 'USD';
+  try {
+    const savedC = localStorage.getItem('siraos_currency');
+    if (savedC && CURRENCIES[savedC]) currency = savedC;
+  } catch (_) {}
 
   let cart = [];
   try {
     const saved = JSON.parse(localStorage.getItem('siraos_cart_v1') || '[]');
-    if (Array.isArray(saved)) cart = saved.filter(i => CATALOG[i.id] && i.qty > 0);
+    if (Array.isArray(saved)) cart = saved.filter(i => i && CATALOG[i.id] && i.qty > 0);
   } catch (_) {}
 
   function saveCart() { try { localStorage.setItem('siraos_cart_v1', JSON.stringify(cart)); } catch (_) {} }
-  function formatMoney(usdAmount, currCode = currency) {
-    const c = CURRENCIES[currCode] || CURRENCIES.USD;
-    const val = Number(usdAmount) * c.rate;
-    const isWhole = Math.abs(val - Math.round(val)) < 0.005 || c.rate > 100;
-    return c.sym + (isWhole ? Math.round(val).toLocaleString('en-US') : val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  function formatMoney(usd, code = currency) {
+    const c = CURRENCIES[code] || CURRENCIES.USD;
+    const val = usd * c.rate;
+    if (code === 'USD') return '$' + Number(val).toLocaleString('en-US', { minimumFractionDigits: usd % 1 ? 2 : 0, maximumFractionDigits: 2 });
+    return c.symbol + Math.round(val).toLocaleString('en-US');
   }
-  function formatUsdExact(usdAmount) {
-    return '$' + Number(usdAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  }
+  function formatUsdExact(usd) { return '$' + Number(usd).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function cartSubtotalUsd() { return cart.reduce((s, i) => s + (CATALOG[i.id]?.priceUsd || 0) * i.qty, 0); }
+
   function showToast(msg) {
     let t = document.getElementById('siraToast');
     if (!t) { t = document.createElement('div'); t.id = 'siraToast'; t.className = 'toast'; document.body.appendChild(t); }
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(window.__siraToastTimer);
-    window.__siraToastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2600);
   }
 
-  function cartCount() { return cart.reduce((s, i) => s + i.qty, 0); }
-  function cartSubtotalUsd() { return cart.reduce((s, i) => s + (CATALOG[i.id]?.priceUsd || 0) * i.qty, 0); }
-  function updateCartBadges() { const cnt = cartCount(); document.querySelectorAll('[data-cart-count]').forEach(el => { el.textContent = String(cnt); }); }
+  function updateCartBadges() {
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    document.querySelectorAll('[data-cart-count]').forEach(el => { el.textContent = String(count); });
+  }
 
   function refreshAllPrices() {
     document.querySelectorAll('[data-price-usd]').forEach(el => {
@@ -413,7 +659,7 @@
       <div class="drawer-backdrop" id="siraDrawerBackdrop"></div>
       <aside class="drawer" id="siraCartDrawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
         <div class="drawer-head">
-          <div><h3>Your Order Cart</h3><div style="font-size:0.78rem; color:var(--muted);">Live PayPal · Credit/Debit Cards · Square · Crypto</div></div>
+          <div><h3>Your Order Cart</h3><div style="font-size:0.78rem; color:var(--muted);">Live PayPal · Square Card · Apple/Google Pay · Crypto</div></div>
           <button class="icon-close" id="siraDrawerClose" aria-label="Close cart">×</button>
         </div>
         <div class="drawer-body" id="siraDrawerBody"></div>
@@ -503,30 +749,31 @@
 
     if (btn) { btn.disabled = false; btn.textContent = orig; }
     formEl.style.display = 'none';
-    resultEl.style.display = 'block';
-    resultEl.innerHTML = `
-      <div class="confirm-card">
-        <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">✓ Application Received &amp; Logged</div>
-        <h3 style="margin:0 0 8px; color:#064e3b;">Thank you, ${String(data.fullName || '').replace(/</g, '&lt;')} — Reference <code style="background:#fff; padding:2px 8px; border-radius:6px;">${appRef}</code></h3>
-        <p style="margin:0 0 14px; font-size:0.94rem;">Your <strong>${String(data.trackLabel || track).replace(/</g, '&lt;')}</strong> dossier (${cMeta.name}) has been submitted to Sir A Studios &amp; NT Network Solutions. You now have immediate access to the Investor Data Room.</p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a class="btn btn-primary btn-sm" href="${getSiteRoot()}deck/">Open 12-Slide Investor Deck →</a>
-          <a class="btn btn-outline btn-sm" href="https://github.com/discointrade/siraOS/releases/tag/v10.0-lts" target="_blank" rel="noopener">Download Signed ISO &amp; SBOM</a>
-          <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print Confirmation</button>
-          <a class="btn btn-soft btn-sm" href="${getSiteRoot()}">← Return to siraOS Home</a>
-        </div>
-      </div>`;
-    showToast(`Application ${appRef} submitted!`);
+    if (resultEl) {
+      resultEl.style.display = 'block';
+      resultEl.innerHTML = `
+        <div class="confirm-card">
+          <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:var(--emerald); margin-bottom:6px;">✓ Application Registered · Reference ${appRef}</div>
+          <h3 style="margin-bottom:8px;">Thank you, ${String(data.fullName || 'Partner').replace(/</g, '&lt;')}!</h3>
+          <p style="margin:0 0 14px; font-size:0.93rem;">
+            Your <strong>${String(data.trackLabel || track).replace(/</g, '&lt;')}</strong> application (${cMeta.flag} ${cMeta.name}) has been submitted directly to <strong>Nosakhare Alex Usiomoifo (Sir A)</strong> and the Sir A Studios Executive Desk. Expect a response within 24–48 hours.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn btn-emerald btn-sm" href="${getSiteRoot()}deck/">Open 12-Slide Investor Deck →</a>
+            <a class="btn btn-outline btn-sm" href="${getSiteRoot()}">← Return to siraOS Home</a>
+          </div>
+        </div>`;
+    }
   }
 
   function animateCounter(el) {
     if (el.dataset.counted) return;
     el.dataset.counted = '1';
-    const target = parseFloat(el.getAttribute('data-count-to') || '0');
-    const prefix = el.getAttribute('data-prefix') || '';
-    const suffix = el.getAttribute('data-suffix') || '';
-    const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
-    const dur = 900;
+    const target = Number(el.dataset.countTo);
+    const decimals = Number(el.dataset.decimals || 0);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const dur = 820;
     const start = performance.now();
     function tick(now) {
       const p = Math.min(1, (now - start) / dur);
@@ -538,12 +785,47 @@
     requestAnimationFrame(tick);
   }
 
+  function bindSpecularCards(scope = document) {
+    scope.querySelectorAll('[data-specular]').forEach(card => {
+      if (card.dataset.specBound) return;
+      card.dataset.specBound = '1';
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+        card.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+      }, { passive: true });
+    });
+  }
+
+  let sharedRevealIo = null;
+  function observeReveals(scope = document) {
+    const els = scope.querySelectorAll('.reveal:not(.in), [data-reveal]:not(.in)');
+    if (!els.length) return;
+    if ('IntersectionObserver' in window) {
+      if (!sharedRevealIo) {
+        sharedRevealIo = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              en.target.classList.add('in');
+              en.target.querySelectorAll('[data-count-to]').forEach(animateCounter);
+              if (en.target.hasAttribute('data-count-to')) animateCounter(en.target);
+              sharedRevealIo.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.05 });
+      }
+      els.forEach(el => sharedRevealIo.observe(el));
+    } else {
+      els.forEach(el => el.classList.add('in'));
+    }
+  }
+
   function initSite() {
     updateCartBadges();
     refreshAllPrices();
     detectVisitorGeo();
+    loadDatabase();
 
-    // Scroll progress bar using GPU scaleX (zero layout reflow!)
     if (!document.getElementById('siraScrollProgress')) {
       const bar = document.createElement('div');
       bar.id = 'siraScrollProgress';
@@ -584,32 +866,41 @@
     const nav = document.getElementById('mainNav');
     if (toggle && nav) toggle.addEventListener('click', () => nav.classList.toggle('open'));
 
-    const revealEls = document.querySelectorAll('.reveal, [data-reveal]');
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(en => {
-          if (en.isIntersecting) {
-            en.target.classList.add('in');
-            en.target.querySelectorAll('[data-count-to]').forEach(animateCounter);
-            if (en.target.hasAttribute('data-count-to')) animateCounter(en.target);
-            io.unobserve(en.target);
-          }
-        });
-      }, { threshold: 0.06 });
-      revealEls.forEach(el => io.observe(el));
-    } else {
-      revealEls.forEach(el => el.classList.add('in'));
-    }
+    bindSpecularCards(document);
+    observeReveals(document);
   }
 
   window.SiraCommerce = {
-    WORKER_ORIGIN, PAYPAL_LIVE_CLIENT_ID, CATALOG, COUNTRIES, COUNTRY_MAP,
-    getVisitorGeo: () => ({ ...visitorGeo }),
-    detectVisitorGeo, bindCountryAutomation,
-    getCart: () => cart.slice(), getCurrency: () => currency,
-    cartSubtotalUsd, addToCart, buyNow, goToCheckout, changeQty, clearCart,
-    openCheckout: openMiniCart, closeCheckout: closeMiniCart,
-    submitPartnershipApplication, formatMoney, formatUsdExact, showToast
+    CATALOG,
+    COUNTRIES,
+    COUNTRY_MAP,
+    PAYPAL_LIVE_CLIENT_ID,
+    SQUARE_LIVE_APP_ID,
+    SQUARE_LIVE_LOC_ID,
+    WORKER_ORIGIN,
+    API_BASE,
+    getSiteRoot,
+    loadDatabase,
+    getDatabase: () => siraDb,
+    renderInbuiltApps,
+    addToCart,
+    buyNow,
+    goToCheckout,
+    changeQty,
+    clearCart,
+    openCheckout: openMiniCart,
+    closeCheckout: closeMiniCart,
+    submitPartnershipApplication,
+    bindCountryAutomation,
+    smartResolvePostal,
+    detectVisitorGeo,
+    getVisitorGeo: () => visitorGeo,
+    formatMoney,
+    formatUsdExact,
+    cartSubtotalUsd,
+    getCart: () => cart,
+    getCurrency: () => currency,
+    showToast
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSite);
