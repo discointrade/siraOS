@@ -486,7 +486,7 @@ function renderProducts() {
   grid.innerHTML = items.map((p) => `
     <article class="product-card" data-specular>
       <div class="prod-img-wrap" style="cursor:pointer;" onclick="openQuickView('${p.id}')">
-        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <img src="${p.img}" alt="${p.name}" decoding="async">
         <span class="prod-badge ${p.badgeClass}">${p.badge}</span>
         <span class="prod-brand-pill">${p.brand}</span>
       </div>
@@ -727,19 +727,39 @@ function initScrollEffects() {
   const progress = document.getElementById('scrollProgress');
   const expandEl = document.getElementById('expandStage');
   const storySteps = Array.from(document.querySelectorAll('#storySteps .story-step'));
-  const navLinks = Array.from(document.querySelectorAll('#mainNav a'));
-  const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const navLinks = Array.from(document.querySelectorAll('#mainNav > a[href^="#"]'));
+  const sections = navLinks.map((a) => {
+    const href = a.getAttribute('href');
+    if (!href || !href.startsWith('#') || href.length < 2) return null;
+    try { return document.querySelector(href); } catch { return null; }
+  }).filter(Boolean);
 
-  // One-Shot Scroll Reveal Observer
-  const revObs = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) {
-        en.target.classList.add('in');
-        revObs.unobserve(en.target);
-      }
+  // Progressive Scroll Reveal Observer (NEVER hides content permanently!)
+  const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+  const revealVisibleNow = () => {
+    const vh = window.innerHeight || 900;
+    revealEls.forEach((el) => {
+      if (el.classList.contains('in')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 1.08) el.classList.add('in');
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-  document.querySelectorAll('[data-reveal]').forEach((el) => revObs.observe(el));
+  };
+
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal-ready');
+    const revObs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          revObs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.02, rootMargin: '80px 0px 80px 0px' });
+    revealEls.forEach((el) => revObs.observe(el));
+    revealVisibleNow();
+  } else {
+    revealEls.forEach((el) => el.classList.add('in'));
+  }
 
   // Animated Count-Up KPI Numbers
   const countObs = new IntersectionObserver((entries) => {
@@ -771,8 +791,9 @@ function initScrollEffects() {
     const sy = window.scrollY || 0;
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
 
-    // 1. Scroll progress bar
+    // 1. Scroll progress bar + reveal sweep safety
     if (progress) progress.style.transform = `scaleX(${Math.min(1, sy / maxScroll)})`;
+    revealVisibleNow();
 
     // 2. Transparent-to-frosted floating liquid glass header
     if (header) header.classList.toggle('scrolled', sy > 60);
