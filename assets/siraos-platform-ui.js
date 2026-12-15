@@ -315,21 +315,23 @@
         </div>
       </div>`;
 
-    let authSession = null;
-    try {
-      authSession = JSON.parse(localStorage.getItem('siraos_auth_session_v1') || 'null');
-    } catch (_) {}
+    const renderAcctPill = () => {
+      let authSession = null;
+      try { authSession = JSON.parse(localStorage.getItem('siraos_auth_session_v1') || 'null'); } catch (_) {}
+      if (authSession && authSession.email) {
+        const initials = (authSession.name || authSession.email).trim().split(/[\s@._-]+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'U';
+        acctBtn.title = 'Open Your Sir A Account';
+        acctBtn.innerHTML = `<span class="account-nav-av notranslate">${initials}</span><span>Account</span>`;
+      } else {
+        acctBtn.title = 'Sign In to Your Sir A Account';
+        acctBtn.innerHTML = `<span class="account-nav-av notranslate"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 5-5.5 8-5.5s6.4 1.7 8 5.5"/></svg></span><span>Sign In</span>`;
+      }
+    };
     const acctBtn = document.createElement('a');
     acctBtn.className = 'account-nav-pill';
     acctBtn.href = `${root}account/`;
-    if (authSession && authSession.email) {
-      const initials = (authSession.name || authSession.email).trim().split(/[\s@._-]+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'U';
-      acctBtn.title = 'Open Your Sir A Account';
-      acctBtn.innerHTML = `<span class="account-nav-av notranslate">${initials}</span><span>Account</span>`;
-    } else {
-      acctBtn.title = 'Sign In to Your Sir A Account';
-      acctBtn.innerHTML = `<span class="account-nav-av notranslate"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 5-5.5 8-5.5s6.4 1.7 8 5.5"/></svg></span><span>Sign In</span>`;
-    }
+    renderAcctPill();
+    window.addEventListener('sira:authchange', renderAcctPill);
 
     actions.prepend(acctBtn);
     actions.prepend(picker);
