@@ -1395,8 +1395,9 @@
             <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
               ${navItems.map((n) => `<a href="${n.href}" class="${activePage === n.id ? 'active' : ''}">${n.label}</a>`).join('')}
               <div class="mobile-nav-extras">
-                <a href="book.html" class="btn btn-primary btn-sm btn-block">📅 Book Checkup / Equipment Demo</a>
-                <a href="orders.html" class="btn btn-navy btn-sm btn-block">📦 Track My Orders &amp; Saved Quotes</a>
+                <a href="vision-ai/download.html" class="btn btn-primary btn-sm btn-block">📱 Vision AI Mobile App (Android &amp; iOS)</a>
+                <a href="book.html" class="btn btn-navy btn-sm btn-block">📅 Book Checkup / Equipment Demo</a>
+                <a href="orders.html" class="btn btn-outline btn-sm btn-block">📦 Track My Orders &amp; Saved Quotes</a>
                 <a href="checkout.html" class="btn btn-outline btn-sm btn-block">💳 Go to Secure Checkout</a>
                 <a href="admin.html" class="btn btn-outline btn-sm btn-block">⚙ Staff &amp; Admin CMS Portal</a>
                 <a href="tel:+234${s.primaryPhone.replace(/\D/g, '').replace(/^0/, '')}" class="btn btn-outline btn-sm btn-block">☎ Call ${s.primaryPhone}</a>
@@ -1437,8 +1438,8 @@
                 <p>Book a clinical glaucoma eye checkup, schedule a Keeler showroom demonstration, track a live shipment, or generate a stamped hospital Pro-Forma LPO in seconds.</p>
               </div>
               <div class="footer-cta-actions">
-                <a href="book.html" class="btn btn-white-glow btn-flash">📅 Book Calendar Visit →</a>
-                <a href="orders.html" class="btn btn-glass-light">📦 Track Orders</a>
+                <a href="vision-ai/download.html" class="btn btn-white-glow btn-flash">📱 Get Vision AI App (Android / iOS) →</a>
+                <a href="book.html" class="btn btn-glass-light">📅 Book Calendar Visit</a>
                 <a href="https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent(`Hello ${s.companyName}, I would like assistance from your Victoria Island HQ desk.`)}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.whatsapp} WhatsApp HQ</a>
               </div>
             </div>
@@ -1488,6 +1489,8 @@
                   <li><a href="about.html">Heritage Since ${s.estYear} &amp; Repairs</a></li>
                   <li><a href="branches.html">Multi-State Hubs &amp; Delivery</a></li>
                   <li><a href="outreach.html">Clinical Team &amp; CSR Outreach</a></li>
+                  <li><a href="vision-ai/download.html">Vision AI Mobile App (Android &amp; iOS)</a></li>
+                  <li><a href="vision-ai/index.html?tab=saas">Partner Optician &amp; Clinic SaaS</a></li>
                   <li><a href="book.html">Calendar Eye Checkup Booking</a></li>
                   <li><a href="contact.html">Direct Contact &amp; FAQs</a></li>
                 </ul>

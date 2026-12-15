@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Unique Eye Vision AI — AI Vision Intelligence Platform</title>
+  <meta name="description" content="World-first AI Vision Digital Twin, Smart Eye Scan, 3D Digital Eye Model, Digital Eye Lab, Emergency Triage, Telemedicine & Multi-Clinic Optician SaaS by Unique Eye Centre Limited." />
+  <meta name="theme-color" content="#040b1d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Vision AI" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="stylesheet" href="./vision-app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Drawer Backdrop -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <!-- Adaptive Left Clinical Rail (Desktop Fixed / Mobile Slide Drawer) -->
+    <aside class="side-rail" id="sideRail" aria-label="Primary Platform Navigation">
+      <div class="side-brand" id="sideBrandTrigger">
+        <img src="./icon-192.png" alt="Unique Eye Vision AI Icon" class="side-brand-icon" />
+        <div class="side-brand-meta">
+          <div class="side-brand-title" id="sideTenantName">Unique Eye Centre</div>
+          <div class="side-brand-sub" id="sideTenantSub">AI Vision Intelligence</div>
+        </div>
+      </div>
+
+      <div class="side-group-label">Patient Vision Ecosystem</div>
+      <button class="nav-item" data-nav="twin"><span class="nav-icon">🧬</span><span>AI Vision Digital Twin™</span><span class="nav-badge cyan">3D</span></button>
+      <button class="nav-item" data-nav="scan"><span class="nav-icon">📷</span><span>AI Smart Eye Scan</span><span class="nav-badge">18 AI</span></button>
+      <button class="nav-item" data-nav="lab"><span class="nav-icon">🧪</span><span>Digital Eye Lab</span></button>
+      <button class="nav-item" data-nav="triage"><span class="nav-icon">🚨</span><span>AI Emergency Triage</span></button>
+      <button class="nav-item" data-nav="monitor"><span class="nav-icon">⏱️</span><span>Vision Monitor & Screen</span></button>
+      <button class="nav-item" data-nav="rx"><span class="nav-icon">💊</span><span>Smart Rx & Surgery</span></button>
+      <button class="nav-item" data-nav="family"><span class="nav-icon">👨‍👩‍👧</span><span>Family, Child & Elderly</span></button>
+      <button class="nav-item" data-nav="virtual"><span class="nav-icon">🤖</span><span>24/7 Virtual Clinic & KB</span></button>
+
+      <div class="side-group-label">Clinician & Enterprise</div>
+      <button class="nav-item" data-nav="doctor"><span class="nav-icon">🩺</span><span>Doctor & Telemedicine</span></button>
+      <button class="nav-item" data-nav="clinic"><span class="nav-icon">🏛️</span><span>Clinic Command Center</span><span class="nav-badge emerald">Pro</span></button>
+
+      <div class="side-group-label">Multi-Clinic SaaS</div>
+      <button class="nav-item" data-nav="saas"><span class="nav-icon">🏥</span><span>Partner Optician SaaS</span><span class="nav-badge cyan">Sub</span></button>
+
+      <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">
+        <a class="btn btn-sm btn-cyan btn-block" href="./download.html">📲 Android APK & iOS App</a>
+        <a class="btn btn-sm btn-block" href="../index.html">← Unique Eye Website</a>
+      </div>
+    </aside>
+
+    <!-- Main App Workspace -->
+    <div class="app-main">
+      <!-- Top Translucent Navigation Header -->
+      <header class="top-bar">
+        <div class="top-left">
+          <button class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open menu">☰</button>
+          <button class="tenant-pill" id="btnTenantQuickSwitch" title="Switch or subscribe eye clinic">
+            <span class="tenant-dot"></span>
+            <span class="tenant-pill-name" id="topTenantName">Unique Eye Centre</span>
+            <span class="tenant-tier-tag" id="topTenantCode">UEC-1987</span>
+          </button>
+        </div>
+
+        <div class="top-right">
+          <select id="langSelect" class="icon-chip" aria-label="Language" style="padding:0 8px;width:auto;">
+            <option value="EN">EN</option>
+            <option value="FR">FR</option>
+            <option value="ES">ES</option>
+            <option value="AR">AR</option>
+            <option value="YO">YO</option>
+            <option value="IG">IG</option>
+            <option value="HA">HA</option>
+          </select>
+          <button class="icon-chip" id="btnA11yToggle" title="Elderly Low-Vision Large Accessibility Mode">Aa+</button>
+          <button class="icon-chip" id="btnVoiceToggle" title="Voice Read-Aloud Navigation">🔊</button>
+          <button class="icon-chip" id="btnThemeToggle" title="Toggle Dark / Light Mode">☀️</button>
+          <button class="icon-chip" id="btnLockApp" title="Zero-Trust PIN / Biometric Vault Lock">🔒</button>
+        </div>
+      </header>
+
+      <!-- Role Mode Quick Switcher Strip -->
+      <div class="role-strip" role="tablist" aria-label="Platform Role Mode">
+        <button class="role-chip" data-role="patient">👤 Patient App</button>
+        <button class="role-chip" data-role="doctor">🩺 Doctor & Telemed</button>
+        <button class="role-chip" data-role="clinic">🏛️ Clinic Command</button>
+        <button class="role-chip" data-role="saas">🏥 Optician / Clinic SaaS</button>
+      </div>
+
+      <!-- Dynamic App Viewport -->
+      <main class="view-stage" id="viewStage" aria-live="polite"></main>
+    </div>
+
+    <!-- Native Mobile Bottom Dock -->
+    <nav class="bottom-dock" aria-label="Mobile Bottom Navigation">
+      <button class="dock-btn" data-dock="twin"><span class="dock-ico">🧬</span><span id="dkHome">Twin 3D</span></button>
+      <button class="dock-btn" data-dock="lab"><span class="dock-ico">🧪</span><span id="dkLab">Eye Lab</span></button>
+      <button class="dock-btn scan-highlight" data-dock="scan"><span class="dock-ico">📷</span><span id="dkScan">AI Scan</span></button>
+      <button class="dock-btn" data-dock="rx"><span class="dock-ico">💊</span><span id="dkCare">Care & Rx</span></button>
+      <button class="dock-btn" data-dock="saas"><span class="dock-ico">🏥</span><span id="dkMore">Clinics</span></button>
+    </nav>
+  </div>
+
+  <!-- Biometric / Clinical PIN Vault Lock Modal -->
+  <div class="modal-overlay" id="lockModal" role="dialog" aria-modal="true" aria-label="Clinical Vault Lock">
+    <div class="modal-box" style="max-width:380px;text-align:center;">
+      <img src="./icon-192.png" alt="Vision AI" style="width:64px;height:64px;border-radius:16px;margin-bottom:10px;" />
+      <h2 style="margin:0 0 6px;">Zero-Trust Vision Vault Locked</h2>
+      <p class="card-sub" style="margin-bottom:16px;">Enter your 4-digit clinical PIN (default <code>1987</code>) to unlock longitudinal patient records.</p>
+      <input type="password" id="unlockPinInput" maxlength="6" placeholder="Enter PIN..." style="text-align:center;font-size:1.25rem;letter-spacing:0.35em;margin-bottom:12px;" />
+      <button class="btn btn-primary btn-block" id="btnUnlockConfirm">🔓 Unlock Vision Intelligence</button>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="./vision-engine.js"></script>
+  <script src="./vision-3d-scan.js"></script>
+  <script src="./vision-labs-clinic.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const V = window.UECVision;
+      const S = window.UEC3DScan;
+      const L = window.UECLabsClinic;
+
+      const sideRail = document.getElementById('sideRail');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const viewStage = document.getElementById('viewStage');
+
+      function closeDrawer() {
+        sideRail.classList.remove('open');
+        backdrop.classList.remove('open');
+      }
+
+      function renderApp() {
+        const tenant = V.getActiveTenant();
+        document.getElementById('sideTenantName').textContent = tenant.shortName;
+        document.getElementById('sideTenantSub').textContent = V.t('appSub');
+        document.getElementById('topTenantName').textContent = tenant.shortName;
+        document.getElementById('topTenantCode').textContent = tenant.inviteCode;
+        document.getElementById('langSelect').value = V.state.lang;
+        document.getElementById('btnA11yToggle').classList.toggle('active', !!V.state.a11yLarge);
+        document.getElementById('btnVoiceToggle').classList.toggle('active', !!V.state.voiceNav);
+        document.getElementById('btnThemeToggle').textContent = V.state.theme === 'light' ? '🌙' : '☀️';
+
+        // Update localized mobile dock labels
+        document.getElementById('dkHome').textContent = V.t('home');
+        document.getElementById('dkLab').textContent = V.t('lab');
+        document.getElementById('dkScan').textContent = V.t('scan');
+        document.getElementById('dkCare').textContent = V.t('care');
+        document.getElementById('dkMore').textContent = V.t('more');
+
+        // Active sidebar & bottom dock states
+        document.querySelectorAll('[data-nav]').forEach((el) => {
+          el.classList.toggle('active', el.dataset.nav === V.state.activeTab);
+        });
+        document.querySelectorAll('[data-dock]').forEach((el) => {
+          el.classList.toggle('active', el.dataset.dock === V.state.activeTab && !el.classList.contains('scan-highlight'));
+        });
+        document.querySelectorAll('[data-role]').forEach((el) => {
+          const isAct = el.dataset.role === V.state.role;
+          el.classList.toggle('active', isAct && el.dataset.role !== 'saas');
+          el.classList.toggle('saas-active', isAct && el.dataset.role === 'saas');
+        });
+
+        // Stop live camera if navigating away from scan
+        if (V.state.activeTab !== 'scan') S.stopCameraStream();
+
+        // Render active view
+        const tab = V.state.activeTab;
+        if (tab === 'twin') S.renderTwinView(viewStage);
+        else if (tab === 'scan') S.renderSmartScanView(viewStage);
+        else if (tab === 'lab') L.renderLabView(viewStage);
+        else if (tab === 'triage') L.renderTriageView(viewStage);
+        else if (tab === 'monitor') L.renderMonitorView(viewStage);
+        else if (tab === 'rx') L.renderRxSurgeryView(viewStage);
+        else if (tab === 'family') L.renderFamilyView(viewStage);
+        else if (tab === 'virtual') L.renderVirtualKnowledgeView(viewStage);
+        else if (tab === 'doctor') L.renderDoctorView(viewStage);
+        else if (tab === 'clinic') L.renderClinicView(viewStage);
+        else if (tab === 'saas') L.renderSaasView(viewStage);
+        else S.renderTwinView(viewStage);
+
+        // Bind any internal [data-goto] buttons rendered inside views
+        viewStage.querySelectorAll('[data-goto]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.goto;
+            if (target === 'doctor') V.state.role = 'doctor';
+            else if (target === 'clinic') V.state.role = 'clinic';
+            else if (target === 'saas') V.state.role = 'saas';
+            V.setTab(target);
+          });
+        });
+
+        // Lock modal state
+        document.getElementById('lockModal').classList.toggle('open', V.state.pinLockEnabled && !V.state.unlocked);
+      }
+
+      // Wire shell controls
+      document.getElementById('btnMobileMenu').addEventListener('click', () => {
+        sideRail.classList.toggle('open');
+        backdrop.classList.toggle('open');
+      });
+      backdrop.addEventListener('click', closeDrawer);
+      document.getElementById('sideBrandTrigger').addEventListener('click', () => { closeDrawer(); V.setTab('saas'); });
+      document.getElementById('btnTenantQuickSwitch').addEventListener('click', () => V.setTab('saas'));
+
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          closeDrawer();
+          const t = btn.dataset.nav;
+          V.state.role = (t === 'doctor' || t === 'clinic' || t === 'saas') ? t : 'patient';
+          V.setTab(t);
+        });
+      });
+      document.querySelectorAll('[data-dock]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.dock;
+          V.state.role = t === 'saas' ? 'saas' : 'patient';
+          V.setTab(t);
+        });
+      });
+      document.querySelectorAll('[data-role]').forEach((btn) => {
+        btn.addEventListener('click', () => V.setRole(btn.dataset.role));
+      });
+
+      document.getElementById('langSelect').addEventListener('change', (e) => {
+        V.state.lang = e.target.value;
+        V.toast(`Language switched to ${e.target.value}`);
+        V.emit();
+      });
+      document.getElementById('btnA11yToggle').addEventListener('click', () => {
+        V.state.a11yLarge = !V.state.a11yLarge;
+        V.toast(V.state.a11yLarge ? 'Low-Vision Large Accessibility Mode ON' : 'Standard display scale restored');
+        V.emit();
+      });
+      document.getElementById('btnVoiceToggle').addEventListener('click', () => {
+        V.state.voiceNav = !V.state.voiceNav;
+        if (V.state.voiceNav) V.speak('Unique Eye Vision A I voice navigation active.');
+        V.toast(V.state.voiceNav ? 'Voice Read-Aloud ON' : 'Voice Read-Aloud OFF');
+        V.emit();
+      });
+      document.getElementById('btnThemeToggle').addEventListener('click', () => {
+        V.state.theme = V.state.theme === 'light' ? 'dark' : 'light';
+        V.emit();
+      });
+      document.getElementById('btnLockApp').addEventListener('click', () => {
+        V.state.pinLockEnabled = true;
+        V.state.unlocked = false;
+        V.emit();
+      });
+      document.getElementById('btnUnlockConfirm').addEventListener('click', () => {
+        const entered = document.getElementById('unlockPinInput').value.trim();
+        if (entered === V.state.pinCode) {
+          V.state.unlocked = true;
+          document.getElementById('unlockPinInput').value = '';
+          V.toast('Vision Vault unlocked!');
+          V.emit();
+        } else {
+          V.toast('Incorrect PIN. Default clinical PIN is 1987.');
+        }
+      });
+
+      // Handle URL deep-link query params (e.g., ?tab=saas or ?code=CLV-4021)
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('code')) V.joinClinicByCode(params.get('code'));
+      if (params.get('tab')) {
+        const tg = params.get('tab');
+        V.state.activeTab = tg;
+        if (['doctor', 'clinic', 'saas'].includes(tg)) V.state.role = tg;
+      }
+
+      V.onChange(renderApp);
+      renderApp();
+
+      // Register offline-first Service Worker on HTTP/HTTPS origins
+      if ('serviceWorker' in navigator && /^https?:$/i.test(window.location.protocol)) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

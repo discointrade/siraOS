@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Unique Eye Vision AI (v1.0.0) — Android APK &amp; iOS Mobile App Download</title>
+  <meta name="description" content="Download Unique Eye Vision AI for Android (Official Release-Signed APK) and iPhone/iPad (Apple iOS Profile + Offline PWA). World-first AI Vision Digital Twin, Smart Eye Scan, 3D Eye Model, Digital Eye Lab, Telemedicine & Multi-Clinic Optician SaaS." />
+  <meta name="theme-color" content="#040b1d" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(14, 165, 233, 0.20) 0%, transparent 45%),
+        radial-gradient(circle at 86% 6%, rgba(212, 30, 40, 0.22) 0%, transparent 42%),
+        linear-gradient(180deg, #040b1d 0%, #071330 55%, #040b1d 100%);
+      color: #f4f8ff;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(4, 11, 29, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(148, 184, 255, 0.16);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+    .brand-link img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: block;
+    }
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .chip-link {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 184, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2eeff;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .chip-link:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(148, 184, 255, 0.42);
+    }
+    .chip-link.primary {
+      background: linear-gradient(135deg, #0ea5e9, #0369a1);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 26px 16px 56px;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(13, 27, 62, 0.92), rgba(7, 16, 40, 0.96));
+      border: 1px solid rgba(148, 194, 255, 0.24);
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.56);
+      margin-bottom: 20px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: center;
+    }
+    .app-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .app-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 14px 36px rgba(212, 30, 40, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .hero-lead {
+      margin: 0 0 16px;
+      font-size: 0.93rem;
+      color: #bfd1ef;
+      line-height: 1.58;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 184, 255, 0.24);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2eeff;
+    }
+    .badge.green { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.44); color: #6ee7b7; }
+    .badge.cyan { background: rgba(14, 165, 233, 0.16); border-color: rgba(14, 165, 233, 0.44); color: #7dd3fc; }
+    .badge.red { background: rgba(212, 30, 40, 0.20); border-color: rgba(212, 30, 40, 0.48); color: #fda4af; }
+
+    .dl-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-dl {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, filter 0.16s ease;
+      text-align: center;
+    }
+    .btn-dl:active { transform: scale(0.985); }
+    .btn-dl:hover { filter: brightness(1.07); }
+    .btn-android {
+      background: linear-gradient(135deg, #d41e28 0%, #ef4444 55%, #b91c1c 100%);
+      color: #ffffff;
+      box-shadow: 0 14px 34px rgba(212, 30, 40, 0.40);
+    }
+    .btn-ios {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.32);
+    }
+    .btn-web {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(148, 194, 255, 0.28);
+      color: #f8fbff;
+    }
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Verification Panel on Hero Right */
+    .verify-box {
+      background: rgba(4, 10, 26, 0.72);
+      border: 1px solid rgba(148, 184, 255, 0.20);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .verify-box h2 {
+      margin: 0 0 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 0.79rem;
+      border-bottom: 1px solid rgba(148, 184, 255, 0.10);
+    }
+    .kv-row:last-of-type { border-bottom: none; }
+    .kv-k { color: #90a6ce; }
+    .kv-v { color: #ffffff; font-weight: 700; text-align: right; word-break: break-word; }
+    .sha-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(14, 165, 233, 0.09);
+      border: 1px solid rgba(14, 165, 233, 0.24);
+    }
+    .sha-code {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 0.69rem;
+      color: #cbd5e1;
+      word-break: break-all;
+      display: block;
+      margin: 4px 0 8px;
+    }
+    .copy-btn {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 194, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fbff;
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: rgba(12, 24, 54, 0.82);
+      border: 1px solid rgba(148, 184, 255, 0.16);
+      border-radius: 22px;
+      padding: 20px;
+      min-width: 0;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+    }
+    .muted {
+      color: #9cb2d8;
+      font-size: 0.85rem;
+      margin: 0;
+    }
+    .steps {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .steps li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.84rem;
+      color: #d6e4fb;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(14, 165, 233, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-size: 0.74rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .plan-card {
+      background: rgba(12, 24, 54, 0.88);
+      border: 1.5px solid rgba(148, 184, 255, 0.18);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.16s ease;
+    }
+    .plan-card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.55); }
+    .plan-card.selected {
+      border-color: #0ea5e9;
+      background: linear-gradient(160deg, rgba(14, 165, 233, 0.16), rgba(12, 24, 54, 0.94));
+      box-shadow: 0 16px 38px rgba(14, 165, 233, 0.18);
+    }
+    .plan-price {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    .plan-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: #b7c9e8;
+      flex: 1;
+    }
+    .plan-list li::before { content: "✓ "; color: #10b981; font-weight: 900; }
+
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .cap-item {
+      padding: 14px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 184, 255, 0.14);
+    }
+    .cap-item strong { display: block; font-size: 0.87rem; margin-bottom: 4px; color: #f8fbff; }
+    .cap-item span { font-size: 0.77rem; color: #9eb3d9; line-height: 1.45; display: block; }
+
+    footer {
+      text-align: center;
+      color: #8298c2;
+      font-size: 0.78rem;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 184, 255, 0.14);
+    }
+    footer a { color: #7dd3fc; text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .hero-card { padding: 18px 15px; border-radius: 22px; }
+      .btn-row-2 { grid-template-columns: 1fr; }
+      .app-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="./index.html">
+        <img src="./icon-192.png" alt="Unique Eye Vision AI" />
+        <span>Unique Eye Vision AI <span style="opacity:0.65;font-weight:600;">v1.0.0</span></span>
+      </a>
+      <div class="top-actions">
+        <a class="chip-link" href="../index.html">← Unique Eye Website</a>
+        <a class="chip-link primary" href="./index.html">Open Live App ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero Download & Cryptographic Verification Card -->
+    <section class="hero-card">
+      <div class="hero-grid">
+        <div>
+          <div class="app-head">
+            <img src="./icon-512.png" alt="Unique Eye Vision AI App Icon" class="app-icon" />
+            <div>
+              <div class="eyebrow"><span class="live-dot"></span> OFFICIAL MOBILE RELEASE · ANDROID &amp; iOS</div>
+              <h1>Unique Eye Vision AI</h1>
+              <div style="font-size:0.84rem;color:#93c5fd;font-weight:700;">AI Vision Intelligence Platform · Built by Unique Eye Centre Limited (Est. 1987)</div>
+            </div>
+          </div>
+
+          <p class="hero-lead">
+            The world’s first complete <strong>AI Vision Digital Twin™</strong>, live camera quality-gated <strong>AI Smart Eye Scan</strong>, interactive <strong>3D Digital Eye Model</strong>, <strong>Digital Eye Lab</strong>, <strong>5-Tier Emergency Triage</strong>, <strong>Telemedicine</strong>, and <strong>Multi-Clinic Optician SaaS</strong>—packaged natively for Android test-runs and Apple iPhone / iPad.
+          </p>
+
+          <div class="badges">
+            <span class="badge green">✓ APK Signature Scheme v2 + v3</span>
+            <span class="badge cyan">Android 8.0 – 16 Ready</span>
+            <span class="badge cyan">iOS &amp; iPadOS Full-Screen App</span>
+            <span class="badge red">Multi-Clinic SaaS Enabled</span>
+          </div>
+
+          <div class="dl-stack">
+            <a class="btn-dl btn-android" href="./UniqueEye-VisionAI-v1.0.0.apk" download="UniqueEye-VisionAI-v1.0.0.apk" id="apkDownloadBtn">
+              ⬇ Download Android APK (v1.0.0 · <span id="apkSizeLabel">365 KB</span> · Release-Signed)
+            </a>
+            <div class="btn-row-2">
+              <a class="btn-dl btn-ios" href="./UniqueEye-VisionAI-iOS.mobileconfig" download="UniqueEye-VisionAI-iOS.mobileconfig">
+                 Install iOS / iPadOS App Profile
+              </a>
+              <a class="btn-dl btn-web" href="./index.html">
+                ⚡ Launch Instant Web / PWA App
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cryptographic Signature & Release Manifest Box -->
+        <aside class="verify-box" aria-label="Verified Android APK Build Metadata">
+          <h2><span>🛡 Verified Release Package</span><span class="badge green" style="padding:2px 8px;font-size:0.66rem;">RSA-2048</span></h2>
+          <div class="kv-row"><span class="kv-k">Package ID</span><span class="kv-v" id="metaPkg">com.uniqueeye.visionai</span></div>
+          <div class="kv-row"><span class="kv-k">Version</span><span class="kv-v" id="metaVer">1.0.0 (Build 10000)</span></div>
+          <div class="kv-row"><span class="kv-k">Min / Target SDK</span><span class="kv-v">Android 8.0 (26) → 15/16 (35)</span></div>
+          <div class="kv-row"><span class="kv-k">Signature Scheme</span><span class="kv-v">APK v2 + v3 Verified</span></div>
+          <div class="kv-row"><span class="kv-k">Certificate Signer</span><span class="kv-v">Unique Eye Centre Limited, Lagos NG</span></div>
+          <div class="kv-row"><span class="kv-k">Offline Engine</span><span class="kv-v">100% Self-Contained + Live Camera</span></div>
+          <div class="sha-box">
+            <div style="font-size:0.71rem;font-weight:800;color:#7dd3fc;">APK SHA-256 CHECKSUM</div>
+            <code class="sha-code" id="metaSha">ff999b4e4859159d4f1cf4d0becc4119632f91870428d11ab919ebc4ff3af217</code>
+            <button type="button" class="copy-btn" id="btnCopySha">📋 Copy SHA-256 Checksum</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Android & iOS Quick Installation Guides -->
+    <section class="grid-2">
+      <div class="card">
+        <h2>🤖 Android Test-Run Installation (30 Seconds)</h2>
+        <p class="muted">Install the release-signed APK directly on any Android 8.0–16 smartphone or tablet.</p>
+        <ol class="steps">
+          <li><span class="step-num">1</span><span>Tap <strong>Download Android APK</strong> above on your Android phone (or transfer <code>UniqueEye-VisionAI-v1.0.0.apk</code> to your device).</span></li>
+          <li><span class="step-num">2</span><span>Open the downloaded file from your notification tray or Files app. If Android asks, enable <strong>Install unknown apps</strong> once for your browser.</span></li>
+          <li><span class="step-num">3</span><span>Launch <strong>Unique Eye Vision AI</strong> from your Home Screen. Allow <strong>Camera</strong> when running live <em>AI Smart Eye Scan</em> or <em>Telemedicine Video</em>.</span></li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2> iPhone &amp; iPad Installation (iOS / iPadOS)</h2>
+        <p class="muted">Two official Apple methods for full-screen native icon launch with zero browser bars.</p>
+        <ol class="steps">
+          <li><span class="step-num">1</span><span><strong>1-Tap Profile Method:</strong> Tap <strong>Install iOS / iPadOS App Profile</strong> in Safari → Allow → open <em>Settings → General → VPN &amp; Device Management → Unique Eye Vision AI → Install</em>.</span></li>
+          <li><span class="step-num">2</span><span><strong>Safari Instant PWA:</strong> Tap <strong>Launch Instant Web / PWA App</strong> in Safari, tap the Share icon <strong>(↑)</strong>, and choose <strong>Add to Home Screen</strong>.</span></li>
+          <li><span class="step-num">3</span><span>Offline Service Worker caching, Retina icons, Elderly Large Mode, Voice Navigation &amp; live Safari Camera scanning work seamlessly.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Multi-Clinic & Optician SaaS Subscription Showcase -->
+    <section class="card" style="margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+        <div>
+          <div class="eyebrow"><span class="live-dot"></span> FOR OPTICIANS, OPTOMETRISTS &amp; EYE HOSPITALS</div>
+          <h2 style="font-size:1.3rem;">Subscribe Your Eye Clinic to Vision AI SaaS</h2>
+          <p class="muted">Any optician or eye hospital can subscribe, apply their own clinic logo/brand colors, get a unique <strong>Patient Invite Code</strong>, and manage their patients inside the same mobile app.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <select id="dlCurrency" style="padding:8px 12px;border-radius:11px;border:1px solid rgba(148,184,255,0.26);background:#071330;color:#fff;font:inherit;font-size:0.82rem;font-weight:700;">
+            <option value="NGN">₦ NGN</option>
+            <option value="USD">$ USD</option>
+            <option value="GBP">£ GBP</option>
+            <option value="EUR">€ EUR</option>
+          </select>
+          <a class="chip-link primary" href="./index.html?tab=saas" style="padding:9px 15px;">Launch Clinic Onboarding →</a>
+        </div>
+      </div>
+
+      <div class="grid-3" id="dlPlanGrid" style="margin-bottom:10px;">
+        <div class="plan-card" data-plan="solo" data-ngn="25000">
+          <span class="badge">Independent Practice</span>
+          <strong style="font-size:1.08rem;">Solo Optometrist</strong>
+          <div class="plan-price" data-price-el>₦25,000<span style="font-size:0.78rem;color:#9eb3d9;font-weight:600;"> / mo</span></div>
+          <ul class="plan-list">
+            <li>1 Location · 2 Clinicians · 300 Digital Twins</li>
+            <li>Custom Clinic Brand &amp; Patient Invite Code</li>
+            <li>AI Smart Eye Scan Remote Inbox &amp; e-Rx</li>
+            <li>Telemedicine &amp; Auto Appointment Sync</li>
+          </ul>
+          <a class="chip-link" style="text-align:center;" href="./index.html?tab=saas">Subscribe Solo Plan →</a>
+        </div>
+
+        <div class="plan-card selected" data-plan="clinic" data-ngn="75000">
+          <span class="badge cyan">★ Most Popular</span>
+          <strong style="font-size:1.08rem;">Multi-Branch Eye Clinic</strong>
+          <div class="plan-price" data-price-el>₦75,000<span style="font-size:0.78rem;color:#9eb3d9;font-weight:600;"> / mo</span></div>
+          <ul class="plan-list">
+            <li>Up to 5 Branches · 15 Staff · 3,000 Twins</li>
+            <li>Full Clinic Command Center &amp; AI Priority Queue</li>
+            <li>3D Eye Progression &amp; Surgery Companion</li>
+            <li>Optical Analytics + Keeler OEM Restock Hub</li>
+          </ul>
+          <a class="chip-link primary" style="text-align:center;" href="./index.html?tab=saas">Subscribe Clinic Plan →</a>
+        </div>
+
+        <div class="plan-card" data-plan="enterprise" data-ngn="220000">
+          <span class="badge green">Hospital Network Scale</span>
+          <strong style="font-size:1.08rem;">Enterprise Eye Hospital</strong>
+          <div class="plan-price" data-price-el>₦220,000<span style="font-size:0.78rem;color:#9eb3d9;font-weight:600;"> / mo</span></div>
+          <ul class="plan-list">
+            <li>Unlimited Branches, Doctors &amp; Digital Twins</li>
+            <li>DICOM / FHIR R4 Bridge (Keeler, Canon OCT, iCare)</li>
+            <li>National EHR / HIS / Insurance Gateway API</li>
+            <li>Federated Research Sandbox &amp; Dedicated SLA</li>
+          </ul>
+          <a class="chip-link" style="text-align:center;" href="./index.html?tab=saas">Subscribe Enterprise →</a>
+        </div>
+      </div>
+      <p class="muted" style="font-size:0.77rem;">Supports Paystack, Flutterwave, Stripe, PayPal &amp; Hospital LPO invoicing · Patients can test clinic switching immediately with invite codes <code>UEC-1987</code>, <code>CLV-4021</code>, or <code>LUM-7719</code>.</p>
+    </section>
+
+    <!-- Full Platform Capabilities Matrix -->
+    <section class="card" style="margin-bottom:20px;">
+      <h2>✨ Complete AI Vision Intelligence Capabilities Inside This App</h2>
+      <p class="muted">Every module engineered as a real interactive clinical &amp; preventive workflow — zero hollow placeholders.</p>
+      <div class="cap-grid">
+        <div class="cap-item"><strong>🧬 AI Vision Digital Twin™</strong><span>Longitudinal lifelong record linking acuity, IOP, C/D ratio, refraction, meds, surgery &amp; lifestyle.</span></div>
+        <div class="cap-item"><strong>🌐 3D Digital Eye Model</strong><span>Interactive rotatable 3D eyeball with Cornea, Cataract, Glaucoma C/D, Macula &amp; multi-year timeline comparison.</span></div>
+        <div class="cap-item"><strong>📷 AI Smart Eye Scan</strong><span>Real smartphone camera computer-vision quality gate (lighting, Laplacian blur, alignment, stability) + 18 screening modules.</span></div>
+        <div class="cap-item"><strong>🧪 Digital Eye Lab</strong><span>Working Snellen Tumbling-E acuity, algorithmic Ishihara color plates, Pelli-Robson contrast, Amsler grid &amp; reaction tests.</span></div>
+        <div class="cap-item"><strong>🚨 AI Emergency Triage</strong><span>5-tier ophthalmic symptom prioritization with live clinic command alert dispatch &amp; urgent hotline escalation.</span></div>
+        <div class="cap-item"><strong>🩺 Doctor &amp; Telemedicine</strong><span>Auto Pre-Visit AI Clinical Brief, encrypted video room, secure chat, e-Prescription issuer &amp; AI consult summary.</span></div>
+        <div class="cap-item"><strong>👨‍👩‍👧 Child &amp; Elderly Care</strong><span>Family twin switcher, pediatric myopia coach, 1-tap Elderly Low-Vision Large Mode &amp; native TTS Voice Navigation.</span></div>
+        <div class="cap-item"><strong>🔬 Future Device &amp; FHIR Hub</strong><span>Keeler, Canon OCT/Fundus, iCare &amp; Sonomed FHIR R4/DICOM importer, smart wearable schema &amp; Zero-Trust PIN vault.</span></div>
+      </div>
+    </section>
+
+    <footer>
+      <p style="margin:0 0 6px;"><strong>Unique Eye Centre Limited</strong> (Est. 1987 · Managing Director: Dr. Joe Owie, MD) · Suite 101, Edo House, Ahmadu Bello Way, Victoria Island, Lagos · Hotline: <a href="tel:+2348033466876">0803 346 6876</a></p>
+      <p style="margin:0;"><a href="./index.html">Live Web App</a> · <a href="./visionai-android-manifest.json">Android JSON Manifest</a> · <a href="../index.html">Unique Eye Main Portal</a> · <a href="../book.html">Book Clinic Visit</a></p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const RATES = { NGN: { s: '₦', r: 1 }, USD: { s: '$', r: 1 / 1540 }, GBP: { s: '£', r: 1 / 1960 }, EUR: { s: '€', r: 1 / 1680 } };
+
+      fetch('./visionai-android-manifest.json')
+        .then((r) => r.ok ? r.json() : null)
+        .then((m) => {
+          if (!m) return;
+          const kb = Math.round((m.apkSizeBytes || 374000) / 1024);
+          document.getElementById('apkSizeLabel').textContent = kb >= 1024 ? (kb / 1024).toFixed(2) + ' MB' : kb + ' KB';
+          document.getElementById('metaPkg').textContent = m.packageId || 'com.uniqueeye.visionai';
+          document.getElementById('metaVer').textContent = `${m.versionName} (Build ${m.versionCode})`;
+          if (m.sha256) document.getElementById('metaSha').textContent = m.sha256;
+        })
+        .catch(() => {});
+
+      document.getElementById('btnCopySha').addEventListener('click', function () {
+        const sha = document.getElementById('metaSha').textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(sha).then(() => {
+            this.textContent = '✓ SHA-256 Copied to Clipboard!';
+            setTimeout(() => { this.textContent = '📋 Copy SHA-256 Checksum'; }, 2200);
+          });
+        }
+      });
+
+      document.getElementById('dlCurrency').addEventListener('change', function () {
+        const c = RATES[this.value] || RATES.NGN;
+        document.querySelectorAll('#dlPlanGrid .plan-card').forEach((card) => {
+          const ngn = Number(card.dataset.ngn || 0);
+          const val = Math.round(ngn * c.r).toLocaleString();
+          const el = card.querySelector('[data-price-el]');
+          if (el) el.innerHTML = `${c.s}${val}<span style="font-size:0.78rem;color:#9eb3d9;font-weight:600;"> / mo</span>`;
+        });
+      });
+
+      document.querySelectorAll('#dlPlanGrid .plan-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('#dlPlanGrid .plan-card').forEach((c) => c.classList.remove('selected'));
+          card.classList.add('selected');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
