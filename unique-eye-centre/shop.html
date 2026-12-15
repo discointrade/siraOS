@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#040D24">
+  <title>Online Ophthalmic Shop — Unique Eye Centre Limited</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3.0">
+</head>
+<body>
+  <div id="uecHeaderHost"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Online Shop</span></div>
+        <div class="eyebrow"><i class="live-pulse-dot"></i><span>Live CMS Inventory · Paystack · Flutterwave · PayPal · Stripe · LPO</span></div>
+        <h1>Online <span class="hl-crimson">Ophthalmic Equipment,</span> Consumables &amp; Optical Store.</h1>
+        <p>Live inventory synced directly with our Victoria Island &amp; multi-state warehouse desk. Order immediately in ₦ NGN, $ USD, £ GBP, or € EUR—with doorstep nationwide freight or showroom pickup.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="checkout.html" class="btn btn-white-glow btn-flash btn-lg">Go to Checkout →</a>
+          <a href="checkout.html?mode=proforma" class="btn btn-glass-light btn-lg">📄 Hospital Pro-Forma / LPO</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-alt">
+      <div class="wrap">
+        <div class="shop-controls">
+          <div class="shop-top-row">
+            <div class="search-box">
+              <span>🔍</span>
+              <input type="search" id="shopSearch" placeholder="Search Keeler slit lamp, iCare tonometer, Sonomed pachymeter, Volk 90D, SKU, AREDS2...">
+            </div>
+            <select class="filter-select" id="brandSelect" aria-label="Filter by Partner Brand">
+              <option value="ALL">All Partner Brands</option>
+              <option value="Keeler">★ Keeler (Major Partner)</option>
+              <option value="Heine">Heine</option>
+              <option value="Welch Allyn">Welch Allyn</option>
+              <option value="iCare">iCare</option>
+              <option value="Volk">Volk</option>
+              <option value="Canon">Canon</option>
+              <option value="Sonomed">Sonomed</option>
+              <option value="Grafton Optical">Grafton Optical</option>
+              <option value="G-medics">G-medics</option>
+              <option value="Sun Kingdom">Sun Kingdom</option>
+              <option value="Unique Eye Care">Unique Eye Care / Clinical</option>
+            </select>
+            <select class="filter-select" id="sortSelect" aria-label="Sort Products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="stock-desc">Availability: Highest Stock</option>
+            </select>
+          </div>
+
+          <div class="cat-tabs" id="catTabs" role="tablist">
+            <button type="button" class="cat-tab active" data-cat="ALL">All Products &amp; Services</button>
+            <button type="button" class="cat-tab" data-cat="diagnostics">Diagnostic Instruments</button>
+            <button type="button" class="cat-tab" data-cat="imaging">Imaging &amp; Refraction</button>
+            <button type="button" class="cat-tab" data-cat="consumables">Lenses &amp; Consumables</button>
+            <button type="button" class="cat-tab" data-cat="optical">Optical &amp; Supplements</button>
+            <button type="button" class="cat-tab" data-cat="services">Clinical &amp; Repair Services</button>
+          </div>
+        </div>
+
+        <div class="shop-status-bar">
+          <div id="shopResultCount">Loading live inventory...</div>
+          <div>💳 Paystack · Flutterwave · PayPal · Stripe · 🏦 Bank Transfer · 📄 Hospital LPO</div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick-View Modal -->
+  <div class="modal-wrap" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="bento-kicker" id="qvBrand">Partner Brand</span>
+          <h3 id="qvTitle">Product Details</h3>
+        </div>
+        <button type="button" class="icon-close" onclick="closeQuickView()" aria-label="Close">✕</button>
+      </div>
+      <div id="qvBody"></div>
+    </div>
+  </div>
+
+  <div id="uecFooterHost"></div>
+
+  <script src="core.js?v=3.0"></script>
+  <script>
+    const shopState = { cat: 'ALL', brand: 'ALL', search: '', sort: 'featured' };
+
+    function renderShop() {
+      const data = UEC.loadData();
+      const q = shopState.search.trim().toLowerCase();
+      let list = data.products.filter((p) => {
+        if (!p.active) return false;
+        if (shopState.cat !== 'ALL' && p.cat !== shopState.cat) return false;
+        if (shopState.brand !== 'ALL' && p.brand !== shopState.brand) return false;
+        if (q) {
+          const hay = `${p.name} ${p.sku} ${p.brand} ${p.catLabel} ${p.desc} ${(p.specs || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (shopState.sort === 'price-asc') list.sort((a, b) => a.priceNgn - b.priceNgn);
+      else if (shopState.sort === 'price-desc') list.sort((a, b) => b.priceNgn - a.priceNgn);
+      else if (shopState.sort === 'stock-desc') list.sort((a, b) => b.stock - a.stock);
+
+      document.getElementById('shopResultCount').innerHTML =
+        `Showing <strong>${list.length}</strong> live catalog items${shopState.brand !== 'ALL' ? ` · Brand: <strong>${shopState.brand}</strong>` : ''}`;
+
+      const grid = document.getElementById('productsGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; background:#fff; border:1px solid var(--line); border-radius:22px; padding:42px 24px; text-align:center;">
+          <h3>No matching items found</h3>
+          <p style="color:var(--muted); margin:8px 0 16px;">Reset your filters or request a custom institutional OEM quote.</p>
+          <button type="button" class="btn btn-navy btn-sm" onclick="resetFilters()">Reset All Filters</button>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((p) => {
+        const isService = p.cat === 'services';
+        const stCls = p.stock <= 0 ? 'out' : (!isService && p.stock <= p.lowStockAt ? 'low' : '');
+        const stTxt = isService ? 'Bookable Online' : (p.stock <= 0 ? 'Out of Stock' : (p.stock <= p.lowStockAt ? `Low Stock (${p.stock})` : `In Stock (${p.stock})`));
+        return `
+          <article class="product-card" data-specular>
+            <div class="prod-img-wrap" style="cursor:pointer;" onclick="openQuickView('${p.id}')">
+              <img src="${p.img}" alt="${p.name}" decoding="async">
+              <span class="prod-badge ${p.badgeClass}">${p.badge}</span>
+              <span class="prod-brand-pill">${p.brand}</span>
+            </div>
+            <div class="prod-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                <span class="prod-cat" style="margin:0;">${p.catLabel}</span>
+                <span class="stock-pill ${stCls}">${stTxt}</span>
+              </div>
+              <h3 class="prod-title" style="cursor:pointer;" onclick="openQuickView('${p.id}')">${p.name}</h3>
+              <p class="prod-desc">${p.desc}</p>
+              <div class="prod-price-row">
+                <span class="prod-price">${UEC.formatMoney(p.priceNgn, p.priceUsd)}</span>
+                <span class="prod-unit">${p.sku} · ${p.unit}</span>
+              </div>
+              <div class="prod-actions">
+                <button type="button" class="btn btn-primary btn-sm" ${p.stock <= 0 ? 'disabled' : ''} onclick="UEC.addToCart('${p.id}', 1, false)">${p.stock <= 0 ? 'Backorder Only' : '+ Add to Cart'}</button>
+                <button type="button" class="btn-quote-icon" onclick="openQuickView('${p.id}')">Specs</button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    window.resetFilters = function () {
+      shopState.cat = 'ALL'; shopState.brand = 'ALL'; shopState.search = ''; shopState.sort = 'featured';
+      document.getElementById('shopSearch').value = '';
+      document.getElementById('brandSelect').value = 'ALL';
+      document.getElementById('sortSelect').value = 'featured';
+      document.querySelectorAll('#catTabs .cat-tab').forEach((b) => b.classList.toggle('active', b.dataset.cat === 'ALL'));
+      renderShop();
+    };
+
+    window.openQuickView = function (id) {
+      const data = UEC.loadData();
+      const p = data.products.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById('qvBrand').textContent = `${p.brand} · SKU ${p.sku} · ${p.catLabel}`;
+      document.getElementById('qvTitle').textContent = p.name;
+      document.getElementById('qvBody').innerHTML = `
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px; align-items:start;">
+          <div style="border-radius:18px; overflow:hidden; border:1px solid var(--line);"><img src="${p.img}" alt="${p.name}" style="width:100%; aspect-ratio:4/3; object-fit:cover;"></div>
+          <div>
+            <div style="font-family:var(--font-display); font-size:1.75rem; font-weight:900; color:#000; margin-bottom:4px;">${UEC.formatMoney(p.priceNgn, p.priceUsd)}</div>
+            <div style="font-size:0.82rem; color:var(--emerald); font-weight:800; margin-bottom:12px;">✓ ${p.unit} · Stock Available: ${p.cat === 'services' ? 'Open Slots' : p.stock + ' units'}</div>
+            <p style="font-size:0.9rem; color:var(--muted); margin:0 0 14px;">${p.desc}</p>
+            <ul class="bento-checks" style="margin-bottom:18px;">${(p.specs || []).map((s) => `<li>${s}</li>`).join('')}</ul>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-flash" onclick="UEC.addToCart('${p.id}', 1, true); closeQuickView();">Add &amp; Open Cart</button>
+              <a href="checkout.html" onclick="UEC.addToCart('${p.id}', 1, false)" class="btn btn-navy">Buy Now →</a>
+            </div>
+          </div>
+        </div>`;
+      document.getElementById('quickViewModal').classList.add('open');
+    };
+    window.closeQuickView = function () { document.getElementById('quickViewModal').classList.remove('open'); };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(location.search);
+      if (params.get('brand')) {
+        shopState.brand = params.get('brand');
+        document.getElementById('brandSelect').value = shopState.brand;
+      }
+      if (params.get('cat')) {
+        shopState.cat = params.get('cat');
+        document.querySelectorAll('#catTabs .cat-tab').forEach((b) => b.classList.toggle('active', b.dataset.cat === shopState.cat));
+      }
+      UEC.mountShell('shop', { darkHeroTop: true });
+      renderShop();
+
+      document.querySelectorAll('#catTabs .cat-tab').forEach((b) => {
+        b.addEventListener('click', () => {
+          shopState.cat = b.dataset.cat;
+          document.querySelectorAll('#catTabs .cat-tab').forEach((x) => x.classList.toggle('active', x === b));
+          renderShop();
+        });
+      });
+      document.getElementById('brandSelect').addEventListener('change', (e) => { shopState.brand = e.target.value; renderShop(); });
+      document.getElementById('sortSelect').addEventListener('change', (e) => { shopState.sort = e.target.value; renderShop(); });
+      document.getElementById('shopSearch').addEventListener('input', (e) => { shopState.search = e.target.value; renderShop(); });
+      window.addEventListener('uec:currency-changed', renderShop);
+    });
+  </script>
+</body>
+</html>
