@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://www.paypal.com" crossorigin>
   <link rel="preconnect" href="https://web.squarecdn.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/siraos-bright.css?v=10.3">
+  <link rel="stylesheet" href="../assets/siraos-bright.css?v=10.4">
   <style>
     body {
       background:
@@ -328,11 +328,11 @@
           <div class="form-grid">
             <div class="field">
               <label for="buyerName">Full Name / Company *</label>
-              <input id="buyerName" type="text" required placeholder="e.g., Michael Carter / Apex Systems Inc.">
+                <input id="buyerName" type="text" required placeholder="Full name or organization">
             </div>
             <div class="field">
               <label for="buyerEmail">Email for Receipt &amp; License *</label>
-              <input id="buyerEmail" type="email" required placeholder="name@company.com">
+              <input id="buyerEmail" type="email" required placeholder="name@organization.com">
             </div>
             <div class="field">
               <label for="coCountry">Country / Region of Residence *</label>
@@ -342,29 +342,29 @@
               <label for="coPhone">Phone Number (Auto-Formatted by Country)</label>
               <div class="phone-combo">
                 <input id="coDial" class="phone-dial" type="text" readonly value="+1" aria-label="Country dial code">
-                <input id="coPhone" type="tel" placeholder="(415) 555-0192">
+                <input id="coPhone" type="tel" placeholder="Phone number">
               </div>
             </div>
             <div class="field">
-              <label for="coPostal" id="coPostalLabel">ZIP Code</label>
-              <input id="coPostal" type="text" placeholder="94105" autocomplete="postal-code">
+              <label for="coPostal" id="coPostalLabel">ZIP / Postal Code</label>
+              <input id="coPostal" type="text" placeholder="Postal / ZIP code" autocomplete="postal-code">
               <div id="coPostalStatus" class="postal-live-pill"></div>
             </div>
             <div class="field">
               <label for="coCity">City</label>
-              <input id="coCity" type="text" placeholder="San Francisco" autocomplete="address-level2">
+              <input id="coCity" type="text" placeholder="City" autocomplete="address-level2">
             </div>
             <div class="field">
-              <label for="coState" id="coStateLabel">State</label>
-              <input id="coState" type="text" placeholder="CA" autocomplete="address-level1">
+              <label for="coState" id="coStateLabel">State / Region</label>
+              <input id="coState" type="text" placeholder="State or region" autocomplete="address-level1">
             </div>
             <div class="field" id="shippingFieldWrap" style="display:none;">
-              <label for="buyerAddress">Street Address (Hardware Delivery) *</label>
-              <input id="buyerAddress" type="text" placeholder="548 Market St, Suite 400" autocomplete="street-address">
+              <label for="buyerAddress">Billing Address (Optional)</label>
+              <input id="buyerAddress" type="text" placeholder="Billing street address (optional)" autocomplete="street-address">
             </div>
             <div class="field full">
-              <label for="buyerNote">Order Note (Optional — Hardware Arch, Seat Count or Company PO)</label>
-              <input id="buyerNote" type="text" placeholder="e.g., x86_64 Intel workstation or corporate PO reference">
+              <label for="buyerNote">Order Note (Optional — Architecture, Seat Count or Corporate PO)</label>
+              <input id="buyerNote" type="text" placeholder="e.g., x86_64 PC, Mac VM, or institutional PO reference">
             </div>
           </div>
 
@@ -582,7 +582,7 @@
               <button type="button" class="quick-add-btn" onclick="SiraCommerce.addToCart('one-passport-pro')">+ 1Passport Pro ($19)</button>
               <button type="button" class="quick-add-btn" onclick="SiraCommerce.addToCart('sqov-enterprise')">+ SQOV-1024 ($59)</button>
               <button type="button" class="quick-add-btn" onclick="SiraCommerce.addToCart('pulsestudio-pro')">+ PulseStudio ($29)</button>
-              <button type="button" class="quick-add-btn" onclick="SiraCommerce.addToCart('sirabook-pro-14')">+ SiraBook 14-In ($699)</button>
+              <button type="button" class="quick-add-btn" onclick="SiraCommerce.addToCart('sira-studio-creator-suite')">+ Sir A. Studio Suite ($149)</button>
             </div>
           </div>
 
@@ -596,7 +596,7 @@
     <div id="receiptWorkspace" style="display:none;"></div>
   </main>
 
-  <script src="../assets/siraos-commerce.js?v=10.3"></script>
+  <script src="../assets/siraos-commerce.js?v=10.4"></script>
   <script>
     let paypalSdkLoaded = false, paypalSdkLoading = false, lastRenderedTotal = '';
     let squareSdkPromise = null, squarePayments = null, squareCard = null, squareMounted = false, squareMountPromise = null;
@@ -657,8 +657,7 @@
       document.getElementById('sqBtnAmt').textContent = SiraCommerce.formatUsdExact(totalUsd);
       document.querySelectorAll('.sqWalletAmt').forEach(el => { el.textContent = SiraCommerce.formatUsdExact(totalUsd); });
 
-      const hasHw = cart.some(i => SiraCommerce.CATALOG[i.id]?.cat === 'hardware');
-      document.getElementById('shippingFieldWrap').style.display = hasHw ? 'flex' : 'none';
+      document.getElementById('shippingFieldWrap').style.display = 'none';
 
       const container = document.getElementById('summaryItems');
       if (!cart.length) {
@@ -715,11 +714,6 @@
     async function activateFree15DayTrial() {
       setAlert('trialAlert', '');
       const cart = SiraCommerce.getCart();
-      const hasOnlyHardware = cart.length > 0 && cart.every(i => SiraCommerce.CATALOG[i.id]?.cat === 'hardware');
-      if (hasOnlyHardware) {
-        setAlert('trialAlert', 'The 15-Day Free Trial applies to digital software & OS editions (siraOS Pro, ONE Passport Pro, PulseStudio, SQOV-1024, SiraWork, siraTrade). Complete physical hardware orders via Card, Crypto, or PayPal below.', 'info');
-        return;
-      }
       const b = validateBuyerForDirectRail('trialAlert');
       if (!b) return;
 

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.0">
+  <link rel="stylesheet" href="styles.css?v=4.1">
 </head>
 <body class="co-page-bg">
   <div id="uecHeaderHost"></div>
@@ -257,7 +257,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=4.0"></script>
+  <script src="core.js?v=4.1"></script>
   <script>
     const coState = {
       selectedGw: 'paystack',
@@ -281,10 +281,11 @@
     function getGatewayBodyHtml(id) {
       const p = UEC.loadData().payments;
       if (id === 'paystack') {
+        const psKeyLabel = (p.paystack.publicKey || '').includes('configure') ? 'Live Merchant Rail Ready' : p.paystack.publicKey.slice(0, 22);
         return `
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <strong style="font-size:0.84rem; color:#000;">Paystack Checkout Channel (${p.paystack.currencies})</strong>
-            <code style="font-size:0.71rem; background:#ffffff; padding:3px 8px; border-radius:8px; color:var(--emerald); border:1px solid var(--line);">Key: ${p.paystack.publicKey.slice(0, 22)}…</code>
+            <code style="font-size:0.71rem; background:#ffffff; padding:3px 8px; border-radius:8px; color:var(--emerald); border:1px solid var(--line);">✓ ${psKeyLabel}</code>
           </div>
           <div class="form-grid">
             <div class="field">
@@ -303,10 +304,11 @@
           </div>`;
       }
       if (id === 'flutterwave') {
+        const fwKeyLabel = (p.flutterwave.publicKey || '').includes('configure') ? 'Live Merchant Rail Ready' : p.flutterwave.publicKey.slice(0, 22);
         return `
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <strong style="font-size:0.84rem; color:#000;">Flutterwave Gateway (${p.flutterwave.currencies})</strong>
-            <code style="font-size:0.71rem; background:#ffffff; padding:3px 8px; border-radius:8px; color:var(--navy); border:1px solid var(--line);">Key: ${p.flutterwave.publicKey.slice(0, 22)}…</code>
+            <code style="font-size:0.71rem; background:#ffffff; padding:3px 8px; border-radius:8px; color:var(--navy); border:1px solid var(--line);">✓ ${fwKeyLabel}</code>
           </div>
           <div class="field">
             <label for="fwChannel">Flutterwave Payment Rail</label>

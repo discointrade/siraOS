@@ -19,7 +19,7 @@
 
   function getSiteRoot() {
     const p = location.pathname.replace(/^\/siraOS/i, '') || '/';
-    if (/^\/(apps|pricing|partners|deck|checkout|founder|siraos|os|account|directory|ecosystem|nosakhare-alex-usiomoifo)(\/|$)/i.test(p)) {
+    if (/^\/(apps|pricing|partners|deck|checkout|founder|siraos|os|account|directory|ecosystem|onepassport|downloads|mobile-app|pulse-mobile|nosakhare-alex-usiomoifo)(\/|$)/i.test(p)) {
       return '../';
     }
     return './';
@@ -394,9 +394,9 @@
     'siraos-enterprise-seat': { id: 'siraos-enterprise-seat', cat: 'enterprise', name: 'Enterprise & Sovereign Seat', unit: '/ seat / year', priceUsd: 99, badge: 'B2B / Gov', logo: 'media/apps/sechvault-logo.svg', desc: 'Managed migration, SQOV-1024 compliance, LUKS2 + TPM 2.0 & 24/7 SLA.' },
     'siraos-enterprise-pilot': { id: 'siraos-enterprise-pilot', cat: 'enterprise', name: 'Enterprise 90-Day Sovereign Pilot (Up to 100 Seats)', unit: 'flat 90-day pilot', priceUsd: 15000, badge: 'Turnkey Pilot', logo: 'media/apps/sechvault-logo.svg', desc: 'Full enterprise/bank/ministry migration & security attestation.' },
     'siraos-oem-starter': { id: 'siraos-oem-starter', cat: 'enterprise', name: 'OEM Factory Certification Pack', unit: 'per SKU pack', priceUsd: 2500, badge: 'Hardware OEM', logo: 'media/apps/sira-core.svg', desc: 'Unattended oem-autoinstall.yaml calibration & MOK signing.' },
-    'sirabox-mini-pc': { id: 'sirabox-mini-pc', cat: 'hardware', name: 'SiraBox Sovereign Mini-PC', unit: 'includes siraOS Pro', priceUsd: 499, badge: 'Compact Desktop', logo: 'media/apps/sira-os-logo.svg', desc: 'Ultra-quiet 15W desktop pre-installed with siraOS Pro & offline AI.' },
-    'sirabook-pro-14': { id: 'sirabook-pro-14', cat: 'hardware', name: 'SiraBook Pro 14-Inch Sovereign Laptop', unit: 'ready to ship', priceUsd: 699, badge: 'Flagship Laptop', logo: 'media/apps/sira-os-logo.svg', desc: 'Certified metal-chassis laptop with TPM 2.0 + LUKS2 & siraOS Pro.' },
-    'sirastation-pro-32gb': { id: 'sirastation-pro-32gb', cat: 'hardware', name: 'SiraStation Pro 32 GB Workstation', unit: 'custom calibrated', priceUsd: 1199, badge: 'Pro Local LLM', logo: 'media/apps/living-intelligence.svg', desc: 'Workstation calibrated for 7B-14B offline LLMs & 4K PulseStudio.' },
+    'siracloud-sovereign-vault': { id: 'siracloud-sovereign-vault', cat: 'suites', name: 'siraCloud Sovereign Sync & Vault Pro', unit: 'per year · instant unlock', priceUsd: 49, badge: 'Zero-Knowledge Cloud', logo: 'media/apps/sira-vault-logo.svg', desc: '1 TB post-quantum encrypted cloud vault & multi-device sync.' },
+    'sira-studio-creator-suite': { id: 'sira-studio-creator-suite', cat: 'suites', name: 'Sir A. Studio AI Developer & Creator Suite', unit: 'lifetime digital license', priceUsd: 149, badge: 'Flagship Suite', logo: 'media/apps/sira-studio-logo.svg', desc: 'AI Dev IDE, SoundBooster Pro, Document Studio Pro & AppPool SDK.' },
+    'siraos-enterprise-fleet-pack': { id: 'siraos-enterprise-fleet-pack', cat: 'suites', name: 'siraOS Institutional 10-Seat License Pack', unit: '10-seat software pack', priceUsd: 499, badge: 'Teams & Institutions', logo: 'media/apps/living-intelligence.svg', desc: '10 verified commercial x86_64/VM seats with centralized MDM policy.' },
     'sira-ecosystem-bundle': { id: 'sira-ecosystem-bundle', cat: 'apps', name: 'Complete Sovereign Ecosystem Bundle', unit: 'one-time bundle', priceUsd: 129, badge: 'All-Access', logo: 'media/apps/sira-studio-logo.svg', desc: 'siraOS Pro + PulseStudio + ONE Passport + SoundBooster + SiraWork + SQOV-1024 + GPS.' },
     'one-passport-pro': { id: 'one-passport-pro', cat: 'apps', name: 'ONE Passport (1Passport) Messenger & VoIP', unit: 'Free App · $19 Pro', priceUsd: 19, badge: 'Flagship Ping PIN', logo: 'media/apps/one-passport.svg', apkUrl: 'downloads/OnePassport-Mobile-v10.5.0.apk', iosUrl: 'downloads/OnePassport-iOS.mobileconfig', desc: 'Post-quantum Ping PIN social messenger, HD VoIP audio/video calling & default siraOS support (Android APK + iOS WebClip).' },
     'pulsestudio-mobile-pro': { id: 'pulsestudio-mobile-pro', cat: 'apps', name: 'PulseStudio Mobile Pro (Android)', unit: 'Pro Unlock · Free APK', priceUsd: 19, badge: 'New Mobile APK', logo: 'media/apps/pulse-studio.svg', apkUrl: 'downloads/PulseStudio-Mobile-v10.4.0.apk', desc: 'Native Android mobile studio (v10.4.0 APK) with clean studio voices, character locking, 30-min documentary creator & 10-post scheduler.' },
@@ -542,7 +542,7 @@
         bindSpecularCards(osMount); observeReveals(osMount);
       }
       if (hwMount) {
-        hwMount.innerHTML = db.catalog.filter(i => i.cat === 'hardware' && !i.hiddenInGrid).map(renderStoreCard).join('');
+        hwMount.innerHTML = db.catalog.filter(i => (i.cat === 'suites' || i.cat === 'hardware') && !i.hiddenInGrid).map(renderStoreCard).join('');
         bindSpecularCards(hwMount); observeReveals(hwMount);
       }
       if (swMount) {
@@ -775,10 +775,10 @@
             <img src="${root}media/brand/sira-os-logo.svg" alt="siraOS" width="32" height="32">
           </div>
           <h4 style="font-family:var(--font-display); font-size:1.3rem; font-weight:900; margin-bottom:6px; color:#000;">Your order bag is ready</h4>
-          <p style="color:var(--muted); font-size:0.9rem; margin:0 0 20px;">Add any siraOS edition, Sovereign Hardware laptop, or flagship studio app for instant online checkout.</p>
+          <p style="color:var(--muted); font-size:0.9rem; margin:0 0 20px;">Add any siraOS edition, Sovereign Software Suite, or flagship studio app for instant digital activation.</p>
           <div class="cart-upsell-bar" style="justify-content:center; border-top:0; padding-top:0;">
             <button type="button" class="cart-upsell-chip" onclick="SiraCommerce.addToCart('siraos-pro', true)">+ siraOS Pro ($39)</button>
-            <button type="button" class="cart-upsell-chip" onclick="SiraCommerce.addToCart('sirabook-pro-14', true)">+ SiraBook 14" ($699)</button>
+            <button type="button" class="cart-upsell-chip" onclick="SiraCommerce.addToCart('sira-studio-creator-suite', true)">+ Sir A. Studio Suite ($149)</button>
             <button type="button" class="cart-upsell-chip" onclick="SiraCommerce.addToCart('pulsestudio-pro', true)">+ PulseStudio ($29)</button>
           </div>
         </div>`;

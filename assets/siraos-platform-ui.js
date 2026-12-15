@@ -18,7 +18,13 @@
   const SVG_ANDROID = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993 0 .5511-.4483.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></svg>';
   const SVG_APPLE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.16-.54 2.83-1.34"/></svg>';
   const SVG_YOUTUBE = '<svg width="20" height="14" viewBox="0 0 24 17" aria-hidden="true" style="flex-shrink:0;"><path fill="#FF0000" d="M23.5 2.66A3.01 3.01 0 0 0 21.38.53C19.5 0 12 0 12 0S4.5 0 2.62.53A3.01 3.01 0 0 0 .5 2.66 31.5 31.5 0 0 0 0 8.5a31.5 31.5 0 0 0 .5 5.84 3.01 3.01 0 0 0 2.12 2.13C4.5 17 12 17 12 17s7.5 0 9.38-.53a3.01 3.01 0 0 0 2.12-2.13A31.5 31.5 0 0 0 24 8.5a31.5 31.5 0 0 0-.5-5.84z"/><path fill="#FFFFFF" d="M9.6 12.14V4.86L15.9 8.5 9.6 12.14z"/></svg>';
-  const SVG_MAIL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0; color:#0052ff;"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
+  const SVG_GITHUB = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.82-.26.82-.58v-2.04c-3.34.72-4.04-1.6-4.04-1.6-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg>';
+  const SVG_LINKEDIN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true" style="flex-shrink:0;"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>';
+  const SVG_FACEBOOK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true" style="flex-shrink:0;"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94Z"/></svg>';
+  const SVG_INSTAGRAM = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#E1306C" aria-hidden="true" style="flex-shrink:0;"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/></svg>';
+  const SVG_WHATSAPP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true" style="flex-shrink:0;"><path d="M12.04 2a9.9 9.9 0 0 0-8.57 14.87L2 22l5.28-1.38A9.92 9.92 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.4 1.3-1.94 1.38-.5.07-1.14.1-1.84-.12-.43-.13-.98-.32-1.69-.62-2.97-1.28-4.9-4.3-5.05-4.5-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.78-.37h.56c.18 0 .42-.07.66.5.24.59.83 2.04.9 2.19.08.15.13.32.03.52-.1.2-.15.32-.3.5-.14.17-.31.38-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.64-.08.17-.2.74-.86.94-1.15.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.5.22.57.34.07.13.07.72-.17 1.4Z"/></svg>';
+  const SVG_MEDIUM = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>';
+  const SVG_MAIL = '<svg width="21" height="18" viewBox="4 8 56 48" fill="none" aria-hidden="true" style="flex-shrink:0;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,0.22);"><rect x="5.5" y="11" width="53" height="42" rx="3.2" fill="#F7F2E8" stroke="#C8BCA6" stroke-width="1.1"/><polygon points="5.5,11 12,11 9.5,14.5 5.5,14.5" fill="#D92323"/><polygon points="14,11 20.5,11 18,14.5 11.5,14.5" fill="#1B3B9B"/><polygon points="22.5,11 29,11 26.5,14.5 20,14.5" fill="#D92323"/><polygon points="31,11 37.5,11 35,14.5 28.5,14.5" fill="#1B3B9B"/><polygon points="39.5,11 46,11 43.5,14.5 37,14.5" fill="#D92323"/><polygon points="48,11 58.5,11 58.5,14.5 45.5,14.5" fill="#1B3B9B"/><polygon points="5.5,49.5 12,49.5 9.5,53 5.5,53" fill="#1B3B9B"/><polygon points="14,49.5 20.5,49.5 18,53 11.5,53" fill="#D92323"/><polygon points="22.5,49.5 29,49.5 26.5,53 20,53" fill="#1B3B9B"/><polygon points="31,49.5 37.5,49.5 35,53 28.5,53" fill="#D92323"/><polygon points="39.5,49.5 46,49.5 43.5,53 37,53" fill="#1B3B9B"/><polygon points="48,49.5 58.5,49.5 58.5,53 45.5,53" fill="#D92323"/><rect x="8.8" y="14.5" width="46.4" height="35" rx="1" fill="#F5EFE2"/><rect x="11" y="17" width="14.2" height="7.4" rx="1.2" fill="#1B45A6"/><path d="M13 20.7 L18.1 19.6 L23.2 20.7 L18.1 21.1 Z" fill="#FFFFFF"/><rect x="42.4" y="16.5" width="10" height="11" fill="#FFFFFF" stroke="#CFC6B4" stroke-width="0.8"/><rect x="43.6" y="17.7" width="7.6" height="8.6" fill="#82C7E6"/><circle cx="19.8" cy="36.8" r="8.5" stroke="#1E3F99" stroke-width="1.2" stroke-dasharray="2.4 1"/><path d="M16.2 40.3 L23.2 33.3 M23.5 36.2 C27 34.8 31 37.6 38.5 36.2 M23.5 39.8 C27 38.4 31 41.2 38.5 39.8" stroke="#1E3F99" stroke-width="1.4" stroke-linecap="round"/></svg>';
   const SVG_GLOBE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0; color:#059669;"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
 
   const LOCALE_CATALOG = [
@@ -60,7 +66,7 @@
       return window.SiraCommerce.getSiteRoot();
     }
     const p = location.pathname.replace(/^\/siraOS/i, '') || '/';
-    return /^\/(apps|pricing|partners|deck|checkout|founder|siraos|os|account|directory|ecosystem|onepassport|nosakhare-alex-usiomoifo)(\/|$)/i.test(p) ? '../' : './';
+    return /^\/(apps|pricing|partners|deck|checkout|founder|siraos|os|account|directory|ecosystem|onepassport|downloads|mobile-app|pulse-mobile|nosakhare-alex-usiomoifo)(\/|$)/i.test(p) ? '../' : './';
   }
 
   function waUrl(text) {
@@ -309,18 +315,21 @@
         </div>
       </div>`;
 
-    let profileInitials = 'SA';
+    let authSession = null;
     try {
-      const prof = JSON.parse(localStorage.getItem('siraos_user_profile_v1') || 'null');
-      if (prof && prof.name) {
-        profileInitials = prof.name.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'SA';
-      }
+      authSession = JSON.parse(localStorage.getItem('siraos_auth_session_v1') || 'null');
     } catch (_) {}
     const acctBtn = document.createElement('a');
     acctBtn.className = 'account-nav-pill';
     acctBtn.href = `${root}account/`;
-    acctBtn.title = 'Open Your Sir A Account Dashboard';
-    acctBtn.innerHTML = `<span class="account-nav-av notranslate">${profileInitials}</span><span>Account</span>`;
+    if (authSession && authSession.email) {
+      const initials = (authSession.name || authSession.email).trim().split(/[\s@._-]+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'U';
+      acctBtn.title = 'Open Your Sir A Account';
+      acctBtn.innerHTML = `<span class="account-nav-av notranslate">${initials}</span><span>Account</span>`;
+    } else {
+      acctBtn.title = 'Sign In to Your Sir A Account';
+      acctBtn.innerHTML = `<span class="account-nav-av notranslate"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 5-5.5 8-5.5s6.4 1.7 8 5.5"/></svg></span><span>Sign In</span>`;
+    }
 
     actions.prepend(acctBtn);
     actions.prepend(picker);
@@ -367,17 +376,35 @@
       img.replaceWith(wrap);
     });
 
-    // 2B. Enhance "Official YouTube" & YouTube links with real Red YouTube icon
-    document.querySelectorAll('a[href*="youtube.com/@siraOS_official"]').forEach(a => {
-      if (a.dataset.ytEnhanced) return;
+    // 2B. Enhance YouTube links with real Red YouTube SVG icon
+    document.querySelectorAll('a[href*="youtube.com"], a[href*="youtu.be"]').forEach(a => {
+      if (a.dataset.ytEnhanced || a.querySelector('svg')) return;
       a.dataset.ytEnhanced = '1';
       const txt = a.textContent.trim();
-      a.classList.add('yt-brand-badge');
-      a.innerHTML = `${SVG_YOUTUBE}<span class="yt-txt-dark">${txt || 'Official YouTube'}</span>`;
+      a.classList.add('yt-brand-badge', 'inline-brand-ico');
+      a.innerHTML = `${SVG_YOUTUBE}<span>${txt || 'YouTube'}</span>`;
     });
 
-    // 2C. Add Mail envelope icon next to nosa.telecom@msn.com links (avoid double-adding)
-    document.querySelectorAll('a[href^="mailto:nosa.telecom@msn.com"]').forEach(a => {
+    // 2B2. Enhance GitHub, LinkedIn, Facebook, Instagram, WhatsApp & Medium links with crisp brand SVGs
+    const socialRules = [
+      { sel: 'a[href*="github.com"]', svg: SVG_GITHUB },
+      { sel: 'a[href*="linkedin.com"]', svg: SVG_LINKEDIN },
+      { sel: 'a[href*="facebook.com"]', svg: SVG_FACEBOOK },
+      { sel: 'a[href*="instagram.com"]', svg: SVG_INSTAGRAM },
+      { sel: 'a[href*="wa.me"]', svg: SVG_WHATSAPP },
+      { sel: 'a[href*="medium.com"]', svg: SVG_MEDIUM }
+    ];
+    socialRules.forEach(({ sel, svg }) => {
+      document.querySelectorAll(sel).forEach(a => {
+        if (a.dataset.icoEnhanced || a.querySelector('svg') || a.classList.contains('brand')) return;
+        a.dataset.icoEnhanced = '1';
+        a.classList.add('inline-brand-ico');
+        a.insertAdjacentHTML('afterbegin', svg);
+      });
+    });
+
+    // 2C. Add authentic siraOS Classic Air-Mail Envelope SVG next to all mailto: links
+    document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
       if (a.dataset.icoEnhanced || a.querySelector('svg')) return;
       a.dataset.icoEnhanced = '1';
       a.classList.add('inline-brand-ico');
@@ -465,8 +492,8 @@
                   <option value="Windows/macOS Migration &amp; Printers">Automatic File Migration &amp; Universal Printer Setup</option>
                   <option value="PulseStudio 4K / Mobile Pro APK">PulseStudio 4K Pro &amp; Mobile v10.4.0 APK Support</option>
                   <option value="siraTrade Quant AI Desk">siraTrade AI Stock, Options, FX &amp; Crypto Desk</option>
-                  <option value="Sovereign Hardware &amp; Mac VM">SiraBook Pro, SiraBox, SiraStation &amp; Mac VM Setup</option>
-                  <option value="Hardware OEM / ODM Preload">Hardware OEM / ODM Factory Preload Licensing</option>
+                  <option value="Sovereign Software Suites &amp; Mac VM">siraCloud Vault, Sir A. Studio Suite &amp; Mac VM Setup</option>
+                  <option value="OEM Software Preload Licensing">OEM / ODM Factory Software Preload Licensing</option>
                   <option value="Enterprise &amp; Government Pilot">Enterprise, Bank, University &amp; Gov Volume Pilot</option>
                   <option value="Investor &amp; Equity Shareholder">Investor &amp; Equity Shareholder Relations</option>
                   <option value="Post-Quantum Security Disclosure">SQOV-1024 Security Audit / Responsible Disclosure</option>
@@ -474,11 +501,11 @@
               </div>
               <div class="field">
                 <label for="cmName">Your Full Name *</label>
-                <input id="cmName" name="fullName" type="text" required placeholder="e.g., Alex Morgan">
+                <input id="cmName" name="fullName" type="text" required placeholder="Your full name">
               </div>
               <div class="field">
                 <label for="cmEmail">Email Address *</label>
-                <input id="cmEmail" name="email" type="email" required placeholder="you@company.com">
+                <input id="cmEmail" name="email" type="email" required placeholder="name@organization.com">
               </div>
               <div class="field">
                 <label for="cmOrg">Company / Organization (Optional)</label>
@@ -562,7 +589,7 @@
             <h4>Privacy Policy — Zero Telemetry by Architecture</h4>
             <p>siraOS 10.0.0 LTS, ONE Passport (1Passport), and all Sir A Studios desktop &amp; mobile products are engineered on strict digital sovereignty: <strong>we do not harvest personal files, keystrokes, local AI prompts, or behavioral telemetry</strong>.</p>
             <ul>
-              <li><strong>Order &amp; License Fulfillment:</strong> Name, email, country, and order reference solely to issue signed license keys, 15-day trials, receipts, and hardware shipments.</li>
+              <li><strong>Order &amp; License Fulfillment:</strong> Name, email, country, and order reference solely to issue signed license keys, 15-day trials, and digital invoices.</li>
               <li><strong>Anti-Fraud Trial Integrity:</strong> Free 15-day trials use one-way salted hashes of email + device signature verified against Server Network UTC time to prevent duplicate abuse while keeping personal data private.</li>
               <li><strong>Payment Security:</strong> Card numbers and PayPal credentials are tokenized directly by PCI-DSS Level 1 processors (Square &amp; PayPal).</li>
             </ul>
@@ -570,18 +597,18 @@
           </div>
           <div class="sv-policy-pane" id="svLegalPane-terms">
             <h4>Terms of Service</h4>
-            <p>By downloading siraOS 10.0.0 LTS, ONE Passport, PulseStudio Mobile Pro, or ordering licenses and Sovereign Hardware from Sir A Studios &amp; NT Network Solutions, you agree to transparent commercial &amp; personal terms.</p>
+            <p>By downloading siraOS 10.0.0 LTS, ONE Passport, PulseStudio Mobile Pro, or ordering digital licenses and Software Suites from Sir A Studios &amp; NT Network Solutions, you agree to transparent commercial &amp; personal terms.</p>
             <ul>
               <li><strong>Digital Licenses:</strong> Pro, PulseStudio, ONE Passport Pro, SoundBooster, SiraWork, and SQOV-1024 one-time licenses grant perpetual usage for the purchased major release track.</li>
               <li><strong>Quantitative Trading Disclaimer (siraTrade):</strong> siraTrade provides simulation, analytics, and human-approved execution tools; users remain solely responsible for financial decisions.</li>
             </ul>
           </div>
           <div class="sv-policy-pane" id="svLegalPane-refunds">
-            <h4>Refunds, 15-Day Free Trials &amp; Hardware Warranty</h4>
+            <h4>Refunds, 15-Day Free Trials &amp; Digital Guarantee</h4>
             <ul>
               <li><strong>15-Day Free Trial (TRIAL15-AUTO):</strong> Every new customer/device receives one full 15-day trial with $0 charged upfront, tracked by Network UTC time.</li>
-              <li><strong>30-Day Digital Guarantee:</strong> Standalone software licenses carry a 30-day technical guarantee.</li>
-              <li><strong>1-Year Hardware Warranty:</strong> Every SiraBox, SiraBook Pro 14&quot;, and SiraStation Pro ships QA-certified with a 1-year warranty and 14-day return eligibility.</li>
+              <li><strong>30-Day Digital Guarantee:</strong> Standalone software licenses and Sir A. Studio Suites carry a 30-day technical guarantee.</li>
+              <li><strong>Instant Cloud Delivery:</strong> All siraOS Pro, siraCloud Vault, Studio Suite, and Institutional Seat Pack keys deliver digitally with zero shipping delays.</li>
             </ul>
           </div>
           <div class="sv-policy-pane" id="svLegalPane-licensing">
@@ -734,10 +761,10 @@
     if (/(migrate|windows|mac|vm|files|backup|parallels)/.test(low)) {
       return `<strong>Auto Migration &amp; Mac VM:</strong> <code>siraos-os-migrate</code> detects existing Windows or macOS partitions and safely organizes your Photos, Documents, Music &amp; Projects into native siraOS folders. You can also run siraOS smoothly on Apple Silicon &amp; Intel Macs inside Parallels / UTM / QEMU!`;
     }
-    if (/(price|cost|buy|pro|hardware|laptop|sirabook|sirabox|pulsestudio)/.test(low)) {
-      return `<strong>siraOS Pricing &amp; Hardware:</strong> Community LTS is <strong>Free</strong>; siraOS Pro is <strong>$39 one-time</strong>; PulseStudio Mobile &amp; 1Passport Pro are <strong>$19</strong> (Free APK/iOS apps!); SiraBox Mini-PC is <strong>$499</strong>; SiraBook Pro 14&quot; is <strong>$699</strong>. Visit the <a href="${root}pricing/">Official Store</a> or start a <strong>Free 15-Day Trial</strong> at <a href="${root}checkout/">Checkout</a>.`;
+    if (/(price|cost|buy|pro|suite|cloud|studio|pulsestudio|license)/.test(low)) {
+      return `<strong>siraOS Software &amp; Suite Pricing:</strong> Community LTS is <strong>Free</strong>; siraOS Pro is <strong>$39 one-time</strong>; PulseStudio Mobile &amp; 1Passport Pro are <strong>$19</strong> (Free APK/iOS apps!); siraCloud Sovereign Vault is <strong>$49/yr</strong>; Sir A. Studio AI Developer &amp; Creator Suite is <strong>$149 lifetime</strong>; Institutional 10-Seat Pack is <strong>$499</strong>. Visit the <a href="${root}pricing/">Official Store</a> or start a <strong>Free 15-Day Trial</strong> at <a href="${root}checkout/">Checkout</a>.`;
     }
-    return `Your message has been logged to <strong>Sir A's 1Passport Sovereign Desk</strong> (<code>${getOrMintPingPin()}</code>). Ask me about <strong>USB ISO installation</strong>, <strong>15-day free trial</strong>, <strong>Android/iOS 1Passport apps</strong>, <strong>universal printers</strong>, or <strong>hardware orders</strong> — or connect directly via 1Passport / WhatsApp below.`;
+    return `Your message has been logged to <strong>Sir A's 1Passport Sovereign Desk</strong> (<code>${getOrMintPingPin()}</code>). Ask me about <strong>USB ISO installation</strong>, <strong>15-day free trial</strong>, <strong>Android/iOS 1Passport apps</strong>, <strong>universal printers</strong>, or <strong>software licensing</strong> — or connect directly via 1Passport / WhatsApp below.`;
   }
 
   function mountSirALiveChat() {

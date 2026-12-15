@@ -161,7 +161,7 @@
           <button id="removePromoBtn" type="button" class="hidden" onclick="clearPromo()" style="background:none;border:none;color:#a1a1aa;font-size:11px;font-weight:700;cursor:pointer;">Remove</button>
         </div>
         <div class="promo-row">
-          <input id="promoInput" class="inp" type="text" placeholder="e.g. SIRALIFE-VIP or LAUNCH50" style="text-transform:uppercase;font-family:monospace;font-weight:800;letter-spacing:.05em;" />
+          <input id="promoInput" class="inp" type="text" placeholder="Enter promo or activation code" style="text-transform:uppercase;font-family:monospace;font-weight:800;letter-spacing:.05em;" />
           <button type="button" class="promo-btn" onclick="applyPromo()">Apply</button>
         </div>
         <div id="promoOk" class="ok-banner hidden"></div>
@@ -376,12 +376,12 @@
 
       labelEl.textContent = pr.label;
       if (pr.bypassed) {
-        amtEl.innerHTML = `<span style="text-decoration:line-through;color:#71717a;margin-right:6px;">$${pr.base.toFixed(2)}</span><span style="color:#34d399;">$0.00</span>`;
+        amtEl.innerHTML = `<span style="text-decoration:line-through;color:#a1a1aa;margin-right:6px;">$${pr.base.toFixed(2)}</span><span style="color:#34d399;">$0.00</span>`;
         cardSec.classList.add('hidden');
         btn.classList.add('emerald');
         btn.textContent = `✦ Bypass Billing & Activate ${activeApp.name} ($0.00)`;
       } else if (pr.discount > 0) {
-        amtEl.innerHTML = `<span style="text-decoration:line-through;color:#71717a;margin-right:6px;">$${pr.base.toFixed(2)}</span><span style="color:#fcd34d;">$${pr.final.toFixed(2)}</span>`;
+        amtEl.innerHTML = `<span style="text-decoration:line-through;color:#a1a1aa;margin-right:6px;">$${pr.base.toFixed(2)}</span><span style="color:#fcd34d;">$${pr.final.toFixed(2)}</span>`;
         cardSec.classList.remove('hidden');
         btn.classList.remove('emerald');
         btn.textContent = `Pay $${pr.final.toFixed(2)} & Activate ${activeApp.name} →`;
@@ -455,7 +455,7 @@
           }
           if (sha256Hex(enteredEmail) !== String(found.boundEmailHash).toLowerCase()) {
             appliedPromo = null;
-            errEl.textContent = 'This code belongs to a different email address activated on the admin panel.';
+            errEl.textContent = 'This code is assigned to a different licensed account email address.';
             errEl.classList.remove('hidden');
             updateSummary();
             return;
@@ -480,7 +480,7 @@
       if (emailMatches.length > 0) {
         if (!enteredEmail || !enteredEmail.includes('@')) {
           appliedPromo = null;
-          errEl.textContent = 'Enter the email address activated on the admin panel above to verify this activation code.';
+          errEl.textContent = 'Enter your licensed account email address above to verify this activation code.';
           errEl.classList.remove('hidden');
           updateSummary();
           return;
@@ -489,14 +489,14 @@
         const verified = emailMatches.find((e) => String(e.pairHash || '').toLowerCase() === pairHash);
         if (!verified) {
           appliedPromo = null;
-          errEl.textContent = 'This activation code belongs to a different email address. Enter the exact email activated on the admin panel.';
+          errEl.textContent = 'This activation code is bound to a different email address. Enter the exact licensed email.';
           errEl.classList.remove('hidden');
           updateSummary();
           return;
         }
         if (verified.maxActivations > 0 && verified.activationsUsed >= verified.maxActivations) {
           appliedPromo = null;
-          errEl.textContent = 'Maximum activation uses reached for this email. Increase limits in the Owner Admin Panel.';
+          errEl.textContent = 'Maximum activation uses reached for this email. Contact Sir A Support to expand device slots.';
           errEl.classList.remove('hidden');
           updateSummary();
           return;
@@ -513,7 +513,7 @@
           (allowedProds.includes('sovereign-2tb-elite') && ['siraos-pro', 'pulsestudio-mobile', 'pulsestudio-pro', 'sira-studio', 'book-studio', 'media-studio'].includes(targetId));
         if (!isAllowedForApp) {
           appliedPromo = null;
-          errEl.textContent = `This activation code for ${enteredEmail} does not include ${activeApp.name}. Add this product under "Edit Code & Products" in the Owner Admin Panel.`;
+          errEl.textContent = `This activation code for ${enteredEmail} does not include ${activeApp.name}. Contact Sir A Support or add it in your Account.`;
           errEl.classList.remove('hidden');
           updateSummary();
           return;
@@ -525,7 +525,7 @@
           bypassPlanId: targetPlan,
           promoType: verified.isLifetime ? 'lifetime_unlock' : 'free_days',
           valueNum: 100,
-          label: `Verified Admin Activation for ${enteredEmail}`,
+          label: `Verified License Activation for ${enteredEmail}`,
           isEmailActivationCode: true,
         };
         document.getElementById('removePromoBtn').classList.remove('hidden');

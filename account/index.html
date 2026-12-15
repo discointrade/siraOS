@@ -1,546 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Sir A Account — Dashboard, Orders, Licenses &amp; Billing | siraOS</title>
-  <meta name="description" content="Manage your Sir A Studios &amp; siraOS account, order history, printable invoices, software licenses, subscription renewals, PulseStudio Mobile APK downloads, saved payment options, and Sovereign hardware warranty.">
-  <link rel="icon" type="image/svg+xml" href="../media/brand/sira-os-logo.svg">
+  <meta name="theme-color" content="#001435">
+  <title>Sir A Account — Licenses, Orders &amp; Cloud Sync | siraOS 10.0.0 LTS</title>
+  <meta name="description" content="Sign in to your Sir A Account to manage siraOS 10.0.0 LTS licenses, siraCloud Sovereign Vault, order receipts, and account security.">
+  <link rel="canonical" href="https://discointrade.github.io/siraOS/account/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/siraos-bright.css?v=10.3">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/siraos-bright.css?v=10.4">
   <style>
-    body.account-body {
-      background: #f3f5f9;
-      color: var(--ink);
-    }
-    .acc-shell {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 26px 24px 80px;
-      display: grid;
-      grid-template-columns: 272px minmax(0, 1fr);
-      gap: 24px;
-      align-items: start;
-    }
+    body { background: #f4f7fc; }
+    .acc-stage { padding: 108px 0 76px; min-height: calc(100vh - 280px); }
+    .auth-shell { max-width: 490px; margin: 0 auto; background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.11); border-radius: 28px; padding: 34px 32px; box-shadow: 0 26px 64px -26px rgba(0, 20, 53, 0.20); }
+    .auth-brand-top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: 999px; background: #eef3fb; margin-bottom: 20px; }
+    .auth-tab { border: 0; border-radius: 999px; padding: 10px 14px; font-weight: 800; font-size: 0.86rem; background: transparent; color: var(--muted); cursor: pointer; transition: all .16s ease; }
+    .auth-tab.active { background: #ffffff; color: #001435; box-shadow: 0 6px 16px rgba(0, 20, 53, 0.10); }
+    .auth-err { display: none; padding: 11px 14px; border-radius: 12px; background: #fff1f2; border: 1px solid #fecdd3; color: #b91c1c; font-size: 0.83rem; font-weight: 700; margin-bottom: 14px; }
+    .acc-member-grid { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .acc-rail { background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.10); border-radius: 24px; padding: 22px; box-shadow: var(--shadow-sm); }
+    .acc-av-circle { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #003087, #0052ff); color: #ffffff; font-family: var(--font-display); font-weight: 900; font-size: 1.2rem; display: grid; place-items: center; flex-shrink: 0; }
+    .acc-nav-btn { width: 100%; border: 0; background: transparent; text-align: left; padding: 11px 14px; border-radius: 12px; font-weight: 700; font-size: 0.88rem; color: #1a2947; cursor: pointer; transition: all .15s ease; }
+    .acc-nav-btn:hover { background: #f1f5fb; color: #001435; }
+    .acc-nav-btn.active { background: #001435; color: #ffffff; }
+    .acc-hero-card { background: linear-gradient(135deg, #001435 0%, #003087 65%, #0052ff 100%); color: #ffffff; border-radius: 24px; padding: 26px 28px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .acc-hero-card h2 { color: #ffffff; margin: 0 0 6px; font-size: 1.55rem; }
+    .acc-hero-card p { color: rgba(235, 243, 255, 0.88); margin: 0; font-size: 0.9rem; }
+    .acc-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .acc-kpi-tile { background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.09); border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow-xs); }
+    .acc-kpi-tile strong { display: block; font-family: var(--font-display); font-size: 1.75rem; color: #001435; }
+    .acc-kpi-tile span { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+    .acc-panel-card { background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.09); border-radius: 22px; padding: 24px; box-shadow: var(--shadow-xs); }
+    .acc-row-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 13px 16px; border-radius: 14px; background: #f7f9fd; border: 1px solid rgba(0, 20, 53, 0.08); margin-bottom: 10px; }
+    .acc-pill { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; background: #eef3fb; color: #003087; }
+    .acc-pill.ok { background: #ecfdf5; color: #047857; }
+    .acc-empty-box { text-align: center; padding: 30px 18px; background: #f8fafd; border: 1px dashed rgba(0, 20, 53, 0.16); border-radius: 18px; }
+    .acc-empty-box p { color: var(--muted); font-size: 0.88rem; margin: 6px auto 16px; max-width: 460px; }
 
-    /* Microsoft-Account-Style Left Navigation Rail */
-    .acc-rail {
-      position: sticky;
-      top: 96px;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid rgba(12, 23, 44, 0.08);
-      border-radius: 22px;
-      padding: 18px 14px;
-      box-shadow: 0 14px 36px rgba(10, 22, 48, 0.06);
-    }
-    .acc-rail-user {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 8px 10px 16px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-    }
-    .acc-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #003087, #0070ff);
-      color: #fff;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1rem;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      overflow: hidden;
-      box-shadow: 0 8px 18px rgba(0, 82, 255, 0.24);
-    }
-    .acc-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .acc-rail-name { font-weight: 800; font-size: 0.94rem; color: var(--ink); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .acc-rail-email { font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-    .acc-rail-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: #057a55;
-      background: #ecfdf5;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-top: 5px;
-    }
-
-    .acc-nav { display: flex; flex-direction: column; gap: 4px; }
-    .acc-nav-btn {
-      position: relative;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 11px 12px;
-      border: 0;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--ink-2);
-      font-family: inherit;
-      font-size: 0.89rem;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      transition: background 0.16s ease, color 0.16s ease;
-    }
-    .acc-nav-btn:hover { background: #f1f5fb; color: #000; }
-    .acc-nav-btn.active {
-      background: #eaf1ff;
-      color: #0043d1;
-      font-weight: 800;
-    }
-    .acc-nav-btn.active::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 9px;
-      bottom: 9px;
-      width: 3.5px;
-      border-radius: 4px;
-      background: #0052ff;
-    }
-    .acc-nav-ico {
-      width: 22px;
-      height: 22px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .acc-nav-ico img { width: 20px; height: 20px; object-fit: contain; }
-    .acc-nav-count {
-      margin-left: auto;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(0, 82, 255, 0.10);
-      color: #0043d1;
-    }
-
-    .acc-rail-foot {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .acc-rail-foot button,
-    .acc-rail-foot a {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 0;
-      background: transparent;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      text-decoration: none;
-      text-align: left;
-    }
-    .acc-rail-foot button:hover,
-    .acc-rail-foot a:hover { background: #f4f7fc; color: var(--ink); }
-
-    /* Main Fluent Workspace */
-    .acc-main { min-width: 0; display: flex; flex-direction: column; gap: 20px; }
-    .acc-panel { display: none; flex-direction: column; gap: 20px; animation: accFade 0.24s ease; }
-    .acc-panel.active { display: flex; }
-    @keyframes accFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* Microsoft-Style Hero Welcome Banner */
-    .acc-hero-banner {
-      background: linear-gradient(125deg, #001c4b 0%, #003a9b 52%, #0066ff 100%);
-      color: #fff;
-      border-radius: 24px;
-      padding: 28px 30px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      box-shadow: 0 22px 48px rgba(0, 36, 98, 0.22);
-      position: relative;
-      overflow: hidden;
-    }
-    .acc-hero-banner::after {
-      content: "";
-      position: absolute;
-      right: -60px;
-      top: -80px;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.20), transparent 68%);
-      pointer-events: none;
-    }
-    .acc-hero-left { display: flex; align-items: center; gap: 18px; position: relative; z-index: 1; }
-    .acc-hero-avatar {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      border: 3px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.16);
-      display: grid;
-      place-items: center;
-      font-family: var(--font-display);
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: #fff;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .acc-hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .acc-hero-left h1 {
-      font-size: clamp(1.38rem, 2.4vw, 1.92rem);
-      color: #fff;
-      margin: 0 0 4px;
-      letter-spacing: -0.025em;
-    }
-    .acc-hero-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.88);
-    }
-    .acc-hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #fff;
-    }
-    .acc-hero-actions { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
-
-    /* Fluent Cards */
-    .ms-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .ms-kpi {
-      background: #fff;
-      border: 1px solid rgba(12, 23, 44, 0.08);
-      border-radius: 18px;
-      padding: 18px 20px;
-      box-shadow: 0 6px 20px rgba(10, 22, 48, 0.04);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .ms-kpi-ico {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      background: #f2f6ff;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .ms-kpi-ico img { width: 28px; height: 28px; object-fit: contain; }
-    .ms-kpi-val { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--ink); line-height: 1.1; }
-    .ms-kpi-lbl { font-size: 0.77rem; font-weight: 600; color: var(--muted); margin-top: 3px; }
-
-    .ms-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .ms-card {
-      background: #fff;
-      border: 1px solid rgba(12, 23, 44, 0.08);
-      border-radius: 20px;
-      padding: 22px 24px;
-      box-shadow: 0 8px 26px rgba(10, 22, 48, 0.04);
-    }
-    .ms-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-    }
-    .ms-card-title {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-    .ms-card-title img { width: 28px; height: 28px; object-fit: contain; }
-    .ms-card-title h2, .ms-card-title h3 {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .ms-link-btn {
-      border: 0;
-      background: transparent;
-      color: #0052ff;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 8px;
-    }
-    .ms-link-btn:hover { background: #eaf1ff; }
-
-    /* Product & License Row Items */
-    .acc-item-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 16px;
-      border-radius: 15px;
-      border: 1px solid var(--line);
-      background: #fbfcff;
-      margin-bottom: 10px;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-    .acc-item-row:last-child { margin-bottom: 0; }
-    .acc-item-row:hover { border-color: rgba(0, 82, 255, 0.25); box-shadow: 0 6px 18px rgba(0, 48, 135, 0.06); }
-    .acc-app-ico {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      background: #fff;
-      border: 1px solid rgba(12, 23, 44, 0.08);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(10, 22, 48, 0.05);
-    }
-    .acc-app-ico img { width: 30px; height: 30px; object-fit: contain; }
-    .acc-item-main { flex: 1; min-width: 0; }
-    .acc-item-main strong { display: block; font-size: 0.94rem; color: var(--ink); }
-    .acc-item-main small { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
-    .acc-item-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .status-pill.green { background: #ecfdf5; color: #057a55; }
-    .status-pill.blue { background: #eaf1ff; color: #0043d1; }
-    .status-pill.amber { background: #fffbeb; color: #b45309; }
-    .status-pill.slate { background: #f1f5f9; color: #475569; }
-
-    /* Fluent Switch Toggle (for Auto-Renew / Security Options) */
-    .ms-switch {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--ink-2);
-      user-select: none;
-    }
-    .ms-switch input { display: none; }
-    .ms-switch-track {
-      width: 40px;
-      height: 22px;
-      border-radius: 999px;
-      background: #cbd5e1;
-      position: relative;
-      transition: background 0.18s ease;
-    }
-    .ms-switch-track::after {
-      content: "";
-      position: absolute;
-      left: 3px;
-      top: 3px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
-      transition: transform 0.18s ease;
-    }
-    .ms-switch input:checked + .ms-switch-track { background: #0052ff; }
-    .ms-switch input:checked + .ms-switch-track::after { transform: translateX(18px); }
-
-    /* License Key Chip */
-    .key-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 10px;
-      border-radius: 9px;
-      background: #f1f5f9;
-      border: 1px solid #dbe2ee;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.77rem;
-      color: #0f172a;
-      margin-top: 6px;
-    }
-    .key-box button {
-      border: 0;
-      background: #fff;
-      color: #0052ff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      cursor: pointer;
-      border: 1px solid rgba(0, 82, 255, 0.2);
-    }
-
-    /* Profile & Payment Forms */
-    .ms-form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .ms-field { display: flex; flex-direction: column; gap: 5px; }
-    .ms-field.full { grid-column: 1 / -1; }
-    .ms-field label { font-size: 0.79rem; font-weight: 700; color: var(--ink-2); }
-    .ms-field input, .ms-field select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--line-strong);
-      background: #fff;
-      font-family: inherit;
-      font-size: 0.9rem;
-      color: var(--ink);
-    }
-    .ms-field input:focus, .ms-field select:focus {
-      outline: none;
-      border-color: #0052ff;
-      box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.12);
-    }
-
-    /* Payment Cards Visual */
-    .pay-card-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .pay-method-tile {
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px 18px;
-      background: #fbfcff;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      position: relative;
-    }
-    .pay-method-tile.is-default {
-      border-color: #0052ff;
-      background: #f5f9ff;
-      box-shadow: 0 8px 22px rgba(0, 82, 255, 0.08);
-    }
-    .pay-method-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .pay-method-brand { display: flex; align-items: center; gap: 10px; }
-    .pay-method-brand img { height: 24px; width: auto; max-width: 56px; object-fit: contain; }
-
-    /* Orders Table */
-    .order-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-    .order-toolbar input {
-      flex: 1;
-      min-width: 200px;
-      padding: 9px 13px;
-      border-radius: 11px;
-      border: 1px solid var(--line-strong);
-      font-family: inherit;
-      font-size: 0.88rem;
-    }
-    .order-filter-pill {
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: #fff;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--ink-2);
-      cursor: pointer;
-    }
-    .order-filter-pill.active { background: #000; color: #fff; border-color: #000; }
-
-    /* Invoice Preview Modal */
-    .inv-backdrop {
-      position: fixed; inset: 0; z-index: 120;
-      background: rgba(6, 16, 36, 0.56);
-      backdrop-filter: blur(8px);
-      display: none; place-items: center; padding: 20px;
-    }
-    .inv-backdrop.open { display: grid; }
-    .inv-dialog {
-      width: min(640px, 100%);
-      max-height: 88vh;
-      overflow-y: auto;
-      background: #fff;
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: 0 28px 80px rgba(0, 14, 42, 0.34);
-    }
-    .inv-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.88rem; }
-    .inv-table th, .inv-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; }
-    .inv-table th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; }
-
-    /* Mobile Rail Drawer Collapse */
-    @media (max-width: 980px) {
-      .acc-shell { grid-template-columns: 1fr; padding: 18px 16px 70px; }
-      .acc-rail { position: static; }
-      .acc-nav { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
-      .acc-nav-btn { width: auto; white-space: nowrap; }
-      .acc-nav-btn.active::before { left: 10px; right: 10px; top: auto; bottom: 0; width: auto; height: 3px; }
-      .acc-rail-foot { display: none; }
-      .ms-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .ms-grid-2, .pay-card-grid, .ms-form-grid { grid-template-columns: 1fr; }
+    /* Elevated Online Control Center Layout */
+    .ctrl-shell { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .ctrl-sidebar { background: #040d24; color: #ffffff; border-radius: 24px; padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 24px 60px -22px rgba(4, 13, 36, 0.45); }
+    .ctrl-id-card { padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); }
+    .ctrl-nav { display: flex; flex-direction: column; gap: 5px; }
+    .ctrl-nav-btn { width: 100%; border: 0; background: transparent; color: rgba(255, 255, 255, 0.80); text-align: left; padding: 10px 13px; border-radius: 12px; font-size: 0.83rem; font-weight: 700; cursor: pointer; transition: all .15s ease; }
+    .ctrl-nav-btn:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+    .ctrl-nav-btn.active { background: #0052ff; color: #ffffff; box-shadow: 0 8px 20px -6px rgba(0, 82, 255, 0.55); }
+    .ctrl-main { min-width: 0; }
+    .ctrl-topbar { background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.10); border-radius: 20px; padding: 18px 22px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; box-shadow: var(--shadow-xs); }
+    .ctrl-card { background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.10); border-radius: 22px; padding: 22px 24px; margin-bottom: 18px; box-shadow: var(--shadow-xs); }
+    .ctrl-card h3 { margin: 0 0 14px; font-size: 1.18rem; color: #001435; }
+    .ctrl-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .ctrl-card-head h3 { margin: 0; }
+    .boot-preview-stage { border-radius: 18px; padding: 26px 20px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.14); }
+    @media (max-width: 960px) {
+      .acc-member-grid, .ctrl-shell { grid-template-columns: 1fr; }
+      .auth-shell { padding: 24px 20px; }
     }
     @media print {
-      .site-header, .acc-rail, .sv-chat-dock, .btn, .ms-link-btn { display: none !important; }
-      .acc-shell { display: block; padding: 0; }
+      .site-header, .site-footer, .sira-chat-dock, .sira-chat-launcher, .acc-rail, .ctrl-sidebar { display: none !important; }
     }
   </style>
 </head>
-<body class="account-body">
-
-  <!-- Mastercard-Style Liquid Glass Curved Top Navigation -->
-  <header class="site-header">
+<body>
+  <header class="site-header scrolled">
     <div class="header-inner">
       <a class="brand" href="../">
-        <img src="../media/brand/sira-os-logo.svg" alt="siraOS Official Logo" width="38" height="38">
-        <span class="brand-text">siraOS</span>
-        <span class="brand-tag">10.0 LTS</span>
+        <span class="brand-logo-wrap">
+          <img class="logo-black" src="../media/brand/sira-os-mark-black.svg" alt="siraOS Logo" width="40" height="40">
+          <img class="logo-white" src="../media/brand/sira-os-mark-white.svg" alt="siraOS Logo" width="40" height="40">
+        </span>
+        <span>siraOS</span>
+        <span class="brand-sub">10.0.0 LTS</span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
-      <nav class="nav-links" id="mainNav">
-        <a href="../">siraOS</a>
+      <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
+        <a href="../">Home</a>
         <a href="../apps/">Apps</a>
         <a href="../pricing/">Store</a>
         <a href="../siraos/">Specs</a>
@@ -548,1225 +85,227 @@
         <a href="../founder/">Founder</a>
       </nav>
       <div class="header-actions">
-        <span class="geo-pill" data-geo-pill title="Region">🇺🇸 US</span>
-        <select class="curr-select" aria-label="Display Currency">
-          <option value="USD">USD ($)</option>
-          <option value="EUR">EUR (€)</option>
-          <option value="GBP">GBP (£)</option>
-          <option value="CAD">CAD (CA$)</option>
-          <option value="AED">AED</option>
-          <option value="NGN">NGN (₦)</option>
-        </select>
-        <button class="cart-btn" type="button" data-open-cart aria-label="Open Cart">
-          Bag <span class="cart-badge" data-cart-count>0</span>
+        <button type="button" class="cart-trigger" onclick="window.SiraCommerce?.openCartDrawer()" aria-label="Open Order Bag">
+          <span>🛒</span>
+          <span class="cart-badge" data-cart-count>0</span>
         </button>
-        <a class="btn btn-primary btn-sm" href="../pricing/">Shop Store</a>
+        <a class="btn btn-black btn-sm" href="../pricing/">Shop Store</a>
+        <button type="button" class="menu-toggle" id="accMenuToggle" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
   </header>
 
-  <main class="acc-shell">
-    <!-- Left Microsoft-Account-Style Navigation Rail -->
-    <aside class="acc-rail" aria-label="Account Navigation">
-      <div class="acc-rail-user">
-        <div class="acc-avatar" id="railAvatar">SA</div>
-        <div style="min-width:0;">
-          <div class="acc-rail-name" id="railName">Sir A Account Member</div>
-          <div class="acc-rail-email" id="railEmail">nosa.telecom@msn.com</div>
-          <span class="acc-rail-badge">● Sovereign ID Active</span>
-        </div>
-      </div>
-
-      <nav class="acc-nav" id="accNav">
-        <button type="button" class="acc-nav-btn active" data-tab="overview">
-          <span class="acc-nav-ico"><img src="../media/apps/sira-os-logo.svg" alt=""></span>
-          <span>Account Overview</span>
-        </button>
-        <button type="button" class="acc-nav-btn" data-tab="profile">
-          <span class="acc-nav-ico"><img src="../media/apps/living-intelligence.svg" alt=""></span>
-          <span>Your Info &amp; Profile</span>
-        </button>
-        <button type="button" class="acc-nav-btn" data-tab="orders">
-          <span class="acc-nav-ico"><img src="../media/apps/sira-books-logo.svg" alt=""></span>
-          <span>Order History</span>
-          <span class="acc-nav-count" id="navOrderCount">2</span>
-        </button>
-        <button type="button" class="acc-nav-btn" data-tab="subscriptions">
-          <span class="acc-nav-ico"><img src="../media/apps/sira-studio-logo.svg" alt=""></span>
-          <span>Licenses &amp; Renewals</span>
-          <span class="acc-nav-count" id="navSubCount">4</span>
-        </button>
-        <button type="button" class="acc-nav-btn" data-tab="payments">
-          <span class="acc-nav-ico"><img src="../media/apps/sira-trade-logo.svg" alt=""></span>
-          <span>Payment Options</span>
-        </button>
-        <button type="button" class="acc-nav-btn" data-tab="devices">
-          <span class="acc-nav-ico"><img src="../media/apps/siraphone.svg" alt=""></span>
-          <span>Devices &amp; Warranty</span>
-          <span class="acc-nav-count" id="navDevCount">2</span>
-        </button>
-        <button type="button" class="acc-nav-btn" data-tab="security">
-          <span class="acc-nav-ico"><img src="../media/apps/sira-vault-logo.svg" alt=""></span>
-          <span>Security &amp; Privacy</span>
-        </button>
-      </nav>
-
-      <div class="acc-rail-foot">
-        <button type="button" onclick="window.SiraPlatformUI && window.SiraPlatformUI.openChat()">💬 Live Chat with Sir A</button>
-        <button type="button" data-open-contact>✉️ Contact Support Desk</button>
-        <button type="button" data-open-legal="privacy">⚖️ Privacy &amp; Legal Terms</button>
-        <a href="../downloads/PulseStudio-Mobile-v10.4.0.apk" download>📱 Download PulseStudio APK</a>
-      </div>
-    </aside>
-
-    <!-- Main Right Workspace -->
-    <div class="acc-main">
-
-      <!-- ================================================================
-           TAB 1: ACCOUNT OVERVIEW (MICROSOFT DASHBOARD STYLE)
-           ================================================================ -->
-      <section class="acc-panel active" id="panel-overview">
-        <div class="acc-hero-banner">
-          <div class="acc-hero-left">
-            <div class="acc-hero-avatar" id="heroAvatar">SA</div>
+  <main class="acc-stage">
+    <div class="wrap">
+      <!-- 1. STANDARD UNIFIED SIGN-IN / CREATE ACCOUNT GATE (ZERO EXPOSED DATA, ZERO ADMIN HINTS!) -->
+      <section id="siraAuthGate">
+        <div class="auth-shell">
+          <div class="auth-brand-top">
+            <img src="../media/brand/sira-os-mark-black.svg" alt="siraOS" width="38" height="38">
             <div>
-              <h1 id="heroGreeting">Welcome back, Sir A Member</h1>
-              <div class="acc-hero-meta">
-                <span id="heroEmail">nosa.telecom@msn.com</span>
-                <span class="acc-hero-pill" id="heroRegionPill">🇺🇸 United States</span>
-                <span class="acc-hero-pill">🛡️ SQOV-1024 Sealed</span>
-              </div>
-            </div>
-          </div>
-          <div class="acc-hero-actions">
-            <button type="button" class="btn btn-white btn-sm" onclick="switchAccountTab('profile')">Edit Profile</button>
-            <a class="btn btn-emerald btn-sm" href="../pricing/">+ Add Products &amp; Hardware</a>
-          </div>
-        </div>
-
-        <!-- 4 Fluent KPI Tiles with Official Unique Icons -->
-        <div class="ms-kpi-grid">
-          <div class="ms-kpi">
-            <div class="ms-kpi-ico"><img src="../media/apps/sira-os-logo.svg" alt="Licenses"></div>
-            <div>
-              <div class="ms-kpi-val" id="kpiLicenses">4 Active</div>
-              <div class="ms-kpi-lbl">OS &amp; App Licenses</div>
-            </div>
-          </div>
-          <div class="ms-kpi">
-            <div class="ms-kpi-ico"><img src="../media/apps/sira-books-logo.svg" alt="Orders"></div>
-            <div>
-              <div class="ms-kpi-val" id="kpiOrders">2 Orders</div>
-              <div class="ms-kpi-lbl">Verified Receipts</div>
-            </div>
-          </div>
-          <div class="ms-kpi">
-            <div class="ms-kpi-ico"><img src="../media/apps/siraphone.svg" alt="Devices"></div>
-            <div>
-              <div class="ms-kpi-val" id="kpiDevices">2 Linked</div>
-              <div class="ms-kpi-lbl">Laptop &amp; Android</div>
-            </div>
-          </div>
-          <div class="ms-kpi">
-            <div class="ms-kpi-ico"><img src="../media/apps/sira-vault-logo.svg" alt="Security"></div>
-            <div>
-              <div class="ms-kpi-val" style="color:#057a55;">100% PQ</div>
-              <div class="ms-kpi-lbl">NIST ML-KEM-1024</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2x2 Summary Cards Grid -->
-        <div class="ms-grid-2">
-          <!-- Card 1: Active Licenses & Renewals -->
-          <div class="ms-card">
-            <div class="ms-card-head">
-              <div class="ms-card-title">
-                <img src="../media/apps/sira-studio-logo.svg" alt="Subscriptions">
-                <h2>Licenses &amp; Subscriptions</h2>
-              </div>
-              <button type="button" class="ms-link-btn" onclick="switchAccountTab('subscriptions')">Manage all →</button>
-            </div>
-            <div id="overviewSubsMount"></div>
-          </div>
-
-          <!-- Card 2: Recent Orders & Tax Invoices -->
-          <div class="ms-card">
-            <div class="ms-card-head">
-              <div class="ms-card-title">
-                <img src="../media/apps/sira-books-logo.svg" alt="Orders">
-                <h2>Recent Order History</h2>
-              </div>
-              <button type="button" class="ms-link-btn" onclick="switchAccountTab('orders')">View invoices →</button>
-            </div>
-            <div id="overviewOrdersMount"></div>
-          </div>
-
-          <!-- Card 3: Direct Sovereign Downloads (ISO + PulseStudio Mobile APK) -->
-          <div class="ms-card">
-            <div class="ms-card-head">
-              <div class="ms-card-title">
-                <img src="../media/apps/pulse-studio.svg" alt="Downloads">
-                <h2>Direct Software &amp; APK Vault</h2>
-              </div>
-              <a class="ms-link-btn" href="../apps/">94 Apps →</a>
-            </div>
-            <div class="acc-item-row">
-              <div class="acc-app-ico"><img src="../media/apps/sira-os-logo.svg" alt="siraOS ISO"></div>
-              <div class="acc-item-main">
-                <strong>siraOS 10.0.0 LTS Universal Secure Boot ISO</strong>
-                <small>231.5 MB · x86_64 &amp; ARM64 · Ed25519 Signed</small>
-              </div>
-              <a class="btn btn-primary btn-sm" href="https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso">⬇ ISO</a>
-            </div>
-            <div class="acc-item-row">
-              <div class="acc-app-ico"><img src="../media/apps/pulse-studio.svg" alt="PulseStudio Mobile APK"></div>
-              <div class="acc-item-main">
-                <strong>PulseStudio Mobile Pro v10.4.0 (Android APK)</strong>
-                <small>1.5 MB · com.sirastudio.pulseai · API 26–35 · Clean Voices &amp; Documentary Mode</small>
-              </div>
-              <a class="btn btn-emerald btn-sm" href="../downloads/PulseStudio-Mobile-v10.4.0.apk" download>⬇ APK</a>
-            </div>
-            <div class="acc-item-row">
-              <div class="acc-app-ico"><img src="../media/apps/sira-browser-badge.svg" alt="Sir A Browser"></div>
-              <div class="acc-item-main">
-                <strong>Sir A Browser &amp; SiraNeurald Local AI Models</strong>
-                <small>Pre-bundled in ISO · Offline llama.cpp + ONNX 1.23</small>
-              </div>
-              <a class="btn btn-outline btn-sm" href="../siraos/">Specs</a>
+              <h1 style="font-size:1.45rem;margin:0;color:#001435;">Sir A Account</h1>
+              <div style="font-size:0.82rem;color:var(--muted);font-weight:600;">Licenses, siraCloud Vault, Orders &amp; Security</div>
             </div>
           </div>
 
-          <!-- Card 4: Payment & Devices Quick Status -->
-          <div class="ms-card">
-            <div class="ms-card-head">
-              <div class="ms-card-title">
-                <img src="../media/apps/sechvault-logo.svg" alt="Billing & Devices">
-                <h2>Billing, Devices &amp; Support</h2>
-              </div>
-              <button type="button" class="ms-link-btn" onclick="switchAccountTab('payments')">Billing →</button>
-            </div>
-            <div id="overviewPayMount"></div>
-            <div class="acc-item-row" style="margin-top:10px;">
-              <div class="acc-app-ico"><img src="../media/apps/sira-keyvault.svg" alt="Security"></div>
-              <div class="acc-item-main">
-                <strong>Need direct help from Sir A?</strong>
-                <small>Live Chat, How-To Guides, or Direct WhatsApp (Direct WhatsApp Desk)</small>
-              </div>
-              <button type="button" class="btn btn-outline btn-sm" onclick="window.SiraPlatformUI && window.SiraPlatformUI.openChat()">Chat →</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           TAB 2: YOUR INFO & PROFILE MANAGER
-           ================================================================ -->
-      <section class="acc-panel" id="panel-profile">
-        <div class="ms-card">
-          <div class="ms-card-head">
-            <div class="ms-card-title">
-              <img src="../media/apps/living-intelligence.svg" alt="Profile">
-              <h2>Your Info &amp; Sovereign Profile Manager</h2>
-            </div>
-            <span class="status-pill green">Local Encrypted Sync</span>
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" id="authTabSignIn">Sign In</button>
+            <button type="button" class="auth-tab" id="authTabRegister">Create Account</button>
           </div>
 
-          <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap; padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid var(--line);">
-            <div class="acc-hero-avatar" id="profAvatarPreview" style="background:linear-gradient(135deg,#003087,#0070ff); border-color:#dbe4f2;">SA</div>
-            <div>
-              <strong style="display:block; font-size:0.96rem; margin-bottom:4px;">Profile Portrait</strong>
-              <p style="margin:0 0 10px; font-size:0.83rem; color:var(--muted);">Stored locally in your browser (zero third-party tracking). Shown across your Sir A Account &amp; printable invoices.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <label class="btn btn-outline btn-sm" style="cursor:pointer;">
-                  Upload Photo
-                  <input type="file" id="profPhotoInput" accept="image/*" style="display:none;">
-                </label>
-                <button type="button" class="btn btn-soft btn-sm" id="profClearPhoto">Use Initials</button>
-              </div>
-            </div>
-          </div>
+          <div class="auth-err" id="authErrorBox" role="alert"></div>
 
-          <form id="profileForm" class="ms-form-grid">
-            <div class="ms-field">
-              <label for="pfName">Full Name</label>
-              <input id="pfName" type="text" placeholder="Jordan Brooks">
-            </div>
-            <div class="ms-field">
-              <label for="pfEmail">Primary Account Email</label>
-              <input id="pfEmail" type="email" placeholder="you@company.com">
-            </div>
-            <div class="ms-field">
-              <label for="pfCompany">Organization / Studio (Optional)</label>
-              <input id="pfCompany" type="text" placeholder="Acme Engineering LLC">
-            </div>
-            <div class="ms-field">
-              <label for="pfRole">Role / Account Type</label>
-              <select id="pfRole">
-                <option value="Personal / Pro User">Personal / Pro User</option>
-                <option value="Software Engineer / Developer">Software Engineer / Developer</option>
-                <option value="Enterprise / IT Administrator">Enterprise / IT Administrator</option>
-                <option value="Hardware OEM / ODM Partner">Hardware OEM / ODM Partner</option>
-                <option value="Investor / Institutional Partner">Investor / Institutional Partner</option>
-                <option value="Creator / PulseStudio Producer">Creator / PulseStudio Producer</option>
-              </select>
-            </div>
-            <div class="ms-field">
-              <label for="pfCountry">Country / Billing Region</label>
-              <select id="pfCountry"></select>
-            </div>
-            <div class="ms-field">
-              <label for="pfPhone">Phone / WhatsApp Number</label>
-              <div style="display:flex; gap:8px;">
-                <input id="pfDial" type="text" readonly style="width:76px; text-align:center; background:#f8fafc; font-weight:700;">
-                <input id="pfPhone" type="tel" placeholder="(415) 555-0192" style="flex:1;">
+          <form id="siraSignInForm" novalidate>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="siEmail">Email Address</label>
+                <input id="siEmail" type="email" required autocomplete="email" placeholder="name@organization.com">
+              </div>
+              <div class="field full">
+                <label for="siPass">Password</label>
+                <input id="siPass" type="password" required autocomplete="current-password" placeholder="Enter your password">
               </div>
             </div>
-            <div class="ms-field">
-              <label for="pfPostal" id="pfPostalLabel">ZIP / Postal Code</label>
-              <input id="pfPostal" type="text" placeholder="94105">
-              <div id="pfPostalStatus" class="postal-live-pill" style="display:none; margin-top:4px;"></div>
-            </div>
-            <div class="ms-field">
-              <label for="pfCity">City</label>
-              <input id="pfCity" type="text" placeholder="San Francisco">
-            </div>
-            <div class="ms-field">
-              <label for="pfState" id="pfStateLabel">State / Region</label>
-              <input id="pfState" type="text" placeholder="CA">
-            </div>
-            <div class="ms-field">
-              <label for="pfSupportPref">Preferred Support Channel</label>
-              <select id="pfSupportPref">
-                <option value="WhatsApp (Direct WhatsApp Desk)">Direct WhatsApp (Direct WhatsApp Desk)</option>
-                <option value="Live Web Chat (Sir A)">Live Web Chat (Sir A)</option>
-                <option value="Email (nosa.telecom@msn.com)">Email (nosa.telecom@msn.com)</option>
-              </select>
-            </div>
-            <div class="ms-field full" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:6px;">
-              <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <button type="submit" class="btn btn-primary">Save Profile Changes</button>
-                <button type="button" class="btn btn-outline" id="exportAccountJson">⬇ Export Account JSON</button>
+            <button type="submit" id="btnSignInSubmit" class="btn btn-primary btn-block" style="margin-top:16px;">Sign In →</button>
+            <p style="text-align:center;font-size:0.78rem;color:var(--muted);margin:14px 0 0;">Protected with end-to-end encrypted authentication · Zero third-party trackers.</p>
+          </form>
+
+          <form id="siraRegisterForm" style="display:none;" novalidate>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="rgName">Full Name</label>
+                <input id="rgName" type="text" required autocomplete="name" placeholder="Your full name">
               </div>
-              <span id="pfSavedMsg" style="font-size:0.84rem; font-weight:700; color:#057a55;"></span>
+              <div class="field full">
+                <label for="rgEmail">Email Address</label>
+                <input id="rgEmail" type="email" required autocomplete="email" placeholder="name@organization.com">
+              </div>
+              <div class="field full">
+                <label for="rgCompany">Organization (Optional)</label>
+                <input id="rgCompany" type="text" autocomplete="organization" placeholder="Company, school, or studio">
+              </div>
+              <div class="field full">
+                <label for="rgPass">Create Password (Min 8 Characters)</label>
+                <input id="rgPass" type="password" required autocomplete="new-password" placeholder="Create a strong password">
+              </div>
             </div>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top:16px;">Create Sir A Account →</button>
           </form>
         </div>
       </section>
 
-      <!-- ================================================================
-           TAB 3: ORDER HISTORY & PRINTABLE INVOICES
-           ================================================================ -->
-      <section class="acc-panel" id="panel-orders">
-        <div class="ms-card">
-          <div class="ms-card-head">
-            <div class="ms-card-title">
-              <img src="../media/apps/sira-books-logo.svg" alt="Order History">
-              <h2>Order History &amp; Official Tax Invoices</h2>
+      <!-- 2. STANDARD CUSTOMER ACCOUNT WORKSPACE (ZERO MOCK / DEMO DATA) -->
+      <section id="siraMemberPortal" style="display:none;">
+        <div class="acc-member-grid">
+          <aside class="acc-rail">
+            <div style="display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:14px;">
+              <div class="acc-av-circle" id="mAvatar">U</div>
+              <div style="min-width:0;">
+                <strong id="mName" style="display:block;color:#001435;font-size:0.95rem;">Sir A Member</strong>
+                <div id="mEmail" style="font-size:0.76rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;">—</div>
+              </div>
             </div>
-            <a class="btn btn-primary btn-sm" href="../pricing/">+ New Order</a>
-          </div>
-
-          <div class="order-toolbar">
-            <input type="search" id="orderSearch" placeholder="Search by order ref (e.g. SIRA-…), product name, or payment rail…">
-            <button type="button" class="order-filter-pill active" data-ord-filter="all">All Orders</button>
-            <button type="button" class="order-filter-pill" data-ord-filter="software">Software &amp; Mobile</button>
-            <button type="button" class="order-filter-pill" data-ord-filter="hardware">Hardware</button>
-          </div>
-
-          <div id="ordersListMount"></div>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           TAB 4: LICENSES, SUBSCRIPTIONS & RENEWALS
-           ================================================================ -->
-      <section class="acc-panel" id="panel-subscriptions">
-        <div class="ms-card">
-          <div class="ms-card-head">
-            <div class="ms-card-title">
-              <img src="../media/apps/sira-studio-logo.svg" alt="Subscriptions">
-              <h2>Licenses, Subscriptions &amp; Auto-Renewals</h2>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <button type="button" class="acc-nav-btn active" data-mtab="overview">Account Overview</button>
+              <button type="button" class="acc-nav-btn" data-mtab="licenses">Licenses &amp; Software</button>
+              <button type="button" class="acc-nav-btn" data-mtab="orders">Order History</button>
+              <button type="button" class="acc-nav-btn" data-mtab="profile">Profile &amp; Security</button>
             </div>
-            <a class="btn btn-emerald btn-sm" href="../pricing/">Upgrade / Add Seats →</a>
-          </div>
-          <p style="margin:-4px 0 16px; font-size:0.88rem; color:var(--muted);">
-            Manage perpetual siraOS Pro &amp; PulseStudio Mobile licenses, toggle subscription auto-renewal, copy Ed25519 keys, or download verified binaries directly.
-          </p>
-
-          <div id="subsListMount"></div>
-
-          <!-- Activate License Key Bar -->
-          <div style="margin-top:20px; padding:18px; border-radius:16px; background:#f5f9ff; border:1px solid rgba(0,82,255,0.14);">
-            <strong style="display:block; font-size:0.92rem; margin-bottom:6px; color:#001435;">Activate a Purchased or OEM License Key</strong>
-            <form id="activateKeyForm" style="display:flex; gap:10px; flex-wrap:wrap;">
-              <input id="newLicenseKey" type="text" placeholder="e.g. SIRA-10LTS-PRO-XXXX-XXXX" required style="flex:1; min-width:220px; padding:10px 13px; border-radius:11px; border:1px solid var(--line-strong); font-family:ui-monospace,monospace;">
-              <select id="newLicenseSku" style="padding:10px 12px; border-radius:11px; border:1px solid var(--line-strong); font-family:inherit; background:#fff;">
-                <option value="siraos-pro">siraOS 10.0.0 LTS Pro</option>
-                <option value="pulsestudio-mobile-pro">PulseStudio Mobile Pro (Android)</option>
-                <option value="sqov-enterprise">SQOV-1024 Quantum Vault Pro</option>
-                <option value="sirawork-enterprise">SiraWork Office Pro</option>
-                <option value="soundbooster-pro">SoundBooster 6ch Studio DSP</option>
-                <option value="gps-lifetime">Sir A. GPS Sovereign Lifetime</option>
-              </select>
-              <button type="submit" class="btn btn-primary btn-sm">Activate Key</button>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           TAB 5: SAVED PAYMENT OPTIONS & BILLING
-           ================================================================ -->
-      <section class="acc-panel" id="panel-payments">
-        <div class="ms-card">
-          <div class="ms-card-head">
-            <div class="ms-card-title">
-              <img src="../media/apps/sira-trade-logo.svg" alt="Payment Options">
-              <h2>Saved Payment Options &amp; Sovereign Wallet</h2>
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px;">
+              <button type="button" class="btn btn-outline btn-sm btn-block" onclick="window.SiraPlatform?.openChat()">1Passport Support Desk</button>
+              <button type="button" class="btn btn-outline btn-sm btn-block" id="mSignOutBtn" style="color:#b91c1c;">Sign Out</button>
             </div>
-            <span class="status-pill green">🔒 PCI-DSS Tokenized</span>
-          </div>
-          <p style="margin:-4px 0 16px; font-size:0.86rem; color:var(--muted);">
-            Only masked reference labels are stored locally in your browser preferences. Full card tokenization and settlement execute exclusively inside Square Live Web Payments and PayPal Express at checkout.
-          </p>
+          </aside>
 
-          <div class="pay-card-grid" id="savedPaymentsMount"></div>
+          <div style="min-width:0;">
+            <div class="acc-hero-card">
+              <div>
+                <h2 id="mWelcome">Welcome to Sir A Account</h2>
+                <p>Manage your siraOS 10.0.0 LTS digital licenses, cloud vault, and official invoices.</p>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a class="btn btn-white-glow btn-sm" href="../pricing/">Explore Store →</a>
+                <a class="btn btn-glass-light btn-sm" href="../checkout/?sku=siraos-pro&amp;trial=1">15-Day Free Trial</a>
+              </div>
+            </div>
 
-          <!-- Add Payment Option Form -->
-          <div style="margin-top:20px; padding:20px; border-radius:16px; background:#fbfcff; border:1px solid var(--line);">
-            <strong style="display:block; font-size:0.95rem; margin-bottom:12px;">+ Add Saved Payment Option Reference</strong>
-            <form id="addPaymentForm" class="ms-form-grid">
-              <div class="ms-field">
-                <label for="pmType">Payment Method Type</label>
-                <select id="pmType">
-                  <option value="Visa">Visa Credit / Debit Card</option>
-                  <option value="Mastercard">Mastercard Credit / Debit</option>
-                  <option value="PayPal">PayPal Express Account</option>
-                  <option value="Apple Pay">Apple Pay Express</option>
-                  <option value="USDT">USDT / USDC Sovereign Crypto Wallet</option>
-                  <option value="Bitcoin">Bitcoin (BTC) Mainnet Wallet</option>
-                </select>
+            <div class="member-pane" id="mpane-overview">
+              <div class="acc-kpi-row">
+                <div class="acc-kpi-tile"><strong id="mStatLicenses">0</strong><span>Active Software Licenses</span></div>
+                <div class="acc-kpi-tile"><strong id="mStatOrders">0</strong><span>Verified Orders</span></div>
+                <div class="acc-kpi-tile"><strong>10.0.0</strong><span>Latest siraOS LTS Release</span></div>
               </div>
-              <div class="ms-field">
-                <label for="pmLabel">Last 4 Digits, Email, or Wallet Tag</label>
-                <input id="pmLabel" type="text" required placeholder="e.g. 8842 or billing@company.com">
+              <div class="acc-panel-card">
+                <h3 style="margin:0 0 12px;font-size:1.15rem;">Quick Downloads &amp; Activation</h3>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <a class="btn btn-primary btn-sm" href="https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso">⬇ Download siraOS 10.0.0 LTS ISO</a>
+                  <a class="btn btn-outline btn-sm" href="../onepassport/">Launch ONE Passport</a>
+                  <a class="btn btn-outline btn-sm" href="../pricing/#suites">Explore Cloud &amp; Studio Suites</a>
+                </div>
               </div>
-              <div class="ms-field">
-                <label for="pmExpiry">Expiry / Network Note</label>
-                <input id="pmExpiry" type="text" placeholder="e.g. 09/2029 or TRC-20">
+            </div>
+
+            <div class="member-pane" id="mpane-licenses" style="display:none;">
+              <div class="acc-panel-card">
+                <h3 style="margin:0 0 14px;font-size:1.18rem;">Your Software Licenses</h3>
+                <div id="mLicensesList"></div>
               </div>
-              <div class="ms-field" style="justify-content:flex-end;">
-                <button type="submit" class="btn btn-primary">Save Payment Option</button>
+            </div>
+
+            <div class="member-pane" id="mpane-orders" style="display:none;">
+              <div class="acc-panel-card">
+                <h3 style="margin:0 0 14px;font-size:1.18rem;">Order History &amp; Receipts</h3>
+                <div id="mOrdersList"></div>
               </div>
-            </form>
+            </div>
+
+            <div class="member-pane" id="mpane-profile" style="display:none;">
+              <div class="acc-panel-card">
+                <h3 style="margin:0 0 14px;font-size:1.18rem;">Account Profile</h3>
+                <form id="mProfileForm">
+                  <div class="form-grid">
+                    <div class="field"><label for="mProfName">Full Name</label><input id="mProfName" type="text" required></div>
+                    <div class="field"><label for="mProfCompany">Organization (Optional)</label><input id="mProfCompany" type="text"></div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm" style="margin-top:14px;">Save Profile</button>
+                </form>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ================================================================
-           TAB 6: REGISTERED DEVICES & HARDWARE WARRANTY
-           ================================================================ -->
-      <section class="acc-panel" id="panel-devices">
-        <div class="ms-card">
-          <div class="ms-card-head">
-            <div class="ms-card-title">
-              <img src="../media/apps/siraphone.svg" alt="Devices">
-              <h2>Registered Sovereign Devices &amp; Warranty</h2>
-            </div>
-            <a class="btn btn-outline btn-sm" href="../pricing/#hardware">Order Hardware →</a>
-          </div>
-          <div id="devicesListMount"></div>
-
-          <div style="margin-top:20px; padding:18px; border-radius:16px; background:#f8fafc; border:1px solid var(--line);">
-            <strong style="display:block; font-size:0.92rem; margin-bottom:10px;">+ Register a Machine or Android Mobile Device</strong>
-            <form id="addDeviceForm" class="ms-form-grid">
-              <div class="ms-field">
-                <label for="devName">Device Nickname</label>
-                <input id="devName" type="text" required placeholder="e.g. Studio Workstation or Pixel 9 Pro">
-              </div>
-              <div class="ms-field">
-                <label for="devModel">Hardware / OS Profile</label>
-                <select id="devModel">
-                  <option value="SiraBook Pro 14-Inch · siraOS 10.0.0 LTS">SiraBook Pro 14-Inch · siraOS 10.0.0 LTS</option>
-                  <option value="SiraBox Sovereign Mini-PC · siraOS 10.0.0 LTS">SiraBox Sovereign Mini-PC · siraOS 10.0.0 LTS</option>
-                  <option value="SiraStation Pro 32 GB · siraOS 10.0.0 LTS">SiraStation Pro 32 GB · siraOS 10.0.0 LTS</option>
-                  <option value="Android Device · PulseStudio Mobile v10.4.0">Android Device · PulseStudio Mobile v10.4.0</option>
-                  <option value="Custom x86_64 / ARM64 Bare-Metal PC">Custom x86_64 / ARM64 Bare-Metal PC</option>
-                </select>
-              </div>
-              <div class="ms-field">
-                <label for="devSerial">Serial Number / Machine ID (Optional)</label>
-                <input id="devSerial" type="text" placeholder="e.g. SB14-2026-84920">
-              </div>
-              <div class="ms-field" style="justify-content:flex-end;">
-                <button type="submit" class="btn btn-primary">Register Device</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           TAB 7: SECURITY, SQOV-1024 & PRIVACY CONTROLS
-           ================================================================ -->
-      <section class="acc-panel" id="panel-security">
-        <div class="ms-card">
-          <div class="ms-card-head">
-            <div class="ms-card-title">
-              <img src="../media/apps/sira-vault-logo.svg" alt="Security">
-              <h2>SQOV-1024 Post-Quantum Security &amp; Privacy</h2>
-            </div>
-            <span class="status-pill green">● 140/140 Binaries Ed25519 Sealed</span>
-          </div>
-
-          <div class="acc-item-row">
-            <div class="acc-app-ico"><img src="../media/apps/sira-keyvault.svg" alt="Passkeys"></div>
-            <div class="acc-item-main">
-              <strong>Hardware Passkey / FIDO2 WebAuthn Preference</strong>
-              <small>Require hardware TPM 2.0 / YubiKey / biometric confirmation for enterprise portal &amp; license transfers.</small>
-            </div>
-            <label class="ms-switch">
-              <input type="checkbox" id="secPasskeyToggle" checked>
-              <span class="ms-switch-track"></span>
-              <span>Enabled</span>
-            </label>
-          </div>
-
-          <div class="acc-item-row">
-            <div class="acc-app-ico"><img src="../media/apps/sechvault-logo.svg" alt="Zero Telemetry"></div>
-            <div class="acc-item-main">
-              <strong>Zero-Telemetry Sovereign Guarantee</strong>
-              <small>siraOS 10.0.0 LTS and PulseStudio Mobile run 100% locally with zero behavioral tracking, ad IDs, or cloud model telemetry.</small>
-            </div>
-            <span class="status-pill green">Always Enforced</span>
-          </div>
-
-          <div class="acc-item-row">
-            <div class="acc-app-ico"><img src="../media/apps/sira-vault-logo.svg" alt="Recovery Kit"></div>
-            <div class="acc-item-main">
-              <strong>SQOV-1024 Recovery Manifest &amp; Audit Snapshot</strong>
-              <small>Download a signed local JSON manifest of your active licenses, order codes, and registered devices for offline safekeeping.</small>
-            </div>
-            <button type="button" class="btn btn-primary btn-sm" id="downloadRecoveryManifest">⬇ Export Manifest</button>
-          </div>
-
-          <div class="acc-item-row">
-            <div class="acc-app-ico"><img src="../media/apps/sira-chronos.svg" alt="Policies"></div>
-            <div class="acc-item-main">
-              <strong>Legal Disclosures, Privacy Policy &amp; Data Rights</strong>
-              <small>Review our full Privacy Policy, Refund &amp; Warranty Policy, Terms of Service, and NIST PQC security attestation.</small>
-            </div>
-            <button type="button" class="btn btn-outline btn-sm" data-open-legal="security">Open Legal Hub</button>
-          </div>
-        </div>
-      </section>
-
+      <!-- 3. DYNAMIC PRIVATE WORKSPACE MOUNT (EMPTY UNTIL CRYPTOGRAPHICALLY VERIFIED) -->
+      <section id="siraElevatedPortal" style="display:none;"></section>
     </div>
   </main>
 
-  <!-- Printable Invoice Modal -->
-  <div class="inv-backdrop" id="invoiceModal" role="dialog" aria-modal="true" aria-label="Official Invoice">
-    <div class="inv-dialog" id="invoiceModalBody"></div>
-  </div>
-
-  <!-- Compact Unified Footer -->
-  <footer class="site-footer">
-    <div class="footer-grid">
-      <div>
-        <div class="brand" style="margin-bottom:10px;">
-          <img src="../media/brand/sira-os-logo.svg" alt="siraOS Logo" width="32" height="32">
-          <span class="brand-text" style="color:#fff;">siraOS</span>
+  <!-- FIXED HIGH-CONTRAST DARK NAVY FOOTER PROPERLY WRAPPED INSIDE .wrap! -->
+  <footer class="site-footer footer-paypal-dark">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <img src="../media/brand/sira-os-mark-white.svg" alt="siraOS Logo" width="34" height="34">
+            <span style="font-family:var(--font-display);font-weight:900;font-size:1.25rem;color:#ffffff;">siraOS</span>
+            <span style="font-size:0.72rem;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,0.12);color:#93c5fd;">10.0.0 LTS</span>
+          </div>
+          <p style="font-size:0.86rem;line-height:1.65;color:rgba(232,241,255,0.84);margin:0 0 12px;">
+            AI-native sovereign desktop operating system, post-quantum SQOV-1024 vault, siraCloud sync, and 94 native C++20/GTK4 apps engineered by Sir A Studios &amp; NT Network Solutions.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:0.84rem;">
+            <a href="mailto:nosa.telecom@msn.com" style="color:#ffffff;font-weight:700;">nosa.telecom@msn.com</a>
+            <a href="https://discointrade.github.io/siraOS/" style="color:#7dd3fc;font-weight:700;">https://discointrade.github.io/siraOS/</a>
+          </div>
         </div>
-        <p style="font-size:0.86rem; color:rgba(255,255,255,0.68); max-width:340px;">
-          Sir A Studios &amp; NT Network Solutions — Sovereign Operating System, Offline Local AI &amp; Mobile Creator Suite.
-        </p>
-        <p style="font-size:0.82rem; color:rgba(255,255,255,0.64); margin-top:10px;">
-          Direct Support: <a href="mailto:nosa.telecom@msn.com" style="color:#fff;">nosa.telecom@msn.com</a> · WhatsApp: <a href="https://wa.me/2348034484045" target="_blank" rel="noopener" style="color:#fff;">Direct WhatsApp Desk</a><br>
-          Official Site: <a href="https://discointrade.github.io/siraOS/" style="color:#93c5fd;">https://discointrade.github.io/siraOS/</a>
-        </p>
+
+        <div>
+          <h4 style="color:#ffffff;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em;margin:0 0 14px;">Platform &amp; Store</h4>
+          <ul style="list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:0.86rem;">
+            <li><a href="../" style="color:rgba(232,241,255,0.82);">Flagship Home</a></li>
+            <li><a href="../apps/" style="color:rgba(232,241,255,0.82);">Built-In Apps (94)</a></li>
+            <li><a href="../pricing/" style="color:rgba(232,241,255,0.82);">siraOS Store &amp; Suites</a></li>
+            <li><a href="../checkout/" style="color:rgba(232,241,255,0.82);">Live Secure Checkout</a></li>
+            <li><a href="../onepassport/" style="color:rgba(232,241,255,0.82);">ONE Passport Messenger</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="color:#ffffff;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em;margin:0 0 14px;">Company &amp; Specs</h4>
+          <ul style="list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:0.86rem;">
+            <li><a href="../siraos/" style="color:rgba(232,241,255,0.82);">Technical Architecture</a></li>
+            <li><a href="../partners/" style="color:rgba(232,241,255,0.82);">Partners &amp; OEM Preloads</a></li>
+            <li><a href="../founder/" style="color:rgba(232,241,255,0.82);">Founder Profile (Sir A)</a></li>
+            <li><a href="#contact" data-open-contact="General Product Inquiry" style="color:rgba(232,241,255,0.82);">Contact Support Desk</a></li>
+            <li><a href="#privacy" data-open-legal="privacy" style="color:rgba(232,241,255,0.82);">Privacy &amp; Legal Center</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="color:#ffffff;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em;margin:0 0 14px;">Official Channels</h4>
+          <ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:0.86rem;">
+            <li><a href="https://github.com/discointrade/siraOS" target="_blank" rel="noopener" style="color:#ffffff;font-weight:700;">GitHub</a></li>
+            <li><a href="https://www.youtube.com/@siraOS_official" target="_blank" rel="noopener" style="color:#ffffff;font-weight:700;">YouTube</a></li>
+            <li><a href="https://www.linkedin.com/in/nosakhare-alex-usiomoifo-sir-a-9aa158101" target="_blank" rel="noopener" style="color:#ffffff;font-weight:700;">LinkedIn</a></li>
+            <li><a href="https://medium.com/@alexnosaalex" target="_blank" rel="noopener" style="color:#ffffff;font-weight:700;">Medium</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4>Products</h4>
-        <ul>
-          <li><a href="../">siraOS 10.0.0 LTS</a></li>
-          <li><a href="../apps/">All 94 Native Apps</a></li>
-          <li><a href="../pricing/">Store &amp; Hardware</a></li>
-          <li><a href="../downloads/PulseStudio-Mobile-v10.4.0.apk" download>PulseStudio Mobile APK</a></li>
-        </ul>
+
+      <div class="footer-bottom" style="margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,0.14);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:0.8rem;color:rgba(232,241,255,0.72);">
+        <span>© 2026 Sir A Studios &amp; NT Network Solutions. All rights reserved.</span>
+        <span>Zero Telemetry · NIST ML-KEM-1024 Post-Quantum Ready</span>
       </div>
-      <div>
-        <h4>Account &amp; Support</h4>
-        <ul>
-          <li><a href="./">My Account Dashboard</a></li>
-          <li><a href="../checkout/">Instant Checkout</a></li>
-          <li><a href="#" data-open-contact>Contact Support Desk</a></li>
-          <li><a href="../partners/">Partners &amp; Investors</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Legal &amp; Policies</h4>
-        <ul>
-          <li><a href="#" data-open-legal="privacy">Privacy Policy</a></li>
-          <li><a href="#" data-open-legal="terms">Terms of Service</a></li>
-          <li><a href="#" data-open-legal="refunds">Refunds &amp; Warranty</a></li>
-          <li><a href="#" data-open-legal="security">PQ Security &amp; Compliance</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Sir A Studios &amp; NT Network Solutions · Founder: Nosakhare Alex Usiomoifo (Sir A)</span>
-      <span>My Sir A Account · Sovereign Client Portal</span>
     </div>
   </footer>
 
-  <script src="../assets/siraos-commerce.js?v=10.3"></script>
+  <script src="../assets/siraos-commerce.js?v=10.4"></script>
+  <script src="../assets/siraos-platform-ui.js?v=10.4"></script>
+  <script src="../assets/siraos-account-core.js?v=10.4"></script>
   <script>
-    (function () {
-      const STORAGE = {
-        profile: 'siraos_user_profile_v1',
-        orders: 'siraos_order_history_v1',
-        subs: 'siraos_user_licenses_v1',
-        payments: 'siraos_saved_payments_v1',
-        devices: 'siraos_user_devices_v1',
-        security: 'siraos_user_security_v1'
-      };
-
-      const DEFAULT_PROFILE = {
-        name: localStorage.getItem('siraos_buyer_name') || 'Sir A Account Member',
-        email: localStorage.getItem('siraos_buyer_email') || 'nosa.telecom@msn.com',
-        company: 'Sir A Sovereign Workspace',
-        role: 'Personal / Pro User',
-        country: 'US',
-        phone: '(415) 555-0192',
-        postal: '94105',
-        city: 'San Francisco',
-        state: 'CA',
-        supportPref: 'WhatsApp (Direct WhatsApp Desk)',
-        photo: ''
-      };
-
-      const DEFAULT_SUBS = [
-        {
-          id: 'lic-siraos-pro',
-          sku: 'siraos-pro',
-          name: 'siraOS 10.0.0 LTS Pro Edition',
-          logo: '../media/apps/sira-os-logo.svg',
-          type: 'Perpetual 10.x LTS',
-          priceUsd: 39,
-          status: 'Active',
-          autoRenew: false,
-          renewDate: 'Lifetime · 10.x LTS Updates Included',
-          key: 'SIRA-10LTS-PRO-9F4A-7C2E',
-          downloadUrl: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso',
-          downloadLabel: '⬇ Download ISO'
-        },
-        {
-          id: 'lic-pulse-mobile',
-          sku: 'pulsestudio-mobile-pro',
-          name: 'PulseStudio Mobile Pro v10.4.0 (Android)',
-          logo: '../media/apps/pulse-studio.svg',
-          type: 'Mobile Creator Suite',
-          priceUsd: 19,
-          status: 'Active',
-          autoRenew: false,
-          renewDate: 'Free OTA APK Updates · com.sirastudio.pulseai',
-          key: 'PULSE-MOB10-PRO-4E8B-11DA',
-          downloadUrl: '../downloads/PulseStudio-Mobile-v10.4.0.apk',
-          downloadLabel: '⬇ Download APK v10.4.0'
-        },
-        {
-          id: 'lic-siratrade',
-          sku: 'trade-starter-monthly',
-          name: 'siraTrade AI Stock Trade — Starter',
-          logo: '../media/apps/sira-trade-logo.svg',
-          type: 'Monthly Subscription',
-          priceUsd: 49,
-          status: 'Active',
-          autoRenew: true,
-          renewDate: 'Next renewal: Jan 15, 2027',
-          key: 'TRADE-Q13-STR-8A2C-90F1',
-          downloadUrl: '',
-          downloadLabel: ''
-        },
-        {
-          id: 'lic-sqov',
-          sku: 'sqov-enterprise',
-          name: 'SQOV-1024 Quantum Vault Pro',
-          logo: '../media/apps/sira-vault-logo.svg',
-          type: 'Post-Quantum Security',
-          priceUsd: 59,
-          status: 'Active',
-          autoRenew: false,
-          renewDate: 'NIST FIPS 203 ML-KEM-1024 · Perpetual',
-          key: 'SQOV-1024-PQV-7D11-3E6B',
-          downloadUrl: '',
-          downloadLabel: ''
-        }
-      ];
-
-      const SAMPLE_ORDERS = [
-        {
-          orderCode: 'SIRA-10LTS88',
-          captureId: 'SQ-LIVE-9482A1C0',
-          date: '2026-12-12T15:24:00Z',
-          amountUsd: 58,
-          provider: 'Square Live Card (Visa •••• 4242)',
-          status: 'COMPLETED',
-          category: 'software',
-          demo: true,
-          items: [
-            { id: 'siraos-pro', name: 'siraOS 10.0.0 LTS Pro Edition', qty: 1, priceUsd: 39, logo: 'media/apps/sira-os-logo.svg' },
-            { id: 'pulsestudio-mobile-pro', name: 'PulseStudio Mobile Pro (Android)', qty: 1, priceUsd: 19, logo: 'media/apps/pulse-studio.svg' }
-          ]
-        },
-        {
-          orderCode: 'SIRA-HW4912',
-          captureId: 'PP-LIVE-7730E9F4',
-          date: '2026-12-04T11:10:00Z',
-          amountUsd: 699,
-          provider: 'PayPal Live Checkout',
-          status: 'COMPLETED',
-          category: 'hardware',
-          demo: true,
-          items: [
-            { id: 'sirabook-pro-14', name: 'SiraBook Pro 14-Inch Sovereign Laptop', qty: 1, priceUsd: 699, logo: 'media/apps/sira-os-logo.svg' }
-          ]
-        }
-      ];
-
-      const DEFAULT_PAYMENTS = [
-        { id: 'pm-1', brand: 'Visa', icon: '../media/brand/visa.svg', label: 'Visa ending in •••• 4242', sub: 'Expires 08/2029 · Square Live Token', isDefault: true },
-        { id: 'pm-2', brand: 'PayPal', icon: '../media/brand/paypal.svg', label: 'PayPal Express Wallet', sub: 'Instant buyer-protected settlement', isDefault: false },
-        { id: 'pm-3', brand: 'Apple Pay', icon: '../media/brand/apple_pay.svg', label: 'Apple Pay / Google Pay Express', sub: 'Biometric 1-tap browser checkout', isDefault: false },
-        { id: 'pm-4', brand: 'USDT', icon: '../media/brand/usdt.svg', label: 'USDT / USDC / BTC Sovereign Crypto', sub: 'TRC-20 · ERC-20 · Bitcoin Mainnet', isDefault: false }
-      ];
-
-      const DEFAULT_DEVICES = [
-        { id: 'dev-1', name: 'SiraBook Pro 14-Inch', model: 'siraOS 10.0.0 LTS · x86_64 · TPM 2.0 + LUKS2', serial: 'SB14-2026-10042', warranty: '1-Year Hardware Warranty Active (Dec 2027)', logo: '../media/apps/sira-os-logo.svg', status: 'Verified Sealed' },
-        { id: 'dev-2', name: 'Android Creator Phone', model: 'PulseStudio Mobile Pro v10.4.0 · API 35', serial: 'PS-MOB-10400-NG', warranty: 'OTA Signed Updates Active', logo: '../media/apps/pulse-studio.svg', status: 'Synced' }
-      ];
-
-      function readJson(key, fallback) {
-        try {
-          const raw = localStorage.getItem(key);
-          if (!raw) return structuredClone ? structuredClone(fallback) : JSON.parse(JSON.stringify(fallback));
-          const parsed = JSON.parse(raw);
-          return parsed || fallback;
-        } catch (_) {
-          return JSON.parse(JSON.stringify(fallback));
-        }
-      }
-      function writeJson(key, val) {
-        try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
-      }
-
-      let profile = Object.assign({}, DEFAULT_PROFILE, readJson(STORAGE.profile, {}));
-      let subs = readJson(STORAGE.subs, DEFAULT_SUBS);
-      if (!Array.isArray(subs) || !subs.length) subs = JSON.parse(JSON.stringify(DEFAULT_SUBS));
-      let payments = readJson(STORAGE.payments, DEFAULT_PAYMENTS);
-      if (!Array.isArray(payments) || !payments.length) payments = JSON.parse(JSON.stringify(DEFAULT_PAYMENTS));
-      let devices = readJson(STORAGE.devices, DEFAULT_DEVICES);
-      if (!Array.isArray(devices) || !devices.length) devices = JSON.parse(JSON.stringify(DEFAULT_DEVICES));
-
-      let orderFilter = 'all';
-      let orderQuery = '';
-
-      function getAllOrders() {
-        const live = readJson(STORAGE.orders, []);
-        if (Array.isArray(live) && live.length) return live;
-        return SAMPLE_ORDERS;
-      }
-
-      function initials(name) {
-        const parts = String(name || 'SA').trim().split(/\s+/).filter(Boolean);
-        return parts.length >= 2 ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase() : String(name || 'SA').slice(0, 2).toUpperCase();
-      }
-
-      function fmtMoney(usd) {
-        return window.SiraCommerce ? window.SiraCommerce.formatMoney(usd) : `$${Number(usd).toFixed(2)}`;
-      }
-
-      function esc(s) {
-        return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      }
-
-      function brandIconFor(type) {
-        const m = {
-          Visa: '../media/brand/visa.svg',
-          Mastercard: '../media/brand/mastercard.svg',
-          PayPal: '../media/brand/paypal.svg',
-          'Apple Pay': '../media/brand/apple_pay.svg',
-          USDT: '../media/brand/usdt.svg',
-          Bitcoin: '../media/brand/bitcoin.svg'
-        };
-        return m[type] || '../media/brand/visa.svg';
-      }
-
-      function renderIdentity() {
-        const init = initials(profile.name);
-        const avHtml = profile.photo ? `<img src="${profile.photo}" alt="${esc(profile.name)}">` : init;
-        ['railAvatar', 'heroAvatar', 'profAvatarPreview'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.innerHTML = avHtml;
-        });
-        document.getElementById('railName').textContent = profile.name || 'Sir A Account Member';
-        document.getElementById('railEmail').textContent = profile.email || 'nosa.telecom@msn.com';
-        const rawName = String(profile.name || '').trim();
-        const greetName = !rawName || rawName === 'Sir A Account Member' ? 'Sovereign Member' : (/^sir\s+a\b/i.test(rawName) ? 'Sir A' : rawName.split(/\s+/)[0]);
-        document.getElementById('heroGreeting').textContent = `Welcome back, ${greetName}`;
-        document.getElementById('heroEmail').textContent = profile.email || 'nosa.telecom@msn.com';
-        const cMeta = window.SiraCommerce?.COUNTRY_MAP?.[profile.country] || { flag: '🇺🇸', name: 'United States' };
-        document.getElementById('heroRegionPill').textContent = `${cMeta.flag} ${cMeta.name}`;
-
-        // Sync top header account pill initials if mounted
-        document.querySelectorAll('.acc-nav-avatar').forEach(el => { el.textContent = init; });
-      }
-
-      function renderKpisAndOverview() {
-        const orders = getAllOrders();
-        const activeSubs = subs.filter(s => s.status === 'Active').length;
-        document.getElementById('kpiLicenses').textContent = `${activeSubs} Active`;
-        document.getElementById('kpiOrders').textContent = `${orders.length} ${orders.length === 1 ? 'Order' : 'Orders'}`;
-        document.getElementById('kpiDevices').textContent = `${devices.length} Linked`;
-        document.getElementById('navOrderCount').textContent = String(orders.length);
-        document.getElementById('navSubCount').textContent = String(subs.length);
-        document.getElementById('navDevCount').textContent = String(devices.length);
-
-        // Overview Subscriptions preview
-        document.getElementById('overviewSubsMount').innerHTML = subs.slice(0, 3).map(s => `
-          <div class="acc-item-row">
-            <div class="acc-app-ico"><img src="${s.logo}" alt="${esc(s.name)}"></div>
-            <div class="acc-item-main">
-              <strong>${esc(s.name)}</strong>
-              <small>${esc(s.renewDate)}</small>
-            </div>
-            <span class="status-pill ${s.status === 'Active' ? 'green' : 'amber'}">${esc(s.status)}</span>
-          </div>`).join('');
-
-        // Overview Orders preview
-        document.getElementById('overviewOrdersMount').innerHTML = orders.slice(0, 3).map(o => {
-          const firstItem = (o.items && o.items[0]) || { name: 'siraOS Sovereign Order', logo: 'media/apps/sira-os-logo.svg' };
-          const dStr = new Date(o.date || Date.now()).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-          return `
-            <div class="acc-item-row">
-              <div class="acc-app-ico"><img src="../${firstItem.logo || 'media/apps/sira-os-logo.svg'}" alt=""></div>
-              <div class="acc-item-main">
-                <strong>${esc(firstItem.name)}${o.items && o.items.length > 1 ? ` +${o.items.length - 1} more` : ''}</strong>
-                <small>${esc(o.orderCode)} · ${dStr} · ${esc(o.provider)}</small>
-              </div>
-              <div class="acc-item-actions">
-                <strong style="font-size:0.95rem;">${fmtMoney(o.amountUsd)}</strong>
-                <button type="button" class="btn btn-outline btn-sm" onclick="window.openAccountInvoice('${esc(o.orderCode)}')">Invoice</button>
-              </div>
-            </div>`;
-        }).join('');
-
-        // Overview Default Payment
-        const defPm = payments.find(p => p.isDefault) || payments[0];
-        document.getElementById('overviewPayMount').innerHTML = defPm ? `
-          <div class="acc-item-row">
-            <div class="acc-app-ico"><img src="${defPm.icon}" alt="${esc(defPm.brand)}"></div>
-            <div class="acc-item-main">
-              <strong>Default: ${esc(defPm.label)}</strong>
-              <small>${esc(defPm.sub)}</small>
-            </div>
-            <span class="status-pill blue">Default</span>
-          </div>` : '';
-      }
-
-      function renderOrdersList() {
-        const orders = getAllOrders().filter(o => {
-          const isHw = (o.items || []).some(i => String(i.id || '').includes('sira') && /book|box|station/i.test(String(i.id || '') + String(i.name || '')));
-          if (orderFilter === 'hardware' && !isHw && o.category !== 'hardware') return false;
-          if (orderFilter === 'software' && (isHw || o.category === 'hardware')) return false;
-          if (orderQuery) {
-            const hay = `${o.orderCode} ${o.provider} ${(o.items || []).map(i => i.name).join(' ')}`.toLowerCase();
-            if (!hay.includes(orderQuery)) return false;
-          }
-          return true;
-        });
-
-        const mount = document.getElementById('ordersListMount');
-        if (!orders.length) {
-          mount.innerHTML = `<div style="text-align:center; padding:32px 16px; color:var(--muted);">No matching orders found. <a href="../pricing/" style="color:#0052ff; font-weight:700;">Browse the siraOS Store →</a></div>`;
-          return;
-        }
-        mount.innerHTML = orders.map(o => {
-          const dStr = new Date(o.date || Date.now()).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-          const firstItem = (o.items && o.items[0]) || { name: 'siraOS Sovereign Order', logo: 'media/apps/sira-os-logo.svg' };
-          return `
-            <div class="acc-item-row" style="align-items:flex-start;">
-              <div class="acc-app-ico"><img src="../${firstItem.logo || 'media/apps/sira-os-logo.svg'}" alt=""></div>
-              <div class="acc-item-main">
-                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <strong>Order ${esc(o.orderCode)}</strong>
-                  <span class="status-pill green">✓ ${esc(o.status || 'COMPLETED')}</span>
-                  ${o.demo ? '<span class="status-pill slate">Sample Preview</span>' : '<span class="status-pill blue">Live Verified</span>'}
-                </div>
-                <small style="margin-top:4px;">${(o.items || []).map(i => `${i.qty || 1} × ${esc(i.name)}`).join(' · ')}</small>
-                <small>${dStr} · Paid via ${esc(o.provider)} · Ref: <code>${esc(o.captureId)}</code></small>
-              </div>
-              <div class="acc-item-actions" style="flex-direction:column; align-items:flex-end;">
-                <strong style="font-size:1.12rem; color:#001435;">${fmtMoney(o.amountUsd)}</strong>
-                <button type="button" class="btn btn-outline btn-sm" onclick="window.openAccountInvoice('${esc(o.orderCode)}')">View / Print Invoice</button>
-              </div>
-            </div>`;
-        }).join('');
-      }
-
-      function renderSubscriptions() {
-        document.getElementById('subsListMount').innerHTML = subs.map((s, idx) => `
-          <div class="acc-item-row" style="align-items:flex-start;">
-            <div class="acc-app-ico"><img src="${s.logo}" alt="${esc(s.name)}"></div>
-            <div class="acc-item-main">
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <strong>${esc(s.name)}</strong>
-                <span class="status-pill ${s.status === 'Active' ? 'green' : 'amber'}">${esc(s.status)}</span>
-                <span class="status-pill slate">${esc(s.type)}</span>
-              </div>
-              <small style="margin-top:4px;">${esc(s.renewDate)} · List value: <strong>${fmtMoney(s.priceUsd)}</strong></small>
-              <div class="key-box">
-                <span>Key: ${esc(s.key)}</span>
-                <button type="button" onclick="window.copyLicenseKey('${esc(s.key)}')">Copy</button>
-              </div>
-            </div>
-            <div class="acc-item-actions" style="flex-direction:column; align-items:flex-end; gap:8px;">
-              ${s.type.includes('Monthly') || s.type.includes('Annual') ? `
-                <label class="ms-switch">
-                  <input type="checkbox" ${s.autoRenew ? 'checked' : ''} onchange="window.toggleAutoRenew(${idx}, this.checked)">
-                  <span class="ms-switch-track"></span>
-                  <span>Auto-Renew ${s.autoRenew ? 'On' : 'Off'}</span>
-                </label>` : ''}
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                ${s.downloadUrl ? `<a class="btn btn-emerald btn-sm" href="${s.downloadUrl}" ${s.downloadUrl.endsWith('.apk') ? 'download' : ''}>${esc(s.downloadLabel)}</a>` : ''}
-                <button type="button" class="btn btn-outline btn-sm" onclick="SiraCommerce.buyNow('${esc(s.sku)}')">Renew / Add Seat</button>
-              </div>
-            </div>
-          </div>`).join('');
-      }
-
-      function renderPayments() {
-        document.getElementById('savedPaymentsMount').innerHTML = payments.map((p, idx) => `
-          <div class="pay-method-tile ${p.isDefault ? 'is-default' : ''}">
-            <div class="pay-method-head">
-              <div class="pay-method-brand">
-                <img src="${p.icon}" alt="${esc(p.brand)}">
-                <div>
-                  <strong style="display:block; font-size:0.92rem;">${esc(p.label)}</strong>
-                  <small style="color:var(--muted); font-size:0.78rem;">${esc(p.sub)}</small>
-                </div>
-              </div>
-              ${p.isDefault ? '<span class="status-pill blue">Default</span>' : ''}
-            </div>
-            <div style="display:flex; gap:8px; margin-top:4px;">
-              ${!p.isDefault ? `<button type="button" class="btn btn-outline btn-sm" onclick="window.setDefaultPayment(${idx})">Set as Default</button>` : ''}
-              <button type="button" class="btn btn-soft btn-sm" onclick="window.removePayment(${idx})" style="color:#dc2626;">Remove</button>
-            </div>
-          </div>`).join('');
-      }
-
-      function renderDevices() {
-        document.getElementById('devicesListMount').innerHTML = devices.map((d, idx) => `
-          <div class="acc-item-row">
-            <div class="acc-app-ico"><img src="${d.logo}" alt="${esc(d.name)}"></div>
-            <div class="acc-item-main">
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <strong>${esc(d.name)}</strong>
-                <span class="status-pill green">${esc(d.status)}</span>
-              </div>
-              <small>${esc(d.model)} · Serial: <code>${esc(d.serial)}</code></small>
-              <small style="color:#057a55; font-weight:600;">✓ ${esc(d.warranty)}</small>
-            </div>
-            <div class="acc-item-actions">
-              <button type="button" class="btn btn-outline btn-sm" data-open-contact>Support</button>
-              <button type="button" class="btn btn-soft btn-sm" onclick="window.removeDevice(${idx})" style="color:#dc2626;">Unlink</button>
-            </div>
-          </div>`).join('');
-      }
-
-      function switchAccountTab(tabName) {
-        const valid = ['overview', 'profile', 'orders', 'subscriptions', 'payments', 'devices', 'security'];
-        const target = valid.includes(tabName) ? tabName : 'overview';
-        document.querySelectorAll('#accNav .acc-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === target));
-        document.querySelectorAll('.acc-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${target}`));
-        if (history.replaceState) history.replaceState(null, '', `#${target}`);
-      }
-      window.switchAccountTab = switchAccountTab;
-
-      window.copyLicenseKey = function (key) {
-        navigator.clipboard?.writeText(key).catch(() => {});
-        if (window.SiraCommerce) window.SiraCommerce.showToast(`Copied license key: ${key}`);
-      };
-
-      window.toggleAutoRenew = function (idx, enabled) {
-        if (!subs[idx]) return;
-        subs[idx].autoRenew = !!enabled;
-        subs[idx].status = enabled ? 'Active' : 'Renewal Paused';
-        writeJson(STORAGE.subs, subs);
-        renderSubscriptions();
-        renderKpisAndOverview();
-        if (window.SiraCommerce) window.SiraCommerce.showToast(enabled ? 'Auto-renewal enabled' : 'Auto-renewal paused');
-      };
-
-      window.setDefaultPayment = function (idx) {
-        payments.forEach((p, i) => { p.isDefault = i === idx; });
-        writeJson(STORAGE.payments, payments);
-        renderPayments();
-        renderKpisAndOverview();
-        if (window.SiraCommerce) window.SiraCommerce.showToast('Default payment option updated');
-      };
-
-      window.removePayment = function (idx) {
-        if (payments.length <= 1) {
-          if (window.SiraCommerce) window.SiraCommerce.showToast('Keep at least one active payment method');
-          return;
-        }
-        payments.splice(idx, 1);
-        if (!payments.some(p => p.isDefault) && payments[0]) payments[0].isDefault = true;
-        writeJson(STORAGE.payments, payments);
-        renderPayments();
-        renderKpisAndOverview();
-      };
-
-      window.removeDevice = function (idx) {
-        devices.splice(idx, 1);
-        writeJson(STORAGE.devices, devices);
-        renderDevices();
-        renderKpisAndOverview();
-      };
-
-      window.openAccountInvoice = function (orderCode) {
-        const ord = getAllOrders().find(o => o.orderCode === orderCode);
-        if (!ord) return;
-        const dStr = new Date(ord.date || Date.now()).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-        const modal = document.getElementById('invoiceModal');
-        const body = document.getElementById('invoiceModalBody');
-        body.innerHTML = `
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--line);">
-            <div style="display:flex; align-items:center; gap:10px;">
-              <img src="../media/brand/sira-os-logo.svg" alt="siraOS" width="34" height="34">
-              <div>
-                <strong style="display:block; font-size:1.05rem;">Sir A Studios · Official Tax Invoice</strong>
-                <small style="color:var(--muted);">nosa.telecom@msn.com · https://discointrade.github.io/siraOS/</small>
-              </div>
-            </div>
-            <button type="button" class="icon-close" onclick="document.getElementById('invoiceModal').classList.remove('open')">×</button>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; font-size:0.86rem;">
-            <div><strong style="color:var(--muted); display:block; font-size:0.74rem; text-transform:uppercase;">Billed To</strong>${esc(profile.name)}<br>${esc(profile.email)}<br>${esc(profile.city || '')} ${esc(profile.state || '')} ${esc(profile.postal || '')}</div>
-            <div style="text-align:right;"><strong style="color:var(--muted); display:block; font-size:0.74rem; text-transform:uppercase;">Invoice Details</strong>Ref: <code>${esc(ord.orderCode)}</code><br>Date: ${dStr}<br>Capture: <code>${esc(ord.captureId)}</code></div>
-          </div>
-          <table class="inv-table">
-            <thead><tr><th>Product / License</th><th>Qty</th><th style="text-align:right;">Amount</th></tr></thead>
-            <tbody>
-              ${(ord.items || []).map(i => `<tr><td><strong>${esc(i.name)}</strong></td><td>${i.qty || 1}</td><td style="text-align:right;">${fmtMoney((i.priceUsd || 0) * (i.qty || 1))}</td></tr>`).join('')}
-              <tr><td colspan="2"><strong>Total Paid (${esc(ord.provider)})</strong></td><td style="text-align:right; font-size:1.12rem; font-weight:800; color:#057a55;">${fmtMoney(ord.amountUsd)}</td></tr>
-            </tbody>
-          </table>
-          <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('invoiceModal').classList.remove('open')">Close</button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Print / Save PDF</button>
-          </div>`;
-        modal.classList.add('open');
-      };
-
-      function exportManifestFile(filename) {
-        const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), account: profile, licenses: subs, orders: getAllOrders(), devices }, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = filename;
-        a.click();
-        URL.revokeObjectURL(a.href);
-        if (window.SiraCommerce) window.SiraCommerce.showToast(`Exported ${filename}`);
-      }
-
-      document.addEventListener('DOMContentLoaded', () => {
-        // Wire left rail navigation
-        document.querySelectorAll('#accNav .acc-nav-btn').forEach(btn => {
-          btn.addEventListener('click', () => switchAccountTab(btn.dataset.tab));
-        });
-        if (location.hash) switchAccountTab(location.hash.replace('#', ''));
-
-        // Populate profile form & country automation
-        if (window.SiraCommerce && typeof window.SiraCommerce.bindCountryAutomation === 'function') {
-          window.SiraCommerce.bindCountryAutomation({
-            countrySelectId: 'pfCountry',
-            dialInputId: 'pfDial',
-            phoneInputId: 'pfPhone',
-            stateLabelId: 'pfStateLabel',
-            stateInputId: 'pfState',
-            cityInputId: 'pfCity',
-            postalLabelId: 'pfPostalLabel',
-            postalInputId: 'pfPostal',
-            postalStatusId: 'pfPostalStatus'
-          });
-        }
-        document.getElementById('pfName').value = profile.name || '';
-        document.getElementById('pfEmail').value = profile.email || '';
-        document.getElementById('pfCompany').value = profile.company || '';
-        document.getElementById('pfRole').value = profile.role || 'Personal / Pro User';
-        if (profile.country) document.getElementById('pfCountry').value = profile.country;
-        document.getElementById('pfPhone').value = profile.phone || '';
-        document.getElementById('pfPostal').value = profile.postal || '';
-        document.getElementById('pfCity').value = profile.city || '';
-        document.getElementById('pfState').value = profile.state || '';
-        document.getElementById('pfSupportPref').value = profile.supportPref || 'WhatsApp (Direct WhatsApp Desk)';
-
-        // Photo upload
-        document.getElementById('profPhotoInput').addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            profile.photo = String(reader.result || '');
-            writeJson(STORAGE.profile, profile);
-            renderIdentity();
-            if (window.SiraCommerce) window.SiraCommerce.showToast('Profile portrait updated');
-          };
-          reader.readAsDataURL(file);
-        });
-        document.getElementById('profClearPhoto').addEventListener('click', () => {
-          profile.photo = '';
-          writeJson(STORAGE.profile, profile);
-          renderIdentity();
-        });
-
-        // Save Profile form
-        document.getElementById('profileForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          profile = {
-            ...profile,
-            name: document.getElementById('pfName').value.trim() || 'Sir A Member',
-            email: document.getElementById('pfEmail').value.trim() || 'nosa.telecom@msn.com',
-            company: document.getElementById('pfCompany').value.trim(),
-            role: document.getElementById('pfRole').value,
-            country: document.getElementById('pfCountry').value || 'US',
-            phone: document.getElementById('pfPhone').value.trim(),
-            postal: document.getElementById('pfPostal').value.trim(),
-            city: document.getElementById('pfCity').value.trim(),
-            state: document.getElementById('pfState').value.trim(),
-            supportPref: document.getElementById('pfSupportPref').value
-          };
-          writeJson(STORAGE.profile, profile);
-          try {
-            localStorage.setItem('siraos_buyer_name', profile.name);
-            localStorage.setItem('siraos_buyer_email', profile.email);
-          } catch (_) {}
-          renderIdentity();
-          document.getElementById('pfSavedMsg').textContent = '✓ Profile saved and synced across checkout & invoices';
-          if (window.SiraCommerce) window.SiraCommerce.showToast('Profile saved');
-        });
-
-        // Activate License form
-        document.getElementById('activateKeyForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const key = document.getElementById('newLicenseKey').value.trim().toUpperCase();
-          const sku = document.getElementById('newLicenseSku').value;
-          const prod = window.SiraCommerce?.CATALOG?.[sku];
-          if (!key) return;
-          subs.unshift({
-            id: 'lic-' + Date.now(),
-            sku,
-            name: prod ? prod.name : sku,
-            logo: '../' + (prod?.logo || 'media/apps/sira-os-logo.svg'),
-            type: 'Activated Key',
-            priceUsd: prod ? prod.priceUsd : 39,
-            status: 'Active',
-            autoRenew: false,
-            renewDate: 'Activated ' + new Date().toLocaleDateString('en-US'),
-            key,
-            downloadUrl: sku === 'pulsestudio-mobile-pro' ? '../downloads/PulseStudio-Mobile-v10.4.0.apk' : '',
-            downloadLabel: sku === 'pulsestudio-mobile-pro' ? '⬇ Download APK' : ''
-          });
-          writeJson(STORAGE.subs, subs);
-          document.getElementById('newLicenseKey').value = '';
-          renderSubscriptions();
-          renderKpisAndOverview();
-          if (window.SiraCommerce) window.SiraCommerce.showToast('License key registered to your account!');
-        });
-
-        // Add Payment form
-        document.getElementById('addPaymentForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const brand = document.getElementById('pmType').value;
-          const lbl = document.getElementById('pmLabel').value.trim();
-          const exp = document.getElementById('pmExpiry').value.trim();
-          if (!lbl) return;
-          payments.push({
-            id: 'pm-' + Date.now(),
-            brand,
-            icon: brandIconFor(brand),
-            label: /^\d{4}$/.test(lbl) ? `${brand} ending in •••• ${lbl}` : `${brand} · ${lbl}`,
-            sub: exp || 'Tokenized on checkout',
-            isDefault: false
-          });
-          writeJson(STORAGE.payments, payments);
-          document.getElementById('pmLabel').value = '';
-          document.getElementById('pmExpiry').value = '';
-          renderPayments();
-          if (window.SiraCommerce) window.SiraCommerce.showToast(`Saved ${brand} payment option`);
-        });
-
-        // Add Device form
-        document.getElementById('addDeviceForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const name = document.getElementById('devName').value.trim();
-          const model = document.getElementById('devModel').value;
-          const serial = document.getElementById('devSerial').value.trim() || ('SIRA-' + Date.now().toString(36).toUpperCase().slice(-6));
-          if (!name) return;
-          devices.unshift({
-            id: 'dev-' + Date.now(),
-            name,
-            model,
-            serial,
-            warranty: 'Registered · Priority Support Eligible',
-            logo: model.includes('Android') ? '../media/apps/pulse-studio.svg' : '../media/apps/sira-os-logo.svg',
-            status: 'Linked'
-          });
-          writeJson(STORAGE.devices, devices);
-          document.getElementById('devName').value = '';
-          document.getElementById('devSerial').value = '';
-          renderDevices();
-          renderKpisAndOverview();
-          if (window.SiraCommerce) window.SiraCommerce.showToast('Device registered');
-        });
-
-        // Orders search & filter
-        document.getElementById('orderSearch').addEventListener('input', (e) => {
-          orderQuery = e.target.value.trim().toLowerCase();
-          renderOrdersList();
-        });
-        document.querySelectorAll('[data-ord-filter]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            orderFilter = btn.dataset.ordFilter;
-            document.querySelectorAll('[data-ord-filter]').forEach(b => b.classList.toggle('active', b === btn));
-            renderOrdersList();
-          });
-        });
-
-        // Export buttons
-        document.getElementById('exportAccountJson').addEventListener('click', () => exportManifestFile('siraos-account-profile.json'));
-        document.getElementById('downloadRecoveryManifest').addEventListener('click', () => exportManifestFile('sqov-1024-recovery-manifest.json'));
-        document.getElementById('invoiceModal').addEventListener('click', (e) => {
-          if (e.target.id === 'invoiceModal') e.target.classList.remove('open');
-        });
-
-        // Re-render monetary values whenever global currency switches
-        window.onSiraCartChange = () => {
-          renderKpisAndOverview();
-          renderOrdersList();
-          renderSubscriptions();
-        };
-
-        renderIdentity();
-        renderKpisAndOverview();
-        renderOrdersList();
-        renderSubscriptions();
-        renderPayments();
-        renderDevices();
-      });
-    })();
+    document.getElementById('accMenuToggle')?.addEventListener('click', () => {
+      document.getElementById('mainNav')?.classList.toggle('open');
+    });
   </script>
 </body>
 </html>

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.0">
+  <link rel="stylesheet" href="styles.css?v=4.1">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -145,7 +145,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=4.0"></script>
+  <script src="core.js?v=4.1"></script>
   <script>
     function hydrateContact() {
       const s = UEC.loadData().site;
@@ -157,10 +157,13 @@
       document.getElementById('ctHoursSun').textContent = s.hoursSunday;
       document.getElementById('ctRating').textContent = s.ratingText;
       document.getElementById('ctEmailLink').href = `mailto:${s.email}`;
-      document.getElementById('ctEmailLink').textContent = `✉ ${s.email}`;
+      document.getElementById('ctEmailLink').innerHTML = `${UEC.ICONS.mailEnvelope} <span>${s.email}</span>`;
       document.getElementById('ctFbLink').href = s.facebookUrl;
+      document.getElementById('ctFbLink').innerHTML = `${UEC.ICONS.facebook} <span>Facebook</span>`;
       document.getElementById('ctIgLink').href = s.instagramUrl;
+      document.getElementById('ctIgLink').innerHTML = `${UEC.ICONS.instagram} <span>Instagram</span>`;
       document.getElementById('ctLiLink').href = s.linkedinUrl;
+      document.getElementById('ctLiLink').innerHTML = `${UEC.ICONS.linkedin} <span>LinkedIn</span>`;
 
       const allPhones = [s.primaryPhone, ...(s.extraPhones || [])];
       document.getElementById('ctPhonesGrid').innerHTML = allPhones.map((ph, i) => `

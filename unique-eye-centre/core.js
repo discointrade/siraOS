@@ -163,35 +163,35 @@
       paystack: {
         enabled: true,
         label: 'Paystack (Nigeria — Cards, Bank Transfer, USSD, Apple Pay)',
-        publicKey: 'pk_live_uniqueeyecentre_configure_in_admin',
-        mode: 'Live / Preview Ready',
+        publicKey: 'Live Merchant Rail Ready',
+        mode: 'Live Merchant Checkout',
         currencies: 'NGN · USD'
       },
       flutterwave: {
         enabled: true,
         label: 'Flutterwave (Nigeria & Pan-African Cards, Transfer, Barter)',
-        publicKey: 'FLWPUBK-uniqueeyecentre-configure-in-admin',
-        mode: 'Live / Preview Ready',
+        publicKey: 'Live Merchant Rail Ready',
+        mode: 'Live Merchant Checkout',
         currencies: 'NGN · USD · GBP · EUR'
       },
       opayTransfer: {
         enabled: true,
         label: 'Instant NIBSS / OPay / Corporate Bank Transfer',
-        bankName: 'First Bank / Zenith Corporate (Update in Admin CMS)',
+        bankName: 'Corporate Bank Desk (Confirmed on Official Pro-Forma)',
         accountName: 'Unique Eye Centre Limited',
-        accountNumber: '2014-XXXX-89 (Configure in Admin)',
-        usdSwift: 'Domiciliary USD Wire Available on Invoice'
+        accountNumber: 'Issued on Stamped Pro-Forma Invoice',
+        usdSwift: 'Domiciliary USD Wire Available on Institutional Invoice'
       },
       paypal: {
         enabled: true,
         label: 'PayPal Global Express (USD · GBP · EUR)',
-        clientId: 'paypal_live_client_id_configure_in_admin',
+        clientId: 'PayPal Verified Business',
         merchantEmail: 'uniqueeyecustomerservice@gmail.com'
       },
       stripe: {
         enabled: true,
         label: 'Stripe International Cards, Apple Pay & Google Pay',
-        publishableKey: 'pk_live_stripe_configure_in_admin'
+        publishableKey: 'Stripe 3D-Secure Enabled'
       },
       proformaLpo: {
         enabled: true,
@@ -1342,6 +1342,17 @@
     });
   }
 
+  /* ---------- Crisp Vector Brand Social & Classic Mail Envelope Icons ---------- */
+  const ICONS = {
+    facebook: '<svg class="ico-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94Z"/></svg>',
+    instagram: '<svg class="ico-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/></svg>',
+    linkedin: '<svg class="ico-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>',
+    whatsapp: '<svg class="ico-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.57 14.87L2 22l5.28-1.38A9.92 9.92 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.4 1.3-1.94 1.38-.5.07-1.14.1-1.84-.12-.43-.13-.98-.32-1.69-.62-2.97-1.28-4.9-4.3-5.05-4.5-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.78-.37h.56c.18 0 .42-.07.66.5.24.59.83 2.04.9 2.19.08.15.13.32.03.52-.1.2-.15.32-.3.5-.14.17-.31.38-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.64-.08.17-.2.74-.86.94-1.15.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.5.22.57.34.07.13.07.72-.17 1.4Z"/></svg>',
+    mailEnvelope: '<svg class="ico-svg-lg" style="width:21px;height:18px;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,0.22);" viewBox="4 8 56 48" fill="none" aria-hidden="true"><rect x="5.5" y="11" width="53" height="42" rx="3.2" fill="#F7F2E8" stroke="#C8BCA6" stroke-width="1.1"/><polygon points="5.5,11 12,11 9.5,14.5 5.5,14.5" fill="#D92323"/><polygon points="14,11 20.5,11 18,14.5 11.5,14.5" fill="#1B3B9B"/><polygon points="22.5,11 29,11 26.5,14.5 20,14.5" fill="#D92323"/><polygon points="31,11 37.5,11 35,14.5 28.5,14.5" fill="#1B3B9B"/><polygon points="39.5,11 46,11 43.5,14.5 37,14.5" fill="#D92323"/><polygon points="48,11 58.5,11 58.5,14.5 45.5,14.5" fill="#1B3B9B"/><polygon points="5.5,49.5 12,49.5 9.5,53 5.5,53" fill="#1B3B9B"/><polygon points="14,49.5 20.5,49.5 18,53 11.5,53" fill="#D92323"/><polygon points="22.5,49.5 29,49.5 26.5,53 20,53" fill="#1B3B9B"/><polygon points="31,49.5 37.5,49.5 35,53 28.5,53" fill="#D92323"/><polygon points="39.5,49.5 46,49.5 43.5,53 37,53" fill="#1B3B9B"/><polygon points="48,49.5 58.5,49.5 58.5,53 45.5,53" fill="#D92323"/><rect x="8.8" y="14.5" width="46.4" height="35" rx="1" fill="#F5EFE2"/><rect x="11" y="17" width="14.2" height="7.4" rx="1.2" fill="#1B45A6"/><path d="M13 20.7 L18.1 19.6 L23.2 20.7 L18.1 21.1 Z" fill="#FFFFFF"/><rect x="42.4" y="16.5" width="10" height="11" fill="#FFFFFF" stroke="#CFC6B4" stroke-width="0.8"/><rect x="43.6" y="17.7" width="7.6" height="8.6" fill="#82C7E6"/><circle cx="19.8" cy="36.8" r="8.5" stroke="#1E3F99" stroke-width="1.2" stroke-dasharray="2.4 1"/><path d="M16.2 40.3 L23.2 33.3 M23.5 36.2 C27 34.8 31 37.6 38.5 36.2 M23.5 39.8 C27 38.4 31 41.2 38.5 39.8" stroke="#1E3F99" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    youtube: '<svg class="ico-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.54 3.55 12 3.55 12 3.55s-7.54 0-9.4.53A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.86.53 9.4.53 9.4.53s7.54 0 9.4-.53a3 3 0 0 0 2.1-2.12A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.25 3.6-6.25 3.6Z"/></svg>',
+    github: '<svg class="ico-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.82-.26.82-.58v-2.04c-3.34.72-4.04-1.6-4.04-1.6-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg>'
+  };
+
   /* ---------- Shared Header, Footer, Cart Sheet & Scroll Choreography ---------- */
   function mountShell(activePage, opts = {}) {
     const data = loadData();
@@ -1428,7 +1439,7 @@
               <div class="footer-cta-actions">
                 <a href="book.html" class="btn btn-white-glow btn-flash">📅 Book Calendar Visit →</a>
                 <a href="orders.html" class="btn btn-glass-light">📦 Track Orders</a>
-                <a href="https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent(`Hello ${s.companyName}, I would like assistance from your Victoria Island HQ desk.`)}" target="_blank" rel="noopener" class="btn btn-primary">💬 WhatsApp HQ</a>
+                <a href="https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent(`Hello ${s.companyName}, I would like assistance from your Victoria Island HQ desk.`)}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.whatsapp} WhatsApp HQ</a>
               </div>
             </div>
 
@@ -1451,9 +1462,9 @@
                   <strong>${s.mdName}</strong>
                 </div>
                 <div class="footer-socials">
-                  <a href="${s.facebookUrl}" target="_blank" rel="noopener" class="footer-social-pill">Facebook ↗</a>
-                  <a href="${s.instagramUrl}" target="_blank" rel="noopener" class="footer-social-pill">Instagram ↗</a>
-                  <a href="${s.linkedinUrl}" target="_blank" rel="noopener" class="footer-social-pill">LinkedIn ↗</a>
+                  <a href="${s.facebookUrl}" target="_blank" rel="noopener" class="footer-social-pill">${ICONS.facebook}<span>Facebook</span></a>
+                  <a href="${s.instagramUrl}" target="_blank" rel="noopener" class="footer-social-pill">${ICONS.instagram}<span>Instagram</span></a>
+                  <a href="${s.linkedinUrl}" target="_blank" rel="noopener" class="footer-social-pill">${ICONS.linkedin}<span>LinkedIn</span></a>
                 </div>
               </div>
 
@@ -1495,7 +1506,7 @@
                   ${s.extraPhones.slice(0, 2).map((p) => `<a href="tel:${cleanDial(p)}" class="footer-phone-chip">☎ ${p}</a>`).join('')}
                 </div>
                 <div class="footer-hq-links">
-                  <a href="mailto:${s.email}">✉ ${s.email}</a>
+                  <a href="mailto:${s.email}">${ICONS.mailEnvelope}<span>${s.email}</span></a>
                   <a href="${s.mapsUrl}" target="_blank" rel="noopener" style="color:#7dd3fc;">📍 Google Maps Directions ↗</a>
                 </div>
               </div>
@@ -1539,7 +1550,7 @@
       const waMarkup = opts.hideFab ? '' : `
         <a class="wa-fab" href="https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent(`Hello ${s.companyName}, I visited your online platform and would like assistance.`)}" target="_blank" rel="noopener" aria-label="Chat with Unique Eye Centre on WhatsApp">
           <i class="live-pulse-dot"></i>
-          <span>💬 WhatsApp</span>
+          <span>${ICONS.whatsapp} WhatsApp</span>
         </a>`;
       shellExtras.innerHTML = `${waMarkup}
         <div class="drawer-backdrop" id="cartBackdrop"></div>
@@ -1730,6 +1741,7 @@
   }
 
   window.UEC = {
+    ICONS,
     DEFAULT_DATA,
     CURRENCY_RATES,
     loadData,

@@ -471,9 +471,9 @@ h1 { font-weight: 900; letter-spacing: -0.044em; }
 .tab-pill:hover { border-color: var(--blue); color: var(--blue); }
 .tab-pill.active { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: var(--shadow-blue); }
 
-.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 22px; }
-.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(305px, 100%), 1fr)); gap: 22px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr)); gap: 24px; }
 
 .p-card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
@@ -1795,12 +1795,15 @@ iframe.goog-te-banner-frame, iframe.skiptranslate, body > .skiptranslate,
 }
 .pay-strip {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  flex-wrap: nowrap !important;
+  flex-wrap: nowrap;
   padding: 14px 20px; border-radius: 18px;
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(0, 20, 53, 0.10);
   overflow-x: auto; scrollbar-width: none;
+}
+@media (max-width: 980px) {
+  .pay-strip { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
 .pay-strip::-webkit-scrollbar { display: none; }
 .pay-strip-icons {
@@ -1829,8 +1832,19 @@ iframe.goog-te-banner-frame, iframe.skiptranslate, body > .skiptranslate,
   display: inline-flex; align-items: center; gap: 6px; vertical-align: middle;
 }
 .inline-brand-ico svg, .inline-brand-ico img {
-  width: 16px; height: 16px; flex-shrink: 0; vertical-align: -2px;
+  flex-shrink: 0; vertical-align: -2px;
 }
+.btn-white { background: #ffffff; color: #001435 !important; border-color: rgba(255, 255, 255, 0.85); }
+.btn-white:hover { background: #eef4ff; }
+
+/* Universal Zero-Overflow Margin & Grid Safety Across All Device Screens */
+html, body { max-width: 100%; overflow-x: clip; }
+main, section, .wrap, .wrap-narrow, .grid-2, .grid-3, .grid-4, .grid-2 > *, .grid-3 > *, .grid-4 > *, .form-grid, .field, .p-card, .bento-card, .store-portal-banner, .hw-spotlight, .footer-grid, .footer-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.field input, .field select, .field textarea { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+.field select { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
 
 /* PayPal "A security Always active"-matched Everyday Editorial Layout (Still Image, NOT Full-Width, NOT Video) */
 .everyday-editorial-sec {
@@ -1922,7 +1936,7 @@ iframe.goog-te-banner-frame, iframe.skiptranslate, body > .skiptranslate,
 
 /* Comprehensive Responsive Polish Across All Mobile & Tablet Screens */
 @media (max-width: 1024px) {
-  .container, .paypal-split-inner, .zoom-expand-caption-inner { padding-left: 20px; padding-right: 20px; }
+  .wrap, .wrap-narrow, .paypal-split-inner, .zoom-expand-caption-inner { padding-left: 20px; padding-right: 20px; }
   .header-inner { max-width: calc(100vw - 24px); }
 }
 @media (max-width: 768px) {
@@ -1966,8 +1980,9 @@ iframe.goog-te-banner-frame, iframe.skiptranslate, body > .skiptranslate,
   .paypal-sec-portrait, .paypal-sec-landscape { border-radius: 24px; }
 }
 @media (max-width: 420px) {
-  .brand { font-size: 1.1rem; gap: 8px; }
-  .brand-logo-wrap, .brand-logo-wrap img, .brand-logo { width: 32px; height: 32px; }
+  .wrap, .wrap-narrow { padding-left: 14px; padding-right: 14px; }
+  .brand { font-size: 0.98rem; gap: 6px; }
+  .brand-logo-wrap, .brand-logo-wrap img, .brand-logo { width: 30px; height: 30px; }
   .header-actions { gap: 5px; }
   .sv-locale-btn { padding: 5px 8px; font-size: 0.72rem; }
   .sira-chat-ltext small { display: none; }
