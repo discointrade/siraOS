@@ -913,6 +913,16 @@ document.addEventListener('DOMContentLoaded', () => {
     a.addEventListener('click', () => window.closeMobileMenu());
   });
 
+  // Escape key dismisses active modals, cart sheet, and mobile drawer
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      window.closeCart();
+      window.closeQuickView();
+      window.closeCheckout();
+      if (window.closeMobileMenu) window.closeMobileMenu();
+    }
+  });
+
   // Payment Method Selector
   document.querySelectorAll('#payMethods .pay-opt').forEach((btn) => {
     btn.addEventListener('click', () => {
