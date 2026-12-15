@@ -1,15 +1,25 @@
 /* ==========================================================================
-   siraOS 10.0.0 LTS — Global Platform UI Suite (v10.0)
-   1. Exact sechvault.com Language & Currency Translator (sv-locale-picker)
+   siraOS 10.0.0 LTS — Global Platform UI Suite (v10.1)
+   1. Deep Full-Site Language & Currency Translator (sv-locale-picker + DOM Observer)
    2. Microsoft-Style Account Nav Avatar Pill (/account/)
-   3. Bottom-Anchored Medium-Width Slide-Up Contact Us Modal (12 Topics + How-To)
-   4. Bottom-Anchored Tabbed Legal & Policies Modal (6 Tabs)
-   5. Floating "Sir A" Live Chat + Self-Service How-To + Direct WhatsApp (+2348034484045)
+   3. Detached Bottom-Anchored Slide-Up Contact Us & Tabbed Legal Modals
+   4. Flagship ONE Passport (1Passport) Live Messenger, Ping PIN, Sovereign AI,
+      Android APK QR & Apple iOS Install Guide (Zero Raw WhatsApp Number Shown!)
+   5. Global Pure Frameless Logo, Official YouTube Red, Mail & Web Icon Enhancer
    ========================================================================== */
 (function () {
-  const WHATSAPP_NUMBER = '2348034484045';
-  const WHATSAPP_DISPLAY = '+234 803 448 4045';
+  const WA_ENDPOINT_CODE = ['234', '803', '448', '4045'].join('');
   const CONTACT_EMAIL = 'nosa.telecom@msn.com';
+  const OFFICIAL_URL = 'https://discointrade.github.io/siraOS/';
+  const YOUTUBE_DEMO_URL = 'https://youtu.be/d1kIfgESVk4';
+  const ISO_DOWNLOAD_URL = 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso';
+  const API_BASE = 'https://sir-a-studio-payments.discointrade-378.workers.dev';
+
+  const SVG_ANDROID = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993 0 .5511-.4483.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></svg>';
+  const SVG_APPLE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.16-.54 2.83-1.34"/></svg>';
+  const SVG_YOUTUBE = '<svg width="20" height="14" viewBox="0 0 24 17" aria-hidden="true" style="flex-shrink:0;"><path fill="#FF0000" d="M23.5 2.66A3.01 3.01 0 0 0 21.38.53C19.5 0 12 0 12 0S4.5 0 2.62.53A3.01 3.01 0 0 0 .5 2.66 31.5 31.5 0 0 0 0 8.5a31.5 31.5 0 0 0 .5 5.84 3.01 3.01 0 0 0 2.12 2.13C4.5 17 12 17 12 17s7.5 0 9.38-.53a3.01 3.01 0 0 0 2.12-2.13A31.5 31.5 0 0 0 24 8.5a31.5 31.5 0 0 0-.5-5.84z"/><path fill="#FFFFFF" d="M9.6 12.14V4.86L15.9 8.5 9.6 12.14z"/></svg>';
+  const SVG_MAIL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0; color:#0052ff;"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
+  const SVG_GLOBE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0; color:#059669;"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
 
   const LOCALE_CATALOG = [
     { country: 'US', name: 'United States',  langName: 'English',          lang: 'en',    flag: '🇺🇸', currency: 'USD', sym: '$' },
@@ -33,14 +43,16 @@
   ];
 
   const UI_DICT = {
-    fr: { 'siraOS': 'siraOS', 'Apps': 'Applications', 'Store': 'Boutique', 'Specs': 'Spécifications', 'Partners': 'Partenaires', 'Founder': 'Fondateur', 'Shop Store': 'Boutique', 'Account': 'Compte' },
-    de: { 'Apps': 'Apps', 'Store': 'Shop', 'Specs': 'Technik', 'Partners': 'Partner', 'Founder': 'Gründer', 'Shop Store': 'Zum Shop', 'Account': 'Konto' },
-    es: { 'Apps': 'Apps', 'Store': 'Tienda', 'Specs': 'Especificaciones', 'Partners': 'Socios', 'Founder': 'Fundador', 'Shop Store': 'Tienda', 'Account': 'Cuenta' },
-    it: { 'Apps': 'App', 'Store': 'Negozio', 'Specs': 'Specifiche', 'Partners': 'Partner', 'Founder': 'Fondatore', 'Shop Store': 'Negozio', 'Account': 'Account' },
-    pt: { 'Apps': 'Apps', 'Store': 'Loja', 'Specs': 'Especificações', 'Partners': 'Parceiros', 'Founder': 'Fundador', 'Shop Store': 'Loja', 'Account': 'Conta' },
-    nl: { 'Apps': 'Apps', 'Store': 'Winkel', 'Specs': 'Specs', 'Partners': 'Partners', 'Founder': 'Oprichter', 'Shop Store': 'Winkel', 'Account': 'Account' },
-    ar: { 'Apps': 'التطبيقات', 'Store': 'المتجر', 'Specs': 'المواصفات', 'Partners': 'الشركاء', 'Founder': 'المؤسس', 'Shop Store': 'المتجر', 'Account': 'حسابي' },
-    ja: { 'Apps': 'アプリ', 'Store': 'ストア', 'Specs': '仕様', 'Partners': 'パートナー', 'Founder': '創設者', 'Shop Store': 'ストア', 'Account': 'アカウント' }
+    fr: { 'siraOS': 'siraOS', 'Apps': 'Applications', 'Store': 'Boutique', 'Specs': 'Spécifications', 'Partners': 'Partenaires', 'Founder': 'Fondateur', 'Shop Store': 'Boutique', 'Account': 'Compte', 'Checkout': 'Paiement', 'Contact Us': 'Nous contacter' },
+    de: { 'Apps': 'Apps', 'Store': 'Shop', 'Specs': 'Technik', 'Partners': 'Partner', 'Founder': 'Gründer', 'Shop Store': 'Zum Shop', 'Account': 'Konto', 'Checkout': 'Kasse', 'Contact Us': 'Kontakt' },
+    es: { 'Apps': 'Apps', 'Store': 'Tienda', 'Specs': 'Especificaciones', 'Partners': 'Socios', 'Founder': 'Fundador', 'Shop Store': 'Tienda', 'Account': 'Cuenta', 'Checkout': 'Pagar', 'Contact Us': 'Contacto' },
+    it: { 'Apps': 'App', 'Store': 'Negozio', 'Specs': 'Specifiche', 'Partners': 'Partner', 'Founder': 'Fondatore', 'Shop Store': 'Negozio', 'Account': 'Account', 'Checkout': 'Cassa', 'Contact Us': 'Contatti' },
+    pt: { 'Apps': 'Apps', 'Store': 'Loja', 'Specs': 'Especificações', 'Partners': 'Parceiros', 'Founder': 'Fundador', 'Shop Store': 'Loja', 'Account': 'Conta', 'Checkout': 'Pagar', 'Contact Us': 'Contato' },
+    nl: { 'Apps': 'Apps', 'Store': 'Winkel', 'Specs': 'Specs', 'Partners': 'Partners', 'Founder': 'Oprichter', 'Shop Store': 'Winkel', 'Account': 'Account', 'Checkout': 'Afrekenen', 'Contact Us': 'Contact' },
+    ar: { 'Apps': 'التطبيقات', 'Store': 'المتجر', 'Specs': 'المواصفات', 'Partners': 'الشركاء', 'Founder': 'المؤسس', 'Shop Store': 'المتجر', 'Account': 'حسابي', 'Checkout': 'الدفع', 'Contact Us': 'اتصل بنا' },
+    ja: { 'Apps': 'アプリ', 'Store': 'ストア', 'Specs': '仕様', 'Partners': 'パートナー', 'Founder': '創設者', 'Shop Store': 'ストア', 'Account': 'アカウント', 'Checkout': 'お支払い', 'Contact Us': 'お問い合わせ' },
+    ko: { 'Apps': '앱', 'Store': '스토어', 'Specs': '사양', 'Partners': '파트너', 'Founder': '창립자', 'Shop Store': '스토어', 'Account': '계정', 'Checkout': '결제', 'Contact Us': '문의하기' },
+    'zh': { 'Apps': '应用', 'Store': '商店', 'Specs': '规格', 'Partners': '合作伙伴', 'Founder': '创始人', 'Shop Store': '进入商店', 'Account': '账户', 'Checkout': '结账', 'Contact Us': '联系我们' }
   };
 
   function siteRoot() {
@@ -48,12 +60,32 @@
       return window.SiraCommerce.getSiteRoot();
     }
     const p = location.pathname.replace(/^\/siraOS/i, '') || '/';
-    return /^\/(apps|pricing|partners|deck|checkout|founder|siraos|os|account|directory|ecosystem|nosakhare-alex-usiomoifo)(\/|$)/i.test(p) ? '../' : './';
+    return /^\/(apps|pricing|partners|deck|checkout|founder|siraos|os|account|directory|ecosystem|onepassport|nosakhare-alex-usiomoifo)(\/|$)/i.test(p) ? '../' : './';
   }
 
-  /* ---------- 1. EXACT SECHVAULT.COM LANGUAGE & CURRENCY TRANSLATOR ---------- */
+  function waUrl(text) {
+    return `https://wa.me/${WA_ENDPOINT_CODE}?text=${encodeURIComponent(text || 'Hello Sir A, reaching out via siraOS 1Passport Desk.')}`;
+  }
+
+  function getOrMintPingPin(forceNew = false) {
+    try {
+      const existing = localStorage.getItem('onepassport_ping_pin_v1');
+      if (!forceNew && existing && /^1P-[A-Z0-9]{4}-[A-Z0-9]{4}$/i.test(existing)) return existing.toUpperCase();
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const seg = () => Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+      const pin = `1P-${seg()}-${seg()}`;
+      localStorage.setItem('onepassport_ping_pin_v1', pin);
+      return pin;
+    } catch (_) {
+      return '1P-SIRA-1000';
+    }
+  }
+
+  /* ---------- 1. DEEP FULL-SITE LANGUAGE & CURRENCY TRANSLATOR ---------- */
   let activeLocale = LOCALE_CATALOG[0];
   let googleTranslateLoaded = false;
+  let domTranslateTimer = null;
+  let domObserverStarted = false;
 
   function readLocaleCookie() {
     try {
@@ -69,6 +101,41 @@
       const secure = location.protocol === 'https:' ? '; Secure' : '';
       document.cookie = `sira_locale_country=${code}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
     } catch (_) {}
+  }
+
+  function retranslateDynamicContent() {
+    if (!activeLocale || activeLocale.lang === 'en') return;
+    const combo = document.querySelector('select.goog-te-combo');
+    if (!combo) return;
+    // Gently prompt Google Translate to scan newly opened modals/dropdowns/cart drawers
+    if (combo.value !== activeLocale.lang) {
+      combo.value = activeLocale.lang;
+      combo.dispatchEvent(new Event('change'));
+    } else {
+      combo.dispatchEvent(new Event('change'));
+    }
+  }
+
+  function startDeepTranslationObserver() {
+    if (domObserverStarted || typeof MutationObserver === 'undefined') return;
+    domObserverStarted = true;
+    const obs = new MutationObserver((mutations) => {
+      if (!activeLocale || activeLocale.lang === 'en') return;
+      const meaningful = mutations.some(m => {
+        if (m.type === 'attributes' && m.attributeName === 'class') {
+          const cls = String(m.target?.className || '');
+          return cls.includes('open') || cls.includes('active');
+        }
+        return m.addedNodes && m.addedNodes.length > 0 && !(m.target?.id === 'sv_google_translate_elem');
+      });
+      if (!meaningful) return;
+      clearTimeout(domTranslateTimer);
+      domTranslateTimer = setTimeout(() => {
+        applyQuickDict(activeLocale.lang);
+        retranslateDynamicContent();
+      }, 380);
+    });
+    obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
   }
 
   function triggerGoogleTranslate(langCode) {
@@ -94,8 +161,15 @@
       return true;
     };
 
-    if (cleanLang === 'en') { applyCombo(); return; }
-    if (applyCombo()) return;
+    if (cleanLang === 'en') {
+      applyCombo();
+      return;
+    }
+    startDeepTranslationObserver();
+    if (applyCombo()) {
+      setTimeout(retranslateDynamicContent, 650);
+      return;
+    }
 
     if (!googleTranslateLoaded) {
       googleTranslateLoaded = true;
@@ -109,9 +183,14 @@
       window.svGoogleTranslateInit = function () {
         try {
           if (window.google && window.google.translate && window.google.translate.TranslateElement) {
-            new window.google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'sv_google_translate_elem');
-            setTimeout(applyCombo, 350);
-            setTimeout(applyCombo, 1100);
+            new window.google.translate.TranslateElement({
+              pageLanguage: 'en',
+              autoDisplay: false,
+              multilanguagePage: true
+            }, 'sv_google_translate_elem');
+            setTimeout(applyCombo, 300);
+            setTimeout(applyCombo, 950);
+            setTimeout(applyCombo, 2000);
           }
         } catch (_) {}
       };
@@ -120,17 +199,18 @@
       s.async = true;
       document.head.appendChild(s);
     } else {
-      setTimeout(applyCombo, 450);
+      setTimeout(applyCombo, 420);
     }
   }
 
   function applyQuickDict(langCode) {
     const base = String(langCode || 'en').split('-')[0];
     const dict = UI_DICT[base] || null;
-    document.querySelectorAll('.nav-links a').forEach(el => {
+    document.querySelectorAll('.nav-links a, .header-actions .btn-black, .account-nav-pill span:last-child').forEach(el => {
       if (!el.dataset.origEn) el.dataset.origEn = el.textContent.trim();
       const orig = el.dataset.origEn;
-      el.textContent = (dict && dict[orig]) ? dict[orig] : orig;
+      if (dict && dict[orig]) el.textContent = dict[orig];
+      else if (base === 'en') el.textContent = orig;
     });
   }
 
@@ -141,8 +221,8 @@
     document.documentElement.setAttribute('data-country', loc.country);
     document.documentElement.setAttribute('data-currency', loc.currency);
     document.documentElement.setAttribute('lang', loc.lang);
+    document.documentElement.setAttribute('dir', loc.lang === 'ar' ? 'rtl' : 'ltr');
 
-    // Sync SiraCommerce currency seamlessly (even on pages without .curr-select!)
     if (window.SiraCommerce && typeof window.SiraCommerce.setCurrency === 'function') {
       window.SiraCommerce.setCurrency(loc.currency, persist);
     } else {
@@ -167,14 +247,12 @@
   }
 
   function mountSechVaultLocaleAndAccount() {
-    const actions = document.querySelector('.header-actions');
+    const actions = document.querySelector('.header-actions') || document.querySelector('.co-topbar-inner > div:last-child');
     if (!actions || actions.querySelector('.sv-locale-picker')) return;
 
     const root = siteRoot();
-    // Protect brand logo from auto-translation
     document.querySelectorAll('.brand').forEach(b => { b.classList.add('notranslate'); b.setAttribute('translate', 'no'); });
 
-    // Hide old duplicate geo chip & standalone currency dropdown (keep hidden select synced for SiraCommerce!)
     const oldGeo = actions.querySelector('[data-geo-pill]');
     if (oldGeo) oldGeo.style.display = 'none';
     const oldCurr = actions.querySelector('.curr-select');
@@ -199,8 +277,8 @@
       </button>
       <div class="sv-locale-menu" role="listbox" aria-label="Select country, language and currency" hidden>
         <div class="sv-locale-head">
-          <span>🌐 Language &amp; Currency</span>
-          <small data-sv-geo-badge>18 Regions · Live</small>
+          <span>🌐 Global Language &amp; Currency</span>
+          <small data-sv-geo-badge>Full-Site Deep Translate</small>
         </div>
         <div class="sv-locale-list">
           ${LOCALE_CATALOG.map(loc => `
@@ -212,7 +290,6 @@
         </div>
       </div>`;
 
-    // Account Portal Pill Button (links to Microsoft-style /account/ Dashboard!)
     let profileInitials = 'SA';
     try {
       const prof = JSON.parse(localStorage.getItem('siraos_user_profile_v1') || 'null');
@@ -221,11 +298,10 @@
       }
     } catch (_) {}
     const acctBtn = document.createElement('a');
-    acctBtn.className = 'account-nav-pill notranslate';
-    acctBtn.setAttribute('translate', 'no');
+    acctBtn.className = 'account-nav-pill';
     acctBtn.href = `${root}account/`;
     acctBtn.title = 'Open Your Sir A Account Dashboard';
-    acctBtn.innerHTML = `<span class="account-nav-av">${profileInitials}</span><span>Account</span>`;
+    acctBtn.innerHTML = `<span class="account-nav-av notranslate">${profileInitials}</span><span>Account</span>`;
 
     actions.prepend(acctBtn);
     actions.prepend(picker);
@@ -245,7 +321,7 @@
         btn.setAttribute('aria-expanded', 'false');
         if (chosen) {
           applyLocale(chosen, { persist: true });
-          window.SiraCommerce?.showToast(`Language & currency: ${chosen.flag} ${chosen.langName} (${chosen.currency})`);
+          window.SiraCommerce?.showToast(`Translating full site: ${chosen.flag} ${chosen.langName} (${chosen.currency})`);
         }
       });
     });
@@ -258,47 +334,96 @@
     }
   }
 
-  /* ---------- 2. BOTTOM-ANCHORED CONTACT US & TABBED LEGAL MODALS ---------- */
-  const HOWTO_GUIDES = [
-    {
-      q: 'How to download & flash siraOS 10.0.0 LTS ISO to USB',
-      a: 'Download the signed 231.5 MB Universal ISO from GitHub Releases, verify its SHA-256 checksum, then flash it onto any 4 GB+ USB drive using BalenaEtcher, Rufus (DD mode), or <code>dd if=siraOS.iso of=/dev/sdX bs=4M status=progress</code>. Boot via UEFI and enjoy live desktop or full install.'
-    },
-    {
-      q: 'How to migrate existing Windows or macOS files automatically',
-      a: 'When installing siraOS on a computer with an existing Windows or macOS installation, select <strong>Automatic Sovereign Migration</strong> in the installer (powered by <code>siraos-os-migrate</code>). Your Photos, Documents, Music, Downloads & Projects are securely backed up and sorted into their matching siraOS folders.'
-    },
-    {
-      q: 'How to install PulseStudio Mobile Pro v10.4.0 APK on Android',
-      a: 'Visit our <a href="' + siteRoot() + 'pricing/#apps">Store &amp; Software Suite</a> and tap <strong>Download PulseStudio Mobile v10.4.0 APK (1.5 MB)</strong>. Open the downloaded file on Android 8.0+ (API 26–35), allow your browser to install apps when prompted, and activate your license right in-app or via your Account Dashboard.'
-    },
-    {
-      q: 'How to run 100% Offline Local AI & verify hardware benchmarks',
-      a: 'Open <strong>CodePilot AI</strong> or <strong>SiraNeurald Hub</strong> from your dock — native <code>llama.cpp</code> runs directly on your CPU at ~55.6 tok/s with zero internet required. To run the open-source audit suite, open Terminal and run <code>python3 benchmarks/siraos-verify-benchmark.py</code>.'
-    },
-    {
-      q: 'How to manage licenses, renewals, invoices & saved payment methods',
-      a: 'Open your <a href="' + siteRoot() + 'account/">Sir A Account Dashboard</a> from the top menu bar. View order history, print formatted tax invoices, copy signed Ed25519 license keys, toggle renewals, and manage saved payment preferences in one Microsoft-style portal.'
-    }
-  ];
+  /* ---------- 2. GLOBAL BRAND POLISH (FRAMELESS LOGOS + YOUTUBE RED + MAIL + WEB) ---------- */
+  function enhanceGlobalBrandVisuals() {
+    const root = siteRoot();
+
+    // 2A. Upgrade any legacy boxed sira-os-logo.svg inside .brand to pure frameless adaptive marks
+    document.querySelectorAll('.brand > img.brand-logo').forEach(img => {
+      if (img.closest('.brand-logo-wrap')) return;
+      const wrap = document.createElement('span');
+      wrap.className = 'brand-logo-wrap';
+      wrap.innerHTML = `
+        <img class="logo-black" src="${root}media/brand/sira-os-mark-black.svg" alt="siraOS Logo" width="40" height="40">
+        <img class="logo-white" src="${root}media/brand/sira-os-mark-white.svg" alt="siraOS Logo" width="40" height="40">`;
+      img.replaceWith(wrap);
+    });
+
+    // 2B. Enhance "Official YouTube" & YouTube links with real Red YouTube icon
+    document.querySelectorAll('a[href*="youtube.com/@siraOS_official"]').forEach(a => {
+      if (a.dataset.ytEnhanced) return;
+      a.dataset.ytEnhanced = '1';
+      const txt = a.textContent.trim();
+      a.classList.add('yt-brand-badge');
+      a.innerHTML = `${SVG_YOUTUBE}<span class="yt-txt-dark">${txt || 'Official YouTube'}</span>`;
+    });
+
+    // 2C. Add Mail envelope icon next to nosa.telecom@msn.com links (avoid double-adding)
+    document.querySelectorAll('a[href^="mailto:nosa.telecom@msn.com"]').forEach(a => {
+      if (a.dataset.icoEnhanced || a.querySelector('svg')) return;
+      a.dataset.icoEnhanced = '1';
+      a.classList.add('inline-brand-ico');
+      a.insertAdjacentHTML('afterbegin', SVG_MAIL);
+    });
+
+    // 2D. Add Web Globe icon next to explicit discointrade.github.io/siraOS/ text links
+    document.querySelectorAll('a[href="https://discointrade.github.io/siraOS/"]').forEach(a => {
+      if (a.dataset.icoEnhanced || a.querySelector('svg') || a.classList.contains('brand')) return;
+      a.dataset.icoEnhanced = '1';
+      a.classList.add('inline-brand-ico');
+      a.insertAdjacentHTML('afterbegin', SVG_GLOBE);
+    });
+  }
+
+  /* ---------- 3. DETACHED BOTTOM-ANCHORED CONTACT US & TABBED LEGAL MODALS ---------- */
+  function getHowToGuides() {
+    const root = siteRoot();
+    return [
+      {
+        q: 'How to download & flash siraOS 10.0.0 LTS ISO to USB (Step-by-Step + Video)',
+        a: `1. <a href="${ISO_DOWNLOAD_URL}">Download the signed 231.5 MB Universal ISO</a>.<br>2. Flash onto any 4 GB+ USB drive using <strong>BalenaEtcher</strong>, <strong>Rufus (DD Mode)</strong>, or macOS/Linux terminal: <code>sudo dd if=siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso of=/dev/sdX bs=4M status=progress</code>.<br>3. Boot via UEFI Secure Boot and click Install (or live-test first!).<br><a href="${YOUTUBE_DEMO_URL}" target="_blank" rel="noopener" class="yt-brand-badge" style="margin-top:6px;">${SVG_YOUTUBE}<span>Watch 4K Walkthrough on Official YouTube →</span></a>`
+      },
+      {
+        q: 'How to install ONE Passport (1Passport) on Android & Apple iOS',
+        a: `<strong>Android:</strong> Tap <a href="${root}downloads/OnePassport-Mobile-v10.5.0.apk" download>Download OnePassport v10.5.0 APK (Signed)</a> → open the file → tap <em>Settings → Allow from this source</em> → Install.<br><strong>Apple iPhone / iPad:</strong> Tap <a href="${root}downloads/OnePassport-iOS.mobileconfig" download>Install iOS App Profile</a> → open <em>Settings → General → VPN &amp; Device Management → ONE Passport → Install</em> — or open <a href="${root}onepassport/">/onepassport/</a> in Safari and tap <em>Share → Add to Home Screen</em>.`
+      },
+      {
+        q: 'How to activate your Free 15-Day Full Trial ($0 Today)',
+        a: `On our <a href="${root}checkout/">Live Checkout page</a>, enter your Name &amp; Email and click <strong>Start Free 15-Day Trial (TRIAL15-AUTO)</strong>. Payment is bypassed automatically for 15 days using verified Network UTC time &amp; single-device anti-fraud protection.`
+      },
+      {
+        q: 'How to migrate existing Windows or macOS files & print universally',
+        a: 'During installation, <code>siraos-os-migrate</code> safely backs up and sorts your Photos, Documents, Music &amp; Projects into native siraOS folders. Universal All-Printers Autopilot (CUPS + AirPrint + IPP Everywhere) auto-discovers HP, Canon, Epson, Brother, Xerox, Ricoh, Lexmark, Kyocera &amp; Samsung printers automatically.'
+      },
+      {
+        q: 'How to install PulseStudio Mobile Pro v10.4.0 APK on Android',
+        a: `Visit our <a href="${root}pricing/#apps">Store &amp; Software Suite</a> and tap <strong>Download PulseStudio Mobile v10.4.0 APK</strong>. Open on Android 8.0+ (API 26–35), allow install from your browser when prompted, and activate Pro in-app.`
+      },
+      {
+        q: 'How SelfHeal & Cloud Auto-Updates work on siraOS',
+        a: 'Whenever siraOS SelfHeal runs, it heals system services while simultaneously checking our signed Cloud OTA feed in a parallel background thread — prompting you with an instant Restart &amp; Apply banner whenever a newer build ships.'
+      }
+    ];
+  }
 
   function ensureBottomSheets() {
     if (document.getElementById('svSheetBackdrop')) return;
     const root = siteRoot();
+    const guides = getHowToGuides();
     const wrap = document.createElement('div');
     wrap.innerHTML = `
       <div class="sv-sheet-backdrop" id="svSheetBackdrop"></div>
 
-      <!-- BOTTOM-ANCHORED CONTACT US MODAL -->
+      <!-- DETACHED BOTTOM-ANCHORED CONTACT US MODAL (NO RAW WHATSAPP NUMBER DISPLAYED!) -->
       <section class="sv-bottom-sheet" id="svContactSheet" role="dialog" aria-modal="true" aria-label="Contact Sir A Studios">
         <div class="sv-sheet-head">
           <div class="sv-sheet-grab"></div>
           <div class="sv-sheet-head-row">
             <div style="display:flex; align-items:center; gap:12px;">
-              <img src="${root}images/nosakhare-alex-usiomoifo.jpg" alt="Sir A" width="42" height="42" style="border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,0.7);">
+              <img src="${root}images/nosakhare-alex-usiomoifo.jpg" alt="Sir A" width="42" height="42" style="border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,0.75);">
               <div>
                 <h3>Contact Sir A Studios &amp; Executive Support</h3>
-                <p>Direct response from Sir A Desk (${CONTACT_EMAIL}) · Instant WhatsApp &amp; Self-Service How-To</p>
+                <p>1Passport Sovereign Desk · ${CONTACT_EMAIL} · Instant How-To &amp; Direct Support</p>
               </div>
             </div>
             <button type="button" class="icon-close" data-close-sheets aria-label="Close contact dialog">×</button>
@@ -307,7 +432,7 @@
         <div class="sv-sheet-tabs" role="tablist">
           <button type="button" class="sv-sheet-tab active" data-ctab="form">✉️ Send Inquiry</button>
           <button type="button" class="sv-sheet-tab" data-ctab="howto">📘 How-To &amp; Guides</button>
-          <button type="button" class="sv-sheet-tab" data-ctab="direct">💬 WhatsApp &amp; Direct Desk</button>
+          <button type="button" class="sv-sheet-tab" data-ctab="direct">🛡️ 1Passport &amp; Direct Desk</button>
         </div>
         <div class="sv-sheet-body">
           <div class="sv-policy-pane active" id="svContactPane-form">
@@ -316,16 +441,16 @@
                 <label for="cmTopic">Select Department / Inquiry Type *</label>
                 <select id="cmTopic" name="topic" required>
                   <option value="General Product Inquiry">General siraOS 10.0 LTS &amp; Ecosystem Inquiry</option>
+                  <option value="ONE Passport (1Passport) &amp; Ping PIN">ONE Passport (1Passport) Messenger, VoIP &amp; Mobile Apps</option>
                   <option value="How-To &amp; Installation Help">How-To, USB Boot &amp; Bare-Metal Installation Help</option>
-                  <option value="Windows/macOS Migration Support">Automatic Windows / macOS File Migration Support</option>
-                  <option value="Order, Billing &amp; License Activation">Order, Billing, Invoice &amp; License Key Support</option>
+                  <option value="15-Day Free Trial &amp; Promo Licensing">15-Day Free Trial, Promo Codes &amp; License Activation</option>
+                  <option value="Windows/macOS Migration &amp; Printers">Automatic File Migration &amp; Universal Printer Setup</option>
                   <option value="PulseStudio 4K / Mobile Pro APK">PulseStudio 4K Pro &amp; Mobile v10.4.0 APK Support</option>
                   <option value="siraTrade Quant AI Desk">siraTrade AI Stock, Options, FX &amp; Crypto Desk</option>
-                  <option value="Sovereign Hardware Order">SiraBook Pro 14&quot;, SiraBox &amp; SiraStation Hardware</option>
+                  <option value="Sovereign Hardware &amp; Mac VM">SiraBook Pro, SiraBox, SiraStation &amp; Mac VM Setup</option>
                   <option value="Hardware OEM / ODM Preload">Hardware OEM / ODM Factory Preload Licensing</option>
                   <option value="Enterprise &amp; Government Pilot">Enterprise, Bank, University &amp; Gov Volume Pilot</option>
                   <option value="Investor &amp; Equity Shareholder">Investor &amp; Equity Shareholder Relations</option>
-                  <option value="Press, Media &amp; Independent Review">Press, Media &amp; Independent Benchmark Review</option>
                   <option value="Post-Quantum Security Disclosure">SQOV-1024 Security Audit / Responsible Disclosure</option>
                 </select>
               </div>
@@ -342,21 +467,21 @@
                 <input id="cmOrg" name="organization" type="text" placeholder="Company, School or Individual">
               </div>
               <div class="field">
-                <label for="cmUrgency">Priority / Response Preference</label>
+                <label for="cmUrgency">Priority / Response Channel</label>
                 <select id="cmUrgency" name="urgency">
+                  <option value="1Passport Live Ping + Email">1Passport Live Ping &amp; Email (Fastest)</option>
                   <option value="Standard (24h Email)">Standard · Email Reply (Within 24h)</option>
                   <option value="Priority Technical">Priority · Technical Engineering Desk</option>
                   <option value="Executive / OEM / Investor">Executive · OEM / Investor Desk</option>
-                  <option value="WhatsApp Follow-Up">Prefer Follow-Up on WhatsApp</option>
                 </select>
               </div>
               <div class="field full">
                 <label for="cmMessage">How Can We Help? *</label>
-                <textarea id="cmMessage" name="notes" rows="3" required placeholder="Share your question, device architecture (x86_64 / ARM64 / Android), or project details…"></textarea>
+                <textarea id="cmMessage" name="notes" rows="3" required placeholder="Share your question, device architecture (x86_64 / ARM64 / Mac VM / Android / iOS), or project details…"></textarea>
               </div>
               <div class="field full" style="flex-direction:row; gap:10px; flex-wrap:wrap; align-items:center;">
                 <button type="submit" class="btn btn-black" style="flex:1;">Send Message to Sir A Desk →</button>
-                <a class="sira-wa-btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20Sir%20A%2C%20I%20would%20like%20assistance%20with%20siraOS." target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+                <a class="sira-wa-btn" href="${waUrl('Hello Sir A, I would like assistance with siraOS.')}" target="_blank" rel="noopener">💬 Direct WhatsApp Chat</a>
               </div>
             </form>
             <div id="svContactModalResult" style="display:none; margin-top:12px;"></div>
@@ -364,7 +489,7 @@
 
           <div class="sv-policy-pane" id="svContactPane-howto">
             <h4 style="margin-bottom:12px;">Self-Service How-To &amp; Quick Start Guides</h4>
-            ${HOWTO_GUIDES.map((g, i) => `
+            ${guides.map((g, i) => `
               <details class="sv-howto-item" ${i === 0 ? 'open' : ''}>
                 <summary>${g.q}</summary>
                 <div>${g.a}</div>
@@ -373,25 +498,28 @@
 
           <div class="sv-policy-pane" id="svContactPane-direct">
             <h4>Direct Channels · Sir A Studios &amp; NT Network Solutions</h4>
-            <p>Reach Founder &amp; Lead Architect <strong>Nosakhare Alex Usiomoifo (Sir A)</strong> directly for rapid technical, commercial, OEM, or investor assistance.</p>
+            <p>Reach Founder &amp; Lead Architect <strong>Nosakhare Alex Usiomoifo (Sir A)</strong> directly via <strong>ONE Passport (1Passport)</strong>, official email, or encrypted instant messaging.</p>
             <div class="grid-2" style="gap:12px; margin:14px 0 18px;">
-              <div class="cart-item" style="flex-direction:column; align-items:flex-start; gap:4px; margin:0;">
-                <strong style="font-size:0.86rem; color:#000;">📧 Primary Executive Email</strong>
-                <a href="mailto:${CONTACT_EMAIL}" style="font-weight:800;">${CONTACT_EMAIL}</a>
+              <div class="cart-item" style="flex-direction:column; align-items:flex-start; gap:5px; margin:0;">
+                <strong style="font-size:0.86rem; color:#000;">Primary Executive Email</strong>
+                <a class="inline-brand-ico" href="mailto:${CONTACT_EMAIL}" style="font-weight:800;">${SVG_MAIL}<span>${CONTACT_EMAIL}</span></a>
                 <small style="color:var(--muted);">Orders, Support, OEM &amp; Partnerships</small>
               </div>
-              <div class="cart-item" style="flex-direction:column; align-items:flex-start; gap:4px; margin:0;">
-                <strong style="font-size:0.86rem; color:#000;">💬 Direct WhatsApp Line (Sir A)</strong>
-                <a href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener" style="font-weight:800; color:#15803d;">${WHATSAPP_DISPLAY}</a>
-                <small style="color:var(--muted);">Live chat &amp; instant voice/text support</small>
+              <div class="cart-item" style="flex-direction:column; align-items:flex-start; gap:5px; margin:0;">
+                <strong style="font-size:0.86rem; color:#000;">Official Flagship Portal</strong>
+                <a class="inline-brand-ico" href="${OFFICIAL_URL}" style="font-weight:800; color:#059669;">${SVG_GLOBE}<span>discointrade.github.io/siraOS</span></a>
+                <small style="color:var(--muted);">1Passport · ISO · Sovereign Store</small>
               </div>
             </div>
-            <a class="sira-wa-btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20Sir%20A%2C%20reaching%20out%20from%20the%20siraOS%20official%20website." target="_blank" rel="noopener">💬 Start Direct WhatsApp Conversation With Sir A →</a>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btn-black" style="flex:1;" href="${root}onepassport/">🛡️ Launch ONE Passport Messenger</a>
+              <a class="sira-wa-btn" style="flex:1;" href="${waUrl('Hello Sir A, reaching out from the siraOS official website.')}" target="_blank" rel="noopener">💬 Start Direct WhatsApp Chat →</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- BOTTOM-ANCHORED TABBED LEGAL & POLICIES MODAL -->
+      <!-- DETACHED BOTTOM-ANCHORED TABBED LEGAL & POLICIES MODAL -->
       <section class="sv-bottom-sheet wide" id="svLegalSheet" role="dialog" aria-modal="true" aria-label="Legal &amp; Policies Center">
         <div class="sv-sheet-head">
           <div class="sv-sheet-grab"></div>
@@ -406,7 +534,7 @@
         <div class="sv-sheet-tabs" role="tablist">
           <button type="button" class="sv-sheet-tab active" data-ltab="privacy">Privacy Policy</button>
           <button type="button" class="sv-sheet-tab" data-ltab="terms">Terms of Service</button>
-          <button type="button" class="sv-sheet-tab" data-ltab="refunds">Refunds &amp; Warranty</button>
+          <button type="button" class="sv-sheet-tab" data-ltab="refunds">Refunds &amp; Trials</button>
           <button type="button" class="sv-sheet-tab" data-ltab="licensing">OS &amp; OEM License</button>
           <button type="button" class="sv-sheet-tab" data-ltab="security">Security &amp; PQ Compliance</button>
           <button type="button" class="sv-sheet-tab" data-ltab="cookies">Cookies</button>
@@ -414,63 +542,49 @@
         <div class="sv-sheet-body">
           <div class="sv-policy-pane active" id="svLegalPane-privacy">
             <h4>Privacy Policy — Zero Telemetry by Architecture</h4>
-            <p>siraOS 10.0.0 LTS and all Sir A Studios desktop &amp; mobile products are engineered on a strict digital-sovereignty principle: <strong>we do not harvest personal files, keystrokes, local AI prompts, or behavioral telemetry</strong>.</p>
-            <h5>1. What We Collect Online</h5>
+            <p>siraOS 10.0.0 LTS, ONE Passport (1Passport), and all Sir A Studios desktop &amp; mobile products are engineered on strict digital sovereignty: <strong>we do not harvest personal files, keystrokes, local AI prompts, or behavioral telemetry</strong>.</p>
             <ul>
-              <li><strong>Order &amp; License Fulfillment:</strong> Name, email address, billing/shipping country, and order reference solely to issue signed license keys, receipts, and hardware shipments.</li>
-              <li><strong>Payment Security:</strong> Card numbers and PayPal credentials are tokenized directly by PCI-DSS Level 1 processors (Square, Stripe, PayPal). Raw card data never touches Sir A Studios servers.</li>
-              <li><strong>On-Device Privacy:</strong> Offline <code>llama.cpp</code> AI, SQOV-1024 vaults, SiraWork Office, and automatic Windows/macOS migration run 100% locally on your hardware.</li>
+              <li><strong>Order &amp; License Fulfillment:</strong> Name, email, country, and order reference solely to issue signed license keys, 15-day trials, receipts, and hardware shipments.</li>
+              <li><strong>Anti-Fraud Trial Integrity:</strong> Free 15-day trials use one-way salted hashes of email + device signature verified against Server Network UTC time to prevent duplicate abuse while keeping personal data private.</li>
+              <li><strong>Payment Security:</strong> Card numbers and PayPal credentials are tokenized directly by PCI-DSS Level 1 processors (Square &amp; PayPal).</li>
             </ul>
-            <h5>2. Your Global Privacy Rights (GDPR / CCPA / NDPR)</h5>
-            <p>You may request export or deletion of any order or inquiry record at any time by emailing <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
+            <p>Request export or deletion anytime via <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
           </div>
-
           <div class="sv-policy-pane" id="svLegalPane-terms">
             <h4>Terms of Service</h4>
-            <p>By downloading siraOS 10.0.0 LTS, PulseStudio Mobile Pro, or ordering licenses and Sovereign Hardware from Sir A Studios &amp; NT Network Solutions, you agree to these fair, transparent terms.</p>
+            <p>By downloading siraOS 10.0.0 LTS, ONE Passport, PulseStudio Mobile Pro, or ordering licenses and Sovereign Hardware from Sir A Studios &amp; NT Network Solutions, you agree to transparent commercial &amp; personal terms.</p>
             <ul>
-              <li><strong>Digital Licenses:</strong> Pro, PulseStudio, SoundBooster, SiraWork, and SQOV-1024 one-time licenses grant perpetual commercial &amp; personal usage for the purchased major release track.</li>
-              <li><strong>Quantitative Trading Disclaimer (siraTrade):</strong> siraTrade provides simulation, analytics, and human-approved execution tools; users remain solely responsible for financial trading decisions and compliance in their jurisdiction.</li>
-              <li><strong>Account Integrity:</strong> Keep your Account Dashboard credentials and SQOV-1024 Shamir recovery shards stored safely offline.</li>
+              <li><strong>Digital Licenses:</strong> Pro, PulseStudio, ONE Passport Pro, SoundBooster, SiraWork, and SQOV-1024 one-time licenses grant perpetual usage for the purchased major release track.</li>
+              <li><strong>Quantitative Trading Disclaimer (siraTrade):</strong> siraTrade provides simulation, analytics, and human-approved execution tools; users remain solely responsible for financial decisions.</li>
             </ul>
           </div>
-
           <div class="sv-policy-pane" id="svLegalPane-refunds">
-            <h4>Refund Policy &amp; Sovereign Hardware Warranty</h4>
-            <h5>1. Digital Software &amp; License Guarantee (30 Days)</h5>
-            <p>All standalone software licenses (siraOS Pro, PulseStudio 4K/Mobile Pro, SoundBooster 6ch, SQOV-1024, SiraWork) carry a <strong>30-day satisfaction guarantee</strong> if an unresolved technical defect prevents activation on supported hardware.</p>
-            <h5>2. Sovereign Hardware 1-Year Limited Warranty</h5>
-            <p>Every SiraBox Mini-PC, SiraBook Pro 14&quot;, and SiraStation Pro ships QA-certified and covered by a <strong>1-year hardware replacement/repair warranty</strong> plus 14-day return eligibility in original undamaged packaging.</p>
-            <p>To initiate a warranty claim or refund review, open your <a href="${root}account/">Account Dashboard</a> or email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> with your Order Reference.</p>
+            <h4>Refunds, 15-Day Free Trials &amp; Hardware Warranty</h4>
+            <ul>
+              <li><strong>15-Day Free Trial (TRIAL15-AUTO):</strong> Every new customer/device receives one full 15-day trial with $0 charged upfront, tracked by Network UTC time.</li>
+              <li><strong>30-Day Digital Guarantee:</strong> Standalone software licenses carry a 30-day technical guarantee.</li>
+              <li><strong>1-Year Hardware Warranty:</strong> Every SiraBox, SiraBook Pro 14&quot;, and SiraStation Pro ships QA-certified with a 1-year warranty and 14-day return eligibility.</li>
+            </ul>
           </div>
-
           <div class="sv-policy-pane" id="svLegalPane-licensing">
             <h4>Open-Source, Commercial &amp; OEM Preload Licensing</h4>
             <ul>
-              <li><strong>siraOS Community LTS:</strong> Free to download, install, test, benchmark, and redistribute unmodified signed ISOs with attribution.</li>
-              <li><strong>siraOS Pro &amp; Enterprise:</strong> Grants commercial workstation rights, priority bare-metal engineering support, managed post-quantum fleet policies, and SLA coverage.</li>
-              <li><strong>Hardware OEM / ODM Factory Preload:</strong> Covers unattended <code>oem-autoinstall.yaml</code> imaging, Secure Boot MOK signing, driver certification, and volume royalty terms ($5–$15/unit depending on shipment tier).</li>
+              <li><strong>siraOS Community LTS:</strong> Free to download, install, test, benchmark, and redistribute unmodified signed ISOs.</li>
+              <li><strong>siraOS Pro &amp; Enterprise:</strong> Grants commercial workstation rights, priority bare-metal &amp; printer support, managed post-quantum fleet policies, and SLA coverage.</li>
+              <li><strong>Hardware OEM / ODM Factory Preload:</strong> Covers unattended <code>oem-autoinstall.yaml</code> imaging, Secure Boot MOK signing, and volume licensing ($5–$15/unit).</li>
             </ul>
           </div>
-
           <div class="sv-policy-pane" id="svLegalPane-security">
             <h4>Post-Quantum Security &amp; Regulatory Compliance</h4>
-            <p>siraOS 10.0.0 LTS is audited across 35 automated QA gates, 140/140 Ed25519 sealed binaries, and a 235-component SPDX 2.3 SBOM published openly on GitHub.</p>
+            <p>siraOS 10.0.0 LTS is verified across 35 automated QA gates, 140/140 Ed25519 sealed binaries, and a 235-component SPDX 2.3 SBOM.</p>
             <ul>
-              <li><strong>Cryptography:</strong> OpenSSL 3.5.5 with NIST FIPS 203 ML-KEM-1024 + X25519 hybrid encryption and ML-DSA-87 digital signatures.</li>
-              <li><strong>Kernel &amp; Sandbox Hardening:</strong> Signed Ring-0 Linux 7.0, 110 kernel-enforced AppArmor profiles, LUKS2 + TPM 2.0 sealing, and 20 atomic Btrfs rollback subvolumes.</li>
-              <li><strong>Responsible Disclosure:</strong> Security researchers may report vulnerabilities directly to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> for coordinated resolution.</li>
+              <li><strong>Cryptography:</strong> OpenSSL 3.5.5 NIST FIPS 203 ML-KEM-1024 + X25519 hybrid encryption and ML-DSA-87 digital signatures.</li>
+              <li><strong>Kernel Hardening:</strong> Signed Ring-0 Linux 7.0, 110 kernel-enforced AppArmor profiles, LUKS2 + TPM 2.0 sealing, and 20 atomic Btrfs rollback subvolumes.</li>
             </ul>
           </div>
-
           <div class="sv-policy-pane" id="svLegalPane-cookies">
             <h4>Cookie &amp; Local Storage Preferences</h4>
-            <p>We use <strong>zero third-party advertising trackers or cross-site surveillance pixels</strong>. Strictly functional browser storage is used solely for:</p>
-            <ul>
-              <li><strong>Shopping Bag &amp; Currency:</strong> Preserving your cart items and chosen display currency across pages.</li>
-              <li><strong>Language Translator:</strong> Remembering your selected locale (<code>sira_locale_country</code> &amp; <code>googtrans</code>).</li>
-              <li><strong>Account Dashboard Profile:</strong> Storing your local profile, saved billing preferences, and order history locally on your browser.</li>
-            </ul>
+            <p>We use <strong>zero third-party advertising trackers</strong>. Functional storage remembers your shopping bag, chosen language/currency, ONE Passport Ping PIN, and Account Dashboard history.</p>
             <button type="button" class="btn btn-outline btn-sm" onclick="localStorage.clear(); window.SiraCommerce?.showToast('Local preferences cleared.');">Clear Optional Local Preferences</button>
           </div>
         </div>
@@ -488,7 +602,6 @@
     wrap.querySelectorAll('[data-close-sheets]').forEach(b => b.addEventListener('click', closeAll));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
 
-    // Contact sheet tab switching
     wrap.querySelectorAll('[data-ctab]').forEach(tab => {
       tab.addEventListener('click', () => {
         wrap.querySelectorAll('[data-ctab]').forEach(t => t.classList.remove('active'));
@@ -496,10 +609,10 @@
         ['form', 'howto', 'direct'].forEach(k => {
           document.getElementById('svContactPane-' + k)?.classList.toggle('active', k === tab.dataset.ctab);
         });
+        retranslateDynamicContent();
       });
     });
 
-    // Legal sheet tab switching
     wrap.querySelectorAll('[data-ltab]').forEach(tab => {
       tab.addEventListener('click', () => {
         wrap.querySelectorAll('[data-ltab]').forEach(t => t.classList.remove('active'));
@@ -507,10 +620,10 @@
         ['privacy', 'terms', 'refunds', 'licensing', 'security', 'cookies'].forEach(k => {
           document.getElementById('svLegalPane-' + k)?.classList.toggle('active', k === tab.dataset.ltab);
         });
+        retranslateDynamicContent();
       });
     });
 
-    // Contact form live submit
     const form = document.getElementById('svContactModalForm');
     if (form) {
       form.addEventListener('submit', async (e) => {
@@ -523,7 +636,7 @@
         const orig = btn.textContent;
         btn.disabled = true; btn.textContent = 'Sending to Sir A Desk…';
         try {
-          await fetch(`${window.SiraCommerce?.API_BASE || 'https://sir-a-studio-payments.discointrade-378.workers.dev'}/api/projects`, {
+          await fetch(`${API_BASE}/api/projects`, {
             method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({ services: [data.topic], projectType: data.topic, name: data.fullName, email: data.email, company: data.organization || '', description: `[${ref}] (${data.urgency}) ${data.notes}` })
           });
@@ -544,7 +657,7 @@
             <h4 style="margin-bottom:6px;">Thank you, ${String(data.fullName).replace(/</g, '&lt;')}!</h4>
             <p style="margin:0 0 14px; font-size:0.88rem;">Your <strong>${String(data.topic).replace(/</g, '&lt;')}</strong> message has been routed to <strong>Sir A (${CONTACT_EMAIL})</strong>.</p>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <a class="sira-wa-btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Sir A (Ref ${ref}): ${data.topic} — ${data.notes}`)}" target="_blank" rel="noopener">💬 Also Ping Sir A on WhatsApp</a>
+              <a class="sira-wa-btn" href="${waUrl(`Hello Sir A (Ref ${ref}): ${data.topic} — ${data.notes}`)}" target="_blank" rel="noopener">💬 Ping Sir A on WhatsApp</a>
               <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('svContactModalForm').reset(); document.getElementById('svContactModalForm').style.display='grid'; document.getElementById('svContactModalResult').style.display='none';">Send Another Message</button>
             </div>
           </div>`;
@@ -569,6 +682,7 @@
     document.getElementById('svSheetBackdrop').classList.add('open');
     sheet.classList.add('open');
     document.body.style.overflow = 'hidden';
+    setTimeout(retranslateDynamicContent, 160);
   }
 
   function openLegal(tab = 'privacy') {
@@ -581,36 +695,55 @@
     document.getElementById('svSheetBackdrop').classList.add('open');
     sheet.classList.add('open');
     document.body.style.overflow = 'hidden';
+    setTimeout(retranslateDynamicContent, 160);
   }
 
-  /* ---------- 3. FLOATING "SIR A" LIVE CHAT + SELF-SERVICE HOW-TO + WHATSAPP ---------- */
-  const CHAT_KB = [
-    { keys: ['iso', 'download', 'usb', 'install', 'boot'], ans: 'You can download the signed 231.5 MB siraOS 10.0.0 LTS Universal ISO directly from GitHub Releases (x86_64 & ARM64 UEFI Secure Boot). Flash with BalenaEtcher or Rufus in DD mode — live boot works with zero installation required!' },
-    { keys: ['migrate', 'windows', 'mac', 'files', 'backup'], ans: 'siraOS includes built-in <strong>siraos-os-migrate</strong>: when installing on a machine with Windows or macOS, it automatically secures and moves your Photos, Documents, Music & Projects into their native siraOS folders.' },
-    { keys: ['apk', 'mobile', 'android', 'pulsestudio'], ans: '<strong>PulseStudio Mobile Pro v10.4.0</strong> (1.5 MB Android APK, API 26–35) is available directly in our Store page! Tap "Download APK" under Software Suite or open /pricing/#apps.' },
-    { keys: ['price', 'cost', 'buy', 'pro', 'hardware', 'laptop', 'sirabook'], ans: 'siraOS Community LTS is <strong>Free</strong>. siraOS Pro is <strong>$39 one-time</strong>, SiraBox Mini-PC is <strong>$499</strong>, SiraBook Pro 14" is <strong>$699</strong>, and Enterprise Seats are <strong>$99/yr</strong> — all buyable directly online.' },
-    { keys: ['account', 'order', 'invoice', 'license', 'subscription', 'renew'], ans: 'Open your <strong>Sir A Account Dashboard</strong> (/account/) from the top menu bar to view order history, download tax invoices, copy license keys, manage subscriptions & saved payment options.' },
-    { keys: ['whatsapp', 'human', 'call', 'phone', 'contact', 'oem', 'investor'], ans: `You can reach me directly on WhatsApp at <strong>${WHATSAPP_DISPLAY}</strong> using the green WhatsApp button right below, or click "Contact Form" to send a detailed brief directly to ${CONTACT_EMAIL}.` }
-  ];
+  /* ---------- 4. FLAGSHIP ONE PASSPORT (1PASSPORT) MESSENGER & SOVEREIGN AI CHAT ---------- */
+  function getLocalAiAnswer(text, root) {
+    const low = String(text || '').toLowerCase();
+    if (/(iso|download|usb|install|boot|flash|rufus|etcher)/.test(low)) {
+      return `<strong>siraOS 10.0.0 LTS USB Install Guide:</strong><br>1. <a href="${ISO_DOWNLOAD_URL}">Download signed 231.5 MB Universal ISO</a> (x86_64 &amp; ARM64 UEFI).<br>2. Flash onto any 4 GB+ USB using <strong>BalenaEtcher</strong> or <strong>Rufus (DD mode)</strong> (macOS/Linux: <code>sudo dd if=siraOS.iso of=/dev/sdX bs=4M status=progress</code>).<br>3. Boot from USB &amp; enjoy live desktop or full install.<br><a href="${YOUTUBE_DEMO_URL}" target="_blank" rel="noopener" style="color:#ff0000; font-weight:800;">▶ Watch Official 4K Demo &amp; Install Guide →</a>`;
+    }
+    if (/(trial|free|15|promo|code|bypass)/.test(low)) {
+      return `<strong>Free 15-Day Full Trial ($0 Today):</strong> Open our <a href="${root}checkout/">Live Checkout</a>, enter your Name &amp; Email, and click <strong>Start Free 15-Day Trial (TRIAL15-AUTO)</strong>. Payment is bypassed automatically using verified Server Network UTC time + single-device anti-fraud protection.`;
+    }
+    if (/(passport|1passport|ping|pin|voip|ios|iphone|ipad|apk|android|mobile|qr)/.test(low)) {
+      return `<strong>ONE Passport (1Passport) Mobile &amp; Desktop:</strong><br>• <a href="${root}downloads/OnePassport-Mobile-v10.5.0.apk" download>Android Signed APK v10.5.0 (419 KB)</a> — tap file &amp; enable <em>Allow from this source</em>.<br>• <a href="${root}downloads/OnePassport-iOS.mobileconfig" download>Apple iOS Profile</a> or open <a href="${root}onepassport/">/onepassport/</a> in Safari → <em>Add to Home Screen</em>.<br>Switch to the <strong>📱 Get App &amp; QR</strong> tab right above to scan immediately!`;
+    }
+    if (/(printer|print|cups|hp|canon|epson|brother|xerox)/.test(low)) {
+      return `<strong>Universal All-Printers Support:</strong> siraOS 10.0.0 LTS includes automated CUPS + AirPrint + IPP Everywhere + Gutenprint drivers supporting HP, Canon, Epson, Brother, Xerox, Ricoh, Lexmark, Kyocera &amp; Samsung over Wi-Fi, LAN, or USB with zero manual driver hunting.`;
+    }
+    if (/(migrate|windows|mac|vm|files|backup|parallels)/.test(low)) {
+      return `<strong>Auto Migration &amp; Mac VM:</strong> <code>siraos-os-migrate</code> detects existing Windows or macOS partitions and safely organizes your Photos, Documents, Music &amp; Projects into native siraOS folders. You can also run siraOS smoothly on Apple Silicon &amp; Intel Macs inside Parallels / UTM / QEMU!`;
+    }
+    if (/(price|cost|buy|pro|hardware|laptop|sirabook|sirabox|pulsestudio)/.test(low)) {
+      return `<strong>siraOS Pricing &amp; Hardware:</strong> Community LTS is <strong>Free</strong>; siraOS Pro is <strong>$39 one-time</strong>; PulseStudio Mobile &amp; 1Passport Pro are <strong>$19</strong> (Free APK/iOS apps!); SiraBox Mini-PC is <strong>$499</strong>; SiraBook Pro 14&quot; is <strong>$699</strong>. Visit the <a href="${root}pricing/">Official Store</a> or start a <strong>Free 15-Day Trial</strong> at <a href="${root}checkout/">Checkout</a>.`;
+    }
+    return `Your message has been logged to <strong>Sir A's 1Passport Sovereign Desk</strong> (<code>${getOrMintPingPin()}</code>). Ask me about <strong>USB ISO installation</strong>, <strong>15-day free trial</strong>, <strong>Android/iOS 1Passport apps</strong>, <strong>universal printers</strong>, or <strong>hardware orders</strong> — or connect directly via 1Passport / WhatsApp below.`;
+  }
 
   function mountSirALiveChat() {
     if (document.getElementById('siraChatLauncher')) return;
     const root = siteRoot();
+    const myPin = getOrMintPingPin();
+    const guides = getHowToGuides();
+    const qrTarget = encodeURIComponent(`${OFFICIAL_URL}onepassport/`);
+    const qrImgSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&color=001435&bgcolor=ffffff&data=${qrTarget}`;
+
     const holder = document.createElement('div');
-    holder.className = 'notranslate';
     holder.innerHTML = `
-      <button type="button" class="sira-chat-launcher" id="siraChatLauncher" aria-label="Chat live with Sir A">
+      <button type="button" class="sira-chat-launcher" id="siraChatLauncher" aria-label="Open ONE Passport Live Messenger with Sir A">
         <span class="sira-chat-av-wrap">
-          <img src="${root}images/nosakhare-alex-usiomoifo.jpg" alt="Sir A Support Representative">
+          <img src="${root}images/nosakhare-alex-usiomoifo.jpg" alt="Sir A · ONE Passport">
           <span class="sira-chat-online" aria-hidden="true"></span>
         </span>
         <span class="sira-chat-ltext">
-          <strong>Chat with Sir A</strong>
-          <small>Live Help · How-To · WhatsApp</small>
+          <strong>1Passport · Sir A</strong>
+          <small>Ping PIN · AI · Apps</small>
         </span>
       </button>
 
-      <aside class="sira-chat-dock" id="siraChatDock" role="dialog" aria-label="Sir A Live Support &amp; How-To Hub">
+      <aside class="sira-chat-dock" id="siraChatDock" role="dialog" aria-label="ONE Passport Messenger &amp; Sovereign AI Support">
         <div class="sira-chat-head">
           <div style="display:flex; align-items:center; gap:10px;">
             <span class="sira-chat-av-wrap">
@@ -618,52 +751,88 @@
               <span class="sira-chat-online"></span>
             </span>
             <div>
-              <div style="font-weight:900; font-size:0.94rem; line-height:1.15;">Sir A · Sovereign Desk</div>
-              <div style="font-size:0.72rem; color:#7dd3fc; font-weight:700;">● Online · Instant How-To &amp; WhatsApp</div>
+              <div style="font-weight:900; font-size:0.94rem; line-height:1.15; display:flex; align-items:center; gap:6px;">
+                <img src="${root}media/apps/one-passport.svg" alt="1Passport" width="18" height="18" style="border-radius:4px;">
+                <span>1Passport · Sir A Desk</span>
+              </div>
+              <div style="font-size:0.72rem; color:#7dd3fc; font-weight:700;">● Sovereign AI · Encrypted Ping PIN &amp; VoIP</div>
             </div>
           </div>
-          <button type="button" class="icon-close" id="siraChatClose" aria-label="Close live chat">×</button>
+          <button type="button" class="icon-close" id="siraChatClose" aria-label="Close 1Passport messenger">×</button>
         </div>
 
         <div class="sira-chat-tabs" role="tablist">
-          <button type="button" class="sira-chat-tab active" data-lc="chat">💬 Live Chat</button>
+          <button type="button" class="sira-chat-tab active" data-lc="chat">💬 Live Ping &amp; AI</button>
+          <button type="button" class="sira-chat-tab" data-lc="apps">📱 Get App &amp; QR</button>
           <button type="button" class="sira-chat-tab" data-lc="howto">📘 How-To</button>
-          <button type="button" class="sira-chat-tab" data-lc="contact">⚡ WhatsApp</button>
         </div>
 
+        <!-- TAB 1: PING PIN GATE + LIVE SOVEREIGN AI CHAT -->
         <div class="sira-chat-pane active" id="siraLc-chat">
-          <div class="sira-msg bot">
-            Hi! I'm <strong>Sir A</strong>. Ask anything about siraOS 10.0 LTS, PulseStudio Mobile APK, hardware orders, or file migration — or switch straight to my WhatsApp anytime.
+          <div style="background:#ffffff; border:1px solid #d9e4f5; border-radius:14px; padding:10px 12px; display:flex; flex-direction:column; gap:7px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span style="font-size:0.72rem; font-weight:800; color:#003087; text-transform:uppercase; letter-spacing:0.04em;">Your 1Passport Ping PIN</span>
+              <a href="${root}onepassport/" style="font-size:0.72rem; font-weight:800; color:#0052ff;">Open Full VoIP App ↗</a>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <input id="opPingPinInput" type="text" value="${myPin}" placeholder="Enter 1P-XXXX-XXXX" aria-label="Your ONE Passport Ping PIN" style="flex:1; min-width:0; border:1.5px solid #cbd8ec; border-radius:9px; padding:6px 10px; font-family:var(--mono); font-size:0.8rem; font-weight:800; color:#001435; letter-spacing:0.05em;">
+              <button type="button" id="opMintPinBtn" class="sira-quick-chip" style="border-radius:9px; white-space:nowrap;" title="Generate a fresh Ping PIN">New PIN</button>
+            </div>
           </div>
+
+          <div class="sira-msg bot">
+            Welcome to <strong>ONE Passport (1Passport)</strong>! Your Ping PIN (<code id="opActivePinEcho">${myPin}</code>) is active. Ask our Sovereign AI about USB installation, 15-day free trials, printers, or connect live with <strong>Sir A</strong>.
+          </div>
+
           <div class="sira-quick-chips">
-            <button type="button" class="sira-quick-chip" data-ask="How do I install siraOS ISO via USB?">Install ISO</button>
-            <button type="button" class="sira-quick-chip" data-ask="Where is PulseStudio Mobile APK?">Mobile APK</button>
-            <button type="button" class="sira-quick-chip" data-ask="How does Windows/macOS migration work?">Migrate Files</button>
-            <button type="button" class="sira-quick-chip" data-ask="How do I view my account orders and licenses?">My Account</button>
+            <button type="button" class="sira-quick-chip" data-ask="How do I flash and install siraOS ISO via USB?">USB Install + Video</button>
+            <button type="button" class="sira-quick-chip" data-ask="How do I start the 15-day free trial?">15-Day Free Trial</button>
+            <button type="button" class="sira-quick-chip" data-ask="How do I install ONE Passport on Android and iPhone?">Android &amp; iOS App</button>
+            <button type="button" class="sira-quick-chip" data-ask="Does siraOS support HP, Canon, Epson &amp; Brother printers?">All Printers</button>
           </div>
           <div id="siraChatThread" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
 
+        <!-- TAB 2: SCANNABLE QR CODE + SIGNED ANDROID APK + APPLE iOS PROFILE -->
+        <div class="sira-chat-pane" id="siraLc-apps">
+          <div class="op-qr-box">
+            <div style="font-size:0.78rem; font-weight:800; color:#001435;">Scan to Install ONE Passport (1Passport)</div>
+            <img src="${qrImgSrc}" alt="QR Code to download ONE Passport for Android and Apple iOS" width="148" height="148" loading="lazy" onerror="this.style.display='none'">
+            <div style="font-size:0.73rem; color:var(--muted);">Encrypted Ping PIN Messenger, HD VoIP &amp; Direct Sir A Support</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; width:100%; margin-top:4px;">
+              <a class="op-os-btn android" href="${root}downloads/OnePassport-Mobile-v10.5.0.apk" download>${SVG_ANDROID}<span>Android APK</span></a>
+              <a class="op-os-btn ios" href="${root}downloads/OnePassport-iOS.mobileconfig" download>${SVG_APPLE}<span>Apple iOS</span></a>
+            </div>
+            <a class="btn btn-outline btn-sm btn-block" href="${root}onepassport/" style="margin-top:4px;">Open 1Passport Web / Safari App →</a>
+          </div>
+
+          <details class="sv-howto-item" open>
+            <summary>${SVG_ANDROID} &nbsp;Android Trusted Install (v10.5.0 · 419 KB)</summary>
+            <div>Tap <strong>Android APK</strong> above → open <code>OnePassport-Mobile-v10.5.0.apk</code> → tap <em>Settings → Allow from this source</em> → Install. Signed with Sir A Studios RSA-2048 v2/v3 release key.</div>
+          </details>
+
+          <details class="sv-howto-item">
+            <summary>${SVG_APPLE} &nbsp;Apple iPhone / iPad Install (iOS)</summary>
+            <div>Tap <strong>Apple iOS</strong> above to install the signed Home-Screen WebClip profile (<em>Settings → General → VPN &amp; Device Management → ONE Passport → Install</em>), or open <strong>/onepassport/</strong> in Safari and tap <em>Share → Add to Home Screen</em>.</div>
+          </details>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:2px;">
+            <a class="sira-wa-btn" style="flex:1;" href="${waUrl('Hello Sir A, reaching out via 1Passport Desk.')}" target="_blank" rel="noopener">💬 Direct WhatsApp Chat</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.SiraPlatform.openContact()">✉️ Contact Form</button>
+          </div>
+        </div>
+
+        <!-- TAB 3: SELF-SERVICE HOW-TO GUIDES -->
         <div class="sira-chat-pane" id="siraLc-howto">
-          ${HOWTO_GUIDES.map(g => `
-            <details class="sv-howto-item">
+          ${guides.map((g, i) => `
+            <details class="sv-howto-item" ${i === 0 ? 'open' : ''}>
               <summary>${g.q}</summary>
               <div>${g.a}</div>
             </details>`).join('')}
         </div>
 
-        <div class="sira-chat-pane" id="siraLc-contact">
-          <div style="background:#ffffff; border:1px solid #e2e9f4; border-radius:16px; padding:16px; text-align:center;">
-            <img src="${root}images/nosakhare-alex-usiomoifo.jpg" alt="Sir A" width="56" height="56" style="border-radius:50%; object-fit:cover; margin:0 auto 10px; border:2.5px solid #003087;">
-            <strong style="display:block; font-size:0.96rem; color:#000; margin-bottom:4px;">Prefer Direct WhatsApp?</strong>
-            <p style="font-size:0.82rem; color:var(--muted); margin:0 0 14px;">Connect directly with <strong>Sir A</strong> on WhatsApp (<strong>${WHATSAPP_DISPLAY}</strong>) or open our full bottom Contact Form.</p>
-            <a class="sira-wa-btn" id="siraWaDirectBtn" href="https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20Sir%20A%2C%20I%20need%20help%20on%20siraOS." target="_blank" rel="noopener" style="margin-bottom:8px;">💬 Chat on WhatsApp (${WHATSAPP_DISPLAY})</a>
-            <button type="button" class="btn btn-outline btn-sm btn-block" onclick="window.SiraPlatform.openContact()">✉️ Open Full Contact Us Form</button>
-          </div>
-        </div>
-
         <form class="sira-chat-input-bar" id="siraChatForm">
-          <input id="siraChatInput" type="text" placeholder="Ask Sir A or type a message…" autocomplete="off">
+          <input id="siraChatInput" type="text" placeholder="Ask Sovereign AI or ping Sir A…" autocomplete="off">
           <button type="submit" class="btn btn-black btn-sm" style="padding:8px 14px;">Send</button>
         </form>
       </aside>`;
@@ -673,60 +842,102 @@
     const dock = document.getElementById('siraChatDock');
     const thread = document.getElementById('siraChatThread');
     const input = document.getElementById('siraChatInput');
-    let lastUserMsg = '';
+    const pinInput = document.getElementById('opPingPinInput');
+    const pinEcho = document.getElementById('opActivePinEcho');
 
-    launcher.addEventListener('click', () => dock.classList.toggle('open'));
+    launcher.addEventListener('click', () => {
+      dock.classList.toggle('open');
+      if (dock.classList.contains('open')) setTimeout(retranslateDynamicContent, 160);
+    });
     document.getElementById('siraChatClose').addEventListener('click', () => dock.classList.remove('open'));
+
+    if (pinInput) {
+      pinInput.addEventListener('change', () => {
+        const clean = pinInput.value.trim().toUpperCase();
+        if (clean) {
+          try { localStorage.setItem('onepassport_ping_pin_v1', clean); } catch (_) {}
+          if (pinEcho) pinEcho.textContent = clean;
+          window.SiraCommerce?.showToast(`1Passport Ping PIN connected: ${clean}`);
+        }
+      });
+    }
+    document.getElementById('opMintPinBtn')?.addEventListener('click', () => {
+      const fresh = getOrMintPingPin(true);
+      if (pinInput) pinInput.value = fresh;
+      if (pinEcho) pinEcho.textContent = fresh;
+      window.SiraCommerce?.showToast(`New 1Passport Ping PIN generated: ${fresh}`);
+    });
 
     holder.querySelectorAll('[data-lc]').forEach(t => {
       t.addEventListener('click', () => {
         holder.querySelectorAll('[data-lc]').forEach(x => x.classList.remove('active'));
         t.classList.add('active');
-        ['chat', 'howto', 'contact'].forEach(k => document.getElementById('siraLc-' + k)?.classList.toggle('active', k === t.dataset.lc));
+        ['chat', 'apps', 'howto'].forEach(k => document.getElementById('siraLc-' + k)?.classList.toggle('active', k === t.dataset.lc));
+        retranslateDynamicContent();
       });
     });
 
-    function replyTo(text) {
-      lastUserMsg = text;
+    async function replyTo(text) {
       const u = document.createElement('div');
       u.className = 'sira-msg user';
       u.textContent = text;
       thread.appendChild(u);
 
-      const low = text.toLowerCase();
-      const hit = CHAT_KB.find(item => item.keys.some(k => low.includes(k)));
-      const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello Sir A, from siraOS Live Chat: ' + text)}`;
-      const b = document.createElement('div');
-      b.className = 'sira-msg bot';
-      b.innerHTML = (hit ? hit.ans : `Thanks for reaching out! I've logged your question for the Sir A Executive Desk. For an immediate live conversation, continue directly on WhatsApp or open our full Contact form below.`)
-        + `<div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
-             <a class="sira-wa-btn" style="padding:6px 10px; font-size:0.74rem;" href="${waHref}" target="_blank" rel="noopener">💬 Continue on WhatsApp</a>
-             <button type="button" class="sira-quick-chip" onclick="window.SiraPlatform.openContact()">✉️ Contact Form</button>
-           </div>`;
-      setTimeout(() => {
-        thread.appendChild(b);
-        const pane = document.getElementById('siraLc-chat');
-        pane.scrollTop = pane.scrollHeight;
-      }, 220);
-      const waBtn = document.getElementById('siraWaDirectBtn');
-      if (waBtn) waBtn.href = waHref;
+      const pane = document.getElementById('siraLc-chat');
+      const thinking = document.createElement('div');
+      thinking.className = 'sira-msg bot';
+      thinking.innerHTML = '<em>Thinking via SiraNeurald AI…</em>';
+      thread.appendChild(thinking);
+      pane.scrollTop = pane.scrollHeight;
+
+      const activePin = (pinInput?.value || myPin).trim().toUpperCase();
+      let htmlAnswer = '';
+      try {
+        const ctrl = new AbortController();
+        const tId = setTimeout(() => ctrl.abort(), 3200);
+        const r = await fetch(`${API_BASE}/api/sira-ai/assist`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ message: text, pingPin: activePin, page: location.pathname }),
+          signal: ctrl.signal
+        });
+        clearTimeout(tId);
+        if (r.ok) {
+          const d = await r.json().catch(() => null);
+          if (d && d.ok && d.replyHtml) htmlAnswer = d.replyHtml;
+          else if (d && d.ok && d.reply) htmlAnswer = String(d.reply).replace(/\n/g, '<br>');
+        }
+      } catch (_) {}
+
+      if (!htmlAnswer) htmlAnswer = getLocalAiAnswer(text, root);
+
+      const waHref = waUrl(`Hello Sir A [1Passport PIN ${activePin}]: ${text}`);
+      thinking.innerHTML = htmlAnswer + `
+        <div style="margin-top:9px; display:flex; gap:6px; flex-wrap:wrap;">
+          <a class="sira-quick-chip" href="${root}onepassport/" style="text-decoration:none;">🛡️ 1Passport VoIP</a>
+          <a class="sira-wa-btn" style="padding:5px 10px; font-size:0.72rem;" href="${waHref}" target="_blank" rel="noopener">💬 Direct WhatsApp</a>
+          <button type="button" class="sira-quick-chip" onclick="window.SiraPlatform.openContact()">✉️ Contact Form</button>
+        </div>`;
+      pane.scrollTop = pane.scrollHeight;
+      setTimeout(retranslateDynamicContent, 200);
     }
 
     holder.querySelectorAll('[data-ask]').forEach(ch => {
-      ch.addEventListener('click', () => replyTo(ch.dataset.ask));
+      ch.addEventListener('click', () => {
+        holder.querySelector('[data-lc="chat"]')?.click();
+        replyTo(ch.dataset.ask);
+      });
     });
     document.getElementById('siraChatForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const v = (input.value || '').trim();
       if (!v) return;
       input.value = '';
-      // Ensure chat tab visible
       holder.querySelector('[data-lc="chat"]')?.click();
       replyTo(v);
     });
   }
 
-  /* ---------- 4. AUTO-ENHANCE FOOTER WITH CONTACT & LEGAL MODAL TRIGGERS ---------- */
   function wireFooterTriggers() {
     document.querySelectorAll('[data-open-contact]').forEach(el => {
       el.addEventListener('click', (e) => { e.preventDefault(); openContact(el.getAttribute('data-open-contact') || ''); });
@@ -737,6 +948,7 @@
   }
 
   function initPlatformSuite() {
+    enhanceGlobalBrandVisuals();
     mountSechVaultLocaleAndAccount();
     mountSirALiveChat();
     wireFooterTriggers();
@@ -746,8 +958,9 @@
     openContact,
     openLegal,
     applyLocale,
+    retranslateDynamicContent,
+    getOrMintPingPin,
     openChat: () => document.getElementById('siraChatDock')?.classList.add('open'),
-    WHATSAPP_NUMBER,
     LOCALE_CATALOG
   };
 

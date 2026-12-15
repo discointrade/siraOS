@@ -397,7 +397,8 @@
     'sirabox-mini-pc': { id: 'sirabox-mini-pc', cat: 'hardware', name: 'SiraBox Sovereign Mini-PC', unit: 'includes siraOS Pro', priceUsd: 499, badge: 'Compact Desktop', logo: 'media/apps/sira-os-logo.svg', desc: 'Ultra-quiet 15W desktop pre-installed with siraOS Pro & offline AI.' },
     'sirabook-pro-14': { id: 'sirabook-pro-14', cat: 'hardware', name: 'SiraBook Pro 14-Inch Sovereign Laptop', unit: 'ready to ship', priceUsd: 699, badge: 'Flagship Laptop', logo: 'media/apps/sira-os-logo.svg', desc: 'Certified metal-chassis laptop with TPM 2.0 + LUKS2 & siraOS Pro.' },
     'sirastation-pro-32gb': { id: 'sirastation-pro-32gb', cat: 'hardware', name: 'SiraStation Pro 32 GB Workstation', unit: 'custom calibrated', priceUsd: 1199, badge: 'Pro Local LLM', logo: 'media/apps/living-intelligence.svg', desc: 'Workstation calibrated for 7B-14B offline LLMs & 4K PulseStudio.' },
-    'sira-ecosystem-bundle': { id: 'sira-ecosystem-bundle', cat: 'apps', name: 'Complete Sovereign Ecosystem Bundle', unit: 'one-time bundle', priceUsd: 129, badge: 'All-Access', logo: 'media/apps/sira-studio-logo.svg', desc: 'siraOS Pro + PulseStudio + SoundBooster + SiraWork + SQOV-1024 + GPS.' },
+    'sira-ecosystem-bundle': { id: 'sira-ecosystem-bundle', cat: 'apps', name: 'Complete Sovereign Ecosystem Bundle', unit: 'one-time bundle', priceUsd: 129, badge: 'All-Access', logo: 'media/apps/sira-studio-logo.svg', desc: 'siraOS Pro + PulseStudio + ONE Passport + SoundBooster + SiraWork + SQOV-1024 + GPS.' },
+    'one-passport-pro': { id: 'one-passport-pro', cat: 'apps', name: 'ONE Passport (1Passport) Messenger & VoIP', unit: 'Free App · $19 Pro', priceUsd: 19, badge: 'Flagship Ping PIN', logo: 'media/apps/one-passport.svg', apkUrl: 'downloads/OnePassport-Mobile-v10.5.0.apk', iosUrl: 'downloads/OnePassport-iOS.mobileconfig', desc: 'Post-quantum Ping PIN social messenger, HD VoIP audio/video calling & default siraOS support (Android APK + iOS WebClip).' },
     'pulsestudio-mobile-pro': { id: 'pulsestudio-mobile-pro', cat: 'apps', name: 'PulseStudio Mobile Pro (Android)', unit: 'Pro Unlock · Free APK', priceUsd: 19, badge: 'New Mobile APK', logo: 'media/apps/pulse-studio.svg', apkUrl: 'downloads/PulseStudio-Mobile-v10.4.0.apk', desc: 'Native Android mobile studio (v10.4.0 APK) with clean studio voices, character locking, 30-min documentary creator & 10-post scheduler.' },
     'pulsestudio-pro': { id: 'pulsestudio-pro', cat: 'apps', name: 'PulseStudio 4K Pro', unit: 'one-time license', priceUsd: 29, badge: 'Creative DAW & 4K', logo: 'media/apps/pulse-studio.svg', desc: 'Native C++20/GTK4 4K video editor and multi-track acoustic workstation.' },
     'soundbooster-pro': { id: 'soundbooster-pro', cat: 'apps', name: 'SoundBooster 6ch Studio DSP Pro', unit: 'one-time license', priceUsd: 19, badge: 'Audio DSP', logo: 'media/apps/soundbooster.svg', desc: '6-channel 32-bit float parametric EQ & spatial audio mastering engine.' },
@@ -498,12 +499,24 @@
         const priceHtml = item.priceUsd === 0
           ? `<span class="p-price" data-price-usd="0">Free</span>`
           : `<span class="p-price" data-price-usd="${item.priceUsd}">${formatMoney(item.priceUsd)}</span>`;
+        const ANDROID_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 00-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.07 10.95 2.5 13.3 2.5 16h19c0-2.7-1.57-5.05-3.9-6.52zM8.5 13.5a1 1 0 110-2 1 1 0 010 2zm7 0a1 1 0 110-2 1 1 0 010 2z"/></svg>`;
+        const APPLE_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.97 1.07.08 2.15-.53 2.82-1.34z"/></svg>`;
         let actionsHtml = '';
         if (item.downloadUrl) {
           actionsHtml = `<a class="btn btn-outline btn-block" href="${item.downloadUrl}">⬇ Download ISO Direct</a>`;
+        } else if (item.apkUrl && item.iosUrl) {
+          const resolvedApk = /^https?:\/\//i.test(item.apkUrl) ? item.apkUrl : `${root}${item.apkUrl}`;
+          const resolvedIos = /^https?:\/\//i.test(item.iosUrl) ? item.iosUrl : `${root}${item.iosUrl}`;
+          actionsHtml = `<div class="p-actions" style="flex-direction:column; gap:8px;">
+            <div style="display:flex; gap:8px; width:100%;">
+              <a class="btn btn-emerald" style="flex:1; gap:6px;" href="${resolvedApk}" download>${ANDROID_SVG} Android APK</a>
+              <a class="btn btn-black" style="flex:1; gap:6px;" href="${resolvedIos}" download>${APPLE_SVG} iOS Profile</a>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="SiraCommerce.buyNow('${item.id}')">Unlock Pro · Start 15-Day Free Trial</button>
+          </div>`;
         } else if (item.apkUrl) {
           const resolvedApk = /^https?:\/\//i.test(item.apkUrl) ? item.apkUrl : `${root}${item.apkUrl}`;
-          actionsHtml = `<div class="p-actions"><a class="btn btn-emerald" href="${resolvedApk}" download>⬇ Download APK</a><button class="btn btn-primary" onclick="SiraCommerce.buyNow('${item.id}')">Buy Pro</button></div>`;
+          actionsHtml = `<div class="p-actions"><a class="btn btn-emerald" style="gap:6px;" href="${resolvedApk}" download>${ANDROID_SVG} Android APK</a><button class="btn btn-primary" onclick="SiraCommerce.buyNow('${item.id}')">Buy Pro</button></div>`;
         } else if (item.partnerUrl) {
           actionsHtml = `<div class="p-actions"><button class="btn btn-navy" onclick="SiraCommerce.buyNow('${item.id}')">Order Pack</button><a class="btn btn-outline" href="${item.partnerUrl}">OEM Form</a></div>`;
         } else if (item.secondarySku) {
@@ -994,31 +1007,20 @@
         el.style.setProperty('--expand-caption', cap.toFixed(3));
       }
 
-      // 3. PayPal.com "Transfer Quickly" INDEPENDENT Top-Left & Bottom-Right Word Edge Slides
+      // 3. PayPal.com "Transfer Quickly" SYNCHRONIZED Top-Left ("Boot & Run") & Bottom-Right ("Instantly.") Slide AT THE EXACT SAME TIME!
       for (let i = 0; i < splitEls.length; i++) {
         const el = splitEls[i];
         const rect = el.getBoundingClientRect();
         const travel = vw <= 768 ? 16 : 32;
 
-        // Track TOP word ("Boot & Run") against its own viewport entry
-        const leftWord = el.querySelector('.from-left');
-        const lRect = leftWord ? leftWord.getBoundingClientRect() : rect;
-        const pL = Math.max(0, Math.min(1, (vh * 0.98 - lRect.top) / (vh * 0.68)));
-        const eL = 1 - Math.pow(1 - pL, 2.3);
-        const leftShift = -(1 - eL) * travel;
+        // Single shared scroll progress drives BOTH top-left ("Boot & Run") and bottom-right ("Instantly.") simultaneously!
+        const pSync = Math.max(0, Math.min(1, (vh * 0.94 - rect.top) / (vh * 0.66)));
+        const eSync = 1 - Math.pow(1 - pSync, 2.3);
+        const leftShift = -(1 - eSync) * travel;
+        const rightShift = (1 - eSync) * travel;
 
-        // Track BOTTOM word ("Instantly.") against its OWN viewport entry so it slides live right in front of the user!
-        const rightWord = el.querySelector('.from-right');
-        const rRect = rightWord ? rightWord.getBoundingClientRect() : rect;
-        const pR = Math.max(0, Math.min(1, (vh * 1.04 - rRect.top) / (vh * 0.56)));
-        const eR = 1 - Math.pow(1 - pR, 2.3);
-        const rightShift = (1 - eR) * travel;
-
-        // Smooth background lens zoom & center card fade across the towering band
-        const pMid = Math.max(0, Math.min(1, (vh * 0.90 - rect.top) / (vh * 0.72)));
-        const eMid = 1 - Math.pow(1 - pMid, 2.2);
-        const zoom = 1.10 - eMid * 0.10;
-        const fade = Math.max(0.18, Math.min(1, (eMid - 0.10) / 0.72));
+        const zoom = 1.09 - eSync * 0.09;
+        const fade = Math.max(0.22, Math.min(1, (eSync - 0.08) / 0.72));
 
         el.style.setProperty('--split-left', leftShift.toFixed(3));
         el.style.setProperty('--split-right', rightShift.toFixed(3));
@@ -1125,14 +1127,37 @@
     bindSpecularCards(document);
     observeReveals(document);
 
-    // Mount global v10.0 Platform UI Suite (Exact sechvault.com translator, Account Pill, Contact/Legal bottom sheets, Sir A Live Chat + WhatsApp)
+    // Mount global v10.1 Platform UI Suite (Deep full-site sechvault translator, Frameless adaptive logos, Detached Contact/Legal sheets, 1Passport Messenger + AI + Android QR + iOS Profile)
     if (!window.__siraPlatformUiLoaded && !document.querySelector('script[src*="siraos-platform-ui.js"]')) {
       window.__siraPlatformUiLoaded = true;
       const uiScript = document.createElement('script');
-      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=10.0`;
+      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=10.1`;
       uiScript.async = true;
       document.body.appendChild(uiScript);
     }
+  }
+
+  function getSiraDeviceFingerprint() {
+    const k = 'siraos_hw_device_id_v1';
+    let cached = '';
+    try { cached = localStorage.getItem(k) || ''; } catch (_) {}
+    if (cached && cached.length >= 12) return cached;
+    const raw = [
+      navigator.userAgent,
+      navigator.platform || '',
+      navigator.language || '',
+      `${screen.width}x${screen.height}x${screen.colorDepth}`,
+      String(navigator.hardwareConcurrency || 4),
+      Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+    ].join('|');
+    let h = 2166136261;
+    for (let i = 0; i < raw.length; i++) {
+      h ^= raw.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    const id = 'DEV-' + (h >>> 0).toString(16).toUpperCase().padStart(8, '0') + '-' + Date.now().toString(36).toUpperCase().slice(-4);
+    try { localStorage.setItem(k, id); } catch (_) {}
+    return id;
   }
 
   window.SiraCommerce = {
@@ -1155,6 +1180,7 @@
     clearCart,
     setCurrency,
     recordOrderToHistory,
+    getSiraDeviceFingerprint,
     openCheckout: openMiniCart,
     closeCheckout: closeMiniCart,
     submitPartnershipApplication,

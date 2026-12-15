@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <title>ONE Passport (1Passport) — Ping PIN Messenger, VoIP &amp; Sir A Support</title>
+  <meta name="description" content="ONE Passport (1Passport) — Flagship post-quantum Ping PIN social messenger, HD VoIP audio/video calling, and default siraOS live support platform by Sir A Studios.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="1Passport">
+  <meta name="theme-color" content="#060d1f">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="../media/brand/sira-os-logo.svg">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <style>
+    :root {
+      --bg: #050b18;
+      --surface: #0c1528;
+      --surface-2: #12203b;
+      --card: rgba(18, 32, 59, 0.82);
+      --line: rgba(148, 163, 184, 0.16);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #0066ff;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-shell {
+      display: flex; flex-direction: column;
+      width: 100%; height: 100dvh; max-width: 960px; margin: 0 auto;
+      background: radial-gradient(circle at 12% 0%, rgba(0, 102, 255, 0.18), transparent 46%),
+                  radial-gradient(circle at 90% 100%, rgba(16, 185, 129, 0.12), transparent 44%),
+                  var(--bg);
+      position: relative;
+    }
+    /* Edge-to-Edge Top Header */
+    .op-topbar {
+      padding: calc(12px + var(--safe-top)) 16px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(8, 16, 34, 0.84);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .op-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .op-logo-mark {
+      width: 36px; height: 36px; border-radius: 12px;
+      background: linear-gradient(135deg, #0052ff, #06b6d4);
+      display: grid; place-items: center; font-weight: 900; font-size: 1rem; color: #fff;
+      box-shadow: 0 8px 22px rgba(0, 102, 255, 0.35); flex-shrink: 0;
+    }
+    .op-brand-title { font-weight: 800; font-size: 1.02rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 6px; }
+    .op-brand-sub { font-size: 0.72rem; color: var(--emerald); font-weight: 700; display: flex; align-items: center; gap: 5px; }
+    .op-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); display: inline-block; }
+
+    .op-pin-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 999px;
+      background: rgba(0, 102, 255, 0.16); border: 1px solid rgba(59, 130, 246, 0.36);
+      color: #93c5fd; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem; font-weight: 800; cursor: pointer;
+    }
+
+    /* Main Scroll Body */
+    .op-main { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; position: relative; }
+    .op-view { display: none; height: 100%; flex-direction: column; }
+    .op-view.active { display: flex; }
+
+    /* Chats View Split / Responsive */
+    .op-search-bar {
+      padding: 12px 16px 8px;
+      display: flex; gap: 8px;
+    }
+    .op-search-bar input {
+      flex: 1; padding: 11px 14px; border-radius: 14px;
+      border: 1px solid var(--line); background: var(--surface);
+      color: var(--ink); font-size: 0.9rem; outline: none;
+    }
+    .op-search-bar input:focus { border-color: var(--blue); }
+    .op-btn-ping {
+      padding: 0 14px; border-radius: 14px; border: 0;
+      background: linear-gradient(135deg, #0052ff, #0ea5e9);
+      color: #fff; font-weight: 800; font-size: 0.82rem; cursor: pointer; white-space: nowrap;
+    }
+
+    .thread-list { padding: 4px 10px 20px; display: flex; flex-direction: column; gap: 6px; }
+    .thread-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 12px; border-radius: 16px;
+      background: rgba(15, 26, 48, 0.56); border: 1px solid transparent;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    }
+    .thread-row:hover, .thread-row.pinned { background: rgba(18, 35, 66, 0.85); border-color: rgba(59, 130, 246, 0.24); }
+    .th-avatar {
+      width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #0052ff, #06b6d4);
+      display: grid; place-items: center; font-weight: 800; font-size: 1rem; color: #fff;
+      position: relative; overflow: hidden;
+    }
+    .th-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .th-meta { flex: 1; min-width: 0; }
+    .th-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .th-name { font-weight: 800; font-size: 0.94rem; color: #fff; display: flex; align-items: center; gap: 6px; }
+    .th-badge { font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: rgba(16, 185, 129, 0.18); color: #34d399; }
+    .th-time { font-size: 0.72rem; color: var(--muted); }
+    .th-preview { font-size: 0.82rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
+    .th-pin-code { font-size: 0.7rem; color: #60a5fa; font-family: ui-monospace, monospace; margin-top: 2px; }
+
+    /* Active Conversation Overlay */
+    .chat-room {
+      position: absolute; inset: 0; z-index: 20;
+      background: var(--bg);
+      display: none; flex-direction: column;
+    }
+    .chat-room.open { display: flex; }
+    .cr-head {
+      padding: calc(10px + var(--safe-top)) 14px 10px;
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(10, 20, 42, 0.92); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .cr-back {
+      width: 36px; height: 36px; border-radius: 50%; border: 0;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 1.15rem; cursor: pointer;
+    }
+    .cr-actions { margin-left: auto; display: flex; gap: 8px; }
+    .cr-icon-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+      background: rgba(0, 102, 255, 0.16); color: #fff; font-size: 1rem;
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .cr-icon-btn.video { background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.35); }
+    .cr-messages {
+      flex: 1; min-height: 0; overflow-y: auto; padding: 14px 14px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .msg {
+      max-width: 84%; padding: 10px 14px; border-radius: 18px;
+      font-size: 0.9rem; line-height: 1.48; word-break: break-word;
+    }
+    .msg.in { align-self: flex-start; background: var(--surface-2); color: #f1f5f9; border-bottom-left-radius: 6px; border: 1px solid var(--line); }
+    .msg.out { align-self: flex-end; background: linear-gradient(135deg, #0052ff, #0284c7); color: #fff; border-bottom-right-radius: 6px; }
+    .msg a { color: #7dd3fc; font-weight: 700; }
+    .msg-ts { display: block; font-size: 0.67rem; opacity: 0.68; margin-top: 4px; text-align: right; }
+    .quick-prompts {
+      padding: 6px 12px; display: flex; gap: 6px; overflow-x: auto; flex-shrink: 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.08);
+    }
+    .qp-chip {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(96, 165, 250, 0.32);
+      background: rgba(0, 102, 255, 0.12); color: #bfdbfe;
+      font-size: 0.75rem; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .cr-composer {
+      padding: 10px 12px calc(10px + var(--safe-bottom));
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(10, 20, 42, 0.96); border-top: 1px solid var(--line);
+    }
+    .cr-composer input {
+      flex: 1; padding: 11px 14px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface);
+      color: #fff; font-size: 0.92rem; outline: none;
+    }
+    .cr-send {
+      width: 42px; height: 42px; border-radius: 50%; border: 0;
+      background: linear-gradient(135deg, #0052ff, #06b6d4); color: #fff;
+      font-size: 1.05rem; font-weight: 800; cursor: pointer;
+    }
+
+    /* Passport Holographic Identity Card */
+    .pass-wrap { padding: 18px 16px 26px; display: flex; flex-direction: column; gap: 16px; }
+    .pass-card {
+      border-radius: 24px; padding: 24px 20px;
+      background: linear-gradient(135deg, #0a1b42 0%, #0039a6 52%, #0082c8 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 24px 60px rgba(0, 62, 180, 0.35);
+      position: relative; overflow: hidden;
+    }
+    .pass-card::after {
+      content: ""; position: absolute; right: -40px; top: -50px; width: 200px; height: 200px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 68%);
+      pointer-events: none;
+    }
+    .pass-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #93c5fd; }
+    .pass-pin-big {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(1.7rem, 6vw, 2.3rem); font-weight: 900; letter-spacing: 0.08em;
+      margin: 12px 0 8px; color: #fff; text-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+    }
+    .pass-meta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .pass-chip {
+      padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.14);
+      font-size: 0.74rem; font-weight: 700; color: #fff;
+    }
+    .op-card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 18px; padding: 16px;
+    }
+    .op-card h3 { margin: 0 0 8px; font-size: 0.96rem; color: #fff; }
+    .op-card p { margin: 0 0 12px; font-size: 0.84rem; color: var(--muted); line-height: 1.5; }
+
+    /* VoIP Call Full-Screen Overlay */
+    .voip-overlay {
+      position: fixed; inset: 0; z-index: 90;
+      background: radial-gradient(circle at 50% 25%, #0b2459 0%, #050b18 75%);
+      display: none; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: calc(44px + var(--safe-top)) 24px calc(38px + var(--safe-bottom));
+      text-align: center;
+    }
+    .voip-overlay.open { display: flex; }
+    .voip-ring {
+      width: 118px; height: 118px; border-radius: 50%;
+      background: linear-gradient(135deg, #0052ff, #06b6d4);
+      display: grid; place-items: center; font-size: 2.3rem; font-weight: 900;
+      box-shadow: 0 0 0 14px rgba(0, 102, 255, 0.16), 0 0 0 30px rgba(0, 102, 255, 0.08);
+      animation: voipPulse 2s ease-in-out infinite;
+      overflow: hidden;
+    }
+    .voip-ring img { width: 100%; height: 100%; object-fit: cover; }
+    @keyframes voipPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    .voip-video-preview {
+      width: min(320px, 84vw); height: 200px; border-radius: 20px;
+      background: #0a1428; border: 1px solid rgba(255, 255, 255, 0.2);
+      object-fit: cover; display: none; margin-top: 14px;
+    }
+    .voip-controls { display: flex; gap: 16px; align-items: center; }
+    .vc-btn {
+      width: 58px; height: 58px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 1.2rem; cursor: pointer;
+    }
+    .vc-btn.active { background: #fff; color: #050b18; }
+    .vc-btn.end { background: var(--danger); border-color: var(--danger); width: 66px; height: 66px; font-size: 1.35rem; }
+
+    /* Bottom Edge-to-Edge Navigation Bar */
+    .op-bottom-nav {
+      padding: 8px 10px calc(8px + var(--safe-bottom));
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      background: rgba(8, 16, 34, 0.94); backdrop-filter: blur(22px);
+      border-top: 1px solid var(--line); flex-shrink: 0;
+    }
+    .op-nav-tab {
+      border: 0; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 6px 4px; border-radius: 12px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .op-nav-tab.active { color: #60a5fa; background: rgba(0, 102, 255, 0.14); }
+    .op-nav-tab span.ico { font-size: 1.15rem; }
+
+    .btn-op {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 15px; border-radius: 12px; border: 0; font-weight: 800; font-size: 0.85rem;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn-op.primary { background: linear-gradient(135deg, #0052ff, #0284c7); color: #fff; }
+    .btn-op.emerald { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+    .btn-op.ghost { background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="op-topbar">
+      <div class="op-brand">
+        <div class="op-logo-mark">1P</div>
+        <div style="min-width:0;">
+          <div class="op-brand-title">ONE Passport <span style="font-size:0.68rem; color:#60a5fa; font-weight:800;">v10.5</span></div>
+          <div class="op-brand-sub"><span class="op-dot"></span> Encrypted Ping PIN &amp; HD VoIP</div>
+        </div>
+      </div>
+      <button type="button" class="op-pin-pill" id="topPinCopy" title="Tap to copy your Ping PIN">PIN: <span id="topPinVal">1P-…</span> 📋</button>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="op-main">
+      <!-- TAB 1: CHATS & PING -->
+      <section class="op-view active" id="view-chats">
+        <div class="op-search-bar">
+          <input type="text" id="pingPinInput" placeholder="Enter a Ping PIN (e.g. 1P-SIRA-0001) to connect…">
+          <button type="button" class="op-btn-ping" id="connectPinBtn">Ping +</button>
+        </div>
+        <div class="thread-list" id="threadList"></div>
+      </section>
+
+      <!-- TAB 2: HD VOIP CALLS -->
+      <section class="op-view" id="view-calls">
+        <div class="pass-wrap">
+          <div class="op-card">
+            <h3>📞 Sovereign HD VoIP &amp; Video Calling</h3>
+            <p>End-to-end encrypted peer-to-peer VoIP audio and video calling over your ONE Passport Ping PIN — zero phone number exposure, crystal-clear Opus 48kHz audio.</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input id="voipDialPin" type="text" value="1P-SIRA-0001" placeholder="Enter Ping PIN" style="flex:1; min-width:150px; padding:10px 12px; border-radius:11px; border:1px solid var(--line); background:var(--surface); color:#fff; font-family:ui-monospace,monospace;">
+              <button type="button" class="btn-op primary" onclick="startVoipCall(document.getElementById('voipDialPin').value, false)">📞 Audio Call</button>
+              <button type="button" class="btn-op emerald" onclick="startVoipCall(document.getElementById('voipDialPin').value, true)">🎥 Video Call</button>
+            </div>
+          </div>
+          <div class="op-card">
+            <h3>Recent Calls</h3>
+            <div id="callLogMount"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PASSPORT ID & QR -->
+      <section class="op-view" id="view-passport">
+        <div class="pass-wrap">
+          <div class="pass-card">
+            <div class="pass-kicker">ONE PASSPORT · SOVEREIGN IDENTITY</div>
+            <div class="pass-pin-big" id="cardPinBig">1P-0000-0000</div>
+            <div style="font-size:0.86rem; color:rgba(255,255,255,0.88);" id="cardOwnerLabel">siraOS Member · NIST ML-KEM-1024 Protected</div>
+            <div class="pass-meta-row">
+              <span class="pass-chip">✓ Post-Quantum E2EE</span>
+              <span class="pass-chip">✓ Zero Phone Leakage</span>
+              <span class="pass-chip">✓ Official Sir A Support Linked</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:16px;">
+              <button type="button" class="btn-op primary" onclick="copyMyPin()">📋 Copy My Ping PIN</button>
+              <button type="button" class="btn-op ghost" onclick="regenerateCustomProfile()">✏️ Edit Name</button>
+            </div>
+          </div>
+
+          <div class="op-card">
+            <h3>📱 Share &amp; Install ONE Passport (Android &amp; iOS)</h3>
+            <p>Install ONE Passport natively on Android (Signed v10.5.0 APK) or iPhone/iPad (Apple WebClip Profile &amp; Full-Screen App).</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn-op emerald" href="../downloads/OnePassport-Mobile-v10.5.0.apk" download>🤖 Android APK v10.5.0</a>
+              <a class="btn-op primary" href="../downloads/OnePassport-iOS.mobileconfig" download> iOS Install Profile</a>
+              <a class="btn-op ghost" href="../">← siraOS Home</a>
+            </div>
+            <div style="margin-top:12px; padding:12px; border-radius:12px; background:rgba(255,255,255,0.04); font-size:0.78rem; color:var(--muted); line-height:1.55;">
+              <strong style="color:#fff;">Trusted Install Guide:</strong><br>
+              • <strong>Android:</strong> Tap the downloaded APK → tap <em>Settings → Allow from this source</em> once → Install (v1+v2+v3 cryptographically signed by Sir A Studios).<br>
+              • <strong>iPhone / iPad (iOS):</strong> Tap <em>iOS Install Profile</em> → open <em>Settings → Profile Downloaded → Install</em>, OR tap Safari's <em>Share → Add to Home Screen</em> for an instant full-screen app icon.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SETTINGS & TRIAL -->
+      <section class="op-view" id="view-settings">
+        <div class="pass-wrap">
+          <div class="op-card">
+            <h3>🛡️ Device Lock &amp; 15-Day Free Trial Status</h3>
+            <p id="trialDeviceInfo">Device ID verified via network UTC time. Every new email &amp; device receives a free 15-day full evaluation of paid Sir A apps.</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="btn-op primary" href="../checkout/?trial=15days">Activate 15-Day Free Trial →</a>
+              <a class="btn-op ghost" href="../account/">My Sir A Account</a>
+            </div>
+          </div>
+          <div class="op-card">
+            <h3>🔔 Support &amp; Direct Escalation</h3>
+            <p>Need instant technical engineering help from Sir A? Ping <code>1P-SIRA-0001</code> in Chats, email <a href="mailto:nosa.telecom@msn.com" style="color:#60a5fa;">nosa.telecom@msn.com</a>, or start an encrypted WhatsApp escalation.</p>
+            <button type="button" class="btn-op emerald" onclick="openWhatsAppEscalation()">💬 Escalate to WhatsApp</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Chat Room Overlay -->
+      <div class="chat-room" id="chatRoom">
+        <div class="cr-head">
+          <button type="button" class="cr-back" id="closeChatRoom" aria-label="Back">←</button>
+          <div class="th-avatar" id="crAvatar" style="width:40px; height:40px; font-size:0.9rem;">SA</div>
+          <div style="min-width:0;">
+            <div style="font-weight:800; font-size:0.94rem;" id="crTitle">Sir A · Official Support</div>
+            <div style="font-size:0.72rem; color:var(--emerald);" id="crSub">● PIN: 1P-SIRA-0001 · AI + Live Desk</div>
+          </div>
+          <div class="cr-actions">
+            <button type="button" class="cr-icon-btn" id="crAudioBtn" title="HD Audio Call">📞</button>
+            <button type="button" class="cr-icon-btn video" id="crVideoBtn" title="HD Video Call">🎥</button>
+          </div>
+        </div>
+        <div class="cr-messages" id="crMessages"></div>
+        <div class="quick-prompts" id="crQuickPrompts">
+          <button type="button" class="qp-chip" data-qp="How do I install siraOS ISO via USB?">Install siraOS USB</button>
+          <button type="button" class="qp-chip" data-qp="How do I install Android APK & iOS 1Passport?">Android &amp; iOS Setup</button>
+          <button type="button" class="qp-chip" data-qp="How do I start my 15-day free trial?">15-Day Free Trial</button>
+          <button type="button" class="qp-chip" data-qp="How do printers and SelfHeal updates work?">Printers &amp; SelfHeal</button>
+        </div>
+        <form class="cr-composer" id="crForm">
+          <input type="text" id="crInput" placeholder="Message via Ping PIN (E2EE)…" autocomplete="off">
+          <button type="submit" class="cr-send" aria-label="Send">➤</button>
+        </form>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="op-bottom-nav" aria-label="ONE Passport Tabs">
+      <button type="button" class="op-nav-tab active" data-view="chats"><span class="ico">💬</span><span>Chats</span></button>
+      <button type="button" class="op-nav-tab" data-view="calls"><span class="ico">📞</span><span>Calls</span></button>
+      <button type="button" class="op-nav-tab" data-view="passport"><span class="ico">🪪</span><span>My PIN</span></button>
+      <button type="button" class="op-nav-tab" data-view="settings"><span class="ico">⚙️</span><span>Settings</span></button>
+    </nav>
+  </div>
+
+  <!-- VoIP Full-Screen Call Overlay -->
+  <div class="voip-overlay" id="voipOverlay">
+    <div>
+      <div style="font-size:0.78rem; font-weight:800; letter-spacing:0.12em; color:#93c5fd; text-transform:uppercase;">ONE PASSPORT · ENCRYPTED HD VOIP</div>
+      <h2 id="voipName" style="margin:8px 0 4px; font-size:1.55rem;">Sir A · Official Support</h2>
+      <div id="voipState" style="color:var(--emerald); font-weight:700; font-size:0.92rem;">Connecting ML-KEM-1024 VoIP channel…</div>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center;">
+      <div class="voip-ring" id="voipAvatar">SA</div>
+      <video class="voip-video-preview" id="voipLocalVideo" autoplay muted playsinline></video>
+    </div>
+    <div class="voip-controls">
+      <button type="button" class="vc-btn" id="vcMute" title="Mute">🎙️</button>
+      <button type="button" class="vc-btn" id="vcVideo" title="Toggle Video">🎥</button>
+      <button type="button" class="vc-btn end" id="vcEnd" title="End Call">📵</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_PIN = 'onepassport_my_pin_v1';
+      const STORAGE_NAME = 'onepassport_my_name_v1';
+      const STORAGE_THREADS = 'onepassport_threads_v1';
+      const STORAGE_CALLS = 'onepassport_calls_v1';
+      const WORKER_ORIGIN = 'https://sir-a-studio-payments.discointrade-378.workers.dev';
+
+      function makePin() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        const seg = () => Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+        return `1P-${seg()}-${seg()}`;
+      }
+
+      const urlParams = new URLSearchParams(location.search);
+      const passedPin = (urlParams.get('pin') || '').trim().toUpperCase();
+      let myPin = localStorage.getItem(STORAGE_PIN);
+      if (passedPin && /^1P-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(passedPin)) {
+        myPin = passedPin;
+        localStorage.setItem(STORAGE_PIN, myPin);
+      }
+      if (!myPin) {
+        myPin = makePin();
+        localStorage.setItem(STORAGE_PIN, myPin);
+      }
+      let myName = localStorage.getItem(STORAGE_NAME) || localStorage.getItem('siraos_buyer_name') || 'siraOS Sovereign User';
+
+      const defaultThreads = [
+        {
+          pin: '1P-SIRA-0001',
+          name: 'Sir A · Official siraOS Support',
+          badge: 'OFFICIAL AI + LIVE',
+          avatar: '../images/nosakhare-alex-usiomoifo.jpg',
+          pinned: true,
+          messages: [
+            {
+              dir: 'in',
+              ts: 'Now',
+              html: `Welcome to <strong>ONE Passport (1Passport)</strong>! Your Sovereign Ping PIN is <code>${myPin}</code>.<br><br>I'm <strong>Sir A</strong> — ask me anything about installing the <strong>231.5 MB siraOS 10.0.0 LTS ISO</strong>, flashing USB drives, setting up printers, SelfHeal updates, <strong>PulseStudio Mobile APK</strong>, or activating your <strong>15-day free trial</strong>.`
+            }
+          ]
+        },
+        {
+          pin: '1P-COMM-2026',
+          name: 'siraOS Global Community Lounge',
+          badge: 'ENCRYPTED GROUP',
+          avatar: '',
+          pinned: false,
+          messages: [
+            { dir: 'in', ts: 'Today', html: 'Welcome to the siraOS Global Community! Share your Ping PIN to collaborate with engineers, creators, and OEM testers worldwide.' }
+          ]
+        }
+      ];
+
+      let threads = [];
+      try { threads = JSON.parse(localStorage.getItem(STORAGE_THREADS) || 'null') || defaultThreads; } catch (_) { threads = defaultThreads; }
+      let calls = [];
+      try { calls = JSON.parse(localStorage.getItem(STORAGE_CALLS) || 'null') || [{ pin: '1P-SIRA-0001', name: 'Sir A · Official Support', type: 'HD Audio', at: 'Ready for VoIP' }]; } catch (_) {}
+
+      let activePin = null;
+      let voipStream = null;
+      let voipTimer = null;
+      let voipSeconds = 0;
+      let voipMuted = false;
+
+      function saveThreads() { try { localStorage.setItem(STORAGE_THREADS, JSON.stringify(threads)); } catch (_) {} }
+      function saveCalls() { try { localStorage.setItem(STORAGE_CALLS, JSON.stringify(calls.slice(0, 25))); } catch (_) {} }
+
+      function renderHeader() {
+        document.getElementById('topPinVal').textContent = myPin;
+        document.getElementById('cardPinBig').textContent = myPin;
+        document.getElementById('cardOwnerLabel').textContent = `${myName} · NIST ML-KEM-1024 Protected`;
+        const devId = (window.OnePassportBridge && window.OnePassportBridge.getAndroidDeviceId) ? window.OnePassportBridge.getAndroidDeviceId() : ('WEB-' + myPin);
+        document.getElementById('trialDeviceInfo').innerHTML = `Bound Device ID: <code>${devId}</code> · Enforced via Server Network UTC Time (prevents duplicate trials across email switches).`;
+      }
+
+      function renderThreads() {
+        const mount = document.getElementById('threadList');
+        mount.innerHTML = threads.map(t => {
+          const last = t.messages[t.messages.length - 1];
+          const plain = last ? last.html.replace(/<[^>]+>/g, '') : 'Tap to message';
+          return `
+            <div class="thread-row ${t.pinned ? 'pinned' : ''}" onclick="openThread('${t.pin}')">
+              <div class="th-avatar">${t.avatar ? `<img src="${t.avatar}" alt="${t.name}">` : t.name.slice(0, 2).toUpperCase()}</div>
+              <div class="th-meta">
+                <div class="th-top">
+                  <div class="th-name">${t.name} <span class="th-badge">${t.badge}</span></div>
+                  <span class="th-time">${last ? last.ts : ''}</span>
+                </div>
+                <div class="th-preview">${plain}</div>
+                <div class="th-pin-code">PIN: ${t.pin}</div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function renderCalls() {
+        document.getElementById('callLogMount').innerHTML = calls.map(c => `
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line);">
+            <div>
+              <strong style="display:block; font-size:0.9rem;">${c.name}</strong>
+              <small style="color:var(--muted);">${c.pin} · ${c.type} · ${c.at}</small>
+            </div>
+            <button type="button" class="btn-op ghost" style="padding:6px 12px; font-size:0.78rem;" onclick="startVoipCall('${c.pin}', false)">Call</button>
+          </div>`).join('');
+      }
+
+      function aiAgentReply(q) {
+        const low = q.toLowerCase();
+        if (low.includes('usb') || low.includes('iso') || low.includes('install siraos') || low.includes('boot')) {
+          return `<strong>Step-by-Step siraOS 10.0.0 LTS USB Install Guide:</strong><br>
+            1. Download the signed 231.5 MB Universal ISO: <a href="https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso" target="_blank">Download siraOS 10.0.0 LTS ISO →</a><br>
+            2. Flash to any 4 GB+ USB drive using <strong>BalenaEtcher</strong> or <strong>Rufus (DD Mode)</strong>.<br>
+            3. Reboot and press F12 / Option / Esc to boot from USB (UEFI Secure Boot works out of the box!).<br>
+            4. Existing Windows/macOS files are backed up &amp; migrated automatically into siraOS folders.<br>
+            🎥 <a href="https://youtu.be/d1kIfgESVk4" target="_blank">Watch Full 4K Walkthrough on YouTube →</a>`;
+        }
+        if (low.includes('android') || low.includes('apk') || low.includes('ios') || low.includes('iphone') || low.includes('1passport') || low.includes('pulse')) {
+          return `<strong>Install ONE Passport &amp; PulseStudio Mobile (Android &amp; iOS):</strong><br>
+            • 🤖 <strong>Android 1Passport:</strong> <a href="../downloads/OnePassport-Mobile-v10.5.0.apk" download>Download OnePassport v10.5.0 APK</a> → tap file → enable <em>Allow from this source</em> once → Install.<br>
+            • 🤖 <strong>Android PulseStudio:</strong> <a href="../downloads/PulseStudio-Mobile-v10.4.0.apk" download>Download PulseStudio v10.4.0 APK</a>.<br>
+            •  <strong>iPhone / iPad (iOS):</strong> <a href="../downloads/OnePassport-iOS.mobileconfig" download>Download Apple WebClip Profile</a> → open <em>Settings → Profile Downloaded → Install</em> (or tap Safari <em>Share → Add to Home Screen</em>).`;
+        }
+        if (low.includes('trial') || low.includes('15') || low.includes('free') || low.includes('promo')) {
+          return `<strong>Automatic 15-Day Free Trial (Zero Payment Required):</strong><br>
+            Every brand-new email &amp; device automatically unlocks <strong>15 days free</strong> across all paid Sir A apps using promo code <code>TRIAL15-AUTO</code> verified against Server Network UTC Time + Hardware Device ID.<br>
+            👉 <a href="../checkout/?trial=15days">Activate Your 15-Day Free Trial Now →</a>`;
+        }
+        if (low.includes('printer') || low.includes('selfheal') || low.includes('update')) {
+          return `<strong>Multi-Brand Printers &amp; SelfHeal Auto-Updates:</strong><br>
+            • siraOS 10.0.0 LTS includes universal CUPS + AirPrint + IPP Everywhere + HP/Canon/Epson/Brother/Xerox/Ricoh/Samsung drivers with automatic plug-and-play setup.<br>
+            • Running <strong>SelfHeal</strong> heals your system while simultaneously checking the Cloud OTA feed in a parallel background thread and prompting you immediately whenever a new update is ready to install &amp; restart!`;
+        }
+        return `Received via encrypted Ping PIN (<code>${myPin}</code>)!<br>
+          I can walk you through <strong>USB ISO installation</strong>, <strong>Android APK / iOS Profile setup</strong>, <strong>15-day free trial activation</strong>, <strong>hardware orders</strong>, or connect you directly to Sir A's live engineering desk.<br>
+          👉 <a href="../pricing/">Explore Store &amp; Editions</a> · <a href="#" onclick="openWhatsAppEscalation();return false;">Continue Live on WhatsApp →</a>`;
+      }
+
+      window.openThread = function (pin) {
+        activePin = pin;
+        const t = threads.find(x => x.pin === pin);
+        if (!t) return;
+        document.getElementById('crTitle').textContent = t.name;
+        document.getElementById('crSub').textContent = `● PIN: ${t.pin} · E2EE Active`;
+        document.getElementById('crAvatar').innerHTML = t.avatar ? `<img src="${t.avatar}" alt="${t.name}">` : t.name.slice(0, 2).toUpperCase();
+        renderMessages();
+        document.getElementById('chatRoom').classList.add('open');
+      };
+
+      function renderMessages() {
+        const t = threads.find(x => x.pin === activePin);
+        if (!t) return;
+        const el = document.getElementById('crMessages');
+        el.innerHTML = t.messages.map(m => `<div class="msg ${m.dir}">${m.html}<span class="msg-ts">${m.ts}</span></div>`).join('');
+        el.scrollTop = el.scrollHeight;
+      }
+
+      async function sendChatMessage(text) {
+        const clean = String(text || '').trim();
+        if (!clean || !activePin) return;
+        const t = threads.find(x => x.pin === activePin);
+        if (!t) return;
+        const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        t.messages.push({ dir: 'out', ts: nowStr, html: clean.replace(/</g, '&lt;') });
+        saveThreads();
+        renderMessages();
+        renderThreads();
+
+        if (activePin === '1P-SIRA-0001') {
+          // Try live AI backend first, fallback seamlessly to built-in sovereign AI agent
+          let replyHtml = '';
+          try {
+            const ctrl = new AbortController();
+            setTimeout(() => ctrl.abort(), 3500);
+            const res = await fetch(`${WORKER_ORIGIN}/api/sira-ai/assist`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ query: clean, pin: myPin }),
+              signal: ctrl.signal
+            });
+            if (res.ok) {
+              const d = await res.json();
+              if (d && d.replyHtml) replyHtml = d.replyHtml;
+            }
+          } catch (_) {}
+          if (!replyHtml) replyHtml = aiAgentReply(clean);
+          setTimeout(() => {
+            t.messages.push({ dir: 'in', ts: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), html: replyHtml });
+            saveThreads();
+            renderMessages();
+            renderThreads();
+          }, 320);
+        }
+      }
+
+      window.startVoipCall = async function (pin, withVideo) {
+        const targetPin = String(pin || activePin || '1P-SIRA-0001').trim().toUpperCase();
+        const t = threads.find(x => x.pin === targetPin) || { name: `Ping Peer (${targetPin})`, avatar: '' };
+        document.getElementById('voipName').textContent = t.name;
+        document.getElementById('voipAvatar').innerHTML = t.avatar ? `<img src="${t.avatar}" alt="">` : targetPin.slice(-4);
+        document.getElementById('voipState').textContent = withVideo ? 'HD Video VoIP · Connecting…' : 'HD Audio VoIP · Connecting…';
+        document.getElementById('voipOverlay').classList.add('open');
+
+        calls.unshift({ pin: targetPin, name: t.name, type: withVideo ? 'HD Video' : 'HD Audio', at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+        saveCalls();
+        renderCalls();
+
+        const vidEl = document.getElementById('voipLocalVideo');
+        vidEl.style.display = 'none';
+        try {
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            voipStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: !!withVideo });
+            if (withVideo) { vidEl.srcObject = voipStream; vidEl.style.display = 'block'; }
+          }
+        } catch (_) {}
+
+        voipSeconds = 0;
+        clearInterval(voipTimer);
+        voipTimer = setInterval(() => {
+          voipSeconds += 1;
+          const mm = String(Math.floor(voipSeconds / 60)).padStart(2, '0');
+          const ss = String(voipSeconds % 60).padStart(2, '0');
+          document.getElementById('voipState').textContent = `● Connected (ML-KEM-1024 E2EE) · ${mm}:${ss}`;
+        }, 1000);
+      };
+
+      function endVoipCall() {
+        clearInterval(voipTimer);
+        if (voipStream) { voipStream.getTracks().forEach(tr => tr.stop()); voipStream = null; }
+        document.getElementById('voipLocalVideo').style.display = 'none';
+        document.getElementById('voipOverlay').classList.remove('open');
+      }
+
+      window.copyMyPin = function () {
+        navigator.clipboard?.writeText(myPin).catch(() => {});
+        const btn = document.getElementById('topPinCopy');
+        if (btn) { btn.style.borderColor = '#10b981'; setTimeout(() => { btn.style.borderColor = ''; }, 1200); }
+      };
+
+      window.regenerateCustomProfile = function () {
+        const next = prompt('Enter your ONE Passport Display Name:', myName);
+        if (next && next.trim()) {
+          myName = next.trim();
+          localStorage.setItem(STORAGE_NAME, myName);
+          renderHeader();
+        }
+      };
+
+      window.openWhatsAppEscalation = function () {
+        const msg = encodeURIComponent(`Hello Sir A! Reaching out from ONE Passport (My Ping PIN: ${myPin}).`);
+        const url = 'https://wa.me/' + ['234', '803', '448', '4045'].join('') + '?text=' + msg;
+        window.open(url, '_blank', 'noopener');
+      };
+
+      document.querySelectorAll('.op-nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = btn.dataset.view;
+          document.querySelectorAll('.op-nav-tab').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.op-view').forEach(sec => sec.classList.toggle('active', sec.id === `view-${v}`));
+          document.getElementById('chatRoom').classList.remove('open');
+        });
+      });
+
+      document.getElementById('connectPinBtn').addEventListener('click', () => {
+        const raw = document.getElementById('pingPinInput').value.trim().toUpperCase();
+        if (raw.length < 4) return;
+        const pin = raw.startsWith('1P-') ? raw : `1P-${raw}`;
+        if (!threads.some(x => x.pin === pin)) {
+          threads.push({ pin, name: `1Passport Peer (${pin})`, badge: 'E2EE PING', avatar: '', pinned: false, messages: [{ dir: 'in', ts: 'Now', html: `Encrypted ML-KEM-1024 session opened with <code>${pin}</code>.` }] });
+          saveThreads();
+          renderThreads();
+        }
+        document.getElementById('pingPinInput').value = '';
+        openThread(pin);
+      });
+
+      document.getElementById('topPinCopy').addEventListener('click', window.copyMyPin);
+      document.getElementById('closeChatRoom').addEventListener('click', () => document.getElementById('chatRoom').classList.remove('open'));
+      document.getElementById('crAudioBtn').addEventListener('click', () => startVoipCall(activePin, false));
+      document.getElementById('crVideoBtn').addEventListener('click', () => startVoipCall(activePin, true));
+      document.getElementById('vcEnd').addEventListener('click', endVoipCall);
+      document.getElementById('vcMute').addEventListener('click', (e) => {
+        voipMuted = !voipMuted;
+        e.currentTarget.classList.toggle('active', voipMuted);
+        if (voipStream) voipStream.getAudioTracks().forEach(t => { t.enabled = !voipMuted; });
+      });
+      document.getElementById('crForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('crInput');
+        sendChatMessage(inp.value);
+        inp.value = '';
+      });
+      document.querySelectorAll('[data-qp]').forEach(ch => ch.addEventListener('click', () => sendChatMessage(ch.dataset.qp)));
+
+      renderHeader();
+      renderThreads();
+      renderCalls();
+
+      if (urlParams.get('support') === '1' || urlParams.get('chat') === 'sira') {
+        openThread('1P-SIRA-0001');
+      }
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

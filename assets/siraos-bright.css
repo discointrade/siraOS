@@ -141,15 +141,26 @@ body.home-float-header .site-header:not(.scrolled) .header-inner .btn-black {
   .header-inner { padding: 8px 12px; }
 }
 .brand {
-  display: inline-flex; align-items: center; gap: 10px;
+  display: inline-flex; align-items: center; gap: 11px;
   font-family: var(--font-display);
-  font-weight: 900; font-size: 1.24rem; color: #000000; letter-spacing: -0.04em;
+  font-weight: 900; font-size: 1.28rem; color: #000000; letter-spacing: -0.04em;
   text-decoration: none !important; flex-shrink: 0;
 }
 .brand-logo {
-  width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 20, 53, 0.14);
+  width: 40px; height: 40px; border-radius: 0; flex-shrink: 0;
+  background: transparent !important; box-shadow: none !important; padding: 0 !important;
+  object-fit: contain;
 }
+.brand-logo-wrap { position: relative; display: inline-flex; align-items: center; width: 40px; height: 40px; flex-shrink: 0; }
+.brand-logo-wrap img { width: 40px; height: 40px; object-fit: contain; background: transparent !important; box-shadow: none !important; border-radius: 0 !important; }
+.brand-logo-wrap .logo-white { display: none; }
+.brand-logo-wrap .logo-black { display: block; }
+body.home-float-header .site-header:not(.scrolled) .brand-logo-wrap .logo-white,
+.site-footer.footer-paypal-dark .brand-logo-wrap .logo-white,
+.dark-logo-ctx .brand-logo-wrap .logo-white { display: block; }
+body.home-float-header .site-header:not(.scrolled) .brand-logo-wrap .logo-black,
+.site-footer.footer-paypal-dark .brand-logo-wrap .logo-black,
+.dark-logo-ctx .brand-logo-wrap .logo-black { display: none; }
 .brand-sub {
   font-family: var(--font);
   font-weight: 800; font-size: 0.69rem; color: var(--paypal-navy);
@@ -534,6 +545,11 @@ h1 { font-weight: 900; letter-spacing: -0.044em; }
   border: 1.5px solid var(--line-strong); background: var(--surface);
   color: var(--ink); font-size: 0.94rem; transition: border-color .15s, box-shadow .15s;
 }
+.field select, select.form-select, .sv-bottom-sheet select {
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  color: #0b162c !important;
+}
 .field input:focus, .field select:focus, .field textarea:focus {
   outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(0, 82, 255, 0.12);
 }
@@ -909,12 +925,22 @@ video.live-bg-video::-webkit-media-controls-start-playback-button {
   background: #001435; color: #ffffff;
 }
 .paypal-split-bg {
-  position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px);
-  object-fit: cover; object-position: center 22%;
-  transform: scale(var(--split-zoom, 1.06));
-  filter: blur(0.5px) saturate(1.08);
+  position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px);
+  object-fit: cover; object-position: center 20%;
+  transform: scale(var(--split-zoom, 1.04));
+  filter: saturate(1.06) contrast(1.03);
   will-change: transform;
   z-index: 0;
+}
+/* Top-edge translucent liquid-glass frost veil (sharp Retinal HD below!) */
+.paypal-split-sec::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 220px;
+  z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(235, 245, 255, 0.10) 48%, rgba(255, 255, 255, 0) 100%);
+  backdrop-filter: blur(11px) saturate(140%);
+  -webkit-backdrop-filter: blur(11px) saturate(140%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.65) 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.65) 45%, transparent 100%);
 }
 .paypal-split-scrim {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -1091,6 +1117,8 @@ video.live-bg-video::-webkit-media-controls-start-playback-button {
 .paypal-sec-portrait {
   position: relative; overflow: hidden;
   aspect-ratio: 3 / 4;
+  border-radius: 36px;
+  box-shadow: 0 28px 70px -24px rgba(0, 20, 53, 0.24);
   background: #eef3fb;
 }
 .paypal-sec-portrait img {
@@ -1111,12 +1139,14 @@ video.live-bg-video::-webkit-media-controls-start-playback-button {
   display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px;
 }
 .paypal-sec-facts span {
-  padding: 7px 14px; background: #f3f6fb; border: 1px solid #e1e8f3;
+  padding: 7px 14px; border-radius: 999px; background: #f3f6fb; border: 1px solid #e1e8f3;
   font-size: 0.81rem; font-weight: 800; color: #001435;
 }
 .paypal-sec-landscape {
   position: relative; overflow: hidden;
   aspect-ratio: 4 / 3;
+  border-radius: 32px;
+  box-shadow: 0 24px 60px -22px rgba(0, 20, 53, 0.20);
   background: #f5f7fa;
 }
 .paypal-sec-landscape img {
@@ -1578,21 +1608,21 @@ font { background-color: transparent !important; box-shadow: none !important; }
   opacity: 0; pointer-events: none; transition: opacity .26s ease;
 }
 .sv-sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+/* Detached Floating Bottom-Anchored Slide-Up Modals (Clean Gap From Bottom!) */
 .sv-bottom-sheet {
-  position: fixed; bottom: 0; left: 50%; z-index: 165;
-  width: min(700px, calc(100vw - 24px));
-  max-height: min(86vh, 760px);
+  position: fixed; bottom: 18px; left: 50%; z-index: 165;
+  width: min(710px, calc(100vw - 24px));
+  max-height: min(84vh, 750px);
   background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  border-bottom: 0;
-  border-radius: 28px 28px 0 0;
-  box-shadow: 0 -24px 80px -18px rgba(0, 12, 38, 0.46);
-  transform: translate(-50%, 104%);
+  backdrop-filter: blur(26px) saturate(185%); -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  border-radius: 26px;
+  box-shadow: 0 28px 90px -18px rgba(0, 12, 38, 0.50);
+  transform: translate(-50%, calc(100% + 36px));
   transition: transform .36s var(--ease);
   display: flex; flex-direction: column; overflow: hidden;
 }
-.sv-bottom-sheet.wide { width: min(800px, calc(100vw - 24px)); }
+.sv-bottom-sheet.wide { width: min(810px, calc(100vw - 24px)); }
 .sv-bottom-sheet.open { transform: translate(-50%, 0); }
 .sv-sheet-grab {
   width: 44px; height: 4px; border-radius: 999px;
@@ -1726,3 +1756,167 @@ font { background-color: transparent !important; box-shadow: none !important; }
   transition: background .16s ease, transform .16s ease;
 }
 .sira-wa-btn:hover { background: #15803d; transform: translateY(-1px); }
+
+/* ---------- v10.1 Brand Polish: Bigger Single-Line Payment Icons, YouTube/Mail/Web Badges & Full Mobile Optimization ---------- */
+.hero-live-video-layer video {
+  filter: saturate(1.06) contrast(1.03) !important;
+}
+.pay-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  flex-wrap: nowrap !important;
+  padding: 14px 20px; border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 20, 53, 0.10);
+  overflow-x: auto; scrollbar-width: none;
+}
+.pay-strip::-webkit-scrollbar { display: none; }
+.pay-strip-icons {
+  display: inline-flex !important; align-items: center !important;
+  flex-wrap: nowrap !important; gap: 11px !important; flex-shrink: 0;
+}
+.pay-strip-icons img {
+  height: 25px !important; width: auto !important; flex-shrink: 0;
+  display: block; object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 20, 53, 0.10));
+  transition: transform .16s ease;
+}
+.pay-strip-icons img:hover { transform: translateY(-2px) scale(1.06); }
+
+/* Rich Brand Inline Icons (Official YouTube Red, siraOS Mail Envelope, Web Globe) */
+.yt-brand-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  color: #FF0000 !important; font-weight: 800 !important;
+  letter-spacing: -0.02em; text-decoration: none !important;
+  transition: opacity .15s ease, transform .15s ease;
+}
+.yt-brand-badge:hover { opacity: 0.86; transform: translateY(-1px); }
+.yt-brand-badge .yt-txt-dark { color: #0f0f0f; font-weight: 800; }
+.site-footer.footer-paypal-dark .yt-brand-badge .yt-txt-dark { color: #ffffff; }
+.inline-brand-ico {
+  display: inline-flex; align-items: center; gap: 6px; vertical-align: middle;
+}
+.inline-brand-ico svg, .inline-brand-ico img {
+  width: 16px; height: 16px; flex-shrink: 0; vertical-align: -2px;
+}
+
+/* PayPal "A security Always active"-matched Everyday Editorial Layout (Still Image, NOT Full-Width, NOT Video) */
+.everyday-editorial-sec {
+  background: #ffffff;
+  padding: clamp(72px, 8vw, 108px) 0;
+}
+.everyday-ed-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(28px, 4.8vw, 68px);
+  align-items: center;
+}
+.everyday-ed-portrait {
+  position: relative;
+  overflow: hidden;
+  border-radius: 36px;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 30px 72px -24px rgba(0, 20, 53, 0.24);
+  background: #eef3fb;
+}
+.everyday-ed-portrait img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
+}
+.everyday-ed-copy h2 {
+  font-size: clamp(2.1rem, 4.1vw, 3.45rem);
+  line-height: 1.01;
+  margin-bottom: 18px;
+}
+.everyday-ed-copy p {
+  font-size: 1.08rem; color: var(--muted); line-height: 1.62; margin: 0 0 22px; max-width: 560px;
+}
+.everyday-ed-card {
+  padding: 20px 22px;
+  border-radius: 22px;
+  background: #f4f7fc;
+  border: 1px solid #e2e9f4;
+  margin-top: 22px;
+}
+.everyday-ed-card h3 { font-size: 1.12rem; margin-bottom: 6px; color: #001435; }
+.everyday-ed-card p { font-size: 0.92rem; margin: 0 0 14px; color: var(--muted); }
+@media (max-width: 880px) {
+  .everyday-ed-grid { grid-template-columns: 1fr; }
+  .everyday-ed-portrait { aspect-ratio: 4 / 3; border-radius: 26px; }
+}
+
+/* Checkout 15-Day Free Trial Anti-Fraud Sovereign Activation Banner */
+.trial-auto-banner {
+  background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+  border: 1.5px solid rgba(5, 150, 105, 0.30);
+  border-radius: 20px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.trial-auto-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.trial-auto-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px;
+  background: #059669; color: #ffffff;
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.trial-auto-meta {
+  display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.76rem; font-weight: 700; color: #065f46;
+}
+.trial-auto-meta span {
+  background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(5, 150, 105, 0.18);
+  padding: 3px 9px; border-radius: 999px;
+}
+
+/* 1Passport QR & Mobile OS Install Cards inside Chat Dock */
+.op-qr-box {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 14px; border-radius: 16px; background: #ffffff;
+  border: 1px solid #dde6f4; text-align: center;
+}
+.op-qr-box img { width: 148px; height: 148px; border-radius: 12px; border: 4px solid #f0f5ff; }
+.op-os-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 9px 14px; border-radius: 12px; font-size: 0.8rem; font-weight: 800;
+  text-decoration: none !important; transition: transform .14s ease, box-shadow .14s ease;
+}
+.op-os-btn.android { background: #16a34a; color: #ffffff !important; }
+.op-os-btn.ios { background: #0b0f19; color: #ffffff !important; }
+.op-os-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px -8px rgba(0, 20, 53, 0.35); }
+
+/* Comprehensive Responsive Polish Across All Mobile & Tablet Screens */
+@media (max-width: 1024px) {
+  .container, .paypal-split-inner, .zoom-expand-caption-inner { padding-left: 20px; padding-right: 20px; }
+  .header-inner { max-width: calc(100vw - 24px); }
+}
+@media (max-width: 768px) {
+  .hero-stage { min-height: 84vh; }
+  .hero-slide-content { padding: 112px 0 88px; }
+  .hero-slide h1, .hero-slide h2 { font-size: clamp(1.85rem, 7.6vw, 2.55rem) !important; max-width: 100%; }
+  .hero-cta-row { flex-direction: column; align-items: stretch; }
+  .hero-cta-row .btn { width: 100%; justify-content: center; }
+  .paypal-split-sec, .paypal-split-inner { min-height: 680px; padding: 48px 18px 54px; }
+  .paypal-split-word { font-size: clamp(2.5rem, 11.5vw, 4.4rem); }
+  .paypal-split-center { padding: 20px; max-width: 100%; }
+  .pay-strip { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 16px; }
+  .pay-strip-icons { width: 100%; overflow-x: auto; padding-bottom: 2px; }
+  .pay-strip-icons img { height: 22px !important; }
+  .sv-bottom-sheet { bottom: 10px; width: calc(100vw - 16px); max-height: 86vh; border-radius: 22px; }
+  .sv-sheet-head { padding: 12px 16px 14px; }
+  .sv-sheet-body { padding: 16px; }
+  .sira-chat-launcher { right: 12px; bottom: 14px; padding: 6px 12px 6px 6px; }
+  .sira-chat-dock { right: 10px; left: 10px; width: auto; bottom: 76px; max-height: 78vh; }
+  .stack-card-inner, .stack-photo-col { min-height: 360px; }
+  .paypal-sec-portrait, .paypal-sec-landscape { border-radius: 24px; }
+}
+@media (max-width: 420px) {
+  .brand { font-size: 1.1rem; gap: 8px; }
+  .brand-logo-wrap, .brand-logo-wrap img, .brand-logo { width: 32px; height: 32px; }
+  .header-actions { gap: 5px; }
+  .sv-locale-btn { padding: 5px 8px; font-size: 0.72rem; }
+  .sira-chat-ltext small { display: none; }
+}
