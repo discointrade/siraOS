@@ -4,128 +4,126 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#040D24">
-  <title>Secure Multi-Gateway Checkout &amp; Pro-Forma Invoice — Unique Eye Centre Limited</title>
+  <title>Executive Checkout &amp; Institutional Billing — Unique Eye Centre Limited</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.0">
+  <link rel="stylesheet" href="styles.css?v=4.0">
 </head>
-<body>
+<body class="co-page-bg">
   <div id="uecHeaderHost"></div>
 
   <main>
-    <section class="page-hero">
+    <section class="page-hero" style="padding:112px 0 54px;">
       <div class="wrap">
-        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="shop.html">Shop</a> <span>/</span> <span>Secure Checkout</span></div>
-        <div class="eyebrow"><i class="live-pulse-dot"></i><span>256-Bit Encrypted · Paystack · Flutterwave · OPay/NIBSS · PayPal · Stripe · LPO</span></div>
-        <h1>Executive <span class="hl-emerald">Checkout</span> &amp; Institutional Billing.</h1>
-        <p>Complete your ophthalmic equipment, consumables, optical, or clinical order using Nigeria’s fastest payment rails, international PayPal/Stripe gateways, or instant stamped Hospital Pro-Forma / LPO invoicing.</p>
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="shop.html">Shop</a> <span>/</span> <span>Executive Checkout</span></div>
+        <div class="eyebrow"><i class="live-pulse-dot"></i><span>256-Bit Encrypted · Paystack · Flutterwave · OPay/NIBSS · PayPal · Stripe · Hospital LPO</span></div>
+        <h1>Executive <span class="hl-emerald">Checkout</span> &amp; Payment Suite.</h1>
+        <p>Fast, transparent checkout built for Nigerian hospitals, optometrists, diaspora sponsors, and individual patients—with automatic stock reservation and instant stamped receipts.</p>
       </div>
     </section>
 
-    <section class="sec">
+    <section class="sec" style="padding:46px 0 76px;">
       <div class="wrap">
         <!-- 4-Step Progress Bar -->
         <div class="checkout-steps" id="coStepsBar">
-          <span class="co-step-pill done" id="st1">✓ 1. Order Review</span>
+          <span class="co-step-pill done" id="st1">✓ 1. Order Bag</span>
           <span class="co-step-pill active" id="st2">2. Delivery &amp; Billing</span>
-          <span class="co-step-pill active" id="st3">3. Payment Gateway</span>
-          <span class="co-step-pill" id="st4">4. Official Receipt / Pro-Forma</span>
+          <span class="co-step-pill active" id="st3">3. Payment Rail</span>
+          <span class="co-step-pill" id="st4">4. Official Receipt / LPO</span>
         </div>
 
-        <!-- MAIN CHECKOUT WORKSPACE -->
-        <div id="checkoutMainView" class="checkout-grid">
-          <!-- LEFT COLUMN: Customer Info, Logistics & Payment Gateways -->
+        <!-- MAIN EXECUTIVE SPLIT-PANE CHECKOUT -->
+        <div id="checkoutMainView" class="co-shell">
+          <!-- LEFT COLUMN: Clean Modular Billing + Full-Width Accordion Payment Selector -->
           <div>
-            <!-- Empty Cart Helper Banner (shown only when cart is empty) -->
-            <div class="co-card" id="emptyCartCard" style="display:none; border-color:rgba(212,30,40,0.28); background:linear-gradient(155deg,#fff 0%,#fff6f7 100%);">
-              <h2>Your Cart Is Currently Empty</h2>
-              <p style="color:var(--muted); margin:0 0 16px; font-size:0.9rem;">Quick-add one of our top-requested items below or browse the full 18-item Ophthalmic &amp; Optical catalog to complete checkout:</p>
-              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+            <!-- Empty Cart Smart Concierge -->
+            <div class="co-section-card" id="emptyCartCard" style="display:none; border-color:rgba(212,30,40,0.28); background:linear-gradient(155deg,#ffffff 0%,#fff7f7 100%);">
+              <div class="co-section-head" style="margin-bottom:12px;">
+                <h2 class="co-section-title">Your Checkout Bag Is Empty</h2>
+                <a href="shop.html" class="btn btn-primary btn-sm">Browse All 28+ Items →</a>
+              </div>
+              <p style="color:var(--muted); margin:0 0 14px; font-size:0.88rem;">Quick-add a flagship ophthalmic instrument, consumable pack, or clinical checkup below to preview checkout instantly:</p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
                 <button type="button" class="btn btn-navy btn-sm" onclick="quickAddAndRefresh('keeler-psl-portable-slit-lamp')">+ Keeler PSL Slit Lamp</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="quickAddAndRefresh('keeler-vantage-plus-bio')">+ Keeler Vantage Plus BIO</button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="quickAddAndRefresh('icare-ic100-tonometer')">+ iCare IC100 Tonometer</button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="quickAddAndRefresh('clinical-consumables-pack')">+ Clinic Consumables Pack</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="quickAddAndRefresh('areds2-eye-supplements')">+ AREDS2 Eye Supplements</button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="quickAddAndRefresh('svc-comprehensive-eye-exam')">+ Eye Checkup &amp; IOP</button>
               </div>
-              <a href="shop.html" class="btn btn-primary btn-sm">Browse Full Online Shop →</a>
             </div>
 
             <form id="checkoutForm">
-              <!-- Card 1: Buyer / Hospital & Multi-State Delivery Details -->
-              <div class="co-card">
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-                  <h2 style="margin:0;">1. Billing &amp; Nationwide Delivery Details</h2>
+              <!-- SECTION 1: Contact & Nationwide Logistics -->
+              <div class="co-section-card">
+                <div class="co-section-head">
+                  <h2 class="co-section-title"><span class="co-section-num">1</span>Buyer &amp; Nationwide Delivery</h2>
                   <span class="bento-pill">ALL 36 STATES + FCT</span>
                 </div>
 
                 <div class="form-grid">
                   <div class="field">
-                    <label for="coName">Full Name / Procurement Contact *</label>
-                    <input id="coName" type="text" required placeholder="e.g. Dr. Emeka Okafor / St. Mary's Eye Clinic">
+                    <label for="coName">Full Name / Procurement Officer *</label>
+                    <input id="coName" type="text" required placeholder="e.g. Dr. Emeka Okafor">
                   </div>
                   <div class="field">
                     <label for="coOrg">Hospital / Clinic / Company (Optional)</label>
-                    <input id="coOrg" type="text" placeholder="Leave blank for individual patient">
+                    <input id="coOrg" type="text" placeholder="Individual Patient or Hospital Name">
                   </div>
                   <div class="field">
-                    <label for="coEmail">Email for Receipt / Invoice *</label>
+                    <label for="coEmail">Email for Official Receipt / Invoice *</label>
                     <input id="coEmail" type="email" required placeholder="billing@hospital.ng">
                   </div>
                   <div class="field">
-                    <label for="coPhone">Phone / WhatsApp Number *</label>
+                    <label for="coPhone">Phone / WhatsApp Hotline *</label>
                     <input id="coPhone" type="tel" required placeholder="e.g. 0803 346 6876">
                   </div>
-                  <div class="field">
-                    <label for="coState">Delivery State / Fulfillment Option *</label>
+                  <div class="field full">
+                    <label for="coState">Delivery Destination / Collection Hub *</label>
                     <select id="coState">
-                      <option value="pickup" data-fee="0">Self-Pickup — Victoria Island HQ (Suite 101, Edo House) · FREE</option>
-                      <option value="lagos-island" data-fee="6500" selected>Lagos Island (Victoria Island / Ikoyi / Lekki / Ajah) · ₦6,500</option>
-                      <option value="lagos-mainland" data-fee="8500">Lagos Mainland (Ikeja / Palm Groove / Yaba / Surulere) · ₦8,500</option>
-                      <option value="abuja" data-fee="18000">Abuja (FCT — Garki / Wuse / Maitama / Gwarinpa) · ₦18,000</option>
+                      <option value="pickup" data-fee="0">Self-Pickup — Victoria Island Flagship HQ (Suite 101, Edo House) · FREE</option>
+                      <option value="lagos-island" data-fee="6500" selected>Lagos Island (Victoria Island / Ikoyi / Lekki / Ajah) · ₦6,500 (Free ≥ ₦1.5M)</option>
+                      <option value="lagos-mainland" data-fee="8500">Lagos Mainland (Ikeja / Palm Groove / Yaba / Surulere) · ₦8,500 (Free ≥ ₦1.5M)</option>
+                      <option value="abuja" data-fee="18000">Abuja FCT (Garki Hub / Wuse / Maitama / Gwarinpa) · ₦18,000</option>
                       <option value="sw" data-fee="14000">South-West (Ogun, Ibadan/Oyo, Osun, Ondo, Ekiti) · ₦14,000</option>
                       <option value="ss-se" data-fee="22000">South-South &amp; South-East (Benin, PH, Warri, Enugu, Awka, Uyo, Owerri) · ₦22,000</option>
-                      <option value="north" data-fee="28000">Northern States Air Freight (Kaduna, Kano, Jos, Ilorin, Sokoto, Maiduguri) · ₦28,000</option>
+                      <option value="north" data-fee="28000">Northern Air Freight (Kaduna, Kano, Jos, Ilorin, Sokoto, Maiduguri) · ₦28,000</option>
                       <option value="intl" data-fee="95000">International DHL / Air Export (West Africa / UK / US) · ₦95,000</option>
                     </select>
                   </div>
-                  <div class="field">
-                    <label for="coInstall">Biomedical Engineer Setup &amp; Calibration?</label>
-                    <select id="coInstall">
-                      <option value="0">Standard Factory-Sealed Insured Delivery</option>
-                      <option value="75000">Include Lagos On-Site Installation &amp; Training (+₦75,000)</option>
-                      <option value="185000">Include Nationwide Out-of-State Engineer Dispatch (+₦185,000)</option>
-                    </select>
-                  </div>
                   <div class="field full">
-                    <label for="coAddress">Street Address / Hospital Ward / Delivery Instructions *</label>
+                    <label for="coAddress">Street Address / Hospital Department *</label>
                     <input id="coAddress" type="text" required placeholder="e.g. Plot 12, Adeola Odeku St., Victoria Island, Lagos">
                   </div>
-                  <div class="field full">
-                    <label for="coNotes">Prescription Notes / Instrument Voltage / Special Instructions</label>
-                    <textarea id="coNotes" rows="2" placeholder="Optional: OD/OS eyeglass Rx, hospital gate pass instruction, or preferred delivery time..."></textarea>
+                  <div class="field">
+                    <label for="coInstall">Biomedical Engineer Installation?</label>
+                    <select id="coInstall">
+                      <option value="0">Standard Insured Crating (Delivery Only)</option>
+                      <option value="75000">Lagos On-Site Installation &amp; Calibration (+₦75,000)</option>
+                      <option value="185000">Nationwide Out-of-State Engineer Setup (+₦185,000)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="coNotes">Rx / Delivery Note (Optional)</label>
+                    <input id="coNotes" type="text" placeholder="Eyeglass Rx, voltage, or gate instructions">
                   </div>
                 </div>
               </div>
 
-              <!-- Card 2: Nigeria + Global Payment Gateways -->
-              <div class="co-card">
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-                  <h2 style="margin:0;">2. Select Payment Gateway</h2>
-                  <span style="font-size:0.78rem; color:var(--emerald); font-weight:800;">🔒 SSL Verified · Managed Live in Admin CMS</span>
+              <!-- SECTION 2: Clean Full-Width Accordion Payment Gateway Selector -->
+              <div class="co-section-card">
+                <div class="co-section-head">
+                  <h2 class="co-section-title"><span class="co-section-num">2</span>Select Payment Gateway</h2>
+                  <span style="font-size:0.78rem; color:var(--emerald); font-weight:800;">🔒 Live Keys Managed via Admin CMS</span>
                 </div>
-                <p style="font-size:0.86rem; color:var(--muted); margin:0 0 16px;">Choose your preferred Nigerian instant payment gateway, international card/PayPal rail, or corporate hospital LPO workflow:</p>
 
-                <div class="gw-grid" id="gatewayGrid"></div>
+                <div class="gw-accordion" id="gatewayAccordion"></div>
 
-                <!-- Dynamic Gateway-Specific Checkout Panel -->
-                <div class="gw-detail-panel" id="gatewayDetailPanel"></div>
-
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
-                  <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.84rem; font-weight:700; color:var(--ink-2); cursor:pointer;">
+                <div style="padding:12px 14px; border-radius:14px; background:#f6f9fe; border:1px solid var(--line); margin-bottom:16px;">
+                  <label style="display:flex; align-items:center; gap:10px; font-size:0.84rem; font-weight:700; color:var(--ink-2); cursor:pointer;">
                     <input type="checkbox" id="coVatToggle">
-                    <span>Include Nigeria 7.5% VAT Breakdown on Official Tax Invoice / LPO</span>
+                    <span>Include Nigeria 7.5% VAT Breakdown on Official Tax Invoice / Hospital LPO</span>
                   </label>
                 </div>
 
@@ -133,49 +131,56 @@
                   🔒 Authorize &amp; Complete Order →
                 </button>
                 <div style="text-align:center; margin-top:10px; font-size:0.76rem; color:var(--muted); font-weight:700;">
-                  Guaranteed Authentic OEM Serials · Stock Immediately Reserved · Instant Official Receipt Generated
+                  Factory-Serialized OEM Authenticity · Stock Instantly Reserved · Printable Stamped Receipt
                 </div>
               </div>
             </form>
           </div>
 
-          <!-- RIGHT COLUMN: Sticky Order Summary, Editable Cart & Promo Codes -->
-          <aside class="co-sticky-summary">
-            <div class="co-card">
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px;">
-                <h2 style="margin:0; font-size:1.25rem;">Order Summary (<span id="coItemCount">0</span>)</h2>
-                <a href="shop.html" style="font-size:0.8rem; font-weight:800; color:var(--crimson);">+ Add More</a>
-              </div>
-
-              <div id="coCartList" style="display:grid; gap:10px; max-height:360px; overflow-y:auto; margin-bottom:14px;"></div>
+          <!-- RIGHT COLUMN: Executive Portable Order Summary -->
+          <aside class="co-summary-card">
+            <div class="co-summary-top">
+              <h2>Order Summary (<span id="coItemCount">0</span>)</h2>
+              <a href="shop.html">+ Add More</a>
+            </div>
+            <div class="free-ship-wrap" id="coFreeShipBar"></div>
+            <div class="co-summary-body">
+              <div id="coCartList" style="display:grid; gap:10px; max-height:330px; overflow-y:auto; margin-bottom:14px;"></div>
 
               <!-- Promo Code -->
               <div style="border-top:1px solid var(--line); padding-top:12px;">
-                <label style="font-size:0.75rem; font-weight:800; color:var(--navy); display:block;">Institutional / VIP Promo Code</label>
+                <label for="promoInput" style="font-size:0.75rem; font-weight:800; color:var(--navy); display:block;">Institutional / VIP Promo Code</label>
                 <div class="promo-row">
-                  <input id="promoInput" type="text" placeholder="Try HOSPITAL10 or KEELER5">
+                  <input id="promoInput" type="text" placeholder="HOSPITAL10 · KEELER5">
                   <button type="button" id="applyPromoBtn" class="btn btn-navy btn-sm">Apply</button>
                 </div>
                 <div id="promoMsg" style="font-size:0.76rem; font-weight:700; margin-bottom:8px;"></div>
               </div>
 
-              <!-- Financial Totals -->
-              <div style="border-top:1px solid var(--line); padding-top:14px; display:grid; gap:8px; font-size:0.88rem;">
+              <!-- Totals -->
+              <div style="border-top:1px solid var(--line); padding-top:14px; display:grid; gap:8px; font-size:0.87rem;">
                 <div class="summary-row" style="margin:0;"><span>Items Subtotal</span><strong id="coSub">₦0</strong></div>
-                <div class="summary-row" id="coDiscRow" style="margin:0; display:none; color:var(--emerald);"><span>Promo Discount (<span id="coDiscCode"></span>)</span><strong id="coDiscAmt">−₦0</strong></div>
-                <div class="summary-row" style="margin:0;"><span>Delivery / Logistics</span><strong id="coShip">₦0</strong></div>
-                <div class="summary-row" id="coInstRow" style="margin:0; display:none;"><span>Biomedical Engineer Setup</span><strong id="coInstAmt">₦0</strong></div>
+                <div class="summary-row" id="coDiscRow" style="margin:0; display:none; color:var(--emerald);"><span>Promo (<span id="coDiscCode"></span>)</span><strong id="coDiscAmt">−₦0</strong></div>
+                <div class="summary-row" style="margin:0;"><span>Delivery Logistics</span><strong id="coShip">₦0</strong></div>
+                <div class="summary-row" id="coInstRow" style="margin:0; display:none;"><span>Engineer Installation</span><strong id="coInstAmt">₦0</strong></div>
                 <div class="summary-row" id="coVatRow" style="margin:0; display:none;"><span>Nigeria VAT (7.5%)</span><strong id="coVatAmt">₦0</strong></div>
-                <div class="summary-row total" style="margin:6px 0 0; padding-top:10px; border-top:1.5px solid var(--line-strong);">
+                <div class="summary-row total" style="margin:6px 0 0; padding-top:12px; border-top:1.5px solid var(--line-strong);">
                   <span>Total Due</span>
                   <span id="coGrand">₦0</span>
                 </div>
-                <div id="coApproxAlt" style="text-align:right; font-size:0.75rem; color:var(--muted); font-weight:700;"></div>
+                <div id="coApproxAlt" style="text-align:right; font-size:0.74rem; color:var(--muted); font-weight:700;"></div>
               </div>
 
-              <div style="margin-top:16px; padding:12px 14px; border-radius:14px; background:#f4f8ff; border:1px solid #d9e5f9; font-size:0.78rem; color:var(--ink-2); line-height:1.5;">
-                <strong>Need Urgent Procurement Help?</strong><br>
-                Call <strong id="coHelpPhone">0803 346 6876</strong> or chat with our Victoria Island HQ LPO desk on WhatsApp anytime Mon–Sat.
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="UEC.saveCartAsQuote()">🔖 Save Quote</button>
+                <a href="orders.html" class="btn btn-outline btn-sm">📦 Track Orders</a>
+              </div>
+
+              <div class="co-trust-grid">
+                <div class="co-trust-chip">🔒 256-Bit SSL</div>
+                <div class="co-trust-chip">★ Keeler Genuine</div>
+                <div class="co-trust-chip">🚚 36-State Freight</div>
+                <div class="co-trust-chip">☎ <span id="coHelpPhone">0803 346 6876</span></div>
               </div>
             </div>
           </aside>
@@ -186,7 +191,7 @@
           <div class="invoice-paper" id="printableInvoice">
             <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-bottom:18px; border-bottom:2px solid #0b1f4d; margin-bottom:20px;">
               <div style="display:flex; align-items:center; gap:12px;">
-                <img id="invLogo" src="media/uec-logo.svg" alt="Unique Eye Centre Logo" style="width:66px; height:42px; object-fit:contain;">
+                <img id="invLogo" src="media/uec-logo.svg" alt="Unique Eye Centre Logo" style="width:64px; height:40px; object-fit:contain;">
                 <div>
                   <strong id="invCompName" style="font-family:var(--font-display); font-size:1.35rem; color:#000; display:block;">UNIQUE EYE CENTRE LIMITED</strong>
                   <span style="font-size:0.78rem; color:var(--muted); display:block;">Medical &amp; Optical Supplies Ltd. · Est. 1987 · Managing Director: <span id="invMd">Dr. Joe Owie, MD</span></span>
@@ -195,12 +200,12 @@
               </div>
               <div style="text-align:right;">
                 <span class="invoice-stamp" id="invStamp">VERIFIED ORDER RECEIPT</span>
-                <div style="font-family:var(--mono); font-size:0.95rem; font-weight:900; color:#000; margin-top:8px;" id="invRef">UEC-2026-XXXX</div>
+                <div style="font-family:var(--mono); font-size:0.98rem; font-weight:900; color:#000; margin-top:8px;" id="invRef">UEC-2026-XXXX</div>
                 <div style="font-size:0.76rem; color:var(--muted);" id="invDate"></div>
               </div>
             </div>
 
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:20px; font-size:0.86rem;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:20px; font-size:0.86rem;">
               <div style="background:#f6f8fc; padding:14px 16px; border-radius:14px;">
                 <div style="font-size:0.7rem; font-weight:900; color:var(--crimson); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Billed / Shipped To</div>
                 <div id="invBuyerBlock" style="line-height:1.55; color:#000;"></div>
@@ -225,25 +230,34 @@
             </div>
 
             <div style="padding:14px 16px; border-radius:14px; background:#eff6ff; border:1px solid #cce0ff; font-size:0.8rem; color:var(--navy); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-              <span>✓ Inventory stock reserved &amp; logged to Unique Eye Centre Admin Portal · Tel: <strong id="invPhone">0803 346 6876</strong></span>
+              <span>✓ Stock deducted &amp; logged to Unique Eye Centre Admin Portal · Tel: <strong id="invPhone">0803 346 6876</strong></span>
               <strong style="color:var(--emerald);">Authentic OEM Warranty Guaranteed</strong>
             </div>
           </div>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:22px;" class="no-print">
-            <button type="button" onclick="window.print()" class="btn btn-navy btn-lg">🖨 Print / Save Official PDF</button>
-            <a id="invWaDispatch" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-flash btn-lg">💬 Send Copy to WhatsApp Dispatch</a>
-            <a id="invEmailCopy" href="#" class="btn btn-outline btn-lg">✉ Email Copy to Sales</a>
-            <a href="shop.html" class="btn btn-outline btn-lg">← Continue Shopping</a>
+            <a id="invTrackLiveBtn" href="orders.html" class="btn btn-navy btn-lg">📦 Track Shipment Live →</a>
+            <button type="button" onclick="window.print()" class="btn btn-outline btn-lg">🖨 Print / Save PDF</button>
+            <a id="invWaDispatch" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-flash btn-lg">💬 Send Copy on WhatsApp</a>
+            <a id="invEmailCopy" href="#" class="btn btn-outline btn-lg">✉ Email Sales Copy</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- SECURE GATEWAY AUTHORIZATION OVERLAY -->
+  <div class="co-auth-modal" id="coAuthModal" role="dialog" aria-modal="true" aria-label="Authorizing Payment">
+    <div class="co-auth-box">
+      <div class="co-spinner"></div>
+      <h3 id="coAuthTitle" style="font-size:1.35rem; margin:0 0 8px;">Authorizing Payment Gateway…</h3>
+      <p id="coAuthDesc" style="margin:0; font-size:0.88rem; color:var(--muted);">Securing inventory, verifying order totals, and generating your stamped Unique Eye Centre receipt.</p>
+    </div>
+  </div>
+
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=3.0"></script>
+  <script src="core.js?v=4.0"></script>
   <script>
     const coState = {
       selectedGw: 'paystack',
@@ -254,129 +268,91 @@
     function getGatewaysList() {
       const p = UEC.loadData().payments;
       const list = [];
-      if (p.paystack?.enabled) list.push({ id: 'paystack', title: 'Paystack Nigeria', tag: 'NG Flagship', tagCls: 'ng', desc: 'Verve, Visa, Mastercard, Instant Bank Transfer, USSD (*737#/*901#) & Apple Pay.', cfg: p.paystack });
-      if (p.flutterwave?.enabled) list.push({ id: 'flutterwave', title: 'Flutterwave Africa', tag: 'NG & Pan-Africa', tagCls: 'ng', desc: 'NGN, USD, GBP, EUR Cards, Mobile Money, Bank Account & Barter.', cfg: p.flutterwave });
-      if (p.opayTransfer?.enabled) list.push({ id: 'opayTransfer', title: 'OPay / NIBSS Bank Transfer', tag: 'Instant Transfer', tagCls: 'ng', desc: 'Direct corporate bank / OPay instant transfer with zero card limits.', cfg: p.opayTransfer });
-      if (p.paypal?.enabled) list.push({ id: 'paypal', title: 'PayPal Global Express', tag: 'Global USD/GBP', tagCls: 'global', desc: 'Fast international checkout for diaspora sponsors & global clinics.', cfg: p.paypal });
-      if (p.stripe?.enabled) list.push({ id: 'stripe', title: 'Stripe Global Cards', tag: 'Global 3DS', tagCls: 'global', desc: 'International Visa, Mastercard, Amex, Apple Pay & Google Pay.', cfg: p.stripe });
-      if (p.proformaLpo?.enabled) list.push({ id: 'proformaLpo', title: 'Hospital Pro-Forma / LPO', tag: 'Institutional', tagCls: 'lpo', desc: 'Generate official stamped invoice with TIN/VAT for hospital procurement.', cfg: p.proformaLpo });
-      if (p.showroomPickup?.enabled) list.push({ id: 'showroomPickup', title: 'Pay on Showroom Pickup', tag: 'Victoria Island', tagCls: 'lpo', desc: 'Pay via POS Card or Cash on collection at Suite 101, Edo House, VI.', cfg: p.showroomPickup });
+      if (p.paystack?.enabled) list.push({ id: 'paystack', icon: '₦', title: 'Paystack Nigeria', tag: 'NG Flagship', cls: 'ng', desc: 'Verve, Visa, Mastercard, Instant Bank Transfer, USSD & Apple Pay.', cfg: p.paystack });
+      if (p.flutterwave?.enabled) list.push({ id: 'flutterwave', icon: '⚡', title: 'Flutterwave Africa', tag: 'Multi-Currency', cls: 'ng', desc: 'NGN, USD, GBP & EUR Cards, Mobile Money & Instant Bank Account.', cfg: p.flutterwave });
+      if (p.opayTransfer?.enabled) list.push({ id: 'opayTransfer', icon: '🏦', title: 'OPay / NIBSS Corporate Bank Transfer', tag: 'Zero Card Limit', cls: 'ng', desc: 'Direct instant bank / OPay transfer ideal for high-value capital equipment.', cfg: p.opayTransfer });
+      if (p.paypal?.enabled) list.push({ id: 'paypal', icon: 'PP', title: 'PayPal Global Express', tag: 'USD · GBP · EUR', cls: 'global', desc: 'Fast international checkout for diaspora sponsors & overseas clinics.', cfg: p.paypal });
+      if (p.stripe?.enabled) list.push({ id: 'stripe', icon: '💳', title: 'Stripe International Cards', tag: 'Global 3DS', cls: 'global', desc: 'Visa, Mastercard, Amex, Apple Pay & Google Pay with 3D-Secure.', cfg: p.stripe });
+      if (p.proformaLpo?.enabled) list.push({ id: 'proformaLpo', icon: '📄', title: 'Hospital Pro-Forma Invoice & LPO', tag: 'Institutional', cls: 'lpo', desc: 'Official stamped tax invoice with Hospital TIN & optional 7.5% VAT.', cfg: p.proformaLpo });
+      if (p.showroomPickup?.enabled) list.push({ id: 'showroomPickup', icon: '🏛', title: 'Pay on Pickup — Victoria Island HQ', tag: 'POS / Cash', cls: 'lpo', desc: 'Reserve items 48 hrs and pay on inspection at Suite 101, Edo House.', cfg: p.showroomPickup });
       return list;
     }
 
-    function renderGateways() {
-      const list = getGatewaysList();
-      if (!list.some((g) => g.id === coState.selectedGw) && list.length) {
-        coState.selectedGw = list[0].id;
-      }
-      document.getElementById('gatewayGrid').innerHTML = list.map((g) => `
-        <button type="button" class="gw-card ${coState.selectedGw === g.id ? 'active' : ''}" data-gw="${g.id}">
-          <div class="gw-card-top">
-            <strong>${g.title}</strong>
-            <span class="gw-tag ${g.tagCls}">${g.tag}</span>
-          </div>
-          <p>${g.desc}</p>
-        </button>
-      `).join('');
-
-      document.querySelectorAll('[data-gw]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          coState.selectedGw = btn.dataset.gw;
-          renderGateways();
-          renderGatewayDetails();
-          if (coState.selectedGw === 'proformaLpo') {
-            document.getElementById('coVatToggle').checked = true;
-            recalcTotals();
-          }
-        });
-      });
-      renderGatewayDetails();
-    }
-
-    function renderGatewayDetails() {
+    function getGatewayBodyHtml(id) {
       const p = UEC.loadData().payments;
-      const box = document.getElementById('gatewayDetailPanel');
-      const btn = document.getElementById('placeOrderBtn');
-
-      if (coState.selectedGw === 'paystack') {
-        btn.textContent = '🔒 Pay Securely via Paystack →';
-        box.innerHTML = `
+      if (id === 'paystack') {
+        return `
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <strong style="color:#000;">Paystack Checkout Channel (${p.paystack.currencies})</strong>
-            <code style="font-size:0.72rem; background:#fff; padding:3px 8px; border-radius:8px; color:var(--emerald);">Key: ${p.paystack.publicKey.slice(0, 22)}…</code>
+            <strong style="font-size:0.84rem; color:#000;">Paystack Checkout Channel (${p.paystack.currencies})</strong>
+            <code style="font-size:0.71rem; background:#ffffff; padding:3px 8px; border-radius:8px; color:var(--emerald); border:1px solid var(--line);">Key: ${p.paystack.publicKey.slice(0, 22)}…</code>
           </div>
           <div class="form-grid">
             <div class="field">
               <label for="psChannel">Preferred Paystack Rail</label>
               <select id="psChannel">
                 <option value="Card (Verve / Visa / Mastercard)">Nigerian / Intl Card (Verve, Visa, Mastercard)</option>
-                <option value="Pay with Bank Transfer (NIBSS Instant)">Pay with Bank Transfer (Auto-Matched Virtual Acct)</option>
+                <option value="Pay with Bank Transfer (NIBSS Instant)">Instant Bank Transfer (Auto-Verified Virtual Acct)</option>
                 <option value="USSD (*737# GTB / *901# Access / *919# UBA / *966# Zenith)">USSD Banking (*737#, *901#, *919#, *966#)</option>
                 <option value="Apple Pay / Visa QR">Apple Pay / Visa QR</option>
               </select>
             </div>
             <div class="field">
-              <label for="psPhone">Cardholder / Bank Alert Phone</label>
-              <input id="psPhone" type="tel" placeholder="Optional — for OTP/SMS receipt">
+              <label for="psPhone">Bank Alert / SMS Phone (Optional)</label>
+              <input id="psPhone" type="tel" placeholder="e.g. 0803 000 0000">
             </div>
           </div>`;
-      } else if (coState.selectedGw === 'flutterwave') {
-        btn.textContent = '🔒 Pay Securely via Flutterwave →';
-        box.innerHTML = `
+      }
+      if (id === 'flutterwave') {
+        return `
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <strong style="color:#000;">Flutterwave Multi-Currency Gateway (${p.flutterwave.currencies})</strong>
-            <code style="font-size:0.72rem; background:#fff; padding:3px 8px; border-radius:8px; color:var(--navy);">Key: ${p.flutterwave.publicKey.slice(0, 22)}…</code>
+            <strong style="font-size:0.84rem; color:#000;">Flutterwave Gateway (${p.flutterwave.currencies})</strong>
+            <code style="font-size:0.71rem; background:#ffffff; padding:3px 8px; border-radius:8px; color:var(--navy); border:1px solid var(--line);">Key: ${p.flutterwave.publicKey.slice(0, 22)}…</code>
           </div>
-          <div class="form-grid">
-            <div class="field full">
-              <label for="fwChannel">Flutterwave Payment Rail</label>
-              <select id="fwChannel">
-                <option value="NGN / USD / GBP Card (3D-Secure)">NGN / USD / GBP Card (3D-Secure)</option>
-                <option value="Instant Bank Account / Transfer">Instant Bank Account / NIBSS Transfer</option>
-                <option value="OPay / Barter / Mobile Money">OPay / Barter / Mobile Money</option>
-              </select>
-            </div>
+          <div class="field">
+            <label for="fwChannel">Flutterwave Payment Rail</label>
+            <select id="fwChannel">
+              <option value="NGN / USD / GBP Card (3D-Secure)">NGN / USD / GBP Card (3D-Secure)</option>
+              <option value="Instant Bank Account / Transfer">Instant Bank Account / NIBSS Transfer</option>
+              <option value="OPay / Barter / Mobile Money">OPay / Barter / Mobile Money</option>
+            </select>
           </div>`;
-      } else if (coState.selectedGw === 'opayTransfer') {
-        btn.textContent = '✓ Submit Bank Transfer & Reserve Order →';
-        box.innerHTML = `
-          <strong style="color:#000; display:block; margin-bottom:8px;">Corporate Bank / OPay Instant Transfer Instructions</strong>
-          <div style="background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:12px; font-size:0.84rem; display:grid; gap:4px;">
+      }
+      if (id === 'opayTransfer') {
+        return `
+          <div style="background:#ffffff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:12px; font-size:0.83rem; display:grid; gap:5px;">
             <div><strong>Bank:</strong> ${p.opayTransfer.bankName}</div>
             <div><strong>Account Name:</strong> ${p.opayTransfer.accountName}</div>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <strong>Account Number:</strong> <code style="font-size:0.92rem; font-weight:900; color:var(--navy);">${p.opayTransfer.accountNumber}</code>
-              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 10px; font-size:0.72rem;" onclick="navigator.clipboard?.writeText('${p.opayTransfer.accountNumber}'); UEC.showToast('✓ Account details copied!')">Copy</button>
+              <strong>Account Number:</strong> <code style="font-size:0.9rem; font-weight:900; color:var(--navy);">${p.opayTransfer.accountNumber}</code>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 10px; font-size:0.72rem;" onclick="navigator.clipboard?.writeText('${p.opayTransfer.accountNumber}'); UEC.showToast('✓ Account number copied!')">Copy</button>
             </div>
-            <div style="color:var(--muted); font-size:0.78rem;">${p.opayTransfer.usdSwift}</div>
+            <div style="color:var(--muted); font-size:0.76rem;">${p.opayTransfer.usdSwift}</div>
           </div>
           <div class="form-grid">
             <div class="field">
-              <label for="trRef">Transfer Reference / Session ID (If Paid)</label>
-              <input id="trRef" type="text" placeholder="e.g. OPAY-2938471 or Pending Transfer">
+              <label for="trRef">Transfer Reference / Session ID</label>
+              <input id="trRef" type="text" placeholder="e.g. OPAY-849201 or Pending Transfer">
             </div>
             <div class="field">
-              <label for="trSender">Sender / Depositor Name</label>
-              <input id="trSender" type="text" placeholder="Account name sending funds">
+              <label for="trSender">Depositor / Account Name</label>
+              <input id="trSender" type="text" placeholder="Name on sending bank account">
             </div>
           </div>`;
-      } else if (coState.selectedGw === 'paypal') {
-        btn.textContent = '🌐 Continue to PayPal Global Express →';
-        box.innerHTML = `
-          <strong style="color:#000; display:block; margin-bottom:6px;">PayPal Global Express (USD · GBP · EUR)</strong>
-          <p style="margin:0 0 10px; font-size:0.82rem; color:var(--muted);">Merchant PayPal Account: <strong>${p.paypal.merchantEmail}</strong> · Supports PayPal Balance, Visa, Mastercard, and international hospital remittances.</p>
+      }
+      if (id === 'paypal') {
+        return `
+          <p style="margin:0 0 10px; font-size:0.82rem; color:var(--muted);">Merchant Account: <strong style="color:#000;">${p.paypal.merchantEmail}</strong> · Supports PayPal Balance, Visa, Mastercard &amp; international hospital remittances.</p>
           <div class="field">
             <label for="ppEmail">Your PayPal Account Email</label>
             <input id="ppEmail" type="email" placeholder="buyer@paypal-email.com">
           </div>`;
-      } else if (coState.selectedGw === 'stripe') {
-        btn.textContent = '🔒 Pay via Stripe Global Cards →';
-        box.innerHTML = `
-          <strong style="color:#000; display:block; margin-bottom:8px;">Stripe 3D-Secure International Card Checkout</strong>
+      }
+      if (id === 'stripe') {
+        return `
           <div class="form-grid">
             <div class="field full">
-              <label for="stCard">Card Number (Preview Tokenized — Not Stored)</label>
-              <input id="stCard" type="text" maxlength="19" placeholder="4242 •••• •••• 4242 (Demo / Live Stripe Ready)">
+              <label for="stCard">Card Number (Tokenized Preview — Never Stored)</label>
+              <input id="stCard" type="text" maxlength="19" placeholder="4242 •••• •••• 4242">
             </div>
             <div class="field">
               <label for="stExp">Expiry (MM/YY)</label>
@@ -387,33 +363,79 @@
               <input id="stCvc" type="text" maxlength="4" placeholder="424">
             </div>
           </div>`;
-      } else if (coState.selectedGw === 'proformaLpo') {
-        btn.textContent = '📄 Generate Stamped Hospital Pro-Forma / LPO →';
-        box.innerHTML = `
-          <strong style="color:#000; display:block; margin-bottom:8px;">Institutional Hospital Pro-Forma Invoice &amp; LPO Details</strong>
+      }
+      if (id === 'proformaLpo') {
+        return `
           <div class="form-grid">
             <div class="field">
-              <label for="lpoNum">LPO / Tender / Requisition Number</label>
-              <input id="lpoNum" type="text" placeholder="e.g. LPO/FMC/2026/084 or Request Pro-Forma First">
+              <label for="lpoNum">LPO / Hospital Tender Reference</label>
+              <input id="lpoNum" type="text" placeholder="e.g. LPO/FMC/2026/084 or Request Pro-Forma">
             </div>
             <div class="field">
               <label for="lpoTin">Hospital / Corporate TIN (Optional)</label>
               <input id="lpoTin" type="text" placeholder="e.g. 10293847-0001">
             </div>
           </div>`;
-      } else {
-        btn.textContent = '✓ Reserve Stock for Victoria Island HQ Pickup →';
-        box.innerHTML = `
-          <strong style="color:#000; display:block; margin-bottom:6px;">Showroom Collection — Suite 101, Edo House, Victoria Island</strong>
-          <p style="margin:0; font-size:0.83rem; color:var(--muted);">We will reserve your items for 48 hours. Inspect equipment live in our showroom and pay via POS Credit/Debit Card, Instant Bank Transfer, or Cash. Mon–Fri 8:30 AM–5:30 PM, Sat 9:30 AM–3:30 PM.</p>`;
       }
+      return `<p style="margin:0; font-size:0.83rem; color:var(--muted);">Reserve your equipment or optical order for 48 hours at <strong>Suite 101, Edo House, Victoria Island</strong>. Inspect live in our showroom and pay via POS Credit/Debit Card, Transfer, or Cash.</p>`;
+    }
+
+    function updatePayBtnLabel() {
+      const btn = document.getElementById('placeOrderBtn');
+      const map = {
+        paystack: '🔒 Pay Securely via Paystack →',
+        flutterwave: '⚡ Pay Securely via Flutterwave →',
+        opayTransfer: '🏦 Confirm Transfer & Reserve Order →',
+        paypal: '🌐 Continue to PayPal Global Express →',
+        stripe: '💳 Authorize Stripe International Card →',
+        proformaLpo: '📄 Generate Stamped Hospital Pro-Forma / LPO →',
+        showroomPickup: '🏛 Reserve Stock for Victoria Island HQ Pickup →'
+      };
+      btn.textContent = map[coState.selectedGw] || '🔒 Authorize & Complete Order →';
+    }
+
+    function renderGatewayAccordion() {
+      const list = getGatewaysList();
+      if (!list.some((g) => g.id === coState.selectedGw) && list.length) {
+        coState.selectedGw = list[0].id;
+      }
+      document.getElementById('gatewayAccordion').innerHTML = list.map((g) => {
+        const active = coState.selectedGw === g.id;
+        return `
+          <div class="gw-row ${active ? 'active' : ''}" data-gw-row="${g.id}">
+            <button type="button" class="gw-row-btn" data-select-gw="${g.id}" aria-expanded="${active}">
+              <div class="gw-row-left">
+                <span class="gw-radio" aria-hidden="true"></span>
+                <span class="gw-icon-badge ${g.cls}">${g.icon}</span>
+                <div class="gw-row-title">
+                  <strong>${g.title}</strong>
+                  <span>${g.desc}</span>
+                </div>
+              </div>
+              <span class="gw-row-tag ${g.cls}">${g.tag}</span>
+            </button>
+            <div class="gw-row-body">${active ? getGatewayBodyHtml(g.id) : ''}</div>
+          </div>`;
+      }).join('');
+
+      document.querySelectorAll('[data-select-gw]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          coState.selectedGw = btn.dataset.selectGw;
+          if (coState.selectedGw === 'proformaLpo') {
+            document.getElementById('coVatToggle').checked = true;
+            recalcTotals();
+          }
+          renderGatewayAccordion();
+          updatePayBtnLabel();
+        });
+      });
+      updatePayBtnLabel();
     }
 
     function calcFinancials() {
       const det = UEC.getCartDetails();
       const stateSel = document.getElementById('coState');
       const rawShip = Number(stateSel.options[stateSel.selectedIndex]?.dataset.fee || 0);
-      // Free Lagos delivery for orders >= 1.5M NGN
       const shipNgn = (det.subNgn >= 1500000 && (stateSel.value === 'lagos-island' || stateSel.value === 'lagos-mainland')) ? 0 : (det.items.length ? rawShip : 0);
       const instNgn = det.items.length ? Number(document.getElementById('coInstall').value || 0) : 0;
       const discNgn = Math.round(det.subNgn * (coState.promoPct / 100));
@@ -428,23 +450,34 @@
       document.getElementById('coItemCount').textContent = String(f.det.count);
       document.getElementById('emptyCartCard').style.display = f.det.items.length ? 'none' : 'block';
 
+      // Free Lagos Shipping progress bar
+      const thresh = 1500000;
+      const pct = Math.min(100, Math.round((f.det.subNgn / thresh) * 100));
+      const rem = Math.max(0, thresh - f.det.subNgn);
+      document.getElementById('coFreeShipBar').innerHTML = f.det.subNgn >= thresh
+        ? `<div class="free-ship-msg ok">✓ <strong>FREE Insured Lagos Delivery Unlocked!</strong></div><div class="free-ship-track"><i style="width:100%"></i></div>`
+        : `<div class="free-ship-msg">Add <strong>${UEC.formatMoney(rem)}</strong> for <strong>FREE Lagos Courier Dispatch</strong></div><div class="free-ship-track"><i style="width:${pct}%"></i></div>`;
+
       const listEl = document.getElementById('coCartList');
       if (!f.det.items.length) {
-        listEl.innerHTML = `<div style="padding:18px; text-align:center; color:var(--muted); font-size:0.85rem; background:#f8fafd; border-radius:14px;">No items in cart yet.</div>`;
+        listEl.innerHTML = `<div style="padding:18px; text-align:center; color:var(--muted); font-size:0.84rem; background:#f8fafd; border-radius:14px;">No items in checkout bag yet.</div>`;
       } else {
         listEl.innerHTML = f.det.items.map((item) => `
-          <div style="display:grid; grid-template-columns:56px 1fr; gap:10px; align-items:center; padding:10px; border-radius:14px; background:#f7f9fd; border:1px solid var(--line);">
-            <img src="${item.img}" alt="${item.name}" style="width:56px; height:56px; border-radius:10px; object-fit:cover;">
+          <div class="co-line-item">
+            <img src="${item.img}" alt="${item.name}">
             <div style="min-width:0;">
-              <div style="font-weight:800; font-size:0.82rem; color:#000; line-height:1.25;">${item.name}</div>
-              <div style="font-size:0.72rem; color:var(--muted); margin:2px 0 6px;">${item.sku} · ${UEC.formatMoney(item.priceNgn, item.priceUsd)}</div>
+              <div style="display:flex; justify-content:space-between; gap:6px; align-items:flex-start;">
+                <div style="font-weight:800; font-size:0.82rem; color:#000; line-height:1.25;">${item.name}</div>
+                <button type="button" class="cart-rm-x" onclick="UEC.updateCartQty('${item.id}', -${item.qty})" aria-label="Remove">✕</button>
+              </div>
+              <div style="font-size:0.71rem; color:var(--muted); margin:2px 0 6px;">${item.sku} · ${UEC.formatMoney(item.priceNgn, item.priceUsd)}</div>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                <div class="qty-stepper" style="height:26px;">
-                  <button type="button" onclick="UEC.updateCartQty('${item.id}', -1)" style="width:24px; height:24px;">−</button>
-                  <span style="min-width:20px; font-size:0.78rem;">${item.qty}</span>
-                  <button type="button" onclick="UEC.updateCartQty('${item.id}', 1)" style="width:24px; height:24px;">+</button>
+                <div class="qty-stepper">
+                  <button type="button" onclick="UEC.updateCartQty('${item.id}', -1)">−</button>
+                  <span>${item.qty}</span>
+                  <button type="button" onclick="UEC.updateCartQty('${item.id}', 1)">+</button>
                 </div>
-                <strong style="font-size:0.84rem; color:#000;">${UEC.formatMoney(item.priceNgn * item.qty, item.priceUsd * item.qty)}</strong>
+                <strong style="font-size:0.85rem; color:#000;">${UEC.formatMoney(item.priceNgn * item.qty, item.priceUsd * item.qty)}</strong>
               </div>
             </div>
           </div>
@@ -492,6 +525,7 @@
       document.getElementById('invStamp').textContent = order.gatewayId === 'proformaLpo' ? 'STAMPED PRO-FORMA / LPO' : 'ORDER CONFIRMED · VERIFIED';
       document.getElementById('invRef').textContent = order.ref;
       document.getElementById('invDate').textContent = order.createdAt;
+      document.getElementById('invTrackLiveBtn').href = `orders.html?track=${encodeURIComponent(order.ref)}`;
 
       document.getElementById('invBuyerBlock').innerHTML = `
         <strong>${order.customer}</strong>${order.org ? `<br>${order.org}` : ''}<br>
@@ -541,7 +575,7 @@
         document.getElementById('coVatToggle').checked = true;
       }
 
-      renderGateways();
+      renderGatewayAccordion();
       recalcTotals();
 
       ['coState', 'coInstall', 'coVatToggle'].forEach((id) => {
@@ -558,7 +592,7 @@
           coState.promoCode = code;
           coState.promoPct = Number(promos[code]);
           msgEl.style.color = 'var(--emerald)';
-          msgEl.textContent = `✓ Promo "${code}" applied — ${coState.promoPct}% off items!`;
+          msgEl.textContent = `✓ Promo "${code}" applied — ${coState.promoPct}% off!`;
           UEC.showToast(`✓ ${coState.promoPct}% promo discount applied!`);
         } else {
           coState.promoCode = '';
@@ -573,7 +607,7 @@
         e.preventDefault();
         const fin = calcFinancials();
         if (!fin.det.items.length) {
-          UEC.showToast('Please add at least one product or service to your cart first.');
+          UEC.showToast('Please add at least one product or service first.');
           return;
         }
         const gws = getGatewaysList();
@@ -619,20 +653,27 @@
           items: fin.det.items.map((it) => ({ id: it.id, sku: it.sku, name: it.name, qty: it.qty, priceNgn: it.priceNgn }))
         };
 
-        // Save order & deduct live inventory stock automatically!
-        const data = UEC.loadData();
-        data.orders.unshift(order);
-        order.items.forEach((line) => {
-          const prod = data.products.find((p) => p.id === line.id);
-          if (prod && prod.stock < 900) {
-            prod.stock = Math.max(0, Number(prod.stock) - Number(line.qty));
-          }
-        });
-        UEC.saveData(data);
-        UEC.logAudit(order.customer, `Placed order ${order.ref} (${order.gateway}) — ₦${Math.round(order.totalNgn).toLocaleString('en-NG')}`);
-        UEC.clearCart();
-        UEC.showToast(`✓ Order ${ref} verified & stock reserved!`);
-        showOrderSuccess(order, fin);
+        // Brief realistic encrypted gateway handshake modal
+        const modal = document.getElementById('coAuthModal');
+        document.getElementById('coAuthTitle').textContent = `Connecting to ${order.gateway}…`;
+        modal.classList.add('open');
+
+        setTimeout(() => {
+          const data = UEC.loadData();
+          data.orders.unshift(order);
+          order.items.forEach((line) => {
+            const prod = data.products.find((p) => p.id === line.id);
+            if (prod && prod.stock < 900) {
+              prod.stock = Math.max(0, Number(prod.stock) - Number(line.qty));
+            }
+          });
+          UEC.saveData(data);
+          UEC.logAudit(order.customer, `Placed order ${order.ref} (${order.gateway}) — ₦${Math.round(order.totalNgn).toLocaleString('en-NG')}`);
+          UEC.clearCart();
+          modal.classList.remove('open');
+          UEC.showToast(`✓ Order ${ref} verified & stock reserved!`);
+          showOrderSuccess(order, fin);
+        }, 650);
       });
 
       UEC.mountShell('checkout', { darkHeroTop: true, hideFab: true });

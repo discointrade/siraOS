@@ -569,6 +569,206 @@
         img: 'media/catalog-equipment-2.jpg',
         desc: 'Certified biomedical inspection, optical alignment calibration, bulb/LED diagnostics, and turnkey exam-lane planning for eye hospitals and optometry practices.',
         specs: ['Diagnostic audit for up to 5 ophthalmic instruments per visit', 'Slit lamp optical alignment, tonometer accuracy & power-supply test', 'Detailed spare-parts quotation or turnkey new-clinic procurement blueprint', 'Available across Lagos, Abuja FCT & nationwide by schedule']
+      },
+      {
+        id: 'keeler-vantage-plus-bio',
+        sku: 'UEC-KLR-BIO02',
+        name: 'Keeler Vantage Plus LED Wireless Binocular Indirect Ophthalmoscope',
+        brand: 'Keeler',
+        cat: 'diagnostics',
+        catLabel: 'Diagnostic Instruments',
+        badge: '★ Keeler Surgical',
+        badgeClass: 'crimson',
+        priceNgn: 5650000,
+        priceUsd: 3670,
+        stock: 5,
+        lowStockAt: 2,
+        active: true,
+        featured: true,
+        unit: 'Wireless BIO + Charging Dock',
+        img: 'media/equip-diagnostics.jpg',
+        desc: 'Cord-free British flagship indirect ophthalmoscope with Intelligent Optical System (IOS) that automatically adapts illumination and stereo optics for dilated and small-pupil retinal exams.',
+        specs: ['Cable-free slim lithium polymer headband battery (2+ hrs continuous)', 'True bright-white LED illumination with cool operating head', 'Integrated Cobalt Blue, Red-Free & Yellow filters + IR/UV protection', 'Supplied with Keeler desktop/wall charging cradle & teaching mirror option']
+      },
+      {
+        id: 'keeler-pulsair-intellipuff',
+        sku: 'UEC-KLR-PLS03',
+        name: 'Keeler Pulsair Desktop / intelliPuff Non-Contact Tonometer',
+        brand: 'Keeler',
+        cat: 'diagnostics',
+        catLabel: 'Diagnostic Instruments',
+        badge: 'Zero-Contact IOP',
+        badgeClass: 'emerald',
+        priceNgn: 7850000,
+        priceUsd: 5100,
+        stock: 4,
+        lowStockAt: 2,
+        active: true,
+        featured: false,
+        unit: 'Complete Desktop Unit',
+        img: 'media/hero-showroom.jpg',
+        desc: 'Whisper-quiet British non-contact air-puff tonometer featuring Keeler intelliPuff gentle calibration for rapid, zero-consumable glaucoma IOP screening in high-volume hospitals.',
+        specs: ['Ultra-gentle microprocessor-controlled air puff adapts to patient IOP', 'Zero disposable probe cost — ideal for busy public & private eye hospitals', 'Clear optical alignment heads-up display with instant thermal printout', 'Backed by Keeler UK serial verification & Unique Eye Centre calibration']
+      },
+      {
+        id: 'keeler-led-bulb-spares-kit',
+        sku: 'UEC-KLR-SP04',
+        name: 'Keeler Genuine LED Upgrade Module & Replacement Halogen Bulbs Kit',
+        brand: 'Keeler',
+        cat: 'consumables',
+        catLabel: 'Lenses & Consumables',
+        badge: 'Genuine OEM Spares',
+        badgeClass: 'crimson',
+        priceNgn: 215000,
+        priceUsd: 140,
+        stock: 34,
+        lowStockAt: 8,
+        active: true,
+        featured: false,
+        unit: 'OEM Maintenance Kit',
+        img: 'media/equip-diagnostics.jpg',
+        desc: 'Factory-authentic Keeler replacement bulbs, long-life LED upgrade module, and rechargeable lithium handle cell engineered to keep your Keeler ophthalmoscopes and slit lamps shining at full CRI.',
+        specs: ['Compatible with Keeler Specialist, Professional, Pocket & Streak Retinoscopes', 'Factory-aligned filament / LED optics prevent shadow artifacts', 'Eliminates damage caused by third-party counterfeit bulbs', 'Same-day Victoria Island pickup or 24–48 hr nationwide courier']
+      },
+      {
+        id: 'canon-oct-hs100-retinal',
+        sku: 'UEC-CNN-OCT100',
+        name: 'Canon Spectral-Domain Retinal & Anterior Segment OCT Scanner',
+        brand: 'Canon',
+        cat: 'imaging',
+        catLabel: 'Imaging & Refraction',
+        badge: 'Tertiary Hospital Flagship',
+        badgeClass: 'gold',
+        priceNgn: 38500000,
+        priceUsd: 25000,
+        stock: 2,
+        lowStockAt: 1,
+        active: true,
+        featured: false,
+        unit: 'Full OCT Console + PC Suite',
+        img: 'media/equip-imaging.jpg',
+        desc: 'Ultra-high-speed 70,000 A-scans/sec retinal and glaucoma OCT featuring automated eye tracking, RNFL / Ganglion Cell progression analysis, and seamless hospital PACS/DICOM export.',
+        specs: ['3 µm optical axial resolution for crisp macular & optic disc layers', 'Fully automated alignment, focus, polarization & Z-offset capture', 'Glaucoma RNFL normative database + diabetic macular edema tracking', 'Includes nationwide biomedical engineer installation & doctor training']
+      },
+      {
+        id: 'grafton-visual-field-perimeter',
+        sku: 'UEC-GRF-VFA07',
+        name: 'Automated Static & Kinetic Visual Field Analyzer (Glaucoma Perimeter)',
+        brand: 'Grafton Optical',
+        cat: 'imaging',
+        catLabel: 'Imaging & Refraction',
+        badge: 'Glaucoma Standard',
+        badgeClass: 'crimson',
+        priceNgn: 9400000,
+        priceUsd: 6100,
+        stock: 4,
+        lowStockAt: 2,
+        active: true,
+        featured: false,
+        unit: 'Perimeter + Motorized Table',
+        img: 'media/equip-imaging.jpg',
+        desc: 'Fast threshold automated visual field perimeter delivering reliable 24-2, 30-2, and 10-2 glaucoma progression maps with live gaze monitoring and patient-friendly darkroom bowl.',
+        specs: ['Standard 24-2, 30-2, 10-2, Macular & Driving Field screening strategies', 'Real-time infrared pupil gaze tracking & automated fixation loss alerts', 'Intuitive touchscreen console with PDF/print clinical progression reports', 'Supplied with motorized instrument table & 12-month warranty']
+      },
+      {
+        id: 'volk-20d-bio-gonio-kit',
+        sku: 'UEC-VLK-20GN',
+        name: 'Volk 20D BIO Retinal Lens + G-4 Four-Mirror Gonio Diagnostic Kit',
+        brand: 'Volk',
+        cat: 'consumables',
+        catLabel: 'Lenses & Consumables',
+        badge: 'Retina & Glaucoma',
+        badgeClass: 'gold',
+        priceNgn: 790000,
+        priceUsd: 515,
+        stock: 15,
+        lowStockAt: 4,
+        active: true,
+        featured: false,
+        unit: '2-Lens Protective Case',
+        img: 'media/equip-diagnostics.jpg',
+        desc: 'Essential ophthalmologist surgical & clinic combo pairing the classic Volk 20D indirect retinal lens with a no-flange 4-mirror gonioscopy lens for rapid 360° anterior chamber angle grading.',
+        specs: ['Volk 20D (3.13× mag, 46°/60° FOV) — worldwide BIO gold standard', '4-Mirror Gonio allows dynamic indentation gonioscopy without viscous gel', 'Laser-grade anti-reflective coated US high-index optical glass', 'Serialized authentic Volk presentation case']
+      },
+      {
+        id: 'sun-kingdom-patternless-edger',
+        sku: 'UEC-SNK-EDG5',
+        name: 'Patternless Automated Optical Lab Lens Edger & Tracer Suite',
+        brand: 'Sun Kingdom',
+        cat: 'imaging',
+        catLabel: 'Imaging & Refraction',
+        badge: 'Optical Lab Profit Center',
+        badgeClass: 'emerald',
+        priceNgn: 6950000,
+        priceUsd: 4510,
+        stock: 3,
+        lowStockAt: 1,
+        active: true,
+        featured: false,
+        unit: 'Edger + 3D Tracer + Blocker',
+        img: 'media/equip-imaging.jpg',
+        desc: 'Complete in-house optical glazing lab enabling eye clinics to cut CR-39, polycarbonate, hi-index, and glass prescription lenses in minutes for same-day patient frame delivery.',
+        specs: ['High-precision 3D optical frame tracer + automated bevel & rimless grooving', 'Supports CR-39, Polycarbonate, Trivex & 1.67/1.74 High-Index lenses', 'Boosts optical dispensary margins & delivers same-day patient glasses', 'Includes installation, optical technician training & consumables starter']
+      },
+      {
+        id: 'photochromic-executive-eyewear',
+        sku: 'UEC-OPT-PHT12',
+        name: 'Smart Photochromic Transition + Blue-Light Anti-Glare Eyewear Pack',
+        brand: 'Unique Eye Care',
+        cat: 'optical',
+        catLabel: 'Optical & Supplements',
+        badge: 'Indoor + Outdoor UV400',
+        badgeClass: 'gold',
+        priceNgn: 115000,
+        priceUsd: 75,
+        stock: 48,
+        lowStockAt: 10,
+        active: true,
+        featured: false,
+        unit: 'Designer Frame + Photochromic Rx',
+        img: 'media/optical-boutique.jpg',
+        desc: 'Crystal-clear indoors with digital blue-light defense that automatically darkens under bright Nigerian sunlight for effortless UV400 glare protection without switching glasses.',
+        specs: ['Fast-reacting UV400 photochromic tint (clear indoors, sun-shield outdoors)', 'Multi-layer anti-reflective hydrophobic smudge-resistant coating', 'Choice of Executive Rimless, Lightweight Titanium, or Classic Acetate frame', 'Precision glazed to your exact OD/OS prescription at Victoria Island HQ']
+      },
+      {
+        id: 'svc-turnkey-clinic-setup',
+        sku: 'UEC-SVC-CLINIC',
+        name: 'Turnkey New Eye Clinic Setup & Complete Exam Lane Blueprint Package',
+        brand: 'Unique Eye Care',
+        cat: 'services',
+        catLabel: 'Clinical & Repair Services',
+        badge: 'Full Practice Launch',
+        badgeClass: 'crimson',
+        priceNgn: 350000,
+        priceUsd: 228,
+        stock: 999,
+        lowStockAt: 0,
+        active: true,
+        featured: false,
+        unit: 'Advisory + Lane Layout + Credit',
+        img: 'media/hero-showroom.jpg',
+        desc: 'End-to-end consulting and procurement blueprint for ophthalmologists and investors launching a new optometry clinic or hospital eye wing anywhere in Nigeria—100% fee credited toward equipment order.',
+        specs: ['Custom exam-lane CAD equipment checklist tailored to your exact budget', 'Tiered Starter, Executive & Hospital Surgical OEM equipment bundles', 'Dedicated biomedical installation scheduling & clinical staff onboarding', '100% of package fee credited back upon confirmed equipment procurement']
+      },
+      {
+        id: 'svc-annual-biomed-amc',
+        sku: 'UEC-SVC-AMC12',
+        name: 'Annual Hospital Biomedical Maintenance Contract (AMC · Up to 12 Units)',
+        brand: 'Unique Eye Care',
+        cat: 'services',
+        catLabel: 'Clinical & Repair Services',
+        badge: 'Hospital SLA Priority',
+        badgeClass: 'emerald',
+        priceNgn: 680000,
+        priceUsd: 440,
+        stock: 999,
+        lowStockAt: 0,
+        active: true,
+        featured: false,
+        unit: '12-Month Preventive SLA',
+        img: 'media/catalog-equipment-2.jpg',
+        desc: 'Year-round preventive calibration, optical cleaning, electrical safety checks, and priority emergency repair dispatch covering up to 12 ophthalmic instruments for zero clinical downtime.',
+        specs: ['Bi-annual scheduled preventive calibration & optical prism cleaning', 'Priority 24–48 hr biomedical engineer response across Lagos & Abuja', '15% institutional discount on genuine Keeler, Heine & iCare spare parts', 'Official Annual Calibration Compliance Certificate for hospital accreditation']
       }
     ],
 
@@ -711,6 +911,10 @@
     ]
   };
 
+  const WISH_KEY = 'uec_platform_wish_v4';
+  const COMP_KEY = 'uec_platform_comp_v4';
+  const QUOTES_KEY = 'uec_platform_quotes_v4';
+
   function deepClone(obj) {
     return JSON.parse(JSON.stringify(obj));
   }
@@ -720,9 +924,16 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return deepClone(DEFAULT_DATA);
       const parsed = JSON.parse(raw);
+      const mergedProds = Array.isArray(parsed.products) ? [...parsed.products] : deepClone(DEFAULT_DATA.products);
+      // Automatically merge any new catalog items added in platform upgrades without overwriting user edits
+      const existingIds = new Set(mergedProds.map((p) => p.id));
+      DEFAULT_DATA.products.forEach((defP) => {
+        if (!existingIds.has(defP.id)) mergedProds.push(deepClone(defP));
+      });
       return {
         ...deepClone(DEFAULT_DATA),
         ...parsed,
+        products: mergedProds,
         site: { ...deepClone(DEFAULT_DATA.site), ...(parsed.site || {}) },
         payments: {
           ...deepClone(DEFAULT_DATA.payments),
@@ -868,27 +1079,150 @@
     return { items, count, subNgn, subUsd };
   }
 
+  /* ---------- Wishlist, Equipment Compare & Saved Quotes Engine ---------- */
+  function getWishlist() {
+    try { const w = JSON.parse(localStorage.getItem(WISH_KEY) || '[]'); return Array.isArray(w) ? w : []; } catch { return []; }
+  }
+  function toggleWishlist(productId) {
+    let w = getWishlist();
+    const exists = w.includes(productId);
+    w = exists ? w.filter((x) => x !== productId) : [productId, ...w];
+    try { localStorage.setItem(WISH_KEY, JSON.stringify(w)); } catch {}
+    showToast(exists ? 'Removed from saved shortlist' : '♥ Saved to your shortlist');
+    refreshCartUI();
+    window.dispatchEvent(new CustomEvent('uec:wishlist-changed', { detail: { wishlist: w } }));
+    return !exists;
+  }
+
+  function getCompare() {
+    try { const c = JSON.parse(localStorage.getItem(COMP_KEY) || '[]'); return Array.isArray(c) ? c : []; } catch { return []; }
+  }
+  function toggleCompare(productId) {
+    let c = getCompare();
+    const exists = c.includes(productId);
+    if (exists) c = c.filter((x) => x !== productId);
+    else {
+      if (c.length >= 3) { showToast('You can compare up to 3 instruments at once.'); return false; }
+      c.push(productId);
+    }
+    try { localStorage.setItem(COMP_KEY, JSON.stringify(c)); } catch {}
+    showToast(exists ? 'Removed from comparison' : `⚖ Added to spec comparison (${c.length}/3)`);
+    window.dispatchEvent(new CustomEvent('uec:compare-changed', { detail: { compare: c } }));
+    return !exists;
+  }
+  function clearCompare() {
+    try { localStorage.setItem(COMP_KEY, '[]'); } catch {}
+    window.dispatchEvent(new CustomEvent('uec:compare-changed', { detail: { compare: [] } }));
+  }
+
+  function getSavedQuotes() {
+    try { const q = JSON.parse(localStorage.getItem(QUOTES_KEY) || '[]'); return Array.isArray(q) ? q : []; } catch { return []; }
+  }
+  function saveCartAsQuote(label) {
+    const det = getCartDetails();
+    if (!det.items.length) { showToast('Add items to your cart before saving a quote.'); return null; }
+    const quotes = getSavedQuotes();
+    const q = {
+      id: 'QT-' + Math.floor(1000 + Math.random() * 9000),
+      label: label || `Equipment / Order Quote (${det.count} item${det.count > 1 ? 's' : ''})`,
+      createdAt: new Date().toLocaleString('en-GB', { hour12: false }) + ' WAT',
+      totalNgn: det.subNgn,
+      items: det.items.map((i) => ({ id: i.id, name: i.name, sku: i.sku, qty: i.qty, priceNgn: i.priceNgn }))
+    };
+    quotes.unshift(q);
+    try { localStorage.setItem(QUOTES_KEY, JSON.stringify(quotes.slice(0, 20))); } catch {}
+    showToast(`✓ Quote ${q.id} saved — view anytime on My Orders!`);
+    return q;
+  }
+  function restoreQuoteToCart(quoteId) {
+    const q = getSavedQuotes().find((x) => x.id === quoteId);
+    if (!q) return;
+    saveCart(q.items.map((i) => ({ id: i.id, qty: i.qty })));
+    refreshCartUI();
+    showToast(`✓ Restored ${q.id} into your active cart!`);
+  }
+  function deleteSavedQuote(quoteId) {
+    const quotes = getSavedQuotes().filter((x) => x.id !== quoteId);
+    try { localStorage.setItem(QUOTES_KEY, JSON.stringify(quotes)); } catch {}
+  }
+
+  let activeCartTab = 'cart';
+  function setCartTab(tab) {
+    activeCartTab = tab === 'saved' ? 'saved' : 'cart';
+    document.querySelectorAll('.cart-tab-pill').forEach((b) => b.classList.toggle('active', b.dataset.cartTab === activeCartTab));
+    refreshCartUI();
+  }
+
   function refreshCartUI() {
     const det = getCartDetails();
+    const data = loadData();
+    const wishIds = getWishlist();
     document.querySelectorAll('#headerCartCount, [data-cart-count]').forEach((el) => {
       el.textContent = String(det.count);
     });
+    const cartCountTab = document.getElementById('cartTabCount');
+    const wishCountTab = document.getElementById('wishTabCount');
+    if (cartCountTab) cartCountTab.textContent = String(det.count);
+    if (wishCountTab) wishCountTab.textContent = String(wishIds.length);
+
+    // Free Lagos delivery progress bar (₦1,500,000 threshold)
+    const freeBar = document.getElementById('cartFreeShipBar');
+    if (freeBar) {
+      const thresh = 1500000;
+      const pct = Math.min(100, Math.round((det.subNgn / thresh) * 100));
+      const rem = Math.max(0, thresh - det.subNgn);
+      freeBar.innerHTML = det.subNgn >= thresh
+        ? `<div class="free-ship-msg ok">✓ <strong>FREE Insured Lagos Delivery Unlocked!</strong></div><div class="free-ship-track"><i style="width:100%"></i></div>`
+        : `<div class="free-ship-msg">Add <strong>${formatMoney(rem)}</strong> more for <strong>FREE Lagos Courier Dispatch</strong></div><div class="free-ship-track"><i style="width:${pct}%"></i></div>`;
+    }
+
     const listEl = document.getElementById('cartItemsList');
     if (!listEl) return;
-    if (!det.items.length) {
+
+    if (activeCartTab === 'saved') {
+      const savedProds = wishIds.map((id) => data.products.find((p) => p.id === id)).filter(Boolean);
+      if (!savedProds.length) {
+        listEl.innerHTML = `
+          <div class="cart-empty">
+            <div style="font-size:2.2rem; margin-bottom:8px;">♡</div>
+            <strong style="color:#000; display:block; margin-bottom:6px; font-family:var(--font-display); font-size:1.1rem;">No saved items yet</strong>
+            <p style="font-size:0.84rem; margin:0 0 14px;">Tap the heart button on any ophthalmic instrument, supplement, or service in the Shop to build your shortlist.</p>
+            <a href="shop.html" class="btn btn-navy btn-sm">Explore 28+ Products →</a>
+          </div>`;
+      } else {
+        listEl.innerHTML = savedProds.map((item) => `
+          <div class="cart-item">
+            <img src="${item.img}" alt="${item.name}">
+            <div>
+              <div class="cart-item-title">${item.name}</div>
+              <div class="cart-item-meta">${item.brand} · ${formatMoney(item.priceNgn, item.priceUsd)}</div>
+              <div class="cart-item-foot">
+                <button type="button" class="btn btn-primary btn-sm" style="padding:5px 12px; font-size:0.74rem;" onclick="UEC.addToCart('${item.id}', 1, false)">+ Move to Cart</button>
+                <button type="button" class="btn btn-outline btn-sm" style="padding:5px 10px; font-size:0.74rem;" onclick="UEC.toggleWishlist('${item.id}')">Remove</button>
+              </div>
+            </div>
+          </div>`).join('');
+      }
+    } else if (!det.items.length) {
       listEl.innerHTML = `
         <div class="cart-empty">
-          <div style="font-size:2.4rem; margin-bottom:10px;">🛒</div>
-          <strong style="color:#000; display:block; margin-bottom:6px; font-family:var(--font-display); font-size:1.15rem;">Your order cart is empty</strong>
-          <p style="font-size:0.86rem; margin:0 0 16px;">Add Keeler instruments, consumables, eye supplements, or clinical checkups to check out with Paystack, Flutterwave, PayPal, Stripe, or Hospital LPO.</p>
-          <a href="shop.html" class="btn btn-navy btn-sm">Browse Online Shop →</a>
+          <div style="font-size:2.2rem; margin-bottom:8px;">🛒</div>
+          <strong style="color:#000; display:block; margin-bottom:6px; font-family:var(--font-display); font-size:1.12rem;">Your portable cart is empty</strong>
+          <p style="font-size:0.84rem; margin:0 0 14px;">Add Keeler instruments, consumables, eye supplements, or clinical checkups to check out with Paystack, Flutterwave, PayPal, Stripe, or Hospital LPO.</p>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <a href="shop.html" class="btn btn-navy btn-sm">Browse Shop →</a>
+            <a href="orders.html" class="btn btn-outline btn-sm">📦 Track My Orders</a>
+          </div>
         </div>`;
     } else {
       listEl.innerHTML = det.items.map((item) => `
         <div class="cart-item">
           <img src="${item.img}" alt="${item.name}">
           <div>
-            <div class="cart-item-title">${item.name}</div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+              <div class="cart-item-title">${item.name}</div>
+              <button type="button" class="cart-rm-x" onclick="UEC.updateCartQty('${item.id}', -${item.qty})" aria-label="Remove item">✕</button>
+            </div>
             <div class="cart-item-meta">${item.brand} · ${item.sku} · ${formatMoney(item.priceNgn, item.priceUsd)}</div>
             <div class="cart-item-foot">
               <div class="qty-stepper">
@@ -1051,7 +1385,8 @@
               ${navItems.map((n) => `<a href="${n.href}" class="${activePage === n.id ? 'active' : ''}">${n.label}</a>`).join('')}
               <div class="mobile-nav-extras">
                 <a href="book.html" class="btn btn-primary btn-sm btn-block">📅 Book Checkup / Equipment Demo</a>
-                <a href="checkout.html" class="btn btn-navy btn-sm btn-block">💳 Go to Secure Checkout</a>
+                <a href="orders.html" class="btn btn-navy btn-sm btn-block">📦 Track My Orders &amp; Saved Quotes</a>
+                <a href="checkout.html" class="btn btn-outline btn-sm btn-block">💳 Go to Secure Checkout</a>
                 <a href="admin.html" class="btn btn-outline btn-sm btn-block">⚙ Staff &amp; Admin CMS Portal</a>
                 <a href="tel:+234${s.primaryPhone.replace(/\D/g, '').replace(/^0/, '')}" class="btn btn-outline btn-sm btn-block">☎ Call ${s.primaryPhone}</a>
               </div>
@@ -1075,73 +1410,130 @@
         </header>`;
     }
 
-    // 3. Footer
+    // 3. Architectural Signature Footer (Pre-Footer CTA + Bento Monolith Grid + Payment & OEM Trust Ribbon)
     const footerHost = document.getElementById('uecFooterHost');
     if (footerHost) {
+      const cleanDial = (ph) => '+234' + ph.replace(/\D/g, '').replace(/^0/, '');
       footerHost.innerHTML = `
         <footer class="site-footer">
-          <div class="wrap">
-            <div class="footer-grid">
-              <div class="footer-col">
-                <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-                  <img src="${s.logoImg}" alt="${s.companyName}" style="width:54px; height:34px; border-radius:8px; object-fit:contain;">
-                  <div>
-                    <strong style="color:#ffffff; display:block; font-family:var(--font-display); font-size:1.05rem;">${s.companyName.toUpperCase()}</strong>
-                    <span style="font-size:0.75rem; color:#fda4af; font-weight:700;">${s.subTagline} · Est. ${s.estYear}</span>
-                  </div>
-                </div>
-                <p style="font-size:0.86rem; line-height:1.65; margin:0 0 12px; color:rgba(255,255,255,0.74);">
-                  Nigeria’s trusted major distributor for Keeler and 10+ global ophthalmic brands, with multi-state branches, nationwide biomedical servicing, turnkey clinic setup, and specialist eye care.
-                </p>
-                <div style="font-size:0.84rem; color:#ffffff; font-weight:700;">Managing Director: ${s.mdName}</div>
+          <div class="footer-ambient-orb" aria-hidden="true"></div>
+          <div class="wrap" style="position:relative; z-index:2;">
+            <!-- Pre-Footer Executive Action Deck -->
+            <div class="footer-cta-deck">
+              <div class="footer-cta-copy">
+                <span class="footer-live-pill"><i class="live-pulse-dot"></i> Victoria Island HQ · Multi-State Delivery · Est. ${s.estYear}</span>
+                <h3>Equipping Nigeria’s Eye Hospitals &amp; Protecting Your Family’s Vision.</h3>
+                <p>Book a clinical glaucoma eye checkup, schedule a Keeler showroom demonstration, track a live shipment, or generate a stamped hospital Pro-Forma LPO in seconds.</p>
               </div>
-
-              <div class="footer-col">
-                <h4>Explore Pages</h4>
-                <ul>
-                  <li><a href="index.html">Flagship Home</a></li>
-                  <li><a href="oems.html">Keeler &amp; Global Partner Brands</a></li>
-                  <li><a href="about.html">Heritage, Repairs &amp; Clinic Setup</a></li>
-                  <li><a href="shop.html">Online Equipment &amp; Optical Shop</a></li>
-                  <li><a href="book.html">Book Medical Checkup &amp; Calendar</a></li>
-                  <li><a href="checkout.html">Secure Multi-Gateway Checkout</a></li>
-                </ul>
-              </div>
-
-              <div class="footer-col">
-                <h4>Multi-State Branches</h4>
-                <ul>
-                  ${data.branches.map((b) => `<li><a href="branches.html#${b.id}">${b.name} (${b.state})</a></li>`).join('')}
-                  <li><a href="outreach.html">Clinical Team &amp; CSR Outreach</a></li>
-                  <li><a href="admin.html" style="color:#7dd3fc; font-weight:800;">⚙ Admin &amp; Staff CMS Portal →</a></li>
-                </ul>
-              </div>
-
-              <div class="footer-col">
-                <h4>Direct Contact</h4>
-                <ul>
-                  <li><a href="tel:+234${s.primaryPhone.replace(/\D/g, '').replace(/^0/, '')}">☎ ${s.primaryPhone}</a></li>
-                  ${s.extraPhones.slice(0, 2).map((p) => `<li><a href="tel:+234${p.replace(/\D/g, '').replace(/^0/, '')}">☎ ${p}</a></li>`).join('')}
-                  <li><a href="mailto:${s.email}">✉ ${s.email}</a></li>
-                  <li><a href="${s.facebookUrl}" target="_blank" rel="noopener">Facebook · Unique Eye Centre Ltd</a></li>
-                  <li><a href="${s.instagramUrl}" target="_blank" rel="noopener">Instagram · @uniqueeyecentrecares</a></li>
-                  <li><a href="${s.linkedinUrl}" target="_blank" rel="noopener">LinkedIn · Unique Eye Centre Ltd</a></li>
-                </ul>
+              <div class="footer-cta-actions">
+                <a href="book.html" class="btn btn-white-glow btn-flash">📅 Book Calendar Visit →</a>
+                <a href="orders.html" class="btn btn-glass-light">📦 Track Orders</a>
+                <a href="https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent(`Hello ${s.companyName}, I would like assistance from your Victoria Island HQ desk.`)}" target="_blank" rel="noopener" class="btn btn-primary">💬 WhatsApp HQ</a>
               </div>
             </div>
 
+            <!-- Main Architectural Footer Bento Grid -->
+            <div class="footer-bento-grid">
+              <!-- Column 1: Signature Brand Monolith Card -->
+              <div class="footer-brand-card">
+                <div class="footer-brand-lockup">
+                  <img src="${s.logoImg}" alt="${s.companyName}" class="footer-brand-logo">
+                  <div>
+                    <strong class="footer-brand-title">${s.companyName}</strong>
+                    <span class="footer-brand-sub">${s.subTagline} · Est. ${s.estYear}</span>
+                  </div>
+                </div>
+                <p class="footer-brand-desc">
+                  Nearly four decades of authentic British, German, US, Finnish &amp; Japanese ophthalmic engineering—major authorized distributor for <strong>Keeler (UK)</strong> with multi-state branches, certified biomedical repairs, and specialist clinical eye care.
+                </p>
+                <div class="footer-md-badge">
+                  <span>Managing Director</span>
+                  <strong>${s.mdName}</strong>
+                </div>
+                <div class="footer-socials">
+                  <a href="${s.facebookUrl}" target="_blank" rel="noopener" class="footer-social-pill">Facebook ↗</a>
+                  <a href="${s.instagramUrl}" target="_blank" rel="noopener" class="footer-social-pill">Instagram ↗</a>
+                  <a href="${s.linkedinUrl}" target="_blank" rel="noopener" class="footer-social-pill">LinkedIn ↗</a>
+                </div>
+              </div>
+
+              <!-- Column 2: Shop & Orders -->
+              <div class="footer-col">
+                <h4>Shop &amp; Commerce</h4>
+                <ul>
+                  <li><a href="shop.html">Online Equipment &amp; Optical Shop</a></li>
+                  <li><a href="oems.html">Keeler &amp; 10 Global Partner OEMs</a></li>
+                  <li><a href="orders.html">Track Orders &amp; Saved Quotes</a></li>
+                  <li><a href="checkout.html">Secure Multi-Gateway Checkout</a></li>
+                  <li><a href="checkout.html?mode=proforma">Hospital Pro-Forma / LPO Desk</a></li>
+                </ul>
+              </div>
+
+              <!-- Column 3: Clinical & Company -->
+              <div class="footer-col">
+                <h4>Clinical &amp; Branches</h4>
+                <ul>
+                  <li><a href="index.html">Flagship Home</a></li>
+                  <li><a href="about.html">Heritage Since ${s.estYear} &amp; Repairs</a></li>
+                  <li><a href="branches.html">Multi-State Hubs &amp; Delivery</a></li>
+                  <li><a href="outreach.html">Clinical Team &amp; CSR Outreach</a></li>
+                  <li><a href="book.html">Calendar Eye Checkup Booking</a></li>
+                  <li><a href="contact.html">Direct Contact &amp; FAQs</a></li>
+                </ul>
+              </div>
+
+              <!-- Column 4: Flagship HQ Contact Card -->
+              <div class="footer-hq-card">
+                <div class="footer-hq-eyebrow">★ FLAGSHIP HEADQUARTERS</div>
+                <p class="footer-hq-addr">${s.hqAddress}</p>
+                <div class="footer-hq-hours">
+                  <div><span>Mon – Fri</span><strong>${s.hoursWeekday}</strong></div>
+                  <div><span>Saturday</span><strong>${s.hoursSaturday}</strong></div>
+                </div>
+                <div class="footer-hq-phones">
+                  <a href="tel:${cleanDial(s.primaryPhone)}" class="footer-phone-chip primary">☎ ${s.primaryPhone}</a>
+                  ${s.extraPhones.slice(0, 2).map((p) => `<a href="tel:${cleanDial(p)}" class="footer-phone-chip">☎ ${p}</a>`).join('')}
+                </div>
+                <div class="footer-hq-links">
+                  <a href="mailto:${s.email}">✉ ${s.email}</a>
+                  <a href="${s.mapsUrl}" target="_blank" rel="noopener" style="color:#7dd3fc;">📍 Google Maps Directions ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Rails & OEM Trust Ribbon -->
+            <div class="footer-trust-ribbon" aria-label="Supported payment gateways and OEM certifications">
+              <span class="trust-label">Verified Payments &amp; Standards</span>
+              <div class="trust-pills">
+                <span class="trust-pill ng">Paystack NG</span>
+                <span class="trust-pill ng">Flutterwave</span>
+                <span class="trust-pill ng">OPay / NIBSS</span>
+                <span class="trust-pill">PayPal Global</span>
+                <span class="trust-pill">Stripe 3DS</span>
+                <span class="trust-pill">Hospital LPO</span>
+                <span class="trust-pill oem">★ Keeler UK Authorized</span>
+                <span class="trust-pill oem">All 36 States + FCT</span>
+              </div>
+            </div>
+
+            <!-- Refined Legal & Platform Signature Base -->
             <div class="footer-bottom">
-              <span>© ${s.estYear}–2026 ${s.companyName}. All rights reserved. Victoria Island HQ, Lagos.</span>
-              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                <a href="admin.html" class="sira-credit">⚙ Staff &amp; Admin CMS</a>
-                <a href="https://discointrade.github.io/siraOS/siraos/" target="_blank" rel="noopener" class="sira-credit">✦ Digital Platform crafted with Sir A Studios &amp; siraOS</a>
+              <div class="footer-legal">
+                <span>© ${s.estYear}–2026 <strong>${s.companyName}</strong>. All rights reserved.</span>
+                <span class="footer-dot">·</span>
+                <span>Google Rating ★ ${s.ratingText}</span>
+              </div>
+              <div class="footer-bottom-actions">
+                <a href="orders.html" class="sira-credit">📦 My Orders</a>
+                <a href="admin.html" class="sira-credit admin-pill">⚙ Admin &amp; Sub-Admin CMS</a>
+                <a href="https://discointrade.github.io/siraOS/siraos/" target="_blank" rel="noopener" class="sira-credit">✦ Crafted with Sir A Studios &amp; siraOS</a>
               </div>
             </div>
           </div>
         </footer>`;
     }
 
-    // 4. Shared Cart Command Sheet & Floating WhatsApp Concierge (skip on Admin; allow hideFab on Checkout)
+    // 4. Portable Floating Command Cart Sheet & WhatsApp Concierge
     if (!opts.hideCartAndFab && !document.getElementById('cartDrawer')) {
       const shellExtras = document.createElement('div');
       const waMarkup = opts.hideFab ? '' : `
@@ -1151,21 +1543,29 @@
         </a>`;
       shellExtras.innerHTML = `${waMarkup}
         <div class="drawer-backdrop" id="cartBackdrop"></div>
-        <aside class="cart-drawer" id="cartDrawer" aria-label="Order Cart">
+        <aside class="cart-drawer" id="cartDrawer" aria-label="Portable Order Cart">
           <div class="drawer-head">
             <div>
-              <h3>🛒 Your Order &amp; Quote Cart</h3>
-              <small>Paystack · Flutterwave · PayPal · Stripe · LPO</small>
+              <h3>🛒 Portable Order &amp; Quote Cart</h3>
+              <small>Live Stock · Instant Checkout · Save Hospital Quotes</small>
             </div>
             <button type="button" class="icon-close" id="closeCartBtn" aria-label="Close Cart">✕</button>
           </div>
+          <div class="cart-tabs-bar">
+            <button type="button" class="cart-tab-pill active" data-cart-tab="cart" onclick="UEC.setCartTab('cart')">🛒 Active Cart (<span id="cartTabCount">0</span>)</button>
+            <button type="button" class="cart-tab-pill" data-cart-tab="saved" onclick="UEC.setCartTab('saved')">♡ Saved Shortlist (<span id="wishTabCount">0</span>)</button>
+          </div>
+          <div class="free-ship-wrap" id="cartFreeShipBar"></div>
           <div class="drawer-items" id="cartItemsList"></div>
           <div class="drawer-foot">
             <div class="summary-row"><span>Items Subtotal</span><strong id="cartSubtotal">₦0</strong></div>
             <div class="summary-row total"><span>Estimated Total</span><span id="cartTotal">₦0</span></div>
             <div style="display:grid; gap:8px;">
-              <a href="checkout.html" class="btn btn-primary btn-flash btn-lg btn-block">Proceed to Full Checkout →</a>
-              <a href="checkout.html?mode=proforma" class="btn btn-outline btn-sm btn-block">📄 Request Hospital Pro-Forma / LPO</a>
+              <a href="checkout.html" class="btn btn-primary btn-flash btn-block">Proceed to Executive Checkout →</a>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="UEC.saveCartAsQuote()">🔖 Save Quote</button>
+                <a href="orders.html" class="btn btn-navy btn-sm">📦 My Orders</a>
+              </div>
             </div>
           </div>
         </aside>`;
@@ -1348,6 +1748,16 @@
     refreshCartUI,
     openCartSheet,
     closeCartSheet,
+    setCartTab,
+    getWishlist,
+    toggleWishlist,
+    getCompare,
+    toggleCompare,
+    clearCompare,
+    getSavedQuotes,
+    saveCartAsQuote,
+    restoreQuoteToCart,
+    deleteSavedQuote,
     buildCalendarLinks,
     downloadIcs,
     compressImageFile,
