@@ -19,7 +19,7 @@
 
   function getSiteRoot() {
     const p = location.pathname.replace(/^\/siraOS/i, '') || '/';
-    if (/^\/(apps|pricing|partners|deck|checkout|founder|siraos|os|directory|ecosystem|nosakhare-alex-usiomoifo)(\/|$)/i.test(p)) {
+    if (/^\/(apps|pricing|partners|deck|checkout|founder|siraos|os|account|directory|ecosystem|nosakhare-alex-usiomoifo)(\/|$)/i.test(p)) {
       return '../';
     }
     return './';
@@ -398,6 +398,7 @@
     'sirabook-pro-14': { id: 'sirabook-pro-14', cat: 'hardware', name: 'SiraBook Pro 14-Inch Sovereign Laptop', unit: 'ready to ship', priceUsd: 699, badge: 'Flagship Laptop', logo: 'media/apps/sira-os-logo.svg', desc: 'Certified metal-chassis laptop with TPM 2.0 + LUKS2 & siraOS Pro.' },
     'sirastation-pro-32gb': { id: 'sirastation-pro-32gb', cat: 'hardware', name: 'SiraStation Pro 32 GB Workstation', unit: 'custom calibrated', priceUsd: 1199, badge: 'Pro Local LLM', logo: 'media/apps/living-intelligence.svg', desc: 'Workstation calibrated for 7B-14B offline LLMs & 4K PulseStudio.' },
     'sira-ecosystem-bundle': { id: 'sira-ecosystem-bundle', cat: 'apps', name: 'Complete Sovereign Ecosystem Bundle', unit: 'one-time bundle', priceUsd: 129, badge: 'All-Access', logo: 'media/apps/sira-studio-logo.svg', desc: 'siraOS Pro + PulseStudio + SoundBooster + SiraWork + SQOV-1024 + GPS.' },
+    'pulsestudio-mobile-pro': { id: 'pulsestudio-mobile-pro', cat: 'apps', name: 'PulseStudio Mobile Pro (Android)', unit: 'Pro Unlock · Free APK', priceUsd: 19, badge: 'New Mobile APK', logo: 'media/apps/pulse-studio.svg', apkUrl: 'downloads/PulseStudio-Mobile-v10.4.0.apk', desc: 'Native Android mobile studio (v10.4.0 APK) with clean studio voices, character locking, 30-min documentary creator & 10-post scheduler.' },
     'pulsestudio-pro': { id: 'pulsestudio-pro', cat: 'apps', name: 'PulseStudio 4K Pro', unit: 'one-time license', priceUsd: 29, badge: 'Creative DAW & 4K', logo: 'media/apps/pulse-studio.svg', desc: 'Native C++20/GTK4 4K video editor and multi-track acoustic workstation.' },
     'soundbooster-pro': { id: 'soundbooster-pro', cat: 'apps', name: 'SoundBooster 6ch Studio DSP Pro', unit: 'one-time license', priceUsd: 19, badge: 'Audio DSP', logo: 'media/apps/soundbooster.svg', desc: '6-channel 32-bit float parametric EQ & spatial audio mastering engine.' },
     'sqov-enterprise': { id: 'sqov-enterprise', cat: 'apps', name: 'SQOV-1024 Quantum Vault Pro', unit: 'one-time license', priceUsd: 59, badge: 'Post-Quantum', logo: 'media/apps/sira-vault-logo.svg', desc: 'NIST ML-KEM-1024 hybrid vault, Shamir 3-of-5 recovery & Merkle ledger.' },
@@ -500,6 +501,9 @@
         let actionsHtml = '';
         if (item.downloadUrl) {
           actionsHtml = `<a class="btn btn-outline btn-block" href="${item.downloadUrl}">⬇ Download ISO Direct</a>`;
+        } else if (item.apkUrl) {
+          const resolvedApk = /^https?:\/\//i.test(item.apkUrl) ? item.apkUrl : `${root}${item.apkUrl}`;
+          actionsHtml = `<div class="p-actions"><a class="btn btn-emerald" href="${resolvedApk}" download>⬇ Download APK</a><button class="btn btn-primary" onclick="SiraCommerce.buyNow('${item.id}')">Buy Pro</button></div>`;
         } else if (item.partnerUrl) {
           actionsHtml = `<div class="p-actions"><button class="btn btn-navy" onclick="SiraCommerce.buyNow('${item.id}')">Order Pack</button><a class="btn btn-outline" href="${item.partnerUrl}">OEM Form</a></div>`;
         } else if (item.secondarySku) {
@@ -555,7 +559,9 @@
         <p>${app.desc}</p>
         <div class="app-card-foot">
           <span class="app-status-tag">${app.status}</span>
-          ${app.sku
+          ${app.apkUrl
+            ? `<a class="app-action-link" href="${root}${app.apkUrl}" download>⬇ Download APK →</a>`
+            : app.sku
             ? `<button type="button" class="app-action-link" onclick="SiraCommerce.buyNow('${app.sku}')">Order Pro →</button>`
             : `<a class="app-action-link" href="${root}siraos/">Included in ISO →</a>`}
         </div>
@@ -648,6 +654,44 @@
   function clearCart() {
     cart = []; saveCart(); updateCartBadges(); renderMiniCart();
     if (typeof window.onSiraCartChange === 'function') window.onSiraCartChange();
+  }
+
+  function setCurrency(code, manual = true) {
+    if (!CURRENCIES[code]) return;
+    currency = code;
+    try {
+      localStorage.setItem('siraos_currency', currency);
+      if (manual) localStorage.setItem('siraos_currency_manual', '1');
+    } catch (_) {}
+    refreshAllPrices();
+  }
+
+  function recordOrderToHistory(order) {
+    if (!order) return;
+    try {
+      const list = JSON.parse(localStorage.getItem('siraos_order_history_v1') || '[]');
+      const entry = {
+        orderCode: order.orderCode || ('SIRA-' + Date.now().toString(36).toUpperCase().slice(-6)),
+        captureId: order.captureId || 'LIVE-CAPTURED',
+        date: new Date().toISOString(),
+        amountUsd: Number(order.paidAmount || 0),
+        provider: order.provider || 'Square Live',
+        status: order.status || 'COMPLETED',
+        payerName: order.payerName || '',
+        payerEmail: order.payerEmail || '',
+        country: order.country || 'United States',
+        items: Array.isArray(order.items) ? order.items : []
+      };
+      list.unshift(entry);
+      localStorage.setItem('siraos_order_history_v1', JSON.stringify(list.slice(0, 50)));
+      if (order.payerName || order.payerEmail) {
+        const prof = JSON.parse(localStorage.getItem('siraos_user_profile_v1') || '{}');
+        if (!prof.name && order.payerName) prof.name = order.payerName;
+        if (!prof.email && order.payerEmail) prof.email = order.payerEmail;
+        if (!prof.country && order.country) prof.country = order.country;
+        localStorage.setItem('siraos_user_profile_v1', JSON.stringify(prof));
+      }
+    } catch (_) {}
   }
 
   function getSkuIcon(id, root) {
@@ -1080,6 +1124,15 @@
 
     bindSpecularCards(document);
     observeReveals(document);
+
+    // Mount global v10.0 Platform UI Suite (Exact sechvault.com translator, Account Pill, Contact/Legal bottom sheets, Sir A Live Chat + WhatsApp)
+    if (!window.__siraPlatformUiLoaded && !document.querySelector('script[src*="siraos-platform-ui.js"]')) {
+      window.__siraPlatformUiLoaded = true;
+      const uiScript = document.createElement('script');
+      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=10.0`;
+      uiScript.async = true;
+      document.body.appendChild(uiScript);
+    }
   }
 
   window.SiraCommerce = {
@@ -1100,6 +1153,8 @@
     goToCheckout,
     changeQty,
     clearCart,
+    setCurrency,
+    recordOrderToHistory,
     openCheckout: openMiniCart,
     closeCheckout: closeMiniCart,
     submitPartnershipApplication,

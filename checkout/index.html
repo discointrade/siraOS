@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://www.paypal.com" crossorigin>
   <link rel="preconnect" href="https://web.squarecdn.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/siraos-bright.css?v=9.0">
+  <link rel="stylesheet" href="../assets/siraos-bright.css?v=10.0">
   <style>
     body {
       background:
@@ -557,7 +557,7 @@
     <div id="receiptWorkspace" style="display:none;"></div>
   </main>
 
-  <script src="../assets/siraos-commerce.js?v=9.0"></script>
+  <script src="../assets/siraos-commerce.js?v=10.0"></script>
   <script>
     let paypalSdkLoaded = false, paypalSdkLoading = false, lastRenderedTotal = '';
     let squareSdkPromise = null, squarePayments = null, squareCard = null, squareMounted = false, squareMountPromise = null;
@@ -1101,7 +1101,19 @@
 
     function finalizeOrderSuccess({ orderCode, captureId, paidAmount, payerName, payerEmail, country, provider, status }) {
       const b = getBuyerDetails();
-      const purchasedItems = SiraCommerce.getCart().map(i => `${i.qty} × ${SiraCommerce.CATALOG[i.id].name} ($${SiraCommerce.CATALOG[i.id].priceUsd})`);
+      const cartSnapshot = SiraCommerce.getCart().map(i => ({
+        id: i.id,
+        name: SiraCommerce.CATALOG[i.id]?.name || i.id,
+        qty: i.qty,
+        priceUsd: SiraCommerce.CATALOG[i.id]?.priceUsd || 0,
+        logo: SiraCommerce.CATALOG[i.id]?.logo || 'media/apps/sira-os-logo.svg'
+      }));
+      const purchasedItems = cartSnapshot.map(i => `${i.qty} × ${i.name} ($${i.priceUsd})`);
+      if (typeof SiraCommerce.recordOrderToHistory === 'function') {
+        SiraCommerce.recordOrderToHistory({
+          orderCode, captureId, paidAmount, payerName, payerEmail, country, provider, status, items: cartSnapshot
+        });
+      }
       try {
         fetch('https://formsubmit.co/ajax/nosa.telecom@msn.com', {
           method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -1134,6 +1146,7 @@
           </table>
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:22px;">
             <a class="btn btn-primary" href="https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso">⬇ Download siraOS 10.0.0 LTS ISO</a>
+            <a class="btn btn-emerald" href="../account/#orders">Manage in My Account →</a>
             <button type="button" class="btn btn-outline" onclick="window.print()">Print / Save PDF Receipt</button>
             <a class="btn btn-soft" href="../">← Return to siraOS Main Website</a>
           </div>
