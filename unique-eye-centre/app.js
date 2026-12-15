@@ -833,15 +833,16 @@ document.addEventListener('DOMContentLoaded', () => {
     restartHeroAuto();
   }
 
-  // Currency Toggle
-  document.querySelectorAll('.curr-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.currency = btn.dataset.curr;
-      document.querySelectorAll('.curr-btn').forEach((b) => b.classList.toggle('active', b === btn));
+  // Currency Select (Compact Header Dropdown)
+  const currSel = document.getElementById('headerCurrSelect');
+  if (currSel) {
+    currSel.addEventListener('change', (e) => {
+      state.currency = e.target.value;
       renderProducts();
       renderCart();
+      showToast(`Prices switched to ${state.currency === 'USD' ? '$ USD' : '₦ NGN'}`);
     });
-  });
+  }
 
   // Category Tabs
   document.querySelectorAll('#catTabs .cat-tab').forEach((tab) => {
@@ -885,12 +886,31 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('deliveryMethod').addEventListener('change', renderCart);
   document.getElementById('proceedCheckoutBtn').addEventListener('click', () => openCheckout(false));
 
-  // Mobile Menu
-  document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-    document.getElementById('mainNav').classList.toggle('open');
-  });
+  // Mobile Menu Toggle + Outside-Click Auto-Close
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const mainNav = document.getElementById('mainNav');
+  window.closeMobileMenu = function () {
+    if (mainNav) mainNav.classList.remove('open');
+    if (mobileBtn) {
+      mobileBtn.setAttribute('aria-expanded', 'false');
+      mobileBtn.textContent = '☰';
+    }
+  };
+  if (mobileBtn && mainNav) {
+    mobileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = mainNav.classList.toggle('open');
+      mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      mobileBtn.textContent = open ? '✕' : '☰';
+    });
+    document.addEventListener('click', (e) => {
+      if (mainNav.classList.contains('open') && !mainNav.contains(e.target) && e.target !== mobileBtn) {
+        window.closeMobileMenu();
+      }
+    });
+  }
   document.querySelectorAll('#mainNav a').forEach((a) => {
-    a.addEventListener('click', () => document.getElementById('mainNav').classList.remove('open'));
+    a.addEventListener('click', () => window.closeMobileMenu());
   });
 
   // Payment Method Selector
