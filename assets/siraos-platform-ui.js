@@ -116,10 +116,27 @@
     }
   }
 
+  function silenceGoogleTranslateChrome() {
+    try {
+      if (document.body && document.body.style.top && document.body.style.top !== '0px') {
+        document.body.style.top = '0px';
+      }
+      document.querySelectorAll(
+        '.goog-te-spinner-pos, .goog-te-spinner-animation, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf, .VIpgJd-ZVi9od-ORHb-OEVmcd, iframe.goog-te-banner-frame, iframe.skiptranslate, #goog-gt-tt'
+      ).forEach(el => {
+        el.style.setProperty('display', 'none', 'important');
+        el.style.setProperty('visibility', 'hidden', 'important');
+        el.style.setProperty('opacity', '0', 'important');
+      });
+    } catch (_) {}
+  }
+
   function startDeepTranslationObserver() {
     if (domObserverStarted || typeof MutationObserver === 'undefined') return;
     domObserverStarted = true;
+    silenceGoogleTranslateChrome();
     const obs = new MutationObserver((mutations) => {
+      silenceGoogleTranslateChrome();
       if (!activeLocale || activeLocale.lang === 'en') return;
       const meaningful = mutations.some(m => {
         if (m.type === 'attributes' && m.attributeName === 'class') {
@@ -133,9 +150,10 @@
       domTranslateTimer = setTimeout(() => {
         applyQuickDict(activeLocale.lang);
         retranslateDynamicContent();
+        silenceGoogleTranslateChrome();
       }, 380);
     });
-    obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+    obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
   }
 
   function triggerGoogleTranslate(langCode) {
@@ -188,9 +206,10 @@
               autoDisplay: false,
               multilanguagePage: true
             }, 'sv_google_translate_elem');
-            setTimeout(applyCombo, 300);
-            setTimeout(applyCombo, 950);
-            setTimeout(applyCombo, 2000);
+            silenceGoogleTranslateChrome();
+            setTimeout(() => { applyCombo(); silenceGoogleTranslateChrome(); }, 280);
+            setTimeout(() => { applyCombo(); silenceGoogleTranslateChrome(); }, 900);
+            setTimeout(() => { applyCombo(); silenceGoogleTranslateChrome(); }, 1800);
           }
         } catch (_) {}
       };
@@ -321,7 +340,6 @@
         btn.setAttribute('aria-expanded', 'false');
         if (chosen) {
           applyLocale(chosen, { persist: true });
-          window.SiraCommerce?.showToast(`Translating full site: ${chosen.flag} ${chosen.langName} (${chosen.currency})`);
         }
       });
     });
@@ -948,6 +966,7 @@
   }
 
   function initPlatformSuite() {
+    silenceGoogleTranslateChrome();
     enhanceGlobalBrandVisuals();
     mountSechVaultLocaleAndAccount();
     mountSirALiveChat();

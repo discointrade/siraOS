@@ -85,7 +85,7 @@ body.home-float-header .site-header {
 }
 .header-inner {
   pointer-events: auto;
-  max-width: 1240px; width: 100%; margin: 0 auto;
+  max-width: 1280px; width: 100%; margin: 0 auto;
   padding: 9px 16px 9px 20px;
   border-radius: 999px;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(242, 248, 255, 0.54) 100%);
@@ -96,7 +96,7 @@ body.home-float-header .site-header {
     0 14px 36px -14px rgba(0, 20, 53, 0.20),
     inset 0 1.5px 0 rgba(255, 255, 255, 0.90),
     inset 0 -1px 0 rgba(0, 20, 53, 0.06);
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
   min-width: 0;
   transition: box-shadow .24s ease, background .24s ease, border-color .24s ease, color .24s ease;
 }
@@ -167,7 +167,20 @@ body.home-float-header .site-header:not(.scrolled) .brand-logo-wrap .logo-black,
   background: #edf3ff; border: 1px solid rgba(0, 48, 135, 0.14);
   padding: 3px 9px; border-radius: 999px; letter-spacing: 0.01em;
 }
-@media (max-width: 1180px) { .brand-sub { display: none; } }
+@media (max-width: 1360px) {
+  .brand-sub { display: none; }
+}
+@media (max-width: 1260px) {
+  .header-inner { gap: 8px; padding: 8px 12px 8px 16px; }
+  .brand { font-size: 1.14rem; gap: 8px; }
+  .brand-logo-wrap, .brand-logo-wrap img, .brand-logo { width: 34px; height: 34px; }
+  .nav-links { gap: 2px; }
+  .nav-links a { padding: 6px 9px; font-size: 0.84rem; }
+  .account-nav-pill { padding: 3px; }
+  .account-nav-pill span:last-child { display: none; }
+  .header-actions { gap: 6px; }
+  .header-actions .btn-sm { padding: 7px 12px; font-size: 0.8rem; }
+}
 
 .nav-links {
   display: flex; align-items: center; gap: 4px;
@@ -218,7 +231,7 @@ body.home-float-header .site-header:not(.scrolled) .brand-logo-wrap .logo-black,
   display: none; background: var(--surface); border: 1px solid var(--line-strong);
   border-radius: 10px; width: 38px; height: 38px; cursor: pointer; align-items: center; justify-content: center; font-size: 1.05rem;
 }
-@media (max-width: 1024px) {
+@media (max-width: 1120px) {
   .nav-links { display: none; }
   .nav-links.open {
     display: flex; flex-direction: column; align-items: stretch;
@@ -228,6 +241,7 @@ body.home-float-header .site-header:not(.scrolled) .brand-logo-wrap .logo-black,
     padding: 14px 20px 18px; box-shadow: var(--shadow-lg); z-index: 90;
     pointer-events: auto;
   }
+  body.home-float-header .site-header:not(.scrolled) .nav-links.open a { color: #001435; }
   .menu-toggle { display: inline-flex; }
 }
 
@@ -1522,11 +1536,29 @@ video.live-bg-video::-webkit-media-controls-start-playback-button {
    and Sir A Live Chat + Self-Service How-To + Direct WhatsApp Dock
    ========================================================================== */
 
-/* Suppress ugly Google Translate injected top bar cleanly */
-body { top: 0 !important; position: static !important; }
-.goog-te-banner-frame, .goog-te-balloon-frame, iframe.skiptranslate,
-body > .skiptranslate, #goog-gt-tt { display: none !important; visibility: hidden !important; }
-font { background-color: transparent !important; box-shadow: none !important; }
+/* 100% SILENT BACKGROUND GOOGLE TRANSLATOR: Never show loader, spinner, top banner, or hover tooltip */
+html, body, body.translated-ltr, body.translated-rtl { top: 0 !important; margin-top: 0 !important; position: static !important; }
+.goog-te-banner-frame, .goog-te-balloon-frame, .goog-te-spinner-pos,
+.goog-te-spinner-animation, .goog-te-spinner, .goog-tooltip, .goog-tooltip:hover,
+iframe.goog-te-banner-frame, iframe.skiptranslate, body > .skiptranslate,
+#goog-gt-tt, #sv_google_translate_elem,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf-ti6hGc,
+.VIpgJd-ZVi9od-aZ2wEe-OiiCO, .VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-l4eHX-hSRGPd, .VIpgJd-yAWNEb-L7lbkb, .VIpgJd-yAWNEb-hvhgNd {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  position: fixed !important;
+  left: -99999px !important;
+  top: -99999px !important;
+  z-index: -9999 !important;
+}
+.goog-text-highlight, font { background-color: transparent !important; box-shadow: none !important; }
 
 /* Liquid Glass Section Polish */
 .kpi-card {

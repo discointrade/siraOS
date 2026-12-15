@@ -1007,20 +1007,25 @@
         el.style.setProperty('--expand-caption', cap.toFixed(3));
       }
 
-      // 3. PayPal.com "Transfer Quickly" SYNCHRONIZED Top-Left ("Boot & Run") & Bottom-Right ("Instantly.") Slide AT THE EXACT SAME TIME!
+      // 3. PayPal.com "Transfer Quickly" CONTINUOUS Edge-to-Edge Simultaneous Slide (BOTH Scrolling Down & Scrolling Up!)
       for (let i = 0; i < splitEls.length; i++) {
         const el = splitEls[i];
         const rect = el.getBoundingClientRect();
-        const travel = vw <= 768 ? 16 : 32;
+        const travel = vw <= 768 ? 42 : 56;
 
-        // Single shared scroll progress drives BOTH top-left ("Boot & Run") and bottom-right ("Instantly.") simultaneously!
-        const pSync = Math.max(0, Math.min(1, (vh * 0.94 - rect.top) / (vh * 0.66)));
-        const eSync = 1 - Math.pow(1 - pSync, 2.3);
-        const leftShift = -(1 - eSync) * travel;
-        const rightShift = (1 - eSync) * travel;
+        // Continuous progress across full section visibility: 0.0 (entering bottom) -> 0.5 (centered) -> 1.0 (leaving top)
+        // Symmetrical around 0.5 so scrolling DOWN slides BOTH words IN from left/right edges to 0 and back out,
+        // and scrolling UP reverses smoothly back IN from both edges to 0 again!
+        const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+        const distFromCenter = Math.min(1, Math.abs(progress - 0.5) / 0.44);
+        const easedEdge = Math.pow(distFromCenter, 1.35);
 
-        const zoom = 1.09 - eSync * 0.09;
-        const fade = Math.max(0.22, Math.min(1, (eSync - 0.08) / 0.72));
+        const leftShift = -easedEdge * travel;
+        const rightShift = easedEdge * travel;
+        const centerPresence = 1 - easedEdge;
+
+        const zoom = 1.08 - centerPresence * 0.08;
+        const fade = Math.max(0.18, Math.min(1, centerPresence * 1.25));
 
         el.style.setProperty('--split-left', leftShift.toFixed(3));
         el.style.setProperty('--split-right', rightShift.toFixed(3));
@@ -1131,7 +1136,7 @@
     if (!window.__siraPlatformUiLoaded && !document.querySelector('script[src*="siraos-platform-ui.js"]')) {
       window.__siraPlatformUiLoaded = true;
       const uiScript = document.createElement('script');
-      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=10.1`;
+      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=10.3`;
       uiScript.async = true;
       document.body.appendChild(uiScript);
     }
