@@ -1,6 +1,28 @@
-/* Unique Eye Centre Limited — Online Ophthalmic Store, Checkout & Booking Engine */
+/* ==========================================================================
+   Unique Eye Centre Limited — Flagship Motion, Scroll Choreography & Store v2.0
+   ========================================================================== */
 
 const UEC_PRODUCTS = [
+  {
+    id: 'keeler-psl-portable-slit-lamp',
+    name: 'Keeler PSL Classic Portable Handheld Slit Lamp',
+    brand: 'Keeler',
+    cat: 'diagnostics',
+    catLabel: 'Diagnostic Instruments',
+    badge: '★ Keeler Major Partner',
+    badgeClass: 'crimson',
+    priceNgn: 4850000,
+    priceUsd: 3150,
+    unit: 'With Charging Base & Case',
+    img: 'media/equip-diagnostics.jpg',
+    desc: 'Machined aluminum UK-engineered handheld slit lamp from Keeler—ideal for ward rounds, pediatric screening, elderly domiciliary care, and multi-state vision outreaches.',
+    specs: [
+      '10× and 16× crisp British optical magnification',
+      'Precision-machined aluminum chassis built for clinical longevity',
+      '1 mm square illumination patch for anterior chamber flare grading',
+      'Direct Keeler warranty, rechargeable lithium handle & carry case'
+    ]
+  },
   {
     id: 'slit-lamp-digital-5step',
     name: 'Digital 5-Step LED Clinical Slit Lamp Biomicroscope',
@@ -16,29 +38,9 @@ const UEC_PRODUCTS = [
     desc: 'High-resolution Galilean 5-step drum magnification (6×–40×) LED slit lamp with crisp coaxial illumination, yellow barrier filter, and applanation tonometer mount.',
     specs: [
       '5-step Galilean optical drum (6×, 10×, 16×, 25×, 40×)',
-      'Cool high-CRI LED illumination with 50,000-hr life',
+      'Cool high-CRI LED illumination with 50,000-hr service life',
       'Optional digital imaging beam splitter & camera adapter',
       'Includes installation, calibration & 12-month servicing guarantee'
-    ]
-  },
-  {
-    id: 'keeler-psl-portable-slit-lamp',
-    name: 'Keeler PSL Classic Portable Handheld Slit Lamp',
-    brand: 'Keeler',
-    cat: 'diagnostics',
-    catLabel: 'Diagnostic Instruments',
-    badge: 'UK Precision OEM',
-    badgeClass: '',
-    priceNgn: 4850000,
-    priceUsd: 3150,
-    unit: 'With Charging Base & Case',
-    img: 'media/equip-diagnostics.jpg',
-    desc: 'Machined aluminum UK-engineered handheld slit lamp ideal for ward rounds, pediatric screening, elderly domiciliary care, and community eye outreaches.',
-    specs: [
-      '10× and 16× crisp optical magnification',
-      'Precision-machined aluminum chassis built for clinical durability',
-      '1 mm square illumination patch for anterior chamber flare grading',
-      'Rechargeable lithium power handle + protective carry case'
     ]
   },
   {
@@ -258,7 +260,7 @@ const UEC_PRODUCTS = [
       '100× authentic individually sealed iCare single-use tonometer probes',
       '100× sterile Fluorescein Sodium ophthalmic diagnostic strips',
       '100× Schirmer Tear Test calibrated strips + 500× slit lamp chinrest papers',
-      'Same-day Victoria Island pickup or next-day Lagos dispatch'
+      'Same-day Victoria Island pickup or next-day multi-state dispatch'
     ]
   },
   {
@@ -313,7 +315,7 @@ const UEC_PRODUCTS = [
     priceUsd: 55,
     unit: 'Frame + Custom Lenses',
     img: 'media/optical-boutique.jpg',
-    desc: 'Featherweight hypoallergenic titanium or sculpted Italian-style acetate frame fitted with crisp anti-reflective, blue-light-filtering single-vision or photochromic lenses.',
+    desc: 'Featherweight hypoallergenic titanium or sculpted tortoise-shell frame fitted with crisp anti-reflective, blue-light-filtering single-vision or photochromic lenses.',
     specs: [
       'Choice of Executive Titanium, Tortoise Acetate, or Rimless designs',
       'Anti-reflective, scratch-resistant & UV400 digital screen filter coating',
@@ -358,7 +360,7 @@ const UEC_PRODUCTS = [
       'Diagnostic audit for up to 5 ophthalmic instruments per visit',
       'Slit lamp optical alignment, tonometer accuracy & power-supply test',
       'Detailed spare-parts quotation or turnkey new-clinic procurement blueprint',
-      'Available across Lagos, Abuja & nationwide by schedule'
+      'Available across Lagos, Abuja FCT & nationwide by schedule'
     ]
   }
 ];
@@ -370,24 +372,22 @@ const state = {
   search: '',
   sort: 'featured',
   cart: [],
-  delivery: 'pickup',
   paymentMethod: 'Debit / Credit Card (Visa · Mastercard · Verve)'
 };
 
 try {
-  const saved = JSON.parse(localStorage.getItem('uec_cart_v1') || '[]');
+  const saved = JSON.parse(localStorage.getItem('uec_cart_v2') || '[]');
   if (Array.isArray(saved)) state.cart = saved;
 } catch {}
 
 function saveCart() {
-  try { localStorage.setItem('uec_cart_v1', JSON.stringify(state.cart)); } catch {}
+  try { localStorage.setItem('uec_cart_v2', JSON.stringify(state.cart)); } catch {}
 }
 
 function formatMoney(ngn, usd) {
-  if (state.currency === 'USD') {
-    return '$' + Number(usd).toLocaleString('en-US');
-  }
-  return '₦' + Number(ngn).toLocaleString('en-NG');
+  return state.currency === 'USD'
+    ? '$' + Number(usd).toLocaleString('en-US')
+    : '₦' + Number(ngn).toLocaleString('en-NG');
 }
 
 function showToast(msg) {
@@ -398,6 +398,54 @@ function showToast(msg) {
   clearTimeout(showToast._t);
   showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
 }
+
+/* ---------- 1. HERO 4-SLIDE CINEMATIC CONTROLLER ---------- */
+let heroIdx = 0;
+let heroTimer = null;
+
+window.goHeroSlide = function (idx) {
+  const slides = Array.from(document.querySelectorAll('#heroSlider .hero-slide'));
+  const pills = Array.from(document.querySelectorAll('#heroSlider .slider-pill'));
+  if (!slides.length) return;
+  heroIdx = (idx + slides.length) % slides.length;
+  slides.forEach((s, i) => s.classList.toggle('active', i === heroIdx));
+  pills.forEach((p, i) => p.classList.toggle('active', i === heroIdx));
+  restartHeroAuto();
+};
+
+window.stepHeroSlide = function (delta) {
+  window.goHeroSlide(heroIdx + delta);
+};
+
+function restartHeroAuto() {
+  clearInterval(heroTimer);
+  heroTimer = setInterval(() => window.goHeroSlide(heroIdx + 1), 5200);
+}
+
+/* ---------- 2. STICKY SPLIT-SCROLL STORY SYNC ---------- */
+let activeStoryIdx = 0;
+window.setStoryStep = function (idx) {
+  const steps = Array.from(document.querySelectorAll('#storySteps .story-step'));
+  const layers = Array.from(document.querySelectorAll('#storyDeck .story-layer'));
+  const titleEl = document.getElementById('storyFrameTitle');
+  if (idx < 0 || idx >= steps.length) return;
+  activeStoryIdx = idx;
+  steps.forEach((s, i) => s.classList.toggle('active', i === idx));
+  layers.forEach((l, i) => l.classList.toggle('active', i === idx));
+  if (titleEl) titleEl.textContent = steps[idx].getAttribute('data-step-title') || '';
+};
+
+/* ---------- 3. BRAND JUMP & SHOP ENGINE ---------- */
+window.jumpBrand = function (brandName) {
+  state.brand = brandName;
+  state.category = 'ALL';
+  const sel = document.getElementById('brandSelect');
+  if (sel) sel.value = brandName;
+  syncFilterButtons();
+  renderProducts();
+  document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+  showToast(`Filtered Online Shop to ${brandName}`);
+};
 
 function getFilteredProducts() {
   const q = state.search.trim().toLowerCase();
@@ -427,16 +475,16 @@ function renderProducts() {
 
   if (!items.length) {
     grid.innerHTML = `
-      <div style="grid-column:1/-1; background:#fff; border:1px solid var(--line); border-radius:18px; padding:42px 24px; text-align:center;">
-        <h3 style="margin:0 0 8px; color:var(--navy);">No matching equipment found</h3>
-        <p style="margin:0 0 16px; color:var(--muted);">Try clearing your filters—or contact our Victoria Island desk for custom OEM ophthalmic models.</p>
+      <div style="grid-column:1/-1; background:#fff; border:1px solid var(--line); border-radius:22px; padding:42px 24px; text-align:center;">
+        <h3 style="margin:0 0 8px;">No matching equipment found</h3>
+        <p style="margin:0 0 16px; color:var(--muted);">Reset filters or contact our Victoria Island desk for special OEM ophthalmic models.</p>
         <button type="button" class="btn btn-navy btn-sm" onclick="resetShopFilters()">Reset All Filters</button>
       </div>`;
     return;
   }
 
   grid.innerHTML = items.map((p) => `
-    <article class="product-card">
+    <article class="product-card" data-specular>
       <div class="prod-img-wrap" style="cursor:pointer;" onclick="openQuickView('${p.id}')">
         <img src="${p.img}" alt="${p.name}" loading="lazy">
         <span class="prod-badge ${p.badgeClass}">${p.badge}</span>
@@ -452,11 +500,12 @@ function renderProducts() {
         </div>
         <div class="prod-actions">
           <button type="button" class="btn btn-primary btn-sm" onclick="addProductById('${p.id}', false)">+ Add to Cart</button>
-          <button type="button" class="btn-quote-icon" onclick="openQuickView('${p.id}')">Details</button>
+          <button type="button" class="btn-quote-icon" onclick="openQuickView('${p.id}')">Specs</button>
         </div>
       </div>
     </article>
   `).join('');
+  attachSpecular();
 }
 
 window.resetShopFilters = function () {
@@ -488,6 +537,7 @@ function syncFilterButtons() {
   });
 }
 
+/* ---------- 4. CART & CHECKOUT ENGINE ---------- */
 window.addProductById = function (id, openImmediately = false) {
   const prod = UEC_PRODUCTS.find((p) => p.id === id);
   if (!prod) return;
@@ -496,6 +546,11 @@ window.addProductById = function (id, openImmediately = false) {
   else state.cart.push({ id: prod.id, qty: 1 });
   saveCart();
   renderCart();
+  const badge = document.getElementById('headerCartCount');
+  if (badge) {
+    badge.classList.add('bump');
+    setTimeout(() => badge.classList.remove('bump'), 260);
+  }
   showToast(`✓ Added "${prod.name}" to your cart`);
   if (openImmediately) openCart();
 };
@@ -513,17 +568,11 @@ function getDeliveryFee() {
   const sel = document.getElementById('deliveryMethod');
   if (!sel || state.cart.length === 0) return { ngn: 0, usd: 0, label: 'Victoria Island Showroom Pickup' };
   const opt = sel.options[sel.selectedIndex];
-  return {
-    ngn: Number(opt.dataset.ngn || 0),
-    usd: Number(opt.dataset.usd || 0),
-    label: opt.textContent
-  };
+  return { ngn: Number(opt.dataset.ngn || 0), usd: Number(opt.dataset.usd || 0), label: opt.textContent };
 }
 
 function getCartTotals() {
-  let subNgn = 0;
-  let subUsd = 0;
-  let count = 0;
+  let subNgn = 0, subUsd = 0, count = 0;
   const detailed = state.cart.map((entry) => {
     const p = UEC_PRODUCTS.find((x) => x.id === entry.id);
     if (!p) return null;
@@ -534,15 +583,9 @@ function getCartTotals() {
   }).filter(Boolean);
   const ship = getDeliveryFee();
   return {
-    items: detailed,
-    count,
-    subNgn,
-    subUsd,
-    shipNgn: ship.ngn,
-    shipUsd: ship.usd,
-    shipLabel: ship.label,
-    totalNgn: subNgn + ship.ngn,
-    totalUsd: subUsd + ship.usd
+    items: detailed, count, subNgn, subUsd,
+    shipNgn: ship.ngn, shipUsd: ship.usd, shipLabel: ship.label,
+    totalNgn: subNgn + ship.ngn, totalUsd: subUsd + ship.usd
   };
 }
 
@@ -555,8 +598,8 @@ function renderCart() {
     listEl.innerHTML = `
       <div class="cart-empty">
         <div style="font-size:2.4rem; margin-bottom:10px;">🛒</div>
-        <strong style="color:var(--navy); display:block; margin-bottom:6px;">Your cart is empty</strong>
-        <p style="font-size:0.86rem; margin:0 0 16px;">Add ophthalmic instruments, consumables, eye supplements, or clinical consultations to order online or generate an institutional Pro-Forma invoice.</p>
+        <strong style="color:#000; display:block; margin-bottom:6px; font-family:var(--font-display); font-size:1.15rem;">Your cart is empty</strong>
+        <p style="font-size:0.86rem; margin:0 0 16px;">Add Keeler instruments, consumables, eye supplements, or clinical consultations to check out or generate a Hospital Pro-Forma Invoice.</p>
         <button type="button" class="btn btn-navy btn-sm" onclick="closeCart()">Browse Online Shop</button>
       </div>`;
   } else {
@@ -572,7 +615,7 @@ function renderCart() {
               <span>${item.qty}</span>
               <button type="button" onclick="updateCartQty('${item.id}', 1)" aria-label="Increase">+</button>
             </div>
-            <strong style="font-size:0.88rem; color:var(--navy);">${formatMoney(item.priceNgn * item.qty, item.priceUsd * item.qty)}</strong>
+            <strong style="font-size:0.9rem; color:#000;">${formatMoney(item.priceNgn * item.qty, item.priceUsd * item.qty)}</strong>
           </div>
         </div>
       </div>
@@ -601,23 +644,22 @@ window.openQuickView = function (id) {
   document.getElementById('qvTitle').textContent = p.name;
   document.getElementById('qvBody').innerHTML = `
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:22px; align-items:start;">
-      <div style="border-radius:16px; overflow:hidden; border:1px solid var(--line); background:var(--surface-alt);">
+      <div style="border-radius:18px; overflow:hidden; border:1px solid var(--line); background:#f4f7fc;">
         <img src="${p.img}" alt="${p.name}" style="width:100%; aspect-ratio:4/3; object-fit:cover;">
       </div>
       <div>
-        <div style="font-size:1.55rem; font-weight:800; color:var(--navy-deep); margin-bottom:4px;">${formatMoney(p.priceNgn, p.priceUsd)}</div>
-        <div style="font-size:0.82rem; color:var(--emerald); font-weight:700; margin-bottom:12px;">✓ ${p.unit} · Genuine OEM Warranty &amp; Nationwide Delivery</div>
+        <div style="font-family:var(--font-display); font-size:1.75rem; font-weight:900; color:#000; margin-bottom:4px;">${formatMoney(p.priceNgn, p.priceUsd)}</div>
+        <div style="font-size:0.82rem; color:var(--emerald); font-weight:800; margin-bottom:12px;">✓ ${p.unit} · Genuine OEM Warranty &amp; Nationwide Delivery</div>
         <p style="font-size:0.9rem; color:var(--muted); margin:0 0 14px;">${p.desc}</p>
-        <ul class="pillar-list" style="margin-bottom:18px;">
+        <ul class="bento-checks" style="margin-bottom:18px;">
           ${p.specs.map((s) => `<li>${s}</li>`).join('')}
         </ul>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" onclick="addProductById('${p.id}', true); closeQuickView();">Add to Cart &amp; Checkout</button>
+          <button type="button" class="btn btn-primary btn-flash" onclick="addProductById('${p.id}', true); closeQuickView();">Add to Cart &amp; Checkout</button>
           <a href="https://wa.me/2348033466876?text=${encodeURIComponent(`Hello Unique Eye Centre Ltd, I would like to order or request a quote for: ${p.name} (${p.brand}).`)}" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp Inquiry</a>
         </div>
       </div>
-    </div>
-  `;
+    </div>`;
   document.getElementById('quickViewModal').classList.add('open');
 };
 
@@ -625,7 +667,7 @@ window.closeQuickView = function () {
   document.getElementById('quickViewModal').classList.remove('open');
 };
 
-function openCheckout(preferQuote = false) {
+window.openCheckout = function (preferQuote = false) {
   const totals = getCartTotals();
   if (!totals.items.length && !preferQuote) {
     showToast('Add an item to your cart first to check out.');
@@ -646,29 +688,150 @@ function openCheckout(preferQuote = false) {
   if (totals.items.length) {
     mini.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <strong style="color:var(--navy);">Order Summary (${totals.count} item${totals.count > 1 ? 's' : ''})</strong>
-        <strong style="color:var(--crimson); font-size:1.05rem;">${formatMoney(totals.totalNgn, totals.totalUsd)}</strong>
+        <strong style="color:#000;">Order Summary (${totals.count} item${totals.count > 1 ? 's' : ''})</strong>
+        <strong style="color:var(--crimson); font-family:var(--font-display); font-size:1.18rem;">${formatMoney(totals.totalNgn, totals.totalUsd)}</strong>
       </div>
-      <div style="color:var(--muted); font-size:0.82rem; display:grid; gap:4px;">
+      <div style="color:var(--muted); font-size:0.83rem; display:grid; gap:4px;">
         ${totals.items.map((i) => `<div>• ${i.qty}× ${i.name} (${formatMoney(i.priceNgn * i.qty, i.priceUsd * i.qty)})</div>`).join('')}
-        <div style="margin-top:4px; color:var(--navy);"><strong>Fulfillment:</strong> ${totals.shipLabel}</div>
+        <div style="margin-top:4px; color:#000;"><strong>Fulfillment:</strong> ${totals.shipLabel}</div>
       </div>`;
   } else {
     mini.innerHTML = `
-      <strong style="color:var(--navy); display:block; margin-bottom:4px;">Institutional Pro-Forma / Custom Equipment Quotation</strong>
-      <span style="color:var(--muted); font-size:0.82rem;">Specify the equipment or clinic setup bundle you need in the notes below and our Victoria Island sales desk will issue an official Pro-Forma Invoice immediately.</span>`;
+      <strong style="color:#000; display:block; margin-bottom:4px;">Institutional Pro-Forma / Multi-State Hospital Quotation</strong>
+      <span style="color:var(--muted); font-size:0.83rem;">List your desired Keeler / ophthalmic instruments or clinic setup scope below and our Victoria Island HQ desk will issue an official Pro-Forma Invoice promptly.</span>`;
   }
 
   document.getElementById('checkoutModal').classList.add('open');
-}
+};
 
 window.closeCheckout = function () {
   document.getElementById('checkoutModal').classList.remove('open');
 };
 
+/* ---------- 5. SPECULAR MOUSE-FOLLOW GLOW ---------- */
+function attachSpecular() {
+  document.querySelectorAll('[data-specular]').forEach((card) => {
+    if (card._specBound) return;
+    card._specBound = true;
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+      card.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+    }, { passive: true });
+  });
+}
+
+/* ---------- 6. ANIMATED KPI COUNT-UP + SCROLL REVEALS + SCROLL CHOREOGRAPHY ---------- */
+function initScrollEffects() {
+  const header = document.getElementById('siteHeader');
+  const progress = document.getElementById('scrollProgress');
+  const expandEl = document.getElementById('expandStage');
+  const storySteps = Array.from(document.querySelectorAll('#storySteps .story-step'));
+  const navLinks = Array.from(document.querySelectorAll('#mainNav a'));
+  const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+  // One-Shot Scroll Reveal Observer
+  const revObs = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        revObs.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('[data-reveal]').forEach((el) => revObs.observe(el));
+
+  // Animated Count-Up KPI Numbers
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      countObs.unobserve(el);
+      const target = parseFloat(el.dataset.countTo || '0');
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const dur = 1150;
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = target * eased;
+        el.textContent = prefix + (decimals ? val.toFixed(decimals) : Math.round(val).toLocaleString('en-US')) + suffix;
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.35 });
+  document.querySelectorAll('[data-count-to]').forEach((el) => countObs.observe(el));
+
+  // Unified 60/120fps rAF Scroll Handler
+  let ticking = false;
+  function onScrollFrame() {
+    const sy = window.scrollY || 0;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+    // 1. Scroll progress bar
+    if (progress) progress.style.transform = `scaleX(${Math.min(1, sy / maxScroll)})`;
+
+    // 2. Transparent-to-frosted floating liquid glass header
+    if (header) header.classList.toggle('scrolled', sy > 60);
+
+    // 3. Nearest-to-center Pinned Story Step sync
+    if (storySteps.length) {
+      const targetY = window.innerHeight * 0.44;
+      let bestIdx = activeStoryIdx;
+      let bestDist = Infinity;
+      for (let i = 0; i < storySteps.length; i++) {
+        const rect = storySteps[i].getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) continue;
+        const dist = Math.abs((rect.top + rect.height * 0.5) - targetY);
+        if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+      }
+      if (bestIdx !== activeStoryIdx) window.setStoryStep(bestIdx);
+    }
+
+    // 4. Center-to-Full-Width Scroll-Expanding Community Stage
+    if (expandEl) {
+      const r = expandEl.getBoundingClientRect();
+      const vis = 1 - Math.min(1, Math.max(0, Math.abs(r.top + r.height * 0.35 - window.innerHeight * 0.55) / (window.innerHeight * 0.7)));
+      expandEl.style.setProperty('--expand-scale', (0.955 + vis * 0.045).toFixed(4));
+    }
+
+    // 5. Active section nav highlight
+    let currentId = '';
+    for (const sec of sections) {
+      if (sec.getBoundingClientRect().top <= 160) currentId = '#' + sec.id;
+    }
+    if (currentId) {
+      navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === currentId));
+    }
+
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScrollFrame);
+    }
+  }, { passive: true });
+  onScrollFrame();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderProducts();
   renderCart();
+  attachSpecular();
+  initScrollEffects();
+
+  // Start Hero Auto-Advance with Pause on Hover
+  const sliderEl = document.getElementById('heroSlider');
+  if (sliderEl) {
+    sliderEl.addEventListener('mouseenter', () => clearInterval(heroTimer));
+    sliderEl.addEventListener('mouseleave', restartHeroAuto);
+    restartHeroAuto();
+  }
 
   // Currency Toggle
   document.querySelectorAll('.curr-btn').forEach((btn) => {
@@ -689,7 +852,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Brand Strip Click
+  // Brand Ribbon Click
   document.querySelectorAll('#brandsBar .brand-chip').forEach((chip) => {
     chip.addEventListener('click', () => {
       state.brand = chip.dataset.brand;
@@ -700,7 +863,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Dropdowns & Search
+  // Search & Selects
   document.getElementById('brandSelect').addEventListener('change', (e) => {
     state.brand = e.target.value;
     syncFilterButtons();
@@ -715,13 +878,12 @@ document.addEventListener('DOMContentLoaded', () => {
     renderProducts();
   });
 
-  // Cart & Delivery
+  // Cart Controls
   document.getElementById('openCartBtn').addEventListener('click', openCart);
   document.getElementById('closeCartBtn').addEventListener('click', closeCart);
   document.getElementById('cartBackdrop').addEventListener('click', closeCart);
   document.getElementById('deliveryMethod').addEventListener('change', renderCart);
   document.getElementById('proceedCheckoutBtn').addEventListener('click', () => openCheckout(false));
-  document.getElementById('heroQuoteBtn').addEventListener('click', () => openCheckout(true));
 
   // Mobile Menu
   document.getElementById('mobileMenuBtn').addEventListener('click', () => {
@@ -779,9 +941,9 @@ document.addEventListener('DOMContentLoaded', () => {
     okWrap.innerHTML = `
       <div class="order-success-box">
         <div class="success-check">✓</div>
-        <h3 style="margin:0 0 6px; font-family:var(--font-display); color:var(--navy-deep);">Order Reference ${orderRef} Created!</h3>
+        <h3 style="margin:0 0 6px;">Order Reference ${orderRef} Created!</h3>
         <p style="margin:0; color:var(--muted); font-size:0.9rem;">
-          Thank you, <strong>${name}</strong>. Send your order summary directly to our Victoria Island desk via WhatsApp or Email below for instant dispatch confirmation, card payment link, or stamped Pro-Forma Invoice.
+          Thank you, <strong>${name}</strong>. Send your summary straight to our Victoria Island &amp; multi-state sales desk via WhatsApp or Email for instant dispatch confirmation, card payment link, or stamped Pro-Forma Invoice.
         </p>
         <div class="receipt-box">
           <div><strong>Reference:</strong> ${orderRef}</div>
@@ -790,11 +952,11 @@ document.addEventListener('DOMContentLoaded', () => {
           <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--line);">
             <strong>Items:</strong><br>${itemsText.replace(/\n/g, '<br>')}
           </div>
-          <div style="margin-top:8px; font-size:1rem; color:var(--crimson);"><strong>Total: ${totalStr}</strong></div>
+          <div style="margin-top:8px; font-family:var(--font-display); font-size:1.1rem; color:var(--crimson);"><strong>Total: ${totalStr}</strong></div>
         </div>
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
           <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">💬 Confirm Order on WhatsApp (0803 346 6876)</a>
-          <a href="${mailUrl}" class="btn btn-navy btn-lg">✉ Email Receipt to Customer Service</a>
+          <a href="${mailUrl}" class="btn btn-navy btn-lg">✉ Email Receipt</a>
           <button type="button" class="btn btn-outline" onclick="window.print()">🖨 Print Receipt</button>
         </div>
       </div>`;
