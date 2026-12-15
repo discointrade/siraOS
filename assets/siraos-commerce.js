@@ -507,12 +507,12 @@
         } else if (item.apkUrl && item.iosUrl) {
           const resolvedApk = /^https?:\/\//i.test(item.apkUrl) ? item.apkUrl : `${root}${item.apkUrl}`;
           const resolvedIos = /^https?:\/\//i.test(item.iosUrl) ? item.iosUrl : `${root}${item.iosUrl}`;
-          actionsHtml = `<div class="p-actions" style="flex-direction:column; gap:8px;">
-            <div style="display:flex; gap:8px; width:100%;">
-              <a class="btn btn-emerald" style="flex:1; gap:6px;" href="${resolvedApk}" download>${ANDROID_SVG} Android APK</a>
-              <a class="btn btn-black" style="flex:1; gap:6px;" href="${resolvedIos}" download>${APPLE_SVG} iOS Profile</a>
+          actionsHtml = `<div class="p-actions" style="flex-direction:column; gap:8px; width:100%;">
+            <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; width:100%;">
+              <a class="btn btn-emerald btn-sm" style="min-width:0; padding:10px 8px; font-size:0.8rem; gap:5px;" href="${resolvedApk}" download>${ANDROID_SVG} Android APK</a>
+              <a class="btn btn-black btn-sm" style="min-width:0; padding:10px 8px; font-size:0.8rem; gap:5px;" href="${resolvedIos}" download>${APPLE_SVG} iOS Profile</a>
             </div>
-            <button class="btn btn-primary btn-block" onclick="SiraCommerce.buyNow('${item.id}')">Unlock Pro · Start 15-Day Free Trial</button>
+            <button class="btn btn-primary btn-sm btn-block" style="padding:11px 12px; white-space:normal;" onclick="SiraCommerce.buyNow('${item.id}')">Unlock Pro · Start 15-Day Trial</button>
           </div>`;
         } else if (item.apkUrl) {
           const resolvedApk = /^https?:\/\//i.test(item.apkUrl) ? item.apkUrl : `${root}${item.apkUrl}`;

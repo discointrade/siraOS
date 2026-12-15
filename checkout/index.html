@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://www.paypal.com" crossorigin>
   <link rel="preconnect" href="https://web.squarecdn.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/siraos-bright.css?v=10.1">
+  <link rel="stylesheet" href="../assets/siraos-bright.css?v=10.2">
   <style>
     body {
       background:
@@ -59,12 +59,25 @@
       margin-bottom: 24px;
     }
     .co-head h1 { font-size: clamp(1.75rem, 3.1vw, 2.45rem); letter-spacing: -0.03em; }
-    .co-layout { display: grid; grid-template-columns: 1.26fr 0.82fr; gap: 28px; align-items: start; }
-    @media (max-width: 960px) { .co-layout { grid-template-columns: 1fr; } }
+    .co-layout { display: grid; grid-template-columns: minmax(0, 1.26fr) minmax(0, 0.82fr); gap: 28px; align-items: start; }
+    @media (max-width: 960px) { .co-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
 
     .co-panel {
       background: #ffffff; border: 1px solid rgba(10, 22, 51, 0.09); border-radius: 26px;
       padding: 28px; box-shadow: 0 24px 64px -26px rgba(0, 48, 135, 0.14), 0 2px 6px rgba(10,22,51,0.03);
+      min-width: 0; max-width: 100%; overflow: hidden;
+    }
+    @media (max-width: 640px) {
+      .co-topbar-inner { padding: 10px 14px; }
+      .co-stage { padding: 18px 12px 92px; }
+      .co-panel { padding: 18px 14px; border-radius: 20px; }
+      .co-step-head { align-items: flex-start; }
+      .co-step-head h2 { font-size: 1.04rem !important; line-height: 1.25; }
+      .co-panel .btn { white-space: normal; text-align: center; }
+      .trial-auto-head .btn { width: 100%; justify-content: center; }
+      .sovereign-pay-box { padding: 14px 12px; }
+      .locked-amount-ribbon { padding: 10px 12px; }
+      .return-pill { font-size: 0.78rem; padding: 6px 12px; }
     }
     .co-summary-pin { position: sticky; top: 82px; }
     .co-step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
@@ -583,7 +596,7 @@
     <div id="receiptWorkspace" style="display:none;"></div>
   </main>
 
-  <script src="../assets/siraos-commerce.js?v=10.1"></script>
+  <script src="../assets/siraos-commerce.js?v=10.2"></script>
   <script>
     let paypalSdkLoaded = false, paypalSdkLoading = false, lastRenderedTotal = '';
     let squareSdkPromise = null, squarePayments = null, squareCard = null, squareMounted = false, squareMountPromise = null;
