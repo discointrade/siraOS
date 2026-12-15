@@ -151,7 +151,7 @@
             </div>
           </div>
 
-          <div class="tab-bar" style="margin-top:12px;margin-bottom:10px;">
+          <div class="tab-bar" style="margin-top:12px;margin-bottom:10px;flex-wrap:wrap;overflow-x:visible;">
             ${[
               ['full', 'Full Globe'],
               ['cornea', 'Cornea & Tear'],
@@ -482,11 +482,7 @@
         ctx.arc(macX, macY, R * 0.22, 0, Math.PI * 2);
         ctx.fill();
 
-        // Labels
-        ctx.fillStyle = '#ffffff';
-        ctx.font = `700 ${Math.round(W * 0.021)}px sans-serif`;
-        ctx.fillText(`Optic Disc C/D ${snap.cdRatio.toFixed(2)}`, discX - discR * 1.1, discY - discR - 8);
-        ctx.fillText(`Macula ${snap.macula}%`, macX - 24, macY + R * 0.28);
+        // Labels rendered cleanly outside globe clip below
       } else if (rt.layer === 'cutaway') {
         // Cross-section sagittal cutaway showing Cornea -> Lens -> Vitreous -> Retina -> Optic Nerve
         ctx.fillStyle = '#0f172a';
@@ -515,12 +511,6 @@
         ctx.strokeStyle = '#7dd3fc';
         ctx.lineWidth = 4;
         ctx.stroke();
-
-        // Labels
-        ctx.fillStyle = '#e0f2fe';
-        ctx.font = `700 ${Math.round(W * 0.02)}px sans-serif`;
-        ctx.fillText(`Lens Opacity: ${snap.lensOpacity}%`, cx - R * 0.52, cy - R * 0.45);
-        ctx.fillText(`Retina / Macula: ${snap.macula}%`, cx + R * 0.08, cy + R * 0.55);
       } else if (facingFront) {
         // Anterior Iris, Pupil, Cataract Lens Overlay & Corneal Tear Film sheen
         const ix = cx + lookX;
@@ -590,6 +580,33 @@
         ctx.fill();
         ctx.restore();
       }
+      ctx.restore();
+
+      // Unclipped crisp bottom telemetry caption bar for active anatomical layer
+      ctx.save();
+      const capText = (rt.layer === 'retina' || rt.layer === 'optic')
+        ? `Optic Disc C/D: ${snap.cdRatio.toFixed(2)}   ·   Macular Integrity: ${snap.macula}%`
+        : (rt.layer === 'cutaway')
+          ? `Lens Opacity: ${snap.lensOpacity}%   ·   Retina / Macula: ${snap.macula}%`
+          : `Corneal Tear Film: ${snap.tearFilm}%   ·   Lens Clarity: ${100 - snap.lensOpacity}%`;
+      const fSize = Math.max(12, Math.round(W * 0.022));
+      ctx.font = `700 ${fSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      const tw = ctx.measureText(capText).width;
+      const bw = Math.min(W - 24, tw + 26);
+      const bh = fSize + 14;
+      const bx = cx - bw / 2;
+      const by = H - bh - 12;
+      ctx.fillStyle = 'rgba(4, 11, 29, 0.80)';
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, bw, bh, 999);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#e0f2fe';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(capText, cx, by + bh / 2);
       ctx.restore();
 
       // Animated AI laser scan sweep line
@@ -731,10 +748,10 @@
               <div style="font-weight:800;font-size:0.98rem;margin-bottom:4px;">AI Alignment Reticle Ready</div>
               <div style="font-size:0.78rem;opacity:0.82;max-width:290px;margin:0 auto;">Tap <strong>Start Live Camera</strong> or <strong>Upload Eye Photo</strong> to run real-time lighting, focus & stability scoring.</div>
             </div>
-            <div class="scan-reticle" id="scanReticle"></div>
+            <div class="scan-reticle ${rt.liveMetrics.quality >= 68 ? 'pass' : rt.liveMetrics.quality > 0 ? 'reject' : ''}" id="scanReticle"></div>
             <div class="canvas-hud-top">
-              <span class="hud-pill" id="scanQualityPill">Quality: -- / 100</span>
-              <span class="hud-pill" id="scanGatePill">Gate: Standby</span>
+              <span class="hud-pill" id="scanQualityPill">Quality: ${rt.liveMetrics.quality ? rt.liveMetrics.quality : '--'} / 100</span>
+              <span class="hud-pill" id="scanGatePill">${rt.liveMetrics.quality >= 68 ? 'Gate: PASS ✓' : rt.liveMetrics.quality > 0 ? 'Gate: REJECT (<68)' : 'Gate: Standby'}</span>
             </div>
           </div>
 
@@ -751,20 +768,20 @@
           <!-- Real-Time Quality Telemetry Bars -->
           <div class="grid-2" style="margin-top:12px;gap:10px;">
             <div>
-              <div style="display:flex;justify-content:space-between;font-size:0.74rem;margin-bottom:3px;"><span>☀ Lighting Calibration</span><strong id="mLightVal">--%</strong></div>
-              <div class="meter-track"><div class="meter-fill" id="mLightBar" style="width:0%;"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.74rem;margin-bottom:3px;"><span>☀ Lighting Calibration</span><strong id="mLightVal">${rt.liveMetrics.lighting ? rt.liveMetrics.lighting + '%' : '--%'}</strong></div>
+              <div class="meter-track"><div class="meter-fill ${rt.liveMetrics.lighting >= 72 ? '' : rt.liveMetrics.lighting >= 52 ? 'warn' : rt.liveMetrics.lighting > 0 ? 'danger' : ''}" id="mLightBar" style="width:${rt.liveMetrics.lighting || 0}%;"></div></div>
             </div>
             <div>
-              <div style="display:flex;justify-content:space-between;font-size:0.74rem;margin-bottom:3px;"><span>🎯 Focus / Blur Score</span><strong id="mFocusVal">--%</strong></div>
-              <div class="meter-track"><div class="meter-fill" id="mFocusBar" style="width:0%;"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.74rem;margin-bottom:3px;"><span>🎯 Focus / Blur Score</span><strong id="mFocusVal">${rt.liveMetrics.focus ? rt.liveMetrics.focus + '%' : '--%'}</strong></div>
+              <div class="meter-track"><div class="meter-fill ${rt.liveMetrics.focus >= 72 ? '' : rt.liveMetrics.focus >= 52 ? 'warn' : rt.liveMetrics.focus > 0 ? 'danger' : ''}" id="mFocusBar" style="width:${rt.liveMetrics.focus || 0}%;"></div></div>
             </div>
             <div>
-              <div style="display:flex;justify-content:space-between;font-size:0.74rem;margin-bottom:3px;"><span>⊕ Alignment Lock</span><strong id="mAlignVal">--%</strong></div>
-              <div class="meter-track"><div class="meter-fill" id="mAlignBar" style="width:0%;"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.74rem;margin-bottom:3px;"><span>⊕ Alignment Lock</span><strong id="mAlignVal">${rt.liveMetrics.alignment ? rt.liveMetrics.alignment + '%' : '--%'}</strong></div>
+              <div class="meter-track"><div class="meter-fill ${rt.liveMetrics.alignment >= 72 ? '' : rt.liveMetrics.alignment >= 52 ? 'warn' : rt.liveMetrics.alignment > 0 ? 'danger' : ''}" id="mAlignBar" style="width:${rt.liveMetrics.alignment || 0}%;"></div></div>
             </div>
             <div>
-              <div style="display:flex;justify-content:space-between;font-size:0.74rem;margin-bottom:3px;"><span>✋ Stability Monitor</span><strong id="mStabVal">--%</strong></div>
-              <div class="meter-track"><div class="meter-fill" id="mStabBar" style="width:0%;"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.74rem;margin-bottom:3px;"><span>✋ Stability Monitor</span><strong id="mStabVal">${rt.liveMetrics.stability ? rt.liveMetrics.stability + '%' : '--%'}</strong></div>
+              <div class="meter-track"><div class="meter-fill ${rt.liveMetrics.stability >= 72 ? '' : rt.liveMetrics.stability >= 52 ? 'warn' : rt.liveMetrics.stability > 0 ? 'danger' : ''}" id="mStabBar" style="width:${rt.liveMetrics.stability || 0}%;"></div></div>
             </div>
           </div>
 

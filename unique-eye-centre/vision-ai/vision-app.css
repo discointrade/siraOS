@@ -62,7 +62,7 @@
 
 /* Elderly Low-Vision Large Accessibility Mode */
 [data-a11y="large"] {
-  font-size: 19px;
+  font-size: 18px;
 }
 [data-a11y="large"] .btn,
 [data-a11y="large"] .pill-btn,
@@ -70,8 +70,15 @@
 [data-a11y="large"] input,
 [data-a11y="large"] select,
 [data-a11y="large"] textarea {
-  min-height: 52px;
-  font-size: 1rem;
+  min-height: 48px;
+  height: auto;
+  line-height: 1.28;
+  font-size: 0.96rem;
+}
+[data-a11y="large"] .side-rail .nav-item {
+  padding: 11px 12px;
+  margin-bottom: 4px;
+  align-items: center;
 }
 [data-a11y="large"] .card {
   border-width: 2px;
@@ -194,7 +201,9 @@ body {
   font: inherit;
   font-size: 0.87rem;
   font-weight: 600;
+  line-height: 1.25;
   padding: 9px 12px;
+  margin-bottom: 2px;
   border-radius: var(--radius-sm);
   cursor: pointer;
   text-align: left;
@@ -1241,6 +1250,25 @@ table.data-table th {
   }
   .tenant-tier-tag {
     display: none;
+  }
+}
+
+@media (max-width: 460px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .top-left {
+    width: 100%;
+  }
+  .tenant-pill {
+    flex: 1;
+    justify-content: flex-start;
+  }
+  .top-right {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 
