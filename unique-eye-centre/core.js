@@ -1141,14 +1141,15 @@
         </footer>`;
     }
 
-    // 4. Shared Cart Command Sheet & Floating WhatsApp Concierge (skip on Admin)
+    // 4. Shared Cart Command Sheet & Floating WhatsApp Concierge (skip on Admin; allow hideFab on Checkout)
     if (!opts.hideCartAndFab && !document.getElementById('cartDrawer')) {
       const shellExtras = document.createElement('div');
-      shellExtras.innerHTML = `
+      const waMarkup = opts.hideFab ? '' : `
         <a class="wa-fab" href="https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent(`Hello ${s.companyName}, I visited your online platform and would like assistance.`)}" target="_blank" rel="noopener" aria-label="Chat with Unique Eye Centre on WhatsApp">
           <i class="live-pulse-dot"></i>
           <span>💬 WhatsApp</span>
-        </a>
+        </a>`;
+      shellExtras.innerHTML = `${waMarkup}
         <div class="drawer-backdrop" id="cartBackdrop"></div>
         <aside class="cart-drawer" id="cartDrawer" aria-label="Order Cart">
           <div class="drawer-head">
