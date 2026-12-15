@@ -423,19 +423,20 @@ button, input, select, textarea { font: inherit; }
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  align-items: center;
 }
 .brand-chip {
-  flex: 1 1 112px;
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 14px;
-  border-radius: 12px;
+  padding: 10px 18px;
+  border-radius: 999px;
   background: var(--surface-alt);
   border: 1px solid var(--line);
   color: var(--navy);
   font-weight: 800;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   letter-spacing: 0.01em;
   cursor: pointer;
   transition: all 0.18s;
@@ -1263,9 +1264,9 @@ button, input, select, textarea { font: inherit; }
 /* Toast Notification */
 .mini-toast {
   position: fixed;
-  left: 50%;
+  left: 24px;
   bottom: 24px;
-  transform: translateX(-50%) translateY(90px);
+  transform: translateY(96px);
   background: var(--navy-deep);
   color: #FFFFFF;
   padding: 12px 20px;
@@ -1275,8 +1276,9 @@ button, input, select, textarea { font: inherit; }
   box-shadow: 0 14px 32px rgba(7, 21, 53, 0.32);
   z-index: 260;
   transition: transform 0.25s ease;
+  pointer-events: none;
 }
-.mini-toast.show { transform: translateX(-50%) translateY(0); }
+.mini-toast.show { transform: translateY(0); }
 
 /* Responsive */
 @media (max-width: 1024px) {
