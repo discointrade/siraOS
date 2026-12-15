@@ -1536,11 +1536,14 @@
                 <span>© ${s.estYear}–2026 <strong>${s.companyName}</strong>. All rights reserved.</span>
                 <span class="footer-dot">·</span>
                 <span>Google Rating ★ ${s.ratingText}</span>
+                <span class="footer-dot">·</span>
+                <span>Engineered by <strong>Nosakhare Alex Usiomoifo (Sir A)</strong></span>
               </div>
               <div class="footer-bottom-actions">
                 <a href="orders.html" class="sira-credit">📦 My Orders</a>
                 <a href="admin.html" class="sira-credit admin-pill">⚙ Admin &amp; Sub-Admin CMS</a>
-                <a href="https://discointrade.github.io/siraOS/siraos/" target="_blank" rel="noopener" class="sira-credit">✦ Crafted with Sir A Studios &amp; siraOS</a>
+                <button type="button" class="sira-credit" style="cursor:pointer;" onclick="window.SiraWelcomeCookie && window.SiraWelcomeCookie.openCookieSettings()">🛡️ Cookie Preferences</button>
+                <a href="https://discointrade.github.io/siraOS/founder/" target="_blank" rel="noopener" class="sira-credit">✦ Sir A Studios &amp; NT Network Solutions</a>
               </div>
             </div>
           </div>
@@ -1781,4 +1784,13 @@
     getAdminSession,
     setAdminSession
   };
+
+  // Load shared Serene Welcome Preloader (24h/IP cache) & Luxury Cookie Consent
+  if (!document.getElementById('siraWelcomeCookieScript')) {
+    const sws = document.createElement('script');
+    sws.id = 'siraWelcomeCookieScript';
+    sws.src = '../assets/sira-welcome-cookie.js?v=1.0';
+    sws.defer = true;
+    document.head.appendChild(sws);
+  }
 })();

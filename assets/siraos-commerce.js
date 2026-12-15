@@ -1203,4 +1203,21 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSite);
   else initSite();
+
+  // Load shared Serene Welcome Preloader (24h/IP cache) & Luxury Cookie Consent across all siraOS pages
+  if (!document.getElementById('siraWelcomeCookieScript')) {
+    const sws = document.createElement('script');
+    sws.id = 'siraWelcomeCookieScript';
+    sws.src = getSiteRoot() + 'assets/sira-welcome-cookie.js?v=1.0';
+    sws.defer = true;
+    document.head.appendChild(sws);
+  }
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-open-legal="cookies"]') : null;
+    if (btn && window.SiraWelcomeCookie && typeof window.SiraWelcomeCookie.openCookieSettings === 'function') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.SiraWelcomeCookie.openCookieSettings();
+    }
+  }, true);
 })();
