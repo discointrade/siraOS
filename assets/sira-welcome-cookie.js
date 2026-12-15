@@ -143,7 +143,7 @@
         font-weight: 850;
         letter-spacing: -0.03em;
         line-height: 1.16;
-        color: #ffffff;
+        color: #ffffff !important;
       }
       .sw-intro {
         margin: 0 auto 22px;
@@ -369,6 +369,9 @@
         border-radius: 24px;
         padding: 22px;
         box-shadow: 0 28px 72px rgba(0, 0, 0, 0.62);
+      }
+      .scm-box h2, #siraCookieBanner h3 {
+        color: #ffffff !important;
       }
       .scm-row {
         display: flex;
