@@ -986,12 +986,14 @@
         el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`;
       }
 
-      // 2. PayPal.com Signature Center-to-Full-Width Scroll-Expanding Live Video/Media
+      // 2. PayPal.com Signature Center-to-Full-Width Scroll-Expanding Live Media (Pure GPU Transform — Zero clip-path Repaint!)
       for (let i = 0; i < expandEls.length; i++) {
         const el = expandEls[i];
         const rect = el.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > vh + 120) continue;
         if (vw <= 768) {
-          el.style.setProperty('--expand-inset', '0');
+          el.style.setProperty('--expand-card-scale', '1');
+          el.style.setProperty('--expand-radius', '0');
           el.style.setProperty('--expand-scale', '1');
           el.style.setProperty('--expand-caption', '1');
           continue;
@@ -999,23 +1001,23 @@
         const raw = (vh * 0.90 - rect.top) / (vh * 0.72);
         const p = Math.max(0, Math.min(1, raw));
         const eased = 1 - Math.pow(1 - p, 2.15);
-        const inset = (1 - eased) * 14.5;
-        const scale = 1.14 - eased * 0.14;
+        const cardScale = 0.88 + eased * 0.12;
+        const radius = (1 - eased) * 28;
+        const scale = 1.10 - eased * 0.10;
         const cap = Math.max(0, Math.min(1, (eased - 0.25) / 0.75));
-        el.style.setProperty('--expand-inset', inset.toFixed(3));
+        el.style.setProperty('--expand-card-scale', cardScale.toFixed(4));
+        el.style.setProperty('--expand-radius', radius.toFixed(1));
         el.style.setProperty('--expand-scale', scale.toFixed(4));
         el.style.setProperty('--expand-caption', cap.toFixed(3));
       }
 
-      // 3. PayPal.com "Transfer Quickly" CONTINUOUS Edge-to-Edge Simultaneous Slide (BOTH Scrolling Down & Scrolling Up!)
+      // 3. PayPal.com "Transfer Quickly" CONTINUOUS Edge-to-Edge Simultaneous Slide (Viewport-Gated!)
       for (let i = 0; i < splitEls.length; i++) {
         const el = splitEls[i];
         const rect = el.getBoundingClientRect();
+        if (rect.bottom < -140 || rect.top > vh + 140) continue;
         const travel = vw <= 768 ? 42 : 56;
 
-        // Continuous progress across full section visibility: 0.0 (entering bottom) -> 0.5 (centered) -> 1.0 (leaving top)
-        // Symmetrical around 0.5 so scrolling DOWN slides BOTH words IN from left/right edges to 0 and back out,
-        // and scrolling UP reverses smoothly back IN from both edges to 0 again!
         const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
         const distFromCenter = Math.min(1, Math.abs(progress - 0.5) / 0.44);
         const easedEdge = Math.pow(distFromCenter, 1.35);
@@ -1033,24 +1035,24 @@
         el.style.setProperty('--split-fade', fade.toFixed(3));
       }
 
-      // 4. Continuous Scroll-Linked Zoom In / Zoom Out Band (Sovereign Hardware Lineup!)
+      // 4. Continuous Scroll-Linked Zoom In / Zoom Out Band (Viewport-Gated!)
       for (let i = 0; i < zoomBandEls.length; i++) {
         const el = zoomBandEls[i];
         const rect = el.getBoundingClientRect();
         if (rect.bottom < -120 || rect.top > vh + 120) continue;
-        // Scrub continuously from 0 (entering bottom) -> 1 (exiting top): zooms smoothly 1.00 -> 1.26 and reverses smoothly scrolling up!
         const p = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
-        const zoom = 1.00 + p * 0.26;
+        const zoom = 1.00 + p * 0.22;
         el.style.setProperty('--hw-zoom', zoom.toFixed(4));
       }
 
-      // 5. Curved-Edge PayPal Sticky Zoom-Stacking Cards
+      // 5. Curved-Edge PayPal Sticky Zoom-Stacking Cards (Viewport-Gated + Zero CSS Filter Thrash!)
       if (stackCards.length && vw > 900) {
         for (let i = 0; i < stackCards.length; i++) {
           const card = stackCards[i];
           const rect = card.getBoundingClientRect();
+          if (rect.bottom < -160 || rect.top > vh + 160) continue;
           const enter = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.85)));
-          const imgZoom = 1.10 - enter * 0.10;
+          const imgZoom = 1.08 - enter * 0.08;
           card.style.setProperty('--stack-img-zoom', imgZoom.toFixed(4));
 
           const nextCard = stackCards[i + 1];
@@ -1058,20 +1060,18 @@
             const nRect = nextCard.getBoundingClientRect();
             const overlap = Math.max(0, Math.min(1, (rect.bottom - nRect.top) / Math.max(1, rect.height)));
             const scale = 1 - overlap * 0.068;
-            const bright = 1 - overlap * 0.28;
             card.style.setProperty('--stack-scale', scale.toFixed(4));
-            card.style.setProperty('--stack-bright', bright.toFixed(3));
           } else {
             card.style.setProperty('--stack-scale', '1');
-            card.style.setProperty('--stack-bright', '1');
           }
         }
       }
     }
 
-    // 6. Zero-Control Silent Continuous Auto-Play Safeguard for All Live Background Videos
+    // 6. Viewport-Gated Zero-Control Silent Auto-Play (ONLY Plays On-Screen Videos, Pauses Off-Screen!)
     const bgVideos = Array.from(document.querySelectorAll('video.live-bg-video'));
     if (bgVideos.length) {
+      const visibleVideos = new Set();
       bgVideos.forEach(v => {
         v.muted = true;
         v.defaultMuted = true;
@@ -1079,22 +1079,31 @@
         v.playsInline = true;
         v.controls = false;
         v.removeAttribute('controls');
-        v.play().catch(() => {});
       });
       if ('IntersectionObserver' in window) {
         const vio = new IntersectionObserver((entries) => {
           entries.forEach(en => {
             const v = en.target;
-            if (en.isIntersecting) {
+            if (en.isIntersecting && !document.hidden) {
+              visibleVideos.add(v);
               v.muted = true;
               v.play().catch(() => {});
+            } else {
+              visibleVideos.delete(v);
+              try { v.pause(); } catch (_) {}
             }
           });
-        }, { threshold: 0.01 });
+        }, { rootMargin: '120px 0px', threshold: 0.01 });
         bgVideos.forEach(v => vio.observe(v));
+      } else {
+        bgVideos[0].play().catch(() => {});
       }
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) bgVideos.forEach(v => { v.muted = true; v.play().catch(() => {}); });
+        if (document.hidden) {
+          bgVideos.forEach(v => { try { v.pause(); } catch (_) {} });
+        } else {
+          visibleVideos.forEach(v => { v.muted = true; v.play().catch(() => {}); });
+        }
       });
     }
 
@@ -1136,7 +1145,7 @@
     if (!window.__siraPlatformUiLoaded && !document.querySelector('script[src*="siraos-platform-ui.js"]')) {
       window.__siraPlatformUiLoaded = true;
       const uiScript = document.createElement('script');
-      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=10.7`;
+      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=10.10`;
       uiScript.async = true;
       document.body.appendChild(uiScript);
     }
