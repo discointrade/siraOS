@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://www.paypal.com" crossorigin>
   <link rel="preconnect" href="https://web.squarecdn.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/siraos-bright.css?v=10.4">
+  <link rel="stylesheet" href="../assets/siraos-bright.css?v=10.8">
   <style>
     body {
       background:
@@ -35,7 +35,8 @@
       border-bottom: 1px solid var(--line);
     }
     .co-topbar-inner {
-      max-width: 1240px; margin: 0 auto; padding: 12px 24px;
+      width: var(--pp-rail, min(1180px, calc(100% - clamp(40px, 12.4vw, 192px))));
+      max-width: var(--pp-max-w, 1180px); margin: 0 auto; padding: 12px 0;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
     .return-pill {
@@ -53,7 +54,10 @@
       color: var(--emerald); font-size: 0.78rem; font-weight: 800;
     }
 
-    .co-stage { max-width: 1220px; margin: 0 auto; padding: 32px 24px 80px; }
+    .co-stage {
+      width: var(--pp-rail, min(1180px, calc(100% - clamp(40px, 12.4vw, 192px))));
+      max-width: var(--pp-max-w, 1180px); margin: 0 auto; padding: 32px 0 80px;
+    }
     .co-head {
       display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap;
       margin-bottom: 24px;

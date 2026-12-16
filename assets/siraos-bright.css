@@ -1996,3 +1996,84 @@ main, section, .wrap, .wrap-narrow, .grid-2, .grid-3, .grid-4, .grid-2 > *, .gri
   .menu-toggle { width: 30px; height: 30px; font-size: 0.95rem; }
 }
 .site-footer .footer-bottom, .site-footer .pp-foot-legal { padding-bottom: 48px; }
+
+/* ==========================================================================
+   v10.8 UNIFIED PAYPAL.COM ALIGNMENT & BIG-SCREEN MARGIN LOCK
+   • Matches PayPal.com's exact symmetrical left/right side breathing gap
+     across standard desktop (1280px–1440px) and full-screen big displays
+     (1680px, 1920px, 2560px+) while keeping full-bleed color/video bands
+     100% edge-to-edge.
+   • Locks Header, Hero, Editorial, Kinetic Split, Sticky Cards, Security,
+     Hardware, Store, ROI, Checkout, Founder, Audit & Footer to ONE exact
+     vertical left/right rail (zero pixel drift between sections or sites).
+   ========================================================================== */
+:root {
+  --pp-max-w: 1180px;
+  --pp-gutter: clamp(20px, 6.2vw, 96px);
+  --pp-rail: min(var(--pp-max-w), calc(100% - (var(--pp-gutter) * 2)));
+}
+
+.site-header {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.header-inner {
+  width: var(--pp-rail) !important;
+  max-width: var(--pp-max-w) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.brand-sub { display: none; }
+.nav-links { gap: 2px; }
+.nav-links a { padding: 7px 10px; font-size: 0.87rem; }
+
+.wrap,
+.slider-controls-inner,
+.zoom-expand-caption-inner,
+.paypal-split-inner,
+.stack-deck,
+.fullbleed-feature-body,
+.co-topbar-inner,
+.co-stage {
+  width: var(--pp-rail) !important;
+  max-width: var(--pp-max-w) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.wrap-narrow {
+  width: min(920px, var(--pp-rail)) !important;
+  max-width: 920px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+/* Keep PayPal zoom-expand intro head aligned inside the exact same side rail */
+.zoom-expand-head {
+  width: var(--pp-rail);
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+/* On big full-screen displays, preserve crisp PayPal symmetrical framing on center-to-full zoom start */
+@media (min-width: 1441px) {
+  .zoom-expand-stage {
+    height: clamp(520px, 76vh, 780px);
+  }
+}
+@media (max-width: 1024px) {
+  :root { --pp-gutter: 24px; }
+}
+@media (max-width: 768px) {
+  :root { --pp-gutter: 16px; }
+  .hero-slider-controls { padding: 0 !important; }
+  .paypal-split-inner { padding-top: 48px !important; padding-bottom: 54px !important; }
+  .fullbleed-feature-body { padding-top: 52px !important; padding-bottom: 52px !important; }
+}
+@media (max-width: 420px) {
+  :root { --pp-gutter: 14px; }
+}

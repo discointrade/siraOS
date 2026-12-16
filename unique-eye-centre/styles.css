@@ -1771,3 +1771,42 @@ html, body { max-width: 100%; overflow-x: clip; }
   .gw-row-btn { flex-wrap: wrap; padding: 13px 14px; }
   .gw-row-tag { margin-left: 32px; }
 }
+
+/* ==========================================================================
+   v4.2 UNIFIED PAYPAL.COM ALIGNMENT & BIG-SCREEN MARGIN LOCK
+   Matches PayPal.com & siraOS exact left/right side margins pixel-for-pixel
+   across standard desktop (1280–1440px) and full-screen big displays (1920px+).
+   ========================================================================== */
+:root {
+  --pp-max-w: 1180px;
+  --pp-gutter: clamp(20px, 6.2vw, 96px);
+  --pp-rail: min(var(--pp-max-w), calc(100% - (var(--pp-gutter) * 2)));
+}
+.site-header {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.header-inner,
+.wrap,
+.hero-slide-content .wrap,
+.slider-controls-inner {
+  width: var(--pp-rail) !important;
+  max-width: var(--pp-max-w) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.wrap,
+.hero-slide-content .wrap,
+.slider-controls-inner {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+@media (max-width: 1024px) {
+  :root { --pp-gutter: 24px; }
+}
+@media (max-width: 768px) {
+  :root { --pp-gutter: 16px; }
+}
+@media (max-width: 420px) {
+  :root { --pp-gutter: 14px; }
+}
