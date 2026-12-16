@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="one-sovereign-runtime.js?v=300"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="one-version" content="2.9.8">
+  <title>Legal Center — ONE | Privacy, Terms, Refunds & Business Information</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0A0A1A">
+  <meta name="description" content="Official legal center for ONE — Privacy Policy, Terms of Service, Refund Policy, Copyright & DMCA, Cookie Policy, Acceptable Use, Billing Terms and business identity information.">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg:#0A0A1A;--bg2:#111128;--bg3:#1A1A3E;--bg4:#232350;
+      --card:#16163A;--card2:#1E1E4A;
+      --text:#F0F0FF;--text2:#B0B0D0;--text3:#7070A0;
+      --accent:#6C5CE7;--accent2:#A855F7;--accent3:#06B6D4;
+      --green:#00E676;--gold:#FFD700;--red:#FF5252;
+      --grad1:linear-gradient(135deg,#6C5CE7,#A855F7);
+      --grad2:linear-gradient(135deg,#06B6D4,#6C5CE7);
+      --r:14px;--r2:20px;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.7}
+    body::before{content:'';position:fixed;inset:0;background:
+      radial-gradient(800px 400px at 15% -5%, rgba(108,92,231,0.12), transparent 60%),
+      radial-gradient(700px 380px at 90% 10%, rgba(6,182,212,0.08), transparent 60%);
+      pointer-events:none;z-index:0}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,24px);position:relative;z-index:1}
+    /* The hero carries .wrap too, and .wrap's horizontal padding used to win
+       the cascade against the bare `header` rule — which flattened the whole
+       hero to the top edge. Match the specificity so the spacing survives. */
+    header.wrap{padding:calc(56px + env(safe-area-inset-top)) clamp(16px,4vw,24px) 40px}
+
+    /* NAV */
+    nav{position:sticky;top:0;z-index:50;background:rgba(10,10,26,0.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(108,92,231,0.15);padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+    .nav-in{max-width:1100px;margin:0 auto;padding:12px clamp(16px,4vw,24px);display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+    .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+    .nav-logo-badge{width:36px;height:36px;border-radius:11px;background:var(--grad1);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:14px;box-shadow:0 4px 14px rgba(108,92,231,0.4);flex-shrink:0}
+    .nav-logo span{font-size:20px;font-weight:900;letter-spacing:3px;background:var(--grad1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .nav-links{display:flex;gap:clamp(10px,2vw,20px);align-items:center;min-width:0;flex-wrap:nowrap}
+    .nav-links a{color:var(--text2);text-decoration:none;font-size:13px;font-weight:600;transition:color .2s;white-space:nowrap}
+    .nav-links a:hover{color:#fff}
+    .nav-cta{padding:8px 16px;background:rgba(108,92,231,0.15);border:1px solid rgba(108,92,231,0.35);border-radius:10px;color:#fff!important;font-size:12.5px;white-space:nowrap}
+
+    /* HERO */
+    header{padding:64px 0 40px;text-align:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:100px;background:rgba(108,92,231,0.12);border:1px solid rgba(108,92,231,0.3);color:var(--accent3);font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px}
+    h1{font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:-0.5px;line-height:1.15}
+    h1 em{font-style:normal;background:var(--grad1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .lede{max-width:640px;margin:18px auto 0;color:var(--text2);font-size:16px}
+    .updated{margin-top:14px;font-size:12px;color:var(--text3)}
+    .updated b{color:var(--text2)}
+
+    /* BUSINESS CARD */
+    .biz{margin:36px auto 0;max-width:760px;background:linear-gradient(160deg,rgba(108,92,231,0.14),rgba(6,182,212,0.06));border:1px solid rgba(108,92,231,0.35);border-radius:var(--r2);padding:28px 30px;box-shadow:0 20px 60px rgba(108,92,231,0.12)}
+    .biz-top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+    .biz-seal{width:52px;height:52px;border-radius:15px;background:var(--grad1);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 8px 22px rgba(108,92,231,0.35);flex-shrink:0}
+    .biz h2{font-size:19px;font-weight:800}
+    .biz-sub{font-size:12px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-top:2px}
+    .biz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:6px}
+    .biz-item{background:rgba(10,10,26,0.55);border:1px solid rgba(108,92,231,0.2);border-radius:var(--r);padding:14px 16px}
+    .biz-item .k{font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+    .biz-item .v{font-size:14.5px;font-weight:600;color:var(--text);line-height:1.5}
+    .biz-note{margin-top:14px;font-size:12px;color:var(--text3);line-height:1.8}
+    .biz-note a{color:var(--accent3);text-decoration:none;font-weight:600}
+
+    /* TOC */
+    .toc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:34px 0 10px}
+    .toc a{padding:9px 16px;border-radius:100px;background:var(--card);border:1px solid rgba(108,92,231,0.22);color:var(--text2);text-decoration:none;font-size:12.5px;font-weight:600;transition:all .2s}
+    .toc a:hover{border-color:var(--accent);color:#fff;transform:translateY(-1px)}
+
+    /* SECTIONS */
+    main{padding:20px 0 90px}
+    section.doc{background:var(--card);border:1px solid rgba(108,92,231,0.16);border-radius:var(--r2);padding:clamp(20px,4vw,36px);margin-top:34px;scroll-margin-top:calc(78px + env(safe-area-inset-top));min-width:0}
+    /* Long emails, URLs and unhyphenated legal terms must wrap instead of
+       forcing the page wider than the screen. */
+    section.doc p,section.doc li,section.doc td,.biz-item .v,.biz-note{overflow-wrap:anywhere;word-break:break-word}
+    .tblwrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;border-radius:12px}
+    .tblwrap table.tbl{margin:0}
+    section.doc[id]:target{border-color:rgba(108,92,231,0.5);box-shadow:0 0 0 1px rgba(108,92,231,0.3),0 24px 70px rgba(108,92,231,0.10)}
+    .doc-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+    .doc-ic{width:46px;height:46px;border-radius:13px;background:rgba(108,92,231,0.13);border:1px solid rgba(108,92,231,0.3);display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+    .doc h2{font-size:22px;font-weight:800;letter-spacing:-0.2px}
+    .doc-sub{font-size:12.5px;color:var(--text3);margin-top:3px}
+    h3{font-size:15px;font-weight:800;margin:26px 0 10px;color:#fff;letter-spacing:0.2px}
+    h3:first-of-type{margin-top:0}
+    p{color:var(--text2);font-size:14px;margin:10px 0}
+    ul.legal{list-style:none;margin:12px 0}
+    ul.legal li{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(108,92,231,0.14);color:var(--text2);font-size:14px}
+    ul.legal li:last-child{border-bottom:none}
+    .lic{font-size:16px;flex-shrink:0;width:24px;text-align:center}
+    ul.legal b{color:var(--text);font-weight:700}
+    .callout{margin:18px 0;padding:16px 18px;border-radius:var(--r);background:rgba(0,230,118,0.06);border:1px solid rgba(0,230,118,0.22);font-size:13.5px;color:var(--text2)}
+    .callout.warn{background:rgba(255,179,0,0.06);border-color:rgba(255,179,0,0.25)}
+    .callout b{color:var(--text)}
+    .addr{display:inline-block;background:rgba(10,10,26,0.55);border:1px solid rgba(108,92,231,0.22);border-radius:var(--r);padding:14px 18px;margin:8px 0;font-size:14px;line-height:1.9;color:var(--text)}
+    .addr .nm{font-weight:800}
+    .kvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:14px 0}
+    .kv{background:rgba(10,10,26,0.45);border:1px solid rgba(108,92,231,0.18);border-radius:12px;padding:12px 14px;font-size:13px}
+    .kv .k{font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--text3);margin-bottom:3px}
+    .kv .v{color:var(--text);font-weight:600}
+    table.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+    table.tbl th{background:rgba(108,92,231,0.14);text-align:left;padding:11px 14px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--text2);border:1px solid rgba(108,92,231,0.2)}
+    table.tbl td{padding:12px 14px;border:1px solid rgba(108,92,231,0.14);color:var(--text2)}
+    table.tbl td b{color:var(--text)}
+    .foot-sign{margin-top:26px;padding-top:18px;border-top:1px solid rgba(108,92,231,0.16);font-size:12px;color:var(--text3);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+    .foot-sign a{color:var(--accent3);text-decoration:none;font-weight:600}
+
+    footer{border-top:1px solid rgba(108,92,231,0.14);padding:28px 0 44px;text-align:center;color:var(--text3);font-size:12.5px}
+    footer .biz-inline{color:var(--text2);font-weight:600;margin-top:6px}
+    footer a{color:var(--accent3);text-decoration:none}
+    @media(max-width:760px){
+      .nav-links a.nav-opt{display:none}
+      .nav-logo span{font-size:17px;letter-spacing:2px}
+      .nav-logo-badge{width:32px;height:32px;font-size:13px}
+      header.wrap{padding:calc(38px + env(safe-area-inset-top)) clamp(16px,4vw,24px) 28px}
+      h1{letter-spacing:-0.3px}
+      .lede{font-size:14.5px}
+      .biz{padding:20px 18px}
+      .biz-top{gap:11px}
+      .biz-seal{width:44px;height:44px;font-size:20px}
+      .biz h2{font-size:17px}
+      .biz-grid{grid-template-columns:1fr}
+      section.doc{margin-top:22px}
+      footer{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+      .foot-sign{flex-direction:column;align-items:flex-start}
+    }
+    @media(max-width:420px){
+      .nav-logo span{display:none}
+      .nav-cta{padding:7px 12px;font-size:11.5px}
+      .eyebrow{font-size:10px;letter-spacing:1.4px;padding:6px 12px}
+      section.doc{padding:18px 14px}
+      .toc a{font-size:12px;padding:7px 11px}
+    }
+  </style>
+
+  <link rel="stylesheet" href="one-v3-polish.css?v=300">
+</head>
+<body>
+  <nav>
+    <div class="nav-in">
+      <a class="nav-logo" href="index.html"><span class="nav-logo-badge">O</span><span>ONE</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a class="nav-opt" href="downloads.html">Download</a>
+        <a class="nav-opt" href="legal.html">Legal</a>
+        <a class="nav-cta" href="dashboard.html">Open Dashboard</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="wrap">
+    <div class="eyebrow">⚖️ Legal Center</div>
+    <h1>Transparency you can <em>verify</em>.</h1>
+    <p class="lede">Every policy that governs ONE — plain-language, complete, and always accessible. By creating an account or completing a purchase you agree to the documents below.</p>      <div class="updated">Effective date: <b>September 23, 2026</b> · Version 4.0 · Applies to 1passpt.com, the ONE web dashboard and the ONE apps</div>
+  </header>
+
+  <div class="wrap">
+    <!-- BUSINESS IDENTITY -->
+    <div class="biz" id="business">
+      <div class="biz-top">
+        <div class="biz-seal">🏛️</div>
+        <div>
+          <h2>Business Identity & Registered Address</h2>
+          <div class="biz-sub">The legal entity behind ONE</div>
+        </div>
+      </div>
+      <div class="biz-grid">
+        <div class="biz-item"><div class="k">Owner / Proprietor</div><div class="v">Sir A Studios · Nosakhare Alex Usiomoifo (Sir A)</div></div>
+        <div class="biz-item"><div class="k">Trading Name</div><div class="v">ONE — Personal Operating System</div></div>
+        <div class="biz-item"><div class="k">Business Address</div><div class="v">263 S PINE ST<br>SAN GABRIEL, CA 91776-1838<br>United States</div></div>
+        <div class="biz-item"><div class="k">Contact</div><div class="v">support@one-app.eu<br>privacy@one-app.eu<br>legal@one-app.eu</div></div>
+      </div>
+      <p class="biz-note">Payments are processed by PayPal. This business identification is provided for transparency, invoicing, and legal-service purposes, and appears on every checkout page and in the footer of every page of this site. Questions? <a href="mailto:legal@one-app.eu">legal@one-app.eu</a>.</p>
+    </div>
+
+    <!-- TOC -->
+    <nav class="toc" aria-label="Legal documents">
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms of Service</a>
+      <a href="#refunds">Refund Policy</a>
+      <a href="#billing">Billing & Payments</a>
+      <a href="#copyright">Copyright & DMCA</a>
+      <a href="#aup">Acceptable Use</a>
+      <a href="#cookies">Cookie Policy</a>
+      <a href="#liability">Limitation of Liability</a>
+      <a href="#disputes">Dispute Resolution</a>
+      <a href="#sos">SOS &amp; Location Data</a>
+      <a href="#ai">AI Services</a>
+      <a href="#education">ONE Learn</a>
+      <a href="#verification">Verification &amp; AML</a>
+      <a href="#security">Security &amp; Disclosure</a>
+      <a href="#accessibility">Accessibility</a>
+      <a href="#complaints">Complaints</a>
+      <a href="#processing">Data Processing</a>
+      <a href="#referrals">Referrals &amp; Wallet</a>
+    </nav>
+
+    <main>
+      <!-- PRIVACY -->
+      <section class="doc" id="privacy">
+        <div class="doc-head">
+          <div class="doc-ic">🔒</div>
+          <div><h2>Privacy Policy</h2><div class="doc-sub">How we collect, use, and protect your personal data</div></div>
+        </div>
+        <p>ONE is built on a simple promise: your life data belongs to you. This policy explains exactly what we collect, why, and the controls you have. It applies to the one.nosatele.com website, the ONE web dashboard, and the ONE mobile applications.</p>
+
+        <h3>1. Data we collect</h3>
+        <ul class="legal">
+          <li><span class="lic">👤</span><span><b>Account data</b> — name, email address, phone number, and your ONE PIN identifier.</span></li>
+          <li><span class="lic">📱</span><span><b>Device data</b> — device model, operating system, app version, and crash diagnostics.</span></li>
+          <li><span class="lic">💳</span><span><b>Payment data</b> — processed by PayPal. We store only the transaction reference, amount, and status; <b>we never see or store your PayPal credentials or full card numbers</b>.</span></li>
+          <li><span class="lic">📝</span><span><b>Content you create</b> — messages, posts, journal entries, documents, family-tree records, and other data you choose to store in your ONE account.</span></li>
+          <li><span class="lic">📊</span><span><b>Service telemetry</b> — minimal, aggregated usage statistics used to keep the service reliable.</span></li>
+        </ul>
+
+        <h3>2. How we use data</h3>
+        <ul class="legal">
+          <li><span class="lic">⚙️</span><span>To operate your account and deliver the features you use.</span></li>
+          <li><span class="lic">🔐</span><span>To secure the service, prevent fraud, and verify payments.</span></li>
+          <li><span class="lic">📨</span><span>To send service communications (security notices, receipts, policy changes). Marketing email is opt-in only.</span></li>
+          <li><span class="lic">🚫</span><span><b>Never</b> to sell your data, and <b>never</b> for third-party advertising. We run zero advertising trackers.</span></li>
+        </ul>
+
+        <h3>3. Sharing</h3>
+        <p>We share data only with the processors required to run the service: our hosting provider (cPanel/shared hosting), PayPal (payments), and our email delivery provider. Each is bound by confidentiality and data-processing obligations. We disclose data to authorities only where legally compelled, and where lawful we will notify you first.</p>
+
+        <h3>4. Retention & your rights</h3>
+        <p>Account data is kept while your account is active. On deletion, content is removed from production systems within 30 days, except records we must retain for tax, fraud-prevention, or legal-defence purposes (e.g. transaction records, retained per US record-keeping norms).</p>
+        <p>You may exercise access, correction, export, and deletion rights at any time: email <b>privacy@one-app.eu</b> and we respond within 30 days. California residents additionally hold rights under the CCPA/CPRA, including the right to know and the right to delete; we do not "sell" or "share" personal information as those terms are defined by the CCPA.</p>
+
+        <div class="callout"><b>Children.</b> ONE is not directed to children under 13 (under 16 in the EEA). Accounts for teens are provisioned only through a verified parent or guardian.</div>
+
+        <div class="foot-sign"><span>Questions: <a href="mailto:privacy@one-app.eu">privacy@one-app.eu</a></span><span>Sir A Studios · Nosakhare Alex Usiomoifo (Sir A) · 263 S PINE ST, SAN GABRIEL, CA 91776-1838</span></div>
+      </section>
+
+      <!-- TERMS -->
+      <section class="doc" id="terms">
+        <div class="doc-head">
+          <div class="doc-ic">📜</div>
+          <div><h2>Terms of Service</h2><div class="doc-sub">The agreement between you and ONE</div></div>
+        </div>
+
+        <h3>1. Who you are dealing with</h3>
+        <p>The ONE service is owned and operated by <b>Sir A Studios · Nosakhare Alex Usiomoifo (Sir A)</b> (owner), with its business address at:</p>
+        <div class="addr"><span class="nm">Sir A Studios · Nosakhare Alex Usiomoifo (Sir A)</span><br>263 S PINE ST<br>SAN GABRIEL, CA 91776-1838<br>United States</div>
+
+        <h3>2. Your account</h3>
+        <ul class="legal">
+          <li><span class="lic">🔑</span><span><b>Your ONE PIN is your identity.</b> Guard it. You are responsible for all activity under your PIN.</span></li>
+          <li><span class="lic">🎂</span><span>You must be at least 13 years old (16 in the EEA) to hold an account; teen experiences require verified parental consent.</span></li>
+          <li><span class="lic">✅</span><span>Provide accurate registration information and keep it current.</span></li>
+        </ul>
+
+        <h3>3. Acceptable use</h3>
+        <p>You agree to use ONE lawfully and respectfully. You must not: impersonate others; harass or threaten users; upload unlawful, infringing, or malicious content; attempt to breach security; scrape or resell the service; or use ONE to process payments for prohibited goods or services. The full list is in our <a href="#aup" style="color:var(--accent3)">Acceptable Use Policy</a>.</p>
+
+        <h3>4. Purchases, wallet & subscriptions</h3>
+        <ul class="legal">
+          <li><span class="lic">💳</span><span>Payments are handled by PayPal. Wallet top-ups and purchases are governed by our <a href="#billing" style="color:var(--accent3)">Billing & Payments</a> and <a href="#refunds" style="color:var(--accent3)">Refund Policy</a>.</span></li>
+          <li><span class="lic">⏳</span><span>First-time transactions may be held for up to 24 hours for fraud review before funds are credited.</span></li>
+          <li><span class="lic">📉</span><span>Premium subscriptions renew automatically until cancelled; cancel anytime from your dashboard.</span></li>
+        </ul>
+
+        <h3>5. Availability & changes</h3>
+        <p>We work hard to keep ONE available, but the service is provided "as is" and may change. Features may be added, modified, or discontinued; material adverse changes to paid features will be communicated in advance. We may suspend accounts that violate these terms.</p>
+
+        <h3>6. Termination</h3>
+        <p>You may close your account at any time from Settings. We may suspend or terminate accounts for material breach, unlawful use, payment fraud, or sustained inactivity after notice. On termination you lose access to your data, so export anything you need first.</p>
+
+        <div class="foot-sign"><span>Questions: <a href="mailto:legal@one-app.eu">legal@one-app.eu</a></span><span>Effective September 10, 2026</span></div>
+      </section>
+
+      <!-- REFUNDS -->
+      <section class="doc" id="refunds">
+        <div class="doc-head">
+          <div class="doc-ic">↩️</div>
+          <div><h2>Refund & Cancellation Policy</h2><div class="doc-sub">Clear rules, no small print games</div></div>
+        </div>
+
+        <h3>14-day money-back guarantee</h3>
+        <p>If a paid purchase doesn't meet your expectations, contact us within <b>14 days of the transaction</b> and we will refund it in full — no interrogation.</p>
+
+        <h3>What's refundable</h3>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Item</th><th>Refund window</th><th>Notes</th></tr>
+          <tr><td><b>Wallet top-up (unspent funds)</b></td><td>14 days</td><td>Refundable to the original PayPal account; unspent balance only</td></tr>
+          <tr><td><b>Premium subscription (first purchase)</b></td><td>14 days</td><td>Full refund, subscription reverted to free tier</td></tr>
+          <tr><td><b>Subscription renewal</b></td><td>14 days</td><td>Refundable if unused since renewal</td></tr>
+          <tr><td><b>Consumed wallet funds</b></td><td>—</td><td>Spent balances are non-refundable</td></tr>
+          <tr><td><b>Verified fraud / duplicate charge</b></td><td>Anytime</td><td>Full refund after verification, regardless of window</td></tr>
+        </table></div>
+
+        <h3>How to request</h3>
+        <p>Email <b>refunds@one-app.eu</b> with your ONE PIN and the PayPal transaction ID (found in your PayPal receipt). We acknowledge within 48 hours and complete approved refunds within <b>5–10 business days</b>, returned via PayPal to the original payment method. Chargebacks filed without first contacting us may result in account suspension pending resolution — we'd always rather fix it directly.</p>
+
+        <div class="callout"><b>EU/EEA & UK buyers:</b> statutory withdrawal rights (14 days for digital services) apply in addition to this policy. <b>California buyers:</b> this policy supplements your rights under California law; the business operator is Sir A Studios · Nosakhare Alex Usiomoifo (Sir A), San Gabriel, CA.</div>
+
+        <div class="foot-sign"><span>Refund requests: <a href="mailto:refunds@one-app.eu">refunds@one-app.eu</a></span><span>Sir A Studios · Nosakhare Alex Usiomoifo (Sir A) · San Gabriel, CA</span></div>
+      </section>
+
+      <!-- BILLING -->
+      <section class="doc" id="billing">
+        <div class="doc-head">
+          <div class="doc-ic">🧾</div>
+          <div><h2>Billing & Payments</h2><div class="doc-sub">How money moves, and what you agree to at checkout</div></div>
+        </div>
+
+        <h3>Payment processor</h3>
+        <p>All payments are processed by <b>PayPal</b>. When you complete a checkout you also agree to PayPal's own terms. <b>We never receive or store your PayPal password or card numbers</b> — we receive only the transaction reference, amount, and status needed to credit your wallet.</p>
+
+        <h3>What happens at checkout</h3>
+        <ul class="legal">
+          <li><span class="lic">1️⃣</span><span>You choose an amount and review the order summary, including total and currency (USD).</span></li>
+          <li><span class="lic">2️⃣</span><span>You confirm the legal agreements (Terms, Privacy, Refund Policy) — recorded with a timestamp and policy version for both our protection.</span></li>
+          <li><span class="lic">3️⃣</span><span>You pay on PayPal's secure servers; we verify the payment server-to-server before crediting your ONE Wallet.</span></li>
+          <li><span class="lic">4️⃣</span><span>A receipt is available in your transaction history. First transactions may be held up to 24 hours for fraud review; later top-ups are credited instantly.</span></li>
+        </ul>
+
+        <h3>Currency & fees</h3>
+        <p>Prices are charged in <b>US Dollars (USD)</b>. PayPal may apply its own currency-conversion fees for non-USD payment methods; those are disclosed by PayPal at payment time. ONE charges no additional checkout fees.</p>
+
+        <h3>Failed or reversed payments</h3>
+        <p>If a payment is declined, reversed, or charged back, the corresponding wallet credit may be reversed or the account suspended until the balance is resolved. Duplicate credits from technical faults will be corrected.</p>
+
+        <div class="foot-sign"><span>Billing help: <a href="mailto:support@one-app.eu">support@one-app.eu</a></span><span>Seller: Sir A Studios · Nosakhare Alex Usiomoifo (Sir A) · San Gabriel, CA</span></div>
+      </section>
+
+      <!-- COPYRIGHT -->
+      <section class="doc" id="copyright">
+        <div class="doc-head">
+          <div class="doc-ic">©️</div>
+          <div><h2>Copyright & DMCA Policy</h2><div class="doc-sub">Ownership, and how to report infringement</div></div>
+        </div>
+
+        <h3>Ownership</h3>
+        <p>© 2026 Sir A Studios · Nosakhare Alex Usiomoifo (Sir A). All rights reserved. The ONE name, logo, ONE PIN system, software, website design, and all related content are owned by Sir A Studios · Nosakhare Alex Usiomoifo (Sir A) and protected by United States and international copyright, trademark, and trade-secret laws. Nothing in the service transfers ownership to you; you receive a limited, revocable, non-exclusive licence to use ONE per these terms.</p>
+
+        <h3>Your content</h3>
+        <p>You keep ownership of everything you create in ONE. You grant us only the limited technical licence needed to store, back up, and display your content within your account.</p>
+
+        <h3>DMCA takedown notices</h3>
+        <p>If you believe content on the service infringes your copyright, send a notice to <b>dmca@one-app.eu</b> containing: (1) your signature; (2) identification of the copyrighted work; (3) the URL/location of the infringing material; (4) your contact details; (5) a good-faith statement of unauthorised use; and (6) a statement, under penalty of perjury, that the information is accurate and you are the owner or authorised agent.</p>
+        <div class="callout warn"><b>Counter-notices:</b> affected users may file a counter-notice to the same address. Repeat infringers lose their accounts. Knowingly false notices may carry liability under 17 U.S.C. § 512(f).</div>
+        <p class="addr">DMCA Agent — Sir A Studios · Nosakhare Alex Usiomoifo (Sir A), 263 S PINE ST, SAN GABRIEL, CA 91776-1838 · dmca@one-app.eu</p>
+
+        <div class="foot-sign"><span>DMCA Agent: Sir A Studios · Nosakhare Alex Usiomoifo (Sir A)</span><span>Notices answered within 48 hours</span></div>
+      </section>
+
+      <!-- AUP -->
+      <section class="doc" id="aup">
+        <div class="doc-head">
+          <div class="doc-ic">🛡️</div>
+          <div><h2>Acceptable Use Policy</h2><div class="doc-sub">What ONE is — and is not — for</div></div>
+        </div>
+        <p>ONE exists to give people a private, safe home for their digital life. To protect that, the following are prohibited across all ONE services:</p>
+        <ul class="legal">
+          <li><span class="lic">🚫</span><span><b>Illegal content or activity</b> of any kind, including fraud, money laundering, and sanctions evasion.</span></li>
+          <li><span class="lic">👥</span><span><b>Harassment, hate, threats, or targeted abuse</b> of individuals or groups.</span></li>
+          <li><span class="lic">🔞</span><span><b>Sexual content involving minors</b> — reported to authorities immediately, no exceptions.</span></li>
+          <li><span class="lic">🔓</span><span><b>Security attacks</b> — probing, scanning, credential stuffing, DDoS, or unauthorised access. (Good-faith security research under our bug-bounty rules is welcome: security@one-app.eu.)</span></li>
+          <li><span class="lic">🤖</span><span><b>Platform abuse</b> — spam, bot networks, scraping, reselling access, or circumventing rate limits.</span></li>
+          <li><span class="lic">💳</span><span><b>Payment abuse</b> — stolen payment instruments, chargeback fraud, or using ONE Wallet for prohibited goods/services (weapons, drugs, gambling where illegal, counterfeit goods).</span></li>
+          <li><span class="lic">🎭</span><span><b>Impersonation and deception</b>, including fake identities, phishing, and misleading ONE verification status.</span></li>
+        </ul>
+        <p>Reports go to <b>abuse@one-app.eu</b>. We may warn, suspend, or terminate accounts, and preserve evidence for law enforcement where the law requires. If you see something, say something — reports are confidential.</p>
+        <div class="foot-sign"><span>Reports: <a href="mailto:abuse@one-app.eu">abuse@one-app.eu</a></span><span>Enforcement may occur without prior notice where required</span></div>
+      </section>
+
+      <!-- COOKIES -->
+      <section class="doc" id="cookies">
+        <div class="doc-head">
+          <div class="doc-ic">🍪</div>
+          <div><h2>Cookie Policy</h2><div class="doc-sub">Minimal cookies, maximum transparency</div></div>
+        </div>
+        <p>ONE uses the smallest possible set of cookies and local storage:</p>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Cookie / storage</th><th>Purpose</th><th>Type</th><th>Duration</th></tr>
+          <tr><td><b>one_session</b></td><td>Keeps you signed in securely (httpOnly)</td><td>Essential</td><td>7 days</td></tr>
+          <tr><td><b>Local auth token</b></td><td>App session in the dashboard/apps</td><td>Essential</td><td>Session</td></tr>
+          <tr><td><b>Preference storage</b></td><td>Remembers your settings (theme, layout)</td><td>Essential</td><td>Persistent</td></tr>
+          <tr><td><b>PayPal cookies</b></td><td>Fraud prevention during payment (set by PayPal)</td><td>Third-party</td><td>Per PayPal</td></tr>
+        </table></div>
+        <p>We do <b>not</b> use advertising, cross-site tracking, or social-media cookies. You can clear cookies and local storage in your browser at any time; clearing the session cookie simply signs you out. Continued use after the notice constitutes consent to this minimal set, as permitted for strictly-necessary cookies.</p>
+        <div class="foot-sign"><span>Privacy questions: <a href="mailto:privacy@one-app.eu">privacy@one-app.eu</a></span><span>Last updated: September 10, 2026</span></div>
+      </section>
+
+      <!-- LIABILITY -->
+      <section class="doc" id="liability">
+        <div class="doc-head">
+          <div class="doc-ic">⚖️</div>
+          <div><h2>Limitation of Liability & Warranties</h2><div class="doc-sub">The legal boundaries, stated plainly</div></div>
+        </div>
+        <p><b>No implied warranties.</b> THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. We do not warrant that the service will be uninterrupted or error-free.</p>
+        <p><b>Limitation.</b> To the maximum extent permitted by law, the total liability of Sir A Studios · Nosakhare Alex Usiomoifo (Sir A) arising from or relating to the service is limited to the greater of (a) the amount you paid us in the 12 months before the claim, or (b) USD $100. We are not liable for indirect, incidental, special, consequential, or punitive damages, or for lost profits, data, or goodwill — including losses arising from your failure to safeguard your ONE PIN or device.</p>
+        <p><b>Exceptions.</b> Nothing limits liability that cannot be limited by law, including liability for death or personal injury caused by negligence, fraud, or statutory consumer rights that apply to you regardless of this document.</p>
+        <div class="foot-sign"><span>Legal questions: <a href="mailto:legal@one-app.eu">legal@one-app.eu</a></span><span>Effective September 10, 2026</span></div>
+      </section>
+
+      <!-- DISPUTES -->
+      <section class="doc" id="disputes">
+        <div class="doc-head">
+          <div class="doc-ic">🤝</div>
+          <div><h2>Dispute Resolution & Governing Law</h2><div class="doc-sub">We resolve things fairly — and fast</div></div>
+        </div>
+        <h3>Talk to us first</h3>
+        <p>Most problems are solved same-day. Email <b>legal@one-app.eu</b> with a description of the issue and we commit to a good-faith response within 5 business days before either side escalates.</p>
+        <h3>Governing law</h3>
+        <p>These terms are governed by the laws of the <b>State of California, United States</b>, without regard to conflict-of-law rules, and applicable US federal law. Subject to the consumer-rights carve-out below, the state and federal courts located in Los Angeles County, California shall have exclusive jurisdiction. Either party may alternatively elect PayPal's dispute-resolution process for payment disputes.</p>
+        <h3>Consumer carve-out</h3>
+        <p>If mandatory consumer-protection law in your country of residence gives you the right to bring claims in your local courts or provides non-excludable rights, that law and those forums apply instead to the extent of any conflict. Nothing in this document removes rights that cannot be waived.</p>
+        <h3>Changes to these documents</h3>
+        <p>Material changes to any policy are announced by email and in-app at least 14 days before taking effect, and the version number and effective date at the top of this page always reflect the current documents.</p>
+        <div class="foot-sign"><span>legal@one-app.eu</span><span>Sir A Studios · Nosakhare Alex Usiomoifo (Sir A) · 263 S PINE ST, SAN GABRIEL, CA 91776-1838</span></div>
+      </section>
+
+      <!-- SOS & LOCATION -->
+      <section class="doc" id="sos">
+        <div class="doc-head">
+          <div class="doc-ic">🆘</div>
+          <div><h2>ONE SOS &amp; Location Data Policy</h2><div class="doc-sub">What happens the moment you press the SOS key</div></div>
+        </div>
+        <p>ONE SOS is a safety tool, and it handles the most sensitive data we hold. This policy exists so you know exactly what leaves your device, who receives it, and who never does.</p>
+
+        <h3>1. What one SOS ping contains</h3>
+        <ul class="legal">
+          <li><span class="lic">📍</span><span><b>Location</b> — latitude, longitude, accuracy, altitude, heading, speed, the fix source (GPS / network / last known / manual) and the time it was captured.</span></li>
+          <li><span class="lic">🏠</span><span><b>Resolved address</b> — a street address derived from those coordinates via OpenStreetMap&nbsp;Nominatim, plus a map link and static map preview.</span></li>
+          <li><span class="lic">🪪</span><span><b>Identity</b> — your display name, ONE PIN, and your emergency PIN so a responder can verify who you are.</span></li>
+          <li><span class="lic">🩺</span><span><b>Medical flags</b> — the blood type, allergies, conditions and medication you have chosen to record.</span></li>
+          <li><span class="lic">📝</span><span><b>Context</b> — any note you added (floor, gate code, what you can see).</span></li>
+        </ul>
+
+        <h3>2. Who receives it</h3>
+        <p>A ping goes <b>only</b> to the trusted contacts you configured, and only inside the ONE network, addressed to their ONE PIN. A ping cannot be sent to an email address, a phone number, or any contact who does not hold a verified ONE PIN. ONE does not sell, broker, or share SOS data with advertisers, data brokers, insurers, or employers — ever.</p>
+
+        <h3>3. Delivery, retry and retention</h3>
+        <ul class="legal">
+          <li><span class="lic">📡</span><span>Delivered pings are stored in your account as an <b>SOS log</b> so you and your contacts can see what happened and when.</span></li>
+          <li><span class="lic">🔁</span><span>If your device is offline, the alert is held in an encrypted on-device outbox and retried automatically until it sends. It is never silently dropped.</span></li>
+          <li><span class="lic">🗓️</span><span>You can delete your SOS history at any time from the app. Delivery receipts held for abuse prevention are retained no longer than 24 months.</span></li>
+        </ul>
+
+        <h3>4. Location collection limits</h3>
+        <p>ONE requests your location <b>only</b> when you open the SOS screen, view the live location panel, or trigger a ping. Background location on Android is used solely to complete an SOS ping you have already initiated, and is disclosed by a persistent foreground-service notification. You can revoke location permission at any time in your device settings — SOS will then prompt you to describe your location manually, which is included in the ping instead.</p>
+
+        <div class="callout warn"><b>Important safety limitation.</b> ONE SOS is a notification tool, <b>not</b> an emergency service, a dispatch centre, or a substitute for calling them. It depends on your device having power, a network connection, and location services. If you are in danger, call your local emergency number first — then send a ping so your people know where you are.</div>
+
+        <h3>5. Emergency PIN</h3>
+        <p>Your emergency PIN (<b>911-ONE</b> format) lets a responder view the identity and medical information you have chosen to expose, without gaining access to your account, messages, wallet or documents. You control which fields the emergency PIN reveals, and you can disable it entirely.</p>
+
+        <div class="foot-sign"><span>Safety &amp; data questions: <a href="mailto:privacy@one-app.eu">privacy@one-app.eu</a></span><span>Effective September 23, 2026</span></div>
+      </section>
+
+      <!-- AI SERVICES -->
+      <section class="doc" id="ai">
+        <div class="doc-head">
+          <div class="doc-ic">🤖</div>
+          <div><h2>AI Services Terms</h2><div class="doc-sub">What ONE AI is, what it is not, and how we keep it honest</div></div>
+        </div>
+        <p>ONE includes AI features: your companion buddy, career and CV assistance, call and message intelligence, life-planning suggestions, and voice/avatar services. They are powerful and genuinely useful — and they are also wrong sometimes. This document explains the deal.</p>
+
+        <h3>1. Not professional advice</h3>
+        <p>ONE AI does <b>not</b> provide medical, legal, financial, tax, immigration, or safety advice, and its output must never be treated as a substitute for a qualified professional. Career suggestions, money insights, health prompts and legal templates are informational drafts only. <b>Always</b> verify anything material with a licensed human before acting on it.</p>
+
+        <h3>2. Accuracy and hallucination</h3>
+        <ul class="legal">
+          <li><span class="lic">⚠️</span><span>Generative AI can produce confident, fluent, and <b>factually wrong</b> output. Facts, figures, citations and dates must be independently checked.</span></li>
+          <li><span class="lic">🏷️</span><span>AI-generated content is labelled in the interface wherever it is surfaced, so you always know you are reading a machine's output.</span></li>
+          <li><span class="lic">🙋</span><span>You remain the decision-maker. ONE AI suggests; you decide. Never allow an AI output to be the sole basis for a safety, medical or financial decision.</span></li>
+        </ul>
+
+        <h3>3. Your data and AI processing</h3>
+        <p>Prompts and the content you choose to share with an AI feature are processed to generate a response. We do not use your personal content to train foundation models for third parties, and we do not sell AI conversation data. Third-party model providers used to operate the feature are bound by data-processing terms that prohibit training on and resale of your content. You can review and delete AI conversation history from your dashboard.</p>
+
+        <h3>4. Prohibited AI use</h3>
+        <p>You must not use ONE AI to create content that is unlawful, defamatory, harassing, sexually exploitative of minors, deceptive (including impersonation or fraud), or designed to circumvent security controls. Autonomous use of ONE AI to impersonate a real person on a call is prohibited, and any AI voice or avatar feature must disclose that it is AI when the other party is a human who has not consented.</p>
+
+        <div class="callout"><b>Voice cloning &amp; consent.</b> You may only clone or synthesise a voice you own or hold written permission to use. Misusing a cloned voice is a serious breach and may be reported to authorities.</div>
+
+        <div class="foot-sign"><span>AI questions: <a href="mailto:legal@one-app.eu">legal@one-app.eu</a></span><span>Version 3.0 · September 23, 2026</span></div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="doc" id="education">
+        <div class="doc-head">
+          <div class="doc-ic">🎓</div>
+          <div><h2>ONE Learn &amp; Education Terms</h2><div class="doc-sub">Free courses, learn-and-earn programmes, and job listings</div></div>
+        </div>
+        <p>ONE Learn and ONE Jobs aggregate <b>third-party</b> educational content and employment listings. Reading this protects you from a very common misunderstanding.</p>
+
+        <h3>1. ONE is not the provider</h3>
+        <ul class="legal">
+          <li><span class="lic">🔗</span><span>Courses, certifications, apprenticeships and jobs are created and delivered by the named providers (for example Google, Microsoft, Amazon, AWS, IBM, Cisco, Harvard). ONE links to them and organises them; ONE does not teach, award credentials, employ you, or pay you.</span></li>
+          <li><span class="lic">🚫</span><span>ONE is <b>not</b> an accredited educational institution. A certificate is only as valuable as the provider issuing it — check the provider's own accreditation claims.</span></li>
+          <li><span class="lic">💵</span><span><b>Learn &amp; earn</b> programmes pay trainees directly under the employer's own terms. Eligibility, rates and payment schedules are entirely between you and the employer. ONE earns no commission and is not your agent, recruiter, or employer of record.</span></li>
+        </ul>
+
+        <h3>2. "Free" and "verified" mean specific things</h3>
+        <ul class="legal">
+          <li><span class="lic">✅</span><span><b>Free</b> means the course or training pathway is available at no cost at the provider's own site at the time of listing. Providers may later introduce paid options (a certificate, a pro lab, a paid tier). ONE does not charge for ONE Learn and never collects payment on a provider's behalf.</span></li>
+          <li><span class="lic">🩺</span><span><b>Verified</b> means ONE's automated link-health check reached the provider's page. It is <b>not</b> an endorsement of quality, an accreditation check, or a guarantee the offer will be honoured.</span></li>
+        </ul>
+
+        <h3>3. Job listings &amp; link availability</h3>
+        <p>ONE <b>cannot</b> guarantee a listing is still open. Jobs are filled, closed and moved constantly, and providers occasionally take pages down without notice. ONE runs automated link-health checks on click and in the background, and flags a link as unavailable when our check fails, but an un-flagged link is still not a promise. <b>Always</b> verify an employer independently before travelling, paying a fee, sharing identity documents, or giving bank details.</p>
+        <div class="callout warn"><b>No legitimate employer asks you to pay to be hired.</b> Legitimate employers never charge you for a job, training, equipment or "onboarding", and never ask for your bank password, crypto wallet seed phrase, or a payment in gift cards. If a listing you found through ONE does any of these, report it to <a href="mailto:abuse@one-app.eu">abuse@one-app.eu</a> immediately.</div>
+
+        <h3>4. Content ownership</h3>
+        <p>Course material, trademarks and logos belong to their respective owners and are used here for identification and reference only. The ONE CV builder, career planner and application tools are ONE's own features and follow the licence in our <a href="#terms" style="color:var(--accent3)">Terms of Service</a>.</p>
+
+        <div class="foot-sign"><span>Report a bad listing: <a href="mailto:abuse@one-app.eu">abuse@one-app.eu</a></span><span>Effective September 23, 2026</span></div>
+      </section>
+
+      <!-- VERIFICATION & AML -->
+      <section class="doc" id="verification">
+        <div class="doc-head">
+          <div class="doc-ic">🪪</div>
+          <div><h2>Identity Verification, KYC &amp; AML</h2><div class="doc-sub">Why we verify, what we collect, and what we never keep</div></div>
+        </div>
+        <h3>1. Why verification exists</h3>
+        <p>ONE's promise — one identity, one PIN, one person — only holds if identities are real. Verification protects you from impersonation, protects the community from fraud, and is legally required for regulated money features.</p>
+
+        <h3>2. What we collect and where it lives</h3>
+        <ul class="legal">
+          <li><span class="lic">🪪</span><span><b>Core verification</b> — legal name, date of birth, country, and the document type you submit (passport, national ID, driving licence).</span></li>
+          <li><span class="lic">📸</span><span><b>Documents and selfies</b> — stored encrypted at rest, restricted to verification review, and <b>never</b> used for marketing, resold, or shared with employers.</span></li>
+          <li><span class="lic">🔐</span><span><b>Verification outcomes</b> — pass/fail status, timestamps and reviewer notes, retained for audit and dispute purposes.</span></li>
+        </ul>
+
+        <h3>3. Anti-money-laundering (AML)</h3>
+        <p>Money features — the ONE Wallet, ONE tokens, top-ups, transfers and paid Premium — operate under AML and counter-terrorist-financing controls. In practice that means:</p>
+        <ul class="legal">
+          <li><span class="lic">📊</span><span>Transaction monitoring and automated risk scoring.</span></li>
+          <li><span class="lic">🧾</span><span>Record-keeping retained for the period required by applicable law (typically 5 years).</span></li>
+          <li><span class="lic">🚫</span><span>Refusal or reversal of transfers, and suspension of an account, where we are required to, or where a payment appears fraudulent, sanctioned, or proceeds of crime.</span></li>
+          <li><span class="lic">🚔</span><span>Reporting to competent authorities where the law compels us, including sanctions screening against applicable lists.</span></li>
+        </ul>
+        <div class="callout warn"><b>Please do not use ONE to move money for anyone else</b> (a "money mule" arrangement). It is a crime in most jurisdictions, it will be detected, and it will end your account permanently.</div>
+
+        <h3>4. Your verification rights</h3>
+        <p>You may request deletion of verification documents when a legal retention obligation does not apply, correct inaccurate identity data, and ask what we hold. Email <b>privacy@one-app.eu</b> from your registered address.</p>
+
+        <div class="foot-sign"><span>Verification help: <a href="mailto:support@one-app.eu">support@one-app.eu</a></span><span>Effective September 23, 2026</span></div>
+      </section>
+
+      <!-- SECURITY -->
+      <section class="doc" id="security">
+        <div class="doc-head">
+          <div class="doc-ic">🛡️</div>
+          <div><h2>Security Policy &amp; Responsible Disclosure</h2><div class="doc-sub">How we protect you, and how to report a vulnerability</div></div>
+        </div>
+        <h3>1. How we protect your account</h3>
+        <ul class="legal">
+          <li><span class="lic">🔑</span><span><b>Your ONE PIN is an identifier, not a password.</b> It is designed to be shareable. Authentication uses a passphrase plus device-bound credentials and biometrics.</span></li>
+          <li><span class="lic">🧬</span><span><b>Biometric unlock</b> — Face ID / Touch ID / fingerprint with the secret held in your device's secure enclave. ONE never receives your biometric data.</span></li>
+          <li><span class="lic">🔒</span><span><b>Encryption</b> — TLS 1.2+ in transit; sensitive fields encrypted at rest; PIN messaging is encrypted in transit and access-controlled.</span></li>
+          <li><span class="lic">📱</span><span><b>Device binding</b> — new-device sign-ins trigger a verification challenge and appear in your session list.</span></li>
+          <li><span class="lic">📋</span><span><b>Audit logging</b> — privileged actions, SOS pings, and admin console operations are logged with actor, action and timestamp.</span></li>
+        </ul>
+
+        <h3>2. Your side of the bargain</h3>
+        <p>Do not reuse your ONE passphrase elsewhere; enable biometrics; treat an unexpected verification challenge as a possible attack; and never enter your passphrase on a page that is not served from our official domain. If you suspect compromise, change your passphrase and contact us — we will review your sessions and audit log with you.</p>
+
+        <h3>3. Responsible disclosure</h3>
+        <p>Good-faith security research is welcome and we will not pursue legal action against researchers who follow these rules. Report to <b>security@one-app.eu</b> with a clear description, reproduction steps and impact. In return we ask that you:</p>
+        <ul class="legal">
+          <li><span class="lic">🤝</span><span>Give us a reasonable time to fix the issue before public disclosure — we aim to acknowledge within 72 hours and remediate critical issues within 30 days.</span></li>
+          <li><span class="lic">🙅</span><span>Do not access, alter, exfiltrate or destroy other users' data, and do not degrade the service or run denial-of-service tests.</span></li>
+          <li><span class="lic">💰</span><span>Do not demand payment as a condition of disclosure. Extortion attempts are reported to law enforcement.</span></li>
+        </ul>
+
+        <div class="foot-sign"><span>security@one-app.eu</span><span>Acknowledgement within 72 hours</span></div>
+      </section>
+
+      <!-- ACCESSIBILITY -->
+      <section class="doc" id="accessibility">
+        <div class="doc-head">
+          <div class="doc-ic">♿</div>
+          <div><h2>Accessibility Statement</h2><div class="doc-sub">ONE should work for every body</div></div>
+        </div>
+        <p>ONE is built for everyone's digital life, which means everyone. We aim to meet <b>WCAG 2.2 Level AA</b> and we test continuously against it.</p>
+        <ul class="legal">
+          <li><span class="lic">🔍</span><span><b>Visual</b> — high-contrast dark and light themes, scalable text, no information conveyed by colour alone (status is always labelled as well as coloured), and 44&nbsp;px minimum touch targets.</span></li>
+          <li><span class="lic">🗣️</span><span><b>Screen readers</b> — semantic labelling across the dashboard, with labelled form controls and live-region announcements for SOS status changes.</span></li>
+          <li><span class="lic">⌨️</span><span><b>Keyboard &amp; switch</b> — full keyboard navigability with visible focus indicators.</span></li>
+          <li><span class="lic">🆘</span><span><b>Safety &amp; accessibility</b> — the SOS speed dial is reachable in one tap from the dashboard, supports press-and-hold as well as tap-tap, and confirms every send both visually and haptically.</span></li>
+        </ul>
+        <p>If any part of ONE is unusable for you, that is a bug and we want it. Write to <b>access@one-app.eu</b> describing the task you were trying to complete, your device and any assistive technology you use. We commit to a substantive response within 10 business days.</p>
+        <div class="foot-sign"><span>access@one-app.eu</span><span>Reviewed September 23, 2026</span></div>
+      </section>
+
+      <!-- COMPLAINTS -->
+      <section class="doc" id="complaints">
+        <div class="doc-head">
+          <div class="doc-ic">📣</div>
+          <div><h2>Complaints &amp; Escalation</h2><div class="doc-sub">A named route to a real person</div></div>
+        </div>
+        <p>We would rather fix a problem than win an argument. Here is exactly how to escalate one.</p>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Step</th><th>Who</th><th>Channel</th><th>Our commitment</th></tr>
+          <tr><td><b>1. Support</b></td><td>ONE Support</td><td>support@one-app.eu</td><td>Acknowledgement within 24 hours, substantive reply within 5 business days</td></tr>
+          <tr><td><b>2. Formal complaint</b></td><td>Complaints Officer</td><td>complaints@one-app.eu</td><td>Written response within 15 business days</td></tr>
+          <tr><td><b>3. Final escalation</b></td><td>Owner — Sir A Studios · Nosakhare Alex Usiomoifo (Sir A)</td><td>legal@one-app.eu</td><td>Final written position within 30 days</td></tr>
+          <tr><td><b>Payments</b></td><td>PayPal dispute resolution</td><td>PayPal Resolution Centre</td><td>Per PayPal's own timelines</td></tr>
+          <tr><td><b>Data rights</b></td><td>Data Protection contact</td><td>privacy@one-app.eu</td><td>Statutory period (30 days, extendable once where complex)</td></tr>
+        </table></div>
+        <p>If you are in the EU/EEA and remain dissatisfied after our final position, you may complain to your national data-protection or consumer authority. If you are in the United States, you may also contact your state Attorney General's consumer-protection division. Nothing here limits a statutory right you cannot waive.</p>
+        <div class="foot-sign"><span>complaints@one-app.eu</span><span>Owner: Sir A Studios · Nosakhare Alex Usiomoifo (Sir A) · San Gabriel, CA</span></div>
+      </section>
+
+      <!-- DATA PROCESSING -->
+      <section class="doc" id="processing">
+        <div class="doc-head">
+          <div class="doc-ic">🗂️</div>
+          <div><h2>Data Processing &amp; Sub-processors</h2><div class="doc-sub">Who touches your data, for what, and on what terms</div></div>
+        </div>
+        <p>We keep the processor list short on purpose. Every processor below is bound by contractual confidentiality and data-protection obligations, and is used only to deliver the feature you asked for.</p>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Processor</th><th>Purpose</th><th>Data involved</th></tr>
+          <tr><td><b>Shared hosting (cPanel provider)</b></td><td>Application hosting and database storage</td><td>All account data, encrypted at rest where applicable</td></tr>
+          <tr><td><b>PayPal</b></td><td>Payment processing for Premium and wallet top-ups</td><td>Transaction reference, amount, status, email</td></tr>
+          <tr><td><b>Ionos / email delivery provider</b></td><td>Transactional email (verification, receipts, digests)</td><td>Recipient address and message content</td></tr>
+          <tr><td><b>OpenStreetMap Nominatim</b></td><td>Turning SOS coordinates into a street address</td><td>Coordinates only — no account identifier is sent</td></tr>
+          <tr><td><b>Job &amp; education sources (Remotive, Arbeitnow, RemoteOK, Jobicy)</b></td><td>Fetching public job listings in your browser</td><td>None of your personal data is sent; requests are read-only</td></tr>
+        </table></div>
+        <h3>International transfers</h3>
+        <p>Our hosting is located in the United States and the European Union. Where personal data moves across borders we rely on appropriate safeguards, including standard contractual clauses where required.</p>
+        <h3>Legal basis (GDPR)</h3>
+        <p>We process account data to perform our contract with you, security and fraud-prevention data on the basis of legitimate interests, optional marketing on the basis of consent, and financial and verification records to comply with legal obligations.</p>
+        <div class="foot-sign"><span>privacy@one-app.eu</span><span>Updated September 23, 2026</span></div>
+      </section>
+
+      <!-- REFERRALS & WALLET -->
+      <section class="doc" id="referrals">
+        <div class="doc-head">
+          <div class="doc-ic">🎁</div>
+          <div><h2>Referrals, Bonuses &amp; ONE Wallet Terms</h2><div class="doc-sub">How rewards, bonuses and balances actually work</div></div>
+        </div>
+        <h3>1. Referral programme</h3>
+        <ul class="legal">
+          <li><span class="lic">👥</span><span>You earn a referral reward when a genuinely new person joins ONE using your code <b>and</b> completes the qualifying activity disclosed in the app at the time.</span></li>
+          <li><span class="lic">🚫</span><span>Self-referrals, duplicate accounts, purchased traffic, incentivised spam, and any automated or deceptive signup method void the reward and may close the account.</span></li>
+          <li><span class="lic">📝</span><span>Reward amounts and qualifying conditions are shown in-app and may change prospectively. Changes never apply retroactively to a reward you have already earned.</span></li>
+        </ul>
+
+        <h3>2. ONE Wallet, ONE tokens &amp; bonuses</h3>
+        <ul class="legal">
+          <li><span class="lic">💵</span><span><b>Wallet balance</b> is a stored credit redeemable for ONE features, Premium time and supported services. It is <b>not</b> a bank deposit, is not insured, and does not earn interest.</span></li>
+          <li><span class="lic">💎</span><span><b>ONE tokens</b> are an internal utility credit. They are not securities, not an investment, and carry no promise or expectation of profit. Values quoted in the app are utility pricing, not market pricing.</span></li>
+          <li><span class="lic">🎁</span><span><b>Bonuses</b> (welcome credit, referral bonus, promotional credit) are granted at our discretion, may expire, and may be reversed where obtained by abuse.</span></li>
+          <li><span class="lic">⏳</span><span>First-time transactions may be held up to 24 hours for fraud review. Chargebacks may be reversed from the wallet balance.</span></li>
+        </ul>
+
+        <h3>3. Subscriptions &amp; auto-renewal</h3>
+        <p>Premium plans renew automatically at the interval selected until cancelled. You can cancel any time from your dashboard; access continues until the end of the paid period. We email a reminder before each renewal. Renewals are refundable within 14 days if unused — see our <a href="#refunds" style="color:var(--accent3)">Refund Policy</a>.</p>
+
+        <div class="callout warn"><b>Not a bank.</b> ONE is a technology service, not a bank, credit institution, or money-services business in your jurisdiction unless expressly stated. Wallet credits are not covered by any deposit-guarantee scheme.</div>
+
+        <div class="foot-sign"><span>Billing: <a href="mailto:support@one-app.eu">support@one-app.eu</a></span><span>Effective September 23, 2026</span></div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© 2026 Sir A Studios · Nosakhare Alex Usiomoifo (Sir A). All rights reserved. ONE™ and the ONE PIN™ system are marks of their owner.</div>
+      <div class="biz-inline">Sir A Studios · Nosakhare Alex Usiomoifo (Sir A) · 263 S PINE ST, SAN GABRIEL, CA 91776-1838 · United States</div>
+      <div style="margin-top:8px"><a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <a href="#refunds">Refunds</a> · <a href="#copyright">Copyright</a> · <a href="#cookies">Cookies</a> · <a href="#sos">SOS &amp; Location</a> · <a href="#ai">AI Services</a> · <a href="#education">ONE Learn</a> · <a href="#verification">Verification &amp; AML</a> · <a href="#security">Security</a> · <a href="#accessibility">Accessibility</a> · <a href="#complaints">Complaints</a> · <a href="#processing">Sub-processors</a> · <a href="#referrals">Referrals &amp; Wallet</a></div>
+    </footer>
+  </div>
+
+  <button id="toTop" title="Back to top" aria-label="Back to top" style="position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1px solid rgba(108,92,231,0.4);background:rgba(22,22,58,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:60;box-shadow:0 10px 28px rgba(0,0,0,0.45)">↑</button>
+
+  <script>
+  /* Layout hygiene for the Legal Center.
+     1. Every table gets its own horizontal scroll container, so a wide billing
+        table can never push the whole page sideways on a phone.
+     2. In-page links start below the sticky nav (the nav used to cover the
+        heading you just jumped to).
+     3. A back-to-top control appears once you are deep in the documents. */
+  (function () {
+    try {
+      Array.prototype.forEach.call(document.querySelectorAll('table.tbl'), function (t) {
+        if (t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('tblwrap')) return;
+        var w = document.createElement('div');
+        w.className = 'tblwrap';
+        t.parentNode.insertBefore(w, t);
+        w.appendChild(t);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('section.doc, .biz, [id]'), function (el) {
+        if (!el.style.scrollMarginTop) el.style.scrollMarginTop = 'calc(80px + env(safe-area-inset-top))';
+      });
+      var b = document.getElementById('toTop');
+      var onScroll = function () {
+        var deep = window.scrollY > 900;
+        b.style.display = deep ? 'flex' : 'none';
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      // If the page was opened with a deep link, re-anchor once fonts/layout settle.
+      if (location.hash) {
+        setTimeout(function () {
+          var el = document.querySelector(location.hash);
+          if (el) el.scrollIntoView({ block: 'start' });
+        }, 320);
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <script src="one-updater.js?v=49e75f1085" defer></script>
+</body>
+</html>

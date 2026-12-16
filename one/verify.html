@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="one-sovereign-runtime.js?v=300"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="one-version" content="2.9.8">
+  <title>ONE Passport — Verify Your Email</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',-apple-system,sans-serif;background:#0A0A1A;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto}
+    .card{max-width:440px;width:100%;background:rgba(18,18,42,.85);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:44px 36px;text-align:center;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+    .logo{font-size:40px;font-weight:900;letter-spacing:8px;background:linear-gradient(135deg,#4F46E5,#7C3AED,#06B6D4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:20px}
+    .icon{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+    .icon.ok{background:rgba(16,185,129,.15)}
+    .icon.warn{background:rgba(255,179,0,.15)}
+    .icon.err{background:rgba(239,68,68,.15)}
+    h1{font-size:22px;margin-bottom:10px}
+    p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.65);margin-bottom:8px}
+    .spin{width:34px;height:34px;border:3px solid rgba(255,255,255,.15);border-top-color:#4F46E5;border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 18px}
+    @keyframes sp{to{transform:rotate(360deg)}}
+    .btn{display:inline-block;margin-top:20px;padding:13px 34px;border-radius:12px;background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-weight:700;font-size:14px;text-decoration:none;transition:transform .2s}
+    .btn:hover{transform:translateY(-1px)}
+  </style>
+
+  <link rel="stylesheet" href="one-v3-polish.css?v=300">
+</head>
+<body>
+  <div class="card">
+    <div class="logo">ONE</div>
+    <div id="state"><div class="spin"></div><h1>Confirming your email…</h1><p>Hang tight while we activate your account.</p></div>
+    <a class="btn" href="login.html" id="continue" style="display:none">Continue to ONE →</a>
+  </div>
+  <script>
+    const API = window.location.origin + '/server/api.php';
+    const token = new URLSearchParams(window.location.search).get('token') || '';
+    const state = document.getElementById('state');
+    const done = (kind, iconSvg, title, msg) => {
+      state.innerHTML = `<div class="icon ${kind}">${iconSvg}</div><h1>${title}</h1><p>${msg}</p>`;
+      document.getElementById('continue').style.display = 'inline-block';
+    };
+    const ok = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+    const warn = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFB300" stroke-width="2" stroke-linecap="round"><path d="M12 8v5"/><circle cx="12" cy="16.6" r=".5" fill="#FFB300"/><path d="M12 3.5 22 20H2z"/></svg>';
+    const err = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>';
+    (async () => {
+      if (!token) { done('warn', warn, 'No verification link found', 'Open the latest activation email from ONE and click the button inside it.'); return; }
+      try {
+        const r = await fetch(API + '/auth/verify-email', {
+          method: 'POST', credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token })
+        });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && (d.verified || d.data && d.data.verified)) {
+          done('ok', ok, d.alreadyVerified ? 'Already activated' : 'Email verified 🎉',
+            d.alreadyVerified ? 'This address was already confirmed — you are all set.' :
+            'Your account is now permanent. Welcome aboard — sign in and explore ONE.');
+        } else {
+          const msg = (d.error || d.message || '').toString();
+          if (/expired/i.test(msg)) done('warn', warn, 'Link expired', 'That link is older than 48 hours. Sign in and press “Resend email” on the banner to get a fresh one.');
+          else if (/used|invalid/i.test(msg)) done('warn', warn, 'Link already used or invalid', 'If you already activated, just sign in. Otherwise request a new email from the app banner.');
+          else done('err', err, 'Verification failed', msg || 'Something went wrong. Please try the link again or sign in and resend.');
+        }
+      } catch (e) {
+        done('err', err, 'Network error', 'We could not reach ONE right now. Check your connection and try the link again.');
+      }
+    })();
+  </script>
+  <script src="one-updater.js?v=49e75f1085" defer></script>
+</body>
+</html>

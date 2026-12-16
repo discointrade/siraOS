@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="one-sovereign-runtime.js?v=300"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="one-version" content="2.9.8">
+  <title>ONE Blog — Insights on Digital Identity, Privacy & Technology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --blue: #4F46E5; --purple: #7C3AED; --teal: #06B6D4; --green: #10B981; --orange: #F59E0B; --red: #EF4444; --bg: #FAFBFF; --surface: #FFFFFF; --text: #1A1A2E; --text2: #4A5568; --text3: #8896AB; --border: #E5E7EB; --radius: 16px; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+    
+    /* NAV */
+    .nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.85); backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid var(--border); padding: 0 24px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { display: inline-flex; align-items: center; gap: 9px; font-size: 20px; font-weight: 900; letter-spacing: 4px; background: linear-gradient(135deg, var(--blue), var(--purple), var(--teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-link { font-size: 14px; font-weight: 500; color: var(--text2); text-decoration: none; transition: color 0.2s; }
+    .nav-link:hover { color: var(--blue); }
+    .nav-cta { padding: 8px 20px; background: var(--blue); color: white; border-radius: 100px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s; }
+    .nav-cta:hover { background: var(--purple); transform: translateY(-1px); }
+    
+    /* HERO */
+    .hero { padding: 80px 24px 60px; text-align: center; background: linear-gradient(180deg, #F0F0FF 0%, var(--bg) 100%); }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 100px; background: rgba(79,70,229,0.06); border: 1px solid rgba(79,70,229,0.12); font-size: 13px; font-weight: 500; color: var(--blue); margin-bottom: 20px; }
+    .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s ease infinite; }
+    @keyframes pulse { 50% { opacity: 0.5; } }
+    .hero h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 900; line-height: 1.1; letter-spacing: -1px; margin-bottom: 16px; }
+    .hero h1 span { background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero p { font-size: 18px; color: var(--text2); max-width: 560px; margin: 0 auto 32px; line-height: 1.6; }
+    
+    /* SEARCH */
+    .search-wrap { max-width: 520px; margin: 0 auto; position: relative; }
+    .search-input { width: 100%; padding: 14px 20px 14px 48px; border-radius: 100px; border: 2px solid var(--border); font-size: 15px; font-family: inherit; outline: none; background: white; transition: all 0.3s; }
+    .search-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(79,70,229,0.1); }
+    .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--text3); }
+    .search-count { text-align: center; margin-top: 12px; font-size: 13px; color: var(--text3); }
+    
+    /* CATEGORIES */
+    .categories { padding: 20px 24px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; position: sticky; top: 60px; z-index: 90; background: rgba(250,251,255,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .cat-btn { padding: 8px 18px; border-radius: 100px; border: 1.5px solid var(--border); background: white; font-size: 13px; font-weight: 500; color: var(--text2); cursor: pointer; transition: all 0.2s; font-family: inherit; }
+    .cat-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .cat-btn.active { background: var(--blue); border-color: var(--blue); color: white; }
+    
+    /* MAIN */
+    .main { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+    
+    /* FEATURED */
+    .featured { margin-bottom: 60px; }
+    .featured-card { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0; background: white; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); transition: all 0.3s; cursor: pointer; }
+    .featured-card:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.08); transform: translateY(-4px); }
+    .featured-img { background: linear-gradient(135deg, #4F46E5, #7C3AED, #06B6D4); min-height: 320px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .featured-img::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.15), transparent 60%); }
+    .featured-img-text { font-size: 64px; position: relative; z-index: 1; }
+    .featured-body { padding: 36px; display: flex; flex-direction: column; justify-content: center; }
+    .featured-tag { display: inline-flex; padding: 4px 12px; border-radius: 100px; background: rgba(79,70,229,0.08); color: var(--blue); font-size: 12px; font-weight: 600; margin-bottom: 12px; width: fit-content; }
+    .featured-body h2 { font-size: 24px; font-weight: 800; line-height: 1.3; margin-bottom: 12px; }
+    .featured-body p { font-size: 15px; color: var(--text2); line-height: 1.6; margin-bottom: 16px; }
+    .featured-meta { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text3); }
+    .featured-author { width: 28px; height: 28px; border-radius: 50%; background: var(--grad); display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: 700; }
+    
+    /* SECTION HEAD */
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .section-title { font-size: 22px; font-weight: 800; }
+    .section-more { font-size: 14px; color: var(--blue); font-weight: 600; cursor: pointer; text-decoration: none; }
+    
+    /* ARTICLE GRID */
+    .articles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px; }
+    .article-card { background: white; border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; transition: all 0.3s; cursor: pointer; }
+    .article-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.06); transform: translateY(-4px); }
+    .article-thumb { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 48px; position: relative; }
+    .article-body { padding: 20px; }
+    .article-tag { display: inline-flex; padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 600; margin-bottom: 8px; }
+    .article-body h3 { font-size: 17px; font-weight: 700; line-height: 1.4; margin-bottom: 8px; }
+    .article-body p { font-size: 13px; color: var(--text2); line-height: 1.5; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .article-footer { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text3); }
+    .article-footer .read-time { display: flex; align-items: center; gap: 4px; }
+    
+    /* NEWSLETTER */
+    .newsletter { background: linear-gradient(135deg, #0A0A1A 0%, #1A1A3A 100%); border-radius: var(--radius); padding: 48px; text-align: center; color: white; margin: 48px 0; position: relative; overflow: hidden; }
+    .newsletter::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(79,70,229,0.15), transparent 60%); }
+    .newsletter h2 { font-size: 28px; font-weight: 800; margin-bottom: 8px; position: relative; }
+    .newsletter p { font-size: 15px; color: rgba(255,255,255,0.6); margin-bottom: 24px; position: relative; }
+    .newsletter-form { display: flex; gap: 8px; max-width: 440px; margin: 0 auto; position: relative; }
+    .newsletter-input { flex: 1; padding: 14px 20px; border-radius: 100px; border: 1.5px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: white; font-size: 14px; font-family: inherit; outline: none; }
+    .newsletter-input::placeholder { color: rgba(255,255,255,0.3); }
+    .newsletter-input:focus { border-color: var(--blue); }
+    .newsletter-btn { padding: 14px 28px; border-radius: 100px; background: var(--blue); color: white; border: none; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s; white-space: nowrap; font-family: inherit; }
+    .newsletter-btn:hover { background: var(--purple); }
+    
+    /* ARTICLE VIEW */
+    .article-view { display: none; max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; }
+    .article-view.active { display: block; }
+    .back-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--blue); font-weight: 600; cursor: pointer; margin-bottom: 24px; text-decoration: none; }
+    .article-view-header { margin-bottom: 32px; }
+    .article-view-header h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 900; line-height: 1.2; margin-bottom: 16px; }
+    .article-view-header .meta { display: flex; align-items: center; gap: 16px; font-size: 14px; color: var(--text3); }
+    .article-view-content { font-size: 17px; line-height: 1.8; color: var(--text2); }
+    .article-view-content h2 { font-size: 24px; font-weight: 700; color: var(--text); margin: 32px 0 12px; }
+    .article-view-content h3 { font-size: 20px; font-weight: 700; color: var(--text); margin: 24px 0 8px; }
+    .article-view-content p { margin-bottom: 20px; }
+    .article-view-content ul { margin: 16px 0; padding-left: 24px; }
+    .article-view-content li { margin-bottom: 8px; }
+    .article-view-content blockquote { border-left: 3px solid var(--blue); padding: 16px 20px; background: rgba(79,70,229,0.04); border-radius: 0 12px 12px 0; margin: 20px 0; font-style: italic; color: var(--text); }
+    .article-view-content code { background: rgba(79,70,229,0.06); padding: 2px 6px; border-radius: 4px; font-size: 14px; }
+    .article-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .article-tag-item { padding: 6px 14px; border-radius: 100px; background: rgba(79,70,229,0.06); color: var(--blue); font-size: 13px; font-weight: 500; }
+    .share-bar { display: flex; gap: 8px; margin-top: 20px; }
+    .share-btn { padding: 8px 16px; border-radius: 100px; border: 1px solid var(--border); background: white; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; font-family: inherit; color: var(--text2); }
+    .share-btn:hover { border-color: var(--blue); color: var(--blue); }
+    
+    /* FOOTER */
+    .footer { background: #0A0A1A; color: rgba(255,255,255,0.5); padding: 60px 24px 32px; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .footer-brand { font-size: 20px; font-weight: 900; letter-spacing: 4px; color: white; margin-bottom: 8px; }
+    .footer-desc { font-size: 14px; line-height: 1.6; max-width: 280px; }
+    .footer-col h4 { font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 16px; }
+    .footer-col a { display: block; color: rgba(255,255,255,0.5); text-decoration: none; font-size: 14px; margin-bottom: 10px; transition: color 0.2s; }
+    .footer-col a:hover { color: white; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px; text-align: center; font-size: 13px; }
+    
+    @media (max-width: 768px) {
+      .featured-card { grid-template-columns: 1fr; }
+      .featured-img { min-height: 200px; }
+      .articles-grid { grid-template-columns: 1fr; }
+      .newsletter { padding: 32px 20px; }
+      .newsletter-form { flex-direction: column; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .categories { gap: 6px; }
+    }
+  </style>
+  <meta name="theme-color" content="#4F46E5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ONE">
+  <meta name="application-name" content="ONE">
+  <meta name="msapplication-TileColor" content="#4F46E5">
+  <meta name="msapplication-TileImage" content="icons/icon-144.png?v=4209d85c62">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=78590a555f">
+  <link rel="icon" href="icons/icon.svg?v=4518fb105b" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon.ico?v=fec0027d27" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png?v=dc6622e8d3">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png?v=337307e116">
+  <link rel="manifest" href="manifest.json?v=c7134ac84e">
+  <link rel="mask-icon" href="icons/icon.svg?v=4518fb105b" color="#4F46E5">
+
+  <link rel="stylesheet" href="one-v3-polish.css?v=300">
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo"><img src="icons/icon.svg?v=4518fb105b" alt="" width="24" height="24" style="display:block;border-radius:7px">ONE</a>
+    <div class="nav-right">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="blog.html" class="nav-link" style="color:var(--blue);font-weight:600;">Blog</a>
+      <a href="login.html" class="nav-cta">Open ONE →</a>
+    </div>
+  </nav>
+  
+  <!-- HERO -->
+  <div class="hero" id="blogList">
+    <div class="hero-badge"><span class="dot"></span> Insights & Updates</div>
+    <h1>The ONE <span>Blog</span></h1>
+    <p>Deep dives into digital identity, privacy-first technology, EU regulation, and the future of personal operating systems.</p>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" id="searchInput" placeholder="Search articles, topics, tags..." oninput="filterArticles()">
+    </div>
+    <div class="search-count" id="searchCount"></div>
+  </div>
+  
+  <!-- CATEGORIES -->
+  <div class="categories" id="categories">
+    <button class="cat-btn active" onclick="filterCategory('all', this)">All</button>
+    <button class="cat-btn" onclick="filterCategory('identity', this)">🛂 Digital Identity</button>
+    <button class="cat-btn" onclick="filterCategory('privacy', this)">🔒 Privacy</button>
+    <button class="cat-btn" onclick="filterCategory('technology', this)">💻 Technology</button>
+    <button class="cat-btn" onclick="filterCategory('regulation', this)">⚖️ EU Regulation</button>
+    <button class="cat-btn" onclick="filterCategory('product', this)">🚀 Product</button>
+    <button class="cat-btn" onclick="filterCategory('lifestyle', this)">🌍 Lifestyle</button>
+  </div>
+  
+  <!-- MAIN CONTENT -->
+  <div class="main" id="blogContent">
+    <!-- FEATURED -->
+    <div class="featured" id="featuredSection">
+      <div class="section-head"><div class="section-title">Featured</div></div>
+      <div class="featured-card" onclick="openArticle(0)">
+        <div class="featured-img"><div class="featured-img-text">🇪🇺</div></div>
+        <div class="featured-body">
+          <div class="featured-tag">🇪🇺 EU Regulation</div>
+          <h2>The EU Digital Identity Wallet: What It Means for You</h2>
+          <p>The European Commission's eIDAS 2.0 regulation is reshaping how 450 million Europeans prove who they are online. Here's what it means for your digital life.</p>
+          <div class="featured-meta">
+            <div class="featured-author">A</div>
+            <span>Alex Morgan</span>
+            <span>·</span>
+            <span>12 min read</span>
+            <span>·</span>
+            <span>Aug 20, 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- ARTICLES GRID -->
+    <div id="articlesGrid"></div>
+    
+    <!-- NEWSLETTER -->
+    <div class="newsletter">
+      <h2>Stay ahead of the curve</h2>
+      <p>Get weekly insights on digital identity, privacy, and the future of personal technology.</p>
+      <div class="newsletter-form">
+        <input class="newsletter-input" type="email" id="nlEmail" placeholder="Enter your email">
+        <button class="newsletter-btn" onclick="subscribeNewsletter()">Subscribe</button>
+      </div>
+      <p style="font-size:12px;margin-top:12px;opacity:0.4;">No spam. Unsubscribe anytime.</p>
+    </div>
+  </div>
+  
+  <!-- ARTICLE VIEW -->
+  <div class="article-view" id="articleView"></div>
+  
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">ONE</div>
+        <p class="footer-desc">Your personal operating system. One identity. One PIN. One AI buddy. One private place for your life.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Blog</h4>
+        <a href="#">Latest Articles</a>
+        <a href="#">Digital Identity</a>
+        <a href="#">Privacy</a>
+        <a href="#">Technology</a>
+      </div>
+      <div class="footer-col">
+        <h4>ONE</h4>
+        <a href="index.html">Home</a>
+        <a href="login.html">Open ONE</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#platforms">Platforms</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="legal.html#privacy" target="_blank">Privacy Policy</a>
+        <a href="legal.html#terms" target="_blank">Terms of Service</a>
+        <a href="legal.html" target="_blank">Legal Center →</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Sir A Studios · Nosakhare Alex Usiomoifo (Sir A) — ONE Passport. All rights reserved. · 263 S PINE ST, SAN GABRIEL, CA 91776-1838</div>
+  </footer>
+
+  <script>
+    // ============================================
+    // BLOG DATA
+    // ============================================
+    const articles = [
+      {
+        id: 0, category: 'regulation', emoji: '🇪🇺',
+        thumb: 'linear-gradient(135deg, #4F46E5, #06B6D4)',
+        tag: 'EU Regulation', tagColor: 'rgba(79,70,229,0.08)', tagText: '#4F46E5',
+        title: 'The EU Digital Identity Wallet: What It Means for You',
+        excerpt: 'The European Commission\'s eIDAS 2.0 regulation is reshaping how 450 million Europeans prove who they are online. Here\'s what it means for your digital life.',
+        author: 'Alex Morgan', authorInitial: 'A', authorColor: 'linear-gradient(135deg,#4F46E5,#7C3AED)',
+        date: 'Aug 20, 2026', readTime: '12 min', featured: true,
+        tags: ['eIDAS 2.0', 'EU Digital Identity', 'Wallet', 'Regulation'],
+        content: `
+          <h2>The Dawn of European Digital Identity</h2>
+          <p>The European Commission has taken a historic step with eIDAS 2.0 — a regulation that will give every European citizen and resident a digital identity wallet on their smartphone. This isn't just another app; it's a fundamental shift in how identity works in the digital age.</p>
+          <blockquote>The EU Digital Identity Wallet will be available to all EU citizens and residents by 2026, covering everything from proving your age to signing contracts.</blockquote>
+          <h2>What Is eIDAS 2.0?</h2>
+          <p>eIDAS 2.0 (Electronic Identification, Authentication, and Trust Services) is the updated regulation that creates a framework for cross-border digital identity across the European Union. The key innovation is the <strong>EU Digital Identity Wallet (EUDIW)</strong> — a mobile application that stores verifiable credentials.</p>
+          <h3>Key Features</h3>
+          <ul>
+            <li><strong>Government-issued credentials</strong> — Driver's license, national ID, residence permits</li>
+            <li><strong>Verifiable credentials</strong> — University degrees, professional certifications</li>
+            <li><strong>Selective disclosure</strong> — Share only what's needed (e.g., prove you're over 18 without revealing your birthdate)</li>
+            <li><strong>Cross-border recognition</strong> — Your identity works in all 27 EU member states</li>
+            <li><strong>User control</strong> — You decide what to share and with whom</li>
+          </ul>
+          <h2>How ONE Fits In</h2>
+          <p>ONE is designed from the ground up for the eIDAS 2.0 framework. Our Digital Passport module stores W3C Verifiable Credentials, supports selective disclosure, and enables presentation via QR, NFC, and deep links. When the EU Digital Identity Wallet launches, ONE will be fully compatible.</p>
+          <h3>The Technical Foundation</h3>
+          <p>ONE uses the W3C Verifiable Credentials standard, which is the same foundation the EU is building on. This means your credentials in ONE are interoperable with government systems across Europe. We implement SD-JWT (Selective Disclosure JSON Web Tokens) for privacy-preserving credential presentation.</p>
+          <h2>What This Means for You</h2>
+          <p>Within the next year, you'll be able to use ONE as your primary digital identity across Europe. No more carrying physical documents. No more sharing more data than necessary. One app, your identity, your rules.</p>
+        `
+      },
+      {
+        id: 1, category: 'privacy', emoji: '🔐',
+        thumb: 'linear-gradient(135deg, #10B981, #06B6D4)',
+        tag: 'Privacy', tagColor: 'rgba(16,185,129,0.08)', tagText: '#10B981',
+        title: 'Why Your Phone Number Is a Privacy Disaster',
+        excerpt: 'Your phone number is linked to your bank, social media, government records, and more. Here\'s why ONE PIN changes everything about digital privacy.',
+        author: 'Sarah Chen', authorInitial: 'S', authorColor: 'linear-gradient(135deg,#10B981,#06B6D4)',
+        date: 'Aug 15, 2026', readTime: '8 min',
+        tags: ['Privacy', 'Phone Number', 'ONE PIN', 'Security'],
+        content: `
+          <h2>The Problem with Phone Numbers</h2>
+          <p>Your phone number is the single most over-exposed piece of personal information you have. It's linked to your bank accounts, social media profiles, government records, and countless third-party services. When you share your phone number, you're essentially handing over a key to your digital identity.</p>
+          <blockquote>Over 80% of data breaches involve phone numbers as the primary identifier. It's time for a better approach.</blockquote>
+          <h2>How ONE PIN Solves This</h2>
+          <p>ONE PIN is a unique 8-digit identifier that replaces your phone number for digital interactions. Unlike a phone number, it's:</p>
+          <ul>
+            <li><strong>Not tied to a carrier</strong> — It's yours forever, regardless of phone changes</li>
+            <li><strong>Cryptographically secured</strong> — The visible PIN is not your authentication secret</li>
+            <li><strong>Selectively shared</strong> — Give different people different levels of access</li>
+            <li><strong>Revocable</strong> — If compromised, you can rotate it</li>
+            <li><strong>Global</strong> — Works across all ONE services and partner platforms</li>
+          </ul>
+          <h2>The Privacy Impact</h2>
+          <p>When you use ONE PIN instead of your phone number, you break the link between your communication channel and your identity. Spam callers can't find you. Data brokers can't correlate your activity. And you maintain control over who knows what about you.</p>
+        `
+      },
+      {
+        id: 2, category: 'technology', emoji: '🧠',
+        thumb: 'linear-gradient(135deg, #7C3AED, #EC4899)',
+        tag: 'Technology', tagColor: 'rgba(124,58,237,0.08)', tagText: '#7C3AED',
+        title: 'Building Privacy-First AI: The ONE Approach',
+        excerpt: 'Most AI assistants send your data to the cloud. ONE Buddy runs on your device first, with cloud processing only when you opt in.',
+        author: 'Marcus Rivera', authorInitial: 'M', authorColor: 'linear-gradient(135deg,#7C3AED,#EC4899)',
+        date: 'Aug 10, 2026', readTime: '10 min',
+        tags: ['AI', 'Privacy', 'On-Device', 'Machine Learning'],
+        content: `
+          <h2>The AI Privacy Paradox</h2>
+          <p>AI assistants are incredibly useful — they can manage your schedule, analyze your finances, and help you make better decisions. But most AI systems require sending your personal data to remote servers for processing. This creates a fundamental tension between utility and privacy.</p>
+          <h2>ONE's Three-Layer AI Architecture</h2>
+          <p>ONE Buddy solves this with a three-layer architecture:</p>
+          <ul>
+            <li><strong>Layer 1: On-Device Processing</strong> — Core AI runs locally using optimized models. Calendar analysis, spending categorization, and basic predictions happen entirely on your phone.</li>
+            <li><strong>Layer 2: Encrypted Cloud Sync</strong> — When you need more processing power, data is encrypted end-to-end before leaving your device. The cloud never sees plaintext.</li>
+            <li><strong>Layer 3: Opt-In Advanced AI</strong> — For complex tasks like career planning or financial modeling, you can temporarily allow cloud processing with full transparency about what's processed.</li>
+          </ul>
+          <blockquote>Your data should make your life better without leaving your control. That's the ONE promise.</blockquote>
+          <h2>Why This Matters</h2>
+          <p>As AI becomes more integrated into daily life, the question of who sees your data becomes critical. ONE ensures that your AI buddy knows everything about your life but shares nothing with anyone — unless you explicitly choose to.</p>
+        `
+      },
+      {
+        id: 3, category: 'identity', emoji: '🛂',
+        thumb: 'linear-gradient(135deg, #F59E0B, #EF4444)',
+        tag: 'Digital Identity', tagColor: 'rgba(245,158,11,0.08)', tagText: '#F59E0B',
+        title: 'Verifiable Credentials Explained: The Future of Proof',
+        excerpt: 'From university degrees to driving licenses, verifiable credentials let you prove anything about yourself without revealing everything.',
+        author: 'Aisha Patel', authorInitial: 'A', authorColor: 'linear-gradient(135deg,#F59E0B,#EF4444)',
+        date: 'Aug 5, 2026', readTime: '9 min',
+        tags: ['Verifiable Credentials', 'W3C', 'Digital Identity', 'Credentials'],
+        content: `
+          <h2>What Are Verifiable Credentials?</h2>
+          <p>A verifiable credential is a digital version of a physical credential — like a driver's license, university degree, or professional certification — that can be cryptographically verified. Think of it as a tamper-proof digital certificate that anyone can check but nobody can forge.</p>
+          <h2>How They Work</h2>
+          <p>Verifiable credentials use a three-party model:</p>
+          <ul>
+            <li><strong>Issuer</strong> — The entity that creates the credential (university, government, employer)</li>
+            <li><strong>Holder</strong> — You, storing the credential in your digital wallet</li>
+            <li><strong>Verifier</strong> — The entity that needs to check your credential (employer, service provider)</li>
+          </ul>
+          <p>The magic is in the cryptography: the verifier can confirm the credential is authentic without contacting the issuer, and without seeing any more information than you choose to share.</p>
+          <h2>ONE's Implementation</h2>
+          <p>ONE Passport implements W3C Verifiable Credentials with support for JSON-LD and SD-JWT formats. You can store credentials from any compliant issuer and present them via QR code, NFC, or deep link. Our selective disclosure feature lets you prove specific attributes without revealing the full credential.</p>
+          <blockquote>Selective disclosure is like showing only the "over 18" checkmark on your ID, without revealing your name, address, or birthdate.</blockquote>
+        `
+      },
+      {
+        id: 4, category: 'product', emoji: '🚀',
+        thumb: 'linear-gradient(135deg, #06B6D4, #4F46E5)',
+        tag: 'Product', tagColor: 'rgba(6,182,212,0.08)', tagText: '#06B6D4',
+        title: 'ONE V1: What\'s Inside the Launch Version',
+        excerpt: 'A deep dive into what ships with ONE V1 — from secure messaging to caller intelligence to the complete financial command centre.',
+        author: 'Alex Morgan', authorInitial: 'A', authorColor: 'linear-gradient(135deg,#06B6D4,#4F46E5)',
+        date: 'Jul 28, 2026', readTime: '15 min',
+        tags: ['Product Launch', 'V1', 'Features', 'Roadmap'],
+        content: `
+          <h2>ONE V1: Connect</h2>
+          <p>ONE V1, codenamed "Connect," is the first major release that brings secure communication, document management, and caller intelligence to the platform. Here's everything that ships.</p>
+          <h2>Secure Messaging</h2>
+          <p>End-to-end encrypted messaging with support for individual chats, group conversations, voice messages, and community channels. Contact anyone using their ONE PIN — no phone number required.</p>
+          <ul>
+            <li>AES-256 encryption for all messages</li>
+            <li>Disappearing messages with configurable timers</li>
+            <li>Encrypted media sharing (photos, videos, documents)</li>
+            <li>Group chats with up to 256 members</li>
+          </ul>
+          <h2>Caller Intelligence</h2>
+          <p>Know who's calling before you answer. ONE's AI-powered caller identification uses community-verified data and machine learning to identify unknown numbers, detect spam, and provide context about incoming calls.</p>
+          <h2>Document Vault</h2>
+          <p>Store and manage important documents with encrypted cloud backup. Support for PDFs, images, and structured data with automatic expiration alerts and version history.</p>
+          <h2>What's Next</h2>
+          <p>V2 "Money" adds bank connections, budgets, and financial AI. V3 "Life" brings career, business, family, and life planning. Each version builds on the foundation of V1.</p>
+        `
+      },
+      {
+        id: 5, category: 'lifestyle', emoji: '👨‍👩‍👧‍👦',
+        thumb: 'linear-gradient(135deg, #10B981, #F59E0B)',
+        tag: 'Lifestyle', tagColor: 'rgba(16,185,129,0.08)', tagText: '#10B981',
+        title: 'How Families Use ONE to Stay Connected and Safe',
+        excerpt: 'Private family circles, shared calendars, emergency mode, and age-appropriate experiences for teenagers — ONE keeps families together.',
+        author: 'Sarah Chen', authorInitial: 'S', authorColor: 'linear-gradient(135deg,#10B981,#F59E0B)',
+        date: 'Jul 20, 2026', readTime: '7 min',
+        tags: ['Family', 'Safety', 'Teen', 'Emergency'],
+        content: `
+          <h2>The Family Challenge</h2>
+          <p>Modern families juggle multiple apps for communication, scheduling, safety, and coordination. ONE brings it all together in a private, encrypted space that keeps everyone connected without compromising anyone's privacy.</p>
+          <h2>Family Circles</h2>
+          <p>A ONE Family Circle is a private, encrypted space for your family. Share calendars, tasks, documents, and messages — all end-to-end encrypted. Granular permissions mean parents can see what they need while teenagers maintain appropriate privacy.</p>
+          <h2>ONE Teen</h2>
+          <p>Teenagers (13-17) get an age-appropriate ONE experience with study tools, career exploration, budgeting education, and safe contacts. Parents have visibility into safety-relevant features while respecting their teen's growing independence.</p>
+          <h2>Emergency Mode</h2>
+          <p>Hold the ONE button for 3 seconds. ONE Emergency Mode activates immediately: sharing your location with trusted contacts, displaying medical information, enabling emergency calling, and presenting your identity credentials to first responders.</p>
+          <blockquote>When every second counts, ONE puts your most critical information at your fingertips — and at the fingertips of those who can help.</blockquote>
+        `
+      },
+      {
+        id: 6, category: 'technology', emoji: '🔒',
+        thumb: 'linear-gradient(135deg, #EF4444, #7C3AED)',
+        tag: 'Technology', tagColor: 'rgba(239,68,68,0.08)', tagText: '#EF4444',
+        title: 'End-to-End Encryption: Why It\'s Non-Negotiable',
+        excerpt: 'In an age of data breaches and surveillance, end-to-end encryption isn\'t a feature — it\'s a fundamental right. Here\'s how ONE implements it.',
+        author: 'Marcus Rivera', authorInitial: 'M', authorColor: 'linear-gradient(135deg,#EF4444,#7C3AED)',
+        date: 'Jul 15, 2026', readTime: '11 min',
+        tags: ['Encryption', 'Security', 'Privacy', 'E2E'],
+        content: `
+          <h2>What Is End-to-End Encryption?</h2>
+          <p>End-to-end encryption (E2EE) means that data is encrypted on the sender's device and can only be decrypted on the recipient's device. No中间人 — not the service provider, not hackers, not governments — can read the content.</p>
+          <h2>ONE's Encryption Stack</h2>
+          <p>ONE implements encryption at every layer:</p>
+          <ul>
+            <li><strong>Messaging</strong> — Signal Protocol for real-time messaging encryption</li>
+            <li><strong>Storage</strong> — AES-256 for all data at rest on device and in cloud</li>
+            <li><strong>Transit</strong> — TLS 1.3 for all network communications</li>
+            <li><strong>Credentials</strong> — SD-JWT with holder-bound keys for credential presentation</li>
+            <li><strong>Biometrics</strong> — Hardware-backed key storage via Secure Enclave / StrongBox</li>
+          </ul>
+          <h2>The Zero-Knowledge Architecture</h2>
+          <p>ONE's cloud sync uses a zero-knowledge architecture: your data is encrypted before it leaves your device, and we never have access to the decryption keys. Even if our servers were compromised, your data would remain encrypted and unreadable.</p>
+        `
+      },
+      {
+        id: 7, category: 'identity', emoji: '💳',
+        thumb: 'linear-gradient(135deg, #4F46E5, #10B981)',
+        tag: 'Digital Identity', tagColor: 'rgba(79,70,229,0.08)', tagText: '#4F46E5',
+        title: 'Selective Disclosure: Share Less, Prove More',
+        excerpt: 'You should be able to prove you\'re over 18 without revealing your birthdate. Selective disclosure makes this possible.',
+        author: 'Aisha Patel', authorInitial: 'A', authorColor: 'linear-gradient(135deg,#4F46E5,#10B981)',
+        date: 'Jul 10, 2026', readTime: '8 min',
+        tags: ['Selective Disclosure', 'Privacy', 'Credentials', 'Zero Knowledge'],
+        content: `
+          <h2>The Problem with Traditional ID</h2>
+          <p>When you show your physical ID, you reveal everything: your full name, address, birthdate, photo, ID number, and more. But the bouncer at the bar only needs to know you're over 18. Traditional identification forces you to overshare.</p>
+          <h2>How Selective Disclosure Works</h2>
+          <p>Selective disclosure lets you share specific attributes from a credential without revealing the entire credential. Using cryptographic techniques like SD-JWT (Selective Disclosure JSON Web Token), you can prove specific facts:</p>
+          <ul>
+            <li>"I am over 18" — without revealing your birthdate</li>
+            <li>"I am a EU resident" — without revealing your address</li>
+            <li>"I have a valid driving license" — without revealing the license number</li>
+            <li>"I hold an MSc degree" — without revealing the university or graduation date</li>
+          </ul>
+          <h2>ONE's Implementation</h2>
+          <p>ONE Passport supports selective disclosure out of the box. When presenting a credential, you choose exactly which attributes to share. The verifier receives a cryptographically signed proof that only contains the information you approved.</p>
+        `
+      },
+      {
+        id: 8, category: 'product', emoji: '📊',
+        thumb: 'linear-gradient(135deg, #F59E0B, #10B981)',
+        tag: 'Product', tagColor: 'rgba(245,158,11,0.08)', tagText: '#F59E0B',
+        title: 'ONE Money: Your Complete Financial Command Centre',
+        excerpt: 'Connect bank accounts, track spending, monitor investments, and get AI-powered insights — all in one encrypted, private space.',
+        author: 'Alex Morgan', authorInitial: 'A', authorColor: 'linear-gradient(135deg,#F59E0B,#10B981)',
+        date: 'Jul 5, 2026', readTime: '10 min',
+        tags: ['Finance', 'Open Banking', 'Budget', 'AI'],
+        content: `
+          <h2>Beyond Budgeting Apps</h2>
+          <p>Most financial apps focus on one thing: tracking spending. ONE Money is different. It connects to your entire financial life — bank accounts, credit cards, investments, pensions, loans, and subscriptions — to give you a complete picture of your financial health.</p>
+          <h2>Open Banking Integration</h2>
+          <p>ONE uses regulated Open Banking providers to connect to over 2,000 banks across Europe. Your credentials never touch ONE's servers — the connection is established directly between your bank and your device, with ONE providing the interface.</p>
+          <h2>AI Financial Insights</h2>
+          <p>ONE Buddy analyzes your financial data to provide proactive insights: detecting unused subscriptions, projecting savings goals, alerting you to unusual spending, and suggesting optimizations. All processing happens on-device by default.</p>
+          <blockquote>The best financial advice is the advice you don't have to ask for. ONE Buddy monitors your finances and speaks up when it matters.</blockquote>
+        `
+      },
+      {
+        id: 9, category: 'privacy', emoji: '🛡️',
+        thumb: 'linear-gradient(135deg, #06B6D4, #10B981)',
+        tag: 'Privacy', tagColor: 'rgba(6,182,212,0.08)', tagText: '#06B6D4',
+        title: 'Data Minimization: The Art of Collecting Less',
+        excerpt: 'The best way to protect data is to not collect it in the first place. ONE\'s data minimization philosophy explained.',
+        author: 'Sarah Chen', authorInitial: 'S', authorColor: 'linear-gradient(135deg,#06B6D4,#10B981)',
+        date: 'Jun 28, 2026', readTime: '6 min',
+        tags: ['Data Minimization', 'GDPR', 'Privacy', 'Philosophy'],
+        content: `
+          <h2>Collect Less, Protect Better</h2>
+          <p>Data minimization is a core GDPR principle: only collect data that's strictly necessary for the purpose at hand. But most tech companies do the opposite — they collect everything possible and figure out uses later.</p>
+          <h2>ONE's Approach</h2>
+          <p>ONE inverts the typical data model:</p>
+          <ul>
+            <li><strong>Data stays on your device</strong> — We don't have servers storing your personal data</li>
+            <li><strong>No analytics by default</strong> — Anonymous usage statistics require explicit opt-in</li>
+            <li><strong>No third-party trackers</strong> — Zero advertising SDKs, zero data brokers</li>
+            <li><strong>Automatic deletion</strong> — Data is purged when no longer needed</li>
+            <li><strong>User-controlled retention</strong> — You decide how long data is kept</li>
+          </ul>
+          <h2>The Business Model</h2>
+          <p>ONE is funded by premium subscriptions, not data monetization. This aligns our interests with yours: we succeed when you trust us with your digital life.</p>
+        `
+      }
+    ];
+    
+    let currentCategory = 'all';
+    let searchQuery = '';
+    
+    // ============================================
+    // RENDER ARTICLES
+    // ============================================
+    function renderArticles() {
+      const grid = document.getElementById('articlesGrid');
+      let filtered = articles.filter(a => !a.featured);
+      
+      if (currentCategory !== 'all') {
+        filtered = filtered.filter(a => a.category === currentCategory);
+      }
+      
+      if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        filtered = filtered.filter(a => 
+          a.title.toLowerCase().includes(q) || 
+          a.excerpt.toLowerCase().includes(q) ||
+          a.tags.some(t => t.toLowerCase().includes(q))
+        );
+      }
+      
+      const count = filtered.length + (currentCategory === 'all' && !searchQuery ? 1 : 0);
+      document.getElementById('searchCount').textContent = searchQuery ? `${count} article${count !== 1 ? 's' : ''} found` : '';
+      
+      grid.innerHTML = filtered.map(a => `
+        <div class="article-card" onclick="openArticle(${a.id})">
+          <div class="article-thumb" style="background:${a.thumb};"><span style="font-size:40px;">${a.emoji}</span></div>
+          <div class="article-body">
+            <div class="article-tag" style="background:${a.tagColor};color:${a.tagText};">${a.tag}</div>
+            <h3>${a.title}</h3>
+            <p>${a.excerpt}</p>
+            <div class="article-footer">
+              <div class="featured-meta" style="font-size:12px;">
+                <div class="featured-author" style="width:22px;height:22px;font-size:10px;background:${a.authorColor};">${a.authorInitial}</div>
+                <span>${a.author}</span>
+                <span>·</span>
+                <span>${a.date}</span>
+              </div>
+              <div class="read-time">📖 ${a.readTime}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      
+      // Show/hide featured section
+      document.getElementById('featuredSection').style.display = 
+        (currentCategory === 'all' && !searchQuery) ? 'block' : 'none';
+    }
+    
+    // ============================================
+    // FILTER
+    // ============================================
+    function filterCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderArticles();
+    }
+    
+    function filterArticles() {
+      searchQuery = document.getElementById('searchInput').value;
+      renderArticles();
+    }
+    
+    // ============================================
+    // OPEN ARTICLE
+    // ============================================
+    function openArticle(id) {
+      const a = articles.find(ar => ar.id === id);
+      if (!a) return;
+      
+      const view = document.getElementById('articleView');
+      view.innerHTML = `
+        <a class="back-btn" onclick="closeArticle()">← Back to Blog</a>
+        <div class="article-view-header">
+          <div class="article-tag" style="background:${a.tagColor};color:${a.tagText};display:inline-flex;margin-bottom:12px;">${a.tag}</div>
+          <h1>${a.title}</h1>
+          <div class="meta">
+            <div class="featured-author" style="width:32px;height:32px;font-size:14px;background:${a.authorColor};">${a.authorInitial}</div>
+            <span style="font-weight:600;color:var(--text);">${a.author}</span>
+            <span>·</span>
+            <span>${a.date}</span>
+            <span>·</span>
+            <span>📖 ${a.readTime} read</span>
+          </div>
+        </div>
+        <div class="article-view-content">${a.content}</div>
+        <div class="article-tags">
+          ${a.tags.map(t => `<span class="article-tag-item">#${t}</span>`).join('')}
+        </div>
+        <div class="share-bar">
+          <button class="share-btn" onclick="copyLink()">🔗 Copy Link</button>
+          <button class="share-btn" onclick="shareTwitter('${a.title}')">𝕏 Tweet</button>
+          <button class="share-btn" onclick="shareLinkedIn('${a.title}')">in Share</button>
+        </div>
+      `;
+      
+      document.getElementById('blogList').style.display = 'none';
+      document.getElementById('categories').style.display = 'none';
+      document.getElementById('blogContent').style.display = 'none';
+      view.classList.add('active');
+      window.scrollTo(0, 0);
+    }
+    
+    function closeArticle() {
+      document.getElementById('articleView').classList.remove('active');
+      document.getElementById('blogList').style.display = '';
+      document.getElementById('categories').style.display = '';
+      document.getElementById('blogContent').style.display = '';
+      window.scrollTo(0, 0);
+    }
+    
+    // ============================================
+    // SHARE
+    // ============================================
+    function copyLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => alert('Link copied!'));
+    }
+    function shareTwitter(title) {
+      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(window.location.href)}`);
+    }
+    function shareLinkedIn(title) {
+      window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`);
+    }
+    
+    // ============================================
+    // NEWSLETTER
+    // ============================================
+    function subscribeNewsletter() {
+      const email = document.getElementById('nlEmail').value;
+      if (!email || !email.includes('@')) { alert('Please enter a valid email'); return; }
+      fetch('/server/api.php/newsletter/subscribe', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})})
+        .then(r=>r.ok?r.json():Promise.reject(new Error('Subscription failed')))
+        .then(()=>{ alert('Welcome! You\'re now subscribed to the ONE Blog newsletter. 🎉'); document.getElementById('nlEmail').value=''; })
+        .catch(()=>alert('Subscription is temporarily unavailable. Please try again.'));
+      document.getElementById('nlEmail').value = '';
+    }
+    
+    // INIT
+    renderArticles();
+  </script>
+  <script src="one-updater.js?v=49e75f1085" defer></script>
+</body>
+</html>
