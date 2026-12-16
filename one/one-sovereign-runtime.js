@@ -144,6 +144,26 @@
     setTimeout(connectRealtimeRelay, 600);
   }
 
+  // Intercept navigator.sendBeacon('/server/api.php/...') so GitHub Pages never logs HTTP 405
+  if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+    const nativeBeacon = navigator.sendBeacon.bind(navigator);
+    navigator.sendBeacon = function (url, data) {
+      try {
+        const parsed = new URL(String(url || ''), window.location.href);
+        const apiIdx = parsed.pathname.indexOf('/server/api.php');
+        if (apiIdx !== -1) {
+          const subPath = parsed.pathname.slice(apiIdx + '/server/api.php'.length) || '/';
+          const tok = getSessionToken();
+          if (!tok) return true;
+          const hdrs = { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' };
+          nativeFetch(CLOUD_API + subPath + (parsed.search || ''), { method: 'POST', headers: hdrs, body: data, keepalive: true, mode: 'cors', credentials: 'omit' }).catch(() => {});
+          return true;
+        }
+      } catch (e) {}
+      return nativeBeacon(url, data);
+    };
+  }
+
   // ── Route /server/api.php/* to Live Cloudflare Worker + D1 ──
   window.fetch = function (input, init) {
     try {
