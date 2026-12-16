@@ -769,10 +769,18 @@
     return `Your message has been logged to <strong>Sir A's 1Passport Sovereign Desk</strong> (<code>${getOrMintPingPin()}</code>). Ask me about <strong>USB ISO installation</strong>, <strong>15-day free trial</strong>, <strong>Android/iOS 1Passport apps</strong>, <strong>universal printers</strong>, or <strong>software licensing</strong> — or connect directly via 1Passport / WhatsApp below.`;
   }
 
+  function getVerifiedPingPin() {
+    try {
+      const v = localStorage.getItem('onepassport_verified_pin_v1') || '';
+      return /^1P-[A-Z0-9]{4}-[A-Z0-9]{4}$/i.test(v) ? v.toUpperCase() : '';
+    } catch (_) { return ''; }
+  }
+
   function mountSirALiveChat() {
     if (document.getElementById('siraChatLauncher')) return;
     const root = siteRoot();
-    const myPin = getOrMintPingPin();
+    let verifiedPin = getVerifiedPingPin();
+    let aiGuestMode = false;
     const guides = getHowToGuides();
     const qrTarget = encodeURIComponent(`${OFFICIAL_URL}onepassport/`);
     const qrImgSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&color=001435&bgcolor=ffffff&data=${qrTarget}`;
@@ -814,30 +822,57 @@
           <button type="button" class="sira-chat-tab" data-lc="howto">📘 How-To</button>
         </div>
 
-        <!-- TAB 1: PING PIN GATE + LIVE SOVEREIGN AI CHAT -->
+        <!-- TAB 1: MANDATORY PING PIN GATE + LIVE SOVEREIGN AI CHAT -->
         <div class="sira-chat-pane active" id="siraLc-chat">
-          <div style="background:#ffffff; border:1px solid #d9e4f5; border-radius:14px; padding:10px 12px; display:flex; flex-direction:column; gap:7px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-              <span style="font-size:0.72rem; font-weight:800; color:#003087; text-transform:uppercase; letter-spacing:0.04em;">Your 1Passport Ping PIN</span>
-              <a href="${root}onepassport/" style="font-size:0.72rem; font-weight:800; color:#0052ff;">Open Full VoIP App ↗</a>
+          <div id="opPinGateCard" style="display:${verifiedPin ? 'none' : 'flex'}; flex-direction:column; gap:10px; background:#ffffff; border:1.5px solid #cbd9f0; border-radius:16px; padding:14px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <img src="${root}media/apps/one-passport.svg" alt="1Passport" width="26" height="26" style="border-radius:7px;">
+              <div>
+                <div style="font-size:0.84rem; font-weight:900; color:#001435;">Enter Your 1Passport Ping PIN to Chat With Sir A</div>
+                <div style="font-size:0.72rem; color:var(--muted);">Required for live support · Zero phone number exposure</div>
+              </div>
             </div>
             <div style="display:flex; gap:6px;">
-              <input id="opPingPinInput" type="text" value="${myPin}" placeholder="Enter 1P-XXXX-XXXX" aria-label="Your ONE Passport Ping PIN" style="flex:1; min-width:0; border:1.5px solid #cbd8ec; border-radius:9px; padding:6px 10px; font-family:var(--mono); font-size:0.8rem; font-weight:800; color:#001435; letter-spacing:0.05em;">
-              <button type="button" id="opMintPinBtn" class="sira-quick-chip" style="border-radius:9px; white-space:nowrap;" title="Generate a fresh Ping PIN">New PIN</button>
+              <input id="opGatePinInput" type="text" placeholder="1P-XXXX-XXXX" aria-label="Enter your 1Passport Ping PIN" style="flex:1; min-width:0; border:1.5px solid #003087; border-radius:10px; padding:8px 11px; font-family:var(--mono); font-size:0.84rem; font-weight:800; color:#001435; letter-spacing:0.05em; text-transform:uppercase;">
+              <button type="button" id="opGateUnlockBtn" class="btn btn-black btn-sm" style="padding:8px 14px;">Unlock →</button>
             </div>
+            <div id="opGateErr" style="display:none; font-size:0.74rem; color:#b91c1c; font-weight:700;"></div>
+
+            <div style="display:flex; align-items:center; gap:10px; padding:10px; border-radius:12px; background:#f4f8ff; border:1px solid #dbe7fa;">
+              <img src="${qrImgSrc}" alt="Scan QR for ONE Passport Android & iOS" width="76" height="76" style="border-radius:8px; border:2px solid #ffffff; flex-shrink:0;" loading="lazy" onerror="this.style.display='none'">
+              <div style="min-width:0;">
+                <div style="font-size:0.75rem; font-weight:800; color:#001435; margin-bottom:4px;">Need a Ping PIN? Scan QR &amp; Sign Up</div>
+                <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:5px;">
+                  <a class="op-os-btn android" style="padding:5px 8px; font-size:0.7rem;" href="${root}downloads/OnePassport-Mobile-v10.5.0.apk" download>${SVG_ANDROID}<span>Android</span></a>
+                  <a class="op-os-btn ios" style="padding:5px 8px; font-size:0.7rem;" href="${root}downloads/OnePassport-iOS.mobileconfig" download>${SVG_APPLE}<span>iOS</span></a>
+                </div>
+                <a href="${root}onepassport/" style="font-size:0.71rem; font-weight:800; color:#0052ff;">Or Sign Up on Web &amp; Get Instant PIN ↗</a>
+              </div>
+            </div>
+
+            <button type="button" id="opUseAiGuestBtn" class="btn btn-soft btn-sm btn-block" style="font-size:0.76rem;">
+              ✦ Ask Sovereign Offline AI Agent First (Self-Service)
+            </button>
           </div>
 
-          <div class="sira-msg bot">
-            Welcome to <strong>ONE Passport (1Passport)</strong>! Your Ping PIN (<code id="opActivePinEcho">${myPin}</code>) is active. Ask our Sovereign AI about USB installation, 15-day free trials, printers, or connect live with <strong>Sir A</strong>.
-          </div>
+          <div id="opLiveChatBody" style="display:${verifiedPin ? 'flex' : 'none'}; flex-direction:column; gap:9px;">
+            <div style="background:#ffffff; border:1px solid #d9e4f5; border-radius:12px; padding:8px 11px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span style="font-size:0.74rem; font-weight:800; color:#059669;" id="opActivePinBanner">${verifiedPin ? `✓ Verified 1Passport PIN: ${verifiedPin}` : '✦ Sovereign AI Self-Service Mode'}</span>
+              <button type="button" id="opSwitchPinBtn" class="sira-quick-chip" style="padding:3px 8px; font-size:0.69rem;">Change PIN</button>
+            </div>
 
-          <div class="sira-quick-chips">
-            <button type="button" class="sira-quick-chip" data-ask="How do I flash and install siraOS ISO via USB?">USB Install + Video</button>
-            <button type="button" class="sira-quick-chip" data-ask="How do I start the 15-day free trial?">15-Day Free Trial</button>
-            <button type="button" class="sira-quick-chip" data-ask="How do I install ONE Passport on Android and iPhone?">Android &amp; iOS App</button>
-            <button type="button" class="sira-quick-chip" data-ask="Does siraOS support HP, Canon, Epson &amp; Brother printers?">All Printers</button>
+            <div class="sira-msg bot">
+              Welcome to <strong>ONE Passport (1Passport) &amp; Sovereign AI</strong>! Ask anything about USB ISO installation (+ 4K video), 15-day free trial, printers, software suites, or connect live with <strong>Sir A</strong>.
+            </div>
+
+            <div class="sira-quick-chips">
+              <button type="button" class="sira-quick-chip" data-ask="How do I flash and install siraOS ISO via USB?">USB Install + Video</button>
+              <button type="button" class="sira-quick-chip" data-ask="How do I start the 15-day free trial?">15-Day Free Trial</button>
+              <button type="button" class="sira-quick-chip" data-ask="How do I install ONE Passport on Android and iPhone?">Android &amp; iOS App</button>
+              <button type="button" class="sira-quick-chip" data-ask="Does siraOS support HP, Canon, Epson &amp; Brother printers?">All Printers</button>
+            </div>
+            <div id="siraChatThread" style="display:flex; flex-direction:column; gap:8px;"></div>
           </div>
-          <div id="siraChatThread" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
 
         <!-- TAB 2: SCANNABLE QR CODE + SIGNED ANDROID APK + APPLE iOS PROFILE -->
@@ -878,7 +913,7 @@
             </details>`).join('')}
         </div>
 
-        <form class="sira-chat-input-bar" id="siraChatForm">
+        <form class="sira-chat-input-bar" id="siraChatForm" style="display:${verifiedPin ? 'flex' : 'none'};">
           <input id="siraChatInput" type="text" placeholder="Ask Sovereign AI or ping Sir A…" autocomplete="off">
           <button type="submit" class="btn btn-black btn-sm" style="padding:8px 14px;">Send</button>
         </form>
@@ -889,31 +924,65 @@
     const dock = document.getElementById('siraChatDock');
     const thread = document.getElementById('siraChatThread');
     const input = document.getElementById('siraChatInput');
-    const pinInput = document.getElementById('opPingPinInput');
-    const pinEcho = document.getElementById('opActivePinEcho');
+    const gateCard = document.getElementById('opPinGateCard');
+    const chatBody = document.getElementById('opLiveChatBody');
+    const chatForm = document.getElementById('siraChatForm');
+    const gateInput = document.getElementById('opGatePinInput');
+    const gateErr = document.getElementById('opGateErr');
+    const activePinBanner = document.getElementById('opActivePinBanner');
+
+    function revealChatWorkspace(modePin) {
+      if (gateCard) gateCard.style.display = 'none';
+      if (chatBody) chatBody.style.display = 'flex';
+      if (chatForm) chatForm.style.display = 'flex';
+      if (activePinBanner) {
+        activePinBanner.textContent = modePin
+          ? `✓ Verified 1Passport PIN: ${modePin}`
+          : '✦ Sovereign AI Self-Service Mode (Enter PIN anytime for live Sir A desk)';
+      }
+      setTimeout(retranslateDynamicContent, 180);
+    }
+
+    document.getElementById('opGateUnlockBtn')?.addEventListener('click', () => {
+      const val = String(gateInput?.value || '').trim().toUpperCase();
+      if (!/^1P-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(val)) {
+        if (gateErr) {
+          gateErr.style.display = 'block';
+          gateErr.textContent = 'Enter a valid Ping PIN format (example: 1P-6420-C5EE) — or scan the QR code below to get yours.';
+        }
+        gateInput?.focus();
+        return;
+      }
+      if (gateErr) gateErr.style.display = 'none';
+      verifiedPin = val;
+      try {
+        localStorage.setItem('onepassport_verified_pin_v1', val);
+        localStorage.setItem('onepassport_ping_pin_v1', val);
+      } catch (_) {}
+      revealChatWorkspace(val);
+    });
+
+    gateInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); document.getElementById('opGateUnlockBtn')?.click(); }
+    });
+
+    document.getElementById('opUseAiGuestBtn')?.addEventListener('click', () => {
+      aiGuestMode = true;
+      revealChatWorkspace('');
+    });
+
+    document.getElementById('opSwitchPinBtn')?.addEventListener('click', () => {
+      if (gateCard) gateCard.style.display = 'flex';
+      if (chatBody) chatBody.style.display = 'none';
+      if (chatForm) chatForm.style.display = 'none';
+      if (gateInput && verifiedPin) gateInput.value = verifiedPin;
+    });
 
     launcher.addEventListener('click', () => {
       dock.classList.toggle('open');
       if (dock.classList.contains('open')) setTimeout(retranslateDynamicContent, 160);
     });
     document.getElementById('siraChatClose').addEventListener('click', () => dock.classList.remove('open'));
-
-    if (pinInput) {
-      pinInput.addEventListener('change', () => {
-        const clean = pinInput.value.trim().toUpperCase();
-        if (clean) {
-          try { localStorage.setItem('onepassport_ping_pin_v1', clean); } catch (_) {}
-          if (pinEcho) pinEcho.textContent = clean;
-          window.SiraCommerce?.showToast(`1Passport Ping PIN connected: ${clean}`);
-        }
-      });
-    }
-    document.getElementById('opMintPinBtn')?.addEventListener('click', () => {
-      const fresh = getOrMintPingPin(true);
-      if (pinInput) pinInput.value = fresh;
-      if (pinEcho) pinEcho.textContent = fresh;
-      window.SiraCommerce?.showToast(`New 1Passport Ping PIN generated: ${fresh}`);
-    });
 
     holder.querySelectorAll('[data-lc]').forEach(t => {
       t.addEventListener('click', () => {
@@ -925,6 +994,10 @@
     });
 
     async function replyTo(text) {
+      if (!verifiedPin && !aiGuestMode) {
+        aiGuestMode = true;
+        revealChatWorkspace('');
+      }
       const u = document.createElement('div');
       u.className = 'sira-msg user';
       u.textContent = text;
@@ -937,7 +1010,7 @@
       thread.appendChild(thinking);
       pane.scrollTop = pane.scrollHeight;
 
-      const activePin = (pinInput?.value || myPin).trim().toUpperCase();
+      const activePin = verifiedPin || 'AI-GUEST';
       let htmlAnswer = '';
       try {
         const ctrl = new AbortController();
@@ -975,7 +1048,7 @@
         replyTo(ch.dataset.ask);
       });
     });
-    document.getElementById('siraChatForm').addEventListener('submit', (e) => {
+    chatForm?.addEventListener('submit', (e) => {
       e.preventDefault();
       const v = (input.value || '').trim();
       if (!v) return;
@@ -983,6 +1056,82 @@
       holder.querySelector('[data-lc="chat"]')?.click();
       replyTo(v);
     });
+  }
+
+  /* ---------- 5. FAR-FUTURE INTENT-DRIVEN NEURAL COMMAND PALETTE (⌘K / JIT WEB UI) ---------- */
+  function mountNeuralCommandBar() {
+    if (document.getElementById('siraNeuralCmdBackdrop')) return;
+    const root = siteRoot();
+    const el = document.createElement('div');
+    el.innerHTML = `
+      <div id="siraNeuralCmdBackdrop" style="position:fixed; inset:0; z-index:190; background:rgba(0,12,36,0.52); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); display:none; align-items:flex-start; justify-content:center; padding:clamp(44px, 10vh, 110px) 16px 24px;">
+        <div role="dialog" aria-modal="true" aria-label="siraOS Neural Intent Command Bar" style="width:min(680px, 100%); background:rgba(255,255,255,0.96); border:1px solid rgba(255,255,255,0.85); border-radius:24px; box-shadow:0 36px 96px -18px rgba(0,12,38,0.52); overflow:hidden;">
+          <div style="display:flex; align-items:center; gap:10px; padding:14px 18px; border-bottom:1px solid #e6edf7;">
+            <img src="${root}media/brand/sira-os-mark-black.svg" alt="" width="24" height="24">
+            <input id="siraNeuralCmdInput" type="text" placeholder="Type any intent — e.g. '15-day free trial', 'compare 250 PCs', 'install on iPhone', 'download ISO'…" style="flex:1; border:0; outline:none; background:transparent; font-size:0.96rem; font-weight:700; color:#001435;">
+            <kbd style="font-size:0.72rem; font-weight:800; color:#64748b; background:#f1f5f9; padding:4px 8px; border-radius:7px; border:1px solid #cbd5e1;">ESC</kbd>
+          </div>
+          <div id="siraNeuralCmdResults" style="padding:14px 18px; max-height:56vh; overflow-y:auto; display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>`;
+    document.body.appendChild(el);
+
+    const backdrop = document.getElementById('siraNeuralCmdBackdrop');
+    const inp = document.getElementById('siraNeuralCmdInput');
+    const res = document.getElementById('siraNeuralCmdResults');
+
+    function renderIntents(q) {
+      const low = String(q || '').trim().toLowerCase();
+      const cards = [];
+      const numMatch = low.match(/(\d{2,5})\s*(pc|pcs|laptop|laptops|seat|seats|unit|units|machine)/);
+      if (numMatch) {
+        const n = Math.min(50000, Math.max(10, parseInt(numMatch[1], 10)));
+        const save3 = (n * (314 - 99) * 3).toLocaleString('en-US');
+        cards.push(`<div style="padding:14px; border-radius:16px; background:linear-gradient(135deg,#ecfdf5,#eff6ff); border:1px solid rgba(5,150,105,0.25);">
+          <div style="font-size:0.72rem; font-weight:900; color:#059669; text-transform:uppercase;">⚡ Live JIT ROI Synthesis · ${n.toLocaleString('en-US')} Endpoints</div>
+          <div style="font-size:1.35rem; font-weight:900; color:#001435; margin:4px 0;">Estimated 3-Year Savings: $${save3} USD</div>
+          <div style="font-size:0.82rem; color:#475569; margin-bottom:10px;">Replaces Windows Pro, M365 &amp; antivirus taxes while reviving existing 4–8 GB RAM laptops with offline AI.</div>
+          <a class="btn btn-black btn-sm" href="${root}partners/?track=enterprise-pilot">Launch ${n}-Seat Sovereign Pilot →</a>
+        </div>`);
+      }
+      const catalog = [
+        { k: 'trial free 15 days promo code bypass', title: 'Start Free 15-Day Full Trial ($0 Today)', desc: 'Auto-applies TRIAL15-AUTO with Network UTC & single-device protection.', href: `${root}checkout/?sku=siraos-pro&trial=1`, badge: 'TRIAL15-AUTO' },
+        { k: 'iso download usb install linux arm64 x86', title: 'Download Signed siraOS 10.0.0 LTS ISO (231.5 MB)', desc: 'Universal x86_64 & ARM64 UEFI Secure Boot · 35/35 QA Passing.', href: ISO_DOWNLOAD_URL, badge: 'FREE ISO' },
+        { k: 'one passport 1passport android apk iphone ios qr ping pin voip chat', title: 'ONE Passport (1Passport) — Android APK & Apple iOS', desc: 'Encrypted Ping PIN Messenger, HD VoIP & default siraOS support.', href: `${root}onepassport/`, badge: 'ANDROID + iOS' },
+        { k: 'store pricing buy cloud studio pro license suite', title: 'Enter siraOS Store & Software Suite', desc: 'siraOS Pro ($39), siraCloud ($49/yr), Sir A. Studio ($149), Bundles.', href: `${root}pricing/`, badge: 'LIVE STORE' },
+        { k: 'apps 94 native office mail browser gamehub pulsestudio siratrade vision ai', title: 'Explore All 94 Native Built-In C++20/GTK4 Apps', desc: 'Zero Electron · 65,950+ AppPool 7-Runtime packages.', href: `${root}apps/`, badge: '94 APPS' },
+        { k: 'account orders invoices licenses renewals dashboard', title: 'My Sir A Account Dashboard', desc: 'Orders, printable tax invoices, license keys & billing.', href: `${root}account/`, badge: 'ACCOUNT' },
+        { k: 'founder nosakhare sir a bio profile wikidata', title: 'Founder Profile — Nosakhare Alex Usiomoifo (Sir A)', desc: 'Architect of siraOS 10.0.0 LTS, SiraCore™ & SiraEngine™ 1.0.', href: `${root}founder/`, badge: 'FOUNDER' },
+      ];
+      const matches = low
+        ? catalog.filter(c => (c.k + ' ' + c.title + ' ' + c.desc).toLowerCase().includes(low))
+        : catalog.slice(0, 5);
+      matches.forEach(m => {
+        cards.push(`<a href="${m.href}" style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border-radius:14px; background:#f8fafd; border:1px solid #e2eaf5; text-decoration:none; color:#001435;">
+          <div><div style="font-weight:800; font-size:0.9rem;">${m.title}</div><div style="font-size:0.78rem; color:#64748b;">${m.desc}</div></div>
+          <span style="font-size:0.7rem; font-weight:900; padding:4px 9px; border-radius:999px; background:#e8f0ff; color:#003087; white-space:nowrap;">${m.badge}</span>
+        </a>`);
+      });
+      if (!cards.length) {
+        cards.push(`<div style="padding:14px; border-radius:14px; background:#f8fafd; font-size:0.86rem; color:#334155;">${getLocalAiAnswer(q, root)}</div>`);
+      }
+      res.innerHTML = cards.join('');
+    }
+
+    function openNeural() {
+      backdrop.style.display = 'flex';
+      renderIntents('');
+      setTimeout(() => inp?.focus(), 40);
+    }
+    function closeNeural() { backdrop.style.display = 'none'; }
+
+    inp?.addEventListener('input', () => renderIntents(inp.value));
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeNeural(); });
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openNeural(); }
+      if (e.key === 'Escape' && backdrop.style.display === 'flex') closeNeural();
+    });
+    window.SiraPlatform.openNeuralSearch = openNeural;
   }
 
   function wireFooterTriggers() {
@@ -999,6 +1148,7 @@
     enhanceGlobalBrandVisuals();
     mountSechVaultLocaleAndAccount();
     mountSirALiveChat();
+    mountNeuralCommandBar();
     wireFooterTriggers();
   }
 
