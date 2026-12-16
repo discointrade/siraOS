@@ -1514,7 +1514,7 @@
      does. Either the provider answers inline, or /ai/chat hands back a queued
      job the worker drains — then we poll /ai/reply and nudge the relay with its
      cheap ?ai=1 tick so the answer lands in seconds, not on the next cron. */
-  const RELAY_TICK = 'https://discoinbuy.com/one-mail/tick?ai=1';
+  const RELAY_TICK = '';
   function relayNudge() {
     try { fetch(RELAY_TICK, { mode: 'no-cors', cache: 'no-store' }).catch(function () {}); } catch (e) {}
   }

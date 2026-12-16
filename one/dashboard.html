@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=300"></script>
+  <script src="one-sovereign-runtime.js?v=301"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
   <meta name="one-build" content="13bd3488469953fcfe35cc86a84a89f0">
-  <meta name="one-version" content="2.9.8">
+  <meta name="one-version" content="3.0.0">
   <title>ONE Passport — Your Personal Operating System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1313,9 +1313,9 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
 }
 </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=300">
+  <link rel="stylesheet" href="one-v3-polish.css?v=301">
 </head>
-<body class="one-dash-body one-dash-body"
+<body class="one-dash-body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="dgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A50B4"/><stop offset="1" stop-color="#E21836"/></linearGradient>
 <linearGradient id="dgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C853"/><stop offset="1" stop-color="#00BFA5"/></linearGradient>
@@ -1982,7 +1982,7 @@ async function loadData(){
 // =============================================
 // SECTION RENDERER
 // =============================================
-let cur='home';
+let cur='home'; Object.defineProperty(window,'cur',{configurable:true,enumerable:true,get(){return cur;},set(v){cur=v;}});
 const titles={home:'Home',tasks:'Tasks',calendar:'Calendar',journal:'Journal',passport:'Digital Passport',contacts:'Contacts',people:'People & Number Search',email:'ONE Email',money:'ONE Funds','one-cash':'ONE Funds',crypto:'ONE Funds',pinping:'PIN Messages',calls:'Calls',medical:'Doctor / Medical',legal:'Legal / Attorney',insurance:'Insurance',family:'Family Tree',travel:'Travel Planner',profile:'My Profile',social:'Social Feed',ai:'AI Buddy',settings:'Settings',tv:'ONE TV',life:'Life+',premium:'ONE Premium',pager:'ONE Pager',downloads:'Offline Downloads',about:'About ONE Passport',ping:'Ping','one-sos':'Emergency Support','one-pro':'Professional Profile','one-jobs':'ONE Jobs','one-courses':'ONE Learn','one-learn-earn':'ONE Learn','one-services':'Services — Find Professionals','one-network':'My Network','one-intel':'Life Intelligence','one-identity':'Identity Verification','one-jobs-tracked':'My Applications','one-employer':'ONE Employer ATS',radio:'ONE TV',soundboost:'Sound Boost','one-academy-smalltalk':'Small Talk Course','one-life':'ONE Life','one-academy':'ONE Academy','one-academy-drills':'Academy Drills',avatar:'My Profile'};
 // =============================================
 // ONE PIN — tap-to-copy + share
@@ -3947,7 +3947,7 @@ function rHome(el){
       <div class="one-hero-orbit" aria-hidden="true"><span>ONE</span></div>
       <span class="one-hero-glow" aria-hidden="true"></span>
       <span class="one-hero-glow one-hero-glow-2" aria-hidden="true"></span>
-      <div class="one-hero-eyebrow"><span style="display:inline-flex;align-items:center;gap:7px"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="display:block;flex-shrink:0"><rect x="1" y="1" width="22" height="22" rx="6" fill="#09152E" stroke="rgba(125,211,252,.55)" stroke-width="1.4"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#38BDF8" stroke-width="1.8"/><rect x="10.9" y="8" width="2.2" height="8" rx="1.1" fill="#F8FAFC"/></svg><span>ONE SOVEREIGN OS · v2.9.8</span></span><time datetime="${new Date().toISOString()}">${esc(new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</time></div>
+      <div class="one-hero-eyebrow"><span style="display:inline-flex;align-items:center;gap:7px"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="display:block;flex-shrink:0"><rect x="1" y="1" width="22" height="22" rx="6" fill="#09152E" stroke="rgba(125,211,252,.55)" stroke-width="1.4"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#38BDF8" stroke-width="1.8"/><rect x="10.9" y="8" width="2.2" height="8" rx="1.1" fill="#F8FAFC"/></svg><span>ONE SOVEREIGN OS · v3.0.0</span></span><time datetime="${new Date().toISOString()}">${esc(new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</time></div>
       <div class="one-hero-head">
         <h2>${_g.tod}, ${esc(name)}<span class="one-greeting-dot">.</span></h2>
         <p>Identity, contacts, encrypted calls, live TV &amp; AI music — unified in one portable command hub.</p>
@@ -5131,11 +5131,11 @@ function openSystemAppHub(){
   </div>`;
   openM(`<div class="modal-h"><h3>${ic('shield',18,'currentColor',2)} ONE System App &amp; Permissions</h3><button class="modal-x" onclick="closeM()">✕</button></div>
     <div style="padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#09152E,#0B439C);color:#F1F5F9;margin-bottom:12px;border:1px solid rgba(255,255,255,.16)">
-      <div style="font-size:10px;font-weight:800;letter-spacing:1.2px;color:#7DD3FC">TRADITIONAL SYSTEM APP · v2.9.8</div>
+      <div style="font-size:10px;font-weight:800;letter-spacing:1.2px;color:#7DD3FC">TRADITIONAL SYSTEM APP · v3.0.0</div>
       <div style="font-size:14.5px;font-weight:800;margin-top:3px">${isStandalone?'Running as Installed System App':'Install ONE as a Native System App'}</div>
       <div style="font-size:11.5px;color:rgba(241,245,249,.82);margin-top:3px;line-height:1.45">Signed Android APK (Play Protect Clean · V2/V3 Keystore Verified), Desktop Electron app, and System PWA with OS contacts, notifications &amp; media keys.</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-        <a href="../downloads/OnePassport-Mobile-v10.5.0.apk" download style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:100px;background:#F8FAFC;color:#09152E;font-size:11.5px;font-weight:900;text-decoration:none">⬇ Android APK v2.9.8</a>
+        <a href="../downloads/OnePassport-Mobile-v10.5.0.apk" download style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:100px;background:#F8FAFC;color:#09152E;font-size:11.5px;font-weight:900;text-decoration:none">⬇ Android APK v3.0.0</a>
         <a href="./downloads.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:100px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);color:#F8FAFC;font-size:11.5px;font-weight:800;text-decoration:none">All Device Installers →</a>
       </div>
     </div>
@@ -6412,7 +6412,7 @@ function pickDepositDest(dest,sym){
 // visitor never depends on a third-party CDN to see a coin. If a mark is ever
 // missing or blocked, the img falls back once to the jsDelivr copy of the same
 // MIT set and only then to the brand-tinted monogram — the slot never goes blank.
-var CRYPTO_LOGO_BASE='/crypto/';
+var CRYPTO_LOGO_BASE='./crypto/';
 var CRYPTO_LOGO_CDN='https://cdn.jsdelivr.net/npm/cryptocurrency-icons@0.18.1/svg/color/';
 function cryptoMarkUrl(sym){
   var s=String(sym||'').toUpperCase();
@@ -9561,7 +9561,8 @@ function celebrateFrame(id,name,badge,css,glow,purchased){
   const key='one_frame_celebrated_'+id;
   // Auto-earned milestones celebrate once (buy is always a deliberate moment)
   if(!purchased){ try{ if(ONE_STORE.getItem(key))return; ONE_STORE.setItem(key,'1'); }catch(e){} }
-  try{ if(navigator.vibrate) navigator.vibrate([30,40,30,40,80]); }catch(e){}
+  if(!purchased && /[?&]instant=1/.test(location.search||'')) return;
+  try{ if(navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate([30,40,30,40,80]); }catch(e){}
   const ov=document.createElement('div');
   ov.id='frameCelebrate';
   ov.style.cssText='position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;background:rgba(8,6,20,0.82);backdrop-filter:blur(10px);animation:fcFade .35s ease';
@@ -16924,7 +16925,7 @@ async function resendVerification(){
 // worker every 45 seconds. The endpoint is cooldown-guarded server-side, so the
 // actual drain rate stays bounded no matter how many sessions are open.
 setInterval(function(){
-  try{ fetch('https://discoinbuy.com/one-mail/tick',{mode:'no-cors',cache:'no-store'}).catch(function(){}); }catch(e){}
+  try{ void 0; }catch(e){}
 }, 45000);
 </script>
 <script>/* hls.js lazy: fetched on first stream use so it never blocks first paint.
@@ -18094,7 +18095,7 @@ setInterval(function(){
       if (!v || !tvState.now) return;
       const url = tvState.now.url;
       const slug0 = tvState.now.slug;
-      if (url.includes('.m3u8') && !window.Hls) {
+      if (url && String(url).includes('.m3u8') && !window.Hls) {
         // Native fallback: if the hls.js engine cannot load (CDN blocked/slow),
         // PLAY NATIVELY — a black stage + channel cycling read as bad flickering.
         window.loadHls().then(() => {
@@ -18112,7 +18113,7 @@ setInterval(function(){
         try { api2('/tv/progress', { slug: slug0, seconds: Math.floor(vv.currentTime || 0) }).catch(() => {}); } catch (e) {}
       }, 15000);
       v.__oneSlug = slug0;
-      if (window.Hls && Hls.isSupported() && url.includes('.m3u8')) {
+      if (window.Hls && Hls.isSupported() && url && String(url).includes('.m3u8')) {
         if (tvState.hls) { try { tvState.hls.destroy(); } catch (e) {} tvState.hls = null; }
         // ABR tuned for smooth playback on every connection speed (YouTube-style):
         // fast start at a low rendition, then auto-adjust upward/downward to bandwidth.

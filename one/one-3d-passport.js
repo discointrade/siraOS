@@ -598,7 +598,7 @@
           var collides = false;
           for (var pIdx = 0; pIdx < placedLabels.length; pIdx++) {
             var pl = placedLabels[pIdx];
-            if (Math.abs(lx - pl.x) < (lblW + 8) && Math.abs(ly - pl.y) < 12) {
+            if (Math.abs(lx - pl.x) < (lblW + 18) && Math.abs(ly - pl.y) < 16) {
               collides = true;
               break;
             }

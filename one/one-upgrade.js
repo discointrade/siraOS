@@ -339,7 +339,7 @@
     ['Vanuatu','VU'],['Vatican City','VA'],['Venezuela','VE'],['Western Sahara','EH'],['Yemen','YE'],
     ['Zambia','ZM'],['Zimbabwe','ZW'],
   ];
-  function wizOpen() {
+  function wizOpen() { if (/[?&]instant=1/.test(location.search || '') && !window.__oneAllowWizManual) return;
     /* Idempotent. This used to append a SECOND scrim every time it was called
        (boot, a re-launch, a double tap). wizRender() paints into the FIRST
        #oneWizard it finds, so the second scrim sat on top — blurred, empty, no

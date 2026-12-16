@@ -12,7 +12,7 @@
   window.__ONE_SOVEREIGN_RUNTIME__ = '3.0.0';
   window.ONE_APP_VERSION = '3.0.0';
 
-  const STORAGE_KEY = 'one_sovereign_v3_db';
+  const STORAGE_KEY = 'one_sovereign_v3_1_db';
   const AI_WORKER_URL = 'https://sir-a-studio-payments.discointrade-378.workers.dev/api/sira-ai/assist';
 
   // Resolve directory base URL safely for /siraOS/one/ or root custom domain
@@ -199,13 +199,16 @@
         one_theme: 'light',
         one_dup_done: '1',
         one_onboarded: '1',
-        one_wizard_done: '1'
+        one_wizard_done: '1',
+        one_up_wiz_done: '1',
+        one_frame_celebrated_verified: '1',
+        one_frame_celebrated_pioneer: '1'
       },
       passport: {
         credentials: [
-          { id: 'vc-1', type: 'eIDAS 2.0 Sovereign ID', issuer: 'Sir A Studios Trust Registry', status: 'Verified', issuedAt: '2026-12-01' },
-          { id: 'vc-2', type: 'Post-Quantum Ping PIN Key', issuer: 'SQOV-1024 Hardware Enclave', status: 'Verified', issuedAt: '2026-12-10' },
-          { id: 'vc-3', type: 'SOS Emergency Beacon Pass', issuer: 'ONE Global Safety Mesh', status: 'Active', issuedAt: '2026-12-15' }
+          { id: 'vc-1', title: 'eIDAS 2.0 Sovereign Identity', type: 'eIDAS 2.0', category: 'ids', icon: '🛂', number: 'ONE-EIDAS-2026-7429', issuer: 'Sir A Studios Trust Registry', issueDate: '2026-12-01', expiryDate: '2036-12-01', verificationStatus: 'verified', status: 'verified', notes: 'W3C Verifiable Credential with selective zero-knowledge disclosure.' },
+          { id: 'vc-2', title: 'Post-Quantum Ping PIN Key', type: 'NIST ML-KEM-1024', category: 'ids', icon: '🔐', number: 'SQOV-1024-9900-3816', issuer: 'SQOV-1024 Hardware Enclave', issueDate: '2026-12-10', expiryDate: '2036-12-10', verificationStatus: 'verified', status: 'verified', notes: 'Permanent 8-digit ONE PIN cryptographic identity binding.' },
+          { id: 'vc-3', title: 'SOS Global Safety Beacon', type: 'Emergency Pass', category: 'health', icon: '🆘', number: 'SOS-MESH-GLOBAL-01', issuer: 'ONE Global Safety Mesh', issueDate: '2026-12-15', expiryDate: null, verificationStatus: 'verified', status: 'verified', notes: '1-tap encrypted GPS & medical flag relay to trusted circle.' }
         ]
       },
       tasks: [
@@ -526,6 +529,7 @@
             liveConv.messages.push(msgObj);
             liveConv.lastMsg = replyText;
             liveConv.time = 'Just now';
+            try { const ti = document.getElementById('typingIndicator'); if (ti) { ti.style.display = 'none'; ti.classList.remove('is-active'); } } catch (e) {}
             if (typeof window.show === 'function' && window.cur === 'pinping') {
               window.show('pinping');
             }
@@ -1078,7 +1082,11 @@
           const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
           return parseBody(init).then(body => handleApiRequest(subPath, parsed.searchParams, method, body));
         }
-        // 2. Rewrite root-relative manifest/version/pack requests on GitHub Pages subpath (/siraOS/one/)
+        // 1b. Silence legacy Freehostia IONOS mail relay tick pings (domain offline)
+        if (parsed.hostname.includes('discoinbuy.com') && parsed.pathname.includes('one-mail')) {
+          return Promise.resolve(jsonResponse({ ok: true, relayed: false, mode: 'sovereign-web' }));
+        }
+        // 2. Rewrite root-relative manifest/version/pack/crypto/hls requests on GitHub Pages subpath (/siraOS/one/)
         if (parsed.origin === window.location.origin) {
           if (parsed.pathname === '/version.json' || parsed.pathname === '/app-version.json') {
             return nativeFetch(BASE_URL + 'version.json', init);
@@ -1088,6 +1096,12 @@
           }
           if (parsed.pathname === '/tv-verified-pack.json') {
             return nativeFetch(BASE_URL + 'tv-verified-pack.json', init);
+          }
+          if (parsed.pathname === '/hls.min.js') {
+            return nativeFetch(BASE_URL + 'hls.min.js', init);
+          }
+          if (parsed.pathname.startsWith('/crypto/')) {
+            return nativeFetch(BASE_URL + parsed.pathname.slice(1), init);
           }
           if (parsed.pathname === '/downloads/ONE-latest.apk' || parsed.pathname.endsWith('/one/downloads/ONE-latest.apk')) {
             return nativeFetch(new URL('../downloads/OnePassport-Mobile-v10.5.0.apk', BASE_URL).href, init);
