@@ -144,10 +144,15 @@
     // 401 and wrongly skip the wizard for genuinely new users.
     for (let i = 0; i < 40 && !window.SESSION_USER; i++) { await sleep(500); }
     try {
-      const ob = await get('onboarding');
-      S.wizardDone = !!(ob && ob.completed);
-      if (!S.wizardDone) { wizOpen(); }
-      else if (ob && ob.profileComplete === false) { dataUpdatePrompt(ob); }
+      const userState = (window.D && window.D.onboard_state !== undefined) ? Number(window.D.onboard_state) : null;
+      if (userState === 1 || ONE_STORE.getItem('one_wizard_done') === '1') {
+        S.wizardDone = true;
+      } else {
+        const ob = await get('onboarding');
+        S.wizardDone = !!(ob && ob.completed) || (window.D && Number(window.D.onboard_state) === 1);
+        if (!S.wizardDone) { wizOpen(); }
+        else if (ob && ob.profileComplete === false) { dataUpdatePrompt(ob); }
+      }
     } catch (e) { console.warn('[ONE-UP] boot skipped:', e && e.message); }
     // AI auto-organize: prefetch intel, then re-paint the launcher with the
     // "For you" group once it lands (fire-and-forget — never blocks boot).
@@ -351,8 +356,8 @@
     // The backdrop NEVER covers the liquid glass dock — it ends above it.
     // -webkit- prefix too: older Android WebViews drop an unprefixed blur and
     // the scrim then reads as a stale grey sheet instead of glass.
-    el.style.cssText = 'position:fixed;left:0;right:0;top:0;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9990;background:rgba(4,10,30,0.68);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;overscroll-behavior:contain';
-    el.innerHTML = '<div id="oneWizard" style="width:min(560px,100%);max-height:calc(92vh - 96px);overflow:auto;overscroll-behavior:contain;background:var(--card,#12172B);border-radius:26px 26px 0 0;border:1px solid rgba(255,255,255,0.08);padding:22px 22px 30px;animation:oneUp .35s cubic-bezier(.2,.9,.3,1)"></div>';
+    el.style.cssText = 'position:fixed;inset:0;z-index:10050;background:rgba(3,8,22,0.88);display:flex;align-items:center;justify-content:center;padding:16px;overscroll-behavior:contain';
+    el.innerHTML = '<div id="oneWizard" style="position:relative;width:min(540px,100%);max-height:min(88dvh,680px);overflow:auto;overscroll-behavior:contain;background:var(--card,#111827);border-radius:24px;border:1px solid rgba(255,255,255,0.14);box-shadow:0 30px 80px -20px rgba(0,0,0,0.8);padding:24px 22px 24px;animation:oneUp .28s cubic-bezier(.2,.9,.3,1)"></div>';
     /* Escape hatch, same as every modal in the app: a tap on the SCRIM (never on
        the sheet) puts setup aside for this session. It deliberately does NOT mark
        the account as onboarded — the wizard returns on the next visit — it just
@@ -378,6 +383,7 @@
     if (el) el.remove();
     // Mark the account activated so the wizard never re-covers the app/dock
     S.wizardDone = true;
+    try { ONE_STORE.setItem('one_wizard_done', '1'); } catch (e) {}
     try { if (window.D) D.onboard_state = 1; } catch (e) {}
     try { post('profile', { onState: 1 }); } catch (e) {}
     if (finish) { toast && toast('Welcome to ONE 🎉'); }
@@ -391,7 +397,7 @@
   }
   function wizChrome(title, subtitle, body, opts) {
     const o = opts || {};
-    return `${wizProgress()}
+    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px"><div style="flex:1">${wizProgress()}</div><button type="button" onclick="ONE_UP_wizDismiss()" aria-label="Close setup" style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:var(--text,#fff);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:-14px">✕</button></div>
       <h2 style="font-size:20px;font-weight:800;margin-bottom:4px">${title}</h2>
       <p style="font-size:12.5px;color:var(--text3,#8892A6);margin-bottom:18px;line-height:1.55">${subtitle}</p>
       ${body}

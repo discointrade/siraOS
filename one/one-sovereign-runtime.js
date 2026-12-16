@@ -8,8 +8,8 @@
 (function () {
   'use strict';
   if (window.__ONE_SOVEREIGN_RUNTIME__) return;
-  window.__ONE_SOVEREIGN_RUNTIME__ = '4.0.0';
-  window.ONE_APP_VERSION = '4.0.0';
+  window.__ONE_SOVEREIGN_RUNTIME__ = '4.1.0';
+  window.ONE_APP_VERSION = '4.1.0';
 
   const CLOUD_API = 'https://one-passport-realtime.discointrade-378.workers.dev/api/one';
   const CLOUD_WS = 'wss://one-passport-realtime.discointrade-378.workers.dev/api/one/ws';

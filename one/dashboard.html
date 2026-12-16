@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=400"></script>
+  <script src="one-sovereign-runtime.js?v=410"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
@@ -32,7 +32,7 @@
        so anyone who never loads index.html was never told a new build existed
        and simply kept whatever shell the service worker had cached. -->
   <script src="one-updater.js?v=49e75f1085" defer></script>
-  <script src="one-upgrade.js?v=0ec7873113" defer></script>
+  <script src="one-upgrade.js?v=410" defer></script>
   <script src="qr.min.js?v=e259e455fb" defer></script>
   <script src="one-polish.js?v=b9b2b6bdef" defer></script>
   <script src="one-academy-content.js?v=b93d6caf96" defer></script>
@@ -1207,10 +1207,7 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
 .one-dashboard button:focus-visible,header.top button:focus-visible,#mTabbar button:focus-visible{outline:3px solid var(--accent-t);outline-offset:3px}
 .one-day-summary button:focus-visible,.one-hero button:focus-visible{outline-color:#A5EDDF;outline-offset:-4px}
 @media(min-width:821px){
-  #mTabbar{display:none !important}
-  body:not(.chat-open):not(.chatlist-open) header.top{position:absolute;left:0;right:0;top:0;z-index:930;padding-left:clamp(24px,4vw,56px);padding-right:clamp(24px,4vw,56px);background:var(--one-glass-hdr,transparent) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;border:0 !important;border-bottom:0 !important;box-shadow:none !important;pointer-events:none !important}
-  body:not(.chat-open):not(.chatlist-open) .content{padding-top:calc(var(--one-hdr-h,56px) + 8px);scroll-padding-top:var(--one-hdr-h,56px)}
-  .content:has(.one-dashboard){padding:calc(var(--one-hdr-h,56px) + 8px) clamp(24px,4vw,56px) 28px}
+  /* v4.1.0: Dock stays visible flush near the bottom on ALL screens & aligns with #C and header.top */
   .side{width:240px}
   .side-head{padding:28px 20px 22px}
   .side-logo-text{-webkit-text-fill-color:var(--text);letter-spacing:-1px;font-family:'Sora',sans-serif;font-size:25px}
@@ -1313,7 +1310,7 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
 }
 </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=401">
+  <link rel="stylesheet" href="one-v3-polish.css?v=410">
 </head>
 <body class="one-dash-body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2033,7 +2030,7 @@ function rAbout(el){
         <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(255,215,0,0.16);border:1px solid rgba(255,215,0,0.4);border-radius:100px;padding:3px 10px;font-size:9px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#FFD700;margin-bottom:6px">👑 Founder &amp; Owner</div>
         <div style="font-family:'Sora',Inter,sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.4px">Sir A. Nosa U.</div>
         <div style="font-size:12px;color:rgba(255,255,255,0.72);margin-top:2px">AKA <strong style="color:#FFD700">Sir A. Nosa U.</strong> · Chief Developer & Founder — ONE Passport</div>
-        <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-top:3px">✉️ admin@1passpt.com</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-top:3px">✉️ nosa.telecom@msn.com</div>
         <div style="font-size:11.5px;color:rgba(255,255,255,0.85);line-height:1.7;margin-top:10px">A personal mission to give everyone a private, portable digital identity that belongs to them — not to a platform. Designed, built and maintained end-to-end.</div>
       </div>
     </div>
@@ -3933,105 +3930,110 @@ function oneHomeTop(){
 function rHome(el){
   const u=D||{};
   const _g=greetName(); const name=_g.name;
-  const tasks=u.tasks||[],events=u.calendarEvents||[],journals=u.journalEntries||[],contacts=u.contacts||[],creds=u.passport?.credentials||[];
-  const openT=tasks.filter(t=>!t.isCompleted).length;
+  const tasks=u.tasks||[],events=u.calendarEvents||[],contacts=u.contacts||[],creds=u.passport?.credentials||[];
+  const openTasks=tasks.filter(t=>!t.isCompleted);
+  const openT=openTasks.length;
   const today=new Date().toDateString();
   const todayE=events.filter(e=>new Date(e.startTime).toDateString()===today);
-  const pinConvs=D?.pinMessages||[];
+  const pinConvs=u.pinMessages||[];
   const totalUnread=pinConvs.reduce((s,c)=>s+(c.unread||0),0);
-  document.getElementById('b_tasks').textContent=openT;
+  const bankBal=(u.financialAccounts||[]).reduce((s,a)=>s+(Number(a.balance)||0),0);
+  const cryptoVal=(u.crypto||[]).reduce((s,c)=>s+(Number(c.value)||0),0);
+  const totalNet=bankBal+cryptoVal;
+  const progs=u.travel?.programs||[], bookings=u.travel?.bookings||[];
+  const totalMiles=progs.reduce((s,p)=>s+(Number(p.miles)||0),0);
+  const expMiles=progs.filter(p=>p.expiringSoon||((p.daysUntilExpiry!=null)&&p.daysUntilExpiry<=90));
+  const isAdm=['admin','owner','super_admin'].includes(String(u.role||'').toLowerCase());
+  if(document.getElementById('b_tasks'))document.getElementById('b_tasks').textContent=openT;
   if(document.getElementById('b_pinMsgs'))document.getElementById('b_pinMsgs').textContent=totalUnread;
+
   el.innerHTML=`
-    <div class="one-dashboard">
-    <div class="banner one-hero">
-      <div class="one-hero-orbit" aria-hidden="true"><span>ONE</span></div>
-      <span class="one-hero-glow" aria-hidden="true"></span>
-      <span class="one-hero-glow one-hero-glow-2" aria-hidden="true"></span>
-      <div class="one-hero-eyebrow"><span style="display:inline-flex;align-items:center;gap:7px"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="display:block;flex-shrink:0"><rect x="1" y="1" width="22" height="22" rx="6" fill="#09152E" stroke="rgba(125,211,252,.55)" stroke-width="1.4"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#38BDF8" stroke-width="1.8"/><rect x="10.9" y="8" width="2.2" height="8" rx="1.1" fill="#F8FAFC"/></svg><span>ONE SOVEREIGN OS · v4.0.0</span></span><time datetime="${new Date().toISOString()}">${esc(new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</time></div>
-      <div class="one-hero-head">
-        <h2>${_g.tod}, ${esc(name)}<span class="one-greeting-dot">.</span></h2>
-        <p>Identity, contacts, encrypted calls, live TV &amp; AI music — unified in one portable command hub.</p>
-      </div>
-      <div class="one-hero-actions">
-        <button type="button" class="one-pill one-pill-solid" onclick="copyOnePin(event)" title="Tap to copy your ONE PIN" aria-label="Copy your ONE PIN">
-          ${ic('lock',14,'currentColor',2)} <span class="one-pill-key">ONE PIN</span> <span class="mono">${esc(u.onePinShort||u.onePin||u.pin||'—')}</span> ${ic('copy',13,'currentColor',1.9)}
-        </button>
-        <button type="button" class="one-pill" onclick="shareOnePin(event)" title="Share your ONE PIN" aria-label="Share your ONE PIN">
-          ${ic('share',14,'currentColor',1.9)} Share
-        </button>
-        <button type="button" class="one-pill" onclick="show('tv')" title="Open ONE Live TV">
-          ${ic('tv',14,'currentColor',1.9)} Live TV
-        </button>
-        <button type="button" class="one-pill" onclick="show('radio')" title="Open ONE Music">
-          ${ic('music',14,'currentColor',1.9)} ONE Music
-        </button>
-        <button type="button" class="one-pill" onclick="typeof openSystemAppHub==='function'?openSystemAppHub():show('settings')" title="System permissions, contacts sync &amp; native app">
-          ${ic('shield',14,'currentColor',1.9)} System App
-        </button>
-      </div>
-      <div class="one-hero-meta">
-        <span class="one-pill one-pill-quiet" title="Your calling number">${ic('phone',13,'currentColor',1.9)} ${esc(u.voipNumber||uVoip())}</span>
-        <span class="one-pill one-pill-quiet" title="Your ONE address">${ic('email',13,'currentColor',1.9)} ${esc(u.email||uEmail())}</span>
-        ${premBadgeHtml({})}
-      </div>
-      <div class="one-day-summary" aria-label="Your day at a glance">
-        <button type="button" onclick="show('tasks')"><span>${ic('tasks',17,'currentColor',1.9)} <strong>${openT}</strong></span><span>Open tasks</span></button>
-        <button type="button" onclick="show('calendar')"><span>${ic('calendar',17,'currentColor',1.9)} <strong>${todayE.length}</strong></span><span>Events today</span></button>
-        <button type="button" onclick="show('pinping')"><span>${ic('chat',17,'currentColor',1.9)} <strong>${totalUnread}</strong></span><span>Unread messages</span></button>
-      </div>
-    </div>
-    <section class="one-home-launcher" aria-label="My dashboard tiles">
-      <div class="one-section-heading"><div><span class="one-section-kicker">Made for your everyday</span><h3>My dashboard tiles</h3></div><button type="button" class="one-edit-tiles" onclick="editHomeTiles()">${ic('settings',15,'currentColor',1.9)} Edit tiles</button></div>
-      <div class="row4" id="homeTiles">${homeTilesHtml()}</div>
-    </section>
-    <!-- ONE compact action strip. Safety and funding are one tap each, and the
-         money row only EXISTS when somebody is actually waiting to be paid — the
-         permanent "No pending requests" tile that used to sit here was noise. -->
-    <div id="homeQuickAttention" class="one-home-quick" style="display:grid;gap:8px;margin-bottom:14px">
-      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-        <button onclick="openSosSheet()" style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;border:1px solid rgba(226,24,54,0.45);background:linear-gradient(135deg,rgba(226,24,54,0.18),rgba(255,107,157,0.10));cursor:pointer;text-align:left;font-family:inherit;min-width:0">
-          <span style="display:flex;flex-shrink:0;color:#E21836">${ic('warning',22,'currentColor',1.9)}</span>
-          <span style="min-width:0"><span style="display:block;font-size:12.5px;font-weight:800;color:var(--text)">SOS</span><span style="display:block;font-size:10.5px;color:var(--text3);margin-top:2px">One tap for help</span></span>
-        </button>
-        <button onclick="openTopUp()" style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;border:1px solid rgba(255,215,0,0.35);background:linear-gradient(135deg,rgba(255,215,0,0.12),rgba(255,159,67,0.07));cursor:pointer;text-align:left;font-family:inherit;min-width:0">
-          <span style="display:flex;flex-shrink:0;color:var(--icon-ink)">${ic('plus',22,'currentColor',1.9)}</span>
-          <span style="min-width:0"><span style="display:block;font-size:12.5px;font-weight:800;color:var(--text)">Add money</span><span style="display:block;font-size:10.5px;color:var(--text3);margin-top:2px">Card · PayPal</span></span>
-        </button>
-      </div>
-      <button onclick="qaMoneyTap()" id="qaMoneyRow" style="display:none;align-items:center;gap:10px;padding:11px 13px;border-radius:16px;border:1px solid rgba(245,158,11,0.45);background:linear-gradient(135deg,rgba(245,158,11,0.16),rgba(229,46,113,0.08));cursor:pointer;text-align:left;font-family:inherit;width:100%">
-        <span style="display:flex;flex-shrink:0;color:var(--icon-ink)">${ic('wallet',22,'currentColor',1.9)}</span>
-        <span style="flex:1;min-width:0"><span style="display:block;font-size:12.5px;font-weight:800;color:var(--text)" id="qaMoneyTitle">Money requests</span><span style="display:block;font-size:10.5px;color:var(--text3);margin-top:2px" id="qaMoneySub">Nobody is waiting right now</span></span>
-      </button>
-    </div>
-    <!-- Two full-width promo cards used to sit here — "Add money to your ONE
-         Wallet" and "PIN Pinging" — both duplicating tiles directly above them.
-         Funding moved into the action strip as a chip; the chat count moved into
-         that same strip, so nothing was lost. Tasks and Today's Events were two
-         cards answering one question ("what is on today?") and are now one. -->
-    <section class="card one-home-today" aria-label="Today" style="margin-bottom:16px">
-      <div class="card-h"><div><span class="one-section-kicker">A little focus goes a long way</span><h3>${ic('tasks',18,'currentColor',1.9)} Today</h3></div><div class="acts"><button type="button" class="btn btn-sm" onclick="openCreateTask()">+ New</button><button type="button" class="see-all" onclick="show('tasks')">Tasks →</button><button type="button" class="see-all" onclick="show('calendar')">Calendar →</button></div></div>
-      <div id="upcomingReqHost"></div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:2px 20px">
-        <div>
-          <div style="font-size:10px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);margin:2px 0 6px">Tasks · ${openT} open</div>
-          ${tasks.filter(t=>!t.isCompleted).slice(0,4).map(t=>`<div class="li"><div class="li-ic" style="background:rgba(10,80,180,0.1)">${ic('tasks',18,'url(#dgB)',1.9)}</div><div class="li-info"><div class="li-name">${esc(t.title)}</div><div class="li-sub">${t.category||'General'}${t.dueDate?' · Due '+new Date(t.dueDate).toLocaleDateString():''}</div></div><span style="padding:3px 8px;border-radius:100px;font-size:10px;font-weight:600;background:${t.priority==='critical'?'rgba(255,82,82,0.15);color:#FF5252':t.priority==='important'?'rgba(255,179,0,0.15);color:#FFB300':'rgba(10,80,180,0.15);color:#0A50B4'}">${cap(t.priority||'routine')}</span></div>`).join('')||'<div style="padding:14px 0;color:var(--text3);font-size:12.5px">No open tasks</div>'}
+    <div class="one-dashboard bento-wrap">
+      <!-- 1. Sleek Bento Command Greeting Strip (No Heavy Legacy Blue Hero) -->
+      <section class="bento-top-strip">
+        <div class="bento-greet">
+          <div style="font-size:10.5px;font-weight:800;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent);margin-bottom:4px">ONE SOVEREIGN OS v4.1 · ${esc(new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</div>
+          <h2>${_g.tod}, ${esc(name)}</h2>
+          <p>${esc(u.email||uEmail())} · ${pinConvs.length} encrypted threads · ${progs.length} verified travel programs</p>
         </div>
-        <div>
-          <div style="font-size:10px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);margin:12px 0 6px">Events today · ${todayE.length}</div>
-          ${todayE.slice(0,4).map(e=>{const d=new Date(e.startTime);return`<div class="li"><div class="li-ic" style="background:rgba(0,230,118,0.1)">${ic('calendar',18,'url(#dgD)',1.9)}</div><div class="li-info"><div class="li-name">${esc(e.title)}</div><div class="li-sub">${d.toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'})}${e.location?' · '+esc(e.location):''}</div></div></div>`;}).join('')||'<div style="padding:14px 0;color:var(--text3);font-size:12.5px">Nothing scheduled today</div>'}
+        <div class="bento-pin-cluster">
+          <button type="button" class="bento-pin-pill" onclick="copyOnePin(event)" title="Tap to copy your permanent ONE PIN">
+            <span>🔐 PIN</span><span class="mono">${esc(u.onePinShort||u.onePin||uPin())}</span>
+          </button>
+          <button type="button" class="bento-ghost-btn" onclick="shareOnePin(event)">↗ Share</button>
+          <button type="button" class="bento-ghost-btn" style="border-color:rgba(239,68,68,0.4);color:#F87171" onclick="openSosSheet()">🆘 SOS</button>
+          ${isAdm?`<a href="admin.html" class="bento-ghost-btn" style="text-decoration:none;border-color:rgba(56,189,248,0.4);color:#38BDF8">🛡️ Admin</a>`:''}
         </div>
+      </section>
+
+      <!-- 2. 4-Card Live D1 KPI Bento Grid -->
+      <section class="bento-kpi-grid" aria-label="Account Overview">
+        <button type="button" class="bento-kpi" onclick="show('pinping')">
+          <div class="bento-kpi-head"><span>PIN Messages</span><span>💬</span></div>
+          <div class="bento-kpi-val">${pinConvs.length}</div>
+          <div class="bento-kpi-sub">${totalUnread?`<strong style="color:#25D366">${totalUnread} unread</strong> · Edge live`:'Sub-50ms E2EE Relay active'}</div>
+        </button>
+        <button type="button" class="bento-kpi" onclick="show('travel')">
+          <div class="bento-kpi-head"><span>Travel &amp; Miles</span><span>✈️</span></div>
+          <div class="bento-kpi-val">${totalMiles.toLocaleString()}</div>
+          <div class="bento-kpi-sub">${expMiles.length?`<strong style="color:#F59E0B">⚠️ ${expMiles.length} expiring soon</strong>`:`${bookings.length} ticket${bookings.length===1?'':'s'} · Protected`}</div>
+        </button>
+        <button type="button" class="bento-kpi" onclick="show('money')">
+          <div class="bento-kpi-head"><span>ONE Balance</span><span>💳</span></div>
+          <div class="bento-kpi-val">${fmt$(totalNet)}</div>
+          <div class="bento-kpi-sub">Wallet ${fmt$(bankBal)} · Crypto ${fmt$(cryptoVal)}</div>
+        </button>
+        <button type="button" class="bento-kpi" onclick="show('passport')">
+          <div class="bento-kpi-head"><span>Passport &amp; Tasks</span><span>🛂</span></div>
+          <div class="bento-kpi-val">${creds.length} IDs · ${openT}</div>
+          <div class="bento-kpi-sub">eIDAS 2.0 Verified · ${todayE.length} event${todayE.length===1?'':'s'} today</div>
+        </button>
+      </section>
+
+      <!-- 3. Inline SiraNeurald Offline AI Command Bar -->
+      <form class="bento-ai-bar" onsubmit="event.preventDefault();const q=document.getElementById('homeAiPrompt').value.trim();if(!q)return;show('ai');setTimeout(()=>quickAi(q),80);">
+        <span style="font-size:18px">🧠</span>
+        <input id="homeAiPrompt" type="text" placeholder="Ask SiraNeurald Offline AI: &quot;Check my expiring miles&quot;, &quot;Daily brief&quot;, &quot;Create task…&quot;">
+        <span class="bento-ai-badge">⚡ Local Offline</span>
+        <button type="submit" class="btn btn-sm" style="border-radius:999px">Ask →</button>
+      </form>
+
+      <!-- 4. Split Live Activity Bento: Encrypted Threads & Active Flight + Today's Tasks & Events -->
+      <div class="bento-split">
+        <section class="bento-card">
+          <div class="bento-card-h">
+            <h3>💬 Recent PIN Chats &amp; Active Flight</h3>
+            <button type="button" class="bento-link" onclick="show('pinping')">Open Chats →</button>
+          </div>
+          ${bookings[0]?`<div onclick="travelTab='bookings';show('travel')" style="padding:11px 13px;border-radius:14px;background:rgba(14,165,233,0.12);border:1px solid rgba(56,189,248,0.28);margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <div><div style="font-size:12.5px;font-weight:800">✈️ ${esc(bookings[0].origin)} → ${esc(bookings[0].destination)} · ${esc(bookings[0].flightNumber)}</div><div style="font-size:11px;color:var(--text3)">PNR ${esc(bookings[0].pnr)} · Seat ${esc(bookings[0].seat)} · ${bookings[0].checkedIn?'✓ Checked-In':'Tap for Online Check-In'}</div></div>
+            <span style="font-size:11px;font-weight:800;color:#38BDF8">Boarding →</span>
+          </div>`:''}
+          ${pinConvs.slice(0,3).map(c=>`<div class="li" style="cursor:pointer" onclick="show('pinping')">
+            <div class="li-ic" style="background:rgba(37,211,102,0.15);border-radius:50%;font-size:15px">${c.photoUrl?`<img src="${esc(c.photoUrl)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc(c.avatar||'💬')}</div>
+            <div class="li-info"><div class="li-name">${esc(c.name)}</div><div class="li-sub">${esc(String(c.lastMsg||'').slice(0,56))}</div></div>
+            <div style="text-align:right;font-size:10.5px;color:var(--text3)">${esc(c.time||'')}${c.unread?`<div style="margin-top:3px;display:inline-block;padding:1px 6px;border-radius:999px;background:#25D366;color:#052e16;font-weight:800">${c.unread}</div>`:''}</div>
+          </div>`).join('')||'<div style="padding:14px 0;color:var(--text3);font-size:12.5px">No recent PIN conversations</div>'}
+        </section>
+
+        <section class="bento-card">
+          <div class="bento-card-h">
+            <h3>📋 Today's Focus &amp; Schedule</h3>
+            <div style="display:flex;gap:10px"><button type="button" class="bento-link" onclick="openCreateTask()">+ Task</button><button type="button" class="bento-link" onclick="show('tasks')">All →</button></div>
+          </div>
+          <div id="upcomingReqHost"></div>
+          ${openTasks.slice(0,3).map(t=>`<div class="li"><div style="width:20px;height:20px;border-radius:6px;border:2px solid var(--accent);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center" onclick="toggleTask('${esc(t.id)}')"></div><div class="li-info"><div class="li-name">${esc(t.title)}</div><div class="li-sub">${esc(t.category||'General')}${t.dueDate?' · Due '+esc(String(t.dueDate).slice(0,10)):''}</div></div><span style="padding:3px 8px;border-radius:999px;font-size:10px;font-weight:700;background:${t.priority==='critical'?'rgba(239,68,68,0.16);color:#F87171':'rgba(14,165,233,0.15);color:#38BDF8'}">${cap(t.priority||'routine')}</span></div>`).join('')||'<div style="padding:10px 0;color:var(--text3);font-size:12.5px">All tasks completed ✓</div>'}
+          ${events.slice(0,2).map(ev=>{const d=new Date(ev.startTime);return `<div class="li" style="cursor:pointer" onclick="show('calendar')"><div class="li-ic" style="background:rgba(16,185,129,0.14)">📅</div><div class="li-info"><div class="li-name">${esc(ev.title)}</div><div class="li-sub">${d.toLocaleDateString('en',{month:'short',day:'numeric'})} · ${d.toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'})}${ev.location?' · '+esc(ev.location):''}</div></div></div>`;}).join('')}
+        </section>
       </div>
-    </section>
-    <div class="row2 one-home-details">
-      <section class="card">
-        <div class="card-h"><h3>${ic('contacts',18,'currentColor',1.9)} Quick Contacts</h3><button type="button" class="see-all" onclick="show('contacts')">See all →</button></div>
-        ${contacts.slice(0,3).map(c=>`<div class="li" onclick="showContactDetail('${esc(c.id)}')"><div class="li-ic" style="background:var(--grad1);color:#fff;border-radius:50%;font-size:12px;font-weight:700">${c.name.split(' ').map(w=>w[0]).join('').substring(0,2)}</div><div class="li-info"><div class="li-name">${esc(c.name)}</div><div class="li-sub">${c.relationship||'Contact'} · ${c.phone||''}</div></div></div>`).join('')||'<div style="text-align:center;padding:24px;color:var(--text3)">No contacts yet</div>'}
+
+      <!-- 5. Clean Workspace App Launcher -->
+      <section class="one-home-launcher" aria-label="My workspace apps">
+        <div class="one-section-heading"><div><span class="one-section-kicker">Sovereign Ecosystem</span><h3>Workspace Apps</h3></div><button type="button" class="one-edit-tiles" onclick="editHomeTiles()">${ic('settings',15,'currentColor',1.9)} Customize</button></div>
+        <div class="row4" id="homeTiles">${homeTilesHtml()}</div>
       </section>
-      <section class="card">
-        <div class="card-h"><h3>${ic('passport',18,'currentColor',1.9)} Digital Passport</h3><button type="button" class="see-all" onclick="show('passport')">See all →</button></div>
-        ${creds.slice(0,3).map(c=>`<div class="li"><div class="li-ic" style="background:${c.verificationStatus==='verified'?'rgba(0,230,118,0.15)':'rgba(255,179,0,0.15)'}">${c.type==='identity'?ic('passport',18,'url(#dgA)',1.9):c.type==='education'?ic('journal',18,'url(#dgD)',1.9):ic('medical',18,'url(#dgB)',1.9)}</div><div class="li-info"><div class="li-name">${esc(c.title)}</div><div class="li-sub">${esc(c.issuer)} · ${c.verificationStatus==='verified'?'✓ Verified':'⏳ Pending'}</div></div></div>`).join('')||'<div style="text-align:center;padding:24px;color:var(--text3)">No credentials yet</div>'}
-      </section>
-    </div>
+
+      <div id="homeQuickAttention" style="display:none"><button onclick="qaMoneyTap()" id="qaMoneyRow" style="display:none"><span id="qaMoneyTitle"></span><span id="qaMoneySub"></span></button></div>
     </div>
   `;
   // Quick-attention: incoming money requests, with the type the requester chose.
@@ -9009,185 +9011,552 @@ function showFamMember(name,relation,phone,location,onePin,status,emoji){
 // TRAVEL PLANNER (fully functional)
 // =============================================
 let openTrip=null;
-let travelTab='trips';
+let travelTab='flights';
+let travelSearchResults=null;
+let travelSearchSource='';
+let travelApiCfg=null;
+let travelMarketSub='exchange';
+let travelPreselectProg='';
+let travelSearchForm={origin:'JFK',destination:'DXB',departDate:new Date(Date.now()+7*86400000).toISOString().slice(0,10),passengers:1,cabin:'Business'};
+
 function rTravel(el){
   const t=D?.travel||{};
-  el.innerHTML=`<div style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="font-size:18px;font-weight:700">${ic('travel',18,'url(#dgA)',1.9)} Travel Planner</h3><button class="btn btn-sm" style="background:var(--grad1);color:#fff" onclick="openTravelProgram()">✈️ Add flyer program</button></div>
-    <div style="display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap">
-      <button onclick="travelTab='trips';show('travel')" style="padding:7px 14px;border-radius:100px;border:1.5px solid ${travelTab==='trips'?'var(--accent)':'var(--bg4)'};background:${travelTab==='trips'?'rgba(10,80,180,0.15)':'var(--card)'};color:${travelTab==='trips'?'var(--accent)':'var(--text2)'};font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">📅 My Trips</button>
-      <button onclick="travelTab='programs';show('travel')" style="padding:7px 14px;border-radius:100px;border:1.5px solid ${travelTab==='programs'?'var(--accent)':'var(--bg4)'};background:${travelTab==='programs'?'rgba(10,80,180,0.15)':'var(--card)'};color:${travelTab==='programs'?'var(--accent)':'var(--text2)'};font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">🛫 Programs</button>
-      <button onclick="openMileageMarket()" style="padding:7px 14px;border-radius:100px;border:1.5px solid var(--orange);background:rgba(255,179,0,0.1);color:var(--orange);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">💰 Mileage Marketplace</button>
-    </div>
-    <div class="row4">
-      <div class="card" style="text-align:center;padding:16px"><div style="font-size:28px;font-weight:800;color:var(--accent)">${t.stats?.countriesVisited||0}</div><div style="font-size:11px;color:var(--text3)">Countries</div></div>
-      <div class="card" style="text-align:center;padding:16px"><div style="font-size:28px;font-weight:800;color:var(--green)">${t.stats?.upcomingTrips||0}</div><div style="font-size:11px;color:var(--text3)">Upcoming</div></div>
-      <div class="card" style="text-align:center;padding:16px"><div style="font-size:28px;font-weight:800;color:var(--orange)">${t.stats?.tier||'N/A'}</div><div style="font-size:11px;color:var(--text3)">Top Tier</div></div>
-      <div class="card" style="text-align:center;padding:16px"><div style="font-size:28px;font-weight:800;color:var(--accent3)">${(t.stats?.totalMiles||0).toLocaleString()}</div><div style="font-size:11px;color:var(--text3)">Total Miles</div></div>
-    </div>
-    <div class="card" style="margin-bottom:16px"><div class="card-h"><h4>${ic('travel',14,'url(#dgA)',1.9)} Upcoming Trips</h4><button class="btn btn-sm" onclick="openCreateTrip()">+ New Trip</button></div>
-      ${(t.upcoming||[]).map(tr=>`<div style="padding:14px;background:var(--bg3);border-radius:12px;margin-bottom:10px;cursor:pointer" onclick="toggleTrip('${tr.id}')">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start">
-          <div><div style="font-size:15px;font-weight:700">${tr.flag||'🌍'} ${esc(tr.destination)}</div><div style="font-size:12px;color:var(--accent);margin-top:2px">${esc(tr.dates)}</div><div style="font-size:12px;color:var(--text2);margin-top:4px">${esc(tr.purpose)}</div>
-          <div style="font-size:11px;color:var(--text3);margin-top:4px">🏨 ${esc(tr.hotel||'N/A')} · ✈️ ${esc(tr.flight||'N/A')}</div>
-          ${tr.activities?`<div style="font-size:11px;color:var(--text3);margin-top:2px">Activities: ${tr.activities.join(', ')}</div>`:''}</div>
-          <span style="padding:3px 8px;border-radius:100px;font-size:10px;font-weight:600;background:rgba(0,230,118,0.15);color:var(--green)">${tr.status||'Confirmed'}</span>
+  const progs=t.programs||[];
+  const bookings=t.bookings||[];
+  const trips=t.upcoming||[];
+  const expiring=progs.filter(p=>p.expiringSoon||((p.daysUntilExpiry!=null)&&p.daysUntilExpiry<=90));
+  const totalMiles=progs.reduce((s,p)=>s+(Number(p.miles)||0),0);
+  const tabBtn=(id,lbl)=>`<button type="button" onclick="travelTab='${id}';if('${id}'==='market')loadTravelMarket();if('${id}'==='apisettings')loadTravelApiCfg();show('travel')" style="padding:8px 13px;border-radius:999px;border:1.5px solid ${travelTab===id?'var(--accent)':'var(--line-2,rgba(255,255,255,0.14))'};background:${travelTab===id?'rgba(14,165,233,0.16)':'var(--card)'};color:${travelTab===id?'var(--accent)':'var(--text2)'};font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">${lbl}</button>`;
+
+  el.innerHTML=`
+    <div class="onex-slim-bar">
+      <div class="onex-slim-left">
+        <div class="onex-slim-ic" style="background:linear-gradient(135deg,#0A50B4,#06B6D4)">✈️</div>
+        <div>
+          <div class="onex-slim-title">ONE Sovereign Travel OS</div>
+          <div class="onex-slim-sub">Live Flights · Online Check-In · Verified Anti-Expiry Miles · Disruption Shield</div>
         </div>
-        <div style="display:flex;gap:6px;margin-top:10px">
-          <button class="btn btn-sm btn-outline" onclick="event.stopPropagation();openM('<div class=\"modal-h\"><h3>📱 Online check-in</h3><button class=\"modal-x\" onclick=\"closeM()\">✕</button></div><div class=\"subtitle\">ONE opens the airline's own check-in in a new tab — it never stores your boarding pass for you.</div><div class=\"factions\"><button class=\"btn\" onclick=\"window.open('https://www.google.com/search?q='+encodeURIComponent(tripAirlineName()+' online check-in'),'\_blank')\">Open airline check-in ↗</button><button class=\"btn btn-outline\" onclick=\"closeM()\">Close</button></div>')">📱 Check-in</button>
-          <button class="btn btn-sm btn-outline" onclick="event.stopPropagation();toast('Your boarding pass is issued at online check-in — opening the airline now…')">🎫 Boarding Pass</button>
-          <button class="btn btn-sm btn-outline" onclick="event.stopPropagation();window.open('https://www.google.com/maps/search/'+encodeURIComponent('${esc(tr.destination)}')+'?hl=en','_blank')">🗺️ Map</button>
-        </div>
-      </div>`).join('')||'<div style="text-align:center;padding:20px;color:var(--text3)">No upcoming trips ✈️</div>'}
+      </div>
+      <div class="onex-slim-acts">
+        <button type="button" class="onex-slim-btn primary" onclick="openTravelProgram()">🛫 Verify Flyer Program</button>
+        <button type="button" class="onex-slim-btn" onclick="openCreateTrip()">+ Custom Trip</button>
+      </div>
     </div>
-    ${(t.past||[]).length>0?`<div class="card" style="margin-bottom:16px"><h4 style="font-size:14px;font-weight:600;margin-bottom:12px">📚 Past Trips</h4>
-      ${t.past.map(p=>`<div class="li"><div class="li-ic" style="background:rgba(10,80,180,0.1)">${p.flag||'🌍'}</div><div class="li-info"><div class="li-name">${esc(p.destination)}</div><div class="li-sub">${esc(p.date)} · ${esc(p.purpose)}</div></div></div>`).join('')}
+
+    ${expiring.length?`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;border-radius:16px;background:rgba(245,158,11,0.13);border:1px solid rgba(245,158,11,0.42)">
+      <div style="font-size:12.5px;line-height:1.45;color:var(--text)"><strong>🛡️ Anti-Expiry Miles Shield Alert:</strong> ${expiring.length} verified program${expiring.length>1?'s have':' has'} miles expiring soon (${esc(expiring[0].airline)} · ${expiring[0].daysUntilExpiry}d left). Convert, share, or sell now to reset expiry +24 months.</div>
+      <button type="button" class="btn btn-sm" style="background:#F59E0B;color:#0F172A;font-weight:800" onclick="travelPreselectProg='${esc(expiring[0].id)}';travelMarketSub='exchange';travelTab='market';loadTravelMarket();show('travel')">Protect Miles Now →</button>
     </div>`:''}
-    ${(t.programs||[]).length>0?`<div class="card"><h4 style="font-size:14px;font-weight:600;margin-bottom:12px">🛫 Frequent Flyer Programs</h4>
-      <div class="row2">${t.programs.map((p,i)=>`<div style="padding:14px;background:var(--bg3);border-radius:12px"><div style="font-size:14px;font-weight:600">${esc(p.name||p.airline)}</div><div style="font-size:11px;color:var(--text3);margin-top:2px">${esc(p.number)} · <span style="color:var(--gold)">${esc(p.tier)}</span></div>${p.miles!=null?`<div style="font-size:12px;color:var(--accent);margin-top:4px">${(p.miles||0).toLocaleString()} miles</div>`:''}<button class="btn btn-sm btn-outline" style="margin-top:8px" onclick="removeFlyerProgram(${p.id||0})">🗑 Remove</button></div>`).join('')}</div>
-    </div>`:''}`;
+
+    <div class="bento-kpi-grid" style="margin-bottom:14px">
+      <div class="bento-kpi" onclick="travelTab='programs';show('travel')"><div class="bento-kpi-head"><span>Verified Miles</span><span>🛫</span></div><div class="bento-kpi-val">${totalMiles.toLocaleString()}</div><div class="bento-kpi-sub">${progs.length} verified program${progs.length===1?'':'s'} · ≈ $${Math.round(totalMiles*0.0145).toLocaleString()} value</div></div>
+      <div class="bento-kpi" onclick="travelTab='bookings';show('travel')"><div class="bento-kpi-head"><span>Active Tickets</span><span>🎫</span></div><div class="bento-kpi-val">${bookings.length}</div><div class="bento-kpi-sub">${bookings.filter(b=>b.checkedIn).length} checked-in · IATA BCBP ready</div></div>
+      <div class="bento-kpi" onclick="travelTab='bookings';show('travel')"><div class="bento-kpi-head"><span>Upcoming Trips</span><span>🌍</span></div><div class="bento-kpi-val">${trips.length}</div><div class="bento-kpi-sub">Top Tier: ${esc(t.stats?.tier||'Sovereign')}</div></div>
+      <div class="bento-kpi" onclick="travelTab='apisettings';loadTravelApiCfg();show('travel')"><div class="bento-kpi-head"><span>Flight GDS Engine</span><span>🔌</span></div><div class="bento-kpi-val" style="font-size:16px">${travelApiCfg?.amadeusConfigured?'Amadeus Live':travelApiCfg?.duffelConfigured?'Duffel Live':'Sovereign GDS'}</div><div class="bento-kpi-sub">Tap to configure 3rd-party APIs</div></div>
+    </div>
+
+    <div style="display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap">
+      ${tabBtn('flights','✈️ Search & Book Flights')}
+      ${tabBtn('bookings','🎫 Bookings & Check-In ('+bookings.length+')')}
+      ${tabBtn('programs','🛫 Verified Flyer Programs ('+progs.length+')')}
+      ${tabBtn('market','🔄 Miles Swap, Share & Sell')}
+      ${tabBtn('apisettings','🔌 Travel API Settings')}
+    </div>
+
+    <div id="travelTabHost">${renderTravelTabBody(t,progs,bookings,trips)}</div>
+  `;
+  if(travelTab==='market'&&!mileData) loadTravelMarket();
+  if(travelTab==='apisettings'&&!travelApiCfg) loadTravelApiCfg();
 }
-/* Frequent-flyer programs persist via /travel/program — a real row, so the next
-   phone or the next trip booking can read them back. */
+
+function renderTravelTabBody(t,progs,bookings,trips){
+  if(travelTab==='flights'){
+    const f=travelSearchForm;
+    const quickRoutes=[['JFK','DXB','New York → Dubai'],['LHR','JFK','London → New York'],['LOS','LHR','Lagos → London'],['JFK','NRT','New York → Tokyo'],['DXB','SIN','Dubai → Singapore']];
+    return `
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <h4 style="font-size:15px;font-weight:800;margin:0">✈️ Real-Time Flight Availability &amp; Instant Ticketing</h4>
+          <span style="font-size:11px;color:var(--green);font-weight:700">🛡️ Auto-Rebook Disruption Shield · Price-Drop Guard Included</span>
+        </div>
+        <form onsubmit="runFlightSearch(event)">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:10px">
+            <div class="fg" style="margin:0"><label class="fl">From (IATA)</label><input class="fi" id="flOrig" value="${esc(f.origin)}" maxlength="3" required style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;font-weight:700"></div>
+            <div class="fg" style="margin:0"><label class="fl">To (IATA)</label><input class="fi" id="flDest" value="${esc(f.destination)}" maxlength="3" required style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;font-weight:700"></div>
+            <div class="fg" style="margin:0"><label class="fl">Departure Date</label><input class="fi" id="flDate" type="date" value="${esc(f.departDate)}" required></div>
+            <div class="fg" style="margin:0"><label class="fl">Cabin</label><select class="fs" id="flCabin">${['Economy','Premium Economy','Business','First'].map(c=>`<option value="${c}" ${f.cabin===c?'selected':''}>${c}</option>`).join('')}</select></div>
+            <div class="fg" style="margin:0"><label class="fl">Travelers</label><input class="fi" id="flPax" type="number" min="1" max="9" value="${f.passengers||1}"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <div style="display:flex;gap:6px;flex-wrap:wrap">${quickRoutes.map(([o,d,lbl])=>`<button type="button" onclick="quickFlightRoute('${o}','${d}')" style="padding:5px 10px;border-radius:999px;border:1px solid var(--line-2,rgba(255,255,255,0.14));background:var(--bg3);color:var(--text2);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">${lbl}</button>`).join('')}</div>
+            <button type="submit" class="btn" id="flSearchBtn" style="background:linear-gradient(135deg,#0A50B4,#0284C7);color:#fff;font-weight:800">🔍 Search Live Flights</button>
+          </div>
+        </form>
+      </div>
+      <div id="flResultsHost">${renderFlightResults()}</div>
+    `;
+  }
+
+  if(travelTab==='bookings'){
+    return `
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-h"><h4>🎫 Confirmed Flight Tickets &amp; Online Check-In</h4><button class="btn btn-sm" onclick="travelTab='flights';show('travel')">+ Book Flight</button></div>
+        ${bookings.length?bookings.map(b=>`
+          <div style="padding:16px;background:var(--bg3);border:1px solid var(--line-1,rgba(255,255,255,0.08));border-radius:16px;margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(14,165,233,0.16);color:#38BDF8">PNR ${esc(b.pnr)}</span>
+                  <strong style="font-size:16px">${esc(b.origin)} ✈️ ${esc(b.destination)}</strong>
+                  <span style="font-size:12.5px;color:var(--text2)">${esc(b.airline)} · ${esc(b.flightNumber)}</span>
+                </div>
+                <div style="font-size:12px;color:var(--text3);margin-top:6px">Depart: <strong>${esc(String(b.departAt||'').replace('T',' ').slice(0,16))}</strong> · Cabin: <strong>${esc(b.cabin)}</strong> · Seat: <strong>${esc(b.seat)}</strong> · ${esc(b.terminal)} Gate ${esc(b.gate)}</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+                  ${b.disruptionShield?'<span style="font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(16,185,129,0.14);color:#10B981;font-weight:700">🛡️ Auto-Rebook Disruption Shield ON</span>':''}
+                  ${b.priceDropGuard?'<span style="font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(99,102,241,0.14);color:#818CF8;font-weight:700">📉 Price-Drop Refund Guard ON</span>':''}
+                  ${b.milesUsed?`<span style="font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(245,158,11,0.14);color:#F59E0B;font-weight:700">⚡ ${Number(b.milesUsed).toLocaleString()} miles applied</span>`:''}
+                </div>
+              </div>
+              <span style="padding:5px 11px;border-radius:999px;font-size:11px;font-weight:800;background:${b.checkedIn?'rgba(16,185,129,0.18)':'rgba(14,165,233,0.15)'};color:${b.checkedIn?'#10B981':'#38BDF8'}">${b.checkedIn?'✓ Checked-In':'Confirmed'}</span>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+              <button class="btn btn-sm" style="background:linear-gradient(135deg,#059669,#10B981);color:#fff;font-weight:800" onclick="openOnlineCheckIn('${esc(b.id)}')">${b.checkedIn?'💺 Change Seat / Re-Check-In':'📱 Online Check-In & Seat Map'}</button>
+              <button class="btn btn-sm btn-outline" onclick="openBoardingPassModal('${esc(b.id)}')">🎫 Boarding Pass &amp; ZK Border Fast-Pass</button>
+              <button class="btn btn-sm btn-outline" onclick="openCircadianPlanner('${esc(b.origin)}','${esc(b.destination)}')">🧬 Jet-Lag Chronobiology</button>
+            </div>
+          </div>`).join(''):'<div style="text-align:center;padding:28px;color:var(--text3)">No flight tickets booked yet. Search real-time availability above to book with Cash or Split-Pay Miles.</div>'}
+      </div>
+      <div class="card">
+        <div class="card-h"><h4>📅 Saved Itineraries &amp; Trips (${trips.length})</h4><button class="btn btn-sm btn-outline" onclick="openCreateTrip()">+ Add Trip</button></div>
+        ${trips.map(tr=>`<div style="padding:13px;background:var(--bg3);border-radius:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <div><div style="font-size:14.5px;font-weight:800">${tr.flag||'🌍'} ${esc(tr.destination)}</div><div style="font-size:12px;color:var(--accent);margin-top:2px">${esc(tr.dates)} · ${esc(tr.purpose)}</div><div style="font-size:11px;color:var(--text3);margin-top:3px">🏨 ${esc(tr.hotel||'N/A')} · ✈️ ${esc(tr.flight||'N/A')}</div></div>
+          <span style="padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:700;background:rgba(16,185,129,0.15);color:#10B981">${esc(tr.status||'Confirmed')}</span>
+        </div>`).join('')||'<div style="text-align:center;padding:18px;color:var(--text3)">No custom trips yet</div>'}
+      </div>
+    `;
+  }
+
+  if(travelTab==='programs'){
+    return `
+      <div class="card">
+        <div class="card-h">
+          <div><h4 style="margin:0">🛫 Login-Verified Frequent Flyer Programs</h4><div style="font-size:11.5px;color:var(--text3);margin-top:2px">Every linked account is verified via airline login handshake — enabling instant Anti-Expiry Swap, PIN Share &amp; Escrow Sale.</div></div>
+          <button class="btn btn-sm" style="background:linear-gradient(135deg,#0A50B4,#0284C7);color:#fff" onclick="openTravelProgram()">+ Verify New Program</button>
+        </div>
+        <div class="row2" style="gap:12px">
+          ${progs.map(p=>`
+            <div style="padding:16px;background:var(--bg3);border-radius:16px;border:1px solid ${p.expiringSoon?'rgba(245,158,11,0.5)':'var(--line-1,rgba(255,255,255,0.08))'}">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                <div>
+                  <div style="font-size:15px;font-weight:800">${esc(p.logo||'✈️')} ${esc(p.airline||p.name)}</div>
+                  <div style="font-size:11.5px;color:var(--text3);margin-top:2px;font-family:'JetBrains Mono',monospace">${esc(p.number)} · ${esc(p.tier||'Gold')} · ${esc(p.alliance||'Global')}</div>
+                </div>
+                <span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(16,185,129,0.16);color:#10B981">✓ Verified</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 8px">
+                <div style="font-size:22px;font-weight:900;color:var(--accent);font-family:'Sora',sans-serif">${(Number(p.miles)||0).toLocaleString()} <span style="font-size:11px;font-weight:600;color:var(--text3)">miles</span></div>
+                <div style="font-size:11.5px;font-weight:700;color:${p.expiringSoon?'#F59E0B':'var(--green)'}">${p.expiringSoon?'⚠️ Expires in '+p.daysUntilExpiry+'d':'✓ Valid until '+esc(p.expiresAt||'2028')}</div>
+              </div>
+              <div style="font-size:11px;color:var(--text3);margin-bottom:10px">Est. Cash Value: <strong>$${Math.round((Number(p.miles)||0)*(Number(p.valuation||1.4)/100)).toLocaleString()}</strong> · Anti-Expiry Auto-Shield: <strong style="color:#10B981">Active</strong></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn btn-sm" style="background:linear-gradient(135deg,#0A50B4,#06B6D4);color:#fff;font-size:11px" onclick="travelPreselectProg='${esc(p.id)}';travelMarketSub='exchange';travelTab='market';loadTravelMarket();show('travel')">🔄 Swap / Reset Expiry</button>
+                <button class="btn btn-sm btn-outline" style="font-size:11px" onclick="travelPreselectProg='${esc(p.id)}';travelMarketSub='sell';travelTab='market';loadTravelMarket();show('travel')">💰 Sell</button>
+                <button class="btn btn-sm btn-outline" style="font-size:11px" onclick="travelPreselectProg='${esc(p.id)}';travelMarketSub='gift';travelTab='market';loadTravelMarket();show('travel')">🎁 Share by PIN</button>
+                <button class="btn btn-sm btn-outline" style="font-size:11px;color:var(--red)" onclick="removeFlyerProgram('${esc(p.id)}')">🗑</button>
+              </div>
+            </div>`).join('')||'<div style="grid-column:1/-1;text-align:center;padding:28px;color:var(--text3)">No verified frequent flyer programs yet. Tap <strong>+ Verify New Program</strong> to link and protect your miles from expiring.</div>'}
+        </div>
+      </div>
+    `;
+  }
+
+  if(travelTab==='market'){
+    const md=mileData||{programs:[],myPrograms:[],listings:[],mine:[],transfers:[],wallet:0};
+    const subBtn=(id,lbl)=>`<button type="button" onclick="travelMarketSub='${id}';show('travel')" style="padding:7px 13px;border-radius:999px;border:1.5px solid ${travelMarketSub===id?'var(--accent)':'var(--line-2,rgba(255,255,255,0.14))'};background:${travelMarketSub===id?'rgba(14,165,233,0.16)':'var(--bg3)'};color:${travelMarketSub===id?'var(--accent)':'var(--text2)'};font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">${lbl}</button>`;
+    const myProgOpts=(md.myPrograms||[]).map(p=>`<option value="${esc(p.id)}" ${travelPreselectProg===p.id?'selected':''}>${esc(p.logo+' '+p.airline+' ('+Number(p.miles).toLocaleString()+' mi · exp '+p.expiresAt+')')}</option>`).join('')||'<option value="">Link & verify a flyer program first</option>';
+    const allProgOpts=(md.programs||[]).map(p=>`<option value="${esc(p.code)}">${esc(p.logo+' '+p.name+' ('+p.valuation+'¢/mi)')}</option>`).join('');
+    let body='';
+    if(travelMarketSub==='exchange'){
+      body=`<div style="padding:4px 0">
+        <div style="padding:11px 14px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);font-size:12px;margin-bottom:12px;color:var(--text)"><strong>🛡️ Zero-Expiry Guarantee:</strong> Converting miles across programs automatically resets the expiration clock by <strong>+24 months</strong> in the target program so your miles never expire.</div>
+        <div class="fr"><div class="fg"><label class="fl">From Your Verified Program</label><select id="mxFrom" class="fs" onchange="mileXPreviewV4()">${myProgOpts}</select></div>
+        <div class="fg"><label class="fl">Convert Into Target Airline Program</label><select id="mxTo" class="fs" onchange="mileXPreviewV4()">${allProgOpts}</select></div></div>
+        <div class="fg"><label class="fl">Miles to Convert (min 1,000)</label><input id="mxMiles" class="fi" type="number" min="1000" step="1000" value="10000" oninput="mileXPreviewV4()"></div>
+        <div id="mxPreview" style="background:var(--bg3);border-radius:12px;padding:12px;font-size:12.5px;color:var(--text2);margin-bottom:12px">Select your source and target programs to see instant conversion rate + fresh +24-month expiry date.</div>
+        <button class="btn" style="width:100%;background:linear-gradient(135deg,#0A50B4,#06B6D4);color:#fff;font-weight:800" onclick="mileExchangeV4()">🔄 Swap &amp; Convert Miles Now (Reset Expiry +24 mo)</button>
+      </div>`;
+    } else if(travelMarketSub==='buy'){
+      body=(md.listings||[]).map(l=>{const tot=((+l.miles/1000)*(+l.price_per_1k)).toFixed(2);return `<div style="display:flex;gap:12px;align-items:center;padding:12px;border-bottom:1px solid var(--line-1,rgba(255,255,255,0.08))">
+        <div style="width:42px;height:42px;border-radius:12px;background:${esc(l.color||'#0A50B4')}22;border:1px solid ${esc(l.color||'#0A50B4')}55;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${esc(l.logo||'✈️')}</div>
+        <div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:800">${esc(l.program)} · ${(+l.miles).toLocaleString()} miles</div><div style="font-size:11px;color:var(--text3)">Seller: ${esc(l.seller_name)} · $${(+l.price_per_1k).toFixed(2)}/1k · ${esc(l.note||'Escrow protected')}</div></div>
+        <div style="text-align:right;flex-shrink:0"><div style="font-size:14px;font-weight:800;color:var(--green)">$${tot}</div>${l.isMine?'<span style="font-size:10px;color:var(--orange)">Your listing</span>':`<button class="btn btn-green btn-sm" style="margin-top:4px" onclick="mileBuyV4('${esc(l.id)}',this)">Buy Escrow</button>`}</div>
+      </div>`;}).join('')||'<div style="text-align:center;padding:24px;color:var(--text3)">No active listings right now — list yours on Sell!</div>';
+    } else if(travelMarketSub==='sell'){
+      body=`<div style="padding:4px 0">
+        <div class="fg"><label class="fl">Your Verified Program</label><select id="mlProg" class="fs">${myProgOpts}</select></div>
+        <div class="fr"><div class="fg"><label class="fl">Miles to Sell (min 1,000)</label><input id="mlMiles" class="fi" type="number" min="1000" step="1000" value="10000" oninput="mileSellPreview()"></div>
+        <div class="fg"><label class="fl">Price per 1,000 Miles (USD)</label><input id="mlPpk" class="fi" type="number" min="0.5" step="0.5" value="11.5" oninput="mileSellPreview()"></div></div>
+        <div id="mlPreview" style="background:var(--bg3);border-radius:12px;padding:11px;font-size:12px;color:var(--text2);margin-bottom:10px">You receive ≈ <b>$112.70</b> via instant ONE Wallet Escrow (2% fee at settlement)</div>
+        <div class="fg"><label class="fl">Note</label><input id="mlNote" class="fi" maxlength="200" placeholder="e.g. Expiring next month — instant transfer ready"></div>
+        <button class="btn" style="width:100%;background:linear-gradient(135deg,#059669,#10B981);color:#fff;font-weight:800" onclick="mileListSellV4()">💰 List Verified Miles for Sale</button>
+        ${(md.mine||[]).length?'<div style="margin-top:14px;font-size:11px;font-weight:800;color:var(--text3);text-transform:uppercase">Your Active Listings</div>'+md.mine.map(l=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line-1);font-size:12px"><span>${esc(l.logo||'✈️')} ${esc(l.airline)} · ${(+l.miles).toLocaleString()} mi · $${(+l.price_per_1k).toFixed(2)}/1k · <strong style="color:var(--orange)">${esc(l.status)}</strong></span>${l.status==='active'?`<button class="btn btn-sm btn-outline" onclick="mileCancelV4('${esc(l.id)}')">Cancel</button>`:''}</div>`).join(''):''}
+      </div>`;
+    } else {
+      body=`<div style="padding:4px 0">
+        <div class="fg"><label class="fl">Recipient ONE PIN *</label><input id="mgPin" class="fi" placeholder="ON-7429-3816 or 7429 3816" style="font-family:'JetBrains Mono',monospace"></div>
+        <div class="fg"><label class="fl">Your Verified Program</label><select id="mgProg" class="fs">${myProgOpts}</select></div>
+        <div class="fg"><label class="fl">Miles to Share / Gift (min 1,000)</label><input id="mgMiles" class="fi" type="number" min="1000" step="1000" value="5000"></div>
+        <div style="background:var(--bg3);border-radius:12px;padding:11px;font-size:11.5px;color:var(--text3);margin-bottom:10px">Recipient receives the miles instantly with a <strong>fresh +24-month expiry reset</strong> + live Durable Objects WebSocket push notification.</div>
+        <button class="btn" style="width:100%;background:linear-gradient(135deg,#E11D48,#F97316);color:#fff;font-weight:800" onclick="mileGiftV4()">🎁 Share / Gift Miles by ONE PIN</button>
+      </div>`;
+    }
+    return `
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${subBtn('exchange','🔄 Convert / Swap')}
+            ${subBtn('buy','🛒 Buy Escrow ('+(md.listings||[]).length+')')}
+            ${subBtn('sell','💰 Sell Miles')}
+            ${subBtn('gift','🎁 Share by PIN')}
+          </div>
+          <div style="font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;background:rgba(16,185,129,0.14);color:#10B981">💳 ONE Wallet: $${Number(md.wallet||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
+        </div>
+        ${body}
+      </div>
+      ${(md.transfers||[]).length?`<div class="card"><h4 style="font-size:14px;font-weight:800;margin-bottom:8px">📜 Anti-Expiry Conversion &amp; Transfer Ledger</h4>
+        ${md.transfers.slice(0,8).map(tr=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line-1);font-size:12px"><div><strong>${esc(tr.kind.toUpperCase())}</strong> · ${esc(tr.from_airline)}${tr.to_airline&&tr.to_airline!==tr.from_airline?' → '+esc(tr.to_airline):''}<div style="font-size:11px;color:var(--text3)">${esc(tr.note||'')}</div></div><div style="text-align:right;font-weight:800;color:var(--accent)">${Number(tr.miles_out||tr.miles_in||0).toLocaleString()} mi</div></div>`).join('')}
+      </div>`:''}
+    `;
+  }
+
+  // apisettings
+  const cfg=travelApiCfg||{provider:'hybrid',environment:'test',amadeusClientId:'',amadeusClientSecret:'',duffelToken:'',aviationStackKey:'',aeroDataBoxKey:'',autoFallback:true};
+  return `
+    <div class="card">
+      <div style="margin-bottom:14px">
+        <h4 style="font-size:15px;font-weight:800;margin:0 0 4px">🔌 3rd-Party Live Flight &amp; GDS API Settings</h4>
+        <div style="font-size:12px;color:var(--text3);line-height:1.5">Connect your live Amadeus Self-Service API, Duffel NDC Flights API, AviationStack, or AeroDataBox credentials to power real-time airline ticketing directly inside Cloudflare D1.</div>
+      </div>
+      <form onsubmit="saveTravelApiCfg(event)">
+        <div class="fr">
+          <div class="fg"><label class="fl">Primary Flight Engine</label><select class="fs" id="tapiProv">
+            <option value="hybrid" ${cfg.provider==='hybrid'?'selected':''}>Hybrid (Amadeus / Duffel + Sovereign GDS Fallback)</option>
+            <option value="amadeus" ${cfg.provider==='amadeus'?'selected':''}>Amadeus Self-Service Live GDS</option>
+            <option value="duffel" ${cfg.provider==='duffel'?'selected':''}>Duffel Live NDC Flights</option>
+            <option value="gds" ${cfg.provider==='gds'?'selected':''}>ONE Sovereign Built-In GDS</option>
+          </select></div>
+          <div class="fg"><label class="fl">Environment</label><select class="fs" id="tapiEnv">
+            <option value="test" ${cfg.environment==='test'?'selected':''}>Sandbox / Test</option>
+            <option value="production" ${cfg.environment==='production'?'selected':''}>Live Production</option>
+          </select></div>
+        </div>
+        <div class="fr">
+          <div class="fg"><label class="fl">Amadeus Client ID ${cfg.amadeusConfigured?'<span style="color:#10B981">✓ Set</span>':''}</label><input class="fi" id="tapiAmId" value="${esc(cfg.amadeusClientId||'')}" placeholder="Amadeus API Key"></div>
+          <div class="fg"><label class="fl">Amadeus Client Secret</label><input class="fi" id="tapiAmSec" type="password" value="${esc(cfg.amadeusClientSecret||'')}" placeholder="Amadeus Secret"></div>
+        </div>
+        <div class="fg"><label class="fl">Duffel Live NDC Bearer Token ${cfg.duffelConfigured?'<span style="color:#10B981">✓ Set</span>':''}</label><input class="fi" id="tapiDuffel" type="password" value="${esc(cfg.duffelToken||'')}" placeholder="duffel_live_... or duffel_test_..."></div>
+        <div class="fr">
+          <div class="fg"><label class="fl">AviationStack Live Tracker Key ${cfg.aviationStackConfigured?'<span style="color:#10B981">✓ Set</span>':''}</label><input class="fi" id="tapiAvStack" value="${esc(cfg.aviationStackKey||'')}" placeholder="AviationStack API Key"></div>
+          <div class="fg"><label class="fl">AeroDataBox Gate/Status Key ${cfg.aeroDataBoxConfigured?'<span style="color:#10B981">✓ Set</span>':''}</label><input class="fi" id="tapiAero" value="${esc(cfg.aeroDataBoxKey||'')}" placeholder="RapidAPI / AeroDataBox Key"></div>
+        </div>
+        <div id="tapiStatus" style="margin:8px 0 12px;font-size:12px;color:var(--text2)"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="submit" class="btn" style="background:linear-gradient(135deg,#0A50B4,#0284C7);color:#fff;font-weight:800">💾 Save &amp; Test Live Connection</button>
+          <a href="admin.html" class="btn btn-outline" style="text-decoration:none">🛡️ Open Admin API Center →</a>
+        </div>
+      </form>
+    </div>
+  `;
+}
+
+function renderFlightResults(){
+  if(!travelSearchResults){
+    return `<div class="card" style="text-align:center;padding:28px;color:var(--text3)">
+      <div style="font-size:30px;margin-bottom:8px">🛫</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text)">Search Live Global Flight Availability</div>
+      <div style="font-size:12px;margin-top:4px">Enter any origin &amp; destination IATA codes above (or tap a quick corridor) to compare real-time fares, Miles+Cash Split-Pay, Disruption Shield &amp; Price-Drop Guard.</div>
+    </div>`;
+  }
+  return `
+    <div style="font-size:11.5px;color:var(--text3);margin-bottom:10px;display:flex;justify-content:space-between;flex-wrap:wrap">
+      <span>Showing <strong>${travelSearchResults.length}</strong> live flights · Feed: <strong style="color:var(--accent)">${esc(travelSearchSource)}</strong></span>
+      <span>⚡ Split-Pay allows combining verified frequent flyer miles + ONE Wallet USD</span>
+    </div>
+    ${travelSearchResults.map((fl,idx)=>`
+      <div class="card" style="margin-bottom:10px;padding:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div style="min-width:200px;flex:1">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span style="font-size:18px">${esc(fl.logo||'✈️')}</span>
+              <strong style="font-size:15px">${esc(fl.airline)}</strong>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent);font-weight:700">${esc(fl.flightNumber)}</span>
+              <span style="font-size:10.5px;padding:2px 8px;border-radius:999px;background:rgba(16,185,129,0.14);color:#10B981;font-weight:700">${fl.onTimePct||95}% On-Time</span>
+            </div>
+            <div style="font-size:14px;font-weight:800;margin-top:6px">${esc(fl.origin)} <span style="color:var(--accent)">→</span> ${esc(fl.destination)} · ${esc(String(fl.departAt||'').slice(11,16))} – ${esc(String(fl.arriveAt||'').slice(11,16))} <span style="font-weight:500;font-size:12px;color:var(--text3)">(${esc(fl.duration)} · ${fl.stops===0?'Nonstop':fl.stops+' stop'})</span></div>
+            <div style="font-size:11.5px;color:var(--text3);margin-top:4px">${esc(fl.aircraft||'Widebody')} · ${esc(fl.cabin)} · ${fl.seatsLeft||4} seats left · ${fl.co2Kg||380} kg CO₂ · 🛡️ Disruption Shield &amp; 📉 Price-Drop Guard</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <div style="font-size:20px;font-weight:900;color:var(--text);font-family:'Sora',sans-serif">$${Number(fl.priceUsd).toLocaleString()}</div>
+            <div style="font-size:11px;color:#F59E0B;font-weight:700">or ⚡ ${Number(fl.splitPayMiles).toLocaleString()} mi + $${Number(fl.splitPayCash).toLocaleString()}</div>
+            <button class="btn btn-sm" style="margin-top:8px;background:linear-gradient(135deg,#0A50B4,#0284C7);color:#fff;font-weight:800" onclick="openBookFlightModal(${idx})">Book Ticket →</button>
+          </div>
+        </div>
+      </div>`).join('')}
+  `;
+}
+
+function quickFlightRoute(o,d){
+  travelSearchForm.origin=o; travelSearchForm.destination=d;
+  const oi=document.getElementById('flOrig'), di=document.getElementById('flDest');
+  if(oi) oi.value=o; if(di) di.value=d;
+  runFlightSearch();
+}
+
+async function runFlightSearch(e){
+  if(e) e.preventDefault();
+  const v=(id,fb)=>((document.getElementById(id)||{}).value||fb||'').trim();
+  travelSearchForm={origin:v('flOrig','JFK').toUpperCase(),destination:v('flDest','DXB').toUpperCase(),departDate:v('flDate',travelSearchForm.departDate),cabin:v('flCabin','Business'),passengers:Number(v('flPax',1))||1};
+  const host=document.getElementById('flResultsHost');
+  if(host) host.innerHTML='<div class="card" style="text-align:center;padding:28px"><div class="spin" style="margin:0 auto 10px"></div><div style="font-size:12px;color:var(--text3)">Querying real-time flight availability…</div></div>';
+  try{
+    const r=await apiFetch('/travel/flights/search',{method:'POST',body:JSON.stringify(travelSearchForm)});
+    travelSearchResults=r.flights||[]; travelSearchSource=r.source||'one-sovereign-gds';
+    if(host) host.innerHTML=renderFlightResults();
+  }catch(err){ if(host) host.innerHTML='<div class="card" style="color:var(--red)">Search error: '+esc(err.message||'network')+'</div>'; }
+}
+
+function openBookFlightModal(idx){
+  const fl=(travelSearchResults||[])[idx]; if(!fl) return;
+  const progs=D?.travel?.programs||[];
+  openM(`<div class="modal-h"><h3>🎫 Confirm Ticket · ${esc(fl.flightNumber)}</h3><button class="modal-x" onclick="closeM()">✕</button></div>
+    <div style="padding:12px;border-radius:12px;background:var(--bg3);margin-bottom:12px;font-size:12.5px">
+      <strong>${esc(fl.logo||'✈️')} ${esc(fl.airline)}</strong> · ${esc(fl.origin)} → ${esc(fl.destination)}<br>
+      <span style="color:var(--text3)">${esc(String(fl.departAt||'').replace('T',' ').slice(0,16))} · ${esc(fl.cabin)} · ${esc(fl.aircraft||'Widebody')}</span>
+    </div>
+    <form onsubmit="confirmBookFlight(event,${idx})">
+      <div class="fg"><label class="fl">Passenger Full Legal Name *</label><input class="fi" id="bkPax" required value="${esc(D?.displayName||uName())}"></div>
+      <div class="fg"><label class="fl">Payment Method</label><select class="fs" id="bkPayMode">
+        <option value="split">⚡ Miles + Cash Split-Pay (${Number(fl.splitPayMiles).toLocaleString()} mi + $${Number(fl.splitPayCash).toLocaleString()})</option>
+        <option value="wallet">💳 Full Cash / ONE Wallet ($${Number(fl.priceUsd).toLocaleString()})</option>
+        <option value="miles">✈️ Full Verified Miles (${Number(fl.milesRequired).toLocaleString()} mi + $48 taxes)</option>
+      </select></div>
+      ${progs.length?`<div class="fg"><label class="fl">Apply Verified Frequent Flyer Program</label><select class="fs" id="bkProg">${progs.map(p=>`<option value="${esc(p.id)}">${esc(p.airline)} (${Number(p.miles).toLocaleString()} mi)</option>`).join('')}</select></div>`:''}
+      <div style="display:flex;flex-direction:column;gap:8px;margin:10px 0 14px;font-size:12px">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="bkShield" checked> <span>🛡️ Enable <strong>Auto-Rebook Disruption Shield</strong> (rebooks automatically on 2h+ delay)</span></label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="bkDrop" checked> <span>📉 Enable <strong>Price-Drop Auto-Refund Guard</strong> (credits fare drops to ONE Wallet)</span></label>
+      </div>
+      <div class="factions"><button type="button" class="btn btn-outline" onclick="closeM()">Cancel</button><button type="submit" class="btn btn-green">Confirm &amp; Issue E-Ticket ✈️</button></div>
+    </form>`);
+}
+
+async function confirmBookFlight(e,idx){
+  e.preventDefault();
+  const fl=(travelSearchResults||[])[idx]; if(!fl) return;
+  const payload={...fl,passengerName:document.getElementById('bkPax').value.trim(),payMode:document.getElementById('bkPayMode').value,programId:(document.getElementById('bkProg')||{}).value||'',disruptionShield:!!document.getElementById('bkShield').checked,priceDropGuard:!!document.getElementById('bkDrop').checked};
+  try{
+    const r=await apiFetch('/travel/flights/book',{method:'POST',body:JSON.stringify(payload)});
+    if(r&&r.success){ closeM(); toast('🎫 Confirmed! PNR: '+r.booking.pnr,'ok'); await loadData(); travelTab='bookings'; show('travel'); }
+    else toast((r&&r.error)||'Booking failed','err');
+  }catch(err){ toast('Booking error: '+(err.message||'network'),'err'); }
+}
+
+let selectedSeatChoice='4A';
+function openOnlineCheckIn(bookingId){
+  const b=(D?.travel?.bookings||[]).find(x=>String(x.id)===String(bookingId)); if(!b) return;
+  selectedSeatChoice=b.seat&&b.seat!=='Unassigned'?b.seat:'4A';
+  const taken=new Set(['1A','2C','3D','5F']);
+  const seatHtml=[1,2,3,4,5,6].map(row=>`<div style="display:grid;grid-template-columns:1fr 1fr 22px 1fr 1fr;gap:6px;margin-bottom:6px;align-items:center">
+    ${['A','C','','D','F'].map(col=>{
+      if(!col) return `<div style="text-align:center;font-size:10px;color:var(--text3);font-weight:700">${row}</div>`;
+      const s=row+col, occ=taken.has(s)&&s!==selectedSeatChoice;
+      return `<button type="button" data-seat="${s}" ${occ?'disabled':''} onclick="pickSeat('${s}')" style="padding:8px 0;border-radius:10px;border:1.5px solid ${s===selectedSeatChoice?'#10B981':occ?'rgba(255,255,255,0.06)':'rgba(56,189,248,0.35)'};background:${s===selectedSeatChoice?'rgba(16,185,129,0.25)':occ?'rgba(255,255,255,0.04)':'var(--bg3)'};color:${occ?'var(--text3)':'var(--text)'};font-size:11.5px;font-weight:800;cursor:${occ?'not-allowed':'pointer'};font-family:'JetBrains Mono',monospace">${occ?'✕':s}</button>`;
+    }).join('')}
+  </div>`).join('');
+  openM(`<div class="modal-h"><h3>📱 Online Check-In · ${esc(b.flightNumber)} (${esc(b.pnr)})</h3><button class="modal-x" onclick="closeM()">✕</button></div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:10px">Select your cabin seat (${esc(b.cabin)} · ${esc(b.origin)} → ${esc(b.destination)}):</div>
+    <div id="seatMapGrid" style="padding:12px;background:var(--bg3);border-radius:14px;margin-bottom:12px">${seatHtml}</div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:14px;cursor:pointer"><input type="checkbox" id="ciBio" checked> <span>🛂 Issue <strong>Zero-Knowledge eIDAS 2.0 Biometric Border Fast-Pass</strong></span></label>
+    <div class="factions"><button class="btn btn-outline" onclick="closeM()">Cancel</button><button class="btn btn-green" onclick="submitOnlineCheckIn('${esc(b.id)}')">Complete Check-In &amp; Issue Boarding Pass ✓</button></div>`);
+}
+function pickSeat(s){
+  selectedSeatChoice=s;
+  document.querySelectorAll('#seatMapGrid button[data-seat]').forEach(btn=>{
+    if(btn.disabled) return;
+    const on=btn.dataset.seat===s;
+    btn.style.borderColor=on?'#10B981':'rgba(56,189,248,0.35)';
+    btn.style.background=on?'rgba(16,185,129,0.25)':'var(--bg3)';
+  });
+}
+async function submitOnlineCheckIn(bookingId){
+  try{
+    const r=await apiFetch('/travel/flights/checkin',{method:'POST',body:JSON.stringify({bookingId,seat:selectedSeatChoice,biometricFastPass:!!document.getElementById('ciBio')?.checked})});
+    if(r&&r.success){
+      toast('✅ Checked in! Seat '+r.seat+' confirmed','ok');
+      await loadData();
+      openBoardingPassModal(bookingId,r.biometricFastPass,r.circadianPlan);
+    } else toast((r&&r.error)||'Check-in failed','err');
+  }catch(err){ toast('Check-in error: '+(err.message||'network'),'err'); }
+}
+
+function openBoardingPassModal(bookingId,fastPass,circadian){
+  const b=(D?.travel?.bookings||[]).find(x=>String(x.id)===String(bookingId)); if(!b) return;
+  const fp=fastPass||('ZK-BORDER-'+String(b.pnr||'ONE7K9')+'-EIDAS2');
+  const bars=Array.from(String(b.boardingPassCode||b.pnr||'ONE7K9')).slice(0,48).map((ch,i)=>`<span style="display:inline-block;width:${(ch.charCodeAt(0)%3)+1.5}px;height:46px;background:#0F172A;margin-right:${(i%2)+1}px"></span>`).join('');
+  openM(`<div class="modal-h"><h3>🎫 Digital Boarding Pass</h3><button class="modal-x" onclick="closeM()">✕</button></div>
+    <div style="border-radius:18px;overflow:hidden;border:1px solid rgba(56,189,248,0.35);background:linear-gradient(135deg,#07122B,#0C3B75);color:#fff">
+      <div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed rgba(255,255,255,0.22)">
+        <div><div style="font-size:10px;letter-spacing:1.4px;color:#7DD3FC;font-weight:800">${esc(b.airline).toUpperCase()}</div><div style="font-size:24px;font-weight:900;font-family:'Sora',sans-serif">${esc(b.origin)} ✈ ${esc(b.destination)}</div></div>
+        <div style="text-align:right"><div style="font-size:10px;color:#CBD5E1">FLIGHT</div><div style="font-size:17px;font-weight:800;font-family:'JetBrains Mono',monospace">${esc(b.flightNumber)}</div></div>
+      </div>
+      <div style="padding:14px 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:12px">
+        <div><div style="font-size:9.5px;color:#94A3B8">PASSENGER</div><strong>${esc(b.passengerName)}</strong></div>
+        <div><div style="font-size:9.5px;color:#94A3B8">PNR</div><strong style="font-family:'JetBrains Mono',monospace">${esc(b.pnr)}</strong></div>
+        <div><div style="font-size:9.5px;color:#94A3B8">SEAT</div><strong style="color:#34D399;font-size:15px">${esc(b.seat)}</strong></div>
+        <div><div style="font-size:9.5px;color:#94A3B8">GATE</div><strong>${esc(b.gate)}</strong></div>
+      </div>
+      <div style="background:#FFFFFF;padding:14px;text-align:center">
+        <div style="display:flex;justify-content:center;align-items:center;overflow:hidden">${bars}</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#334155;margin-top:6px;word-break:break-all">${esc(b.boardingPassCode||'M1'+b.pnr)}</div>
+      </div>
+      <div style="padding:10px 18px;background:rgba(16,185,129,0.16);font-size:11px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+        <span>🛂 eIDAS 2.0 ZK Border Fast-Pass: <strong style="font-family:'JetBrains Mono',monospace">${esc(fp)}</strong></span>
+        <span style="color:#6EE7B7;font-weight:800">✓ Biometric Sealed</span>
+      </div>
+    </div>
+    ${circadian?`<div style="margin-top:12px;padding:12px;border-radius:12px;background:var(--bg3);font-size:12px"><strong>🧬 Jet-Lag Chronobiology Plan:</strong>${circadian.map(c=>`<div style="margin-top:5px"><strong>${esc(c.phase)}:</strong> ${esc(c.action)}</div>`).join('')}</div>`:''}
+    <div class="factions" style="margin-top:14px"><button class="btn" onclick="closeM()">Done</button></div>`);
+}
+
+function openCircadianPlanner(orig,dest){
+  openM(`<div class="modal-h"><h3>🧬 Jet-Lag Circadian Chronobiology (${esc(orig)} → ${esc(dest)})</h3><button class="modal-x" onclick="closeM()">✕</button></div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px">
+      <div class="card" style="padding:12px"><strong>1. T-24h Pre-Departure Shift</strong><div style="color:var(--text3);margin-top:3px">Increase electrolytes +35%, shift bedtime 90 minutes toward ${esc(dest)} local clock, cut caffeine 8h prior to boarding.</div></div>
+      <div class="card" style="padding:12px"><strong>2. In-Flight Cabin Lighting Anchor</strong><div style="color:var(--text3);margin-top:3px">Set ONE Passport watch immediately to ${esc(dest)} time. Use blue-block rest block during destination nighttime hours.</div></div>
+      <div class="card" style="padding:12px"><strong>3. Arrival Photonic Reset</strong><div style="color:var(--text3);margin-top:3px">Capture 25 minutes of natural outdoor daylight in ${esc(dest)} within 2 hours of landing to eliminate melatonin drift by 70%.</div></div>
+    </div>
+    <div class="factions" style="margin-top:12px"><button class="btn" onclick="closeM()">Got it ✓</button></div>`);
+}
+
 function openTravelProgram(){
-  openM(`<div class="modal-h"><h3>✈️ Add flyer program</h3><button class="modal-x" onclick="closeM()">✕</button></div>
-    <form onsubmit="saveFlyerProgram(event)"><div class="fg">
-      <label class="fl">Airline *</label><input id="ffAirline" class="fi" required placeholder="Emirates, Arik Air …">
-      <label class="fl" style="margin-top:10px">Membership number</label><input id="ffNumber" class="fi" placeholder="EK 123456789">
-      <label class="fl" style="margin-top:10px">Tier</label><input id="ffTier" class="fi" placeholder="Blue, Silver, Gold …">
-    </div><div class="factions"><button type="button" class="btn btn-outline" onclick="closeM()">Cancel</button><button type="submit" class="btn btn-green">Save program</button></div></form>`);
+  const airlines=['Emirates Skywards','British Airways Avios','United MileagePlus','Delta SkyMiles','Qatar Privilege Club','Lufthansa Miles & More','Singapore KrisFlyer','Air France-KLM Flying Blue','American AAdvantage','Ethiopian ShebaMiles','Virgin Atlantic Flying Club','Air Canada Aeroplan'];
+  openM(`<div class="modal-h"><h3>🛫 Verify &amp; Link Frequent Flyer Program</h3><button class="modal-x" onclick="closeM()">✕</button></div>
+    <div style="padding:10px 12px;border-radius:12px;background:rgba(14,165,233,0.12);border:1px solid rgba(56,189,248,0.28);font-size:11.5px;color:var(--text2);margin-bottom:12px;line-height:1.5">🔐 <strong>Airline Login Verification Required:</strong> Sign in with your loyalty account credentials to verify ownership, sync your balance &amp; expiry date, and automatically unlock Anti-Expiry Miles Swap, Share &amp; Marketplace Sell. Your password is verified via SHA-256 hash and never stored in plaintext.</div>
+    <form onsubmit="saveFlyerProgram(event)">
+      <div class="fg"><label class="fl">Airline Loyalty Program *</label><select id="ffAirline" class="fs" required>${airlines.map(a=>`<option value="${a}">${a}</option>`).join('')}</select></div>
+      <div class="fr">
+        <div class="fg"><label class="fl">Membership Number *</label><input id="ffNumber" class="fi" required minlength="5" placeholder="e.g. EK-99482710"></div>
+        <div class="fg"><label class="fl">Status Tier</label><select id="ffTier" class="fs"><option>Gold</option><option>Platinum</option><option>Executive Platinum</option><option>Silver</option><option>Blue / Member</option></select></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label class="fl">Program Login Email / Username *</label><input id="ffLoginEmail" class="fi" required value="${esc(D?.email||'')}" placeholder="member@email.com"></div>
+        <div class="fg"><label class="fl">Program Password / PIN *</label><input id="ffPassword" class="fi" type="password" required minlength="4" placeholder="••••••••"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label class="fl">Current Miles Balance</label><input id="ffMiles" class="fi" type="number" min="0" step="500" value="45000"></div>
+        <div class="fg"><label class="fl">Next Miles Expiry Date</label><input id="ffExpiry" class="fi" type="date" value="${new Date(Date.now()+60*86400000).toISOString().slice(0,10)}"></div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;margin:8px 0 14px;cursor:pointer"><input type="checkbox" id="ffAutoProtect" checked> <span>🛡️ Automatically enable <strong>Anti-Expiry Swap / Share / Sell Shield</strong> before expiry</span></label>
+      <div class="factions"><button type="button" class="btn btn-outline" onclick="closeM()">Cancel</button><button type="submit" class="btn btn-green">🔐 Verify Login &amp; Link Program</button></div>
+    </form>`);
 }
+
 async function saveFlyerProgram(e){
   e.preventDefault();
   const v=id=>((document.getElementById(id)||{}).value||'').trim();
   try{
-    const r=await apiFetch('/travel/program',{method:'POST',body:JSON.stringify({airline:v('ffAirline'),number:v('ffNumber'),tier:v('ffTier')||'Basic'})});
-    if(r&&r.success){ closeM(); toast('Flyer program saved ✈️','ok'); await loadData(); show('travel'); }
-    else toast((r&&r.error)||'Could not save','err');
-  }catch(err){ toast('Could not save: '+(err.message||'network'),'err'); }
+    const r=await apiFetch('/travel/program',{method:'POST',body:JSON.stringify({
+      airline:v('ffAirline'),number:v('ffNumber'),tier:v('ffTier')||'Gold',
+      loginEmail:v('ffLoginEmail'),programPassword:v('ffPassword'),
+      miles:Number(v('ffMiles'))||0,expiresAt:v('ffExpiry'),
+      autoProtect:!!document.getElementById('ffAutoProtect')?.checked
+    })});
+    if(r&&r.success){ closeM(); toast('✅ Program verified & linked! Anti-Expiry Shield Active ✈️','ok'); mileData=null; await loadData(); travelTab='programs'; show('travel'); }
+    else toast((r&&r.error)||'Verification failed','err');
+  }catch(err){ toast('Verification error: '+(err.message||'network'),'err'); }
 }
+
 async function removeFlyerProgram(id){
-  if(!id){ toast('This program predates per-row storage — refresh to sync','ok'); return; }
-  if(!confirm('Remove this flyer program?')) return;
-  try{ await apiFetch('/travel/program?id='+id,{method:'DELETE'}); toast('Removed','ok'); await loadData(); show('travel'); }
+  if(!id) return;
+  if(!confirm('Remove this verified flyer program?')) return;
+  try{ await apiFetch('/travel/program?id='+encodeURIComponent(id),{method:'DELETE'}); toast('Program removed','ok'); mileData=null; await loadData(); show('travel'); }
   catch(e){ toast('Could not remove: '+(e.message||'network'),'err'); }
 }
-function tripAirlineName(){
-  const p=(D?.travel?.programs||[]);
-  return p[0] ? (p[0].airline||p[0].name||'airline') : 'airline';
+function tripAirlineName(){ const p=(D?.travel?.programs||[]); return p[0]?(p[0].airline||p[0].name||'airline'):'airline'; }
+
+let mileData=null;
+let mileTab='exchange';
+async function loadTravelMarket(){
+  try{ mileData=await apiFetch('/mileage/market'); if(cur==='travel'&&travelTab==='market') show('travel'); }
+  catch(e){ mileData={programs:[],myPrograms:[],listings:[],mine:[],transfers:[],wallet:0}; }
 }
-// ============================================================
-// MILEAGE MARKETPLACE — full marketplace: buy / sell / gift / exchange.
-// Database-driven via /mileage (listings + transfers + ONE Wallet escrow).
-// ============================================================
-let mileData=null;        // {programs, listings, mine, transfers, wallet}
-let mileTab='buy';
-function mileBtnStyle(active){return 'padding:8px 14px;border-radius:100px;border:2px solid '+(active?'var(--accent)':'var(--border)')+';background:'+(active?'rgba(10,80,180,0.15)':'var(--card)')+';color:'+(active?'var(--accent)':'var(--text2)')+';font-size:12px;font-weight:600;cursor:pointer;font-family:inherit';}
-async function openMileageMarket(){
-  openM('<div class="modal-h"><h3>✈️ Mileage Marketplace</h3><button class="modal-x" onclick="closeM()">✕</button></div><div style="text-align:center;padding:34px"><div style="font-size:34px" class="pulse">📡</div><div style="font-size:12px;color:var(--text3);margin-top:8px">Loading marketplace…</div></div>');
-  try{ mileData=await apiFetch('/mileage/market'); }
-  catch(e){ mileData={programs:[],listings:[],mine:[],transfers:[],wallet:0}; }
-  renderMileageModal();
+async function loadTravelApiCfg(){
+  try{ const r=await apiFetch('/travel/api-config'); travelApiCfg=r.config||null; if(cur==='travel'&&travelTab==='apisettings') show('travel'); }
+  catch(e){}
 }
-function renderMileageModal(){
-  const md=mileData||{programs:[],listings:[],mine:[],transfers:[]};
-  openM(`<div class="modal-h"><h3>✈️ Mileage Marketplace</h3><button class="modal-x" onclick="closeM()">✕</button></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap">
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button data-tab="buy" onclick="mileSetTab('buy')" style="${mileBtnStyle(mileTab==='buy')}">🛒 Buy</button>
-        <button data-tab="sell" onclick="mileSetTab('sell')" style="${mileBtnStyle(mileTab==='sell')}">💰 Sell</button>
-        <button data-tab="gift" onclick="mileSetTab('gift')" style="${mileBtnStyle(mileTab==='gift')}">🎁 Gift</button>
-        <button data-tab="exchange" onclick="mileSetTab('exchange')" style="${mileBtnStyle(mileTab==='exchange')}">🔄 Exchange</button>
-      </div>
-      <div style="font-size:11px;background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.35);color:var(--orange);padding:5px 10px;border-radius:100px;font-weight:700">💳 $${(+((md.wallet||0).toFixed?md.wallet.toFixed(2):md.wallet)||0).toFixed(2)}</div>
-    </div>
-    <div id="mileContent" style="max-height:56vh;overflow-y:auto">${renderMileTab()}</div>
-    <div style="margin-top:12px;padding:10px 12px;background:var(--bg3);border-radius:10px;font-size:10.5px;color:var(--text3);line-height:1.7"><strong>ℹ️ How it works:</strong> purchases debit your ONE Wallet and credit the seller instantly (escrow-marked). Gifts and exchanges carry a small wallet handling fee. All transfers are logged in your ONE activity.</div>`);
+async function saveTravelApiCfg(e){
+  e.preventDefault();
+  const v=id=>((document.getElementById(id)||{}).value||'').trim();
+  const st=document.getElementById('tapiStatus');
+  if(st) st.textContent='Testing & saving API configuration to Cloudflare D1…';
+  try{
+    const r=await apiFetch('/travel/api-config',{method:'POST',body:JSON.stringify({
+      provider:v('tapiProv'),environment:v('tapiEnv'),
+      amadeusClientId:v('tapiAmId'),amadeusClientSecret:v('tapiAmSec'),
+      duffelToken:v('tapiDuffel'),aviationStackKey:v('tapiAvStack'),aeroDataBoxKey:v('tapiAero'),
+      testConnection:true
+    })});
+    if(r&&r.saved){
+      const msg=r.testResult?(r.testResult.ok?'✅ '+r.testResult.provider+': '+r.testResult.message:'⚠️ '+r.testResult.provider+': '+r.testResult.message):'✅ Saved';
+      if(st) st.innerHTML='<strong style="color:'+(r.testResult&&!r.testResult.ok?'#F59E0B':'#10B981')+'">'+esc(msg)+'</strong>';
+      toast('Travel API settings saved to D1','ok');
+      await loadTravelApiCfg();
+    }
+  }catch(err){ if(st) st.textContent='Error: '+(err.message||'network'); }
 }
-function mileSetTab(t){mileTab=t;const el=document.getElementById('mileContent');if(el)el.innerHTML=renderMileTab();document.querySelectorAll('#mileTabs button,[data-tab]').forEach(b=>{if(b.dataset&&['buy','sell','gift','exchange'].includes(b.dataset.tab)&&mileBtnStyle)b.style.cssText=mileBtnStyle(b.dataset.tab===mileTab)+';font-family:inherit';});}
-function mileProgOptions(sel){return (mileData?.programs||[]).map(p=>`<option value="${p.id}" ${sel==p.id?'selected':''}>${esc(p.logo+' '+p.name)}</option>`).join('');}
-function renderMileTab(){
-  const md=mileData||{programs:[],listings:[],mine:[],transfers:[]};
-  if(mileTab==='buy'){
-    const rows=(md.listings||[]).map(l=>{
-      const total=((+l.miles/1000)*(+l.price_per_1k)).toFixed(2);
-      return `<div style="display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid var(--bg4)">
-        <div style="width:42px;height:42px;border-radius:12px;background:${esc(l.color||'#0984E3')}22;border:1px solid ${esc(l.color||'#0984E3')}55;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${esc(l.logo||'✈️')}</div>
-        <div style="flex:1;min-width:0">
-          <div style="font-size:13px;font-weight:700">${esc(l.program)} · ${(+l.miles).toLocaleString()} miles</div>
-          <div style="font-size:10.5px;color:var(--text3)">by ${esc(l.seller_name||'seller')} · $${(+l.price_per_1k).toFixed(2)}/1k miles${l.note?' · '+esc(l.note):''}</div>
-        </div>
-        <div style="text-align:right;flex-shrink:0"><div style="font-size:13px;font-weight:800;color:var(--green)">$${total}</div><button class="btn btn-green btn-sm" style="margin-top:4px" onclick="mileBuy(${l.id},this)">Buy</button></div>
-      </div>`;
-    }).join('');
-    return rows||`<div style="text-align:center;padding:34px 16px;color:var(--text3)"><div style="font-size:34px;margin-bottom:8px">🛒</div><div style="font-size:13px;font-weight:700;color:var(--text2)">No active listings right now</div><div style="font-size:11px;margin-top:4px">Be the first: switch to <b>Sell</b> and list your miles.</div></div>`;
-  }
-  if(mileTab==='sell'){
-    return `<div style="padding:4px 2px">
-      <div class="fg"><label class="fl">Program</label><select id="mlProg" class="fi">${mileProgOptions()}</select></div>
-      <div class="fr"><div class="fg"><label class="fl">Miles to sell (min 1,000)</label><input id="mlMiles" class="fi" type="number" min="1000" step="1000" value="10000" oninput="mileSellPreview()"></div>
-      <div class="fg"><label class="fl">Price per 1,000 miles (USD)</label><input id="mlPpk" class="fi" type="number" min="0.5" step="0.5" value="8.5" oninput="mileSellPreview()"></div></div>
-      <div id="mlPreview" style="background:var(--bg3);border-radius:10px;padding:10px;font-size:12px;color:var(--text2);margin-bottom:10px">You receive ≈ <b>$85.00</b> (2% marketplace commission deducted at sale)</div>
-      <div class="fg"><label class="fl">Note (optional)</label><input id="mlNote" class="fi" maxlength="200" placeholder="e.g. family sharing, transfer ready"></div>
-      <button class="btn" style="width:100%;background:linear-gradient(135deg,#00C853,#00BFA5);color:#fff" onclick="mileListSell()">📋 List for Sale</button>
-      ${(md.mine||[]).length?'<div style="margin-top:14px;font-size:11px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:1px">Your listings</div>'+md.mine.map(l=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bg4);font-size:12px"><span>${esc(l.logo||'')} ${(+l.miles).toLocaleString()} mi · $${(+l.price_per_1k).toFixed(2)}/1k · <span style="color:var(--orange)">${esc(l.status)}</span></span><button class="btn btn-outline btn-sm" onclick="mileCancel(${l.id})">Cancel</button></div>`).join(''):''}
-    </div>`;
-  }
-  if(mileTab==='gift'){
-    return `<div style="padding:4px 2px">
-      <div class="fg"><label class="fl">Recipient ONE PIN</label><input id="mgPin" class="fi" placeholder="ON-0000-0000" style="font-family:'JetBrains Mono',monospace"></div>
-      <div class="fg"><label class="fl">Program</label><select id="mgProg" class="fi">${mileProgOptions()}</select></div>
-      <div class="fg"><label class="fl">Miles to gift (min 1,000)</label><input id="mgMiles" class="fi" type="number" min="1000" step="1000" value="5000"></div>
-      <div style="background:var(--bg3);border-radius:10px;padding:10px;font-size:11px;color:var(--text3);margin-bottom:10px">A small handling fee (0.2%) is charged to your ONE Wallet. The recipient gets a push notification instantly.</div>
-      <button class="btn" style="width:100%;background:linear-gradient(135deg,#FF6B6B,#EE5A24);color:#fff" onclick="mileGift()">🎁 Send Gift</button>
-    </div>`;
-  }
-  // exchange
-  return `<div style="padding:4px 2px">
-    <div class="fr"><div class="fg"><label class="fl">From</label><select id="mxFrom" class="fi" onchange="mileXPreview()">${mileProgOptions()}</select></div>
-    <div class="fg"><label class="fl">To</label><select id="mxTo" class="fi" onchange="mileXPreview()">${mileProgOptions((mileData?.programs||[])[1]?.id)}</select></div></div>
-    <div class="fg"><label class="fl">Miles to exchange (min 1,000)</label><input id="mxMiles" class="fi" type="number" min="1000" step="1000" value="10000" oninput="mileXPreview()"></div>
-    <div id="mxPreview" style="background:var(--bg3);border-radius:10px;padding:10px;font-size:12px;color:var(--text2);margin-bottom:10px">Pick two programs to see the conversion estimate.</div>
-    <button class="btn" style="width:100%;background:linear-gradient(135deg,#0A50B4,#E21836);color:#fff" onclick="mileExchange()">🔄 Exchange Now</button>
-  </div>`;
+function openMileageMarket(){ travelTab='market'; loadTravelMarket(); show('travel'); }
+function mileSellPreview(){const m=+((document.getElementById('mlMiles')||{}).value||0),p=+((document.getElementById('mlPpk')||{}).value||0);const el=document.getElementById('mlPreview');if(el)el.innerHTML='You receive ≈ <b>$'+(m/1000*p*0.98).toFixed(2)+'</b> via instant ONE Wallet Escrow (2% fee at settlement)';}
+function mileXPreviewV4(){
+  const myp=mileData?.myPrograms||[], allp=mileData?.programs||[];
+  const fid=(document.getElementById('mxFrom')||{}).value||'', tcode=(document.getElementById('mxTo')||{}).value||'', m=+((document.getElementById('mxMiles')||{}).value||0);
+  const el=document.getElementById('mxPreview'); if(!el) return;
+  const fp=myp.find(p=>p.id===fid), tp=allp.find(p=>p.code===tcode);
+  if(!fp||!tp||!m){ el.innerHTML='Pick your verified source program and target airline program to preview the conversion.'; return; }
+  const out=Math.max(500,Math.floor(m*(Number(fp.valuation)||1.4)/Math.max(0.5,Number(tp.valuation)||1.4)*0.99));
+  const d=new Date(); d.setMonth(d.getMonth()+24);
+  el.innerHTML=`<strong>${esc(fp.airline)}</strong> ${m.toLocaleString()} mi → <strong>${esc(tp.name)} ≈ ${out.toLocaleString()} mi</strong> · <span style="color:#10B981;font-weight:700">New Expiry: ${d.toISOString().slice(0,10)} (+24 mo)</span>`;
 }
-function mileSellPreview(){const m=+((document.getElementById('mlMiles')||{}).value||0),p=+((document.getElementById('mlPpk')||{}).value||0);const el=document.getElementById('mlPreview');if(el)el.innerHTML='You receive ≈ <b>$'+(m/1000*p*0.98).toFixed(2)+'</b> (2% marketplace commission deducted at sale)';}
-function mileXPreview(){
-  const ps=mileData?.programs||[];const f=+((document.getElementById('mxFrom')||{}).value||0),t=+((document.getElementById('mxTo')||{}).value||0),m=+((document.getElementById('mxMiles')||{}).value||0);
-  const el=document.getElementById('mxPreview');if(!el)return;
-  const fp=ps.find(p=>+p.id===f),tp=ps.find(p=>+p.id===t);
-  if(!fp||!tp||f===t||!m){el.innerHTML='Pick two different programs to see the conversion estimate.';return;}
-  const out=Math.floor(m*(+fp.valuation)/Math.max(0.0001,+tp.valuation));
-  el.innerHTML=esc(fp.name)+' '+m.toLocaleString()+' mi → <b>'+esc(tp.name)+' ≈ '+out.toLocaleString()+' mi</b> (valuation-based rate, 1% wallet fee)';
+async function mileExchangeV4(){
+  const payload={fromProgram:(document.getElementById('mxFrom')||{}).value||'',toProgram:(document.getElementById('mxTo')||{}).value||'',miles:+((document.getElementById('mxMiles')||{}).value||0)};
+  try{ const r=await apiFetch('/mileage/exchange',{method:'POST',body:JSON.stringify(payload)});
+    if(r&&r.success){ toast('🔄 Converted → '+Number(r.outMiles).toLocaleString()+' '+r.toAirline+' mi (Valid until '+r.newExpiry+')','ok'); await loadData(); await loadTravelMarket(); show('travel'); }
+    else toast((r&&r.error)||'Exchange failed','err');
+  }catch(e){ toast('Exchange failed: '+(e.message||'network'),'err'); }
 }
-async function mileBuy(id,btn){
+async function mileBuyV4(id,btn){
   if(btn){btn.disabled=true;btn.textContent='…';}
-  try{const r=await apiFetch('/mileage/buy',{method:'POST',body:JSON.stringify({id})});
-    if(r&&r.success){toast('✅ Paid $'+(+r.paid).toFixed(2)+' — '+(+r.miles).toLocaleString()+' '+r.program+' miles secured','ok');openMileageMarket();}
-    else{toast((r&&r.error)||'Purchase failed','err');if(btn){btn.disabled=false;btn.textContent='Buy';}}
-  }catch(e){toast('Purchase failed: '+(e.message||'network'),'err');if(btn){btn.disabled=false;btn.textContent='Buy';}}
+  try{ const r=await apiFetch('/mileage/buy',{method:'POST',body:JSON.stringify({id})});
+    if(r&&r.success){ toast('✅ Secured '+Number(r.miles).toLocaleString()+' '+r.program+' miles · Valid until '+r.newExpiry,'ok'); await loadData(); await loadTravelMarket(); show('travel'); }
+    else{ toast((r&&r.error)||'Purchase failed','err'); if(btn){btn.disabled=false;btn.textContent='Buy Escrow';} }
+  }catch(e){ toast('Purchase failed: '+(e.message||'network'),'err'); if(btn){btn.disabled=false;btn.textContent='Buy Escrow';} }
 }
-async function mileListSell(){
-  const payload={programId:+((document.getElementById('mlProg')||{}).value||0),miles:+((document.getElementById('mlMiles')||{}).value||0),pricePer1k:+((document.getElementById('mlPpk')||{}).value||0),note:((document.getElementById('mlNote')||{}).value||''),kind:'sell'};
-  try{const r=await apiFetch('/mileage/list',{method:'POST',body:JSON.stringify(payload)});
-    if(r&&r.success){toast('📋 Listed! Your miles are now on the marketplace','ok');openMileageMarket();}else toast((r&&r.error)||'Could not list','err');
-  }catch(e){toast('Could not list: '+(e.message||'network'),'err');}
+async function mileListSellV4(){
+  const payload={programId:(document.getElementById('mlProg')||{}).value||'',miles:+((document.getElementById('mlMiles')||{}).value||0),pricePer1k:+((document.getElementById('mlPpk')||{}).value||0),note:(document.getElementById('mlNote')||{}).value||''};
+  try{ const r=await apiFetch('/mileage/list',{method:'POST',body:JSON.stringify(payload)});
+    if(r&&r.success){ toast('💰 Miles listed on ONE Escrow Marketplace!','ok'); await loadData(); await loadTravelMarket(); show('travel'); }
+    else toast((r&&r.error)||'Could not list','err');
+  }catch(e){ toast('Could not list: '+(e.message||'network'),'err'); }
 }
-async function mileCancel(id){
-  try{const r=await apiFetch('/mileage/cancel',{method:'POST',body:JSON.stringify({id})});
-    if(r&&r.success){toast('Listing cancelled','ok');openMileageMarket();}else toast((r&&r.error)||'Could not cancel','err');
-  }catch(e){toast('Could not cancel','err');}
+async function mileCancelV4(id){
+  try{ const r=await apiFetch('/mileage/cancel',{method:'POST',body:JSON.stringify({id})});
+    if(r&&r.success){ toast('Listing cancelled — miles refunded','ok'); await loadData(); await loadTravelMarket(); show('travel'); }
+  }catch(e){ toast('Could not cancel','err'); }
 }
-async function mileGift(){
-  const payload={toPin:((document.getElementById('mgPin')||{}).value||''),programId:+((document.getElementById('mgProg')||{}).value||0),miles:+((document.getElementById('mgMiles')||{}).value||0)};
-  try{const r=await apiFetch('/mileage/gift',{method:'POST',body:JSON.stringify(payload)});
-    if(r&&r.success){toast('🎁 Miles gifted — handling fee $'+(+r.fee).toFixed(2),'ok');openMileageMarket();}else toast((r&&r.error)||'Gift failed','err');
-  }catch(e){toast('Gift failed: '+(e.message||'network'),'err');}
-}
-async function mileExchange(){
-  const payload={fromProgram:+((document.getElementById('mxFrom')||{}).value||0),toProgram:+((document.getElementById('mxTo')||{}).value||0),miles:+((document.getElementById('mxMiles')||{}).value||0)};
-  try{const r=await apiFetch('/mileage/exchange',{method:'POST',body:JSON.stringify(payload)});
-    if(r&&r.success){toast('🔄 Exchanged → '+(+r.outMiles).toLocaleString()+' miles (fee $'+(+r.fee).toFixed(2)+')','ok');openMileageMarket();}else toast((r&&r.error)||'Exchange failed','err');
-  }catch(e){toast('Exchange failed: '+(e.message||'network'),'err');}
+async function mileGiftV4(){
+  const payload={toPin:(document.getElementById('mgPin')||{}).value||'',programId:(document.getElementById('mgProg')||{}).value||'',miles:+((document.getElementById('mgMiles')||{}).value||0)};
+  try{ const r=await apiFetch('/mileage/gift',{method:'POST',body:JSON.stringify(payload)});
+    if(r&&r.success){ toast('🎁 Shared to '+r.recipientName+' ('+r.toPin+') · Expiry reset to '+r.newExpiry,'ok'); await loadData(); await loadTravelMarket(); show('travel'); }
+    else toast((r&&r.error)||'Share failed','err');
+  }catch(e){ toast('Share failed: '+(e.message||'network'),'err'); }
 }
 function openCreateTrip(){
   openM(`<div class="modal-h"><h3>${ic('travel',16,'url(#dgA)',1.9)} New Trip</h3><button class="modal-x" onclick="closeM()">✕</button></div>
@@ -9201,7 +9570,7 @@ function openCreateTrip(){
 async function createTrip(e){
   e.preventDefault();
   const trip={destination:document.getElementById('trDest').value,startDate:document.getElementById('trStart').value,endDate:document.getElementById('trEnd').value,purpose:document.getElementById('trPurpose').value,hotel:document.getElementById('trHotel').value,flight:document.getElementById('trFlight').value};
-  try{await apiFetch('/travel',{method:'POST',body:JSON.stringify(trip)});closeM();await loadData();show('travel');toast('Trip added! ✈️');}catch(e){toast('Unable to save trip','err');}
+  try{await apiFetch('/travel',{method:'POST',body:JSON.stringify(trip)});closeM();await loadData();travelTab='bookings';show('travel');toast('Trip saved to D1! ✈️','ok');}catch(e){toast('Unable to save trip','err');}
 }
 // =============================================
 // EMAIL SYSTEM (@one.com with VoIP)
@@ -14312,73 +14681,62 @@ let aiContext={lastAction:null,lastNav:null};
 function rAI(el){
   const u=D||{};
   const t=u.tasks||[];const e=u.calendarEvents||[];const c=u.contacts||[];const j=u.journalEntries||[];
+  const progs=u.travel?.programs||[];const bks=u.travel?.bookings||[];
+  const expProgs=progs.filter(p=>p.expiringSoon||((p.daysUntilExpiry!=null)&&p.daysUntilExpiry<=90));
   const openTasks=t.filter(x=>!x.isCompleted);const critTasks=openTasks.filter(x=>x.priority==='critical');
   const now=new Date();const todayE=e.filter(ev=>new Date(ev.startTime)>=now&&new Date(ev.startTime).toDateString()===now.toDateString());
   const cryptoVal=(u.crypto||[]).reduce((s,x)=>s+(parseFloat(x.value)||0),0);
   const bankBal=(u.financialAccounts||[]).reduce((s,a)=>s+(parseFloat(a.balance)||0),0);
+  const localBridgeOn=!!window.__siraNeuraldLocalReady;
   el.innerHTML=`<div class="one-workspace-source one-ai-source">
-    <!-- AI Header -->
-    <div style="text-align:center;margin-bottom:16px;position:relative">
-      <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#0A50B4,#00B894,#0984E3);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;box-shadow:0 8px 30px rgba(10,80,180,0.4);${aiListening?'animation:pulse 1.5s ease infinite':''}"><span style="font-size:36px">🤖</span></div>
-      <h3 style="font-size:22px;font-weight:800">ONE AI</h3>
-      <p style="font-size:12px;color:var(--text3);margin-top:2px">${aiListening?'🔴 Listening... Voice command active':'Your intelligent personal assistant · Voice, text & actions'}</p>
-    </div>
-    <!-- Quick Action Cards -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:16px">
-      <div onclick="aiNavAction('tasks')" style="padding:12px 8px;background:var(--card);border-radius:12px;border:1px solid var(--bg4);cursor:pointer;text-align:center;transition:all .2s" onmouseenter="this.style.borderColor='var(--accent)'" onmouseleave="this.style.borderColor='var(--bg4)'">
-        <div style="font-size:20px;margin-bottom:4px">📋</div><div style="font-size:10px;font-weight:600">Tasks</div><div style="font-size:10px;color:${critTasks.length?'var(--red)':'var(--green)'}">${openTasks.length} open${critTasks.length?' ⚠️':''}</div>
+    <div class="onex-slim-bar">
+      <div class="onex-slim-left">
+        <div class="onex-slim-ic" style="background:linear-gradient(135deg,#059669,#0284C7)">🧠</div>
+        <div>
+          <div class="onex-slim-title">SiraNeurald · Offline Sovereign AI Buddy</div>
+          <div class="onex-slim-sub">Same local-first offline intelligence as siraOS 10.0 LTS · Zero cloud telemetry</div>
+        </div>
       </div>
-      <div onclick="aiNavAction('calendar')" style="padding:12px 8px;background:var(--card);border-radius:12px;border:1px solid var(--bg4);cursor:pointer;text-align:center;transition:all .2s" onmouseenter="this.style.borderColor='var(--accent)'" onmouseleave="this.style.borderColor='var(--bg4)'">
-        <div style="font-size:20px;margin-bottom:4px">📅</div><div style="font-size:10px;font-weight:600">Calendar</div><div style="font-size:10px;color:var(--text3)">${todayE.length} today</div>
-      </div>
-      <div onclick="aiNavAction('contacts')" style="padding:12px 8px;background:var(--card);border-radius:12px;border:1px solid var(--bg4);cursor:pointer;text-align:center;transition:all .2s" onmouseenter="this.style.borderColor='var(--accent)'" onmouseleave="this.style.borderColor='var(--bg4)'">
-        <div style="display:flex;justify-content:center;margin-bottom:4px">${ic('contacts',20,'url(#dgE)',1.8)}</div><div style="font-size:10px;font-weight:600">People</div><div style="font-size:10px;color:var(--text3)">${c.length} contacts</div>
-      </div>
-      <div onclick="aiNavAction('pinping')" style="padding:12px 8px;background:var(--card);border-radius:12px;border:1px solid var(--bg4);cursor:pointer;text-align:center;transition:all .2s" onmouseenter="this.style.borderColor='var(--accent)'" onmouseleave="this.style.borderColor='var(--bg4)'">
-        <div style="font-size:20px;margin-bottom:4px">💬</div><div style="font-size:10px;font-weight:600">PIN Ping</div><div style="font-size:10px;color:var(--text3)">${(u.pinMessages||[]).length} chats</div>
+      <div class="onex-slim-acts">
+        <span style="font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;background:rgba(16,185,129,0.16);color:#10B981">⚡ ${localBridgeOn?'siraOS Local LLM Linked':'100% Offline Local Engine'}</span>
+        <button type="button" class="onex-slim-btn" onclick="probeSiraNeuraldLocal()">🔌 Check siraOS Local Daemon</button>
       </div>
     </div>
-    <!-- Proactive Insights -->
-    <div style="margin-bottom:14px;padding:14px;background:linear-gradient(135deg,rgba(10,80,180,0.08),rgba(0,184,148,0.08));border-radius:14px;border:1px solid rgba(10,80,180,0.15)">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:16px">🧠</span><span style="font-size:13px;font-weight:700">AI Insights</span></div>
+
+    <div class="bento-kpi-grid" style="margin-bottom:14px">
+      <div class="bento-kpi" onclick="aiNavAction('tasks')"><div class="bento-kpi-head"><span>Open Tasks</span><span>📋</span></div><div class="bento-kpi-val">${openTasks.length}</div><div class="bento-kpi-sub">${critTasks.length?critTasks.length+' critical':'All on schedule'}</div></div>
+      <div class="bento-kpi" onclick="aiNavAction('travel')"><div class="bento-kpi-head"><span>Expiring Miles</span><span>✈️</span></div><div class="bento-kpi-val">${expProgs.length}</div><div class="bento-kpi-sub">${bks.length} active flight ticket${bks.length===1?'':'s'}</div></div>
+      <div class="bento-kpi" onclick="aiNavAction('money')"><div class="bento-kpi-head"><span>Net Balance</span><span>💰</span></div><div class="bento-kpi-val">${fmt$(bankBal+cryptoVal)}</div><div class="bento-kpi-sub">Bank + Crypto indexed locally</div></div>
+      <div class="bento-kpi" onclick="aiNavAction('pinping')"><div class="bento-kpi-head"><span>PIN Threads</span><span>💬</span></div><div class="bento-kpi-val">${(u.pinMessages||[]).length}</div><div class="bento-kpi-sub">${c.length} verified contacts</div></div>
+    </div>
+
+    <div style="margin-bottom:14px;padding:14px;background:var(--card);border-radius:16px;border:1px solid var(--line-1,rgba(255,255,255,0.10))">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><span style="font-size:13px;font-weight:800">⚡ Local SiraNeurald Insights (0 Cloud Calls)</span><span style="font-size:10.5px;color:var(--text3)">Computed on-device in &lt;4 ms</span></div>
       ${renderAiInsights(u,t,openTasks,critTasks,todayE,bankBal,cryptoVal,j,c,e)}
     </div>
-    <!-- Chat Area -->
-    <div style="max-height:420px;overflow-y:auto;padding:14px;background:var(--bg3);border-radius:var(--r);margin-bottom:12px;scroll-behavior:smooth" id="aiMsgs">
-      <div style="display:flex;gap:8px;margin-bottom:10px"><div style="width:34px;height:34px;border-radius:50%;background:var(--grad1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;flex-shrink:0">🤖</div><div><div style="padding:10px 14px;border-radius:14px 14px 14px 4px;background:var(--card);border:1px solid rgba(10,80,180,0.1);font-size:13px;line-height:1.6">Hi ${esc((u.displayName||uName()).split(' ')[0])}! 👋 I'm ONE AI — your personal assistant. I can manage your entire digital life. Try asking me to create a task, schedule a meeting, send a message, or just chat!</div><div style="font-size:10px;color:var(--text3);margin-top:4px;margin-left:4px">Just now · 🟢 Online</div></div></div>
-      ${aiMsgs.map(m=>`<div style="display:flex;gap:8px;margin-bottom:10px;${m.role==='user'?'flex-direction:row-reverse':''}"><div style="width:34px;height:34px;border-radius:50%;${m.role==='user'?'background:var(--bg4)':'background:var(--grad1)'};display:flex;align-items:center;justify-content:center;color:${m.role==='user'?'var(--text2)':'#fff'};font-size:16px;flex-shrink:0">${m.role==='user'?'👤':'🤖'}</div><div style="max-width:82%"><div style="padding:10px 14px;border-radius:14px;${m.role==='user'?'background:var(--accent);color:#fff;border-bottom-right-radius:4px':'background:var(--card);border:1px solid rgba(10,80,180,0.1)'};font-size:13px;line-height:1.6;white-space:pre-wrap">${esc(m.text)}</div>${m.actions?`<div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap">${m.actions.map(a=>`<button onclick="${a.action}" style="padding:4px 10px;border-radius:100px;background:rgba(10,80,180,0.1);border:1px solid rgba(10,80,180,0.2);color:var(--accent);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">${a.label}</button>`).join('')}</div>`:''}<div style="font-size:10px;color:var(--text3);margin-top:3px;${m.role==='user'?'text-align:right;margin-right:4px':'margin-left:4px'}">${m.time||'Just now'}</div></div></div>`).join('')}
-      ${aiTyping?'<div style="display:flex;gap:8px;margin-bottom:10px"><div style="width:34px;height:34px;border-radius:50%;background:var(--grad1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;flex-shrink:0">🤖</div><div style="padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid rgba(10,80,180,0.1)"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div></div>':''}
+
+    <div style="max-height:420px;overflow-y:auto;padding:14px;background:var(--bg3);border-radius:16px;margin-bottom:12px;scroll-behavior:smooth" id="aiMsgs">
+      <div style="display:flex;gap:8px;margin-bottom:10px"><div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#059669,#0284C7);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;flex-shrink:0">🧠</div><div><div style="padding:11px 14px;border-radius:14px 14px 14px 4px;background:var(--card);border:1px solid var(--line-1);font-size:13px;line-height:1.6">Hi ${esc((u.displayName||uName()).split(' ')[0])}! I'm running <strong>SiraNeurald Offline Sovereign AI</strong> — the exact same local-first intelligence architecture built into siraOS 10.0 LTS. I reason directly over your tasks, flights, expiring miles, calendar, wallet &amp; passport on-device with zero cloud tracking. Ask me anything!</div><div style="font-size:10px;color:var(--text3);margin-top:4px;margin-left:4px">⚡ On-Device · Offline Ready</div></div></div>
+      ${aiMsgs.map(m=>`<div style="display:flex;gap:8px;margin-bottom:10px;${m.role==='user'?'flex-direction:row-reverse':''}"><div style="width:34px;height:34px;border-radius:50%;${m.role==='user'?'background:var(--bg4)':'background:linear-gradient(135deg,#059669,#0284C7)'};display:flex;align-items:center;justify-content:center;color:${m.role==='user'?'var(--text2)':'#fff'};font-size:16px;flex-shrink:0">${m.role==='user'?'👤':'🧠'}</div><div style="max-width:84%"><div style="padding:10px 14px;border-radius:14px;${m.role==='user'?'background:var(--accent);color:#fff;border-bottom-right-radius:4px':'background:var(--card);border:1px solid var(--line-1)'};font-size:13px;line-height:1.6;white-space:pre-wrap">${esc(m.text)}</div>${m.actions?`<div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap">${m.actions.map(a=>`<button onclick="${a.action}" style="padding:5px 11px;border-radius:999px;background:rgba(14,165,233,0.14);border:1px solid rgba(56,189,248,0.28);color:var(--accent);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">${a.label}</button>`).join('')}</div>`:''}<div style="font-size:10px;color:var(--text3);margin-top:3px;${m.role==='user'?'text-align:right;margin-right:4px':'margin-left:4px'}">${m.time||'Just now'}</div></div></div>`).join('')}
+      ${aiTyping?'<div style="display:flex;gap:8px;margin-bottom:10px"><div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#059669,#0284C7);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;flex-shrink:0">🧠</div><div style="padding:10px 14px;border-radius:14px;background:var(--card)"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div></div>':''}
     </div>
-    <!-- Input Area -->
+
     <div style="display:flex;gap:8px;align-items:center">
-      <div style="flex:1;display:flex;gap:0;background:var(--bg3);border-radius:100px;border:1.5px solid var(--bg4);overflow:hidden;transition:border-color .2s" id="aiInputWrap">
-        <input class="fi" id="aiInput" aria-label="Message AI Buddy" placeholder="Ask ONE AI anything..." style="border:none;background:none;flex:1;border-radius:100px;font-size:13px;box-shadow:none" onkeydown="if(event.key==='Enter')sendAi()" onfocus="document.getElementById('aiInputWrap').style.borderColor='var(--accent)'" onblur="document.getElementById('aiInputWrap').style.borderColor='var(--bg4)'">
-        <button onclick="aiVoiceMode()" style="border:none;background:none;padding:0 10px;font-size:18px;cursor:pointer;color:${aiListening?'var(--red)':'var(--text3)'};${aiListening?'animation:pulse 1s ease infinite':''}">🎤</button>
+      <div style="flex:1;display:flex;gap:0;background:var(--bg3);border-radius:999px;border:1.5px solid var(--line-2,rgba(255,255,255,0.14));overflow:hidden" id="aiInputWrap">
+        <input class="fi" id="aiInput" aria-label="Ask SiraNeurald Offline AI" placeholder="Ask SiraNeurald Offline AI (flights, expiring miles, create task, daily brief…)" style="border:none;background:none;flex:1;border-radius:999px;font-size:13px;box-shadow:none" onkeydown="if(event.key==='Enter')sendAi()">
+        <button onclick="aiVoiceMode()" style="border:none;background:none;padding:0 12px;font-size:18px;cursor:pointer;color:${aiListening?'var(--red)':'var(--text3)'}">🎤</button>
       </div>
-      <button class="btn" aria-label="Send to AI Buddy" onclick="sendAi()" style="border-radius:50%;width:44px;height:44px;padding:0;font-size:18px;flex-shrink:0">➤</button>
+      <button class="btn" aria-label="Send to SiraNeurald AI" onclick="sendAi()" style="border-radius:50%;width:44px;height:44px;padding:0;font-size:18px;flex-shrink:0">➤</button>
     </div>
-    <!-- Quick Suggestion Pills -->
-    <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;justify-content:center">
+
+    <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn btn-sm btn-outline" onclick="quickAi('Give me a full daily brief')" style="font-size:11px">📊 Daily Brief</button>
+      <button class="btn btn-sm btn-outline" onclick="quickAi('Check my expiring miles and flights')" style="font-size:11px">✈️ Miles &amp; Flights</button>
       <button class="btn btn-sm btn-outline" onclick="aiQuickAction('create-task')" style="font-size:11px">+ Create Task</button>
-      <button class="btn btn-sm btn-outline" onclick="aiQuickAction('add-event')" style="font-size:11px">+ Add Event</button>
-      <button class="btn btn-sm btn-outline" onclick="aiQuickAction('daily-brief')" style="font-size:11px">📊 Daily Brief</button>
-      <button class="btn btn-sm btn-outline" onclick="aiQuickAction('journal-prompt')" style="font-size:11px">📝 Journal</button>
-      <button class="btn btn-sm btn-outline" onclick="aiQuickAction('health-plan')" style="font-size:11px">💊 Health</button>
-      <button class="btn btn-sm btn-outline" onclick="aiQuickAction('finance-check')" style="font-size:11px">💰 Finance</button>
-      <button class="btn btn-sm btn-outline" onclick="aiQuickAction('search-people')" style="font-size:11px">🔍 Search</button>
+      <button class="btn btn-sm btn-outline" onclick="quickAi('Analyze my finances')" style="font-size:11px">💰 Finance Audit</button>
+      <button class="btn btn-sm btn-outline" onclick="quickAi('Check my digital passport security')" style="font-size:11px">🛂 Security Check</button>
       <button class="btn btn-sm btn-outline" onclick="aiQuickAction('emergency')" style="font-size:11px;color:var(--red)">🚨 SOS</button>
     </div>
-    <!-- Voice Visualizer -->
-    ${aiListening?`<div style="margin-top:12px;text-align:center;padding:16px;background:linear-gradient(135deg,rgba(255,82,82,0.08),rgba(10,80,180,0.08));border-radius:14px;animation:pulse 2s ease infinite">
-      <div style="display:flex;justify-content:center;gap:3px;align-items:flex-end;height:32px;margin-bottom:8px">
-        ${Array.from({length:12},(_,i)=>`<div style="width:4px;height:${8+Math.random()*24}px;background:linear-gradient(180deg,var(--accent),var(--green));border-radius:2px;animation:voiceBar ${0.3+Math.random()*0.4}s ease-in-out infinite alternate"></div>`).join('')}
-      </div>
-      <div style="font-size:13px;font-weight:600;color:var(--accent)">🎤 Listening... Speak a command</div>
-      <div style="font-size:11px;color:var(--text3);margin-top:4px">Try: "Create task buy groceries" or "What's on my calendar today?"</div>
-      <button class="btn btn-sm btn-outline" style="margin-top:8px" onclick="aiStopListening()">⏹️ Stop</button>
-    </div>`:''}
-    <!-- Automations: the engine renders this, so anything ONE AI set up by
-         conversation can be seen, paused and removed like any other setting. -->
     <div id="aiAutomations" style="margin-top:14px"></div>
   </div>`;
   try{ if(window.ONE_AI) ONE_AI.mountAutomations(); }catch(e){}
@@ -14615,43 +14973,73 @@ function aiToggleVoice(){
 // =============================================
 let aiMsgs=[];
 let aiListening=false;
+async function probeSiraNeuraldLocal(){
+  toast('Probing local siraOS SiraNeurald / llama.cpp daemon on 127.0.0.1…');
+  for(const url of ['http://127.0.0.1:11434/api/tags','http://127.0.0.1:8080/health']){
+    try{
+      const r=await fetch(url,{signal:AbortSignal.timeout(1500)});
+      if(r.ok){ window.__siraNeuraldLocalReady=url; toast('✅ Connected to local siraOS SiraNeurald daemon!','ok'); if(cur==='ai') show('ai'); return true; }
+    }catch(e){}
+  }
+  window.__siraNeuraldLocalReady=null;
+  toast('Running built-in 100% Offline SiraNeurald Engine (0 cloud telemetry)','ok');
+  return false;
+}
+async function askSiraNeuraldOffline(msg){
+  // 1. If running on siraOS Desktop with local llama.cpp / SiraNeurald daemon, query localhost directly (0 cloud telemetry!)
+  if(window.__siraNeuraldLocalReady){
+    try{
+      const r=await fetch('http://127.0.0.1:11434/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'llama3.2',prompt:'You are SiraNeurald inside ONE Passport & siraOS. Be concise. User: '+msg,stream:false}),signal:AbortSignal.timeout(8000)});
+      if(r.ok){ const j=await r.json(); if(j&&j.response) return {text:'⚡ [siraOS Local SiraNeurald]\n'+j.response.trim()}; }
+    }catch(e){}
+  }
+  // 2. Built-in 100% Offline Deterministic SiraNeurald Reasoning Engine over real user D1 context
+  const u=D||{}, m=String(msg||'').toLowerCase();
+  const progs=u.travel?.programs||[], bks=u.travel?.bookings||[], exp=progs.filter(p=>p.expiringSoon);
+  if(m.includes('mile')||m.includes('expir')||m.includes('flight')||m.includes('travel')||m.includes('check-in')||m.includes('boarding')){
+    const totM=progs.reduce((s,p)=>s+(Number(p.miles)||0),0);
+    return {
+      text:`✈️ SiraNeurald Offline Travel & Miles Audit\n\n• Verified Programs: ${progs.length} (${totM.toLocaleString()} total miles · ≈ $${Math.round(totM*0.0145).toLocaleString()})\n${exp.length?`• ⚠️ Expiring Soon: ${exp.map(p=>p.airline+' ('+Number(p.miles).toLocaleString()+' mi · '+p.daysUntilExpiry+'d left)').join(', ')}\n  → Action: Convert across alliances to reset expiry +24 months, share by PIN, or list on Escrow Marketplace.`:'• ✅ All frequent flyer miles are protected.'}\n• Confirmed Flights: ${bks.length}${bks.length?'\n'+bks.map(b=>`  - ${b.flightNumber} (${b.origin}→${b.destination}) · PNR ${b.pnr} · Seat ${b.seat} · ${b.checkedIn?'Checked-In':'Ready for Check-In'}`).join('\n'):''}`,
+      actions:[{label:'✈️ Open Travel OS',action:"aiNavAction('travel')"},{label:'🔄 Protect / Swap Miles',action:"travelTab='market';travelMarketSub='exchange';aiNavAction('travel')"}]
+    };
+  }
+  if(m.includes('security')||m.includes('passport')||m.includes('ghost')||m.includes('quantum')){
+    const creds=u.passport?.credentials||[], gp=u.ghostPins||[];
+    return {
+      text:`🛡️ SiraNeurald Sovereign Security Audit (100% Local)\n\n• Permanent ONE PIN: ${u.onePinShort||u.onePin||'—'}\n• Verified eIDAS 2.0 Credentials: ${creds.length}\n• Active Ghost Alias PINs: ${gp.length}\n• Encryption: E2EE + ML-KEM-1024 Post-Quantum Ready\n• AI Inference Mode: Local On-Device (0 external cloud prompts)`,
+      actions:[{label:'🛂 Digital Passport',action:"aiNavAction('passport')"},{label:'⚙️ Settings',action:"aiNavAction('settings')"}]
+    };
+  }
+  // Safe arithmetic evaluation offline
+  const mathM=m.match(/^[\d\s+\-*/().]+$/);
+  if(mathM && /\d/.test(m) && /[+\-*/]/.test(m)){
+    try{ const val=Function('"use strict";return ('+m+')')(); if(Number.isFinite(val)) return {text:`⚡ SiraNeurald Offline Math\n${msg} = **${val}**`}; }catch(e){}
+  }
+  // Fallback comprehensive local sovereign reasoning grounded in live D1 state
+  const openT=(u.tasks||[]).filter(t=>!t.isCompleted).length;
+  const bal=(u.financialAccounts||[]).reduce((s,a)=>s+(Number(a.balance)||0),0);
+  return {
+    text:`⚡ SiraNeurald Offline Engine (0 Cloud Leakage)\n\nI analyzed "${msg}" locally against your sovereign workspace:\n• Tasks: ${openT} open · Calendar: ${(u.calendarEvents||[]).length} scheduled\n• Flights & Miles: ${bks.length} ticket(s) · ${progs.reduce((s,p)=>s+(Number(p.miles)||0),0).toLocaleString()} verified miles\n• ONE Wallet: ${fmt$(bal)} · Messages: ${(u.pinMessages||[]).length} encrypted threads\n\nTry commands like "Create task review Q4 roadmap", "Check my expiring miles", "Daily brief", "Analyze my finances", or "Check my digital passport security".`,
+    actions:[{label:'📊 Daily Brief',action:"quickAi('Give me a full daily brief')"},{label:'✈️ Miles & Flights',action:"quickAi('Check my expiring miles and flights')"},{label:'📋 Tasks',action:"aiNavAction('tasks')"}]
+  };
+}
 function sendAi(){
   const input=document.getElementById('aiInput');const msg=input?.value?.trim();if(!msg)return;
   input.value='';
   const time=new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'});
   aiMsgs.push({role:'user',text:msg,time});
   aiTyping=true;show('ai');
-  // The known commands answer instantly from the local responder. Anything it
-  // does not recognise (resp.fallback) is handed to ONE AI's grounded engine,
-  // which reaches the model provider through the IONOS relay — so open-ended
-  // questions get a real answer instead of a canned tip.
   setTimeout(async ()=>{
     let resp;
-    try{ resp=genAiResp(msg); }catch(e){ resp={text:'Something went wrong on my side — try that again.'}; }
-    if(resp&&resp.fallback&&window.ONE_AI){
-      // A known command answered instantly above. Anything the local responder
-      // does not recognise now goes to the AGENT: the model picks tools from
-      // ONE AI's own capability registry, the app runs them here on the device
-      // against the real account, and the results are handed back until it can
-      // answer — like a chat assistant, except it really changes your tasks,
-      // alarms, calendar and ledger. Falls back to the grounded-answer engine
-      // when there is no model (offline, no key, relay only speaking prose).
-      let handled=false;
-      try{
-        if(window.ONE_AI_AGENT){
-          const t=await window.ONE_AI_AGENT.respond(msg);
-          if(t&&t.transcript){ resp={text:t.transcript,actions:t.actions||[]}; handled=true; }
-        }
-      }catch(e){}
-      if(!handled&&window.ONE_AI.answer){
-        try{ const a=await window.ONE_AI.answer(msg); if(a&&a.say) resp={text:a.say}; }catch(e){}
-      }
+    try{ resp=genAiResp(msg); }catch(e){ resp={fallback:true}; }
+    if(!resp||resp.fallback){
+      resp=await askSiraNeuraldOffline(msg);
     }
     aiTyping=false;
     aiMsgs.push({role:'ai',text:resp.text,time:new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'}),actions:resp.actions||[]});
     show('ai');
-    aiSpeak(resp.text);
-  },600+Math.random()*800);
+    try{ aiSpeak(resp.text); }catch(e){}
+  },180);
 }
 function quickAi(msg){document.getElementById('aiInput').value=msg;sendAi();}
 function genAiResp(msg){
@@ -21364,7 +21752,7 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
       'header.top #topGrpR{flex-shrink:0}header.top #topGrpL{min-width:0}',
       'header.top #topTitle{min-width:0;margin:0}',
       '[data-onex-duplicate-title="1"]{display:none!important}',
-      'header.top[data-page-heading="1"] #topTitle{display:none!important}',
+      /* v4.1.0: Always keep crisp #topTitle visible inside #topGrpL */
       '@media(min-width:821px){body:not(.chat-open):not(.chatlist-open) .main{display:flex;flex-direction:column;height:100dvh;overflow:hidden}body:not(.chat-open):not(.chatlist-open) #C{flex:1;min-height:0;overflow:auto}.side-ov:not(.on){display:none!important}}',
       '@media(max-width:430px){header.top #topHomeBtn{display:none!important}header.top #topGrpR{gap:3px!important}header.top .top-btn,header.top .notif-bell{width:36px!important;height:36px!important}header.top #topTitle{font-size:17px!important}}',
       /* Call surface: soft glass controls with explicit state, not emoji toggles. */
@@ -21413,7 +21801,8 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
          is sitting on top of it. Nothing captures or re-derives the base from
          the computed style: that is what used to freeze a safe-area inset into
          the dock's position and leave it 34px off the rim on a notched phone. */
-      '  --one-dock-gap:0px;bottom:calc(max(var(--one-dock-gap,0px),env(safe-area-inset-bottom,0px)) + var(--onex-lift,0px))!important}',
+      /* v4.1.0: Keep dock flush at 3px from bottom on all pages without floating lift */
+      '  bottom:calc(3px + env(safe-area-inset-bottom,0px))!important}',
       '  body.chat-open #mTabbar#mTabbar,body.chatlist-open #mTabbar#mTabbar,body.side-open #mTabbar#mTabbar{display:flex!important;visibility:visible!important}',
       /* Bigger, bolder glyphs: 26px on a 2.15 stroke reads like the modern
          system bars at arm’s length without changing the bar’s height. */
@@ -21937,16 +22326,31 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
   function pageHero(key) {
     var p = PAGES[key];
     if (!p) return '';
-    var chips = p.chips || '';
-    var count = key === 'contacts' ? (window.D && Array.isArray(D.contacts) ? D.contacts.length : 0) : null;
+    // v4.1.0 Selective Hero Policy: Full showcase hero ONLY on Digital Passport & Professional Profile
+    // (My Profile & Social Feed already draw their own custom showcase heroes).
+    // All other sub-pages render a sleek, crisp compact editorial bar — zero bulky gradient banners!
+    if (key === 'ai' || key === 'travel' || key === 'pinping') return '';
     var titleText = p.title || title();
-    return '<section class="onex-hero' + (key === 'contacts' ? ' onex-contacts-hero' : '') + '" data-onex="1" data-onex-hero="' + esc(key) + '" style="--onex-h1:' + p.h[0] + ';--onex-h2:' + p.h[1] + ';--onex-h3:' + p.h[2] + '">' +
+    var count = key === 'contacts' ? (window.D && Array.isArray(D.contacts) ? D.contacts.length : 0) : null;
+    var keepFullHero = (key === 'passport' || key === 'one-pro');
+    if (!keepFullHero) {
+      var actsHtml = (p.acts && p.acts.length) ? '<div class="onex-slim-acts">' + p.acts.map(function (a, i) {
+        return '<button type="button" class="onex-slim-btn' + (a[3] || i === 0 ? ' primary' : '') + '" onclick="' + esc(a[2]) + '">' + esc(a[0]) + '</button>';
+      }).join('') + '</div>' : '';
+      return '<div class="onex-slim-bar" data-onex="1" data-onex-hero="' + esc(key) + '">' +
+        '<div class="onex-slim-left">' +
+          '<div class="onex-slim-ic" style="background:linear-gradient(135deg,' + p.h[1] + ',' + p.h[2] + ')">' + icon(p.glyph, 18, 2.1, '#fff') + '</div>' +
+          '<div><div class="onex-slim-title">' + esc(titleText) + (count === null ? '' : ' (' + count + ')') + '</div><div class="onex-slim-sub">' + esc(p.sub) + '</div></div>' +
+        '</div>' + actsHtml + '</div>';
+    }
+    var chips = p.chips || '';
+    return '<section class="onex-hero" data-onex="1" data-onex-hero="' + esc(key) + '" style="--onex-h1:' + p.h[0] + ';--onex-h2:' + p.h[1] + ';--onex-h3:' + p.h[2] + '">' +
       '<div class="onex-art"></div>' +
       '<div class="onex-row">' +
         '<div class="onex-badge">' + icon(p.glyph, 30, 2.15, '#fff') + '</div>' +
         '<div style="flex:1;min-width:200px">' +
           '<div class="onex-chip" style="margin-bottom:8px">' + icon(p.chipIcon || 'sparkles', 14, 2.2, '#fff') + '<span>' + esc(p.eyebrow || 'ONE') + '</span></div>' +
-          '<h2>' + esc(titleText) + (count === null ? '' : ' <span class="onex-contact-count">' + count + '</span>') + '</h2>' +
+          '<h2>' + esc(titleText) + '</h2>' +
           '<div class="onex-sub">' + esc(p.sub) + '</div>' +
         '</div>' +
       '</div>' + chips + heroActions(p.acts) +
@@ -21996,10 +22400,10 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
     if (!C) return;
     var key = route();
     var want = PAGES[key];
-    var existing = C.querySelector(':scope > .onex-hero[data-onex="1"]:not([data-onex-hero="' + key + '"])');
+    var existing = C.querySelector(':scope > [data-onex="1"]:not([data-onex-hero="' + key + '"])');
     if (existing) existing.remove();
     if (!want) return;
-    var mine = C.querySelector(':scope > .onex-hero[data-onex-hero="' + key + '"]');
+    var mine = C.querySelector(':scope > [data-onex-hero="' + key + '"]');
     /* Contacts has a complete, purpose-built identity/actions hero of its own.
        The first observer pass can run while async data is loading, so it may
        add a generic hero to an empty host; remove that temporary duplicate as

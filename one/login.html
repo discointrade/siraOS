@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=400"></script>
+  <script src="one-sovereign-runtime.js?v=410"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="one-version" content="3.0.0">
+  <meta name="one-version" content="4.1.0">
   <title>ONE Passport — Sign In or Create Account</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -136,7 +136,7 @@
   </script>
   <link rel="mask-icon" href="icons/icon.svg?v=4518fb105b" color="#4F46E5">
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=401">
+  <link rel="stylesheet" href="one-v3-polish.css?v=410">
 </head>
 <body class="one-login-v3">
   <a href="./" class="one-v3-back-home">← ONE Passport</a>
@@ -489,7 +489,9 @@
         const dn=((data.user&&(data.user.displayName||data.user.display_name))||'').trim();
         const greet=(dn&&!dn.includes('@'))?dn.split(' ')[0]:'friend';
         showToast('Welcome back, ' + greet + '! 🎉', 'success');
-        setTimeout(() => { window.location.replace('dashboard.html'); }, 600);
+        const nextUrl = new URLSearchParams(window.location.search).get('next');
+      const safeNext = (nextUrl && /^[a-zA-Z0-9._-]+\.html$/.test(nextUrl)) ? nextUrl : 'dashboard.html';
+      setTimeout(() => { window.location.replace(safeNext); }, 600);
       } catch (err) {
         showToast(err.message || 'Unable to sign in. Please try again.', 'error');
       } finally {

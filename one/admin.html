@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ONE Passport · Founder & Admin Command Console</title>
+  <script src="one-sovereign-runtime.js?v=410"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#070C18; --card:#0F172A; --card2:#162036; --line:rgba(255,255,255,0.12); --text:#F8FAFC; --muted:#94A3B8; --accent:#38BDF8; --green:#10B981; --amber:#F59E0B; --red:#EF4444; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); min-height:100dvh; }
+    .rail { max-width:1180px; width:100%; margin:0 auto; padding:0 20px; }
+    header { position:sticky; top:0; z-index:40; background:#0B1222; border-bottom:1px solid var(--line); }
+    .hdr-in { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:64px; flex-wrap:wrap; padding:10px 0; }
+    .brand { display:flex; align-items:center; gap:10px; font-family:'Sora',sans-serif; font-weight:800; font-size:17px; }
+    .brand img { width:30px; height:30px; border-radius:8px; }
+    .pill { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:999px; background:var(--card2); border:1px solid var(--line); color:var(--text); font-size:12px; font-weight:700; text-decoration:none; cursor:pointer; font-family:inherit; }
+    .pill.primary { background:linear-gradient(135deg,#0A50B4,#0284C7); border-color:transparent; color:#fff; }
+    main { padding:24px 0 60px; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:20px; }
+    @media(max-width:820px){ .kpi-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; margin-bottom:16px; }
+    .kpi-label { font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); font-weight:700; }
+    .kpi-val { font-family:'Sora',sans-serif; font-size:26px; font-weight:800; margin-top:6px; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+    .tab { padding:8px 15px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--muted); font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+    .tab.on { background:rgba(56,189,248,0.16); border-color:var(--accent); color:var(--accent); }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid rgba(255,255,255,0.07); }
+    th { font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .mono { font-family:'JetBrains Mono',monospace; }
+    .fi, .fs { width:100%; padding:10px 12px; border-radius:10px; background:#091020; border:1px solid var(--line); color:var(--text); font-family:inherit; font-size:13px; }
+    .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media(max-width:700px){ .grid2{ grid-template-columns:1fr; } }
+    .fg { margin-bottom:12px; }
+    .fl { display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:5px; }
+    .badge { display:inline-block; padding:3px 8px; border-radius:999px; font-size:10.5px; font-weight:800; }
+    .b-ok { background:rgba(16,185,129,0.16); color:var(--green); }
+    .b-adm { background:rgba(245,158,11,0.16); color:var(--amber); }
+    .tbl-wrap { overflow-x:auto; }
+    #toast { position:fixed; bottom:20px; right:20px; padding:12px 18px; border-radius:12px; background:#059669; color:#fff; font-size:13px; font-weight:700; display:none; z-index:99; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="rail hdr-in">
+      <div class="brand">
+        <img src="icons/icon.svg?v=4518fb105b" alt="ONE">
+        <span>ONE Passport · Sovereign Admin Console</span>
+        <span class="badge b-ok">v4.1.0 Live D1</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="dashboard.html" class="pill">← Back to Dashboard</a>
+        <button class="pill primary" onclick="loadAdmin()">🔄 Refresh Live D1</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="rail">
+    <div id="authGate" class="card" style="display:none;text-align:center;padding:38px 20px">
+      <div style="font-size:38px;margin-bottom:10px">🛡️</div>
+      <h2 style="font-family:'Sora',sans-serif;font-size:22px;margin-bottom:8px">Founder / Admin Authentication Required</h2>
+      <p id="authMsg" style="color:var(--muted);font-size:13.5px;max-width:520px;margin:0 auto 20px;line-height:1.6">Sign in with your Founder ONE PIN (<strong>1111 1111</strong>) or admin email to manage the central siraOS D1 directory, 3rd-party Flight API keys, and mileage escrow ledgers.</p>
+      <a href="login.html?next=admin.html" class="pill primary" style="padding:12px 24px;font-size:14px">🔐 Sign In as Admin →</a>
+    </div>
+
+    <div id="adminApp" style="display:none">
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);font-weight:800">Authenticated Admin Session</div>
+          <div id="adminWho" style="font-family:'Sora',sans-serif;font-size:18px;font-weight:800;margin-top:2px">—</div>
+        </div>
+        <div style="font-size:12px;color:var(--muted)">Central DB: <strong style="color:var(--green)">siraOS-D1</strong> · Realtime: <strong style="color:var(--accent)">OnePinRelay DO</strong> · Support: <a href="mailto:nosa.telecom@msn.com" style="color:var(--accent)">nosa.telecom@msn.com</a></div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="tabs">
+        <button class="tab on" data-t="users" onclick="setTab('users')">👥 Central Users &amp; PINs</button>
+        <button class="tab" data-t="travelapi" onclick="setTab('travelapi')">🔌 3rd-Party Flight &amp; GDS APIs</button>
+        <button class="tab" data-t="bookings" onclick="setTab('bookings')">✈️ Flight Bookings Ledger</button>
+        <button class="tab" data-t="mileage" onclick="setTab('mileage')">🔄 Mileage Escrow Listings</button>
+      </div>
+
+      <div id="tabBody"></div>
+    </div>
+  </main>
+  <div id="toast"></div>
+
+  <script>
+    let DATA = null;
+    let TAB = 'users';
+    const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    function toast(msg, err) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.background = err ? '#DC2626' : '#059669';
+      el.style.display = 'block';
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.style.display = 'none', 3200);
+    }
+
+    async function loadAdmin() {
+      try {
+        const res = await fetch('/server/api.php/admin/overview', { method: 'GET' });
+        const j = await res.json();
+        if (!res.ok || !j.ok) {
+          document.getElementById('adminApp').style.display = 'none';
+          document.getElementById('authGate').style.display = 'block';
+          document.getElementById('authMsg').textContent = j.error || 'Admin clearance required. Sign in with Founder PIN 1111 1111.';
+          return;
+        }
+        DATA = j;
+        document.getElementById('authGate').style.display = 'none';
+        document.getElementById('adminApp').style.display = 'block';
+        document.getElementById('adminWho').textContent = `${j.admin.name} · ${j.admin.pin} (${j.admin.role.toUpperCase()})`;
+        const s = j.stats || {};
+        document.getElementById('kpiGrid').innerHTML = [
+          ['Central Users', s.users || 0, `${s.activeSessions || 0} active sessions`],
+          ['E2EE Messages', s.messages || 0, 'Cloudflare D1 + DO Relay'],
+          ['Flight Bookings', s.flightBookings || 0, `${s.trips || 0} trips logged`],
+          ['Mileage Listings', s.mileageListings || 0, `${s.mileageTransfers || 0} swaps/transfers`]
+        ].map(([l, v, sub]) => `<div class="card" style="margin:0"><div class="kpi-label">${l}</div><div class="kpi-val">${v}</div><div style="font-size:11.5px;color:var(--muted);margin-top:4px">${sub}</div></div>`).join('');
+        renderTab();
+      } catch (e) {
+        document.getElementById('authGate').style.display = 'block';
+        document.getElementById('authMsg').textContent = 'Unable to connect to live Cloudflare Worker: ' + (e.message || 'network');
+      }
+    }
+
+    function setTab(t) {
+      TAB = t;
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+      renderTab();
+    }
+
+    function renderTab() {
+      const host = document.getElementById('tabBody');
+      if (!DATA) return;
+      if (TAB === 'users') {
+        host.innerHTML = `<div class="card"><h3 style="font-size:15px;margin-bottom:12px">Central siraOS + ONE Passport Users (${(DATA.users||[]).length})</h3>
+          <div class="tbl-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>ONE PIN</th><th>Role</th><th>Verified</th><th>Action</th></tr></thead><tbody>
+          ${(DATA.users||[]).map((u, i) => `<tr>
+            <td><strong>${esc(u.name)}</strong></td>
+            <td class="mono" style="font-size:11.5px">${esc(u.email)}</td>
+            <td><input class="fi mono" id="upin_${i}" value="${esc(u.one_pin||'')}" style="padding:6px 8px;width:140px;font-size:12px"></td>
+            <td><select class="fs" id="urole_${i}" style="padding:6px 8px;width:110px;font-size:12px"><option value="customer" ${u.role==='customer'?'selected':''}>customer</option><option value="admin" ${u.role==='admin'?'selected':''}>admin</option></select></td>
+            <td><span class="badge ${u.is_verified?'b-ok':'b-adm'}">${u.is_verified?'Verified':'Pending'}</span></td>
+            <td><button class="pill primary" style="padding:5px 11px;font-size:11px" onclick="saveUser('${esc(u.email)}',${i})">Save</button></td>
+          </tr>`).join('')}
+          </tbody></table></div></div>`;
+        return;
+      }
+      if (TAB === 'travelapi') {
+        const c = DATA.travelApi || {};
+        host.innerHTML = `<div class="card">
+          <h3 style="font-size:16px;margin-bottom:6px">🔌 Global 3rd-Party Flight &amp; GDS API Configuration</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:16px">Stored securely in Cloudflare D1 <code>website_settings</code>. Powers live flight search, real-time seat availability, and NDC ticketing across Web, Android &amp; iOS.</p>
+          <form onsubmit="saveTravelApi(event)">
+            <div class="grid2">
+              <div class="fg"><label class="fl">Active Flight Engine</label><select class="fs" id="aProv"><option value="hybrid" ${c.provider==='hybrid'?'selected':''}>Hybrid (Amadeus/Duffel + Sovereign GDS)</option><option value="amadeus" ${c.provider==='amadeus'?'selected':''}>Amadeus Self-Service Live GDS</option><option value="duffel" ${c.provider==='duffel'?'selected':''}>Duffel Live NDC Flights</option><option value="gds" ${c.provider==='gds'?'selected':''}>ONE Sovereign Built-In GDS</option></select></div>
+              <div class="fg"><label class="fl">Environment</label><select class="fs" id="aEnv"><option value="test" ${c.environment==='test'?'selected':''}>Sandbox / Test</option><option value="production" ${c.environment==='production'?'selected':''}>Live Production</option></select></div>
+            </div>
+            <div class="grid2">
+              <div class="fg"><label class="fl">Amadeus Client ID ${c.amadeusConfigured?'<span class="badge b-ok">Configured</span>':''}</label><input class="fi mono" id="aAmId" value="${esc(c.amadeusClientId||'')}" placeholder="Enter Amadeus Client ID"></div>
+              <div class="fg"><label class="fl">Amadeus Client Secret</label><input class="fi mono" type="password" id="aAmSec" placeholder="Enter new secret (leave blank to keep)"></div>
+            </div>
+            <div class="fg"><label class="fl">Duffel Live NDC Token ${c.duffelConfigured?'<span class="badge b-ok">Configured</span>':''}</label><input class="fi mono" type="password" id="aDuffel" placeholder="duffel_live_... or duffel_test_..."></div>
+            <div class="grid2">
+              <div class="fg"><label class="fl">AviationStack Key ${c.aviationStackConfigured?'<span class="badge b-ok">Configured</span>':''}</label><input class="fi mono" id="aAv" placeholder="AviationStack live tracker key"></div>
+              <div class="fg"><label class="fl">AeroDataBox Key ${c.aeroDataBoxConfigured?'<span class="badge b-ok">Configured</span>':''}</label><input class="fi mono" id="aAero" placeholder="AeroDataBox gate/telemetry key"></div>
+            </div>
+            <div id="apiTestRes" style="margin-bottom:12px;font-size:12.5px"></div>
+            <button type="submit" class="pill primary" style="padding:11px 20px">💾 Save &amp; Test Live Flight API</button>
+          </form>
+        </div>`;
+        return;
+      }
+      if (TAB === 'bookings') {
+        host.innerHTML = `<div class="card"><h3 style="font-size:15px;margin-bottom:12px">Confirmed Flight Bookings (${(DATA.flightBookings||[]).length})</h3>
+          <div class="tbl-wrap"><table><thead><tr><th>PNR</th><th>Passenger</th><th>Route</th><th>Flight</th><th>Seat</th><th>Fare / Miles</th><th>Status</th></tr></thead><tbody>
+          ${(DATA.flightBookings||[]).map(b => `<tr>
+            <td class="mono" style="color:var(--accent);font-weight:700">${esc(b.pnr)}</td>
+            <td>${esc(b.passenger_name||b.owner_email)}</td>
+            <td><strong>${esc(b.origin)} → ${esc(b.destination)}</strong></td>
+            <td>${esc(b.airline)} (${esc(b.flight_number)})</td>
+            <td class="mono">${esc(b.seat||'—')}</td>
+            <td>$${Number(b.fare_usd||0).toFixed(2)}${b.miles_used?' + '+Number(b.miles_used).toLocaleString()+' mi':''}</td>
+            <td><span class="badge ${b.checked_in?'b-ok':'b-adm'}">${esc(b.status)}</span></td>
+          </tr>`).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--muted)">No flight bookings yet</td></tr>'}
+          </tbody></table></div></div>`;
+        return;
+      }
+      host.innerHTML = `<div class="card"><h3 style="font-size:15px;margin-bottom:12px">Mileage Marketplace Escrow Listings (${(DATA.mileageListings||[]).length})</h3>
+        <div class="tbl-wrap"><table><thead><tr><th>Airline</th><th>Seller</th><th>Miles</th><th>Rate / 1k</th><th>Status</th><th>Note</th></tr></thead><tbody>
+        ${(DATA.mileageListings||[]).map(l => `<tr>
+          <td>${esc(l.logo||'✈️')} <strong>${esc(l.airline)}</strong></td>
+          <td>${esc(l.seller_name)} <span class="mono" style="color:var(--muted)">${esc(l.seller_pin||'')}</span></td>
+          <td class="mono">${Number(l.miles||0).toLocaleString()}</td>
+          <td>$${Number(l.price_per_1k||0).toFixed(2)}</td>
+          <td><span class="badge ${l.status==='active'?'b-ok':'b-adm'}">${esc(l.status)}</span></td>
+          <td style="color:var(--muted)">${esc(l.note||'')}</td>
+        </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted)">No listings yet</td></tr>'}
+        </tbody></table></div></div>`;
+    }
+
+    async function saveUser(email, idx) {
+      const onePin = document.getElementById('upin_' + idx).value.trim();
+      const role = document.getElementById('urole_' + idx).value;
+      const r = await fetch('/server/api.php/admin/user-update', { method: 'POST', body: JSON.stringify({ email, onePin, role, isVerified: true }) });
+      const j = await r.json();
+      if (j.ok) { toast('✅ Updated ' + email); loadAdmin(); }
+      else toast(j.error || 'Update failed', true);
+    }
+
+    async function saveTravelApi(e) {
+      e.preventDefault();
+      const payload = {
+        provider: document.getElementById('aProv').value,
+        environment: document.getElementById('aEnv').value,
+        amadeusClientId: document.getElementById('aAmId').value.trim(),
+        amadeusClientSecret: document.getElementById('aAmSec').value.trim() || undefined,
+        duffelToken: document.getElementById('aDuffel').value.trim() || undefined,
+        aviationStackKey: document.getElementById('aAv').value.trim() || undefined,
+        aeroDataBoxKey: document.getElementById('aAero').value.trim() || undefined,
+        testConnection: true
+      };
+      const r = await fetch('/server/api.php/admin/travel-api', { method: 'POST', body: JSON.stringify(payload) });
+      const j = await r.json();
+      const el = document.getElementById('apiTestRes');
+      if (j.ok) {
+        const msg = j.testResult ? `${j.testResult.provider}: ${j.testResult.message}` : 'Saved!';
+        el.innerHTML = `<span style="color:${j.testResult && !j.testResult.ok ? '#F59E0B' : '#10B981'};font-weight:700">${esc(msg)}</span>`;
+        toast('✅ Travel API configuration saved to Cloudflare D1');
+        loadAdmin();
+      } else toast(j.error || 'Save failed', true);
+    }
+
+    loadAdmin();
+  </script>
+</body>
+</html>
