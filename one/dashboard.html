@@ -5,8 +5,8 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
-  <meta name="one-build" content="v412-20261217-liquidglass">
-  <meta name="one-version" content="4.1.2">
+  <meta name="one-build" content="v413-20261217-perfected">
+  <meta name="one-version" content="4.1.3">
   <title>ONE Passport — Your Personal Operating System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +32,7 @@
        so anyone who never loads index.html was never told a new build existed
        and simply kept whatever shell the service worker had cached. -->
   <script src="one-updater.js?v=49e75f1085" defer></script>
-  <script src="one-upgrade.js?v=412" defer></script>
+  <script src="one-upgrade.js?v=413" defer></script>
   <script src="qr.min.js?v=e259e455fb" defer></script>
   <script src="one-polish.js?v=b9b2b6bdef" defer></script>
   <script src="one-academy-content.js?v=b93d6caf96" defer></script>
@@ -1313,7 +1313,7 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
 }
 </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=412">
+  <link rel="stylesheet" href="one-v3-polish.css?v=413">
 </head>
 <body class="one-dash-body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -3490,7 +3490,7 @@ window.oneGoFromMenu = oneGoFromMenu;
 // be slow on a bad connection. So this wrapper WAITS for the module, SELF-HEALS
 // by re-fetching the script once (cache-busted), and always finishes on a real
 // screen the user can leave.
-var ONE_MODULE_SRC = { ONE_UP: 'one-upgrade.js?v=412', ONE_ACADEMY: 'one-academy.js?v=064085f240', ONE_FEATURES: 'one-life.js?v=f0e9a095ac' };
+var ONE_MODULE_SRC = { ONE_UP: 'one-upgrade.js?v=413', ONE_ACADEMY: 'one-academy.js?v=064085f240', ONE_FEATURES: 'one-life.js?v=f0e9a095ac' };
 function oneModRoute(mod, fn, label, arg){
   return function(el){
     var M = window[mod];
@@ -12503,7 +12503,7 @@ async function toggleCallFav(pin,name){
   try{ const r=await apiFetch('/calls/fav-toggle',{method:'POST',body:JSON.stringify({pin})}); await loadCallFavs(); toast(r.on?`⭐ ${name||pin} added to redial favorites`:`Removed from favorites`); show('calls'); }
   catch(e){ toast('Could not update favorites','err'); }
 }
-async function loadCallFavs(){ try{ const r=await apiFetch('/calls/favorites'); callFavs=(r&&r.favorites)||[]; }catch(e){ callFavs=[]; } }
+async function loadCallFavs(){ try{ const r=await apiFetch('/calls/favorites'); const raw=(r&&r.favorites)||[]; callFavs=Array.isArray(raw)?raw.map(f=>{ if(typeof f==='string') return {pin:f,name:f}; if(!f||typeof f!=='object') return null; const pin=String(f.pin||f.peer_pin||f.peerPin||f.one_pin||'').trim(); const name=String(f.name||f.peer_name||f.peerName||f.display_name||pin||'Contact').trim(); return (pin||name)?{pin:pin||name,name}:null; }).filter(Boolean):[]; }catch(e){ callFavs=[]; } }
 function isCallFav(pin){ return callFavs.some(f=>f.pin===pin); }
 let buildCallsRows=null, callsHistory=[], statsRef={};
 // The grouped history row builder (extracted so group expansion re-renders
@@ -12682,9 +12682,9 @@ async function rCalls(el){
   // ---- Redial favorites strip ----
   const favsHtml=callFavs.length?'<div class="card" style="margin-bottom:14px"><div class="card-h"><h3>⭐ Redial Favorites</h3></div>'
     +'<div style="display:flex;gap:14px;overflow-x:auto;padding:2px 0 6px">'
-    +callFavs.map(f=>'<div style="text-align:center;flex-shrink:0;cursor:pointer;width:72px" onclick="ONE.calls.start(\''+esc(f.pin)+'\',\'audio\')" title="Tap to redial">'
-      +'<div style="width:64px;height:64px;margin:0 auto;border-radius:50%;background:var(--grad1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;box-shadow:0 6px 16px rgba(10,80,180,0.35);border:2px solid rgba(255,255,255,0.14)">'+esc((f.name||f.pin).split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())+'</div>'
-      +'<div style="font-size:10px;margin-top:4px;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc((f.name||f.pin).split(' ')[0])+'</div></div>').join('')
+    +callFavs.map(f=>{ const fPin=String((f&&(f.pin||f.peer_pin||f.peerPin))||''); const fLabel=String((f&&(f.name||f.peer_name||f.peerName))||fPin||'Contact'); const fInit=fLabel.split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'O'; return '<div style="text-align:center;flex-shrink:0;cursor:pointer;width:72px" onclick="ONE.calls.start(\''+esc(fPin||fLabel)+'\',\'audio\')" title="Tap to redial">'
+      +'<div style="width:64px;height:64px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#059669,#0EA5E9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;box-shadow:0 6px 16px rgba(14,165,233,0.35);border:2px solid rgba(255,255,255,0.22)">'+esc(fInit)+'</div>'
+      +'<div style="font-size:10px;margin-top:4px;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(fLabel.split(/\s+/)[0]||fLabel)+'</div></div>'; }).join('')
     +'</div></div>':'';
   // ---- History GROUPED per contact (WhatsApp-style): one row per person,
   // newest call first, with an expandable list of every call you two shared.
@@ -17329,7 +17329,7 @@ setInterval(function(){
 <script>/* hls.js lazy: fetched on first stream use so it never blocks first paint.
    Shared promise (no duplicate script tags), 3-CDN fallback chain + 8s timeout
    per CDN: one slow CDN must never leave Android users with an empty player
-   (Chrome has no native HLS). */window.loadHls=function(){if(window.Hls)return Promise.resolve();if(window._hlsP)return window._hlsP;window._hlsP=new Promise(function(r){var urls=['/hls.min.js?v=da0e6a246a','https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.light.min.js','https://unpkg.com/hls.js@1.5.13/dist/hls.light.min.js','https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.light.min.js'];var i=0;function tryNext(){if(window.Hls)return r();if(i>=urls.length)return r();var s=document.createElement('script');s.src=urls[i++];var done=false;var fin=function(){if(done)return;done=true;if(window.Hls)return r();tryNext();};s.onload=fin;s.onerror=fin;setTimeout(fin,8000);document.head.appendChild(s);}tryNext();});return window._hlsP;};</script>
+   (Chrome has no native HLS). */window.loadHls=function(){if(window.Hls)return Promise.resolve();if(window._hlsP)return window._hlsP;window._hlsP=new Promise(function(r){var urls=['./hls.min.js?v=da0e6a246a','https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.light.min.js','https://unpkg.com/hls.js@1.5.13/dist/hls.light.min.js','https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.light.min.js'];var i=0;function tryNext(){if(window.Hls)return r();if(i>=urls.length)return r();var s=document.createElement('script');s.src=urls[i++];var done=false;var fin=function(){if(done)return;done=true;if(window.Hls)return r();tryNext();};s.onload=fin;s.onerror=fin;setTimeout(fin,8000);document.head.appendChild(s);}tryNext();});return window._hlsP;};</script>
 <script>
 /* ONE Life+ features (inlined — immune to CDN JS caching) */
 /* ============================================================

@@ -512,7 +512,7 @@ html body.one-dash-body .oneBleed.waFill .waRow {
   border-radius: 0 !important;
 }
 html body.one-dash-body .oneBleed.waFill .waFoot {
-  padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 16px 20px calc(92px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
 /* Open 1-on-1 Chat Thread (#chatPage): True Edge-to-Edge Top=0 to Bottom=0 (Zero blank gaps, WhatsApp-exact!) */
@@ -815,15 +815,21 @@ html body.one-dash-body .one-calls-studio .one-calls-cta {
 .bento-ai-bar input { flex: 1; min-width: 0; border: none; background: transparent; color: var(--text); font-size: 13.5px; outline: none; font-family: inherit; }
 .bento-ai-badge { font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: rgba(16, 185, 129, 0.16); color: #10B981; white-space: nowrap; }
 
-.bento-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-@media (max-width: 820px) { .bento-split { grid-template-columns: 1fr; } }
+.bento-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; min-width: 0; width: 100%; }
+@media (max-width: 820px) { .bento-split { grid-template-columns: minmax(0, 1fr) !important; } }
 .bento-card {
   padding: 18px; border-radius: 22px; background: var(--card, #111827);
   border: 1px solid var(--line-1, rgba(255, 255, 255, 0.10));
+  min-width: 0 !important; max-width: 100% !important; overflow: hidden !important;
 }
-.bento-card-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-.bento-card-h h3 { font-family: 'Sora', Inter, sans-serif; font-size: 15px; font-weight: 800; margin: 0; color: var(--text); display: flex; align-items: center; gap: 7px; }
-.bento-link { border: none; background: transparent; color: var(--accent, #38BDF8); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; padding: 0; }
+.bento-card > *,
+.bento-card > * > * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.bento-card-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; min-width: 0; }
+.bento-card-h h3 { font-family: 'Sora', Inter, sans-serif; font-size: 15px; font-weight: 800; margin: 0; color: var(--text); display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bento-link { border: none; background: transparent; color: var(--accent, #38BDF8); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; padding: 0; flex-shrink: 0; white-space: nowrap; }
 
 /* Mobile Safety Guard */
 @media (max-width: 640px) {
