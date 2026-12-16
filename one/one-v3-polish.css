@@ -244,13 +244,49 @@ body.one-dash-body #typingIndicator.is-active { display: flex !important; }
   pointer-events: none !important;
 }
 
-/* 1. EDGE-TO-EDGE FULL-VIEWPORT SHELL (Top-to-Bottom like WhatsApp iOS — ZERO solid top wall or bottom slab!) */
+/* 1. TRUE EDGE-TO-EDGE FULL-VIEWPORT SHELL (iPhone 12 Pro + iOS 26 WhatsApp exact —
+      top:0 to bottom:0 physical glass edge, ZERO 34px bottom blank slab, ZERO safe-area void!) */
+html:has(body.one-dash-body),
+html body.one-dash-body {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: var(--bg) !important;
+}
+html body.one-dash-body .app {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  overflow: hidden !important;
+  background: var(--bg) !important;
+}
 html body.one-dash-body .main {
+  flex: 1 1 auto !important;
   display: block !important;
-  height: 100dvh !important;
+  width: 100% !important;
+  height: 100% !important;
   min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
   overflow: hidden !important;
   position: relative !important;
+  background: var(--bg) !important;
 }
 
 /* Floating Transparent Top Panel — ONLY scrolling content behind it fades softly (WhatsApp iOS 26 style) */
@@ -325,7 +361,7 @@ html body.one-dash-body header.top #topGrpR {
   opacity: 1 !important;
 }
 
-/* Dark / Midnight / Obsidian Palettes: smoked iOS 26 Liquid Glass + razor-sharp #FFFFFF ink */
+/* Refined Sovereign Midnight Slate Dark Liquid Glass + razor-sharp #FFFFFF ink */
 html[data-sun="0"] body.one-dash-body header.top .top-grp,
 html[data-sun="0"] body.one-dash-body header.top #topGrpL,
 html[data-sun="0"] body.one-dash-body header.top #topGrpR,
@@ -335,13 +371,13 @@ html[data-theme="midnight"] body.one-dash-body header.top #topGrpR,
 body.one-dash-body.dark header.top .top-grp,
 body.one-dash-body.dark header.top #topGrpL,
 body.one-dash-body.dark header.top #topGrpR {
-  background: rgba(18, 28, 50, 0.48) !important;
-  backdrop-filter: blur(22px) saturate(210%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(210%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  background: rgba(38, 52, 80, 0.56) !important;
+  backdrop-filter: blur(22px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(200%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
   box-shadow:
-    0 8px 26px -10px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 8px 26px -10px rgba(6, 12, 24, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
     inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
   color: #FFFFFF !important;
 }
@@ -408,21 +444,27 @@ html body.one-dash-body header.top #topBackBtn svg {
   filter: none !important;
 }
 
-/* 2. EDGE-TO-EDGE FULL-HEIGHT CONTENT RAIL (#C) — Symmetric WhatsApp Left/Right Margins,
-      ZERO left-edge overflow, and generous bottom scroll clearance so NOTHING hides behind the dock! */
+/* 2. EDGE-TO-EDGE FULL-HEIGHT CONTENT RAIL (#C) — Extends 100% Top (0) to Physical Bottom (100%),
+      Symmetric WhatsApp Left/Right Margins, ZERO dead bottom void, content flows smoothly behind dock! */
 html body.one-dash-body:not(.chat-open):not(.chatlist-open) #C,
 html body.one-dash-body:not(.chat-open):not(.chatlist-open) .content {
-  position: relative !important;
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
   width: 100% !important;
-  height: 100dvh !important;
+  height: auto !important;
+  min-height: 100% !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
-  padding-top: calc(64px + env(safe-area-inset-top, 0px)) !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding-top: calc(62px + env(safe-area-inset-top, 0px)) !important;
   padding-left: var(--one-edge) !important;
   padding-right: var(--one-edge) !important;
-  padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px)) !important;
-  scroll-padding-top: calc(68px + env(safe-area-inset-top, 0px)) !important;
-  scroll-padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px)) !important;
+  padding-bottom: calc(66px + max(0px, calc(env(safe-area-inset-bottom, 0px) - 30px))) !important;
+  scroll-padding-top: calc(66px + env(safe-area-inset-top, 0px)) !important;
+  scroll-padding-bottom: 68px !important;
   box-sizing: border-box !important;
 }
 
@@ -445,13 +487,13 @@ html body.one-dash-body:not(.chatlist-open):not(.chat-open) #C * {
   box-sizing: border-box;
 }
 
-/* Sidebar / Mobile Launcher Drawer ("You" menu) — clear bottom items cleanly above dock */
+/* Sidebar / Mobile Launcher Drawer ("You" menu) — edge-to-edge full height, tight clearance above dock */
 html body.one-dash-body .side-nav {
-  padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+  padding-bottom: 72px !important;
 }
 @media (max-width: 820px) {
   html body.one-dash-body .side {
-    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: 66px !important;
   }
 }
 
@@ -465,7 +507,7 @@ html body.one-dash-body .side-nav {
   html body.one-dash-body:not(.chat-open):not(.chatlist-open) .content {
     padding-left: max(var(--one-edge), calc((100% - var(--one-app-rail)) / 2)) !important;
     padding-right: max(var(--one-edge), calc((100% - var(--one-app-rail)) / 2)) !important;
-    padding-bottom: 112px !important;
+    padding-bottom: 70px !important;
   }
 }
 
@@ -477,9 +519,15 @@ html body.one-dash-body.chat-open header.top {
 }
 html body.one-dash-body.chatlist-open #C,
 html body.one-dash-body #C:has(.waFill) {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
   padding: 0 !important;
   margin: 0 !important;
-  height: 100dvh !important;
+  height: auto !important;
+  min-height: 100% !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
 }
@@ -487,7 +535,7 @@ html body.one-dash-body .oneBleed.waFill {
   margin: 0 !important;
   width: 100% !important;
   max-width: 100% !important;
-  min-height: 100dvh !important;
+  min-height: 100% !important;
   display: flex !important;
   flex-direction: column !important;
   background: var(--bg) !important;
@@ -531,7 +579,7 @@ html body.one-dash-body.chat-open #chatPage {
   bottom: 0 !important;
   left: 0 !important;
   right: 0 !important;
-  height: 100dvh !important;
+  height: auto !important;
   width: 100% !important;
 }
 @media (min-width: 821px) {
@@ -557,8 +605,8 @@ html body.one-dash-body.chat-open.one-kb-up #chatComposer {
   padding-bottom: 6px !important;
 }
 
-/* 4. iOS 26 TRANSPARENT LIQUID GLASS FLUSH BOTTOM DOCK — CLOSER TO LAST BOTTOM,
-      EDGE-TO-EDGE CONTENT BEHIND IT (ZERO SOLID SPACE BELOW), FULL-SIZE BOLD AVATAR! */
+/* 4. iOS 26 TRANSPARENT LIQUID GLASS ULTRA-FLUSH BOTTOM DOCK — RIGHT AT THE VERY LAST BOTTOM EDGE,
+      ZERO BLANK SPACE BELOW IT ON PHONE OR DESKTOP, CONTENT EXTENDS 100% BEHIND IT! */
 html body.one-dash-body:not(.chat-open) #mTabbar#mTabbar,
 html body.one-dash-body.chatlist-open #mTabbar#mTabbar,
 html body.one-dash-body.side-open #mTabbar#mTabbar {
@@ -569,7 +617,7 @@ html body.one-dash-body.side-open #mTabbar#mTabbar {
   position: fixed !important;
   left: var(--one-edge) !important;
   right: var(--one-edge) !important;
-  bottom: max(2px, env(safe-area-inset-bottom, 2px)) !important;
+  bottom: max(2px, calc(env(safe-area-inset-bottom, 0px) - 30px)) !important;
   width: auto !important;
   max-width: none !important;
   padding: 0 !important;
@@ -585,7 +633,7 @@ html body.one-dash-body.side-open #mTabbar#mTabbar {
   html body.one-dash-body.chatlist-open #mTabbar#mTabbar {
     left: calc(240px + max(var(--one-edge), calc((100vw - 240px - var(--one-app-rail)) / 2))) !important;
     right: max(var(--one-edge), calc((100vw - 240px - var(--one-app-rail)) / 2)) !important;
-    bottom: 4px !important;
+    bottom: 3px !important;
   }
 }
 
@@ -593,10 +641,10 @@ html body.one-dash-body.side-open #mTabbar#mTabbar {
 html body.one-dash-body #mTabbar .dock-glass {
   pointer-events: auto !important;
   width: 100% !important;
-  height: 58px !important;
-  min-height: 58px !important;
-  padding: 4px 6px !important;
-  border-radius: 30px !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  padding: 3px 6px !important;
+  border-radius: 28px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -616,17 +664,17 @@ html body.one-dash-body #mTabbar .dock-glass::after {
   display: none !important;
 }
 
-/* Dark / Midnight / Obsidian iOS 26 Transparent Liquid Glass Dock */
+/* Refined Sovereign Midnight Slate Dark Liquid Glass Dock */
 html[data-sun="0"] body.one-dash-body #mTabbar .dock-glass,
 html[data-theme="midnight"] body.one-dash-body #mTabbar .dock-glass,
 body.one-dash-body.dark #mTabbar .dock-glass {
-  background: rgba(18, 28, 48, 0.48) !important;
-  backdrop-filter: blur(26px) saturate(210%) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(210%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  background: rgba(38, 52, 80, 0.56) !important;
+  backdrop-filter: blur(26px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(200%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
   box-shadow:
-    0 12px 34px -10px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 12px 34px -10px rgba(6, 12, 24, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
     inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
 }
 
@@ -725,15 +773,25 @@ html body.one-dash-body #mTabbar .one-dock-btn[data-t="avatar"] .one-dock-photo 
   display: block !important;
 }
 
-/* 5. LIVELY VIBRANT SOVEREIGN CALLS HERO (Replaces Dull Dark Slate on .one-call-story) */
+/* 5. LIVELY VIBRANT SOVEREIGN CALLS HERO — ZERO OUTER SQUARE GROUPING BORDER! */
+html body.one-dash-body .one-calls-hero,
+html body.one-dash-body .one-calls-hero.one-calls-studio {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
 html body.one-dash-body .one-call-story {
   background:
     radial-gradient(ellipse at 92% 6%, rgba(52, 211, 153, 0.66), transparent 54%),
     radial-gradient(ellipse at 8% 94%, rgba(56, 189, 248, 0.52), transparent 56%),
     linear-gradient(135deg, #059669 0%, #0EA5E9 54%, #4F46E5 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.32) !important;
-  box-shadow: 0 22px 54px -22px rgba(14, 165, 233, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
+  border: 1px solid rgba(255, 255, 255, 0.30) !important;
+  box-shadow: 0 22px 54px -22px rgba(14, 165, 233, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
   color: #FFFFFF !important;
+  border-radius: 28px !important;
 }
 html body.one-dash-body .one-call-story .one-call-eyebrow,
 html body.one-dash-body .one-call-story .one-call-caption {
@@ -743,6 +801,17 @@ html body.one-dash-body .one-calls-studio .one-calls-cta {
   background: linear-gradient(135deg, #059669, #0EA5E9) !important;
   color: #FFFFFF !important;
   border-color: rgba(167, 243, 208, 0.45) !important;
+}
+
+/* Crisp High-Contrast Toast Pill (Never black text on dark green) */
+html body.one-dash-body .toast {
+  background: rgba(22, 34, 54, 0.92) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.5) !important;
+  bottom: 70px !important;
 }
 
 /* 4. COMPACT EDITORIAL HEADER FOR SUB-PAGES (Replaces Cluttered Giant Heroes) */
@@ -776,8 +845,8 @@ html body.one-dash-body .one-calls-studio .one-calls-cta {
   flex-wrap: wrap;
   padding: 18px 20px;
   border-radius: 22px;
-  background: var(--card, #111827);
-  border: 1px solid var(--line-1, rgba(255, 255, 255, 0.10));
+  background: var(--card, #212E44);
+  border: 1px solid var(--line-1, rgba(255, 255, 255, 0.12));
 }
 .bento-greet h2 { font-family: 'Sora', Inter, sans-serif; font-size: clamp(20px, 2.8vw, 28px); font-weight: 800; letter-spacing: -0.03em; color: var(--text); margin: 0 0 4px; }
 .bento-greet p { font-size: 12.5px; color: var(--text3); margin: 0; }
@@ -797,8 +866,8 @@ html body.one-dash-body .one-calls-studio .one-calls-cta {
 .bento-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 960px) { .bento-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .bento-kpi {
-  padding: 16px; border-radius: 20px; background: var(--card, #111827);
-  border: 1px solid var(--line-1, rgba(255, 255, 255, 0.10)); cursor: pointer;
+  padding: 16px; border-radius: 20px; background: var(--card, #212E44);
+  border: 1px solid var(--line-1, rgba(255, 255, 255, 0.12)); cursor: pointer;
   display: flex; flex-direction: column; gap: 8px; text-align: left; font-family: inherit; color: var(--text);
   transition: transform 0.16s ease, border-color 0.16s ease;
 }
@@ -818,8 +887,8 @@ html body.one-dash-body .one-calls-studio .one-calls-cta {
 .bento-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; min-width: 0; width: 100%; }
 @media (max-width: 820px) { .bento-split { grid-template-columns: minmax(0, 1fr) !important; } }
 .bento-card {
-  padding: 18px; border-radius: 22px; background: var(--card, #111827);
-  border: 1px solid var(--line-1, rgba(255, 255, 255, 0.10));
+  padding: 18px; border-radius: 22px; background: var(--card, #212E44);
+  border: 1px solid var(--line-1, rgba(255, 255, 255, 0.12));
   min-width: 0 !important; max-width: 100% !important; overflow: hidden !important;
 }
 .bento-card > *,

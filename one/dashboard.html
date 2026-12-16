@@ -5,8 +5,11 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
-  <meta name="one-build" content="v413-20261217-perfected">
-  <meta name="one-version" content="4.1.3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="one-build" content="v414-20261217-edge2edge">
+  <meta name="one-version" content="4.1.4">
   <title>ONE Passport — Your Personal Operating System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +35,7 @@
        so anyone who never loads index.html was never told a new build existed
        and simply kept whatever shell the service worker had cached. -->
   <script src="one-updater.js?v=49e75f1085" defer></script>
-  <script src="one-upgrade.js?v=413" defer></script>
+  <script src="one-upgrade.js?v=414" defer></script>
   <script src="qr.min.js?v=e259e455fb" defer></script>
   <script src="one-polish.js?v=b9b2b6bdef" defer></script>
   <script src="one-academy-content.js?v=b93d6caf96" defer></script>
@@ -63,7 +66,7 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function(){
         var oneBuild=(document.querySelector('meta[name="one-build"]')||{}).content||'one';
-        navigator.serviceWorker.register('./sw.js?v='+oneBuild, { scope: '/', updateViaCache: 'none' }).then(function(reg){
+        navigator.serviceWorker.register('./sw.js?v='+oneBuild, { scope: './', updateViaCache: 'none' }).then(function(reg){
           /* ASK THE BROWSER FOR A NEW WORKER ON EVERY LOAD. Browsers throttle
              the automatic worker update check to roughly once per 24 hours, so
              a deploy shipped just after that check cannot reach the device for
@@ -118,10 +121,10 @@
     try{
       var dc=null; try{ dc=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches; }catch(e){}
       if(dc){ var ds=document.documentElement.style;
-        ds.setProperty('--bg','#0A1024');ds.setProperty('--bg2','#0D142C');ds.setProperty('--bg3','#132040');ds.setProperty('--bg4','#1D2F55');
-        ds.setProperty('--card','#0F1830');ds.setProperty('--card2','#152140');ds.setProperty('--card-hover','#1B2B4E');
-        ds.setProperty('--text','#EAF0FF');ds.setProperty('--text2','#AAB8D8');ds.setProperty('--text3','#6C7A9C');
-        ds.setProperty('--dock-glass','rgba(18,22,38,0.45)');ds.setProperty('--dock-border','rgba(255,255,255,0.14)');ds.setProperty('--dock-text','rgba(255,255,255,0.82)');
+        ds.setProperty('--bg','#182233');ds.setProperty('--bg2','#1E2A3E');ds.setProperty('--bg3','#25334B');ds.setProperty('--bg4','#344766');
+        ds.setProperty('--card','#212E44');ds.setProperty('--card2','#283852');ds.setProperty('--card-hover','#304260');
+        ds.setProperty('--text','#F4F7FC');ds.setProperty('--text2','#CBD6EB');ds.setProperty('--text3','#95A8C8');
+        ds.setProperty('--dock-glass','rgba(38,52,80,0.56)');ds.setProperty('--dock-border','rgba(255,255,255,0.24)');ds.setProperty('--dock-text','#F4F7FC');
         document.documentElement.setAttribute('data-theme','midnight');
         document.documentElement.setAttribute('data-sun','0');
       } else {
@@ -856,8 +859,8 @@
            oneDockMeasure reads this very value back (never the viewport) so the
            page's bottom clearance follows it and the last card on a screen ends
            exactly at the panel's top edge. */
-        --one-dock-gap:0px;
-        bottom:max(var(--one-dock-gap,0px),env(safe-area-inset-bottom,0px)) !important;
+        --one-dock-gap:2px;
+        bottom:max(2px,calc(env(safe-area-inset-bottom,0px) - 28px)) !important;
         width:auto !important;
         padding:0 !important;
         background:transparent !important;border-top:0 !important;box-shadow:none !important;
@@ -1274,15 +1277,9 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
      the 8px the design asks for. A gap that does not depend on env() is also the
      only kind that can be verified from a desktop: what the measurement harness
      reads at 390x844 is what the phone shows. */
-  body #mTabbar{left:max(16px,env(safe-area-inset-left,0px)) !important;right:max(16px,env(safe-area-inset-right,0px)) !important;--one-dock-gap:0px;bottom:max(var(--one-dock-gap,0px),env(safe-area-inset-bottom,0px)) !important}
-  /* The dock belongs to the SHELL, not to a route: opening a thread, the chat
-     list or the menu must never take the five tabs away. Static, so it holds
-     even before the runtime layers (one-life, ONE Elite) have parsed. */
-  body.chat-open #mTabbar{display:flex !important;visibility:visible !important;opacity:1 !important}
-  /* ONE Elite in the generated dashboard lifts the dock to clear transient
-     bottom banners. On ordinary screens there is no cover: keep the dock
-     flush at 0px (plus safe-area-inset-bottom on notched phones) as on WhatsApp. */
-  @media(max-width:820px){#mTabbar#mTabbar{bottom:calc(max(var(--one-dock-gap,0px),env(safe-area-inset-bottom,0px)) + var(--onex-lift,0px)) !important}} 
+  body #mTabbar{left:max(14px,env(safe-area-inset-left,0px)) !important;right:max(14px,env(safe-area-inset-right,0px)) !important;--one-dock-gap:2px;bottom:max(2px,calc(env(safe-area-inset-bottom,0px) - 28px)) !important}
+  body.chat-open #mTabbar{display:none !important;visibility:hidden !important;pointer-events:none !important}
+  @media(max-width:820px){#mTabbar#mTabbar{bottom:max(2px,calc(env(safe-area-inset-bottom,0px) - 28px)) !important}}
   body #mTabbar .dock-glass{min-height:64px !important;padding:6px 8px !important;gap:2px !important;border-radius:32px !important;border-color:var(--one-glass-edge,var(--line-2)) !important;background:var(--one-glass-dock,var(--dock-glass)) !important}
   body #mTabbar .one-dock-btn{min-height:50px !important;justify-content:center !important;gap:3px !important;color:var(--dock-text);padding:0 !important}
   body #mTabbar .one-dock-btn .dk{width:48px !important;height:29px !important;border:0;align-self:center !important}
@@ -1296,9 +1293,9 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
   body:has(#mTabbar) #pwa-install-banner .pwa-banner-content{min-width:0;padding-right:20px}
   body:has(#mTabbar) #pwa-install-banner .pwa-banner-actions{width:100%;justify-content:flex-end}
   body.pwa-banner-open:has(#mTabbar) .content{padding-bottom:calc(var(--one-dock-h,64px) + 180px) !important}
-  body.chat-open #chatPage{bottom:var(--one-dock-h,74px)!important}
+  body.chat-open #chatPage{top:0!important;bottom:0!important}
   body.chat-open #chatComposer{bottom:0!important}
-  body.chat-open #chatMsgs{padding-bottom:calc(var(--one-dock-h,74px) + 12px)!important}
+  body.chat-open #chatMsgs{padding-bottom:14px!important}
 }
 @media(max-width:360px){
   body:not(.chat-open):not(.chatlist-open) header.top{padding-left:12px !important;padding-right:12px !important;gap:6px !important}
@@ -1313,7 +1310,7 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
 }
 </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=413">
+  <link rel="stylesheet" href="one-v3-polish.css?v=414">
 </head>
 <body class="one-dash-body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -3490,7 +3487,7 @@ window.oneGoFromMenu = oneGoFromMenu;
 // be slow on a bad connection. So this wrapper WAITS for the module, SELF-HEALS
 // by re-fetching the script once (cache-busted), and always finishes on a real
 // screen the user can leave.
-var ONE_MODULE_SRC = { ONE_UP: 'one-upgrade.js?v=413', ONE_ACADEMY: 'one-academy.js?v=064085f240', ONE_FEATURES: 'one-life.js?v=f0e9a095ac' };
+var ONE_MODULE_SRC = { ONE_UP: 'one-upgrade.js?v=414', ONE_ACADEMY: 'one-academy.js?v=064085f240', ONE_FEATURES: 'one-life.js?v=f0e9a095ac' };
 function oneModRoute(mod, fn, label, arg){
   return function(el){
     var M = window[mod];
@@ -3996,7 +3993,7 @@ function rHome(el){
       <!-- 3. Inline SiraNeurald Offline AI Command Bar -->
       <form class="bento-ai-bar" onsubmit="event.preventDefault();const q=document.getElementById('homeAiPrompt').value.trim();if(!q)return;show('ai');setTimeout(()=>quickAi(q),80);">
         <span style="font-size:18px">🧠</span>
-        <input id="homeAiPrompt" type="text" placeholder="Ask SiraNeurald Offline AI: &quot;Check my expiring miles&quot;, &quot;Daily brief&quot;, &quot;Create task…&quot;">
+        <input id="homeAiPrompt" type="text" placeholder="Ask SiraNeurald AI…">
         <span class="bento-ai-badge">⚡ Local Offline</span>
         <button type="submit" class="btn btn-sm" style="border-radius:999px">Ask →</button>
       </form>
@@ -15137,19 +15134,19 @@ function systemPrefersDark(){ try{ return window.matchMedia('(prefers-color-sche
 let currentTheme=(function(){ const c=themeChoice(); if(c==='auto'||!c) return 'light'; return c; })(); // Day is the factory default for new users
 // ── ONE theme library: one design system, many palettes ──
 const ONE_THEMES={
-  midnight:   {label:'Royal Night',  icon:'🌙', sun:false, dockGlass:'rgba(14,20,30,0.46)', dockBorder:'rgba(255,255,255,0.24)', dockText:'rgba(255,255,255,0.92)', bg:'#000000',bg2:'#000000',bg3:'#1C1C1E',bg4:'#2C2C2E',card:'#1C1C1E',card2:'#2C2C2E',hover:'#2C2C2E',text:'#FFFFFF',text2:'rgba(235,235,245,0.6)',text3:'rgba(235,235,245,0.3)',side:'#000000',sideBorder:'rgba(84,84,88,0.4)',top:'rgba(22,22,24,0.94)',topBorder:'rgba(84,84,88,0.4)',meta:'#000000'},
-  ocean:      {label:'Ocean',        icon:'🌊', sun:false, bg:'#071A2B',bg2:'#0A2136',bg3:'#0F2C47',bg4:'#1A4468',card:'#0B2540',card2:'#103152',hover:'#164068',text:'#E6F4FF',text2:'#A5C8E8',text3:'#5F87AD',side:'#0A2136',sideBorder:'rgba(70,160,255,0.16)',top:'#0A2136',topBorder:'rgba(70,160,255,0.16)',meta:'#0A2136'},
-  forest:     {label:'Forest',       icon:'🌲', sun:false, bg:'#0C1A12',bg2:'#102318',bg3:'#163122',bg4:'#245239',card:'#12291C',card2:'#183526',hover:'#204430',text:'#E8FFF2',text2:'#A8D8BE',text3:'#63987B',side:'#102318',sideBorder:'rgba(60,200,130,0.16)',top:'#102318',topBorder:'rgba(60,200,130,0.16)',meta:'#102318'},
-  royal:      {label:'Royal Purple', icon:'🎩', sun:false, bg:'#140F24',bg2:'#1A142E',bg3:'#241C42',bg4:'#3B2D66',card:'#1D1633',card2:'#271E45',hover:'#342858',text:'#F3EDFF',text2:'#C3B2E8',text3:'#8470AC',side:'#1A142E',sideBorder:'rgba(160,120,255,0.16)',top:'#1A142E',topBorder:'rgba(160,120,255,0.16)',meta:'#1A142E'},
-  sunset:     {label:'Sunset',       icon:'🌇', sun:false, bg:'#1F0F14',bg2:'#281419',bg3:'#3A1C22',bg4:'#5C2C33',card:'#2A161C',card2:'#382028',hover:'#4A2A34',text:'#FFF0EC',text2:'#E8B8AE',text3:'#A87E76',side:'#281419',sideBorder:'rgba(255,130,100,0.18)',top:'#281419',topBorder:'rgba(255,130,100,0.18)',meta:'#281419'},
-  gold:       {label:'Champagne',    icon:'🥂', sun:false, bg:'#191410',bg2:'#211A14',bg3:'#2E2419',bg4:'#4A3B26',card:'#231C14',card2:'#2F2519',hover:'#3E3122',text:'#FFF8EA',text2:'#E4CFa5',text3:'#A8956F',side:'#211A14',sideBorder:'rgba(255,200,90,0.18)',top:'#211A14',topBorder:'rgba(255,200,90,0.18)',meta:'#211A14'},
+  midnight:   {label:'Royal Slate',  icon:'🌙', sun:false, dockGlass:'rgba(38,52,80,0.56)', dockBorder:'rgba(255,255,255,0.24)', dockText:'#F4F7FC', bg:'#182233',bg2:'#1E2A3E',bg3:'#25334B',bg4:'#344766',card:'#212E44',card2:'#283852',hover:'#304260',text:'#F4F7FC',text2:'#CBD6EB',text3:'#95A8C8',side:'#1A2538',sideBorder:'rgba(148,175,224,0.18)',top:'rgba(30,42,62,0.92)',topBorder:'rgba(148,175,224,0.18)',meta:'#182233'},
+  ocean:      {label:'Ocean',        icon:'🌊', sun:false, bg:'#12283E',bg2:'#17324D',bg3:'#1E3F60',bg4:'#2C5882',card:'#193654',card2:'#214468',hover:'#29537D',text:'#EDF6FF',text2:'#BDD8F2',text3:'#88B0D6',side:'#152E47',sideBorder:'rgba(100,180,255,0.18)',top:'#17324D',topBorder:'rgba(100,180,255,0.18)',meta:'#12283E'},
+  forest:     {label:'Forest',       icon:'🌲', sun:false, bg:'#152920',bg2:'#1B3328',bg3:'#224032',bg4:'#315C47',card:'#1E382C',card2:'#264738',hover:'#2F5745',text:'#EEFFF5',text2:'#BBE3CC',text3:'#84B59A',side:'#182E24',sideBorder:'rgba(80,210,140,0.18)',top:'#1B3328',topBorder:'rgba(80,210,140,0.18)',meta:'#152920'},
+  royal:      {label:'Royal Purple', icon:'🎩', sun:false, bg:'#211B36',bg2:'#292242',bg3:'#332A52',bg4:'#4A3D78',card:'#2C2447',card2:'#362D57',hover:'#43386B',text:'#F5F1FF',text2:'#CFC2EE',text3:'#9E8EC4',side:'#251E3C',sideBorder:'rgba(170,135,255,0.18)',top:'#292242',topBorder:'rgba(170,135,255,0.18)',meta:'#211B36'},
+  sunset:     {label:'Sunset',       icon:'🌇', sun:false, bg:'#2B1B21',bg2:'#342128',bg3:'#422A32',bg4:'#633D47',card:'#38242C',card2:'#462E37',hover:'#573944',text:'#FFF3F0',text2:'#ECC5BD',text3:'#BA9189',side:'#301E25',sideBorder:'rgba(255,145,115,0.20)',top:'#342128',topBorder:'rgba(255,145,115,0.20)',meta:'#2B1B21'},
+  gold:       {label:'Champagne',    icon:'🥂', sun:false, bg:'#26201A',bg2:'#302820',bg3:'#3D3328',bg4:'#594A36',card:'#332B22',card2:'#40362B',hover:'#4F4335',text:'#FFF9EE',text2:'#E8D6B2',text3:'#B8A480',side:'#2B241D',sideBorder:'rgba(255,210,110,0.20)',top:'#302820',topBorder:'rgba(255,210,110,0.20)',meta:'#26201A'},
   sand:       {label:'Desert Sand',  icon:'🏜️', sun:true,  bg:'#EDE7DA',bg2:'#F4EFE4',bg3:'#FAF6EC',bg4:'#D8CFBA',card:'#FBF8F0',card2:'#F1EBDC',hover:'#F0E9D8',text:'#2E2A20',text2:'#5C5546',text3:'#6F6858',side:'#F2EDE1',sideBorder:'#DDD5C2',top:'#F4EFE4',topBorder:'#DDD5C2',meta:'#F4EFE4'},
   light:      {label:'Day',          icon:'☀️', sun:true,  dockGlass:'rgba(255,255,255,0.58)', dockBorder:'rgba(10,12,40,0.09)', dockText:'#3A4358', bg:'#E9EBEF',bg2:'#F2F3EE',bg3:'#F7F7F3',bg4:'#D9DCE2',card:'#FBFBF8',card2:'#F1F2ED',hover:'#EFEFF9',text:'#20263A',text2:'#4A5266',text3:'#6B7385',side:'#F4F5F0',sideBorder:'#DDE0E6',top:'#F2F3EE',topBorder:'#DDE0E6',meta:'#F2F3EE'},
-  black:      {label:'Pure Black',   icon:'⬛', sun:false, bg:'#000000',bg2:'#050505',bg3:'#0C0C0C',bg4:'#1A1A1A',card:'#0A0A0A',card2:'#111111',hover:'#161616',text:'#F5F5F5',text2:'#B8B8B8',text3:'#787878',side:'#050505',sideBorder:'rgba(255,255,255,0.10)',top:'#050505',topBorder:'rgba(255,255,255,0.10)',meta:'#050505'},
-  gray:       {label:'Dark Gray',    icon:'🩶', sun:false, bg:'#141618',bg2:'#191B1E',bg3:'#232629',bg4:'#33373B',card:'#1B1E21',card2:'#24272B',hover:'#2E3236',text:'#EEF0F2',text2:'#B4BAC2',text3:'#767C86',side:'#191B1E',sideBorder:'rgba(255,255,255,0.10)',top:'#191B1E',topBorder:'rgba(255,255,255,0.10)',meta:'#191B1E'},
-  green:      {label:'Dark Green',   icon:'💚', sun:false, bg:'#07120C',bg2:'#0A1810',bg3:'#10241A',bg4:'#1C4030',card:'#0E2016',card2:'#14291D',hover:'#1B3626',text:'#E9FFF2',text2:'#A5D8BE',text3:'#5F9878',side:'#0A1810',sideBorder:'rgba(46,213,115,0.18)',top:'#0A1810',topBorder:'rgba(46,213,115,0.18)',meta:'#0A1810'},
-  rose:       {label:'Rose Noir',    icon:'🌹', sun:false, bg:'#150B10',bg2:'#1B0F15',bg3:'#271820',bg4:'#422838',card:'#1F1219',card2:'#2B1B23',hover:'#3A2630',text:'#FFF0F5',text2:'#E8B8C8',text3:'#A87E90',side:'#1B0F15',sideBorder:'rgba(255,120,160,0.18)',top:'#1B0F15',topBorder:'rgba(255,120,160,0.18)',meta:'#1B0F15'},
-  cosmic:     {label:'Cosmic',       icon:'🪐', sun:false, bg:'#0B0B1E',bg2:'#0F0F28',bg3:'#181840',bg4:'#282866',card:'#12122E',card2:'#1A1A3E',hover:'#22224E',text:'#F0EEFF',text2:'#B8B0E8',text3:'#7870AC',side:'#0F0F28',sideBorder:'rgba(140,120,255,0.16)',top:'#0F0F28',topBorder:'rgba(140,120,255,0.16)',meta:'#0F0F28'},
+  black:      {label:'Pure Black',   icon:'⬛', sun:false, bg:'#0B0D12',bg2:'#11141B',bg3:'#181C26',bg4:'#272D3C',card:'#141821',card2:'#1C212E',hover:'#242B3B',text:'#F5F7FA',text2:'#C2C8D6',text3:'#8993A8',side:'#0E1117',sideBorder:'rgba(255,255,255,0.12)',top:'#11141B',topBorder:'rgba(255,255,255,0.12)',meta:'#0B0D12'},
+  gray:       {label:'Graphite',     icon:'🩶', sun:false, bg:'#20242A',bg2:'#262B32',bg3:'#30363F',bg4:'#424A56',card:'#2A3038',card2:'#333A44',hover:'#3E4652',text:'#F2F4F7',text2:'#C6CCD6',text3:'#939CA8',side:'#23282E',sideBorder:'rgba(255,255,255,0.12)',top:'#262B32',topBorder:'rgba(255,255,255,0.12)',meta:'#20242A'},
+  green:      {label:'Emerald Night',icon:'💚', sun:false, bg:'#12261C',bg2:'#173024',bg3:'#1E3D2E',bg4:'#2C5943',card:'#1A3628',card2:'#224534',hover:'#2B5540',text:'#ECFFF5',text2:'#B8E2CC',text3:'#82B59A',side:'#152B20',sideBorder:'rgba(60,220,130,0.18)',top:'#173024',topBorder:'rgba(60,220,130,0.18)',meta:'#12261C'},
+  rose:       {label:'Rose Dusk',    icon:'🌹', sun:false, bg:'#261820',bg2:'#301F29',bg3:'#3D2835',bg4:'#593B4E',card:'#33212C',card2:'#402A37',hover:'#4F3444',text:'#FFF2F7',text2:'#ECC5D4',text3:'#BA91A2',side:'#2B1B24',sideBorder:'rgba(255,140,180,0.20)',top:'#301F29',topBorder:'rgba(255,140,180,0.20)',meta:'#261820'},
+  cosmic:     {label:'Cosmic Slate', icon:'🪐', sun:false, bg:'#191B34',bg2:'#202342',bg3:'#292D54',bg4:'#3C4278',card:'#24274A',card2:'#2E325C',hover:'#393E70',text:'#F3F2FF',text2:'#C7C3ED',text3:'#9490C4',side:'#1D1F3B',sideBorder:'rgba(150,135,255,0.18)',top:'#202342',topBorder:'rgba(150,135,255,0.18)',meta:'#191B34'},
 };
 function toggleTheme(){ /* header quick-toggle: Day ⇄ Royal Night, remembers the pick */ currentTheme=currentTheme==='light'?'midnight':'light';applyTheme(true); }
 function chooseTheme(choice){
@@ -18080,19 +18077,10 @@ setInterval(function(){
          ONE surface, ONE owner: the sheet paints to the floor and NOTHING is
          reserved under the sign-in row — the user's own picture is the last
          thing on the screen, exactly as asked. */
-      .side{position:fixed;left:0;right:0;top:0;bottom:0;z-index:1001;width:100%;max-width:none;height:100dvh;max-height:none;opacity:0;transition:opacity .22s ease;border-radius:0;box-shadow:none;overflow-y:auto;overscroll-behavior:contain;padding-bottom:0 !important;visibility:hidden;pointer-events:none}
-      /* …and the sign-in row keeps no floor of its own either: the avatar
-         circle's bottom edge IS the bottom edge of the page. align-items
-         matters as much as the padding here — the row's tallest child is the
-         name/PIN/badge block, so with the default center alignment the 36px
-         avatar centres against it and floats ~11px clear of the bottom edge, so the
-         avatar's OWN row alignment is a first-class part of "nothing under it".
-         The avatar's bottom edge IS the bottom edge of the page. */
+      .side{position:fixed;left:0;right:0;top:0;bottom:0;z-index:1001;width:100%;max-width:none;height:auto;opacity:0;transition:opacity .22s ease;border-radius:0;box-shadow:none;overflow-y:auto;overscroll-behavior:contain;padding-bottom:66px !important;visibility:hidden;pointer-events:none}
       .side .side-user{padding-bottom:0 !important;align-items:flex-end !important}
       .side.open{opacity:1;visibility:visible;pointer-events:auto}
-      .side.open::after{content:'';position:fixed;left:0;right:0;bottom:calc(100px + env(safe-area-inset-bottom));height:1px;background:transparent}
-      /* the dock stays visible at the very bottom — the sheet floats ABOVE it,
-         clear of the dock's top edge so the sheet header never covers the nav */
+      .side.open::after{display:none!important}
       body.side-open #mTabbar{display:flex!important}
       /* ---- ONE TV: every inline write in the live-render templates now has a
          stylesheet owner, so the theme's tokens (--line-2, --raise-4, --grad1,
@@ -18118,7 +18106,7 @@ setInterval(function(){
       .one-calls-action:active{transform:scale(.97)}
       /* The speed-dial tray inside the hero: same light glass, so the panel no
          longer depends on which theme's raise/line tokens happen to be active. */
-      .one-calls-sd{background:rgba(255,255,255,0.10)!important;border:1px solid rgba(255,255,255,0.18)!important}
+      .one-calls-sd{background:var(--card)!important;border:1px solid var(--line-1,var(--bg4))!important}
       .one-calls-cta{border:1px solid rgba(255,255,255,0.16);background:var(--grad1);color:#fff !important;box-shadow:0 10px 24px -10px rgba(10,80,180,0.8)}
       /* TV channel art keeps its black stage + white card art — that is stage
          chrome, not theme surface, and stays hardcoded on purpose. */
@@ -18131,33 +18119,13 @@ setInterval(function(){
          A plain scrim dims without touching a single pixel of the page. */
       /* The menu scrim stops exactly where the dock begins, so the dock stays
          legible under it with no strip of half-dimmed page between the two. */
-      .side-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);backdrop-filter:none !important;-webkit-backdrop-filter:none !important;z-index:999;bottom:var(--one-dock-h,72px)}
+      .side-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);backdrop-filter:none !important;-webkit-backdrop-filter:none !important;z-index:999;bottom:0 !important}
       .side-ov.on{display:block}
-      /* iPhone notch / Dynamic Island: push the app header below the sensor
-         housing; pad for landscape ears too. viewport-fit=cover is on, so
-         env() insets are real on iOS standalone. */
-      .main{padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
-      /* Tab-bar clearance: bottom content must never slide under the glass.
-         ONE number, measured (see the shell block above) — this is the same
-         value, stated twice only because the block is injected twice. */
-      .content{padding-bottom:var(--one-dock-h,72px) !important}
-      /* Edge to edge, top: the header's OWN surface extends into the notch
-         strip, so the page backdrop can never show as a band above the app.
-         Guarded to the views that actually render a header — a full-screen
-         chat keeps its own inset handling. */
-      /* Edge to edge, top: the header's OWN surface extends into the notch
-         strip. It must not carry a FIXED height while it does — box-sizing is
-         border-box, so height:56px + a 47px notch inset left a 9px content box
-         and a 24px title overflowing it: the header read as clipped and
-         "blurry" on an iPhone 12 Pro. min-height keeps the 56px bar on every
-         device without a notch and grows it by exactly the inset on the ones
-         that have one. */
-      body:not(.chat-open):not(.chatlist-open) header.top{padding-top:env(safe-area-inset-top);height:auto;min-height:calc(56px + env(safe-area-inset-top))}
+      .main{padding-top:0 !important;padding-left:0 !important;padding-right:0 !important;padding-bottom:0 !important}
+      body:not(.chat-open):not(.chatlist-open) header.top{padding-top:calc(8px + env(safe-area-inset-top,0px));height:auto;min-height:calc(56px + env(safe-area-inset-top,0px))}
       body:not(.chat-open):not(.chatlist-open) .main{padding-top:0 !important}
-      /* In a chat the dock hides and the composer owns the bottom edge — drop
-         the dock clearance so the sticky composer sits flush, WhatsApp-style. */
-      body.chat-open .content{padding-bottom:var(--one-dock-h,74px) !important}
-      body.chat-open #mTabbar{display:flex !important}
+      body.chat-open .content{padding:0 !important}
+      body.chat-open #mTabbar{display:none !important;visibility:hidden !important;pointer-events:none !important}
       body.chat-open #chatMsgs{max-height:none !important}
       .banner h2{font-size:20px}
       .row4{grid-template-columns:repeat(2,1fr)}
@@ -18193,7 +18161,7 @@ setInterval(function(){
       .one-calls-action:active{transform:scale(.97)}
       /* The speed-dial tray inside the hero: same light glass, so the panel no
          longer depends on which theme's raise/line tokens happen to be active. */
-      .one-calls-sd{background:rgba(255,255,255,0.10)!important;border:1px solid rgba(255,255,255,0.18)!important}
+      .one-calls-sd{background:var(--card)!important;border:1px solid var(--line-1,var(--bg4))!important}
       .one-calls-cta{border:1px solid rgba(255,255,255,0.16);background:var(--grad1);color:#fff !important;box-shadow:0 10px 24px -10px rgba(10,80,180,0.8)}
     }`;
     document.head.appendChild(st);
@@ -21871,12 +21839,12 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
       '.one-calls-action{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;font-size:13px!important;padding:15px 10px!important}',
       '.one-calls-action svg{width:21px;height:21px;stroke-width:2.15}',
       '.one-calls-redial svg{width:19px;height:19px;stroke-width:2.2}',
-      '.one-calls-hero{background:radial-gradient(ellipse at 92% 8%,rgba(52,211,153,.52),transparent 52%),radial-gradient(ellipse at 8% 92%,rgba(56,189,248,.42),transparent 55%),linear-gradient(135deg,#047857 0%,#0D9488 48%,#0284C7 100%)!important;border:1px solid rgba(167,243,208,.42)!important;box-shadow:inset 0 1px rgba(255,255,255,.32),0 22px 52px -24px rgba(4,120,87,.58)!important;color:#FFFFFF!important}',
+      '.one-calls-hero.one-calls-studio{background:transparent!important;border:none!important;outline:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}',
       '.one-calls-hero .one-calls-head{gap:14px;flex-wrap:wrap}.one-calls-head>div:first-child{flex:1;min-width:190px}',
       '.onex-callacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}',
-      '.one-calls-hero .one-calls-action{flex-direction:column;min-height:88px;background:rgba(255,255,255,.16)!important;color:#FFFFFF!important;border:1px solid rgba(255,255,255,.28)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px rgba(255,255,255,.25)}',
-      '.one-calls-hero .one-calls-cta{background:#ECFDF5!important;color:#065F46!important;border-color:#A7F3D0!important;box-shadow:0 10px 24px -10px rgba(6,95,70,.5)!important}',
-      '.one-calls-hero .one-calls-sd{margin-top:16px;background:rgba(6,78,59,.30)!important;border:1px solid rgba(255,255,255,.18)!important}',
+      '.one-calls-hero .one-calls-action{flex-direction:column;min-height:84px;background:var(--card)!important;color:var(--text)!important;border:1px solid var(--line-1,var(--bg4))!important;box-shadow:0 8px 24px -16px rgba(15,23,42,.22)!important}',
+      '.one-calls-hero .one-calls-cta{background:linear-gradient(135deg,#059669,#0EA5E9)!important;color:#FFFFFF!important;border-color:rgba(167,243,208,.45)!important;box-shadow:0 12px 28px -12px rgba(5,150,105,.52)!important}',
+      '.one-calls-hero .one-calls-sd{margin-top:0;background:var(--card)!important;border:1px solid var(--line-1,var(--bg4))!important}',
       '.one-calls-hero .onex-trustline{gap:6px}.one-calls-hero .onex-trust{font-size:10.5px;padding:5px 8px}',
       '@media(max-width:400px){.one-calls-action{font-size:11px!important;padding:12px 5px!important}.onex-callacts{gap:7px}}',
       /* Explicit studio ink wins over app-wide theme overrides. Blur never
@@ -22092,7 +22060,7 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
       @media(min-width:1100px){.one-workspace{grid-template-columns:minmax(0,1fr) minmax(240px,300px)}.one-workspace-rail{position:sticky;top:16px}.one-workspace .one-pro-source,.one-workspace .one-intel-source{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.one-pro-source>.card:first-child,.one-intel-source>.card:first-child,.one-intel-filters,.one-pro-source>.card:last-child,.one-intel-source>.card:last-child{grid-column:1/-1}.one-workspace-source>.card{margin-bottom:0!important}}
       @media(max-width:1099px) and (min-width:821px){.one-workspace-rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
       @media(max-width:820px){.one-workspace{gap:16px}.one-workspace-rail{grid-template-columns:1fr}.one-workspace-card{padding:18px}.one-workspace-source .card{overflow-wrap:anywhere}.one-workspace-source input,.one-workspace-source select{max-width:100%}}
-      .one-calls-hero.one-calls-studio{background:none!important;box-shadow:none!important;border:0;padding:0!important;overflow:visible;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr);gap:16px}
+      .one-calls-hero.one-calls-studio{background:transparent!important;box-shadow:none!important;border:none!important;outline:none!important;border-radius:0!important;padding:0!important;overflow:visible;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr);gap:16px}
       .one-call-story{position:relative;padding:30px;border-radius:28px;background:radial-gradient(ellipse at 92% 6%,rgba(52,211,153,.66),transparent 54%),radial-gradient(ellipse at 8% 94%,rgba(56,189,248,.52),transparent 56%),linear-gradient(135deg,#059669 0%,#0EA5E9 54%,#4F46E5 100%)!important;color:#fff!important;overflow:hidden;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:330px;border:1px solid rgba(255,255,255,.32)!important;box-shadow:0 22px 54px -22px rgba(14,165,233,.58),inset 0 1px 0 rgba(255,255,255,.38)!important}
       .one-call-story:after{content:'';width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.22);position:absolute;right:-70px;top:70px;box-shadow:0 0 0 40px rgba(255,255,255,.07),0 0 0 80px rgba(255,255,255,.035);pointer-events:none}
       .one-call-story .one-calls-title{font-size:20px!important;letter-spacing:-.4px!important;font-weight:800!important;opacity:1;color:#fff!important}.one-call-story h3{font-family:'Sora','Inter',-apple-system,sans-serif;font-size:clamp(28px,3.3vw,40px);line-height:1.14;font-weight:800;max-width:440px;letter-spacing:-1.2px;color:#fff!important}
