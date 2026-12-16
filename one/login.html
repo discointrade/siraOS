@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=301"></script>
+  <script src="one-sovereign-runtime.js?v=400"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -136,7 +136,7 @@
   </script>
   <link rel="mask-icon" href="icons/icon.svg?v=4518fb105b" color="#4F46E5">
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=301">
+  <link rel="stylesheet" href="one-v3-polish.css?v=400">
 </head>
 <body class="one-login-v3">
   <a href="./" class="one-v3-back-home">← ONE Passport</a>
@@ -159,9 +159,9 @@
       <!-- LOGIN FORM (PIN-first — the ONE identity, like a BlackBerry PIN) -->
       <form class="auth-form active" id="loginForm" onsubmit="handleLogin(event)">
         <div class="form-group">
-          <label class="form-label">ONE PIN</label>
-          <input class="form-input" id="loginPin" placeholder="e.g. 7429 3816" inputmode="numeric" autocomplete="off" maxlength="9" required style="font-family:'JetBrains Mono',monospace;letter-spacing:3px;font-size:17px;text-align:center">
-          <div class="form-hint" style="text-align:center">Your 8-digit ONE Passport number — spaces optional</div>
+          <label class="form-label">ONE PIN or siraOS Email</label>
+          <input class="form-input" id="loginPin" placeholder="e.g. 1111 1111 or email@domain.com" autocomplete="username" maxlength="80" required style="font-family:'JetBrains Mono',monospace;letter-spacing:1px;font-size:15.5px;text-align:center">
+          <div class="form-hint" style="text-align:center">Enter your 8-digit ONE PIN (e.g. 1111 1111) or your registered siraOS email</div>
         </div>
         <div class="form-group" id="loginPwGroup">
           <label class="form-label">Password</label>
@@ -176,10 +176,10 @@
           <a href="#" onclick="switchTab('signup');return false;" style="font-size:13px;color:#93C5FD;font-weight:600;text-decoration:none;">No account? Create one</a>
         </div>
         <button type="submit" class="btn btn-primary" id="loginBtn">Sign In</button>
-        <div class="divider"><span>or</span></div>
-        <div class="one-v3-instant-wrap">
-          <button type="button" class="one-v3-instant-btn" id="instantLaunchBtn" onclick="window.ONE_LAUNCH_INSTANT()">⚡ Instant Sovereign Web Launch (No Signup)</button>
-          <div style="text-align:center;font-size:12px;color:#CBD5E1;line-height:1.45">Provisions a temporary encrypted ONE PIN immediately so you can explore Ping PIN chat, Live AI, 3D Passport &amp; 996 TV channels right now.</div>
+        <div class="divider"><span>unified siraOS cloud</span></div>
+        <div style="text-align:center;font-size:12.5px;color:#CBD5E1;line-height:1.5;margin-top:8px">
+          Sign in with your permanent <strong style="color:#7DD3FC">ONE PIN</strong> (e.g. <code>1111 1111</code>) or your <strong style="color:#7DD3FC">siraOS Central Email</strong>.<br>
+          All existing ONE Passport &amp; siraOS accounts are unified on Cloudflare D1.
         </div>
       </form>
       
@@ -459,8 +459,8 @@
       const pinRaw = document.getElementById('loginPin').value.trim();
       const digits = pinRaw.replace(/\D/g, '');
       const btn = document.getElementById('loginBtn');
-      if (digits.length !== 8) { showToast('Enter your 8-digit ONE PIN', 'error'); return; }
-      const pin = 'ON-' + digits.slice(0, 4) + '-' + digits.slice(4);
+      const isEmail = pinRaw.includes('@'); if (!isEmail && digits.length !== 8) { showToast('Enter a valid 8-digit ONE PIN (e.g. 1111 1111) or your email address', 'error'); return; }
+      const pin = isEmail ? pinRaw : ('ON-' + digits.slice(0, 4) + '-' + digits.slice(4));
       
       if (otpMode && !otpSent) {
         // Step 1: request the code

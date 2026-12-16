@@ -280,7 +280,7 @@
           <div class="op-brand-sub"><span class="op-dot"></span> Encrypted Ping PIN &amp; HD VoIP</div>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><a href="../one/" style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;font-size:0.75rem;font-weight:800;text-decoration:none;white-space:nowrap">✨ Full Web OS v3 →</a><button type="button" class="op-pin-pill" id="topPinCopy" title="Tap to copy your Ping PIN">PIN: <span id="topPinVal">1P-…</span> 📋</button></div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><a href="../one/" style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;font-size:0.75rem;font-weight:800;text-decoration:none;white-space:nowrap">✨ ONE Passport v4.0 →</a><button type="button" class="op-pin-pill" id="topPinCopy" title="Tap to copy your Ping PIN">PIN: <span id="topPinVal">1P-…</span> 📋</button></div>
     </header>
 
     <!-- Main Content Views -->
@@ -288,7 +288,7 @@
       <!-- TAB 1: CHATS & PING -->
       <section class="op-view active" id="view-chats">
         <div class="op-search-bar">
-          <input type="text" id="pingPinInput" placeholder="Enter a Ping PIN (e.g. 1P-SIRA-0001) to connect…">
+          <input type="text" id="pingPinInput" placeholder="Enter a Ping PIN (e.g. ON-1111-1111) to connect…">
           <button type="button" class="op-btn-ping" id="connectPinBtn">Ping +</button>
         </div>
         <div class="thread-list" id="threadList"></div>
@@ -301,7 +301,7 @@
             <h3>📞 Sovereign HD VoIP &amp; Video Calling</h3>
             <p>End-to-end encrypted peer-to-peer VoIP audio and video calling over your ONE Passport Ping PIN — zero phone number exposure, crystal-clear Opus 48kHz audio.</p>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <input id="voipDialPin" type="text" value="1P-SIRA-0001" placeholder="Enter Ping PIN" style="flex:1; min-width:150px; padding:10px 12px; border-radius:11px; border:1px solid var(--line); background:var(--surface); color:#fff; font-family:ui-monospace,monospace;">
+              <input id="voipDialPin" type="text" value="ON-1111-1111" placeholder="Enter Ping PIN" style="flex:1; min-width:150px; padding:10px 12px; border-radius:11px; border:1px solid var(--line); background:var(--surface); color:#fff; font-family:ui-monospace,monospace;">
               <button type="button" class="btn-op primary" onclick="startVoipCall(document.getElementById('voipDialPin').value, false)">📞 Audio Call</button>
               <button type="button" class="btn-op emerald" onclick="startVoipCall(document.getElementById('voipDialPin').value, true)">🎥 Video Call</button>
             </div>
@@ -361,7 +361,7 @@
           </div>
           <div class="op-card">
             <h3>🔔 Support &amp; Direct Escalation</h3>
-            <p>Need instant technical engineering help from Sir A? Ping <code>1P-SIRA-0001</code> in Chats, email <a href="mailto:nosa.telecom@msn.com" style="color:#60a5fa;">nosa.telecom@msn.com</a>, or start an encrypted WhatsApp escalation.</p>
+            <p>Need instant technical engineering help from Sir A? Ping <code>ON-1111-1111</code> in Chats, email <a href="mailto:nosa.telecom@msn.com" style="color:#60a5fa;">nosa.telecom@msn.com</a>, or start an encrypted WhatsApp escalation.</p>
             <button type="button" class="btn-op emerald" onclick="openWhatsAppEscalation()">💬 Escalate to WhatsApp</button>
           </div>
         </div>
@@ -374,7 +374,7 @@
           <div class="th-avatar" id="crAvatar" style="width:40px; height:40px; font-size:0.9rem;">SA</div>
           <div style="min-width:0;">
             <div style="font-weight:800; font-size:0.94rem;" id="crTitle">Sir A · Official Support</div>
-            <div style="font-size:0.72rem; color:var(--emerald);" id="crSub">● PIN: 1P-SIRA-0001 · AI + Live Desk</div>
+            <div style="font-size:0.72rem; color:var(--emerald);" id="crSub">● PIN: ON-1111-1111 · AI + Live Desk</div>
           </div>
           <div class="cr-actions">
             <button type="button" class="cr-icon-btn" id="crAudioBtn" title="HD Audio Call">📞</button>
@@ -451,7 +451,7 @@
 
       const defaultThreads = [
         {
-          pin: '1P-SIRA-0001',
+          pin: 'ON-1111-1111',
           name: 'Sir A · Official siraOS Support',
           badge: 'OFFICIAL AI + LIVE',
           avatar: '../images/nosakhare-alex-usiomoifo.jpg',
@@ -479,7 +479,7 @@
       let threads = [];
       try { threads = JSON.parse(localStorage.getItem(STORAGE_THREADS) || 'null') || defaultThreads; } catch (_) { threads = defaultThreads; }
       let calls = [];
-      try { calls = JSON.parse(localStorage.getItem(STORAGE_CALLS) || 'null') || [{ pin: '1P-SIRA-0001', name: 'Sir A · Official Support', type: 'HD Audio', at: 'Ready for VoIP' }]; } catch (_) {}
+      try { calls = JSON.parse(localStorage.getItem(STORAGE_CALLS) || 'null') || [{ pin: 'ON-1111-1111', name: 'Sir A · Official Support', type: 'HD Audio', at: 'Ready for VoIP' }]; } catch (_) {}
 
       let activePin = null;
       let voipStream = null;
@@ -590,7 +590,7 @@
         renderMessages();
         renderThreads();
 
-        if (activePin === '1P-SIRA-0001') {
+        if (activePin === 'ON-1111-1111') {
           // Try live AI backend first, fallback seamlessly to built-in sovereign AI agent
           let replyHtml = '';
           try {
@@ -618,7 +618,7 @@
       }
 
       window.startVoipCall = async function (pin, withVideo) {
-        const targetPin = String(pin || activePin || '1P-SIRA-0001').trim().toUpperCase();
+        const targetPin = String(pin || activePin || 'ON-1111-1111').trim().toUpperCase();
         const t = threads.find(x => x.pin === targetPin) || { name: `Ping Peer (${targetPin})`, avatar: '' };
         document.getElementById('voipName').textContent = t.name;
         document.getElementById('voipAvatar').innerHTML = t.avatar ? `<img src="${t.avatar}" alt="">` : targetPin.slice(-4);
@@ -721,7 +721,7 @@
       renderCalls();
 
       if (urlParams.get('support') === '1' || urlParams.get('chat') === 'sira') {
-        openThread('1P-SIRA-0001');
+        openThread('ON-1111-1111');
       }
       if ('serviceWorker' in navigator && location.protocol === 'https:') {
         navigator.serviceWorker.register('./sw.js').catch(() => {});

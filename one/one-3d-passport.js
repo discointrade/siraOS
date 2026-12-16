@@ -212,7 +212,7 @@
 
   function readIdentity() {
     var name = 'NOSAKHARE ALEX U. (SIR A)';
-    var pin = '7429 3816';
+    var pin = '1111 1111';
     var creds = 3;
     var verified = true;
     var country = 'IRL';

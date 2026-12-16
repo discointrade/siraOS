@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=301"></script>
+  <script src="one-sovereign-runtime.js?v=400"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -5258,7 +5258,7 @@
     .connector-info h3, .demo-info h3 { color: var(--band-accent); }
   </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=301">
+  <link rel="stylesheet" href="one-v3-polish.css?v=400">
 </head>
 <body>
 
@@ -5458,7 +5458,7 @@
     <div class="hero-badge" style="margin-bottom:18px;padding:7px 16px">
       <img src="icons/icon.svg?v=4518fb105b" alt="" width="20" height="20" style="width:20px;height:20px;border-radius:6px;display:block">
       <span class="dot"></span>
-      <span>ONE PASSPORT v3.0.0 · Sovereign Messenger, Live TV &amp; Personal OS</span>
+      <span>ONE PASSPORT v4.0.0 · Sovereign Messenger, Live TV &amp; Personal OS</span>
     </div>
 
     <h1 class="hero-title">
@@ -5476,14 +5476,14 @@
       <div class="one-v3-cmd-copy">
         <div class="one-v3-cmd-kicker">
           <img src="icons/icon.svg?v=4518fb105b" alt="ONE Sovereign Crest" width="22" height="22" style="width:22px;height:22px;border-radius:6px;display:inline-block">
-          <span>SOVEREIGN FLAGSHIP v3.0.0 · ZERO PHONE NUMBER · E2EE BY DEFAULT</span>
+          <span>SOVEREIGN FLAGSHIP v4.0.0 · NATIVE MOBILE + CLOUDFLARE DURABLE OBJECTS · ZERO PHONE NUMBER · E2EE BY DEFAULT</span>
         </div>
         <div class="one-v3-cmd-title">Launch ONE Passport Web OS Instantly or Install Native</div>
         <p id="heroApkMeta" class="one-v3-cmd-sub">Permanent ONE PIN messaging · HD Voice &amp; Video · 996 verified Live TV &amp; Radio channels · 3D eIDAS 2.0 ID Wallet</p>
       </div>
       <div class="one-v3-cmd-actions">
-        <a href="dashboard.html?instant=1" class="one-v3-btn-web">🚀 Launch Web App →</a>
-        <a id="heroApkBtn" href="../downloads/OnePassport-Mobile-v10.5.0.apk" download class="one-v3-btn-apk">⬇ Android APK</a>
+        <a href="login.html" class="one-v3-btn-web">🚀 Launch Web App →</a>
+        <a id="heroApkBtn" href="../downloads/OnePassport-Native-v4.0.0.apk" download class="one-v3-btn-apk">⬇ Android APK</a>
         <a href="../downloads/OnePassport-iOS.mobileconfig" download class="one-v3-btn-apk">🍎 Apple iOS</a>
         <a href="login.html" class="one-v3-btn-apk">🔐 Sign In / PIN</a>
       </div>
@@ -5531,7 +5531,7 @@
     </div>
 
     <div class="hero-cta-group">
-      <a href="dashboard.html?instant=1" class="btn-primary" style="background:var(--accent-blue);">
+      <a href="login.html" class="btn-primary" style="background:var(--accent-blue);">
         🚀 Launch ONE Web App
         <span>→</span>
       </a>
@@ -5578,7 +5578,7 @@
 
             <div class="phone-pin-display">
               <div class="phone-pin-label">ONE PIN</div>
-              <div class="phone-pin-number">7429 3816</div>
+              <div class="phone-pin-number">1111 1111</div>
             </div>
 
             <div class="phone-bubble">
@@ -5737,7 +5737,7 @@
             <div class="orbit-dot"></div>
           </div>
           <div class="pin-display-label">ONE PIN</div>
-          <div class="pin-display-number">7429 3816</div>
+          <div class="pin-display-number">1111 1111</div>
           <div class="pin-display-sub">Secured · Verified · Yours</div>
         </div>
       </div>
@@ -7421,7 +7421,7 @@
           phone: {
             brand: 'ONE',
             tagline: 'Your world. Your way.',
-            pin: '7429 3816',
+            pin: '1111 1111',
             items: [
               { icon: '📋', name: 'Tasks', desc: '3 pending today', badge: '', badgeColor: '' },
               { icon: '📅', name: 'Calendar', desc: 'Meeting in 42 min', badge: '', badgeColor: '' },
@@ -9575,7 +9575,7 @@
         if (btn) {
           fetch('android-version.json?t=' + Date.now(), { cache: 'no-store' })
             .then((r) => (r.ok ? r.json() : null))
-            .then((m) => fetch('../downloads/OnePassport-Mobile-v10.5.0.apk', { method: 'HEAD' })
+            .then((m) => fetch('../downloads/OnePassport-Native-v4.0.0.apk', { method: 'HEAD' })
               .then((r) => ({ m, exists: r.ok }))
               .catch(() => ({ m, exists: false })))
             .then(({ m, exists }) => {
@@ -9583,7 +9583,7 @@
               if (m && m.sha256 && exists) {
                 // The APK is cached for hours, so the published hash is what
                 // makes this a link to *this* build rather than yesterday's.
-                btn.href = '../downloads/OnePassport-Mobile-v10.5.0.apk?v=' + String(m.sha256).slice(0, 10);
+                btn.href = '../downloads/OnePassport-Native-v4.0.0.apk?v=' + String(m.sha256).slice(0, 10);
                 btn.setAttribute('download', '');
                 btn.innerHTML = PLAY_MARK + 'Download ONE v' + m.version + ' (APK)';
               }
@@ -9638,7 +9638,7 @@ checkLoginStatus();
   fetch('android-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(m){
     if(!m||!m.sha256)return;
     var mb=m.size?(m.size/1048576).toFixed(1)+' MB':'';
-    btn.href='../downloads/OnePassport-Mobile-v10.5.0.apk?v='+String(m.sha256).slice(0,10);
+    btn.href='../downloads/OnePassport-Native-v4.0.0.apk?v='+String(m.sha256).slice(0,10);
     btn.textContent='⬇ Download Android APK v'+(m.version||'3.0.0')+(mb?' · '+mb:'');
     if(meta)meta.textContent='Verified V2/V3 Release APK · SHA-256 '+String(m.sha256).slice(0,16)+'… · Device Contacts, Live TV & AI Music';
   }).catch(function(){});
