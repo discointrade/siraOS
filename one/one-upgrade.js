@@ -750,13 +750,22 @@
       </div>
     </div>`;
     nav.innerHTML = h;
-    // keep legacy badge elements alive for code that writes to them
+    // keep legacy badge elements strictly hidden in an off-flow container (never paints stray "1" under Settings!)
+    let hiddenTray = $id('oneLegacyBadgeTray');
+    if (!hiddenTray) {
+      hiddenTray = document.createElement('div');
+      hiddenTray.id = 'oneLegacyBadgeTray';
+      hiddenTray.setAttribute('aria-hidden', 'true');
+      hiddenTray.hidden = true;
+      hiddenTray.style.cssText = 'display:none!important;visibility:hidden!important;width:0;height:0;overflow:hidden;position:absolute;pointer-events:none';
+      document.body.appendChild(hiddenTray);
+    }
     ['b_tasks', 'b_pinMsgs'].forEach(idb => {
       if (!$id(idb)) {
         const sp = document.createElement('span');
         sp.id = idb; sp.style.display = 'none';
-        nav.appendChild(sp);
-    }
+        hiddenTray.appendChild(sp);
+      }
     });
   }
   function mapIcon(id) {

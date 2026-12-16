@@ -7,7 +7,7 @@
 :root {
   --one-rail: 1180px;
   --one-app-rail: 1120px;
-  --one-edge: 16px;
+  --one-edge: 14px;
   --one-gutter: max(20px, calc((100% - 1180px) / 2));
 }
 
@@ -223,27 +223,39 @@ body.one-login-v3 input[type="date"] { color-scheme: dark !important; color: #F8
 .one-v3-back-home { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 100px; background: #0F172A; border: 1px solid rgba(148, 163, 184, 0.35); color: #E2E8F0; text-decoration: none; font-size: 12.5px; font-weight: 700; position: fixed; top: 16px; left: 16px; z-index: 40; }
 
 /* ============================================================================
- * PART B: DASHBOARD SHELL v4.1.0 — CRYSTAL-CLEAR TOP CAPSULES (ZERO BLUR),
- * WHATSAPP-EXACT FLUSH BOTTOM DOCK ON ALL PAGES, & IDENTICAL ALIGNMENT EDGES
+ * PART B: DASHBOARD SHELL v4.1.2 — WHATSAPP iOS 26 TRANSPARENT LIQUID GLASS,
+ * EDGE-TO-EDGE SCROLLING (TOP & BOTTOM), FULL-SIZE DOCK AVATAR (NO "YOU"),
+ * EDGE-TO-EDGE MESSAGES, VIBRANT CALLS HERO, & ZERO LEFT/BOTTOM CLIPPING
  * ============================================================================ */
 
 body.one-dash-body #typingIndicator { display: none; }
 body.one-dash-body #typingIndicator.is-active { display: flex !important; }
 
-/* 1. UNIFIED SYMMETRIC RAIL: Top Header, Page Content (#C), and Bottom Dock (#mTabbar)
-      ALL lock onto the exact same left & right screen edges across every device! */
-body.one-dash-body .main {
-  display: flex !important;
-  flex-direction: column !important;
+/* Permanently hide legacy off-flow counter spans so a stray "1" NEVER renders under Settings */
+#b_tasks,
+#b_pinMsgs,
+#oneLegacyBadgeTray {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  pointer-events: none !important;
+}
+
+/* 1. EDGE-TO-EDGE FULL-VIEWPORT SHELL (Top-to-Bottom like WhatsApp iOS — ZERO solid top wall or bottom slab!) */
+html body.one-dash-body .main {
+  display: block !important;
   height: 100dvh !important;
   min-width: 0 !important;
   overflow: hidden !important;
   position: relative !important;
 }
 
-/* Sticky Solid Top Strip — NEVER lets blurred cards bleed behind the capsules! */
-body.one-dash-body header.top {
-  position: sticky !important;
+/* Floating Transparent Top Panel — ONLY scrolling content behind it fades softly (WhatsApp iOS 26 style) */
+html body.one-dash-body:not(.chat-open):not(.chatlist-open) header.top {
+  position: absolute !important;
   top: 0 !important;
   left: 0 !important;
   right: 0 !important;
@@ -255,73 +267,112 @@ body.one-dash-body header.top {
   padding-bottom: 8px !important;
   padding-left: var(--one-edge) !important;
   padding-right: var(--one-edge) !important;
-  background: var(--bg, #0B1120) !important;
+  background: transparent !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border-bottom: 1px solid var(--line-1, rgba(255, 255, 255, 0.06)) !important;
+  border: none !important;
   box-shadow: none !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
   gap: 10px !important;
-  pointer-events: auto !important;
-  flex-shrink: 0 !important;
+  pointer-events: none !important;
   box-sizing: border-box !important;
 }
 
-/* CRYSTAL-CLEAR TOP CAPSULES — ZERO BLUR, RAZOR-SHARP TEXT & SVG ICONS! */
-body.one-dash-body header.top .top-grp,
-body.one-dash-body header.top #topGrpL,
-body.one-dash-body header.top #topGrpR {
-  background: #131C31 !important;
+/* Soft edge fade ONLY for page content scrolling behind the transparent top panel
+   (display:block overrides dashboard.html's header.top::before{display:none!important}!) */
+html body.one-dash-body:not(.chat-open):not(.chatlist-open) header.top::before {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  height: calc(76px + env(safe-area-inset-top, 0px)) !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background: linear-gradient(
+    to bottom,
+    var(--bg, #E9EBEF) 0%,
+    color-mix(in srgb, var(--bg, #E9EBEF) 76%, transparent) 48%,
+    color-mix(in srgb, var(--bg, #E9EBEF) 0%, transparent) 100%
+  ) !important;
+}
+
+/* iOS 26 TRANSPARENT LIQUID GLASS TOP CAPSULES — Translucent luminous glass shell,
+   100% crisp, razor-sharp, unblurred, full-opacity text & icons inside!
+   Default (Light / Day / Sun palettes): frosted crystal glass + sharp #0B1220 ink. */
+html body.one-dash-body header.top .top-grp,
+html body.one-dash-body header.top #topGrpL,
+html body.one-dash-body header.top #topGrpR {
+  pointer-events: auto !important;
+  background: rgba(255, 255, 255, 0.56) !important;
+  backdrop-filter: blur(22px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(200%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow:
+    0 8px 26px -10px rgba(15, 23, 42, 0.18),
+    0 0 0 1px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.04) !important;
+  border-radius: 999px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  color: #0B1220 !important;
+  opacity: 1 !important;
+}
+
+/* Dark / Midnight / Obsidian Palettes: smoked iOS 26 Liquid Glass + razor-sharp #FFFFFF ink */
+html[data-sun="0"] body.one-dash-body header.top .top-grp,
+html[data-sun="0"] body.one-dash-body header.top #topGrpL,
+html[data-sun="0"] body.one-dash-body header.top #topGrpR,
+html[data-theme="midnight"] body.one-dash-body header.top .top-grp,
+html[data-theme="midnight"] body.one-dash-body header.top #topGrpL,
+html[data-theme="midnight"] body.one-dash-body header.top #topGrpR,
+body.one-dash-body.dark header.top .top-grp,
+body.one-dash-body.dark header.top #topGrpL,
+body.one-dash-body.dark header.top #topGrpR {
+  background: rgba(18, 28, 50, 0.48) !important;
+  backdrop-filter: blur(22px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(210%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow:
+    0 8px 26px -10px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+  color: #FFFFFF !important;
+}
+
+/* Everything INSIDE top capsules stays 100% razor-sharp — zero blur, zero faintness */
+html body.one-dash-body header.top .top-grp *,
+html body.one-dash-body header.top #topGrpL *,
+html body.one-dash-body header.top #topGrpR * {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   filter: none !important;
   -webkit-filter: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.55) !important;
-  border-radius: 999px !important;
-  height: 42px !important;
-  min-height: 42px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  color: #F8FAFC !important;
+  text-shadow: none !important;
   opacity: 1 !important;
 }
 
-/* Explicit Light Mode Crisp White Top Capsules */
-body.one-dash-body.light header.top,
-html[data-theme="light"] body.one-dash-body header.top {
-  background: var(--bg, #F4F6FA) !important;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
-}
-body.one-dash-body.light header.top .top-grp,
-body.one-dash-body.light header.top #topGrpL,
-body.one-dash-body.light header.top #topGrpR,
-html[data-theme="light"] body.one-dash-body header.top .top-grp,
-html[data-theme="light"] body.one-dash-body header.top #topGrpL,
-html[data-theme="light"] body.one-dash-body header.top #topGrpR {
-  background: #FFFFFF !important;
-  border: 1px solid rgba(15, 23, 42, 0.14) !important;
-  box-shadow: 0 3px 12px -6px rgba(15, 23, 42, 0.16) !important;
-  color: #0F172A !important;
-}
-
-body.one-dash-body header.top #topGrpL {
+html body.one-dash-body header.top #topGrpL {
   padding: 0 14px 0 8px !important;
   gap: 6px !important;
   flex: 0 1 auto !important;
   max-width: calc(100% - 172px) !important;
 }
-body.one-dash-body header.top #topGrpR {
+html body.one-dash-body header.top #topGrpR {
   padding: 0 6px !important;
   gap: 2px !important;
   flex: 0 0 auto !important;
 }
-body.one-dash-body header.top #topGrpL h2,
-body.one-dash-body header.top #topTitle {
+html body.one-dash-body header.top #topGrpL h2,
+html body.one-dash-body header.top #topTitle {
   display: block !important;
-  font-size: 15.5px !important;
+  font-size: 16px !important;
   font-weight: 800 !important;
   letter-spacing: -0.02em !important;
   color: inherit !important;
@@ -329,10 +380,10 @@ body.one-dash-body header.top #topTitle {
   padding: 0 2px !important;
   opacity: 1 !important;
 }
-body.one-dash-body header.top .top-btn,
-body.one-dash-body header.top .notif-bell,
-body.one-dash-body header.top #topHomeBtn,
-body.one-dash-body header.top #topBackBtn {
+html body.one-dash-body header.top .top-btn,
+html body.one-dash-body header.top .notif-bell,
+html body.one-dash-body header.top #topHomeBtn,
+html body.one-dash-body header.top #topBackBtn {
   width: 34px !important;
   height: 34px !important;
   min-height: 34px !important;
@@ -345,58 +396,170 @@ body.one-dash-body header.top #topBackBtn {
   justify-content: center !important;
   padding: 0 !important;
 }
-body.one-dash-body header.top .top-btn svg,
-body.one-dash-body header.top .notif-bell svg,
-body.one-dash-body header.top #topHomeBtn svg,
-body.one-dash-body header.top #topBackBtn svg {
-  width: 19px !important;
-  height: 19px !important;
+html body.one-dash-body header.top .top-btn svg,
+html body.one-dash-body header.top .notif-bell svg,
+html body.one-dash-body header.top #topHomeBtn svg,
+html body.one-dash-body header.top #topBackBtn svg {
+  width: 20px !important;
+  height: 20px !important;
   stroke: currentColor !important;
-  stroke-width: 2px !important;
+  stroke-width: 2.15px !important;
   opacity: 1 !important;
   filter: none !important;
 }
 
-/* 2. UNIFIED PAGE CONTENT RAIL (#C) — Identical left/right margins on EVERY page! */
-body.one-dash-body #C,
-body.one-dash-body .content {
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
+/* 2. EDGE-TO-EDGE FULL-HEIGHT CONTENT RAIL (#C) — Symmetric WhatsApp Left/Right Margins,
+      ZERO left-edge overflow, and generous bottom scroll clearance so NOTHING hides behind the dock! */
+html body.one-dash-body:not(.chat-open):not(.chatlist-open) #C,
+html body.one-dash-body:not(.chat-open):not(.chatlist-open) .content {
+  position: relative !important;
+  width: 100% !important;
+  height: 100dvh !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
-  padding-top: 14px !important;
+  padding-top: calc(64px + env(safe-area-inset-top, 0px)) !important;
   padding-left: var(--one-edge) !important;
   padding-right: var(--one-edge) !important;
-  padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px)) !important;
+  scroll-padding-top: calc(68px + env(safe-area-inset-top, 0px)) !important;
+  scroll-padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px)) !important;
   box-sizing: border-box !important;
 }
-body.one-dash-body #C > .one-dashboard,
-body.one-dash-body #C > div,
-body.one-dash-body #C > section {
+
+/* Eliminate ALL negative-margin left/right overflow across every non-chat page */
+html body.one-dash-body:not(.chatlist-open):not(.chat-open) #C > *,
+html body.one-dash-body:not(.chatlist-open):not(.chat-open) .oneBleed,
+html body.one-dash-body:not(.chatlist-open):not(.chat-open) .one-day-summary,
+html body.one-dash-body:not(.chatlist-open):not(.chat-open) .one-family-cover,
+html body.one-dash-body:not(.chatlist-open):not(.chat-open) .op-cover {
   max-width: 100% !important;
+  min-width: 0 !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
   box-sizing: border-box !important;
 }
+html body.one-dash-body:not(.chatlist-open):not(.chat-open) #C > * {
+  width: 100% !important;
+}
+html body.one-dash-body:not(.chatlist-open):not(.chat-open) #C * {
+  box-sizing: border-box;
+}
 
-/* Desktop (>= 821px): Align header.top, #C, AND #mTabbar onto the exact 1120px rail inside .main */
-@media (min-width: 821px) {
-  body.one-dash-body header.top {
-    padding-left: max(var(--one-edge), calc((100% - var(--one-app-rail)) / 2)) !important;
-    padding-right: max(var(--one-edge), calc((100% - var(--one-app-rail)) / 2)) !important;
-  }
-  body.one-dash-body #C,
-  body.one-dash-body .content {
-    padding-left: max(var(--one-edge), calc((100% - var(--one-app-rail)) / 2)) !important;
-    padding-right: max(var(--one-edge), calc((100% - var(--one-app-rail)) / 2)) !important;
-    padding-bottom: 90px !important;
+/* Sidebar / Mobile Launcher Drawer ("You" menu) — clear bottom items cleanly above dock */
+html body.one-dash-body .side-nav {
+  padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+}
+@media (max-width: 820px) {
+  html body.one-dash-body .side {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 
-/* 3. WHATSAPP-EXACT FLUSH BOTTOM DOCK — ALWAYS VISIBLE ON ALL PAGES, RIGHT NEAR BOTTOM EDGE,
-      ALIGNED EDGE-FOR-EDGE WITH TOP PANEL & ALL PAGE CONTENTS! */
-html body.one-dash-body #mTabbar#mTabbar,
-html body.one-dash-body.chat-open #mTabbar#mTabbar,
+/* Desktop (>= 821px): Align header.top, #C, AND #mTabbar onto the exact 1120px rail inside .main */
+@media (min-width: 821px) {
+  html body.one-dash-body:not(.chat-open):not(.chatlist-open) header.top {
+    padding-left: max(var(--one-edge), calc((100% - var(--one-app-rail)) / 2)) !important;
+    padding-right: max(var(--one-edge), calc((100% - var(--one-app-rail)) / 2)) !important;
+  }
+  html body.one-dash-body:not(.chat-open):not(.chatlist-open) #C,
+  html body.one-dash-body:not(.chat-open):not(.chatlist-open) .content {
+    padding-left: max(var(--one-edge), calc((100% - var(--one-app-rail)) / 2)) !important;
+    padding-right: max(var(--one-edge), calc((100% - var(--one-app-rail)) / 2)) !important;
+    padding-bottom: 112px !important;
+  }
+}
+
+/* 3. WHATSAPP-EXACT EDGE-TO-EDGE MESSAGES (#pinping Chat List & #chatPage Open Chat)
+      ZERO empty blank gap at top, ZERO empty blank gap at bottom! */
+html body.one-dash-body.chatlist-open header.top,
+html body.one-dash-body.chat-open header.top {
+  display: none !important;
+}
+html body.one-dash-body.chatlist-open #C,
+html body.one-dash-body #C:has(.waFill) {
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 100dvh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+html body.one-dash-body .oneBleed.waFill {
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 100dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: var(--bg) !important;
+}
+html body.one-dash-body .oneBleed.waFill .waTop {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 20 !important;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) var(--one-edge) 10px !important;
+  background: color-mix(in srgb, var(--bg, #E9EBEF) 76%, transparent) !important;
+  backdrop-filter: blur(22px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(200%) !important;
+  border-bottom: 1px solid var(--line-1, rgba(15, 23, 42, 0.08)) !important;
+}
+html body.one-dash-body .oneBleed.waFill .waList {
+  flex: 1 1 auto !important;
+  padding: 4px 0 calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+  background: transparent !important;
+}
+html body.one-dash-body .oneBleed.waFill .waRow {
+  padding: 11px var(--one-edge) !important;
+  border-radius: 0 !important;
+}
+html body.one-dash-body .oneBleed.waFill .waFoot {
+  padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Open 1-on-1 Chat Thread (#chatPage): True Edge-to-Edge Top=0 to Bottom=0 (Zero blank gaps, WhatsApp-exact!) */
+html body.one-dash-body.chat-open #C {
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+html body.one-dash-body.chat-open #mTabbar#mTabbar {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html body.one-dash-body.chat-open #chatPage {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 100dvh !important;
+  width: 100% !important;
+}
+@media (min-width: 821px) {
+  html body.one-dash-body.chat-open #chatPage {
+    left: 240px !important;
+    width: calc(100% - 240px) !important;
+  }
+}
+html body.one-dash-body.chat-open #oneChatHead {
+  padding-top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+  padding-left: 10px !important;
+  padding-right: 12px !important;
+  background: color-mix(in srgb, var(--bg2, #F2F3EE) 80%, transparent) !important;
+  backdrop-filter: blur(22px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(200%) !important;
+  border-bottom: 1px solid var(--line-1, rgba(15, 23, 42, 0.08)) !important;
+}
+html body.one-dash-body.chat-open #chatComposer {
+  padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  background: var(--bg) !important;
+}
+html body.one-dash-body.chat-open.one-kb-up #chatComposer {
+  padding-bottom: 6px !important;
+}
+
+/* 4. iOS 26 TRANSPARENT LIQUID GLASS FLUSH BOTTOM DOCK — CLOSER TO LAST BOTTOM,
+      EDGE-TO-EDGE CONTENT BEHIND IT (ZERO SOLID SPACE BELOW), FULL-SIZE BOLD AVATAR! */
+html body.one-dash-body:not(.chat-open) #mTabbar#mTabbar,
 html body.one-dash-body.chatlist-open #mTabbar#mTabbar,
 html body.one-dash-body.side-open #mTabbar#mTabbar {
   display: flex !important;
@@ -406,7 +569,7 @@ html body.one-dash-body.side-open #mTabbar#mTabbar {
   position: fixed !important;
   left: var(--one-edge) !important;
   right: var(--one-edge) !important;
-  bottom: calc(3px + env(safe-area-inset-bottom, 0px)) !important;
+  bottom: max(2px, env(safe-area-inset-bottom, 2px)) !important;
   width: auto !important;
   max-width: none !important;
   padding: 0 !important;
@@ -418,36 +581,34 @@ html body.one-dash-body.side-open #mTabbar#mTabbar {
 }
 
 @media (min-width: 821px) {
-  html body.one-dash-body #mTabbar#mTabbar,
-  html body.one-dash-body.chat-open #mTabbar#mTabbar,
+  html body.one-dash-body:not(.chat-open) #mTabbar#mTabbar,
   html body.one-dash-body.chatlist-open #mTabbar#mTabbar {
     left: calc(240px + max(var(--one-edge), calc((100vw - 240px - var(--one-app-rail)) / 2))) !important;
     right: max(var(--one-edge), calc((100vw - 240px - var(--one-app-rail)) / 2)) !important;
-    bottom: 6px !important;
+    bottom: 4px !important;
   }
 }
 
-/* Keep chat thread composer resting cleanly right above the flush dock */
-body.one-dash-body.chat-open #chatPage {
-  bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
-}
-
+/* Default (Light / Day) iOS 26 Transparent Liquid Glass Dock */
 html body.one-dash-body #mTabbar .dock-glass {
   pointer-events: auto !important;
   width: 100% !important;
   height: 58px !important;
   min-height: 58px !important;
   padding: 4px 6px !important;
-  border-radius: 29px !important;
+  border-radius: 30px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
   gap: 2px !important;
-  background: #0E1629 !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  box-shadow: 0 8px 26px -8px rgba(0, 0, 0, 0.72) !important;
+  background: rgba(255, 255, 255, 0.56) !important;
+  backdrop-filter: blur(26px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(210%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow:
+    0 12px 32px -10px rgba(15, 23, 42, 0.22),
+    0 0 0 1px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
   overflow: visible !important;
 }
 html body.one-dash-body #mTabbar .dock-glass::before,
@@ -455,44 +616,57 @@ html body.one-dash-body #mTabbar .dock-glass::after {
   display: none !important;
 }
 
-html body.one-dash-body.light #mTabbar .dock-glass,
-html[data-theme="light"] body.one-dash-body #mTabbar .dock-glass {
-  background: #FFFFFF !important;
-  border: 1px solid rgba(15, 23, 42, 0.14) !important;
-  box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.22) !important;
+/* Dark / Midnight / Obsidian iOS 26 Transparent Liquid Glass Dock */
+html[data-sun="0"] body.one-dash-body #mTabbar .dock-glass,
+html[data-theme="midnight"] body.one-dash-body #mTabbar .dock-glass,
+body.one-dash-body.dark #mTabbar .dock-glass {
+  background: rgba(18, 28, 48, 0.48) !important;
+  backdrop-filter: blur(26px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(210%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow:
+    0 12px 34px -10px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
 }
 
 html body.one-dash-body #mTabbar .one-dock-btn,
 html body.one-dash-body #mTabbar button {
-  height: 48px !important;
-  min-height: 48px !important;
+  height: 50px !important;
+  min-height: 50px !important;
   padding: 2px 4px !important;
-  border-radius: 24px !important;
+  border-radius: 25px !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 2px !important;
   flex: 1 1 0 !important;
-  color: #CBD5E1 !important;
+  color: #0F172A !important;
   opacity: 1 !important;
+  filter: none !important;
+  backdrop-filter: none !important;
 }
-html body.one-dash-body.light #mTabbar .one-dock-btn,
-html body.one-dash-body.light #mTabbar button,
-html[data-theme="light"] body.one-dash-body #mTabbar .one-dock-btn {
-  color: #334155 !important;
+html[data-sun="0"] body.one-dash-body #mTabbar .one-dock-btn,
+html[data-sun="0"] body.one-dash-body #mTabbar button,
+html[data-theme="midnight"] body.one-dash-body #mTabbar .one-dock-btn,
+body.one-dash-body.dark #mTabbar .one-dock-btn,
+body.one-dash-body.dark #mTabbar button {
+  color: #FFFFFF !important;
 }
 html body.one-dash-body #mTabbar .one-dock-btn.active,
 html body.one-dash-body #mTabbar button.on,
 html body.one-dash-body #mTabbar button[aria-current="page"] {
-  background: rgba(37, 211, 102, 0.18) !important;
-  color: #25D366 !important;
-}
-html body.one-dash-body.light #mTabbar .one-dock-btn.active,
-html body.one-dash-body.light #mTabbar button.on,
-html[data-theme="light"] body.one-dash-body #mTabbar .one-dock-btn.active {
-  background: rgba(5, 150, 105, 0.13) !important;
+  background: rgba(5, 150, 105, 0.16) !important;
   color: #059669 !important;
+}
+html[data-sun="0"] body.one-dash-body #mTabbar .one-dock-btn.active,
+html[data-sun="0"] body.one-dash-body #mTabbar button.on,
+html[data-theme="midnight"] body.one-dash-body #mTabbar .one-dock-btn.active,
+body.one-dash-body.dark #mTabbar .one-dock-btn.active,
+body.one-dash-body.dark #mTabbar button.on {
+  background: rgba(37, 211, 102, 0.24) !important;
+  color: #4ADE80 !important;
 }
 html body.one-dash-body #mTabbar .one-dock-btn .dk {
   width: 44px !important;
@@ -506,7 +680,7 @@ html body.one-dash-body #mTabbar .one-dock-btn .dk svg {
   width: 22px !important;
   height: 22px !important;
   stroke: currentColor !important;
-  stroke-width: 2.1px !important;
+  stroke-width: 2.15px !important;
 }
 html body.one-dash-body #mTabbar .one-dock-btn span.dl {
   font-size: 10px !important;
@@ -514,6 +688,61 @@ html body.one-dash-body #mTabbar .one-dock-btn span.dl {
   line-height: 1.1 !important;
   color: inherit !important;
   opacity: 1 !important;
+}
+
+/* BIG, BOLD, FULL-SIZE DOCK AVATAR PHOTO — NO "You" LABEL, NO CARD, NO SQUARE FRAME! */
+html body.one-dash-body #mTabbar .one-dock-btn[data-t="avatar"] {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  gap: 0 !important;
+}
+html body.one-dash-body #mTabbar .one-dock-btn[data-t="avatar"] .dl {
+  display: none !important;
+}
+html body.one-dash-body #mTabbar .one-dock-btn[data-t="avatar"] .one-dock-photo {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: linear-gradient(135deg, #059669, #0EA5E9) !important;
+  border: 2px solid rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.45) !important;
+  flex-shrink: 0 !important;
+}
+html body.one-dash-body #mTabbar .one-dock-btn[data-t="avatar"].active .one-dock-photo {
+  border-color: #25D366 !important;
+  box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.48), 0 4px 14px -4px rgba(0, 0, 0, 0.45) !important;
+}
+html body.one-dash-body #mTabbar .one-dock-btn[data-t="avatar"] .one-dock-photo img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* 5. LIVELY VIBRANT SOVEREIGN CALLS HERO (Replaces Dull Dark Slate on .one-call-story) */
+html body.one-dash-body .one-call-story {
+  background:
+    radial-gradient(ellipse at 92% 6%, rgba(52, 211, 153, 0.66), transparent 54%),
+    radial-gradient(ellipse at 8% 94%, rgba(56, 189, 248, 0.52), transparent 56%),
+    linear-gradient(135deg, #059669 0%, #0EA5E9 54%, #4F46E5 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  box-shadow: 0 22px 54px -22px rgba(14, 165, 233, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
+  color: #FFFFFF !important;
+}
+html body.one-dash-body .one-call-story .one-call-eyebrow,
+html body.one-dash-body .one-call-story .one-call-caption {
+  color: rgba(240, 253, 250, 0.94) !important;
+}
+html body.one-dash-body .one-calls-studio .one-calls-cta {
+  background: linear-gradient(135deg, #059669, #0EA5E9) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(167, 243, 208, 0.45) !important;
 }
 
 /* 4. COMPACT EDITORIAL HEADER FOR SUB-PAGES (Replaces Cluttered Giant Heroes) */
