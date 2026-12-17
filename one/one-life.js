@@ -1773,7 +1773,7 @@
       headline: 'Zero-Idle Data Engine & Chrome-Scale Desktop Workspace',
       copy: 'Engineered for ultra-low data consumption, offline Mail & Calendar access, background YouTube audio, and studio-grade extensions.',
       cta: 'Explore Sir A Browser',
-      href: 'https://sechvault.com',
+      href: 'https://discointrade.github.io/siraOS/',
       grad: 'linear-gradient(130deg,#0F172A 0%,#1E3A8A 52%,#0EA5E9 100%)',
       accent: '#38BDF8',
       iconName: 'globe'
@@ -1785,7 +1785,7 @@
       headline: 'Persistent Kraken & Multi-Exchange Autonomous Trading',
       copy: 'Live institutional orderbooks, neural signal screening, blockchain vault session persistence, and real-time risk guardrails.',
       cta: 'Launch Sir A Trade',
-      href: 'https://sechvault.com',
+      href: 'https://discointrade.github.io/siraOS/',
       grad: 'linear-gradient(130deg,#06281E 0%,#0F766E 54%,#10B981 100%)',
       accent: '#34D399',
       iconName: 'sparkles'
@@ -1797,7 +1797,7 @@
       headline: 'Liquid-Glass Creative Suite, Media Mixer & Team Approvals',
       copy: '24-bit multi-stem audio mixer with auto-resume memory, 8/8 extensible plugin architecture, and enterprise workspace governance.',
       cta: 'Discover Studio',
-      href: 'https://sechvault.com',
+      href: 'https://discointrade.github.io/siraOS/',
       grad: 'linear-gradient(130deg,#2E1065 0%,#6D28D9 54%,#EC4899 100%)',
       accent: '#F472B6',
       iconName: 'music'
@@ -1809,7 +1809,7 @@
       headline: 'Instant Verified Settlement & Multi-Chain Wallet Desk',
       copy: 'Fast global liquidity, hardware-backed signing verification, and unified balance refresh across global markets.',
       cta: 'Open DISCOINBUY',
-      href: 'https://sechvault.com',
+      href: 'https://discointrade.github.io/siraOS/',
       grad: 'linear-gradient(130deg,#431407 0%,#B45309 52%,#F59E0B 100%)',
       accent: '#FBBF24',
       iconName: 'star'
@@ -1821,7 +1821,7 @@
       headline: 'Zero-Knowledge Encrypted Vault & Precision Live Tracking',
       copy: 'Protect confidential keys offline and monitor fleet, family, and field assets in real time on SechVault Cloud.',
       cta: 'Visit SechVault',
-      href: 'https://sechvault.com',
+      href: 'https://discointrade.github.io/siraOS/',
       grad: 'linear-gradient(130deg,#1F1235 0%,#be123c 55%,#fb7185 100%)',
       accent: '#FDA4AF',
       iconName: 'headset'
@@ -2923,7 +2923,7 @@
       </div>
       <div class="card">
         <div style="font-size:12px;font-weight:700;margin-bottom:8px">Send to PIN</div>
-        <input id="pagerPin" class="fi" placeholder="e.g. ON-7429-3816 or 8 digits" style="border-radius:100px;font-size:13px;margin-bottom:8px">
+        <input id="pagerPin" class="fi" placeholder="ONE-XXXX-XXXX" style="border-radius:100px;font-size:13px;margin-bottom:8px">
         <select id="pagerMsg" class="fi" style="border-radius:12px;font-size:13px;margin-bottom:10px">${pager.quick.map(q => `<option>${esc2(q)}</option>`).join('')}</select>
         <button class="btn" style="width:100%" onclick="ONE_FEATURES.pagerSendPin()">📟 Ping now (with pager tone)</button>
       </div>

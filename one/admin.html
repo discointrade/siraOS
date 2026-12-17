@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ONE Passport · Founder & Admin Command Console</title>
-  <script src="one-sovereign-runtime.js?v=410"></script>
+  <script src="one-sovereign-runtime.js?v=420"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root { --bg:#070C18; --card:#0F172A; --card2:#162036; --line:rgba(255,255,255,0.12); --text:#F8FAFC; --muted:#94A3B8; --accent:#38BDF8; --green:#10B981; --amber:#F59E0B; --red:#EF4444; }
@@ -22,7 +22,7 @@
     @media(max-width:820px){ .kpi-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
     .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; margin-bottom:16px; }
     .kpi-label { font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); font-weight:700; }
-    .kpi-val { font-family:'Sora',sans-serif; font-size:26px; font-weight:800; margin-top:6px; }
+    .kpi-val { font-family:'Sora',sans-serif; font-size:24px; font-weight:800; margin-top:6px; }
     .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
     .tab { padding:8px 15px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--muted); font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }
     .tab.on { background:rgba(56,189,248,0.16); border-color:var(--accent); color:var(--accent); }
@@ -32,13 +32,15 @@
     .mono { font-family:'JetBrains Mono',monospace; }
     .fi, .fs { width:100%; padding:10px 12px; border-radius:10px; background:#091020; border:1px solid var(--line); color:var(--text); font-family:inherit; font-size:13px; }
     .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    @media(max-width:700px){ .grid2{ grid-template-columns:1fr; } }
+    .grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    @media(max-width:700px){ .grid2, .grid3{ grid-template-columns:1fr; } }
     .fg { margin-bottom:12px; }
     .fl { display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:5px; }
     .badge { display:inline-block; padding:3px 8px; border-radius:999px; font-size:10.5px; font-weight:800; }
     .b-ok { background:rgba(16,185,129,0.16); color:var(--green); }
     .b-adm { background:rgba(245,158,11,0.16); color:var(--amber); }
     .tbl-wrap { overflow-x:auto; }
+    .note-box { padding:12px 14px; border-radius:12px; background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.22); font-size:12px; color:#CBD5E1; line-height:1.55; margin-bottom:14px; }
     #toast { position:fixed; bottom:20px; right:20px; padding:12px 18px; border-radius:12px; background:#059669; color:#fff; font-size:13px; font-weight:700; display:none; z-index:99; }
   </style>
 </head>
@@ -48,7 +50,7 @@
       <div class="brand">
         <img src="icons/icon.svg?v=4518fb105b" alt="ONE">
         <span>ONE Passport · Sovereign Admin Console</span>
-        <span class="badge b-ok">v4.1.0 Live D1</span>
+        <span class="badge b-ok">v4.2.0 Live D1</span>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <a href="dashboard.html" class="pill">← Back to Dashboard</a>
@@ -61,7 +63,7 @@
     <div id="authGate" class="card" style="display:block;text-align:center;padding:38px 20px">
       <div style="font-size:38px;margin-bottom:10px">🛡️</div>
       <h2 style="font-family:'Sora',sans-serif;font-size:22px;margin-bottom:8px">Founder / Admin Authentication Required</h2>
-      <p id="authMsg" style="color:var(--muted);font-size:13.5px;max-width:520px;margin:0 auto 20px;line-height:1.6">Sign in with your Founder ONE PIN (<strong>1111 1111</strong>) or admin email to manage the central siraOS D1 directory, 3rd-party Flight API keys, and mileage escrow ledgers.</p>
+      <p id="authMsg" style="color:var(--muted);font-size:13.5px;max-width:520px;margin:0 auto 20px;line-height:1.6">Sign in with your Founder ONE PIN (<strong>1111 1111</strong>) or admin email to manage the central siraOS D1 directory, Global Travel APIs (Flights/Hotels/Cars + Profit Margins), and Real VoIP Carrier APIs.</p>
       <a href="login.html?next=admin.html" class="pill primary" style="padding:12px 24px;font-size:14px">🔐 Sign In as Admin →</a>
     </div>
 
@@ -71,16 +73,17 @@
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);font-weight:800">Authenticated Admin Session</div>
           <div id="adminWho" style="font-family:'Sora',sans-serif;font-size:18px;font-weight:800;margin-top:2px">—</div>
         </div>
-        <div style="font-size:12px;color:var(--muted)">Central DB: <strong style="color:var(--green)">siraOS-D1</strong> · Realtime: <strong style="color:var(--accent)">OnePinRelay DO</strong> · Support: <a href="mailto:nosa.telecom@msn.com" style="color:var(--accent)">nosa.telecom@msn.com</a></div>
+        <div style="font-size:12px;color:var(--muted)">Central DB: <strong style="color:var(--green)">siraOS-D1</strong> · Payments: <strong style="color:var(--green)">siraOS Square/PayPal/Crypto</strong> · Support: <a href="mailto:nosa.telecom@msn.com" style="color:var(--accent)">nosa.telecom@msn.com</a></div>
       </div>
 
       <div class="kpi-grid" id="kpiGrid"></div>
 
       <div class="tabs">
         <button class="tab on" data-t="users" onclick="setTab('users')">👥 Central Users &amp; PINs</button>
-        <button class="tab" data-t="travelapi" onclick="setTab('travelapi')">🔌 3rd-Party Flight &amp; GDS APIs</button>
-        <button class="tab" data-t="bookings" onclick="setTab('bookings')">✈️ Flight Bookings Ledger</button>
-        <button class="tab" data-t="mileage" onclick="setTab('mileage')">🔄 Mileage Escrow Listings</button>
+        <button class="tab" data-t="travelapi" onclick="setTab('travelapi')">✈️ Travel APIs &amp; Profit Engine</button>
+        <button class="tab" data-t="voipapi" onclick="setTab('voipapi')">📞 VoIP Carrier &amp; TURN API</button>
+        <button class="tab" data-t="bookings" onclick="setTab('bookings')">🎫 Travel Orders Ledger</button>
+        <button class="tab" data-t="mileage" onclick="setTab('mileage')">🔄 Mileage Escrow</button>
       </div>
 
       <div id="tabBody"></div>
@@ -90,7 +93,7 @@
 
   <script>
     let DATA = null;
-    let TAB = 'users';
+    let TAB = location.hash === '#voip' ? 'voipapi' : location.hash === '#travel' ? 'travelapi' : 'users';
     const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     function toast(msg, err) {
       const el = document.getElementById('toast');
@@ -98,7 +101,7 @@
       el.style.background = err ? '#DC2626' : '#059669';
       el.style.display = 'block';
       clearTimeout(window.__t);
-      window.__t = setTimeout(() => el.style.display = 'none', 3200);
+      window.__t = setTimeout(() => el.style.display = 'none', 3400);
     }
 
     async function loadAdmin() {
@@ -119,10 +122,10 @@
         document.getElementById('kpiGrid').innerHTML = [
           ['Central Users', s.users || 0, `${s.activeSessions || 0} active sessions`],
           ['E2EE Messages', s.messages || 0, 'Cloudflare D1 + DO Relay'],
-          ['Flight Bookings', s.flightBookings || 0, `${s.trips || 0} trips logged`],
-          ['Mileage Listings', s.mileageListings || 0, `${s.mileageTransfers || 0} swaps/transfers`]
+          ['Travel Orders', s.travelOrders || s.flightBookings || 0, `Service Profit: $${Number(s.travelServiceRevenueUsd || 0).toFixed(2)}`],
+          ['Live APIs', (j.travelApi?.duffelConfigured || j.travelApi?.amadeusConfigured ? 'GDS ON' : 'Setup') + ' · ' + (j.voipApi?.twilioConfigured || j.voipApi?.telnyxConfigured ? 'VoIP ON' : 'Setup'), 'Travel + Telephony']
         ].map(([l, v, sub]) => `<div class="card" style="margin:0"><div class="kpi-label">${l}</div><div class="kpi-val">${v}</div><div style="font-size:11.5px;color:var(--muted);margin-top:4px">${sub}</div></div>`).join('');
-        renderTab();
+        setTab(TAB);
       } catch (e) {
         document.getElementById('authGate').style.display = 'block';
         document.getElementById('authMsg').textContent = 'Unable to connect to live Cloudflare Worker: ' + (e.message || 'network');
@@ -152,46 +155,97 @@
           </tbody></table></div></div>`;
         return;
       }
+
       if (TAB === 'travelapi') {
         const c = DATA.travelApi || {};
         host.innerHTML = `<div class="card">
-          <h3 style="font-size:16px;margin-bottom:6px">🔌 Global 3rd-Party Flight &amp; GDS API Configuration</h3>
-          <p style="font-size:12.5px;color:var(--muted);margin-bottom:16px">Stored securely in Cloudflare D1 <code>website_settings</code>. Powers live flight search, real-time seat availability, and NDC ticketing across Web, Android &amp; iOS.</p>
+          <h3 style="font-size:16px;margin-bottom:6px">✈️ Global Real Travel APIs (Flights, Hotels, Cars) &amp; Service Profit Engine</h3>
+          <div class="note-box">
+            <strong>Best Live Ticketing &amp; Profit Architecture:</strong> Connect <strong>Duffel NDC</strong> (recommended: lets Sir A Studios issue 100% genuine airline e-tickets &amp; real PNRs + Duffel Stays hotels immediately <em>without</em> waiting for IATA accreditation) and/or <strong>Amadeus Live GDS</strong> (flights, hotels &amp; airport car rentals). ONE strips out traditional 12–18% OTA commissions, applies your clean profit markup below, and auto-matches users' verified Frequent Flyer miles so users beat Expedia/Booking prices while Sir A Studios earns net margin on every booking!
+          </div>
           <form onsubmit="saveTravelApi(event)">
             <div class="grid2">
-              <div class="fg"><label class="fl">Active Flight Engine</label><select class="fs" id="aProv"><option value="hybrid" ${c.provider==='hybrid'?'selected':''}>Hybrid (Amadeus/Duffel + Sovereign GDS)</option><option value="amadeus" ${c.provider==='amadeus'?'selected':''}>Amadeus Self-Service Live GDS</option><option value="duffel" ${c.provider==='duffel'?'selected':''}>Duffel Live NDC Flights</option><option value="gds" ${c.provider==='gds'?'selected':''}>ONE Sovereign Built-In GDS</option></select></div>
-              <div class="fg"><label class="fl">Environment</label><select class="fs" id="aEnv"><option value="test" ${c.environment==='test'?'selected':''}>Sandbox / Test</option><option value="production" ${c.environment==='production'?'selected':''}>Live Production</option></select></div>
+              <div class="fg"><label class="fl">Primary Provider</label><select class="fs" id="aProv"><option value="duffel" ${c.provider==='duffel'?'selected':''}>Duffel Live NDC + Stays (Recommended)</option><option value="amadeus" ${c.provider==='amadeus'?'selected':''}>Amadeus Live GDS (Flights + Hotels + Cars)</option><option value="hybrid" ${c.provider==='hybrid'?'selected':''}>Multi-Provider Best Fare (Duffel + Amadeus)</option></select></div>
+              <div class="fg"><label class="fl">Environment</label><select class="fs" id="aEnv"><option value="production" ${c.environment==='production'?'selected':''}>Live Production</option><option value="test" ${c.environment==='test'?'selected':''}>Sandbox / Test</option></select></div>
             </div>
+            <div class="fg"><label class="fl">Duffel Bearer Token (Flights + Hotels) ${c.duffelConfigured?'<span class="badge b-ok">Live Configured</span>':''}</label><input class="fi mono" type="password" id="aDuffel" placeholder="${c.duffelConfigured?'Configured (leave blank to keep)':'duffel_live_... or duffel_test_...'}"></div>
             <div class="grid2">
-              <div class="fg"><label class="fl">Amadeus Client ID ${c.amadeusConfigured?'<span class="badge b-ok">Configured</span>':''}</label><input class="fi mono" id="aAmId" value="${esc(c.amadeusClientId||'')}" placeholder="Enter Amadeus Client ID"></div>
+              <div class="fg"><label class="fl">Amadeus Client ID ${c.amadeusConfigured?'<span class="badge b-ok">Configured</span>':''}</label><input class="fi mono" id="aAmId" value="${esc(c.amadeusClientId||'')}" placeholder="Amadeus API Key"></div>
               <div class="fg"><label class="fl">Amadeus Client Secret</label><input class="fi mono" type="password" id="aAmSec" placeholder="Enter new secret (leave blank to keep)"></div>
             </div>
-            <div class="fg"><label class="fl">Duffel Live NDC Token ${c.duffelConfigured?'<span class="badge b-ok">Configured</span>':''}</label><input class="fi mono" type="password" id="aDuffel" placeholder="duffel_live_... or duffel_test_..."></div>
             <div class="grid2">
-              <div class="fg"><label class="fl">AviationStack Key ${c.aviationStackConfigured?'<span class="badge b-ok">Configured</span>':''}</label><input class="fi mono" id="aAv" placeholder="AviationStack live tracker key"></div>
-              <div class="fg"><label class="fl">AeroDataBox Key ${c.aeroDataBoxConfigured?'<span class="badge b-ok">Configured</span>':''}</label><input class="fi mono" id="aAero" placeholder="AeroDataBox gate/telemetry key"></div>
+              <div class="fg"><label class="fl">CarTrawler / Mobility Key ${c.carTrawlerConfigured?'<span class="badge b-ok">Configured</span>':''}</label><input class="fi mono" type="password" id="aCarKey" placeholder="Optional CarTrawler API Key"></div>
+              <div class="fg"><label class="fl">RapidAPI Travel Key ${c.rapidApiConfigured?'<span class="badge b-ok">Configured</span>':''}</label><input class="fi mono" type="password" id="aRapidKey" placeholder="Optional RapidAPI Key"></div>
+            </div>
+            <h4 style="font-size:13.5px;margin:14px 0 10px;color:var(--accent)">💰 Sir A Studios Service Profit Margins</h4>
+            <div class="grid3">
+              <div class="fg"><label class="fl">Flight Markup (%)</label><input class="fi mono" type="number" step="0.1" min="0" max="30" id="aFlPct" value="${Number(c.flightMarkupPct??2.5)}"></div>
+              <div class="fg"><label class="fl">Flight Flat Service Fee ($)</label><input class="fi mono" type="number" step="1" min="0" max="250" id="aFlFlat" value="${Number(c.flightFlatFeeUsd??12)}"></div>
+              <div class="fg"><label class="fl">Hotel Markup (%)</label><input class="fi mono" type="number" step="0.1" min="0" max="30" id="aHtPct" value="${Number(c.hotelMarkupPct??4.0)}"></div>
+            </div>
+            <div class="grid2">
+              <div class="fg"><label class="fl">Car Rental Markup (%)</label><input class="fi mono" type="number" step="0.1" min="0" max="30" id="aCarPct" value="${Number(c.carMarkupPct??5.0)}"></div>
+              <div class="fg" style="display:flex;align-items:center;padding-top:20px"><label style="display:flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer"><input type="checkbox" id="aMilesOn" ${c.enableMilesRedemption!==false?'checked':''}> Auto-match user Frequent Flyer miles on live fares</label></div>
             </div>
             <div id="apiTestRes" style="margin-bottom:12px;font-size:12.5px"></div>
-            <button type="submit" class="pill primary" style="padding:11px 20px">💾 Save &amp; Test Live Flight API</button>
+            <button type="submit" class="pill primary" style="padding:11px 20px">💾 Save &amp; Test Live Travel APIs</button>
           </form>
         </div>`;
         return;
       }
+
+      if (TAB === 'voipapi') {
+        const v = DATA.voipApi || {};
+        host.innerHTML = `<div class="card">
+          <h3 style="font-size:16px;margin-bottom:6px">📞 Direct Number VoIP Telephony Carrier &amp; WebRTC TURN Configuration</h3>
+          <div class="note-box">
+            <strong>Real Global PSTN Calling:</strong> Enter your <strong>Twilio Programmable Voice</strong> or <strong>Telnyx Call Control v2</strong> credentials to dial any landline or mobile number worldwide directly from ONE Passport using user wallet credit (Admin calls free). Optionally add a Cloudflare/Twilio <strong>TURN relay</strong> for 100% WebRTC traversal behind strict corporate/carrier firewalls.
+          </div>
+          <form onsubmit="saveVoipApi(event)">
+            <div class="grid2">
+              <div class="fg"><label class="fl">Active PSTN Carrier</label><select class="fs" id="vProv"><option value="twilio" ${v.provider==='twilio'?'selected':''}>Twilio Programmable Voice</option><option value="telnyx" ${v.provider==='telnyx'?'selected':''}>Telnyx Call Control v2</option><option value="plivo" ${v.provider==='plivo'?'selected':''}>Plivo Voice API</option></select></div>
+              <div class="fg"><label class="fl">Customer Rate ($ / min)</label><input class="fi mono" type="number" step="0.01" min="0" max="2" id="vRate" value="${Number(v.ratePerMinUsd??0.04)}"></div>
+            </div>
+            <div class="grid3">
+              <div class="fg"><label class="fl">Twilio Account SID ${v.twilioConfigured?'<span class="badge b-ok">Live</span>':''}</label><input class="fi mono" id="vTwSid" value="${esc(v.twilioAccountSid||'')}" placeholder="ACxxxxxxxxxxxxxxxx"></div>
+              <div class="fg"><label class="fl">Twilio Auth Token</label><input class="fi mono" type="password" id="vTwTok" placeholder="Leave blank to keep"></div>
+              <div class="fg"><label class="fl">Twilio From Number</label><input class="fi mono" id="vTwFrom" value="${esc(v.twilioFromNumber||'')}" placeholder="+12025550199"></div>
+            </div>
+            <div class="grid3">
+              <div class="fg"><label class="fl">Telnyx API Key ${v.telnyxConfigured?'<span class="badge b-ok">Live</span>':''}</label><input class="fi mono" type="password" id="vTxKey" placeholder="KEY..."></div>
+              <div class="fg"><label class="fl">Telnyx Connection ID</label><input class="fi mono" id="vTxConn" value="${esc(v.telnyxConnectionId||'')}" placeholder="Connection ID"></div>
+              <div class="fg"><label class="fl">Telnyx From Number</label><input class="fi mono" id="vTxFrom" value="${esc(v.telnyxFromNumber||'')}" placeholder="+1..."></div>
+            </div>
+            <h4 style="font-size:13.5px;margin:14px 0 10px;color:var(--accent)">⚡ WebRTC TURN Server (Optional NAT Boost)</h4>
+            <div class="grid3">
+              <div class="fg"><label class="fl">TURN Server URL ${v.turnConfigured?'<span class="badge b-ok">Active</span>':''}</label><input class="fi mono" id="vTurnUrl" value="${esc(v.turnUrl||'')}" placeholder="turn:turn.cloudflare.com:3478"></div>
+              <div class="fg"><label class="fl">TURN Username</label><input class="fi mono" id="vTurnUser" placeholder="Username"></div>
+              <div class="fg"><label class="fl">TURN Credential</label><input class="fi mono" type="password" id="vTurnPass" placeholder="Credential"></div>
+            </div>
+            <div id="voipTestRes" style="margin-bottom:12px;font-size:12.5px"></div>
+            <button type="submit" class="pill primary" style="padding:11px 20px">💾 Save &amp; Test VoIP Carrier API</button>
+          </form>
+        </div>`;
+        return;
+      }
+
       if (TAB === 'bookings') {
-        host.innerHTML = `<div class="card"><h3 style="font-size:15px;margin-bottom:12px">Confirmed Flight Bookings (${(DATA.flightBookings||[]).length})</h3>
-          <div class="tbl-wrap"><table><thead><tr><th>PNR</th><th>Passenger</th><th>Route</th><th>Flight</th><th>Seat</th><th>Fare / Miles</th><th>Status</th></tr></thead><tbody>
-          ${(DATA.flightBookings||[]).map(b => `<tr>
-            <td class="mono" style="color:var(--accent);font-weight:700">${esc(b.pnr)}</td>
-            <td>${esc(b.passenger_name||b.owner_email)}</td>
-            <td><strong>${esc(b.origin)} → ${esc(b.destination)}</strong></td>
-            <td>${esc(b.airline)} (${esc(b.flight_number)})</td>
-            <td class="mono">${esc(b.seat||'—')}</td>
-            <td>$${Number(b.fare_usd||0).toFixed(2)}${b.miles_used?' + '+Number(b.miles_used).toLocaleString()+' mi':''}</td>
-            <td><span class="badge ${b.checked_in?'b-ok':'b-adm'}">${esc(b.status)}</span></td>
-          </tr>`).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--muted)">No flight bookings yet</td></tr>'}
+        const orders = DATA.travelOrders || [];
+        host.innerHTML = `<div class="card"><h3 style="font-size:15px;margin-bottom:12px">Global Travel Orders &amp; Profit Ledger (${orders.length})</h3>
+          <div class="tbl-wrap"><table><thead><tr><th>Type</th><th>Ref / PNR</th><th>Customer</th><th>Itinerary</th><th>Total</th><th>Sir A Profit</th><th>Status</th></tr></thead><tbody>
+          ${orders.map(o => `<tr>
+            <td><span class="badge b-ok">${esc((o.order_type||'flight').toUpperCase())}</span></td>
+            <td class="mono" style="color:var(--accent);font-weight:700">${esc(o.confirmation_code)}</td>
+            <td style="font-size:11.5px">${esc(o.owner_email)}</td>
+            <td><strong>${esc(o.title)}</strong> · ${esc(o.location)}</td>
+            <td>$${Number(o.total_usd||0).toFixed(2)}</td>
+            <td style="color:var(--green);font-weight:800">+$${Number(o.service_fee_usd||0).toFixed(2)}</td>
+            <td><span class="badge b-ok">${esc(o.status)}</span></td>
+          </tr>`).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--muted)">No live travel orders recorded yet</td></tr>'}
           </tbody></table></div></div>`;
         return;
       }
+
       host.innerHTML = `<div class="card"><h3 style="font-size:15px;margin-bottom:12px">Mileage Marketplace Escrow Listings (${(DATA.mileageListings||[]).length})</h3>
         <div class="tbl-wrap"><table><thead><tr><th>Airline</th><th>Seller</th><th>Miles</th><th>Rate / 1k</th><th>Status</th><th>Note</th></tr></thead><tbody>
         ${(DATA.mileageListings||[]).map(l => `<tr>
@@ -219,11 +273,16 @@
       const payload = {
         provider: document.getElementById('aProv').value,
         environment: document.getElementById('aEnv').value,
+        duffelToken: document.getElementById('aDuffel').value.trim() || undefined,
         amadeusClientId: document.getElementById('aAmId').value.trim(),
         amadeusClientSecret: document.getElementById('aAmSec').value.trim() || undefined,
-        duffelToken: document.getElementById('aDuffel').value.trim() || undefined,
-        aviationStackKey: document.getElementById('aAv').value.trim() || undefined,
-        aeroDataBoxKey: document.getElementById('aAero').value.trim() || undefined,
+        carTrawlerKey: document.getElementById('aCarKey').value.trim() || undefined,
+        rapidApiKey: document.getElementById('aRapidKey').value.trim() || undefined,
+        flightMarkupPct: Number(document.getElementById('aFlPct').value || 2.5),
+        flightFlatFeeUsd: Number(document.getElementById('aFlFlat').value || 12),
+        hotelMarkupPct: Number(document.getElementById('aHtPct').value || 4.0),
+        carMarkupPct: Number(document.getElementById('aCarPct').value || 5.0),
+        enableMilesRedemption: !!document.getElementById('aMilesOn').checked,
         testConnection: true
       };
       const r = await fetch('/server/api.php/admin/travel-api', { method: 'POST', body: JSON.stringify(payload) });
@@ -232,7 +291,34 @@
       if (j.ok) {
         const msg = j.testResult ? `${j.testResult.provider}: ${j.testResult.message}` : 'Saved!';
         el.innerHTML = `<span style="color:${j.testResult && !j.testResult.ok ? '#F59E0B' : '#10B981'};font-weight:700">${esc(msg)}</span>`;
-        toast('✅ Travel API configuration saved to Cloudflare D1');
+        toast('✅ Travel API & Profit Settings saved to Cloudflare D1');
+        loadAdmin();
+      } else toast(j.error || 'Save failed', true);
+    }
+
+    async function saveVoipApi(e) {
+      e.preventDefault();
+      const payload = {
+        provider: document.getElementById('vProv').value,
+        ratePerMinUsd: Number(document.getElementById('vRate').value || 0.04),
+        twilioAccountSid: document.getElementById('vTwSid').value.trim() || undefined,
+        twilioAuthToken: document.getElementById('vTwTok').value.trim() || undefined,
+        twilioFromNumber: document.getElementById('vTwFrom').value.trim(),
+        telnyxApiKey: document.getElementById('vTxKey').value.trim() || undefined,
+        telnyxConnectionId: document.getElementById('vTxConn').value.trim(),
+        telnyxFromNumber: document.getElementById('vTxFrom').value.trim(),
+        turnUrl: document.getElementById('vTurnUrl').value.trim(),
+        turnUsername: document.getElementById('vTurnUser').value.trim() || undefined,
+        turnCredential: document.getElementById('vTurnPass').value.trim() || undefined,
+        testConnection: true
+      };
+      const r = await fetch('/server/api.php/admin/voip-api', { method: 'POST', body: JSON.stringify(payload) });
+      const j = await r.json();
+      const el = document.getElementById('voipTestRes');
+      if (j.ok) {
+        const msg = j.testResult ? `${j.testResult.provider}: ${j.testResult.message}` : 'Saved!';
+        el.innerHTML = `<span style="color:${j.testResult && !j.testResult.ok ? '#F59E0B' : '#10B981'};font-weight:700">${esc(msg)}</span>`;
+        toast('✅ VoIP Carrier API saved to Cloudflare D1');
         loadAdmin();
       } else toast(j.error || 'Save failed', true);
     }

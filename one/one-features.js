@@ -536,7 +536,7 @@
       </div>
       <div class="card">
         <div style="font-size:12px;font-weight:700;margin-bottom:8px">Send to PIN</div>
-        <input id="pagerPin" class="fi" placeholder="e.g. ON-7429-3816 or 8 digits" style="border-radius:100px;font-size:13px;margin-bottom:8px">
+        <input id="pagerPin" class="fi" placeholder="ONE-XXXX-XXXX" style="border-radius:100px;font-size:13px;margin-bottom:8px">
         <select id="pagerMsg" class="fi" style="border-radius:12px;font-size:13px;margin-bottom:10px">${pager.quick.map(q => `<option>${esc2(q)}</option>`).join('')}</select>
         <button class="btn" style="width:100%" onclick="ONE_FEATURES.pagerSendPin()">📟 Ping now (with pager tone)</button>
       </div>

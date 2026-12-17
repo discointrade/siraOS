@@ -4137,7 +4137,7 @@ ${name}`;
     const next = leNextTier(R.qualifying);
     const need = next ? (next.n - R.qualifying) : 0;
     const progress = next ? Math.round((R.qualifying / next.n) * 100) : 100;
-    const shareUrl = R.shareUrl || 'https://1passpt.com/login.html';
+    const shareUrl = R.shareUrl || 'https://discointrade.github.io/siraOS/one/login.html';
     const shareMsg = (R.shareText || 'Join me on ONE Passport!') + ' ' + shareUrl;
     openM('<div class="modal-h"><h3>🔓 Unlock Learn &amp; Earn</h3><button class="modal-x" onclick="closeM()">✕</button></div>' +
       '<div style="border-radius:18px;padding:16px;margin-bottom:14px;background:linear-gradient(135deg,#FFB300,#FF6D00);color:#3B1D00">' +

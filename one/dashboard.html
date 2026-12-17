@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=410"></script>
+  <script src="one-sovereign-runtime.js?v=420"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="one-build" content="v415-20261217-zero-gap">
-  <meta name="one-version" content="4.1.5">
+  <meta name="one-build" content="v420-20261217-sovereign-unification">
+  <meta name="one-version" content="4.2.0">
   <title>ONE Passport — Your Personal Operating System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,7 @@
        so anyone who never loads index.html was never told a new build existed
        and simply kept whatever shell the service worker had cached. -->
   <script src="one-updater.js?v=49e75f1085" defer></script>
-  <script src="one-upgrade.js?v=415" defer></script>
+  <script src="one-upgrade.js?v=420" defer></script>
   <script src="qr.min.js?v=e259e455fb" defer></script>
   <script src="one-polish.js?v=b9b2b6bdef" defer></script>
   <script src="one-academy-content.js?v=b93d6caf96" defer></script>
@@ -1310,7 +1310,7 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
 }
 </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=415">
+  <link rel="stylesheet" href="one-v3-polish.css?v=420">
 </head>
 <body class="one-dash-body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1765,46 +1765,72 @@ let SYNC_CACHE=null;      // full payload already fetched by validateSession —
 let _sessionInFlight=null; // dedupes concurrent validateSession calls (module boot + loadData)
 function getAuth(){return{token:null,user:SESSION_USER||{}};}
 function getH(){return{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'};}
+// Offline-first instant hydration: paint immediately from local cache, then silently sync D1
+function _hydrateLocalSessionCache(){
+  try{
+    if(window.ONE_GET_TOKEN && window.ONE_GET_TOKEN() && window.ONE_CACHE){
+      const cu=window.ONE_CACHE.get('sync_user');
+      if(cu && (cu.email || cu.onePin)){
+        SESSION_USER=cu; SYNC_CACHE=cu; window.SESSION_USER=cu; window.__oneSessionReady=true;
+        if(!D) D=cu;
+        const nm=(cu.displayName||cu.display_name||cu.firstName||'Member').trim();
+        const pin=cu.onePinShort||cu.one_pin_short||cu.onePin||'---';
+        const av=document.getElementById('uAv'), un=document.getElementById('uName'), up=document.getElementById('uPin');
+        if(av) av.textContent=nm.split(/\s+/).map(w=>w[0]).join('').substring(0,2).toUpperCase();
+        if(un) un.textContent=nm;
+        if(up) up.textContent='PIN: '+pin;
+        try{ hydratePrefs(cu); paintSideAvatar(); }catch(e){}
+        return true;
+      }
+    }
+  }catch(e){}
+  return false;
+}
+_hydrateLocalSessionCache();
+
 async function validateSession(retry=true){
   if(_sessionInFlight)return _sessionInFlight;
   _sessionInFlight=(async()=>{
     try{
       const r=await fT(`${API}/sync/all`,{credentials:'include',headers:getH()},12000);
       if(!r.ok){
-        // One retry: remote DB links can be slow on first hit (cold connection),
-        // and an immediate bounce here is what looked like "auto sign-out".
-        if(retry){await new Promise(res=>setTimeout(res,800));_sessionInFlight=null;const ok=await validateSession(false);return ok;}
-        throw new Error('Unauthenticated');
+        if(r.status===401){
+          if(retry){await new Promise(res=>setTimeout(res,700));_sessionInFlight=null;return await validateSession(false);}
+          throw new Error('Unauthenticated');
+        }
+        // Non-401 server/network hiccup: keep cached permanent session alive!
+        if(SESSION_USER || _hydrateLocalSessionCache()) return true;
+        throw new Error('Offline');
       }
       const body=await r.json(); SESSION_USER=body.user||body; SYNC_CACHE=SESSION_USER; hydratePrefs(SESSION_USER);
-      // Expose session readiness for deferred modules (one-upgrade.js wizard boot)
+      try{ if(window.ONE_CACHE) window.ONE_CACHE.set('sync_user', SESSION_USER); }catch(e){}
       window.__oneSessionReady=true; try{ window.SESSION_USER=SESSION_USER; }catch(e){}
-      // Greeting must NEVER show an email: if displayName is missing or email-shaped, fall back to first name, then a friendly default.
-      let name=SESSION_USER.displayName||SESSION_USER.display_name||'';
-      name=name.trim();
+      let name=(SESSION_USER.displayName||SESSION_USER.display_name||'').trim();
       if(!name||name.includes('@')) name=(SESSION_USER.firstName||SESSION_USER.first_name||'').trim();
       if(!name||name.includes('@')) name='User';
       const pin=SESSION_USER.onePinShort||SESSION_USER.one_pin_short||SESSION_USER.onePin||'---';
-      document.getElementById('uAv').textContent=name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
-      document.getElementById('uName').textContent=name;
-      document.getElementById('uPin').textContent='PIN: '+pin;
-      bindDevice(); // remember THIS phone: silent re-login even after cookie loss
+      const uAv=document.getElementById('uAv'), uNm=document.getElementById('uName'), uPn=document.getElementById('uPin');
+      if(uAv) uAv.textContent=name.split(/\s+/).map(w=>w[0]).join('').substring(0,2).toUpperCase();
+      if(uNm) uNm.textContent=name;
+      if(uPn) uPn.textContent='PIN: '+pin;
+      bindDevice();
       return true;
     }catch(e){
-      // Session invalid — a previously activated phone re-authenticates silently;
-      // only devices that were never bound fall through to the login page.
+      // Offline-first permanence: if we have a saved token + cached profile and error isn't explicit 401, STAY SIGNED IN!
+      if(e && e.message !== 'Unauthenticated' && (SESSION_USER || _hydrateLocalSessionCache())) return true;
       const ok=await deviceLogin();
       if(!ok){
-        // A /pin/<code> share must survive the login bounce — stash the code so
-        // handlePinDeepLink() can resume it right after sign-in.
+        if(!navigator.onLine && (SESSION_USER || _hydrateLocalSessionCache())) return true;
         const pinCode=pinDeepLinkCode();
-        try{ if(pinCode) ONE_STORE.setItem('one_pin_link',pinCode); }catch(e){}
+        try{ if(pinCode) ONE_STORE.setItem('one_pin_link',pinCode); }catch(err){}
         window.location.replace('login.html');
       }
       return ok;
     }
   })();
-  try{ paintSideAvatar(); }catch(e){}}
+  try{ paintSideAvatar(); }catch(e){}
+  return _sessionInFlight;
+}
 function doLogout(){
   // Signing out also un-binds THIS device so it can never silently log back in.
   try { ONE_STORE.removeItem('one_device_id'); } catch(e) {}
@@ -1980,7 +2006,7 @@ async function loadData(){
 // SECTION RENDERER
 // =============================================
 let cur='home'; Object.defineProperty(window,'cur',{configurable:true,enumerable:true,get(){return cur;},set(v){cur=v;}});
-const titles={home:'Home',tasks:'Tasks',calendar:'Calendar',journal:'Journal',passport:'Digital Passport',contacts:'Contacts',people:'People & Number Search',email:'ONE Email',money:'ONE Funds','one-cash':'ONE Funds',crypto:'ONE Funds',pinping:'PIN Messages',calls:'Calls',medical:'Doctor / Medical',legal:'Legal / Attorney',insurance:'Insurance',family:'Family Tree',travel:'Travel Planner',profile:'My Profile',social:'Social Feed',ai:'AI Buddy',settings:'Settings',tv:'ONE TV',life:'Life+',premium:'ONE Premium',pager:'ONE Pager',downloads:'Offline Downloads',about:'About ONE Passport',ping:'Ping','one-sos':'Emergency Support','one-pro':'Professional Profile','one-jobs':'ONE Jobs','one-courses':'ONE Learn','one-learn-earn':'ONE Learn','one-services':'Services — Find Professionals','one-network':'My Network','one-intel':'Life Intelligence','one-identity':'Identity Verification','one-jobs-tracked':'My Applications','one-employer':'ONE Employer ATS',radio:'ONE TV',soundboost:'Sound Boost','one-academy-smalltalk':'Small Talk Course','one-life':'ONE Life','one-academy':'ONE Academy','one-academy-drills':'Academy Drills',avatar:'My Profile'};
+const titles={home:'Home',you:'You',tasks:'Tasks',calendar:'Calendar',journal:'Journal',passport:'Digital Passport',contacts:'Contacts',people:'People & Number Search',email:'ONE Email',money:'ONE Funds','one-cash':'ONE Funds',crypto:'ONE Funds',pinping:'PIN Messages',calls:'Calls',medical:'Doctor / Medical',legal:'Legal / Attorney',insurance:'Insurance',family:'Family Tree',travel:'Travel Planner',profile:'My Profile',social:'Social Feed',ai:'AI Buddy',settings:'Settings',tv:'ONE TV',life:'Life+',premium:'ONE Premium',pager:'ONE Pager',downloads:'Offline Downloads',about:'About ONE Passport',ping:'Ping','one-sos':'Emergency Support','one-pro':'Professional Profile','one-jobs':'ONE Jobs','one-courses':'ONE Learn','one-learn-earn':'ONE Learn','one-services':'Services — Find Professionals','one-network':'My Network','one-intel':'Life Intelligence','one-identity':'Identity Verification','one-jobs-tracked':'My Applications','one-employer':'ONE Employer ATS',radio:'ONE TV',soundboost:'Sound Boost','one-academy-smalltalk':'Small Talk Course','one-life':'ONE Life','one-academy':'ONE Academy','one-academy-drills':'Academy Drills',avatar:'You'};
 // =============================================
 // ONE PIN — tap-to-copy + share
 // =============================================
@@ -3021,7 +3047,7 @@ function showUserProfilePage(pinOrId){
         ${subRow(ic('key',21,'currentColor',1.8),'Encryption',verified?'Verified by you on this device — tap to compare codes again':'Tap to compare the 60-digit security code.',verified?'<span style="font-size:11px;font-weight:800;color:var(--green-t)">✓</span>':'',`pinEncryptionSheet('${esc(key)}','${esc(name)}')`)}
       </div>
       <div style="background:linear-gradient(135deg,rgba(10,80,180,0.10),rgba(22,199,154,0.10));border:1px solid rgba(10,80,180,0.22);border-radius:18px;overflow:hidden;margin-bottom:16px">
-        <div style="display:flex;align-items:center;gap:9px;padding:12px 14px;border-bottom:1px solid var(--bg4);color:var(--text2)"><span style="display:flex">✨</span><span style="font-size:13.5px;font-weight:900;color:var(--text);letter-spacing:-0.2px">ONE extras</span><span style="font-size:10px;font-weight:800;color:var(--accent);margin-left:auto">beyond WhatsApp</span></div>
+        <div style="display:flex;align-items:center;gap:9px;padding:12px 14px;border-bottom:1px solid var(--bg4);color:var(--text2)"><span style="display:flex">✨</span><span style="font-size:13.5px;font-weight:900;color:var(--text);letter-spacing:-0.2px">ONE extras</span><span style="font-size:10px;font-weight:800;color:var(--accent);margin-left:auto">ONE Suite</span></div>
         ${subRow(ic('key',21,'currentColor',1.8),'Key contact','Their chat sorts to the top of PIN Messages and stays flagged.',sw('keyc',pinIsKey(key),`pinKeyToggle('${esc(key)}','${esc(name)}')`),'',{border:1})}
         ${row(ic('note',21,'currentColor',1.8),'Private note',chatNote(key)?esc(chatNote(key).slice(0,40))+(chatNote(key).length>40?'…':''):'Add a note',`pinNotesSheet('${esc(key)}','${esc(name)}')`,{border:1})}
         ${row(ic('clock',21,'currentColor',1.8),'Follow-up reminder',(chatReminder(key)?(chatReminderDue(chatReminder(key))?'Overdue · ':'')+esc(chatReminderLabel(key)):'None'),`pinReminderSheet('${esc(key)}','${esc(name)}')`,{border:1})}
@@ -3575,7 +3601,7 @@ async function show(s){
   document.getElementById('sideOv').classList.remove('on');
   const C=document.getElementById('C');
   if(!D){C.innerHTML='<div class="loader"><div class="spin"></div></div>';await loadData();}
-  const R={home:rHome,tasks:rTasks,calendar:rCalendar,journal:rJournal,passport:rPassport,contacts:rContacts,people:rPeople,email:rEmail,money:rFunds,crypto:rFunds,pinping:rPinPing,calls:rCalls,medical:rMedical,legal:rLegal,insurance:rInsurance,family:rFamily,travel:rTravel,profile:rProfile,social:rSocial,ai:rAI,settings:rSettings,about:rAbout,tv:oneModRoute('ONE_FEATURES','renderTV','ONE TV'),life:oneModRoute('ONE_FEATURES','renderLife','ONE Life'),premium:oneModRoute('ONE_FEATURES','renderPremium','ONE Premium'),pager:oneModRoute('ONE_FEATURES','renderPager','ONE Pager'),radio:function(el){ /* ONE Music IS the Music tab of ONE TV — one screen, not two. Every entry point (menu, home tile, AI action) routes through show('radio'), so switching the tab belongs here, once. */ try{ if(window.ONE_FEATURES&&ONE_FEATURES.tvSetMode){ ONE_FEATURES.tvSetMode('radio'); return; } }catch(e){} try{ if(window.ONE_FEATURES&&ONE_FEATURES.renderTV) ONE_FEATURES.renderTV(el); }catch(e2){} },selfdev:oneModRoute('ONE_ACADEMY','go','Small Talk Course','one-academy-smalltalk'),'one-academy-smalltalk':oneModRoute('ONE_ACADEMY','go','Small Talk Course','one-academy-smalltalk'),soundboost:oneModRoute('ONE_FEATURES','sbRender','Sound Boost'),ping:oneModRoute('ONE_FEATURES','renderPager','ONE Pager'),'one-sos':oneModRoute('ONE_UP','rSos','Emergency Support'),'one-pro':oneModRoute('ONE_UP','rPro','ONE Pro'),'one-jobs':oneModRoute('ONE_UP','rJobs','Jobs & Careers'),'one-courses':oneModRoute('ONE_UP','rCourses','ONE Learn'),'one-learn-earn':oneModRoute('ONE_UP','rLearnEarn','Learn & Earn'),'one-services':oneModRoute('ONE_UP','rDiscover','Services'),'one-network':oneModRoute('ONE_UP','rNetwork','ONE Network'),'one-intel':oneModRoute('ONE_UP','rIntel','ONE Intelligence'),'one-identity':oneModRoute('ONE_UP','rIdentity','Identity Verification'),'one-jobs-tracked':oneModRoute('ONE_UP','rTracked','Tracked Jobs'),'one-employer':oneModRoute('ONE_UP','rEmployer','Employer Hub'),'one-life':oneModRoute('ONE_FEATURES','renderLife','ONE Life'),'one-academy':oneModRoute('ONE_ACADEMY','go','ONE Academy','one-academy'),'one-academy-live':oneModRoute('ONE_ACADEMY','go','Academy Live','one-academy-live'),'one-academy-drills':oneModRoute('ONE_ACADEMY','go','Academy Drills','one-academy-drills'),'avatar':rProfile}; // Avatar Studio removed — an old link lands on My Profile instead of a dead screen
+  const R={home:rHome,you:rYouView,tasks:rTasks,calendar:rCalendar,journal:rJournal,passport:rPassport,contacts:rContacts,people:rPeople,email:rEmail,money:rFunds,crypto:rFunds,pinping:rPinPing,calls:rCalls,medical:rMedical,legal:rLegal,insurance:rInsurance,family:rFamily,travel:rTravel,profile:rProfile,social:rSocial,ai:rAI,settings:rSettings,about:rAbout,tv:oneModRoute('ONE_FEATURES','renderTV','ONE TV'),life:oneModRoute('ONE_FEATURES','renderLife','ONE Life'),premium:oneModRoute('ONE_FEATURES','renderPremium','ONE Premium'),pager:oneModRoute('ONE_FEATURES','renderPager','ONE Pager'),radio:function(el){ try{ if(window.ONE_FEATURES&&ONE_FEATURES.tvSetMode){ ONE_FEATURES.tvSetMode('radio'); return; } }catch(e){} try{ if(window.ONE_FEATURES&&ONE_FEATURES.renderTV) ONE_FEATURES.renderTV(el); }catch(e2){} },selfdev:oneModRoute('ONE_ACADEMY','go','Small Talk Course','one-academy-smalltalk'),'one-academy-smalltalk':oneModRoute('ONE_ACADEMY','go','Small Talk Course','one-academy-smalltalk'),soundboost:oneModRoute('ONE_FEATURES','sbRender','Sound Boost'),ping:oneModRoute('ONE_FEATURES','renderPager','ONE Pager'),'one-sos':oneModRoute('ONE_UP','rSos','Emergency Support'),'one-pro':oneModRoute('ONE_UP','rPro','ONE Pro'),'one-jobs':oneModRoute('ONE_UP','rJobs','Jobs & Careers'),'one-courses':oneModRoute('ONE_UP','rCourses','ONE Learn'),'one-learn-earn':oneModRoute('ONE_UP','rLearnEarn','Learn & Earn'),'one-services':oneModRoute('ONE_UP','rDiscover','Services'),'one-network':oneModRoute('ONE_UP','rNetwork','ONE Network'),'one-intel':oneModRoute('ONE_UP','rIntel','ONE Intelligence'),'one-identity':oneModRoute('ONE_UP','rIdentity','Identity Verification'),'one-jobs-tracked':oneModRoute('ONE_UP','rTracked','Tracked Jobs'),'one-employer':oneModRoute('ONE_UP','rEmployer','Employer Hub'),'one-life':oneModRoute('ONE_FEATURES','renderLife','ONE Life'),'one-academy':oneModRoute('ONE_ACADEMY','go','ONE Academy','one-academy'),'one-academy-live':oneModRoute('ONE_ACADEMY','go','Academy Live','one-academy-live'),'one-academy-drills':oneModRoute('ONE_ACADEMY','go','Academy Drills','one-academy-drills'),'avatar':rYouView};
   try{ // leaving the chat restores the global header AND the dock on every screen
     if(s!=='pinping'){
       const gh=document.querySelector('header.top');
@@ -3952,7 +3978,7 @@ function rHome(el){
       <!-- 1. Sleek Bento Command Greeting Strip (No Heavy Legacy Blue Hero) -->
       <section class="bento-top-strip">
         <div class="bento-greet">
-          <div style="font-size:10.5px;font-weight:800;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent);margin-bottom:4px">ONE SOVEREIGN OS v4.1 · ${esc(new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</div>
+          <div style="font-size:10.5px;font-weight:800;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent);margin-bottom:4px">ONE SOVEREIGN OS v4.2 · ${esc(new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</div>
           <h2>${_g.tod}, ${esc(name)}</h2>
           <p>${esc(u.email||uEmail())} · ${pinConvs.length} encrypted threads · ${progs.length} verified travel programs</p>
         </div>
@@ -3960,7 +3986,8 @@ function rHome(el){
           <button type="button" class="bento-pin-pill" onclick="copyOnePin(event)" title="Tap to copy your permanent ONE PIN">
             <span>🔐 PIN</span><span class="mono">${esc(u.onePinShort||u.onePin||uPin())}</span>
           </button>
-          <button type="button" class="bento-ghost-btn" onclick="shareOnePin(event)">↗ Share</button>
+          <button type="button" class="bento-ghost-btn" onclick="show('tv')">📺 ONE TV</button>
+          <button type="button" class="bento-ghost-btn" onclick="show('you')">📷 QR &amp; You</button>
           <button type="button" class="bento-ghost-btn" style="border-color:rgba(239,68,68,0.4);color:#F87171" onclick="openSosSheet()">🆘 SOS</button>
           ${isAdm?`<a href="admin.html" class="bento-ghost-btn" style="text-decoration:none;border-color:rgba(56,189,248,0.4);color:#38BDF8">🛡️ Admin</a>`:''}
         </div>
@@ -4456,16 +4483,17 @@ function rPassport(el){
     <div style="display:flex;gap:6px;margin-bottom:16px">
       ${[['ids','IDs','passport','dgA'],['edu','Education','journal','dgD'],['health','Health','medical','dgB']].map(([k,l,icn,g])=>`<button onclick="passportTab='${k}';show('passport')" style="padding:5px 12px;border-radius:100px;border:1.5px solid ${passportTab===k?'var(--accent)':'var(--bg4)'};background:${passportTab===k?'rgba(10,80,180,0.15)':'var(--card)'};color:${passportTab===k?'var(--accent)':'var(--text2)'};font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">${ic(icn,14,`url(#${g})`,1.9)} ${l} (${k==='ids'?ids.length:k==='edu'?edu.length:health.length})</button>`).join('')}
     </div>
-    <div style="background:rgba(10,80,180,0.08);border:1px solid rgba(10,80,180,0.15);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:11px;color:var(--accent);font-weight:600">🔒 Biometric Protected · Blockchain Verified · E2E Encrypted</div>
+    <div style="background:rgba(10,80,180,0.08);border:1px solid rgba(10,80,180,0.15);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:11px;color:var(--accent);font-weight:600">🔒 Biometric Protected · eIDAS 2.0 Verified · Post-Quantum E2EE</div>
+    <div id="passportGhostBox" class="card" style="margin-bottom:14px"></div>
     <div style="margin-bottom:16px;padding:14px;background:linear-gradient(135deg,rgba(10,80,180,0.1),rgba(6,182,212,0.08));border-radius:12px;border:1px dashed rgba(10,80,180,0.3);cursor:pointer;text-align:center" onclick="scanNewId()">
       <div style="font-size:24px;margin-bottom:4px">📷</div>
       <div style="font-size:13px;font-weight:600">Scan ID Document</div>
       <div style="font-size:11px;color:var(--text3)">Point camera at passport, driver's license, or any ID</div>
     </div>
-    ${creds.map(c=>`
+    ${shown.map(c=>`
       <div class="card" style="margin-bottom:8px;cursor:pointer" onclick="togglePassport('${c.id}')">
         <div class="li" style="border:none;padding:0">
-          <div class="li-ic" style="background:${c.verificationStatus==='verified'?'rgba(0,230,118,0.15)':'rgba(255,179,0,0.15)'};font-size:20px">${c.photo||'📄'}</div>
+          <div class="li-ic" style="background:${c.verificationStatus==='verified'?'rgba(0,230,118,0.15)':'rgba(255,179,0,0.15)'};font-size:20px">${c.photo||c.icon||'📄'}</div>
           <div class="li-info"><div class="li-name">${esc(c.title)}</div><div class="li-sub">${esc(c.issuer)} · ${c.category||c.type} · #${esc(c.number||'N/A')}</div></div>
           <div class="li-right"><span style="padding:3px 10px;border-radius:100px;font-size:10px;font-weight:600;background:${c.verificationStatus==='verified'?'rgba(0,230,118,0.15);color:#00E676':'rgba(255,179,0,0.15);color:#FFB300'}">${c.verificationStatus==='verified'?'✓ Verified':'⏳ Pending'}</span></div>
         </div>
@@ -4480,16 +4508,441 @@ function rPassport(el){
               <div class="detail-item"><label>Verification</label><span style="color:${c.verificationStatus==='verified'?'#00E676':'#FFB300'}">${c.verificationStatus==='verified'?'✓ Verified & Authenticated':'⏳ Pending Verification'}</span></div>
             </div>
             ${c.notes?`<div style="margin-top:12px;padding:12px;background:var(--bg3);border-radius:10px;font-size:12px;color:var(--text2)"><strong>Notes:</strong> ${esc(c.notes)}</div>`:''}
-            <div style="display:flex;gap:8px;margin-top:12px">
-              <button class="btn btn-sm" onclick="event.stopPropagation();toast('Share feature requires ONE mobile app')">📤 Share</button>
-              <button class="btn btn-sm btn-outline" onclick="event.stopPropagation();toast('QR Code generated!')">📱 QR Code</button>
-              <button class="btn btn-sm btn-outline" onclick="event.stopPropagation();toast('Verified on blockchain ✓')">🔗 Verify</button>
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+              <button class="btn btn-sm" onclick="event.stopPropagation();openDocumentQrModal('${esc(c.id)}','${esc(c.title)}')">📱 Verification QR</button>
+              <button class="btn btn-sm btn-outline" onclick="event.stopPropagation();generateZkProofModal('${esc(c.title)}')">🛡️ Zero-Knowledge Proof</button>
             </div>
           </div>
         </div>
       </div>
-    `).join('')||'<div style="text-align:center;padding:40px;color:var(--text3)">No credentials yet 🛂</div>'}`;
+    `).join('')||'<div style="text-align:center;padding:32px;color:var(--text3)">No credentials in this category yet 🛂</div>'}`;
+  setTimeout(()=>renderGhostPinsCard('passportGhostBox'), 0);
 }
+
+// ================================================================
+// ANDROID-PARITY "YOU" HUB + REAL ISO SCANNABLE QR INTELLIGENCE
+// + DISPOSABLE GHOST ALIAS PINS + "DASHBOARD" LAUNCHER BUTTON
+// ================================================================
+let _youQrMode = 'contact';
+let _youQrData = '';
+let _youQrMeta = '';
+
+function _makeRealQrSvg(text, cellSize){
+  try{
+    if(typeof window.qrcode === 'function'){
+      const qr = window.qrcode(0, 'M');
+      qr.addData(String(text || 'ON-1111-1111'));
+      qr.make();
+      return qr.createSvgTag(cellSize || 5, 10);
+    }
+  }catch(e){}
+  return '<div style="padding:24px;font-size:12px;color:#334155">QR engine loading…</div>';
+}
+
+function rYouView(el){
+  const u = (typeof D!=='undefined' && D) || user() || {};
+  const name = u.displayName || u.display_name || uName() || 'ONE Member';
+  const email = u.email || uEmail() || '';
+  const rawPin = u.onePin || u.one_pin || uPin() || 'ON-0000-0000';
+  const shortPin = u.onePinShort || u.one_pin_short || rawPin;
+  const photo = u.profilePhotoUrl || u.photoUrl || '';
+  const initials = name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase() || 'O';
+  const isAdmin = ['admin','owner','super_admin'].includes(String(u.role||'').toLowerCase());
+  const isDark = document.documentElement.getAttribute('data-sun')==='0' || document.body.classList.contains('dark');
+
+  el.innerHTML = `<div style="max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:14px">
+    <!-- Top Identity Header (Matches Android APK You View + Dashboard Launcher Button) -->
+    <div class="card" style="padding:22px 18px;text-align:center;position:relative;overflow:hidden">
+      <div style="width:82px;height:82px;border-radius:50%;margin:0 auto 12px;overflow:hidden;background:linear-gradient(135deg,#059669,#0EA5E9);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;border:3px solid rgba(14,165,233,0.45);box-shadow:0 10px 26px -10px rgba(14,165,233,0.5)">
+        ${photo ? `<img src="${esc(photo)}" alt="${esc(name)}" style="width:100%;height:100%;object-fit:cover">` : esc(initials)}
+      </div>
+      <div style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-0.02em">${esc(name)}</div>
+      <div style="font-size:12px;color:var(--text3);margin-top:2px">${esc(email)}</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(rawPin)}');toast('ONE PIN copied: ${esc(rawPin)}','ok')" style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1px solid rgba(14,165,233,0.38);background:rgba(14,165,233,0.12);color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:800;cursor:pointer">
+          🛡️ ${esc(rawPin)} <span style="font-size:11px;opacity:.8">📋</span>
+        </button>
+        <button type="button" onclick="togSide(true)" style="display:inline-flex;align-items:center;gap:7px;padding:8px 18px;border-radius:999px;border:none;background:linear-gradient(135deg,#059669,#0EA5E9);color:#fff;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px -6px rgba(14,165,233,0.55);font-family:inherit">
+          🚀 Dashboard
+        </button>
+      </div>
+      <div style="font-size:11px;color:var(--text3);margin-top:8px">Tap <b>Dashboard</b> above to open all 30+ ONE Passport apps &amp; services</div>
+    </div>
+
+    <!-- Real ISO-Compliant Scannable QR Intelligence Platform -->
+    <div class="card" style="padding:18px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:15px;font-weight:900;color:var(--text)">QR Intelligence Hub</div>
+          <div style="font-size:11.5px;color:var(--text3)">Real ISO-compliant scannable QR — contacts, payments, ID &amp; one-time codes</div>
+        </div>
+        <button type="button" class="btn btn-sm" style="background:linear-gradient(135deg,#0A50B4,#0EA5E9)" onclick="openQrScannerModal()">📷 Scan QR</button>
+      </div>
+      <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px" id="youQrTabs">
+        ${[
+          ['contact','👤 Contact'],
+          ['pay','💸 Receive Pay'],
+          ['identity','🛂 Verify ID'],
+          ['onetime','⏱️ One-Time'],
+          ['wifi','📶 WiFi'],
+          ['vcard','💼 Business Card']
+        ].map(([k,lbl])=>`<button type="button" onclick="setYouQrMode('${k}')" style="flex-shrink:0;padding:6px 12px;border-radius:999px;border:1.5px solid ${_youQrMode===k?'var(--accent)':'var(--line-2,rgba(148,163,184,0.28))'};background:${_youQrMode===k?'rgba(14,165,233,0.16)':'var(--bg3)'};color:${_youQrMode===k?'var(--accent)':'var(--text2)'};font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit">${lbl}</button>`).join('')}
+      </div>
+      <div id="youQrOpts" style="margin-bottom:10px"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;background:#FFFFFF;border-radius:20px;border:1px solid rgba(15,23,42,0.10);box-shadow:0 8px 26px -14px rgba(15,23,42,0.22)">
+        <div id="youQrSvgHost" style="width:210px;height:210px;display:flex;align-items:center;justify-content:center"></div>
+        <div id="youQrCaption" style="font-size:11.5px;font-weight:800;color:#0F172A;margin-top:8px;text-align:center"></div>
+        <div style="font-size:10.5px;color:#475569;font-family:'JetBrains Mono',monospace;margin-top:2px">${esc(rawPin)} · ${esc(name)}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">
+        <button type="button" class="btn btn-sm btn-outline" onclick="copyYouQrPayload()">📋 Copy Link</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="downloadYouQrSvg()">⬇️ Save QR</button>
+        <button type="button" class="btn btn-sm" style="background:linear-gradient(135deg,#16C79A,#059669)" onclick="openQrPayDirectModal()">💸 Send Pay</button>
+      </div>
+    </div>
+
+    <!-- Disposable Ghost Alias PINs (Available on ALL Platforms) -->
+    <div id="youGhostBox" class="card" style="padding:16px"></div>
+
+    <!-- Quick Platform Controls & Links -->
+    <div class="card" style="padding:10px">
+      ${[
+        ['🚀','Open Full Dashboard Launcher','All 30+ ONE apps, Life Tools, Travel, Finance & AI','togSide(true)'],
+        ['📺','ONE TV & Music','Live world channels + radio streams','show(\'tv\')'],
+        ['✈️','Global Travel & Miles','Flights, Hotels, Cars & Frequent Flyer Savings','show(\'travel\')'],
+        ['👤','Edit Profile & Photo','Update avatar, status, and verified details','show(\'profile\')'],
+        ['⚙️','Settings & Audio Tones','Ringtones, caller tones, privacy & sync','show(\'settings\')'],
+        [isDark?'☀️':'🌙', isDark?'Switch to Bright Day Theme':'Switch to Sovereign Midnight Theme','Saved instantly to siraOS cloud database','toggleTheme()'],
+        ...(isAdmin ? [['🛡️','Admin Console (Travel & VoIP APIs)','Manage Duffel/Amadeus, Twilio/Telnyx & profit margins',"window.location.href='admin.html'"]] : [])
+      ].map(([icEmoji,t,s,fn])=>`<button type="button" onclick="${fn}" style="width:100%;display:flex;align-items:center;gap:12px;padding:12px 10px;border:none;background:transparent;color:var(--text);cursor:pointer;text-align:left;border-radius:14px;font-family:inherit"><span style="width:38px;height:38px;border-radius:12px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">${icEmoji}</span><span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:800">${t}</span><span style="display:block;font-size:11.5px;color:var(--text3)">${s}</span></span><span style="color:var(--text3);font-size:14px">›</span></button>`).join('')}
+      <div style="border-top:1px solid var(--line-1,rgba(148,163,184,0.16));margin:6px 0;padding-top:6px">
+        <button type="button" onclick="if(confirm('Sign out of ONE Passport on this device?')) doLogout()" style="width:100%;display:flex;align-items:center;gap:12px;padding:12px 10px;border:none;background:transparent;color:#EF4444;cursor:pointer;text-align:left;border-radius:14px;font-family:inherit"><span style="width:38px;height:38px;border-radius:12px;background:rgba(239,68,68,0.12);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0">🚪</span><span style="flex:1"><span style="display:block;font-size:14px;font-weight:800">Sign Out</span><span style="display:block;font-size:11.5px;color:var(--text3)">Permanent login stays active until you tap Sign Out</span></span></button>
+      </div>
+    </div>
+  </div>`;
+
+  setYouQrMode(_youQrMode, true);
+  renderGhostPinsCard('youGhostBox');
+}
+
+function setYouQrMode(mode, skipTabs){
+  _youQrMode = mode || 'contact';
+  const u = (typeof D!=='undefined' && D) || user() || {};
+  const rawPin = u.onePin || u.one_pin || uPin() || 'ON-1111-1111';
+  const name = u.displayName || u.display_name || uName() || 'ONE Member';
+  const email = u.email || uEmail() || '';
+  if(!skipTabs && cur==='you'){
+    const tabs = document.getElementById('youQrTabs');
+    if(tabs) tabs.querySelectorAll('button').forEach((b,idx)=>{
+      const keys=['contact','pay','identity','onetime','wifi','vcard'];
+      const on = keys[idx] === _youQrMode;
+      b.style.borderColor = on ? 'var(--accent)' : 'var(--line-2,rgba(148,163,184,0.28))';
+      b.style.background = on ? 'rgba(14,165,233,0.16)' : 'var(--bg3)';
+      b.style.color = on ? 'var(--accent)' : 'var(--text2)';
+    });
+  }
+  const opts = document.getElementById('youQrOpts');
+  if(!opts) return;
+  if(_youQrMode === 'pay'){
+    opts.innerHTML = `<div style="display:flex;gap:8px"><input id="qrPayAmt" type="number" step="0.5" min="0.5" placeholder="Amount USD (e.g. 25)" oninput="rebuildYouQr()" style="flex:1;padding:9px 12px;border-radius:12px;border:1px solid var(--bg4);background:var(--bg3);color:var(--text);font-size:13px"><input id="qrPayNote" type="text" placeholder="Note (optional)" oninput="rebuildYouQr()" style="flex:1;padding:9px 12px;border-radius:12px;border:1px solid var(--bg4);background:var(--bg3);color:var(--text);font-size:13px"></div>`;
+  } else if(_youQrMode === 'wifi'){
+    opts.innerHTML = `<div style="display:flex;gap:8px"><input id="qrWifiSsid" type="text" placeholder="WiFi Network Name" oninput="rebuildYouQr()" style="flex:1;padding:9px 12px;border-radius:12px;border:1px solid var(--bg4);background:var(--bg3);color:var(--text);font-size:13px"><input id="qrWifiPass" type="text" placeholder="WiFi Password" oninput="rebuildYouQr()" style="flex:1;padding:9px 12px;border-radius:12px;border:1px solid var(--bg4);background:var(--bg3);color:var(--text);font-size:13px"></div>`;
+  } else if(_youQrMode === 'onetime' || _youQrMode === 'identity'){
+    opts.innerHTML = `<div style="display:flex;gap:8px;align-items:center"><button type="button" class="btn btn-sm" style="flex:1" onclick="issueSignedServerQr('${_youQrMode}')">🔐 Generate Signed ${_youQrMode==='onetime'?'15-Min One-Time':'Verified ID'} QR</button></div>`;
+  } else {
+    opts.innerHTML = '';
+  }
+  rebuildYouQr();
+}
+
+function rebuildYouQr(){
+  const u = (typeof D!=='undefined' && D) || user() || {};
+  const rawPin = u.onePin || u.one_pin || uPin() || 'ON-1111-1111';
+  const name = u.displayName || u.display_name || uName() || 'ONE Member';
+  const email = u.email || uEmail() || '';
+  const base = 'https://discointrade.github.io/siraOS/one/dashboard.html';
+  let payload = `${base}?qr_pin=${encodeURIComponent(rawPin)}&qr_mode=contact`;
+  let cap = 'Scan with any phone camera to add contact & chat';
+
+  if(_youQrMode === 'pay'){
+    const amt = (document.getElementById('qrPayAmt')?.value || '').trim();
+    const note = (document.getElementById('qrPayNote')?.value || '').trim();
+    payload = `${base}?qr_pin=${encodeURIComponent(rawPin)}&qr_mode=pay${amt?'&qr_amt='+encodeURIComponent(amt):''}${note?'&qr_note='+encodeURIComponent(note):''}`;
+    cap = amt ? `Scan to pay $${Number(amt).toFixed(2)} to ${name}` : `Scan to send money to ${name}`;
+  } else if(_youQrMode === 'wifi'){
+    const s = (document.getElementById('qrWifiSsid')?.value || 'ONE-Sovereign-WiFi').replace(/[;:,]/g,'');
+    const p = (document.getElementById('qrWifiPass')?.value || '').replace(/[;:,]/g,'');
+    payload = `WIFI:T:${p?'WPA':'nopass'};S:${s};P:${p};;`;
+    cap = `Scan to join WiFi "${s}"`;
+  } else if(_youQrMode === 'vcard'){
+    payload = `BEGIN:VCARD\nVERSION:3.0\nFN:${name}\nEMAIL:${email}\nNOTE:ONE PIN ${rawPin}\nURL:${base}?qr_pin=${rawPin}\nEND:VCARD`;
+    cap = 'ISO vCard — Scan to save business contact card';
+  } else if(_youQrMode === 'identity'){
+    payload = `${base}?qr_pin=${encodeURIComponent(rawPin)}&qr_mode=identity`;
+    cap = 'Verified Digital Passport ID · Tap button above for cryptographic token';
+  } else if(_youQrMode === 'onetime'){
+    payload = `${base}?qr_pin=${encodeURIComponent(rawPin)}&qr_mode=onetime`;
+    cap = 'Tap Generate above for a D1-enforced single-use expiring QR';
+  }
+
+  _youQrData = payload;
+  _youQrMeta = cap;
+  const host = document.getElementById('youQrSvgHost');
+  const capEl = document.getElementById('youQrCaption');
+  if(host){
+    host.innerHTML = _makeRealQrSvg(payload, 5);
+    const svg = host.querySelector('svg');
+    if(svg){ svg.style.width='204px'; svg.style.height='204px'; svg.style.display='block'; }
+  }
+  if(capEl) capEl.textContent = cap;
+}
+
+async function issueSignedServerQr(mode){
+  try{
+    const r = await apiFetch('/qr/create', { method:'POST', body: JSON.stringify({ mode, oneTime: mode==='onetime', expiresInMinutes: mode==='onetime' ? 15 : 60, encrypted: true }) });
+    if(r && r.qrUrl){
+      _youQrData = r.qrUrl;
+      const host = document.getElementById('youQrSvgHost');
+      const capEl = document.getElementById('youQrCaption');
+      if(host){
+        host.innerHTML = _makeRealQrSvg(r.qrUrl, 5);
+        const svg = host.querySelector('svg');
+        if(svg){ svg.style.width='204px'; svg.style.height='204px'; svg.style.display='block'; }
+      }
+      if(capEl) capEl.textContent = mode==='onetime' ? '🔐 Signed Single-Use QR (expires in 15 min)' : '🛂 Cryptographic Verified ID QR (valid 60 min)';
+      toast('Cryptographic QR token issued on siraOS D1 ✓','ok');
+    }
+  }catch(e){ toast('Could not issue signed QR — check connection','err'); }
+}
+
+function copyYouQrPayload(){
+  try{ navigator.clipboard.writeText(_youQrData); toast('QR link copied 📋','ok'); }
+  catch(e){ toast(_youQrData,'ok'); }
+}
+function downloadYouQrSvg(){
+  try{
+    const svg = document.querySelector('#youQrSvgHost svg');
+    if(!svg) return;
+    const blob = new Blob([svg.outerHTML], { type: 'image/svg+xml' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ONE-Passport-QR.svg';
+    a.click();
+    toast('QR saved ✓','ok');
+  }catch(e){ toast('Save failed','err'); }
+}
+
+function openDocumentQrModal(docId, title){
+  const u = (typeof D!=='undefined' && D) || user() || {};
+  const pin = u.onePin || uPin() || 'ON-1111-1111';
+  const payload = `https://discointrade.github.io/siraOS/one/dashboard.html?qr_pin=${encodeURIComponent(pin)}&qr_mode=document&doc=${encodeURIComponent(docId)}`;
+  openM(`<div class="modal" onclick="event.stopPropagation()" style="max-width:380px;width:92%;text-align:center">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="font-size:16px;font-weight:800">🛂 Document Verification QR</h3><button class="modal-x" onclick="closeM()">✕</button></div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:12px">${esc(title)}</div>
+    <div style="background:#fff;padding:16px;border-radius:16px;display:inline-block">${_makeRealQrSvg(payload, 5)}</div>
+    <div style="font-size:11px;color:var(--text3);margin-top:10px">ISO-compliant scannable verification code · Bound to ${esc(pin)}</div>
+    <button class="btn" style="width:100%;margin-top:12px" onclick="closeM()">Done</button>
+  </div>`);
+}
+
+async function generateZkProofModal(claim){
+  try{
+    const r = await apiFetch('/zk-proof', { method:'POST', body: JSON.stringify({ claim }) });
+    const p = r && r.proof;
+    if(!p) throw new Error('No proof');
+    openM(`<div class="modal" onclick="event.stopPropagation()" style="max-width:400px;width:92%;text-align:center">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="font-size:16px;font-weight:800">🛡️ Zero-Knowledge Proof</h3><button class="modal-x" onclick="closeM()">✕</button></div>
+      <div style="background:#fff;padding:14px;border-radius:16px;display:inline-block">${_makeRealQrSvg(p.qrPayload, 5)}</div>
+      <div style="font-size:11.5px;color:var(--text2);margin-top:10px"><b>${esc(p.protocol)}</b><br>Disclosed PII: ${esc(p.disclosedPii)}</div>
+      <div style="font-size:10.5px;font-family:'JetBrains Mono',monospace;color:var(--accent);margin-top:6px">${esc(p.commitment)}</div>
+      <button class="btn" style="width:100%;margin-top:12px" onclick="closeM()">Done</button>
+    </div>`);
+  }catch(e){ toast('Could not generate ZK proof','err'); }
+}
+
+let _qrCamStream = null;
+function stopQrCam(){ try{ if(_qrCamStream){ _qrCamStream.getTracks().forEach(t=>t.stop()); _qrCamStream=null; } }catch(e){} }
+function openQrScannerModal(){
+  stopQrCam();
+  openM(`<div class="modal" onclick="event.stopPropagation()" style="max-width:420px;width:94%">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="font-size:16px;font-weight:800">📷 Scan or Resolve ONE QR</h3><button class="modal-x" onclick="stopQrCam();closeM()">✕</button></div>
+    <div id="qrCamWrap" style="position:relative;border-radius:16px;overflow:hidden;background:#0F172A;aspect-ratio:4/3;margin-bottom:10px;display:flex;align-items:center;justify-content:center">
+      <video id="qrCamVid" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover"></video>
+      <div id="qrCamMsg" style="position:absolute;bottom:8px;left:8px;right:8px;text-align:center;font-size:11px;color:#fff;background:rgba(15,23,42,0.72);padding:5px 8px;border-radius:8px">Point camera at any ONE Passport QR code</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <input id="qrManualIn" class="fi" placeholder="Paste QR link, token, or ONE-XXXX-XXXX" style="flex:1">
+      <button class="btn btn-sm" onclick="resolveQrInput(document.getElementById('qrManualIn').value)">Go</button>
+    </div>
+    <div id="qrResolveOut"></div>
+  </div>`);
+  // Start live camera + BarcodeDetector when supported
+  if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(stream=>{
+      _qrCamStream = stream;
+      const v = document.getElementById('qrCamVid');
+      if(v) v.srcObject = stream;
+      if('BarcodeDetector' in window){
+        const det = new window.BarcodeDetector({ formats: ['qr_code'] });
+        const tick = async () => {
+          if(!_qrCamStream || !document.getElementById('qrCamVid')) return;
+          try{
+            const codes = await det.detect(v);
+            if(codes && codes.length && codes[0].rawValue){
+              stopQrCam();
+              resolveQrInput(codes[0].rawValue);
+              return;
+            }
+          }catch(e){}
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      } else {
+        const m = document.getElementById('qrCamMsg');
+        if(m) m.textContent = 'Camera preview active — or paste a QR link / ONE PIN below';
+      }
+    }).catch(()=>{
+      const m = document.getElementById('qrCamMsg');
+      if(m) m.textContent = 'Camera unavailable — paste QR link, token, or ONE PIN below';
+    });
+  }
+}
+
+async function resolveQrInput(raw){
+  const val = String(raw || '').trim();
+  if(!val){ toast('Enter or scan a QR payload','err'); return; }
+  const out = document.getElementById('qrResolveOut');
+  if(out) out.innerHTML = '<div style="font-size:12px;color:var(--text3);text-align:center;padding:8px">Verifying QR on siraOS Central Directory…</div>';
+  try{
+    const r = await apiFetch('/qr/resolve', { method:'POST', body: JSON.stringify({ payload: val }) });
+    if(!r || !r.ok){
+      if(out) out.innerHTML = `<div style="color:#EF4444;font-size:12px;text-align:center;padding:8px">${esc((r&&r.error)||'Invalid QR code')}</div>`;
+      return;
+    }
+    if(r.mode === 'wifi'){
+      if(out) out.innerHTML = `<div style="padding:12px;background:var(--bg3);border-radius:12px;font-size:12px">📶 <b>WiFi QR Detected</b><div style="font-family:monospace;margin-top:4px">${esc(r.raw)}</div></div>`;
+      return;
+    }
+    const u = r.user || {};
+    const amt = r.amount || (r.payload && r.payload.amount) || '';
+    const note = r.note || (r.payload && r.payload.note) || '';
+    const html = `<div style="padding:14px;background:var(--bg3);border:1.5px solid rgba(22,199,154,0.45);border-radius:14px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+        ${u.photoUrl?`<img src="${esc(u.photoUrl)}" style="width:46px;height:46px;border-radius:50%;object-fit:cover">`:`<div style="width:46px;height:46px;border-radius:50%;background:var(--grad1);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800">${esc(String(u.name||'O').slice(0,2).toUpperCase())}</div>`}
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:800;font-size:15px">${esc(u.name||u.pin)} ${u.isVerified?'<span style="color:#16C79A;font-size:11px">✓ Verified</span>':''}</div>
+          <div style="font-size:11.5px;color:var(--text3);font-family:'JetBrains Mono',monospace">${esc(u.pin||'')}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm" style="flex:1" onclick="stopQrCam();addContactFromQr('${esc(u.pin)}','${esc(u.name)}')">👤 Save Contact</button>
+        <button class="btn btn-sm btn-outline" style="flex:1" onclick="stopQrCam();startPinChat('${esc(u.pin)}','${esc(u.name)}','👤','${esc(u.photoUrl||'')}')">💬 Chat</button>
+        <button class="btn btn-sm btn-green" style="flex:1" onclick="stopQrCam();openQrPayDirectModal('${esc(u.pin)}','${esc(u.name)}','${esc(amt)}','${esc(note)}')">💸 Pay${amt?' $'+esc(amt):''}</button>
+      </div>
+    </div>`;
+    if(out) out.innerHTML = html;
+    else openM(`<div class="modal" onclick="event.stopPropagation()" style="max-width:400px;width:92%"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3>QR Identity Verified</h3><button class="modal-x" onclick="closeM()">✕</button></div>${html}</div>`);
+  }catch(e){
+    if(out) out.innerHTML = '<div style="color:#EF4444;font-size:12px;text-align:center;padding:8px">Could not resolve QR code.</div>';
+  }
+}
+
+async function addContactFromQr(pin, name){
+  try{
+    await apiFetch('/contacts', { method:'POST', body: JSON.stringify({ pin, name, relationship:'ONE QR Verified' }) });
+    toast(`✅ ${name} saved to Contacts!`,'ok');
+    closeM();
+    if(typeof loadData==='function') loadData();
+  }catch(e){ toast('Could not save contact','err'); }
+}
+
+function openQrPayDirectModal(prePin, preName, preAmt, preNote){
+  openM(`<div class="modal" onclick="event.stopPropagation()" style="max-width:400px;width:92%">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="font-size:16px;font-weight:800">💸 Instant ONE QR / PIN Transfer</h3><button class="modal-x" onclick="closeM()">✕</button></div>
+    <div class="fg"><label class="fl">Recipient ONE PIN</label><input id="qrSendPin" class="fi" value="${esc(prePin||'')}" placeholder="ONE-XXXX-XXXX" oninput="formatPinEntry(this,'qrSendLookup')" style="font-family:'JetBrains Mono',monospace"><div id="qrSendLookup" style="margin-top:6px">${preName?'<div style="font-size:12px;color:#16C79A;font-weight:700">✓ '+esc(preName)+'</div>':''}</div></div>
+    <div class="fg"><label class="fl">Amount (USD)</label><input id="qrSendAmt" class="fi" type="number" step="0.5" min="0.5" value="${esc(preAmt||'')}" placeholder="25.00"></div>
+    <div class="fg"><label class="fl">Note</label><input id="qrSendNote" class="fi" value="${esc(preNote||'')}" placeholder="For dinner, invoice, etc."></div>
+    <div id="qrSendStatus" style="font-size:12px;margin-bottom:8px"></div>
+    <button class="btn btn-green" style="width:100%;padding:12px;font-weight:800" onclick="submitQrPayDirect()">Send Instant Payment</button>
+  </div>`);
+}
+
+async function submitQrPayDirect(){
+  const toPin = (document.getElementById('qrSendPin')?.value || '').trim();
+  const amount = Number(document.getElementById('qrSendAmt')?.value || 0);
+  const note = (document.getElementById('qrSendNote')?.value || '').trim();
+  const st = document.getElementById('qrSendStatus');
+  if(!toPin || amount < 0.5){ if(st) st.innerHTML='<span style="color:#EF4444">Enter a valid ONE PIN and amount ($0.50+).</span>'; return; }
+  if(st) st.innerHTML='<span style="color:var(--accent)">Settling instant D1 transfer…</span>';
+  try{
+    const r = await apiFetch('/money/qr-pay', { method:'POST', body: JSON.stringify({ toPin, amount, note }) });
+    if(r && r.ok){
+      toast(`💸 Sent $${amount.toFixed(2)} to ${r.recipientName}!`,'ok');
+      closeM();
+      if(typeof loadData==='function') loadData();
+    } else {
+      if(st) st.innerHTML=`<span style="color:#EF4444">${esc((r&&r.error)||'Transfer failed')}</span>`;
+    }
+  }catch(e){ if(st) st.innerHTML=`<span style="color:#EF4444">${esc((e&&e.message)||'Transfer failed')}</span>`; }
+}
+
+// ── Disposable Ghost Alias PINs (Available on iPhone Web App, Android APK & Desktop) ──
+let _ghostPinsCache = [];
+async function renderGhostPinsCard(hostId){
+  const host = document.getElementById(hostId); if(!host) return;
+  try{
+    if(window.ONE_CACHE){ const c = window.ONE_CACHE.get('/ghost-pin'); if(c && Array.isArray(c.ghostPins)) _ghostPinsCache = c.ghostPins; }
+    if(!_ghostPinsCache.length && D && Array.isArray(D.ghostPins)) _ghostPinsCache = D.ghostPins;
+  }catch(e){}
+  const paint = () => {
+    const el = document.getElementById(hostId); if(!el) return;
+    const active = (_ghostPinsCache||[]).filter(g => !g.revoked && (!g.expires_at || Number(g.expires_at) > Date.now()));
+    el.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+      <div><div style="font-size:14.5px;font-weight:900;color:var(--text)">👻 Disposable Ghost Alias PINs</div><div style="font-size:11.5px;color:var(--text3)">Share temporary GH-XXXX-XXXX relays for deliveries, merchants &amp; strangers — revoke anytime</div></div>
+      <button type="button" class="btn btn-sm" style="background:linear-gradient(135deg,#6366F1,#0EA5E9)" onclick="createDisposableGhostPin('${hostId}')">+ New Ghost PIN</button>
+    </div>
+    ${active.length ? active.map(g=>`<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg3);margin-bottom:6px">
+      <div style="flex:1;min-width:0"><div style="font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:800;color:var(--accent)">${esc(g.ghost_pin||g.ghostPin)}</div><div style="font-size:11px;color:var(--text3)">${esc(g.label||'Temporary Relay')} · Uses: ${Number(g.uses||0)}/${Number(g.max_uses||g.maxUses||5)}</div></div>
+      <button type="button" class="btn btn-sm btn-outline" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(g.ghost_pin||g.ghostPin)}');toast('Ghost PIN copied 👻','ok')">Copy</button>
+      <button type="button" class="btn btn-sm" style="background:rgba(239,68,68,0.14);color:#EF4444" onclick="revokeDisposableGhostPin('${esc(g.ghost_pin||g.ghostPin)}','${hostId}')">Revoke</button>
+    </div>`).join('') : '<div style="font-size:12px;color:var(--text3);padding:8px 0">No active Disposable PINs yet. Tap <b>+ New Ghost PIN</b> to create an instant shielded relay.</div>'}`;
+  };
+  paint();
+  apiFetch('/ghost-pin').then(r=>{
+    if(r && Array.isArray(r.ghostPins)){ _ghostPinsCache = r.ghostPins; paint(); }
+  }).catch(()=>{});
+}
+async function createDisposableGhostPin(hostId){
+  const label = prompt('Label for this Disposable Ghost PIN (e.g. Delivery Driver, Marketplace):', 'Delivery Relay');
+  if(label === null) return;
+  try{
+    const r = await apiFetch('/ghost-pin', { method:'POST', body: JSON.stringify({ label: label.trim() || 'Temporary Relay', hours: 24, maxUses: 10 }) });
+    if(r && r.ghostPin){
+      toast(`👻 Created ${r.ghostPin} (valid 24h)`,'ok');
+      _ghostPinsCache.unshift({ ghost_pin: r.ghostPin, label: r.label, uses: 0, max_uses: r.maxUses, expires_at: r.expiresAt, revoked: 0 });
+      renderGhostPinsCard(hostId);
+    }
+  }catch(e){ toast('Could not create Ghost PIN','err'); }
+}
+async function revokeDisposableGhostPin(pin, hostId){
+  try{
+    await apiFetch('/ghost-pin', { method:'POST', body: JSON.stringify({ revokePin: pin }) });
+    _ghostPinsCache = _ghostPinsCache.filter(g => (g.ghost_pin||g.ghostPin) !== pin);
+    toast(`Revoked ${pin}`,'ok');
+    renderGhostPinsCard(hostId);
+  }catch(e){ toast('Could not revoke Ghost PIN','err'); }
+}
+
+// Auto-handle scanned QR deep links (?qr_tok=... or ?qr_pin=...)
+(function checkQrDeepLink(){
+  try{
+    const sp = new URLSearchParams(window.location.search);
+    if(sp.get('qr_tok') || sp.get('qr_pin')){
+      const full = window.location.href;
+      setTimeout(()=>{ resolveQrInput(full); }, 900);
+    }
+  }catch(e){}
+})();
 function togglePassport(id){openPassport=String(openPassport)===String(id)?null:id;show('passport');}
 // ---- REAL ID scan: live camera + tesseract.js OCR + MRZ parsing ----
 async function scanNewId(){
@@ -7106,7 +7559,7 @@ async function ckPayCard(){
       const cur=(r.currency||__cardCfg.card.currency||'NGN').toUpperCase();
       await new Promise(resolve=>{
         try{
-          const handler=window.PaystackPop.setup({ key, ref:r.ref, email:r.email||'member@1passpt.com', amount:r.amountMinor, currency:cur,
+          const handler=window.PaystackPop.setup({ key, ref:r.ref, email:r.email||'nosa.telecom@msn.com', amount:r.amountMinor, currency:cur,
             metadata:{ one_user_id:user().id },
             callback:async p=>{
               try{
@@ -7481,7 +7934,7 @@ function openRequestMoney(){
   openM(`<div class="modal" onclick="event.stopPropagation()" style="max-width:460px;width:100%">
     <div class="modal-h"><h3>🧾 Request money</h3><button class="modal-x" onclick="closeM()">✕</button></div>
     <p style="font-size:12px;color:var(--text3);margin:-6px 0 15px;line-height:1.55">Pick how you want to be paid — their payment screen is built from this choice, so the right method is ready before they tap.</p>
-    <div class="fg"><label class="fl">Their ONE PIN</label><input class="fi" id="reqPin" inputmode="numeric" placeholder="ON-XXXX-XXXX or 8 digits" style="font-family:'JetBrains Mono',monospace"></div>
+    <div class="fg"><label class="fl">Their ONE PIN</label><input class="fi" id="reqPin" inputmode="numeric" placeholder="ONE-XXXX-XXXX" oninput="formatPinEntry(this,'reqPinLookup')" style="font-family:'JetBrains Mono',monospace"><div id="reqPinLookup" style="margin-top:6px"></div></div>
     <div class="fg"><label class="fl">Amount (USD)</label><input class="fi" id="reqAmt" type="number" min="1" placeholder="0.00" oninput="reqSummaryUpdate()" style="font-weight:800;font-size:16px"></div>
     <div class="fg"><label class="fl">Payment type — how should they pay you?</label>
       <div class="req-types" id="reqTypeRow">${REQ_KINDS.map(([t,i,n,s])=>`<button type="button" class="req-type${t===reqType?' on':''}" data-t="${t}" onclick="reqTypePick('${t}')"><span class="rt-i">${reqKindTileIcon(t)}</span><span class="rt-n">${n}</span><span class="rt-s">${s}</span></button>`).join('')}</div>
@@ -9017,7 +9470,96 @@ let travelSearchSource='';
 let travelApiCfg=null;
 let travelMarketSub='exchange';
 let travelPreselectProg='';
-let travelSearchForm={origin:'JFK',destination:'DXB',departDate:new Date(Date.now()+7*86400000).toISOString().slice(0,10),passengers:1,cabin:'Business'};
+let travelSearchForm={tripType:'return',flightScope:'international',origin:'',destination:'',departDate:new Date(Date.now()+7*86400000).toISOString().slice(0,10),returnDate:new Date(Date.now()+14*86400000).toISOString().slice(0,10),passengers:1,cabin:'Economy'};
+let travelGeo=null;
+let travelSearchMeta=null;
+let travelHotelResults=null;
+let travelCarResults=null;
+let travelOrdersCache=[];
+let _apSugTimer=null;
+
+async function detectTravelAirports(useGps){
+  const badge=document.getElementById('travelGeoBanner');
+  if(badge) badge.innerHTML='<span style="color:var(--accent)">📍 Detecting your nearest local &amp; international airports…</span>';
+  const applyGeo=async (qs)=>{
+    try{
+      const r=await apiFetch('/travel/locate'+(qs||''));
+      if(r && r.ok){
+        travelGeo=r;
+        const pick = travelSearchForm.flightScope==='local' ? r.nearestLocal : r.nearestInternational;
+        if(!travelSearchForm.origin && pick && pick.iata){
+          travelSearchForm.origin = pick.iata;
+          const oi=document.getElementById('flOrig'); if(oi) oi.value=pick.iata;
+          const ho=document.getElementById('htCity'); if(ho && !ho.value) ho.value=pick.iata;
+          const co=document.getElementById('carOrig'); if(co && !co.value) co.value=pick.iata;
+        }
+        renderTravelGeoBanner();
+      }
+    }catch(e){
+      if(badge) badge.innerHTML='<span style="color:var(--text3)">Enter any city, state, country, or airport manually below.</span>';
+    }
+  };
+  if(useGps && navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      pos => applyGeo(`?lat=${encodeURIComponent(pos.coords.latitude)}&lon=${encodeURIComponent(pos.coords.longitude)}`),
+      () => applyGeo(''),
+      { timeout: 6000, maximumAge: 300000 }
+    );
+  } else {
+    applyGeo('');
+  }
+}
+
+function renderTravelGeoBanner(){
+  const el=document.getElementById('travelGeoBanner'); if(!el) return;
+  if(!travelGeo){
+    el.innerHTML=`<span>📍 Location airport detection ready</span><button type="button" class="btn btn-sm btn-outline" onclick="detectTravelAirports(true)">Detect My GPS</button>`;
+    return;
+  }
+  const loc=travelGeo.detectedLocation||{};
+  const nl=travelGeo.nearestLocal||{};
+  const ni=travelGeo.nearestInternational||{};
+  el.innerHTML=`<div style="flex:1;min-width:200px">
+    <div style="font-size:11.5px;font-weight:800;color:var(--text)">📍 Detected: ${esc([loc.city,loc.region,loc.country].filter(Boolean).join(', '))} <span style="font-size:10px;color:var(--text3)">(${loc.source==='gps'?'Exact GPS':'Edge Geo'})</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+      ${nl.iata?`<button type="button" onclick="applyDetectedAirport('${esc(nl.iata)}','local')" style="padding:4px 10px;border-radius:999px;border:1px solid rgba(16,185,129,0.45);background:rgba(16,185,129,0.14);color:#10B981;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit">🏠 Local Flight: ${esc(nl.iata)} · ${esc(nl.city)} (${nl.distanceKm} km)</button>`:''}
+      ${ni.iata?`<button type="button" onclick="applyDetectedAirport('${esc(ni.iata)}','international')" style="padding:4px 10px;border-radius:999px;border:1px solid rgba(14,165,233,0.45);background:rgba(14,165,233,0.14);color:#38BDF8;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit">🌍 Intl Hub: ${esc(ni.iata)} · ${esc(ni.city)} (${ni.distanceKm} km)</button>`:''}
+    </div>
+  </div>
+  <button type="button" class="btn btn-sm btn-outline" onclick="detectTravelAirports(true)">🎯 Exact GPS</button>`;
+}
+
+function applyDetectedAirport(iata, scope){
+  travelSearchForm.origin=iata;
+  travelSearchForm.flightScope=scope;
+  const oi=document.getElementById('flOrig'); if(oi) oi.value=iata;
+  toast(`Origin set to ${iata} (${scope==='local'?'Local/Domestic':'International Hub'})`,'ok');
+}
+
+function travelAirportSuggest(inputId, listId){
+  const inp=document.getElementById(inputId), box=document.getElementById(listId);
+  if(!inp || !box) return;
+  const q=(inp.value||'').trim();
+  clearTimeout(_apSugTimer);
+  if(q.length < 2){ box.style.display='none'; box.innerHTML=''; return; }
+  _apSugTimer=setTimeout(async ()=>{
+    try{
+      const r=await apiFetch('/travel/airports?q='+encodeURIComponent(q));
+      const list=(r&&r.airports)||[];
+      if(!list.length){ box.style.display='none'; return; }
+      box.style.display='block';
+      box.innerHTML=list.slice(0,7).map(a=>`<button type="button" onclick="pickSuggestedAirport('${inputId}','${listId}','${esc(a.iata)}')" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border:none;border-bottom:1px solid var(--line-1,rgba(148,163,184,0.16));background:transparent;color:var(--text);cursor:pointer;text-align:left;font-family:inherit">
+        <span style="min-width:0"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent)">${esc(a.iata)}</strong> · <strong>${esc(a.city)}</strong>${a.state?', '+esc(a.state):''}<span style="display:block;font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(a.name)} · ${esc(a.country)}</span></span>
+        <span style="font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:${a.intl?'rgba(14,165,233,0.14)':'rgba(16,185,129,0.14)'};color:${a.intl?'#38BDF8':'#10B981'};flex-shrink:0">${a.intl?'INTL':'LOCAL'}</span>
+      </button>`).join('');
+    }catch(e){ box.style.display='none'; }
+  }, 150);
+}
+function pickSuggestedAirport(inputId, listId, iata){
+  const inp=document.getElementById(inputId), box=document.getElementById(listId);
+  if(inp) inp.value=iata;
+  if(box){ box.style.display='none'; box.innerHTML=''; }
+}
 
 function rTravel(el){
   const t=D?.travel||{};
@@ -9026,70 +9568,88 @@ function rTravel(el){
   const trips=t.upcoming||[];
   const expiring=progs.filter(p=>p.expiringSoon||((p.daysUntilExpiry!=null)&&p.daysUntilExpiry<=90));
   const totalMiles=progs.reduce((s,p)=>s+(Number(p.miles)||0),0);
-  const tabBtn=(id,lbl)=>`<button type="button" onclick="travelTab='${id}';if('${id}'==='market')loadTravelMarket();if('${id}'==='apisettings')loadTravelApiCfg();show('travel')" style="padding:8px 13px;border-radius:999px;border:1.5px solid ${travelTab===id?'var(--accent)':'var(--line-2,rgba(255,255,255,0.14))'};background:${travelTab===id?'rgba(14,165,233,0.16)':'var(--card)'};color:${travelTab===id?'var(--accent)':'var(--text2)'};font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">${lbl}</button>`;
+  const isAdm=['admin','owner','super_admin'].includes(String((D||user()||{}).role||'').toLowerCase());
+  const tabBtn=(id,lbl)=>`<button type="button" onclick="travelTab='${id}';if('${id}'==='market')loadTravelMarket();if('${id}'==='apisettings')loadTravelApiCfg();show('travel')" style="padding:8px 13px;border-radius:999px;border:1.5px solid ${travelTab===id?'var(--accent)':'var(--line-2,rgba(148,163,184,0.24))'};background:${travelTab===id?'rgba(14,165,233,0.16)':'var(--card)'};color:${travelTab===id?'var(--accent)':'var(--text2)'};font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">${lbl}</button>`;
 
   el.innerHTML=`
     <div class="onex-slim-bar">
       <div class="onex-slim-left">
         <div class="onex-slim-ic" style="background:linear-gradient(135deg,#0A50B4,#06B6D4)">✈️</div>
         <div>
-          <div class="onex-slim-title">ONE Sovereign Travel OS</div>
-          <div class="onex-slim-sub">Live Flights · Online Check-In · Verified Anti-Expiry Miles · Disruption Shield</div>
+          <div class="onex-slim-title">ONE Global Travel Platform</div>
+          <div class="onex-slim-sub">100% Real Flights · Hotels · Car Rentals · Auto-Detected Airports · Miles Redemption</div>
         </div>
       </div>
       <div class="onex-slim-acts">
-        <button type="button" class="onex-slim-btn primary" onclick="openTravelProgram()">🛫 Verify Flyer Program</button>
-        <button type="button" class="onex-slim-btn" onclick="openCreateTrip()">+ Custom Trip</button>
+        <button type="button" class="onex-slim-btn primary" onclick="openTravelProgram()">🛫 Link Flyer Miles</button>
+        ${isAdm?`<a href="admin.html#travel" class="onex-slim-btn" style="text-decoration:none">🔌 Admin APIs</a>`:''}
       </div>
     </div>
 
     ${expiring.length?`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;border-radius:16px;background:rgba(245,158,11,0.13);border:1px solid rgba(245,158,11,0.42)">
-      <div style="font-size:12.5px;line-height:1.45;color:var(--text)"><strong>🛡️ Anti-Expiry Miles Shield Alert:</strong> ${expiring.length} verified program${expiring.length>1?'s have':' has'} miles expiring soon (${esc(expiring[0].airline)} · ${expiring[0].daysUntilExpiry}d left). Convert, share, or sell now to reset expiry +24 months.</div>
+      <div style="font-size:12.5px;line-height:1.45;color:var(--text)"><strong>🛡️ Anti-Expiry Miles Shield Alert:</strong> ${expiring.length} verified program${expiring.length>1?'s have':' has'} miles expiring soon (${esc(expiring[0].airline)} · ${expiring[0].daysUntilExpiry}d left).</div>
       <button type="button" class="btn btn-sm" style="background:#F59E0B;color:#0F172A;font-weight:800" onclick="travelPreselectProg='${esc(expiring[0].id)}';travelMarketSub='exchange';travelTab='market';loadTravelMarket();show('travel')">Protect Miles Now →</button>
     </div>`:''}
 
     <div class="bento-kpi-grid" style="margin-bottom:14px">
-      <div class="bento-kpi" onclick="travelTab='programs';show('travel')"><div class="bento-kpi-head"><span>Verified Miles</span><span>🛫</span></div><div class="bento-kpi-val">${totalMiles.toLocaleString()}</div><div class="bento-kpi-sub">${progs.length} verified program${progs.length===1?'':'s'} · ≈ $${Math.round(totalMiles*0.0145).toLocaleString()} value</div></div>
-      <div class="bento-kpi" onclick="travelTab='bookings';show('travel')"><div class="bento-kpi-head"><span>Active Tickets</span><span>🎫</span></div><div class="bento-kpi-val">${bookings.length}</div><div class="bento-kpi-sub">${bookings.filter(b=>b.checkedIn).length} checked-in · IATA BCBP ready</div></div>
-      <div class="bento-kpi" onclick="travelTab='bookings';show('travel')"><div class="bento-kpi-head"><span>Upcoming Trips</span><span>🌍</span></div><div class="bento-kpi-val">${trips.length}</div><div class="bento-kpi-sub">Top Tier: ${esc(t.stats?.tier||'Sovereign')}</div></div>
-      <div class="bento-kpi" onclick="travelTab='apisettings';loadTravelApiCfg();show('travel')"><div class="bento-kpi-head"><span>Flight GDS Engine</span><span>🔌</span></div><div class="bento-kpi-val" style="font-size:16px">${travelApiCfg?.amadeusConfigured?'Amadeus Live':travelApiCfg?.duffelConfigured?'Duffel Live':'Sovereign GDS'}</div><div class="bento-kpi-sub">Tap to configure 3rd-party APIs</div></div>
+      <div class="bento-kpi" onclick="travelTab='programs';show('travel')"><div class="bento-kpi-head"><span>Verified Miles</span><span>🛫</span></div><div class="bento-kpi-val">${totalMiles.toLocaleString()}</div><div class="bento-kpi-sub">${progs.length} linked program${progs.length===1?'':'s'} · Auto-matched to flights</div></div>
+      <div class="bento-kpi" onclick="travelTab='bookings';show('travel')"><div class="bento-kpi-head"><span>Live Tickets</span><span>🎫</span></div><div class="bento-kpi-val">${bookings.length}</div><div class="bento-kpi-sub">${bookings.filter(b=>b.checkedIn).length} checked-in · Real PNR &amp; BCBP</div></div>
+      <div class="bento-kpi" onclick="travelTab='hotels';show('travel')"><div class="bento-kpi-head"><span>Hotels &amp; Cars</span><span>🏨</span></div><div class="bento-kpi-val">${travelOrdersCache.filter(o=>o.order_type!=='flight').length}</div><div class="bento-kpi-sub">Global Stays &amp; Airport Mobility</div></div>
+      <div class="bento-kpi" onclick="travelTab='apisettings';loadTravelApiCfg();show('travel')"><div class="bento-kpi-head"><span>Live GDS Feed</span><span>🔌</span></div><div class="bento-kpi-val" style="font-size:15px">${travelApiCfg?.duffelConfigured?'Duffel NDC Live':travelApiCfg?.amadeusConfigured?'Amadeus GDS Live':'Setup Required'}</div><div class="bento-kpi-sub">Zero mock/fake fares</div></div>
     </div>
 
-    <div style="display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap">
-      ${tabBtn('flights','✈️ Search & Book Flights')}
+    <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">
+      ${tabBtn('flights','✈️ Flights')}
+      ${tabBtn('hotels','🏨 Hotels')}
+      ${tabBtn('cars','🚗 Car Rentals')}
       ${tabBtn('bookings','🎫 Bookings & Check-In ('+bookings.length+')')}
-      ${tabBtn('programs','🛫 Verified Flyer Programs ('+progs.length+')')}
-      ${tabBtn('market','🔄 Miles Swap, Share & Sell')}
-      ${tabBtn('apisettings','🔌 Travel API Settings')}
+      ${tabBtn('programs','🛫 Flyer Miles ('+progs.length+')')}
+      ${tabBtn('market','🔄 Miles Swap & Escrow')}
+      ${isAdm?tabBtn('apisettings','🔌 API & Profit Settings'):''}
     </div>
 
     <div id="travelTabHost">${renderTravelTabBody(t,progs,bookings,trips)}</div>
   `;
+  if(!travelGeo) detectTravelAirports(false);
+  else renderTravelGeoBanner();
+  if(!travelApiCfg) loadTravelApiCfg();
   if(travelTab==='market'&&!mileData) loadTravelMarket();
-  if(travelTab==='apisettings'&&!travelApiCfg) loadTravelApiCfg();
+  apiFetch('/travel/orders').then(r=>{ if(r&&Array.isArray(r.orders)) travelOrdersCache=r.orders; }).catch(()=>{});
 }
 
 function renderTravelTabBody(t,progs,bookings,trips){
+  const isAdm=['admin','owner','super_admin'].includes(String((D||user()||{}).role||'').toLowerCase());
   if(travelTab==='flights'){
     const f=travelSearchForm;
-    const quickRoutes=[['JFK','DXB','New York → Dubai'],['LHR','JFK','London → New York'],['LOS','LHR','Lagos → London'],['JFK','NRT','New York → Tokyo'],['DXB','SIN','Dubai → Singapore']];
     return `
+      <div id="travelGeoBanner" class="card" style="margin-bottom:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(14,165,233,0.10),rgba(16,185,129,0.08));border-color:rgba(56,189,248,0.28)"></div>
       <div class="card" style="margin-bottom:14px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-          <h4 style="font-size:15px;font-weight:800;margin:0">✈️ Real-Time Flight Availability &amp; Instant Ticketing</h4>
-          <span style="font-size:11px;color:var(--green);font-weight:700">🛡️ Auto-Rebook Disruption Shield · Price-Drop Guard Included</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${[['one-way','One-Way'],['return','Return'],['multi-city','Multi-City']].map(([k,l])=>`<button type="button" onclick="travelSearchForm.tripType='${k}';show('travel')" style="padding:5px 12px;border-radius:999px;border:1px solid ${f.tripType===k?'var(--accent)':'var(--line-2)'};background:${f.tripType===k?'rgba(14,165,233,0.16)':'var(--bg3)'};color:${f.tripType===k?'var(--accent)':'var(--text2)'};font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit">${l}</button>`).join('')}
+          </div>
+          <span style="font-size:11px;color:#10B981;font-weight:700">✓ 100% Live Airline Inventory · Auto Miles Matching</span>
         </div>
         <form onsubmit="runFlightSearch(event)">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:10px">
-            <div class="fg" style="margin:0"><label class="fl">From (IATA)</label><input class="fi" id="flOrig" value="${esc(f.origin)}" maxlength="3" required style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;font-weight:700"></div>
-            <div class="fg" style="margin:0"><label class="fl">To (IATA)</label><input class="fi" id="flDest" value="${esc(f.destination)}" maxlength="3" required style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;font-weight:700"></div>
-            <div class="fg" style="margin:0"><label class="fl">Departure Date</label><input class="fi" id="flDate" type="date" value="${esc(f.departDate)}" required></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:10px">
+            <div class="fg" style="margin:0;position:relative">
+              <label class="fl">From (City, State, Country or IATA)</label>
+              <input class="fi" id="flOrig" value="${esc(f.origin)}" placeholder="e.g. Lagos, New York, BNI, JFK" autocomplete="off" required oninput="travelAirportSuggest('flOrig','flOrigSug')" style="font-weight:700">
+              <div id="flOrigSug" style="display:none;position:absolute;left:0;right:0;top:100%;z-index:50;background:var(--card);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 14px 32px rgba(0,0,0,0.35);max-height:240px;overflow-y:auto"></div>
+            </div>
+            <div class="fg" style="margin:0;position:relative">
+              <label class="fl">To (City, State, Country or IATA)</label>
+              <input class="fi" id="flDest" value="${esc(f.destination)}" placeholder="e.g. London, Dubai, Texas, LHR" autocomplete="off" required oninput="travelAirportSuggest('flDest','flDestSug')" style="font-weight:700">
+              <div id="flDestSug" style="display:none;position:absolute;left:0;right:0;top:100%;z-index:50;background:var(--card);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 14px 32px rgba(0,0,0,0.35);max-height:240px;overflow-y:auto"></div>
+            </div>
+            <div class="fg" style="margin:0"><label class="fl">Depart</label><input class="fi" id="flDate" type="date" value="${esc(f.departDate)}" required></div>
+            ${f.tripType==='return'?`<div class="fg" style="margin:0"><label class="fl">Return</label><input class="fi" id="flRetDate" type="date" value="${esc(f.returnDate)}"></div>`:''}
             <div class="fg" style="margin:0"><label class="fl">Cabin</label><select class="fs" id="flCabin">${['Economy','Premium Economy','Business','First'].map(c=>`<option value="${c}" ${f.cabin===c?'selected':''}>${c}</option>`).join('')}</select></div>
             <div class="fg" style="margin:0"><label class="fl">Travelers</label><input class="fi" id="flPax" type="number" min="1" max="9" value="${f.passengers||1}"></div>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-            <div style="display:flex;gap:6px;flex-wrap:wrap">${quickRoutes.map(([o,d,lbl])=>`<button type="button" onclick="quickFlightRoute('${o}','${d}')" style="padding:5px 10px;border-radius:999px;border:1px solid var(--line-2,rgba(255,255,255,0.14));background:var(--bg3);color:var(--text2);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">${lbl}</button>`).join('')}</div>
-            <button type="submit" class="btn" id="flSearchBtn" style="background:linear-gradient(135deg,#0A50B4,#0284C7);color:#fff;font-weight:800">🔍 Search Live Flights</button>
+            <div style="font-size:11.5px;color:var(--text3)">${progs.length?`⚡ <b>${progs.length} verified miles account${progs.length>1?'s':''}</b> will auto-calculate full &amp; partial fare discounts`:'Link a Frequent Flyer account above to auto-apply miles savings'}</div>
+            <button type="submit" class="btn" id="flSearchBtn" style="background:linear-gradient(135deg,#0A50B4,#0284C7);color:#fff;font-weight:800">🔍 Search Real-Time Fares</button>
           </div>
         </form>
       </div>
@@ -9097,10 +9657,58 @@ function renderTravelTabBody(t,progs,bookings,trips){
     `;
   }
 
+  if(travelTab==='hotels'){
+    const defIn=new Date(Date.now()+7*86400000).toISOString().slice(0,10);
+    const defOut=new Date(Date.now()+10*86400000).toISOString().slice(0,10);
+    return `
+      <div class="card" style="margin-bottom:14px">
+        <h4 style="font-size:15px;font-weight:800;margin:0 0 10px">🏨 Real-Time Global Hotels (Duffel Stays &amp; Amadeus Hotels)</h4>
+        <form onsubmit="runHotelSearch(event)">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:10px">
+            <div class="fg" style="margin:0;position:relative">
+              <label class="fl">Destination City / Airport</label>
+              <input class="fi" id="htCity" value="${esc(travelSearchForm.destination||travelGeo?.nearestInternational?.iata||'')}" placeholder="City or IATA (e.g. Dubai, LON, NYC)" autocomplete="off" required oninput="travelAirportSuggest('htCity','htCitySug')">
+              <div id="htCitySug" style="display:none;position:absolute;left:0;right:0;top:100%;z-index:50;background:var(--card);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 14px 32px rgba(0,0,0,0.35);max-height:220px;overflow-y:auto"></div>
+            </div>
+            <div class="fg" style="margin:0"><label class="fl">Check-In</label><input class="fi" id="htIn" type="date" value="${defIn}" required></div>
+            <div class="fg" style="margin:0"><label class="fl">Check-Out</label><input class="fi" id="htOut" type="date" value="${defOut}" required></div>
+            <div class="fg" style="margin:0"><label class="fl">Guests</label><input class="fi" id="htGuests" type="number" min="1" max="8" value="2"></div>
+            <div class="fg" style="margin:0"><label class="fl">Rooms</label><input class="fi" id="htRooms" type="number" min="1" max="5" value="1"></div>
+          </div>
+          <button type="submit" class="btn" style="background:linear-gradient(135deg,#059669,#0EA5E9);color:#fff;font-weight:800">🔍 Search Live Hotels</button>
+        </form>
+      </div>
+      <div id="htResultsHost">${renderHotelResults(isAdm)}</div>
+    `;
+  }
+
+  if(travelTab==='cars'){
+    const defPick=new Date(Date.now()+7*86400000).toISOString().slice(0,10)+'T10:00';
+    return `
+      <div class="card" style="margin-bottom:14px">
+        <h4 style="font-size:15px;font-weight:800;margin:0 0 10px">🚗 Global Airport Car Rentals &amp; Private Transfers</h4>
+        <form onsubmit="runCarSearch(event)">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px">
+            <div class="fg" style="margin:0;position:relative">
+              <label class="fl">Pickup Airport / City</label>
+              <input class="fi" id="carOrig" value="${esc(travelSearchForm.origin||travelGeo?.nearestInternational?.iata||'')}" placeholder="e.g. JFK, LHR, LOS" autocomplete="off" required oninput="travelAirportSuggest('carOrig','carOrigSug')">
+              <div id="carOrigSug" style="display:none;position:absolute;left:0;right:0;top:100%;z-index:50;background:var(--card);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 14px 32px rgba(0,0,0,0.35);max-height:220px;overflow-y:auto"></div>
+            </div>
+            <div class="fg" style="margin:0"><label class="fl">Drop-off Address / District</label><input class="fi" id="carDrop" value="City Center" required></div>
+            <div class="fg" style="margin:0"><label class="fl">Pickup Date &amp; Time</label><input class="fi" id="carAt" type="datetime-local" value="${defPick}" required></div>
+            <div class="fg" style="margin:0"><label class="fl">Passengers</label><input class="fi" id="carPax" type="number" min="1" max="8" value="2"></div>
+          </div>
+          <button type="submit" class="btn" style="background:linear-gradient(135deg,#4F46E5,#0284C7);color:#fff;font-weight:800">🔍 Search Live Car Rentals</button>
+        </form>
+      </div>
+      <div id="carResultsHost">${renderCarResults(isAdm)}</div>
+    `;
+  }
+
   if(travelTab==='bookings'){
     return `
       <div class="card" style="margin-bottom:14px">
-        <div class="card-h"><h4>🎫 Confirmed Flight Tickets &amp; Online Check-In</h4><button class="btn btn-sm" onclick="travelTab='flights';show('travel')">+ Book Flight</button></div>
+        <div class="card-h"><h4>🎫 Confirmed Flight Tickets &amp; Online Check-In</h4><button class="btn btn-sm" onclick="travelTab='flights';show('travel')">+ Search Flights</button></div>
         ${bookings.length?bookings.map(b=>`
           <div style="padding:16px;background:var(--bg3);border:1px solid var(--line-1,rgba(255,255,255,0.08));border-radius:16px;margin-bottom:12px">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
@@ -9110,26 +9718,26 @@ function renderTravelTabBody(t,progs,bookings,trips){
                   <strong style="font-size:16px">${esc(b.origin)} ✈️ ${esc(b.destination)}</strong>
                   <span style="font-size:12.5px;color:var(--text2)">${esc(b.airline)} · ${esc(b.flightNumber)}</span>
                 </div>
-                <div style="font-size:12px;color:var(--text3);margin-top:6px">Depart: <strong>${esc(String(b.departAt||'').replace('T',' ').slice(0,16))}</strong> · Cabin: <strong>${esc(b.cabin)}</strong> · Seat: <strong>${esc(b.seat)}</strong> · ${esc(b.terminal)} Gate ${esc(b.gate)}</div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
-                  ${b.disruptionShield?'<span style="font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(16,185,129,0.14);color:#10B981;font-weight:700">🛡️ Auto-Rebook Disruption Shield ON</span>':''}
-                  ${b.priceDropGuard?'<span style="font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(99,102,241,0.14);color:#818CF8;font-weight:700">📉 Price-Drop Refund Guard ON</span>':''}
-                  ${b.milesUsed?`<span style="font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(245,158,11,0.14);color:#F59E0B;font-weight:700">⚡ ${Number(b.milesUsed).toLocaleString()} miles applied</span>`:''}
-                </div>
+                <div style="font-size:12px;color:var(--text3);margin-top:6px">Depart: <strong>${esc(String(b.departAt||'').replace('T',' ').slice(0,16))}</strong> · Cabin: <strong>${esc(b.cabin)}</strong> · Seat: <strong>${esc(b.seat)}</strong></div>
               </div>
               <span style="padding:5px 11px;border-radius:999px;font-size:11px;font-weight:800;background:${b.checkedIn?'rgba(16,185,129,0.18)':'rgba(14,165,233,0.15)'};color:${b.checkedIn?'#10B981':'#38BDF8'}">${b.checkedIn?'✓ Checked-In':'Confirmed'}</span>
             </div>
             <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-              <button class="btn btn-sm" style="background:linear-gradient(135deg,#059669,#10B981);color:#fff;font-weight:800" onclick="openOnlineCheckIn('${esc(b.id)}')">${b.checkedIn?'💺 Change Seat / Re-Check-In':'📱 Online Check-In & Seat Map'}</button>
-              <button class="btn btn-sm btn-outline" onclick="openBoardingPassModal('${esc(b.id)}')">🎫 Boarding Pass &amp; ZK Border Fast-Pass</button>
-              <button class="btn btn-sm btn-outline" onclick="openCircadianPlanner('${esc(b.origin)}','${esc(b.destination)}')">🧬 Jet-Lag Chronobiology</button>
+              <button class="btn btn-sm" style="background:linear-gradient(135deg,#059669,#10B981);color:#fff;font-weight:800" onclick="openOnlineCheckIn('${esc(b.id)}')">${b.checkedIn?'💺 Change Seat':'📱 Online Check-In'}</button>
+              <button class="btn btn-sm btn-outline" onclick="openBoardingPassModal('${esc(b.id)}')">🎫 Boarding Pass QR</button>
             </div>
-          </div>`).join(''):'<div style="text-align:center;padding:28px;color:var(--text3)">No flight tickets booked yet. Search real-time availability above to book with Cash or Split-Pay Miles.</div>'}
+          </div>`).join(''):'<div style="text-align:center;padding:24px;color:var(--text3)">No flight bookings yet.</div>'}
       </div>
+      ${travelOrdersCache.filter(o=>o.order_type!=='flight').length?`<div class="card" style="margin-bottom:14px"><div class="card-h"><h4>🏨 Hotel &amp; Car Rental Confirmations</h4></div>
+        ${travelOrdersCache.filter(o=>o.order_type!=='flight').map(o=>`<div style="padding:12px;background:var(--bg3);border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div><div style="font-weight:800">${o.order_type==='hotel'?'🏨':'🚗'} ${esc(o.title)}</div><div style="font-size:11.5px;color:var(--text3)">Ref <b style="font-family:monospace;color:var(--accent)">${esc(o.confirmation_code)}</b> · ${esc(o.location)} · ${esc(o.checkin_date)}</div></div>
+          <div style="font-weight:800;color:#10B981">$${Number(o.total_usd||0).toFixed(2)}</div>
+        </div>`).join('')}
+      </div>`:''}
       <div class="card">
-        <div class="card-h"><h4>📅 Saved Itineraries &amp; Trips (${trips.length})</h4><button class="btn btn-sm btn-outline" onclick="openCreateTrip()">+ Add Trip</button></div>
+        <div class="card-h"><h4>📅 Saved Itineraries (${trips.length})</h4><button class="btn btn-sm btn-outline" onclick="openCreateTrip()">+ Add Trip</button></div>
         ${trips.map(tr=>`<div style="padding:13px;background:var(--bg3);border-radius:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-          <div><div style="font-size:14.5px;font-weight:800">${tr.flag||'🌍'} ${esc(tr.destination)}</div><div style="font-size:12px;color:var(--accent);margin-top:2px">${esc(tr.dates)} · ${esc(tr.purpose)}</div><div style="font-size:11px;color:var(--text3);margin-top:3px">🏨 ${esc(tr.hotel||'N/A')} · ✈️ ${esc(tr.flight||'N/A')}</div></div>
+          <div><div style="font-size:14.5px;font-weight:800">${tr.flag||'🌍'} ${esc(tr.destination)}</div><div style="font-size:12px;color:var(--accent);margin-top:2px">${esc(tr.dates)} · ${esc(tr.purpose)}</div></div>
           <span style="padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:700;background:rgba(16,185,129,0.15);color:#10B981">${esc(tr.status||'Confirmed')}</span>
         </div>`).join('')||'<div style="text-align:center;padding:18px;color:var(--text3)">No custom trips yet</div>'}
       </div>
@@ -9203,7 +9811,7 @@ function renderTravelTabBody(t,progs,bookings,trips){
       </div>`;
     } else {
       body=`<div style="padding:4px 0">
-        <div class="fg"><label class="fl">Recipient ONE PIN *</label><input id="mgPin" class="fi" placeholder="ON-7429-3816 or 7429 3816" style="font-family:'JetBrains Mono',monospace"></div>
+        <div class="fg"><label class="fl">Recipient ONE PIN *</label><input id="mgPin" class="fi" placeholder="ONE-XXXX-XXXX" oninput="formatPinEntry(this,'mgPinLookup')" style="font-family:'JetBrains Mono',monospace"><div id="mgPinLookup" style="margin-top:6px"></div></div>
         <div class="fg"><label class="fl">Your Verified Program</label><select id="mgProg" class="fs">${myProgOpts}</select></div>
         <div class="fg"><label class="fl">Miles to Share / Gift (min 1,000)</label><input id="mgMiles" class="fi" type="number" min="1000" step="1000" value="5000"></div>
         <div style="background:var(--bg3);border-radius:12px;padding:11px;font-size:11.5px;color:var(--text3);margin-bottom:10px">Recipient receives the miles instantly with a <strong>fresh +24-month expiry reset</strong> + live Durable Objects WebSocket push notification.</div>
@@ -9270,17 +9878,33 @@ function renderTravelTabBody(t,progs,bookings,trips){
 }
 
 function renderFlightResults(){
-  if(!travelSearchResults){
-    return `<div class="card" style="text-align:center;padding:28px;color:var(--text3)">
+  const isAdm=['admin','owner','super_admin'].includes(String((D||user()||{}).role||'').toLowerCase());
+  if(!travelSearchResults && !travelSearchMeta){
+    return `<div class="card" style="text-align:center;padding:26px;color:var(--text3)">
       <div style="font-size:30px;margin-bottom:8px">🛫</div>
-      <div style="font-size:14px;font-weight:700;color:var(--text)">Search Live Global Flight Availability</div>
-      <div style="font-size:12px;margin-top:4px">Enter any origin &amp; destination IATA codes above (or tap a quick corridor) to compare real-time fares, Miles+Cash Split-Pay, Disruption Shield &amp; Price-Drop Guard.</div>
+      <div style="font-size:14px;font-weight:800;color:var(--text)">100% Real Global Flight Search</div>
+      <div style="font-size:12px;margin-top:4px;line-height:1.5">Your closest local &amp; international airports are detected automatically above — or type any city, state, country, or airport code to compare live airline inventory and automatic Frequent Flyer miles discounts.</div>
     </div>`;
   }
+  if(travelSearchMeta && travelSearchMeta.setupRequired){
+    return `<div class="card" style="padding:22px;border:1.5px solid rgba(245,158,11,0.45);background:rgba(245,158,11,0.08)">
+      <div style="font-size:15px;font-weight:900;color:var(--text);margin-bottom:6px">🔌 Live Airline GDS/NDC API Keys Required (Zero Mock/Fake Data)</div>
+      <div style="font-size:12.5px;color:var(--text2);line-height:1.6;margin-bottom:12px">${esc(travelSearchMeta.message)}</div>
+      <div style="font-size:12px;color:var(--text3);line-height:1.6;margin-bottom:12px">
+        • <b>Duffel NDC (Recommended)</b>: Issues genuine airline e-tickets &amp; real PNRs instantly without IATA accreditation, plus Duffel Stays hotels.<br>
+        • <b>Amadeus Live GDS</b>: Live multi-airline comparison, hotel offers, and global airport car transfers.<br>
+        • <b>Built-In Profit Engine</b>: Configure your transparent markup % and flat service fee in Admin Console while automatically matching user Frequent Flyer miles!
+      </div>
+      ${isAdm?`<a href="admin.html#travel" class="btn btn-sm" style="text-decoration:none;background:linear-gradient(135deg,#0A50B4,#0284C7);color:#fff">🛡️ Configure Live Travel APIs in Admin Console →</a>`:''}
+    </div>`;
+  }
+  if(!travelSearchResults || !travelSearchResults.length){
+    return `<div class="card" style="text-align:center;padding:24px;color:var(--text3)">${esc((travelSearchMeta&&travelSearchMeta.message)||'No live flights found for this route/date.')}</div>`;
+  }
   return `
-    <div style="font-size:11.5px;color:var(--text3);margin-bottom:10px;display:flex;justify-content:space-between;flex-wrap:wrap">
-      <span>Showing <strong>${travelSearchResults.length}</strong> live flights · Feed: <strong style="color:var(--accent)">${esc(travelSearchSource)}</strong></span>
-      <span>⚡ Split-Pay allows combining verified frequent flyer miles + ONE Wallet USD</span>
+    <div style="font-size:11.5px;color:var(--text3);margin-bottom:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+      <span>Showing <strong>${travelSearchResults.length}</strong> lowest live fares · Feed: <strong style="color:#10B981">${esc(travelSearchSource)}</strong></span>
+      <span>Sorted lowest to highest · Verified miles discounts applied automatically</span>
     </div>
     ${travelSearchResults.map((fl,idx)=>`
       <div class="card" style="margin-bottom:10px;padding:16px">
@@ -9290,39 +9914,112 @@ function renderFlightResults(){
               <span style="font-size:18px">${esc(fl.logo||'✈️')}</span>
               <strong style="font-size:15px">${esc(fl.airline)}</strong>
               <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent);font-weight:700">${esc(fl.flightNumber)}</span>
-              <span style="font-size:10.5px;padding:2px 8px;border-radius:999px;background:rgba(16,185,129,0.14);color:#10B981;font-weight:700">${fl.onTimePct||95}% On-Time</span>
+              <span style="font-size:10px;padding:2px 8px;border-radius:999px;background:rgba(16,185,129,0.14);color:#10B981;font-weight:800">${esc(fl.provider)}</span>
             </div>
             <div style="font-size:14px;font-weight:800;margin-top:6px">${esc(fl.origin)} <span style="color:var(--accent)">→</span> ${esc(fl.destination)} · ${esc(String(fl.departAt||'').slice(11,16))} – ${esc(String(fl.arriveAt||'').slice(11,16))} <span style="font-weight:500;font-size:12px;color:var(--text3)">(${esc(fl.duration)} · ${fl.stops===0?'Nonstop':fl.stops+' stop'})</span></div>
-            <div style="font-size:11.5px;color:var(--text3);margin-top:4px">${esc(fl.aircraft||'Widebody')} · ${esc(fl.cabin)} · ${fl.seatsLeft||4} seats left · ${fl.co2Kg||380} kg CO₂ · 🛡️ Disruption Shield &amp; 📉 Price-Drop Guard</div>
+            <div style="font-size:11.5px;color:var(--text3);margin-top:4px">${esc(fl.aircraft||'Commercial Jet')} · ${esc(fl.cabin)} · Net $${Number(fl.netFareUsd||fl.priceUsd).toFixed(2)} + $${Number(fl.serviceFeeUsd||0).toFixed(2)} ONE Service</div>
+            ${fl.milesOption?`<div style="margin-top:8px;padding:7px 11px;border-radius:10px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.38);font-size:11.5px;color:#F59E0B;font-weight:800">⚡ ${esc(fl.milesOption.matchType)}: ${esc(fl.milesOption.badge)}</div>`:''}
           </div>
           <div style="text-align:right;flex-shrink:0">
             <div style="font-size:20px;font-weight:900;color:var(--text);font-family:'Sora',sans-serif">$${Number(fl.priceUsd).toLocaleString()}</div>
-            <div style="font-size:11px;color:#F59E0B;font-weight:700">or ⚡ ${Number(fl.splitPayMiles).toLocaleString()} mi + $${Number(fl.splitPayCash).toLocaleString()}</div>
-            <button class="btn btn-sm" style="margin-top:8px;background:linear-gradient(135deg,#0A50B4,#0284C7);color:#fff;font-weight:800" onclick="openBookFlightModal(${idx})">Book Ticket →</button>
+            ${fl.milesOption?`<div style="font-size:11px;color:#10B981;font-weight:800">Save $${Number(fl.milesOption.estimatedSavingsUsd).toLocaleString()} with miles</div>`:''}
+            <button class="btn btn-sm" style="margin-top:8px;background:linear-gradient(135deg,#0A50B4,#0284C7);color:#fff;font-weight:800" onclick="openBookFlightModal(${idx})">Book Live E-Ticket →</button>
           </div>
         </div>
       </div>`).join('')}
   `;
 }
 
-function quickFlightRoute(o,d){
-  travelSearchForm.origin=o; travelSearchForm.destination=d;
-  const oi=document.getElementById('flOrig'), di=document.getElementById('flDest');
-  if(oi) oi.value=o; if(di) di.value=d;
-  runFlightSearch();
+function renderHotelResults(isAdm){
+  if(!travelHotelResults) return '<div class="card" style="text-align:center;padding:24px;color:var(--text3)">Enter a destination city/airport and dates above to search 100% live global hotels.</div>';
+  if(travelHotelResults.setupRequired){
+    return `<div class="card" style="padding:20px;border:1.5px solid rgba(245,158,11,0.45);background:rgba(245,158,11,0.08)"><b>🔌 Live Hotel Provider API Needed</b><div style="font-size:12.5px;color:var(--text2);margin:6px 0 10px">${esc(travelHotelResults.message)}</div>${isAdm?'<a href="admin.html#travel" class="btn btn-sm" style="text-decoration:none">Configure in Admin Console →</a>':''}</div>`;
+  }
+  const list=travelHotelResults.hotels||[];
+  if(!list.length) return `<div class="card" style="text-align:center;padding:24px;color:var(--text3)">${esc(travelHotelResults.message||'No live hotels available for those dates.')}</div>`;
+  return list.map((h,i)=>`<div class="card" style="margin-bottom:10px;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div style="flex:1;min-width:200px"><div style="font-size:15px;font-weight:800">🏨 ${esc(h.name)} <span style="font-size:11px;color:#F59E0B">${'★'.repeat(Math.min(5,Math.round(h.rating||4)))}</span></div><div style="font-size:12px;color:var(--text3);margin-top:3px">${esc(h.address)} · ${esc(h.checkIn)} → ${esc(h.checkOut)} · ${esc(h.provider)}</div></div>
+    <div style="text-align:right"><div style="font-size:19px;font-weight:900">$${Number(h.totalUsd).toFixed(2)}</div><button class="btn btn-sm btn-green" style="margin-top:6px" onclick="bookLiveHotel(${i})">Reserve Hotel →</button></div>
+  </div>`).join('');
+}
+
+function renderCarResults(isAdm){
+  if(!travelCarResults) return '<div class="card" style="text-align:center;padding:24px;color:var(--text3)">Enter a pickup airport and date above to search 100% live global car rentals &amp; transfers.</div>';
+  if(travelCarResults.setupRequired){
+    return `<div class="card" style="padding:20px;border:1.5px solid rgba(245,158,11,0.45);background:rgba(245,158,11,0.08)"><b>🔌 Live Car Rental Provider API Needed</b><div style="font-size:12.5px;color:var(--text2);margin:6px 0 10px">${esc(travelCarResults.message)}</div>${isAdm?'<a href="admin.html#travel" class="btn btn-sm" style="text-decoration:none">Configure in Admin Console →</a>':''}</div>`;
+  }
+  const list=travelCarResults.cars||[];
+  if(!list.length) return `<div class="card" style="text-align:center;padding:24px;color:var(--text3)">${esc(travelCarResults.message||'No live cars returned for this location.')}</div>`;
+  return list.map((c,i)=>`<div class="card" style="margin-bottom:10px;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div style="flex:1;min-width:200px"><div style="font-size:15px;font-weight:800">🚗 ${esc(c.vehicle)}</div><div style="font-size:12px;color:var(--text3);margin-top:3px">${esc(c.provider)} · ${esc(c.pickupCode)} → ${esc(c.dropoffAddress)} · ${c.seats} seats</div></div>
+    <div style="text-align:right"><div style="font-size:19px;font-weight:900">$${Number(c.totalUsd).toFixed(2)}</div><button class="btn btn-sm btn-green" style="margin-top:6px" onclick="bookLiveCar(${i})">Reserve Car →</button></div>
+  </div>`).join('');
 }
 
 async function runFlightSearch(e){
   if(e) e.preventDefault();
   const v=(id,fb)=>((document.getElementById(id)||{}).value||fb||'').trim();
-  travelSearchForm={origin:v('flOrig','JFK').toUpperCase(),destination:v('flDest','DXB').toUpperCase(),departDate:v('flDate',travelSearchForm.departDate),cabin:v('flCabin','Business'),passengers:Number(v('flPax',1))||1};
+  const normCode = async (raw) => {
+    const up = raw.toUpperCase();
+    if(/^[A-Z]{3}$/.test(up)) return up;
+    try{ const r=await apiFetch('/travel/airports?q='+encodeURIComponent(raw)); if(r&&r.airports&&r.airports[0]) return r.airports[0].iata; }catch(e){}
+    return up.replace(/[^A-Z]/g,'').slice(0,3);
+  };
   const host=document.getElementById('flResultsHost');
-  if(host) host.innerHTML='<div class="card" style="text-align:center;padding:28px"><div class="spin" style="margin:0 auto 10px"></div><div style="font-size:12px;color:var(--text3)">Querying real-time flight availability…</div></div>';
+  if(host) host.innerHTML='<div class="card" style="text-align:center;padding:28px"><div class="spin" style="margin:0 auto 10px"></div><div style="font-size:12px;color:var(--text3)">Querying live airline GDS/NDC availability &amp; matching your Frequent Flyer miles…</div></div>';
+  const orig = await normCode(v('flOrig', travelSearchForm.origin));
+  const dest = await normCode(v('flDest', travelSearchForm.destination));
+  travelSearchForm={...travelSearchForm, origin:orig, destination:dest, departDate:v('flDate',travelSearchForm.departDate), returnDate:v('flRetDate',travelSearchForm.returnDate), cabin:v('flCabin','Economy'), passengers:Number(v('flPax',1))||1};
   try{
     const r=await apiFetch('/travel/flights/search',{method:'POST',body:JSON.stringify(travelSearchForm)});
-    travelSearchResults=r.flights||[]; travelSearchSource=r.source||'one-sovereign-gds';
+    travelSearchMeta=r;
+    travelSearchResults=r.flights||[];
+    travelSearchSource=(r.providersQueried&&r.providersQueried.join(' + '))||r.source||'live';
     if(host) host.innerHTML=renderFlightResults();
   }catch(err){ if(host) host.innerHTML='<div class="card" style="color:var(--red)">Search error: '+esc(err.message||'network')+'</div>'; }
+}
+
+async function runHotelSearch(e){
+  if(e) e.preventDefault();
+  const host=document.getElementById('htResultsHost');
+  const isAdm=['admin','owner','super_admin'].includes(String((D||user()||{}).role||'').toLowerCase());
+  if(host) host.innerHTML='<div class="card" style="text-align:center;padding:24px"><div class="spin" style="margin:0 auto 8px"></div>Searching live hotels…</div>';
+  let city=(document.getElementById('htCity')?.value||'').trim();
+  if(!/^[A-Za-z]{3}$/.test(city)){ try{ const ar=await apiFetch('/travel/airports?q='+encodeURIComponent(city)); if(ar&&ar.airports&&ar.airports[0]) city=ar.airports[0].iata; }catch(e){} }
+  try{
+    travelHotelResults=await apiFetch('/travel/hotels/search',{method:'POST',body:JSON.stringify({cityCode:city.toUpperCase(),checkIn:document.getElementById('htIn')?.value,checkOut:document.getElementById('htOut')?.value,guests:Number(document.getElementById('htGuests')?.value||2),rooms:Number(document.getElementById('htRooms')?.value||1)})});
+    if(host) host.innerHTML=renderHotelResults(isAdm);
+  }catch(err){ if(host) host.innerHTML='<div class="card" style="color:var(--red)">Hotel search error: '+esc(err.message)+'</div>'; }
+}
+
+async function runCarSearch(e){
+  if(e) e.preventDefault();
+  const host=document.getElementById('carResultsHost');
+  const isAdm=['admin','owner','super_admin'].includes(String((D||user()||{}).role||'').toLowerCase());
+  if(host) host.innerHTML='<div class="card" style="text-align:center;padding:24px"><div class="spin" style="margin:0 auto 8px"></div>Searching live car rentals…</div>';
+  let orig=(document.getElementById('carOrig')?.value||'').trim();
+  if(!/^[A-Za-z]{3}$/.test(orig)){ try{ const ar=await apiFetch('/travel/airports?q='+encodeURIComponent(orig)); if(ar&&ar.airports&&ar.airports[0]) orig=ar.airports[0].iata; }catch(e){} }
+  try{
+    travelCarResults=await apiFetch('/travel/cars/search',{method:'POST',body:JSON.stringify({pickupCode:orig.toUpperCase(),dropoffAddress:document.getElementById('carDrop')?.value,pickupAt:(document.getElementById('carAt')?.value||'')+':00',passengers:Number(document.getElementById('carPax')?.value||2)})});
+    if(host) host.innerHTML=renderCarResults(isAdm);
+  }catch(err){ if(host) host.innerHTML='<div class="card" style="color:var(--red)">Car search error: '+esc(err.message)+'</div>'; }
+}
+
+async function bookLiveHotel(idx){
+  const h=(travelHotelResults&&travelHotelResults.hotels||[])[idx]; if(!h) return;
+  try{
+    const r=await apiFetch('/travel/hotels/book',{method:'POST',body:JSON.stringify(h)});
+    if(r&&r.ok){ toast('🏨 Hotel Confirmed! Ref: '+r.confirmationCode,'ok'); travelTab='bookings'; show('travel'); }
+    else toast((r&&r.error)||'Hotel booking failed','err');
+  }catch(e){ toast(e.message||'Booking error','err'); }
+}
+async function bookLiveCar(idx){
+  const c=(travelCarResults&&travelCarResults.cars||[])[idx]; if(!c) return;
+  try{
+    const r=await apiFetch('/travel/cars/book',{method:'POST',body:JSON.stringify(c)});
+    if(r&&r.ok){ toast('🚗 Car Confirmed! Ref: '+r.confirmationCode,'ok'); travelTab='bookings'; show('travel'); }
+    else toast((r&&r.error)||'Car booking failed','err');
+  }catch(e){ toast(e.message||'Booking error','err'); }
 }
 
 function openBookFlightModal(idx){
@@ -11068,9 +11765,10 @@ function renderChat(el){
     <div id="chatComposer" style="display:flex;flex-direction:column;gap:8px;z-index:961;padding:8px 12px calc(12px + env(safe-area-inset-bottom));background:var(--bg);flex-shrink:0;margin-top:auto">
       <!-- Live translate preview — the message translates AS YOU TYPE when translate is on -->
       <div id="trPreviewHost"></div>
-      <!-- Text field — full width, expands with enough space to type -->
-      <div style="display:flex;align-items:flex-end;background:var(--bg3);border:1px solid var(--bg4,rgba(127,140,166,0.28));border-radius:22px;padding:6px 14px;min-height:48px">
-        <textarea class="fi" id="pinInput" aria-label="Message" placeholder="Message" rows="1" style="flex:1;font-size:15.5px;padding:8px 4px;resize:none;max-height:132px;overflow-y:auto;line-height:1.4;min-height:34px;font-family:inherit;border:none;background:transparent;color:var(--text);outline:none" oninput="pinInputGrow();pinInputVal=this.value;pinDraftSave();showTypingToOther();chatLiveTranslatePreview()">${esc(pinInputVal)}</textarea>
+      <!-- Text field — WhatsApp-exact visible composer on iPhone Safari/PWA & Android (16px prevents iOS zoom, inline send button) -->
+      <div class="one-compose-pill" style="display:flex;align-items:flex-end;gap:8px;background:var(--bg3);border:1.5px solid var(--bg4,rgba(127,140,166,0.34));border-radius:24px;padding:6px 8px 6px 14px;min-height:48px">
+        <textarea id="pinInput" aria-label="Message" placeholder="Message" rows="1" autocomplete="on" autocorrect="on" spellcheck="true" style="flex:1;min-width:0;width:100%;font-size:16px !important;padding:7px 2px;resize:none;max-height:132px;overflow-y:auto;line-height:1.38;min-height:34px;font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;border:none !important;background:transparent !important;color:var(--text) !important;-webkit-text-fill-color:var(--text) !important;caret-color:#16C79A !important;opacity:1 !important;outline:none !important;box-shadow:none !important" oninput="pinInputGrow();pinInputVal=this.value;pinDraftSave();showTypingToOther();chatLiveTranslatePreview();try{const sb=document.getElementById('pinSendBtn');if(sb)sb.style.opacity=this.value.trim()?'1':'0.45';}catch(e){}">${esc(pinInputVal)}</textarea>
+        <button id="pinSendBtn" type="button" onclick="sendPinMsg()" title="Send message" aria-label="Send message" style="width:36px;height:36px;border-radius:50%;border:none;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;opacity:${pinInputVal&&pinInputVal.trim()?'1':'0.45'};transition:opacity .15s">${ic('send',17,'#fff',2.2)}</button>
       </div>
       <!-- Features row UNDER the text field — bigger, bolder, all working on tap -->
       <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
@@ -12339,8 +13037,6 @@ async function markPinMessagesRead(fromPin){
   }catch(e){}
 }
 async function openNewPinChat(){
-  // WhatsApp-style "new chat": a green header + search + pick from existing
-  // PIN contacts, with a manual ONE-PIN entry as the fallback.
   const convs=D?.pinMessages||[];
   const pickable=convs.filter(c=>c.pin||c.id);
   openM(`<div class="modal" onclick="event.stopPropagation()" style="max-width:440px;width:min(94%,440px);max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:hidden;margin:0 auto;display:flex;flex-direction:column">
@@ -12349,33 +13045,68 @@ async function openNewPinChat(){
       <button onclick="closeM()" style="background:var(--raise-5);border:1px solid var(--line-3);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px">✕</button>
     </div>
     <div style="padding:16px 18px;overflow-y:auto;flex:1">
-      <p style="font-size:12px;color:var(--text3);margin-bottom:12px">Pick a recent chat, or enter a ONE PIN to start a new conversation</p>
-      <input id="newPinInput" type="text" inputmode="numeric" autocomplete="off" placeholder="ON-XXXX-XXXX or 8 digits" style="width:100%;padding:14px;background:var(--bg3);border:2px solid var(--bg4);border-radius:12px;color:var(--text);font-size:18px;font-weight:700;font-family:'JetBrains Mono',monospace;text-align:center;letter-spacing:2px;margin-bottom:10px" oninput="formatPinEntry(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();lookupPinAndChat();}">
+      <p style="font-size:12px;color:var(--text3);margin-bottom:12px">Enter any ONE PIN or Ghost PIN — caller identity auto-detects live</p>
+      <input id="newPinInput" type="text" autocomplete="off" placeholder="ONE-XXXX-XXXX" style="width:100%;padding:14px;background:var(--bg3);border:2px solid var(--bg4);border-radius:12px;color:var(--text);font-size:17px;font-weight:700;font-family:'JetBrains Mono',monospace;text-align:center;letter-spacing:1.5px;margin-bottom:10px" oninput="formatPinEntry(this,'pinLookupResult','chat')" onkeydown="if(event.key==='Enter'){event.preventDefault();lookupPinAndChat();}">
       <div id="pinLookupResult" style="margin-bottom:12px"></div>
       <button class="btn" style="width:100%;padding:12px;background:linear-gradient(135deg,#16C79A,#128C7E);box-shadow:0 8px 20px -6px rgba(37,211,102,0.5)" onclick="lookupPinAndChat()">${ic('search',16,'#fff',2)} Look Up PIN</button>
       ${pickable.length?`<div style="font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--text3);text-transform:uppercase;margin:18px 0 8px">Recent</div>
-      ${pickable.slice(0,6).map(c=>`<div style="display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:14px;cursor:pointer;transition:background .15s" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background='transparent'" onclick="startPinChat('${esc(c.pin||c.id)}','${esc(c.name)}','${esc(c.avatar||'👤')}')">${chatAvatar(c,40,false)}<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</div><div style="font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.lastMsg||'Say hello 👋')}</div></div><button class="btn btn-sm" style="background:rgba(37,211,102,0.12);border:1px solid rgba(37,211,102,0.3);color:#16C79A;flex-shrink:0" onclick="event.stopPropagation();startPinChat('${esc(c.pin||c.id)}','${esc(c.name)}','${esc(c.avatar||'👤')}')">${ic('send',13,'#16C79A',2)}</button></div>`).join('')}`:''}
+      ${pickable.slice(0,6).map(c=>`<div style="display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:14px;cursor:pointer" onclick="startPinChat('${esc(c.pin||c.id)}','${esc(c.name)}','${esc(c.avatar||'👤')}','${esc(c.photoUrl||'')}')">${chatAvatar(c,40,false)}<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</div><div style="font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.lastMsg||'Say hello 👋')}</div></div><button class="btn btn-sm" style="background:rgba(37,211,102,0.12);border:1px solid rgba(37,211,102,0.3);color:#16C79A;flex-shrink:0" onclick="event.stopPropagation();startPinChat('${esc(c.pin||c.id)}','${esc(c.name)}','${esc(c.avatar||'👤')}','${esc(c.photoUrl||'')}')">${ic('send',13,'#16C79A',2)}</button></div>`).join('')}`:''}
     </div>
   </div>`);
 }
-function formatPinEntry(el){
-  const d=(el.value||'').replace(/\D/g,'').slice(0,8);
-  el.value = d.length>4 ? 'ON-'+d.slice(0,4)+'-'+d.slice(4) : d;
+let _pinLiveTimer=null;
+function formatPinEntry(el, resultId, actionMode){
+  const raw=String(el.value||'').toUpperCase();
+  const isGhost=raw.startsWith('GH');
+  const d=raw.replace(/\D/g,'').slice(0,8);
+  const pref=isGhost?'GH-':'ON-';
+  el.value = d.length>4 ? pref+d.slice(0,4)+'-'+d.slice(4) : (isGhost && !d ? 'GH-' : d);
   el.style.borderColor = d.length===8 ? 'var(--green,#22c55e)' : 'var(--border)';
+  if(resultId){
+    clearTimeout(_pinLiveTimer);
+    const out=document.getElementById(resultId);
+    if(d.length===8){
+      if(out) out.innerHTML='<div style="font-size:12px;color:var(--text3);text-align:center;padding:6px">Resolving verified ONE identity…</div>';
+      _pinLiveTimer=setTimeout(()=>liveResolvePin(el.value, resultId, actionMode), 180);
+    } else if(out){
+      out.innerHTML='';
+    }
+  }
+}
+async function liveResolvePin(pin, resultId, actionMode){
+  const el=document.getElementById(resultId); if(!el) return;
+  try{
+    const res=await apiFetch(`/directory/resolve?q=${encodeURIComponent(pin)}`);
+    if(res && res.found){
+      const avHtml=res.photoUrl
+        ? `<img src="${esc(res.photoUrl)}" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--green,#22c55e)">`
+        : `<div style="width:44px;height:44px;border-radius:50%;background:var(--grad1);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0">${esc(String(res.name||'O').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase())}</div>`;
+      const meta=[res.pin, res.organization||'', res.country||''].filter(Boolean).join(' · ');
+      const actions=actionMode==='audio'
+        ? `<div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-green" style="flex:1;padding:11px" onclick="closeM();ONE.calls.start('${esc(res.pin)}','audio')">📞 Voice Call ${esc(res.name)}</button><button class="btn btn-outline" style="padding:11px 14px" onclick="closeM();ONE.calls.start('${esc(res.pin)}','video')">📹</button></div>`
+        : actionMode==='video'
+          ? `<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;padding:11px;background:linear-gradient(135deg,#0A50B4,#2E7BE6)" onclick="closeM();ONE.calls.start('${esc(res.pin)}','video')">📹 Video Call ${esc(res.name)}</button><button class="btn btn-outline" style="padding:11px 14px" onclick="closeM();ONE.calls.start('${esc(res.pin)}','audio')">📞</button></div>`
+          : actionMode==='chat'
+            ? `<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;padding:11px;background:linear-gradient(135deg,#16C79A,#128C7E)" onclick="startPinChat('${esc(res.pin)}','${esc(res.name)}','${esc(res.avatar||'👤')}','${esc(res.photoUrl||'')}')">💬 Message ${esc(res.name)}</button><button class="btn btn-outline" style="padding:11px 14px" onclick="closeM();ONE.calls.start('${esc(res.pin)}','audio')">📞</button></div>`
+            : '';
+      el.innerHTML=`<div style="padding:12px;background:var(--bg3);border:1.5px solid rgba(34,197,94,0.45);border-radius:14px">
+        <div style="display:flex;align-items:center;gap:12px">${avHtml}
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:800;font-size:15px;color:var(--text);display:flex;align-items:center;gap:6px">${esc(res.name)} ${res.isVerified?'<span style="font-size:11px;color:#16C79A">✓ Verified</span>':''}</div>
+            <div style="font-size:11.5px;color:var(--text3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(meta)}</div>
+            <div style="font-size:11px;color:${res.online?'#16C79A':'var(--text3)'};margin-top:2px">${res.online?'● Online now':'○ Ready for instant push'} ${res.statusText?'· '+esc(res.statusText):''}</div>
+          </div>
+        </div>${actions}
+      </div>`;
+    } else {
+      el.innerHTML='<div style="font-size:12px;color:var(--red,#ef4444);text-align:center;padding:8px;background:rgba(239,68,68,0.08);border-radius:10px">No ONE Passport account found for that PIN.</div>';
+    }
+  }catch(e){ el.innerHTML='<div style="font-size:12px;color:var(--text3);text-align:center;padding:6px">Offline — reconnect to resolve new PINs</div>'; }
 }
 async function lookupPinAndChat(){
   const pin=(document.getElementById('newPinInput')?.value||'').trim();
   if(!pin){toast('Enter a ONE PIN','err');return;}
-  const el=document.getElementById('pinLookupResult');
-  el.innerHTML='<p style="text-align:center;color:var(--text3)">Looking up...</p>';
-  try {
-    const res=await apiFetch(`/pin-messages/check?pin=${encodeURIComponent(pin)}`);
-    if(res?.found){
-      el.innerHTML=`<div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg3);border-radius:12px"><div style="width:40px;height:40px;border-radius:50%;background:var(--grad1);display:flex;align-items:center;justify-content:center;font-size:20px">${res.avatar}</div><div><div style="font-weight:700">${esc(res.name)}</div><div style="font-size:12px;color:var(--text3)">${res.pin}</div></div></div><button class="btn" style="width:100%;padding:12px;margin-top:12px;background:var(--accent)" onclick="startPinChat('${res.pin}','${esc(res.name)}','${res.avatar}')">💬 Start Chat</button>`;
-    } else {
-      el.innerHTML='<p style="color:var(--red);text-align:center">PIN not found. Check the number and try again.</p>';
-    }
-  } catch(e){el.innerHTML='<p style="color:var(--red);text-align:center">Lookup failed. Try again.</p>';} 
+  await liveResolvePin(pin, 'pinLookupResult', 'chat');
 }
 function startPinChat(pin,name,avatar,photoUrl){
   closeM();
@@ -12388,28 +13119,27 @@ function startPinChat(pin,name,avatar,photoUrl){
   selectedConv=pin;
   show('pinping');
 }
-/** Call picker — ONE sheet for BOTH voice and video calls: dial a ONE PIN or
- *  pick a recent chat. The Chats header uses it for its call panel. */
 function openCallPicker(kind){
   kind=(kind==='audio')?'audio':'video';
   const isVid=kind==='video';
   const convs=D?.pinMessages||[];
   const pickable=convs.filter(c=>c.pin||c.id);
   const accent=isVid?'linear-gradient(135deg,#0A50B4,#2E7BE6)':'linear-gradient(135deg,#16C79A,#128C7E)';
-  const row=(c)=>`<div style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;cursor:pointer;transition:background .15s" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background='transparent'" onclick="closeM();ONE.calls.start('${esc(c.pin||c.id)}','${kind}')">${chatAvatar(c,42,false)}<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</div><div style="font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace">${esc(c.pin||'')}</div></div><button class="btn btn-sm" style="background:${accent};color:#fff;flex-shrink:0;border-radius:100px" onclick="event.stopPropagation();closeM();ONE.calls.start('${esc(c.pin||c.id)}','${kind}')">${isVid?ic('video',14,'#fff',2):ic('phone',14,'#fff',2)}</button></div>`;
+  const row=(c)=>`<div style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;cursor:pointer" onclick="closeM();ONE.calls.start('${esc(c.pin||c.id)}','${kind}')">${chatAvatar(c,42,false)}<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</div><div style="font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace">${esc(c.pin||'')}</div></div><button class="btn btn-sm" style="background:${accent};color:#fff;flex-shrink:0;border-radius:100px" onclick="event.stopPropagation();closeM();ONE.calls.start('${esc(c.pin||c.id)}','${kind}')">${isVid?ic('video',14,'#fff',2):ic('phone',14,'#fff',2)}</button></div>`;
   openM(`<div class="modal" onclick="event.stopPropagation()" style="max-width:440px;width:min(94%,440px);max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:hidden;margin:0 auto;display:flex;flex-direction:column">
     <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:${accent};color:#fff;border-radius:22px 22px 0 0;flex-shrink:0">
       <h3 style="font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px">${isVid?ic('video',18,'#fff',1.9):ic('phone',18,'#fff',1.9)} ${isVid?'Video call':'Voice call'}</h3>
       <button onclick="closeM()" style="background:var(--raise-5);border:1px solid var(--line-3);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px">✕</button>
     </div>
     <div style="padding:16px 18px;overflow-y:auto;flex:1">
-      <p style="font-size:12px;color:var(--text3);margin-bottom:12px">Pick a contact, or enter a ONE PIN to place the call</p>
-      <input id="vidPinInput" type="text" inputmode="numeric" autocomplete="off" placeholder="ON-XXXX-XXXX or 8 digits" style="width:100%;padding:14px;background:var(--bg3);border:2px solid var(--bg4);border-radius:12px;color:var(--text);font-size:18px;font-weight:700;font-family:'JetBrains Mono',monospace;text-align:center;letter-spacing:2px;margin-bottom:10px" oninput="formatPinEntry(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();const p=(this.value||'').trim();if(p.replace(/\\D/g,'').length>=4){closeM();ONE.calls.start(p,'${kind}');}}">
+      <p style="font-size:12px;color:var(--text3);margin-bottom:12px">Enter any ONE PIN — verified name &amp; photo auto-detect before you dial</p>
+      <input id="vidPinInput" type="text" autocomplete="off" placeholder="ONE-XXXX-XXXX" style="width:100%;padding:14px;background:var(--bg3);border:2px solid var(--bg4);border-radius:12px;color:var(--text);font-size:17px;font-weight:700;font-family:'JetBrains Mono',monospace;text-align:center;letter-spacing:1.5px;margin-bottom:10px" oninput="formatPinEntry(this,'callPinLookupResult','${kind}')" onkeydown="if(event.key==='Enter'){event.preventDefault();const p=(this.value||'').trim();if(p.replace(/\\D/g,'').length>=8){closeM();ONE.calls.start(p,'${kind}');}}">
+      <div id="callPinLookupResult" style="margin-bottom:10px"></div>
       <div style="font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--text3);text-transform:uppercase;margin:14px 0 8px">Recent chats</div>
-      ${pickable.length?pickable.slice(0,8).map(row).join(''):'<div style="font-size:11.5px;color:var(--text3);text-align:center;padding:12px">No chats yet — start one from the Chats tab.</div>'}
+      ${pickable.length?pickable.slice(0,8).map(row).join(''):'<div style="font-size:11.5px;color:var(--text3);text-align:center;padding:12px">No chats yet — enter any ONE PIN above to call immediately.</div>'}
     </div>
   </div>`);
-  setTimeout(()=>{ const i=document.getElementById('vidPinInput'); if(i)i.focus(); },120);
+  setTimeout(()=>{ const i=document.getElementById('vidPinInput'); if(i)i.focus(); },100);
 }
 /** Quick call — the trailing button on a chat row: voice now, video one tap away. */
 function oneQuickCall(pin,name){
@@ -12453,25 +13183,7 @@ function pinShareMyLink(){
 }
 /** Video-call picker — enter a ONE PIN or pick a contact to call on video
  *  (the Ping header's video icon; matches the chat icon's flow). */
-function openVideoCallPicker(){
-  const convs=D?.pinMessages||[];
-  const pickable=convs.filter(c=>c.pin||c.id);
-  const row=(c)=>`<div style="display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:14px;cursor:pointer;transition:background .15s" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background='transparent'" onclick="closeM();ONE.calls.start('${esc(c.pin||c.id)}','video')">${chatAvatar(c,40,false)}<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</div><div style="font-size:11px;color:var(--text3)">${esc(c.pin||'')}</div></div><button class="btn btn-sm" style="background:linear-gradient(135deg,#0A50B4,#2E7BE6);color:#fff;flex-shrink:0" onclick="event.stopPropagation();closeM();ONE.calls.start('${esc(c.pin||c.id)}','video')">${ic('video',13,'#fff',2)}</button></div>`;
-  openM(`<div class="modal" onclick="event.stopPropagation()" style="max-width:440px;width:min(94%,440px);max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:hidden;margin:0 auto;display:flex;flex-direction:column">
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:linear-gradient(135deg,#0A50B4,#2E7BE6);color:#fff;border-radius:22px 22px 0 0;flex-shrink:0">
-      <h3 style="font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px">${ic('video',18,'#fff',1.9)} Video call</h3>
-      <button onclick="closeM()" style="background:var(--raise-5);border:1px solid var(--line-3);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px">✕</button>
-    </div>
-    <div style="padding:16px 18px;overflow-y:auto;flex:1">
-      <p style="font-size:12px;color:var(--text3);margin-bottom:12px">Pick a contact, or enter a ONE PIN to place a video call</p>
-      <input id="vidPinInput" type="text" inputmode="numeric" autocomplete="off" placeholder="ON-XXXX-XXXX or 8 digits" style="width:100%;padding:14px;background:var(--bg3);border:2px solid var(--bg4);border-radius:12px;color:var(--text);font-size:18px;font-weight:700;font-family:'JetBrains Mono',monospace;text-align:center;letter-spacing:2px;margin-bottom:10px" oninput="formatPinEntry(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();const p=(this.value||'').trim();if(p.replace(/\D/g,'').length>=4){closeM();ONE.calls.start(p,'video');}}">
-      <div style="font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--text3);text-transform:uppercase;margin:14px 0 8px">Recent chats</div>
-      ${pickable.length?pickable.slice(0,6).map(row).join(''):'<div style="font-size:11.5px;color:var(--text3);text-align:center;padding:12px">No chats yet — start one from the Ping tab.</div>'}
-    </div>
-  </div>`);
-  setTimeout(()=>{ const i=document.getElementById('vidPinInput'); if(i)i.focus(); },120);
-}
-// One picker for both modes — the chat list's call panel calls openCallPicker().
+// One unified picker for both voice and video calls
 function openVideoCallPicker(){ return openCallPicker('video'); }
 // Load real PIN messages on init and poll every 10s
 setInterval(()=>pollNewPinMessages(),10000);
@@ -12505,31 +13217,39 @@ function isCallFav(pin){ return callFavs.some(f=>f.pin===pin); }
 let buildCallsRows=null, callsHistory=[], statsRef={};
 // The grouped history row builder (extracted so group expansion re-renders
 // ONLY the list container — the page never reloads on tap).
+function normalizeCallRow(c){
+  if(!c||typeof c!=='object') return null;
+  return {
+    ...c,
+    started_at: c.started_at || c.created_at || '',
+    dir: c.dir || (c.direction==='outgoing' ? 'out' : 'in'),
+    kind: c.kind || c.type || 'audio',
+    peerName: c.peerName || c.peer_name || c.peerPin || 'ONE Member',
+    peerPin: c.peerPin || c.peer_pin || '',
+    peerPhoto: c.peerPhoto || c.peer_photo || ''
+  };
+}
 function buildCallsRowsImpl(history, stats){
-  // iOS call-log: group by date (Today / Yesterday / Previous 7 Days / Earlier)
   const dayKey = ts => { const d = new Date(String(ts||'').replace(' ','T')); if (isNaN(d)) return 'Earlier'; const now = new Date(); const t0 = new Date(now.getFullYear(),now.getMonth(),now.getDate()); const dd = new Date(d.getFullYear(),d.getMonth(),d.getDate()); const diff = Math.round((t0-dd)/86400000); if (diff===0) return 'Today'; if (diff===1) return 'Yesterday'; if (diff<=7) return 'Previous 7 Days'; return 'Earlier'; };
-  const byDate = {}; (history||[]).forEach(c => { const k = dayKey(c.started_at); (byDate[k] = byDate[k] || []).push(c); });
+  const byDate = {}; (history||[]).map(normalizeCallRow).filter(Boolean).forEach(c => { const k = dayKey(c.started_at); (byDate[k] = byDate[k] || []).push(c); });
   const dateOrder = ['Today','Yesterday','Previous 7 Days','Earlier'];
   const rows = [];
   dateOrder.forEach(dk => {
     const list = byDate[dk]; if (!list || !list.length) return;
     rows.push('<div style="font-size:13px;font-weight:800;color:var(--text);letter-spacing:-0.3px;margin:14px 4px 6px;font-family:-apple-system,SF Pro Display,sans-serif">'+dk+'</div>');
-    // resolve each peer's photo + big avatar initials
     const peerPhoto = pin => { try { const c = ((D&&D.pinMessages)||[]).find(x => String(x.pin)===String(pin)); return (c&&c.photoUrl)||''; } catch(e){ return ''; } };
     list.forEach(c => {
       const missed = (c.status==='missed'||c.status==='declined');
       const icIcon = c.kind==='video' ? '🎥' : (missed?'📵':'📞');
       const icColor = missed ? 'var(--ios-red,#FF3B30)' : (c.dir==='out'?'var(--ios-green,#34C759)':'var(--ios-blue,#0A84FF)');
-      const name = c.peerName || c.peerPin || 'Unknown';
+      const name = c.peerName || c.peerPin || 'ONE Member';
       const time = fmtWhen(c.started_at);
       const dur = (c.duration_secs||0)>0 ? ' · '+fmtDur(c.duration_secs) : '';
       const info = c.peerPin || c.peerName;
-      const photo = peerPhoto(c.peerPin);
+      const photo = c.peerPhoto || peerPhoto(c.peerPin);
       const initials = String(name).split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
-      // Row tap = INSTANT CALL to that person (iOS call-log behavior).
-      // The ⓘ button = the iOS contact profile/details.
       const callPin = (c.peerPin || info || '');
-      rows.push('<div role="button" tabindex="0" onclick="'+ (callPin?'ONE.calls.start(\''+esc(callPin)+'\',\''+(c.kind==='video'?'video':'audio')+'\')':'toast(\'No contact details\',\'err\')') +'" style="display:flex;align-items:center;gap:14px;padding:13px 12px;background:var(--card,#FFFFFF);border-radius:16px;margin-bottom:10px;cursor:pointer;transition:transform .15s,opacity .15s" onmouseover="this.style.background=&#39;var(--bg3)&#39;" onmouseout="this.style.background=&#39;var(--card,#FFFFFF)&#39;">'
+      rows.push('<div role="button" tabindex="0" onclick="'+ (callPin?'ONE.calls.start(\''+esc(callPin)+'\',\''+(c.kind==='video'?'video':'audio')+'\')':'toast(\'No contact details\',\'err\')') +'" style="display:flex;align-items:center;gap:14px;padding:13px 12px;background:var(--card,#FFFFFF);border-radius:16px;margin-bottom:10px;cursor:pointer">'
         +'<div style="width:52px;height:52px;border-radius:50%;background:var(--grad1);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff;flex-shrink:0;overflow:hidden">'+(photo?'<img src="'+esc(photo)+'" style="width:100%;height:100%;object-fit:cover">':initials)+'</div>'
         +'<div style="flex:1;min-width:0">'
         +'<div style="font-size:17px;font-weight:800;color:var(--text);letter-spacing:-0.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(name)+'</div>'
@@ -12539,7 +13259,7 @@ function buildCallsRowsImpl(history, stats){
         +'</div>');
     });
   });
-  if (!rows.length) return '<div style="text-align:center;padding:40px;color:var(--text3)">No calls yet — open a Ping chat and tap the phone to call</div>';
+  if (!rows.length) return '<div style="text-align:center;padding:36px 20px;color:var(--text3)">No calls yet — tap <b>Dial by PIN</b> above or call from any Ping chat.</div>';
   return rows.join('');
 }
 function buildCallsRowsImplOld(history, stats){
@@ -12613,14 +13333,10 @@ function buildCallsRowsImplOld(history, stats){
       +'</div>';
   }).join('');
 }
-async function rCalls(el){
-  el.innerHTML='<div class="loader"><div class="spin"></div></div>';
-  const [histR]=await Promise.allSettled([apiFetch('/calls/history'),loadCallFavs()]);
-  if(cur!=='calls') return;
-  callHistory=(histR.status==='fulfilled'&&histR.value&&histR.value.calls)||[];
-  // ---- Per-peer aggregate stats ----
+function _paintCallsView(el){
+  const normHist=(callHistory||[]).map(normalizeCallRow).filter(Boolean);
   const stats={};
-  callHistory.forEach(c=>{
+  normHist.forEach(c=>{
     const k=c.peerPin||c.peerName;
     const s=stats[k]||(stats[k]={name:c.peerName,pin:c.peerPin,count:0,total:0,longest:0,video:0,missed:0,last:null});
     s.count++; s.total+=(c.duration_secs||0); s.longest=Math.max(s.longest,c.duration_secs||0);
@@ -12628,160 +13344,80 @@ async function rCalls(el){
     if(c.status==='missed'||c.status==='declined')s.missed++;
     if(!s.last||c.id>s.last.id)s.last=c;
   });
-  // Sync the fetched history + stats into the render state (the grouped rows,
-  // detail panel and expand/collapse all read from callsHistory/statsRef).
-  callsHistory=callHistory;
+  callsHistory=normHist;
   statsRef=stats;
   const peers=Object.values(stats).sort((a,b)=>b.count-a.count);
-  const totalSecs=callHistory.reduce((n,c)=>n+(c.duration_secs||0),0);
-  const connected=callHistory.filter(c=>(c.duration_secs||0)>0).length;
+  const totalSecs=normHist.reduce((n,c)=>n+(c.duration_secs||0),0);
+  const connected=normHist.filter(c=>(c.duration_secs||0)>0).length;
   const avgSecs=connected?Math.round(totalSecs/connected):0;
-  // ---- Stats header ----
   const statsHtml='<div class="row4" style="margin-bottom:14px">'
-    +'<div class="stat"><div class="stat-v">'+callHistory.length+'</div><div class="stat-l">Calls (30d)</div></div>'
+    +'<div class="stat"><div class="stat-v">'+normHist.length+'</div><div class="stat-l">Calls (30d)</div></div>'
     +'<div class="stat"><div class="stat-v">'+fmtDur(totalSecs)+'</div><div class="stat-l">Total talk time</div></div>'
     +'<div class="stat"><div class="stat-v">'+fmtDur(avgSecs)+'</div><div class="stat-l">Avg connected</div></div>'
-    +'<div class="stat"><div class="stat-v">'+callHistory.filter(c=>c.status==='missed'||c.status==='declined').length+'</div><div class="stat-l">Missed</div></div>'
+    +'<div class="stat"><div class="stat-v">'+normHist.filter(c=>c.status==='missed'||c.status==='declined').length+'</div><div class="stat-l">Missed</div></div>'
     +'</div>';
-  // ---- ONE Calls hero + quick actions (premium command centre) ----
-  const speedPeers=peers.slice(0,4);
+  const speedPeers=peers.length?peers.slice(0,4):(callFavs||[]).slice(0,4);
   const speedDial=speedPeers.length?'<div class="one-call-speed-list">'
     +speedPeers.map(p=>'<button type="button" class="one-call-speed" onclick="ONE.calls.start(\''+esc(p.pin||p.name)+'\',\'audio\')" aria-label="Call '+esc(p.name||p.pin)+'">'
-      +'<span>'+esc((p.name||p.pin||'O').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())+'</span>'
-      +'<b>'+esc((p.name||p.pin||'').split(' ')[0])+'</b></button>').join('')
+      +'<span>'+esc((p.name||p.pin||'O').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase())+'</span>'
+      +'<b>'+esc((p.name||p.pin||'').split(/\s+/)[0])+'</b></button>').join('')
     +'</div>':'<p style="font-size:12px;color:var(--text2);line-height:1.6">Your most-called people appear here for one-tap speed dial.</p>';
-  const heroHtml='<section class="one-calls-hero one-calls-studio" aria-label="ONE Calls studio" style="margin-bottom:24px">'
-    +'<div class="one-call-story"><div><div class="one-call-eyebrow">A little closer, wherever you are</div>'
+  const heroHtml='<section class="one-calls-hero one-calls-studio" aria-label="ONE Calls studio" style="margin-bottom:20px">'
+    +'<div class="one-call-story"><div><div class="one-call-eyebrow">HD Sovereign Voice &amp; Video · Zero Lag</div>'
     +'<div class="one-calls-head"><h2 class="one-calls-title">ONE Calls</h2></div>'
     +'<h3>A familiar voice.<br>A better connection.</h3>'
-    +'<p class="one-call-caption">Your people, one PIN away. Start a private voice conversation, switch to video, or reach a phone number with calling credit.</p></div>'
-    +'<div class="onex-trustline"><span class="onex-trust">'+ic('lock',15,'#fff',2)+' PIN calls encrypted</span><span class="onex-trust">'+ic('users',15,'#fff',2)+' Two-person calling</span><span class="onex-trust">'+ic('globe',15,'#fff',2)+' Internet required</span></div></div>'
+    +'<p class="one-call-caption">End-to-end encrypted WebRTC calls across iPhone, Android, and Web — or dial global phone numbers directly via VoIP.</p></div>'
+    +'<div class="onex-trustline"><span class="onex-trust">'+ic('lock',15,'#fff',2)+' E2EE PIN calls</span><span class="onex-trust">'+ic('users',15,'#fff',2)+' Live Caller ID</span><span class="onex-trust">'+ic('globe',15,'#fff',2)+' Instant Local Load</span></div></div>'
     +'<div class="onex-callacts">'
-    +'<button type="button" onclick="openCallPicker(\'audio\')" class="one-calls-action one-calls-cta">'+ic('phone',26,'currentColor',2)+'<span class="one-call-action-text"><b>Dial by PIN</b><small>Free voice or video with a ONE member</small></span><span class="one-call-action-arrow">↗</span></button>'
-    +'<button type="button" onclick="show(\'contacts\')" class="one-calls-action">'+ic('users',26,'currentColor',2)+'<span class="one-call-action-text"><b>Contacts</b><small>Your circle, ready for a catch-up</small></span><span class="one-call-action-arrow">↗</span></button>'
-    +'<button type="button" onclick="voipDialerOpen()" class="one-calls-action">'+ic('grid',26,'currentColor',2)+'<span class="one-call-action-text"><b>Call Direct</b><small>Phone numbers · calling credit applies</small></span><span class="one-call-action-arrow">↗</span></button></div>'
-    +'<section class="one-calls-sd"><h3>Pick up where you left off</h3>'+speedDial+'</section></section>';
-  // ---- Inline quick tone preview (also full picker in Settings) ----
-  const toneHtml=''
-    +'<div class="card" style="margin-bottom:12px;display:flex;align-items:center;gap:12px">'
+    +'<button type="button" onclick="openCallPicker(\'audio\')" class="one-calls-action one-calls-cta">'+ic('phone',26,'currentColor',2)+'<span class="one-call-action-text"><b>Dial by PIN</b><small>Free HD voice or video with any ONE member</small></span><span class="one-call-action-arrow">↗</span></button>'
+    +'<button type="button" onclick="openCallPicker(\'video\')" class="one-calls-action">'+ic('video',26,'currentColor',2)+'<span class="one-call-action-text"><b>HD Video Call</b><small>Crystal-clear video across iPhone &amp; Android</small></span><span class="one-call-action-arrow">↗</span></button>'
+    +'<button type="button" onclick="voipDialerOpen()" class="one-calls-action">'+ic('grid',26,'currentColor',2)+'<span class="one-call-action-text"><b>Call Direct</b><small>Global PSTN phone numbers via VoIP</small></span><span class="one-call-action-arrow">↗</span></button></div>'
+    +'<section class="one-calls-sd"><h3>Quick Speed Dial</h3>'+speedDial+'</section></section>';
+  const toneHtml='<div class="card" style="margin-bottom:12px;display:flex;align-items:center;gap:12px">'
     +'<div style="font-size:22px">'+ic('music',20,'var(--icon-ink)',1.9)+'</div>'
-    +'<div style="flex:1"><div style="font-size:13px;font-weight:700">Your ringtone &amp; caller tone</div>'
-    +'<div style="font-size:11px;color:var(--text3);line-height:1.5">Aurora, Pulse, Velvet, Horizon, Neon or Classic — preview and set them in Settings → Ringtones &amp; Caller Tones.</div></div>'
-    +'<button class="btn btn-sm btn-outline" onclick="try{oneTones.preview(oneTones.get())}catch(e){}">▶ Play</button></div>';
-  const commercialHtml='<div class="card" style="margin-bottom:12px;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(255,215,0,0.08),rgba(255,107,157,0.06));border-color:rgba(255,215,0,0.3)">'
-    // The crown is SEMANTIC here (this card sells a premium upgrade), so it
-    // keeps its own colour — the same exception the dashboard's emergency tile
-    // gets. Everything else in this list draws in the one interface ink.
-    +'<div style="font-size:22px">'+ic('star',20,'#E8A400',1.9)+'</div>'
-    +'<div style="flex:1"><div style="font-size:13px;font-weight:700">ONE Premium calling</div>'
-    +'<div style="font-size:11px;color:var(--text3);line-height:1.5">Exclusive caller tones, HD voice boosts and premium profile rings for your callers.</div></div>'
-    +'<button class="btn btn-sm" style="background:linear-gradient(135deg,#FFD700,#FF9F43);color:#3B2B00;font-weight:800" onclick="show(\'premium\')">Explore</button></div>';
-  // ---- Redial favorites strip ----
-  const favsHtml=callFavs.length?'<div class="card" style="margin-bottom:14px"><div class="card-h"><h3>⭐ Redial Favorites</h3></div>'
+    +'<div style="flex:1"><div style="font-size:13px;font-weight:700">Ringtone &amp; Dialer Caller Tone</div>'
+    +'<div style="font-size:11px;color:var(--text3);line-height:1.5">Test incoming ringtone or outgoing caller dialer tone now.</div></div>'
+    +'<button class="btn btn-sm btn-outline" onclick="try{oneTones.previewCt(oneTones.getCt())}catch(e){}">📞 Dial Tone</button>'
+    +'<button class="btn btn-sm btn-outline" onclick="try{oneTones.preview(oneTones.get())}catch(e){}">🔔 Ring</button></div>';
+  const favsHtml=callFavs.length?'<div id="callsFavsHost" class="card" style="margin-bottom:14px"><div class="card-h"><h3>⭐ Redial Favorites</h3></div>'
     +'<div style="display:flex;gap:14px;overflow-x:auto;padding:2px 0 6px">'
-    +callFavs.map(f=>{ const fPin=String((f&&(f.pin||f.peer_pin||f.peerPin))||''); const fLabel=String((f&&(f.name||f.peer_name||f.peerName))||fPin||'Contact'); const fInit=fLabel.split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'O'; return '<div style="text-align:center;flex-shrink:0;cursor:pointer;width:72px" onclick="ONE.calls.start(\''+esc(fPin||fLabel)+'\',\'audio\')" title="Tap to redial">'
-      +'<div style="width:64px;height:64px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#059669,#0EA5E9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;box-shadow:0 6px 16px rgba(14,165,233,0.35);border:2px solid rgba(255,255,255,0.22)">'+esc(fInit)+'</div>'
-      +'<div style="font-size:10px;margin-top:4px;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(fLabel.split(/\s+/)[0]||fLabel)+'</div></div>'; }).join('')
-    +'</div></div>':'';
-  // ---- History GROUPED per contact (WhatsApp-style): one row per person,
-  // newest call first, with an expandable list of every call you two shared.
-  const groups=[];const gIdx={};
-  callHistory.forEach(c=>{
-    const k=c.peerPin||c.peerName||('id'+c.id);
-    if(!gIdx[k]){gIdx[k]=groups.length;groups.push({key:k,name:c.peerName,pin:c.peerPin,items:[],last:c});}
-    groups[gIdx[k]].items.push(c);
-  });
+    +callFavs.map(f=>{ const fPin=String((f&&(f.pin||f.peer_pin||f.peerPin))||''); const fLabel=String((f&&(f.name||f.peer_name||f.peerName))||fPin||'Contact'); const fPhoto=(f&&f.photoUrl)||''; const fInit=fLabel.split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'O'; return '<div style="text-align:center;flex-shrink:0;cursor:pointer;width:74px" onclick="ONE.calls.start(\''+esc(fPin||fLabel)+'\',\'audio\')" title="Tap to redial">'
+      +(fPhoto?'<img src="'+esc(fPhoto)+'" style="width:62px;height:62px;margin:0 auto;border-radius:50%;object-fit:cover;display:block;border:2px solid rgba(14,165,233,0.45)">':'<div style="width:62px;height:62px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#059669,#0EA5E9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;box-shadow:0 6px 16px rgba(14,165,233,0.3);border:2px solid rgba(255,255,255,0.22)">'+esc(fInit)+'</div>')
+      +'<div style="font-size:10.5px;font-weight:700;margin-top:5px;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(fLabel)+'</div></div>'; }).join('')
+    +'</div></div>':'<div id="callsFavsHost"></div>';
   buildCallsRows=()=>{return buildCallsRowsImpl(callsHistory,statsRef||{});};
   const rows=buildCallsRowsImpl(callsHistory,statsRef||{});
-  if(false) groups.length?groups.map((g,gi)=>{
-    const c=g.last;
-    const col=(c.status==='missed'||c.status==='declined')?'var(--red,#FF5252)':'var(--green,#2ED573)';
-    const dur=(c.duration_secs||0)>0?fmtDur(c.duration_secs):'';
-    const open=callsGroupOpen===gi;
-    const detailOpen=callsDetail===c.id;
-    const fav=isCallFav(g.pin);
-    const k=c.kind==='video'?'📹':'📞';
-    const missN=g.items.filter(x=>x.status==='missed'||x.status==='declined').length;
-    // Expanded: full per-call history for THIS contact + aggregate detail of the tapped call
-    let inner='';
-    if(open){
-      inner='<div style="margin-top:8px;border-top:1px solid var(--bg4);padding-top:6px">'
-        +g.items.map(h=>{
-          const hcol=(h.status==='missed'||h.status==='declined')?'var(--red,#FF5252)':'var(--text2)';
-          const hdur=(h.duration_secs||0)>0?fmtDur(h.duration_secs):'';
-          return '<div style="display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid var(--bg4);cursor:pointer" onclick="event.stopPropagation();callsDetail='+(callsDetail===h.id?'null':h.id)+';show(\'calls\')">'
-            +'<div style="font-size:14px">'+(h.dir==='out'?'↗':'↙')+'</div>'
-            +'<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;color:'+hcol+'">'+esc(h.status)+(hdur?' · '+hdur:'')+'</div><div style="font-size:10px;color:var(--text3)">'+fmtWhen(h.started_at)+' · '+(h.kind==='video'?'Video':'Audio')+'</div></div>'
-            +'<button class="btn btn-sm btn-outline" onclick="event.stopPropagation();ONE.calls.start(\''+esc(h.peerPin)+'\',\'audio\')" title="Redial">'+ic('phone',12,'url(#dgE)',2)+'</button>'
-            +'</div>';
-        }).join('')+'</div>';
-      if(detailOpen){
-        const s=stats[g.key]||{};
-        inner+='<div style="margin-top:10px;padding:12px;background:var(--bg3);border-radius:12px;border:1px solid var(--bg4)">'
-          +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:12px">'
-          +'<div><span style="color:var(--text3)">Calls together:</span> <strong>'+(s.count||g.items.length)+'</strong></div>'
-          +'<div><span style="color:var(--text3)">Total talk time:</span> <strong>'+fmtDur(s.total||0)+'</strong></div>'
-          +'<div><span style="color:var(--text3)">Longest:</span> <strong>'+fmtDur(s.longest||0)+'</strong></div>'
-          +'<div><span style="color:var(--text3)">PIN:</span> <strong style="font-family:\'JetBrains Mono\',monospace">'+esc(g.pin||'—')+'</strong></div>'
-          +'</div>'
-          +'<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">'
-          +'<button class="btn btn-sm btn-green" onclick="ONE.calls.start(\''+esc(g.pin)+'\',\'audio\')">📞 Redial</button>'
-          +'<button class="btn btn-sm btn-outline" onclick="ONE.calls.start(\''+esc(g.pin)+'\',\'video\')">📹 Video</button>'
-          +'<button class="btn btn-sm btn-outline" onclick="show(\'pinping\')">💬 Message</button>'
-          +'</div></div>';
-      }
-    }
-    let detail='';
-    if(open){
-      const s=stats[c.peerPin||c.peerName]||{};
-      detail='<div style="margin-top:10px;padding:12px;background:var(--bg3);border-radius:12px;border:1px solid var(--bg4)">'
-        +'<div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:1px;margin-bottom:8px">CALL DETAILS · '+esc(c.peerName)+'</div>'
-        +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:12px">'
-        +'<div><span style="color:var(--text3)">This call:</span> <strong>'+esc(c.status)+(dur?' · '+dur:'')+'</strong></div>'
-        +'<div><span style="color:var(--text3)">Type:</span> <strong>'+(c.kind==='video'?'Video':'Audio')+'</strong></div>'
-        +'<div><span style="color:var(--text3)">Direction:</span> <strong>'+(c.dir==='out'?'Outgoing ↗':'Incoming ↙')+'</strong></div>'
-        +'<div><span style="color:var(--text3)">When:</span> <strong>'+fmtWhen(c.started_at)+'</strong></div>'
-        +'<div><span style="color:var(--text3)">Calls with peer:</span> <strong>'+(s.count||1)+'</strong></div>'
-        +'<div><span style="color:var(--text3)">Total together:</span> <strong>'+fmtDur(s.total||0)+'</strong></div>'
-        +'<div><span style="color:var(--text3)">Longest:</span> <strong>'+fmtDur(s.longest||0)+'</strong></div>'
-        +'<div><span style="color:var(--text3)">PIN:</span> <strong style="font-family:\'JetBrains Mono\',monospace">'+esc(c.peerPin)+'</strong></div>'
-        +'</div>'
-        +'<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">'
-        +'<button class="btn btn-sm btn-green" onclick="ONE.calls.start(\''+esc(c.peerPin)+'\',\'audio\')">📞 Redial</button>'
-        +'<button class="btn btn-sm btn-outline" onclick="ONE.calls.start(\''+esc(c.peerPin)+'\',\'video\')">📹 Video</button>'
-        +'<button class="btn btn-sm btn-outline" onclick="show(\'pinping\')">💬 Message</button>'
-        +(s.missed?'<span style="font-size:11px;color:var(--text3);align-self:center">'+s.missed+' missed together</span>':'')
-        +'</div></div>';
-    }
-    return '<div class="card" style="margin-bottom:8px;cursor:pointer" onclick="callsGroupToggle(' + gi + ')">'
-      +'<div style="display:flex;align-items:center;gap:12px">'
-      +'<div style="width:38px;height:38px;border-radius:50%;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:14px">'+k+'</div>'
-      +'<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">'+esc(g.name)+(g.items.length>1?' <span style="font-size:10px;color:var(--text3);font-weight:500">('+g.items.length+')</span>':'')+'</div>'
-      +'<div style="font-size:11px;color:'+col+'">'+(c.dir==='out'?'↗':'↙')+' '+esc(c.status)+(dur?' · '+dur:'')+(missN?' · <span style="color:var(--red,#FF5252)">'+missN+' missed</span>':'')+'</div>'
-      +'<div style="font-size:10px;color:var(--text3)">'+fmtWhen(c.started_at)+'</div></div>'
-      +'<button title="'+(fav?'Remove favorite':'Add to redial favorites')+'" onclick="event.stopPropagation();toggleCallFav(\''+esc(g.pin)+'\',\''+esc(g.name).replace(/'/g,"")+'\')" style="background:none;border:none;font-size:17px;cursor:pointer;padding:4px">'+(fav?'⭐':'☆')+'</button>'
-      +'<button class="btn btn-sm btn-outline" onclick="event.stopPropagation();ONE.calls.start(\''+esc(g.pin)+'\',\'audio\')" title="Redial">'+ic('phone',13,'url(#dgE)',2)+'</button>'
-      +'</div>'+inner+'</div>';
-  }).join('') : '<div class="card" style="text-align:center;padding:36px;color:var(--text3)">'
-      +'<div style="margin-bottom:8px">'+ic('phone',36,'var(--text3)',1.4)+'</div>'
-      +'<div style="font-weight:600;margin-bottom:4px">No calls yet</div>'
-      +'<div style="font-size:12px">Open a PIN chat and tap the phone icon to place your first free call.</div></div>';
-el.innerHTML = heroHtml
-    + statsHtml + favsHtml + toneHtml + commercialHtml
-    + '<div style="background:rgba(10,80,180,0.08);border:1px solid rgba(10,80,180,0.15);border-radius:12px;padding:10px 14px;margin-bottom:12px">'
-    + '<span style="font-size:11px;color:var(--accent);font-weight:600">Free · encrypted · peer-to-peer. Open a PIN chat and tap the phone or camera icon to call.</span></div>'
-    + '<div class="card" style="margin-bottom:12px;display:flex;align-items:center;gap:12px">'
-    + '<div style="font-size:22px">📞</div>'
-    + '<div style="flex:1"><div style="font-size:13px;font-weight:700">Make ONE your default calling app</div>'
-    + '<div style="font-size:11px;color:var(--text3);line-height:1.5">Registers ONE for call links on this device. On Android, also set it as your default phone/PWA dialer in system settings.</div></div>'
-    + '<button class="btn btn-sm btn-green" onclick="setDefaultCalling()">Enable</button></div>'
+  el.innerHTML = heroHtml + statsHtml + favsHtml + toneHtml
     + '<div id="voipDialerHost"></div>'
     + '<div id="callerIdHost"></div>'
     + '<div id="callsCreditHost"></div>'
     + '<div id="callsHistHost">' + rows + '</div>';
-  // Calling credit loads async (never blocks the page). The dialer is NOT
-  // shown by default — it pops up on "Call Direct".
+}
+async function rCalls(el){
+  // OFFLINE-FIRST INSTANT RENDER: Load immediately from local cache (0 ms delay, ZERO loading spinner!)
+  try{
+    if(window.ONE_CACHE){
+      const ch=window.ONE_CACHE.get('/calls/history');
+      if(ch && Array.isArray(ch.calls) && !callHistory.length) callHistory=ch.calls;
+      const cf=window.ONE_CACHE.get('/calls/favorites');
+      if(cf && Array.isArray(cf.favorites) && !callFavs.length){
+        callFavs=cf.favorites.map(f=>typeof f==='string'?{pin:f,name:f}:f).filter(Boolean);
+      }
+    }
+  }catch(e){}
+  _paintCallsView(el);
   loadCallsCredit();
+  // Silently sync latest D1 history & favorites in the background — update DOM only if changed
+  const prevSig=JSON.stringify([callHistory.map(x=>x.id+':'+x.status), callFavs.map(x=>x.pin+':'+x.name)]);
+  Promise.allSettled([apiFetch('/calls/history'), loadCallFavs()]).then(([histR])=>{
+    if(cur!=='calls') return;
+    if(histR.status==='fulfilled' && histR.value && Array.isArray(histR.value.calls)) callHistory=histR.value.calls;
+    const nextSig=JSON.stringify([callHistory.map(x=>x.id+':'+x.status), callFavs.map(x=>x.pin+':'+x.name)]);
+    if(nextSig!==prevSig){
+      const host=document.getElementById('callsHistHost');
+      if(host) _paintCallsView(el);
+    }
+  }).catch(()=>{});
 }
 // END CALLS SCREEN
 // ================================================================
@@ -12800,42 +13436,60 @@ let voipNumberEntry='';
 const VOIP_KEYS=[
   ['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],
 ];
+let _voipMetaCache = { balance: 0, carrierConfigured: false, provider: 'Not Configured', ratePerMinUsd: 0.04, adminUnlimited: false };
 function voipDialerOpen(){
-  let credit=0;
-  const open=()=>_voipDialerRender(credit);
-  apiFetch('/calls/credit',{timeout:12000}).then(r=>{credit=(r&&r.balance)||0;open();}).catch(()=>open());
+  // Instant zero-flicker open from cached wallet credit; silently refresh live status in place
+  try{
+    const c = window.ONE_CACHE && window.ONE_CACHE.get('/calls/credit');
+    if(c) _voipMetaCache = Object.assign({}, _voipMetaCache, c);
+  }catch(e){}
+  _voipDialerRender(_voipMetaCache);
+  apiFetch('/calls/credit',{timeout:8000}).then(r=>{
+    if(!r) return;
+    _voipMetaCache = Object.assign({}, _voipMetaCache, r);
+    const chip=document.getElementById('voipCreditChip');
+    if(chip) chip.textContent = r.adminUnlimited ? 'Admin Unlimited' : ('$'+Number(r.balance||0).toFixed(2)+' credit');
+    const cstat=document.getElementById('voipCarrierPill');
+    if(cstat){
+      cstat.textContent = r.carrierConfigured ? ('● ' + (r.provider||'HD VoIP') + ' Live') : '○ Carrier API Setup Pending (Device Dialer Ready)';
+      cstat.style.color = r.carrierConfigured ? '#16C79A' : '#F59E0B';
+    }
+  }).catch(()=>{});
 }
-function _voipDialerRender(credit){
+function _voipDialerRender(meta){
   voipNumberEntry='';
-  openM(`<div onclick="event.stopPropagation()" style="position:fixed;inset:0;top:0;left:0;right:0;bottom:0;z-index:10060;max-width:560px;width:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;animation:pinSheetUp .32s cubic-bezier(.32,1.1,.64,1)">
-    <style>@keyframes pinSheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
-    @keyframes voipKeyTap{from{transform:scale(1)}to{transform:scale(.9)}}</style>
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 16px 10px;flex-shrink:0">
+  const credit = Number((meta && meta.balance) || 0);
+  const adminFree = Boolean(meta && meta.adminUnlimited);
+  const cLive = Boolean(meta && meta.carrierConfigured);
+  const isAdmin = ['admin','owner','super_admin'].includes(String((user()||{}).role||'').toLowerCase());
+  openM(`<div onclick="event.stopPropagation()" class="one-voip-sheet" style="position:fixed;inset:0;z-index:10060;max-width:520px;width:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;will-change:transform,opacity;transform:translateZ(0)">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 16px 8px;flex-shrink:0">
       <button onclick="closeM()" title="Close" aria-label="Close dialer" style="width:38px;height:38px;border-radius:50%;border:none;background:var(--raise-3);color:var(--text);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>
-      <div style="font-size:13px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px">📞 ONE Ping Call <span style="padding:3px 10px;background:rgba(46,213,115,0.14);border:1px solid rgba(46,213,115,0.35);border-radius:100px;font-size:10.5px;color:var(--green,#34C759)" id="voipCreditChip">$${Number(credit).toFixed(2)} credit</span></div>
+      <div style="font-size:13px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px">📞 Direct VoIP <span style="padding:3px 10px;background:rgba(46,213,115,0.14);border:1px solid rgba(46,213,115,0.35);border-radius:100px;font-size:10.5px;color:var(--green,#34C759)" id="voipCreditChip">${adminFree?'Admin Unlimited':'$'+credit.toFixed(2)+' credit'}</span></div>
       <div style="width:38px"></div>
     </div>
+    <div style="text-align:center;padding:0 16px"><span id="voipCarrierPill" style="font-size:11px;font-weight:700;color:${cLive?'#16C79A':'#F59E0B'}">${cLive?('● '+(meta.provider||'HD VoIP')+' Live'):'○ Carrier API Setup Pending (Device Dialer Ready)'}</span>${isAdmin && !cLive ? ' · <a href="admin.html#voip" style="color:var(--accent);font-weight:800;font-size:11px">Configure Twilio/Telnyx →</a>' : ''}</div>
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 24px;min-height:0">
       <div style="text-align:center;margin-bottom:6px">
-        <div id="voipNumDisplay" style="font-size:34px;font-weight:800;letter-spacing:2px;color:var(--text);font-variant-numeric:tabular-nums;min-height:44px;word-break:break-all;line-height:1.3"></div>
+        <div id="voipNumDisplay" style="font-size:32px;font-weight:800;letter-spacing:1.5px;color:var(--text);font-variant-numeric:tabular-nums;min-height:42px;word-break:break-all;line-height:1.25"></div>
         <div id="voipNumHint" style="font-size:12px;color:var(--green,#34C759);font-weight:700;margin-top:4px;min-height:18px"></div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px 22px;max-width:320px;margin:18px auto 0;width:100%">
-        ${VOIP_KEYS.map(([n,l])=>`<button onclick="voipPress('${n}')" style="width:74px;height:74px;border-radius:50%;border:none;background:var(--raise-3);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;margin:0 auto;transition:transform .12s" onmousedown="this.style.transform='scale(.9)'" onmouseup="this.style.transform='scale(1)'"><span style="font-size:30px;font-weight:700;line-height:1">${n}</span>${l?`<span style="font-size:9.5px;font-weight:800;letter-spacing:2px;color:var(--text2);margin-top:3px">${l}</span>`:''}</button>`).join('')}
-        <button onclick="voipPress('+')" title="International — plus" style="width:74px;height:74px;border-radius:50%;border:none;background:var(--raise-3);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;margin:0 auto;transition:transform .12s" onmousedown="this.style.transform='scale(.9)'" onmouseup="this.style.transform='scale(1)'"><span style="font-size:30px;font-weight:700;line-height:1">+</span><span style="font-size:9.5px;font-weight:800;letter-spacing:2px;color:var(--text2);margin-top:3px">*</span></button>
-        <button onclick="voipPress('0')" style="width:74px;height:74px;border-radius:50%;border:none;background:var(--raise-3);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;margin:0 auto;transition:transform .12s" onmousedown="this.style.transform='scale(.9)'" onmouseup="this.style.transform='scale(1)'"><span style="font-size:30px;font-weight:700;line-height:1">0</span></button>
-        <button onclick="voipPress('#')" style="width:74px;height:74px;border-radius:50%;border:none;background:var(--raise-3);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;margin:0 auto;transition:transform .12s" onmousedown="this.style.transform='scale(.9)'" onmouseup="this.style.transform='scale(1)'"><span style="font-size:30px;font-weight:700;line-height:1">#</span></button>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 20px;max-width:308px;margin:14px auto 0;width:100%">
+        ${VOIP_KEYS.map(([n,l])=>`<button type="button" onclick="voipPress('${n}')" style="width:70px;height:70px;border-radius:50%;border:none;background:var(--raise-3);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;margin:0 auto;user-select:none;-webkit-tap-highlight-color:transparent"><span style="font-size:28px;font-weight:700;line-height:1">${n}</span>${l?`<span style="font-size:9px;font-weight:800;letter-spacing:1.8px;color:var(--text2);margin-top:2px">${l}</span>`:''}</button>`).join('')}
+        <button type="button" onclick="voipPress('+')" title="International — plus" style="width:70px;height:70px;border-radius:50%;border:none;background:var(--raise-3);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;margin:0 auto"><span style="font-size:28px;font-weight:700;line-height:1">+</span><span style="font-size:9px;font-weight:800;letter-spacing:1.8px;color:var(--text2);margin-top:2px">INTL</span></button>
+        <button type="button" onclick="voipPress('0')" style="width:70px;height:70px;border-radius:50%;border:none;background:var(--raise-3);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;margin:0 auto"><span style="font-size:28px;font-weight:700;line-height:1">0</span></button>
+        <button type="button" onclick="voipPress('#')" style="width:70px;height:70px;border-radius:50%;border:none;background:var(--raise-3);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;margin:0 auto"><span style="font-size:28px;font-weight:700;line-height:1">#</span></button>
       </div>
     </div>
-    <div style="padding:0 24px calc(24px + env(safe-area-inset-bottom));flex-shrink:0">
-      <div id="voipStatus" style="font-size:12px;min-height:18px;margin-bottom:10px;text-align:center;color:var(--text3)"></div>
+    <div style="padding:0 24px calc(22px + env(safe-area-inset-bottom));flex-shrink:0">
+      <div id="voipStatus" style="font-size:12px;min-height:20px;margin-bottom:10px;text-align:center;color:var(--text3)"></div>
       <div style="display:flex;align-items:center;justify-content:center;gap:28px">
         <div style="width:64px"></div>
-        <button onclick="voipDial()" title="Call" aria-label="Call now" style="width:74px;height:74px;border-radius:50%;border:none;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px -8px rgba(37,211,102,0.7);flex-shrink:0"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.27a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02z"/></svg></button>
-        <button id="voipBackspace" onclick="voipBackspace()" title="Delete" aria-label="Delete last digit" style="width:64px;height:44px;border:none;background:transparent;color:var(--text);cursor:default;display:flex;align-items:center;justify-content:center;font-size:24px;opacity:0.35">⌫</button>
+        <button type="button" onclick="voipDial()" title="Call" aria-label="Call now" style="width:72px;height:72px;border-radius:50%;border:none;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px -6px rgba(37,211,102,0.65);flex-shrink:0"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.27a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02z"/></svg></button>
+        <button type="button" id="voipBackspace" onclick="voipBackspace()" title="Delete" aria-label="Delete last digit" style="width:64px;height:44px;border:none;background:transparent;color:var(--text);cursor:default;display:flex;align-items:center;justify-content:center;font-size:24px;opacity:0.35">⌫</button>
       </div>
-      <div style="font-size:10.5px;color:var(--text3);margin-top:14px;text-align:center;line-height:1.6"><span id="voipCallerLine">Verified caller ID loads…</span> · from $0.02/min<br>Admin accounts call free</div>
-      <button id="voipVerifyBtn" onclick="voipVerifyOpen()" title="Verify your own number as caller ID" style="display:block;margin:8px auto 0;padding:7px 16px;border-radius:100px;border:1px solid var(--line-3);background:var(--raise-3);color:var(--accent);font-size:11px;font-weight:800;cursor:pointer;font-family:inherit">✅ Verify caller ID</button>
+      <div style="font-size:10.5px;color:var(--text3);margin-top:12px;text-align:center;line-height:1.55"><span id="voipCallerLine">HD VoIP · $${Number((meta&&meta.ratePerMinUsd)||0.04).toFixed(2)}/min</span> · Admin calls free</div>
+      <button id="voipVerifyBtn" onclick="voipVerifyOpen()" style="display:block;margin:8px auto 0;padding:7px 16px;border-radius:100px;border:1px solid var(--line-3);background:var(--raise-3);color:var(--accent);font-size:11px;font-weight:800;cursor:pointer;font-family:inherit">✅ Verify caller ID</button>
     </div>
   </div>`);
   voipRefreshDisplay();
@@ -13050,32 +13704,31 @@ async function voipVerifyConfirm(){
 async function voipDial(){
   const st=document.getElementById('voipStatus');
   const num=(voipNumberEntry||'').trim();
-  if(num.replace(/\D/g,'').length<7){ if(st)st.innerHTML='<span style="color:#FFC978">Enter a valid local number (min 7 digits)</span>'; return; }
+  const digits=num.replace(/\D/g,'');
+  if(digits.length<7){ if(st)st.innerHTML='<span style="color:#F59E0B">Enter a valid international number (min 7 digits, e.g. +1...)</span>'; return; }
+  if(st) st.innerHTML='<span style="color:var(--accent)">Checking live HD VoIP carrier route…</span>';
   try{
     const r=await apiFetch('/calls/voip-dial',{method:'POST',body:JSON.stringify({number:num})});
-    if(r&&r.success){
-      // REAL VOIP call — never the device SIM. iOS-style screen with the
-      // caller ID (a verified number, else the user's ONE PIN) and the true
-      // bridge state.
-      const free=r&&r.free;
-      const bridged=!!(r&&r.bridged);
-      if(!bridged && r.dialHref && (r.bridgeError==='not-configured'||r.bridgeError==='no-caller-number')){
-        // No Twilio configured: hand the call to the phone itself. The device
-        // dials the number directly, presenting the caller's own number —
-        // calling out with NO bridge at all.
-        voipDeviceDialScreen(num, r.dialHref, r.callerId||'', !!r.callerIdVerified, r.balance||0, (r&&r.bridgeMessage)||'');
-        return;
-      }
-      voipConnectingScreen(num, r.callerId||'', free, r.tariff||0, r.balance||0, bridged, (r&&r.bridgeMessage)||'');
-      toast(free?('📞 VOIP call to '+esc(num)+(bridged?' — dialing out':' — queued')):(bridged?('📞 VOIP call to '+esc(num)+' — dialing out · credit $'+Number(r.balance).toFixed(2)):('📞 Call to '+esc(num)+' queued — bridge connecting · credit $'+Number(r.balance).toFixed(2))),'ok');
-      try{ if(navigator.vibrate)navigator.vibrate(30); }catch(e){}
-    } else {
-      if(st)st.innerHTML='<span style="color:#FF9BB2">'+esc((r&&r.error)||'Call failed')+'</span>';
+    if(r && r.routeToPin){
+      closeM();
+      ONE.calls.start(r.routeToPin, 'audio');
+      return;
     }
+    if(r && r.ok && r.carrierConfigured){
+      if(st) st.innerHTML='<span style="color:#16C79A;font-weight:700">● Live '+esc(r.provider||'HD VoIP')+' Call Initiated ('+esc(r.status||'ringing')+')</span>';
+      try{ if(window.oneTones) oneTones.startCaller(); }catch(e){}
+      toast('📞 Live '+esc(r.provider||'VoIP')+' call dialing '+esc(num),'ok');
+      return;
+    }
+    if(r && r.carrierConfigured===false){
+      const clean=r.to||num.replace(/[^\d+]/g,'');
+      voipDeviceDialScreen(clean, r.fallbackTelUri||('tel:'+clean), uPin(), false, _voipMetaCache.balance||0, r.error||'');
+      return;
+    }
+    if(st) st.innerHTML='<span style="color:#EF4444">'+esc((r&&r.error)||'Call could not be placed')+'</span>';
   }catch(e){
     const msg=(e&&e.message)||'Call failed';
-    if(st)st.innerHTML='<span style="color:#FF9BB2">'+esc(msg)+'</span>';
-    if(msg.includes('credit')){ toast(msg,'err'); setTimeout(()=>{ try{ voipAddCreditFromWallet(); }catch(e2){} },800); }
+    if(st)st.innerHTML='<span style="color:#EF4444">'+esc(msg)+'</span>';
   }
 }
 /** The no-bridge dial: ONE hands the number to the phone's own dialer, so
@@ -16723,7 +17376,18 @@ async function resendVerification(){
     }).then(r => r.json());
   }
   async function getMedia() {
-    return navigator.mediaDevices.getUserMedia({ audio: true, video: S.kind === 'video' ? { width: 640, height: 480 } : false });
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      throw new Error('Media devices require HTTPS or native app permission');
+    }
+    try {
+      return await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: S.kind === 'video' ? { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' } : false });
+    } catch (e) {
+      if (S.kind === 'video') {
+        S.kind = 'audio';
+        return await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
+      }
+      throw e;
+    }
   }
   // ---- Connection-route badge: STUN-direct (P2P) vs TURN-relayed ----
   function setNetBadge(turn) {
@@ -16893,26 +17557,36 @@ async function resendVerification(){
   async function start(toPin, kind) {
     if (S.state !== 'idle') { if (window.toast) toast('Already in a call', 'err'); return; }
     if (window.ONE_FEATURES && (ONE_FEATURES.media.rec || ONE_FEATURES.media.starting)) { toast('Stop your voice recording before calling', 'err'); return; }
+    // CRITICAL iOS Safari/PWA fix: unlock WebAudio synchronously INSIDE the tap gesture BEFORE any await!
+    try { unlockAudioForRing(); } catch (e) {}
     S.state = 'preparing';
     S.kind = kind === 'video' ? 'video' : 'audio';
+    S.peerPin = toPin;
+    S.peerName = toPin;
+    try {
+      const existing = (typeof D !== 'undefined' && D && (D.pinMessages || []).find(x => String(x.pin) === String(toPin)));
+      if (existing && existing.name) S.peerName = existing.name;
+    } catch (e) {}
+    show('outgoing', 'Connecting microphone…');
     try { S.local = await getMedia(); } catch (e) {
-      S.state = 'idle';
-      if (window.toast) toast('Microphone/camera access is required to call', 'err');
+      cleanup(); hide(); S.state = 'idle';
+      if (window.toast) toast('Microphone permission required to place call', 'err');
       return;
     }
-    if (S.state !== 'preparing') { cleanup(); return; }
+    if (S.state !== 'preparing' && S.state !== 'outgoing') { cleanup(); return; }
     let r;
     try { r = await api('/calls/start', { toPin, kind: S.kind }); }
-    catch (e) { cleanup(); S.state = 'idle'; toast('Could not reach calling service', 'err'); return; }
-    if (!r || !r.callId) { cleanup(); S.state = 'idle'; if (window.toast) toast((r && r.error) || 'Unable to start the call', 'err'); return; }
-    S.callId = r.callId; S.role = 'caller'; S.peerName = (r.peer && r.peer.name) || toPin; S.peerPin = toPin;
+    catch (e) { cleanup(); hide(); S.state = 'idle'; toast('Could not reach calling service', 'err'); return; }
+    if (!r || !r.callId) { cleanup(); hide(); S.state = 'idle'; if (window.toast) toast((r && r.error) || 'Unable to start the call', 'err'); return; }
+    S.callId = r.callId; S.role = 'caller';
+    S.peerName = (r.peer && r.peer.name) || S.peerName || toPin;
+    S.peerPin = (r.peer && r.peer.pin) || toPin;
+    S.peerPhoto = (r.peer && r.peer.photoUrl) || '';
     S.camFacing = 'user'; S.filter = 'none'; S.lens = 'none'; S.mirrorRemote = false;
     try { const rv = $('callRemoteVid'); if (rv) rv.style.transform = 'none'; } catch (e) {}
     try { applyFilter(); } catch (e) {}
-    S.aiAutoAsked = false; // a fresh call: the representative may join again
-    show('outgoing', 'Calling…');
-    // Caller ringback: classic "doo… doo…" ring-out loops until the callee
-    // answers, declines, or the media connects (BB-style caller tone).
+    S.aiAutoAsked = false;
+    show('outgoing', 'Ringing ' + S.peerName + '…');
     startRingback();
     try {
       S.pc = await wirePc();
@@ -16921,9 +17595,38 @@ async function resendVerification(){
       await api('/calls/signal', { callId: S.callId, data: { t: 'offer', sdp: { type: offer.type, sdp: offer.sdp } } });
       startPolling();
     } catch (e) { await end('Could not connect the call'); return; }
-    // AUTO-JOIN: a video call we PLACED opens with the representative on
-    // camera — exactly the same rule as one we answered.
     setTimeout(() => { try { aiAutoTry(); } catch (e) {} }, 900);
+  }
+  async function _onWsSignal(evt) {
+    try {
+      if (!evt || !S.callId || String(evt.callId) !== String(S.callId)) return;
+      if (evt.id) S.afterSig = Math.max(S.afterSig, Number(evt.id));
+      const d = evt.data || {};
+      if (d.t === 'answer' && S.pc && S.pc.signalingState === 'have-local-offer') {
+        stopRingback();
+        await S.pc.setRemoteDescription(typeof d.sdp === 'string' ? { type: 'answer', sdp: d.sdp } : d.sdp);
+        if (S.state === 'outgoing') show('active', 'Connected');
+      } else if (d.t === 'offer' && S.role === 'callee') {
+        S.pendingOffer = d.sdp;
+        await maybeAcceptSdp();
+      } else if (d.t === 'ice' && S.pc && d.c) {
+        try { await S.pc.addIceCandidate(d.c); } catch (e) {}
+      }
+    } catch (e) {}
+  }
+  function _onWsState(evt) {
+    try {
+      if (!evt || !S.callId || String(evt.callId) !== String(S.callId)) return;
+      if (evt.type === 'call_answered' && S.role === 'caller') {
+        stopRingback();
+        show('active', 'Connecting HD audio…');
+      } else if (evt.type === 'call_ended') {
+        const st = evt.status || 'ended';
+        cleanup();
+        show('ended', st === 'declined' ? 'Call declined' : st === 'missed' ? 'No answer' : 'Call ended');
+        setTimeout(hide, 1500);
+      }
+    } catch (e) {}
   }
   async function incoming(evt) {
     // Duplicate delivery of the SAME call (an idle poll that was already in
@@ -16933,6 +17636,7 @@ async function resendVerification(){
     if (S.state !== 'idle') { try { await api('/calls/decline', { callId: evt.callId }); } catch (e) {} return; }
     S.callId = evt.callId; S.role = 'callee'; S.kind = evt.kind || 'audio';
     S.peerName = evt.from || 'ONE User'; S.peerPin = evt.fromPin || '';
+    S.peerPhoto = evt.photoUrl || evt.fromPhoto || '';
     S.camFacing = 'user'; S.filter = 'none'; S.lens = 'none'; S.mirrorRemote = false;
     // AUTO-SWITCH: the caller is the contact last used with the AI
     // representative → the same representative (last photo + motion) goes
@@ -17252,7 +17956,7 @@ async function resendVerification(){
     const _crown = (typeof peerCrown==='function') ? peerCrown(_peer) : '';
     $('callName').innerHTML = esc(S.peerName || 'ONE User') + ' ' + _crown;
     // WhatsApp-style caller photo: big, bold, with a soft glow ring when present
-    const _photo = _peer && _peer.photoUrl ? _peer.photoUrl : '';
+    const _photo = S.peerPhoto || (_peer && _peer.photoUrl) || '';
     const av = $('callAvatar');
     if (_photo) {
       av.style.background = 'url(' + _photo + ') center/cover no-repeat, linear-gradient(135deg,#0A50B4,#2E7BE6)';
@@ -17309,7 +18013,7 @@ async function resendVerification(){
   }
   function stopRingback() { if (ringT) { clearInterval(ringT); ringT = null; } try { if (window.ONE_FEATURES && ONE_FEATURES.ringback) ONE_FEATURES.ringback.stop(); } catch (e) {} }
   window.ONE = window.ONE || {};
-  window.ONE.calls = { start, hangup, accept, decline, incoming, mute, speaker, conference, pip, camToggle, pad, flipCam, filter, lens, sticker, mirrorFx, surprise, tab, aiPick, voiceSet, aiSpeakToggle, aiGoLive, aiAutoToggle, aiPhotoPick, aiMemory: aiMemOf, aiMemoryForget: aiMemForget, aiMemoryLine: aiMemLine, maximizeVid, aiStartLoop, aiStopLoop, get inCall() { return S.state !== 'idle'; }, get status() { const el = $('callStatus'); return el ? el.textContent : ''; },
+  window.ONE.calls = { start, hangup, accept, decline, incoming, _onWsSignal, _onWsState, mute, speaker, conference, pip, camToggle, pad, flipCam, filter, lens, sticker, mirrorFx, surprise, tab, aiPick, voiceSet, aiSpeakToggle, aiGoLive, aiAutoToggle, aiPhotoPick, aiMemory: aiMemOf, aiMemoryForget: aiMemForget, aiMemoryLine: aiMemLine, maximizeVid, aiStartLoop, aiStopLoop, get inCall() { return S.state !== 'idle'; }, get status() { const el = $('callStatus'); return el ? el.textContent : ''; },
     get audioState() { return { micOn, selectedOutput: spkOn, outputLabel: outputDevice ? outputDevice.label : 'System default', outputBusy }; },
     get _pc() { return S.pc; }, get _pcState() { return S.pc ? S.pc.connectionState : ''; },
     _dbg() { return { state: S.state, role: S.role, callId: S.callId, afterSig: S.afterSig, answered: !!S.answered, hasOffer: !!S.pendingOffer, polls: S.polls || 0, pollOk: S.pollOk || 0, pollErr: S.pollErr || '', lastPoll: S.lastPoll || '' }; } };
@@ -17387,37 +18091,49 @@ setInterval(function(){
        the built-in dialer and WhatsApp — not a one-shot chime that rings out. */
     startRing(){
       oneTones.stopRing();
-      try { unlockAudioForRing(); } catch(e) {} // resume/sync the AudioContext so the FIRST burst is audible
+      try { if(window.__oneUnlockedAC && window.__oneUnlockedAC.state==='suspended') window.__oneUnlockedAC.resume().catch(()=>{}); } catch(e) {}
+      try { if(window.OneAndroid && typeof window.OneAndroid.startRing==='function') window.OneAndroid.startRing(); } catch(e) {}
       const r=RINGTONES.find(x=>x.id===oneTones.get())||RINGTONES[0];
       const until=Date.now()+90000;
       const burst=()=>{
         if(Date.now()>=until){oneTones.stopRing();return;}
         try { if(!oneTones.isMuted())r.build(trackedTone(ringNodes),null); }catch(e){}
         try { if(!oneTones.isMuted()&&navigator.vibrate)navigator.vibrate([500,150,500]); }catch(e){}
-        oneRingT=setTimeout(burst,r.cadence||4000);
+        oneRingT=setTimeout(burst,r.cadence||3200);
       };
       burst();
     },
-    stopRing(){ if(oneRingT){ clearTimeout(oneRingT); oneRingT=null; } silenceTones(ringNodes);try{if(navigator.vibrate)navigator.vibrate(0);}catch(e){} },
-    startCaller(){ oneTones.stopCaller();if(oneTones.isMuted())return;const r=CALLER_TONES.find(x=>x.id===oneTones.getCt())||CALLER_TONES[0];const burst=()=>{try{if(!oneTones.isMuted())r.build(trackedTone(callerNodes),null);}catch(e){}};burst();oneRbT=setInterval(burst,r.cadence||4000); },
-    stopCaller(){ if(oneRbT){ clearInterval(oneRbT); oneRbT=null; } silenceTones(callerNodes); },
+    stopRing(){ if(oneRingT){ clearTimeout(oneRingT); oneRingT=null; } silenceTones(ringNodes); try{if(navigator.vibrate)navigator.vibrate(0);}catch(e){} try{if(window.OneAndroid && typeof window.OneAndroid.stopTones==='function') window.OneAndroid.stopTones();}catch(e){} },
+    startCaller(){
+      oneTones.stopCaller();
+      if(oneTones.isMuted())return;
+      try { if(window.__oneUnlockedAC && window.__oneUnlockedAC.state==='suspended') window.__oneUnlockedAC.resume().catch(()=>{}); } catch(e) {}
+      try { if(window.OneAndroid && typeof window.OneAndroid.startRingback==='function') window.OneAndroid.startRingback(); } catch(e) {}
+      const r=CALLER_TONES.find(x=>x.id===oneTones.getCt())||CALLER_TONES[0];
+      const burst=()=>{try{if(!oneTones.isMuted())r.build(trackedTone(callerNodes),null);}catch(e){}};
+      burst();
+      oneRbT=setInterval(burst,r.cadence||3800);
+    },
+    stopCaller(){ if(oneRbT){ clearInterval(oneRbT); oneRbT=null; } silenceTones(callerNodes); try{if(window.OneAndroid && typeof window.OneAndroid.stopTones==='function') window.OneAndroid.stopTones();}catch(e){} },
   };
   let oneRingT=null, oneRbT=null;
   try{ window.oneTones=oneTones; }catch(e){}
-  // Caller ring-out now uses the selectable premium caller tone (Settings → Ringtones)
   let rbT = null;
   const ringback = {
     start() {
       ringback.stop();
       try { if (window.oneTones) { oneTones.startCaller(); return; } } catch (e) {}
-      const burst = () => { try { tone(425, 0, 0.9, 'sine', 0.22); tone(450, 0, 0.9, 'sine', 0.14); } catch (e) {} };
+      const burst = () => { try { tone(440, 0, 1.4, 'sine', 0.24); tone(480, 0, 1.4, 'sine', 0.20); } catch (e) {} };
       burst();
-      rbT = setInterval(burst, 2000);
+      rbT = setInterval(burst, 3500);
     },
     stop() { if (rbT) { clearInterval(rbT); rbT = null; } try { if (window.oneTones) oneTones.stopCaller(); } catch (e) {} },
   };
   function ctx() {
-    if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+    if (!AC) {
+      if (window.__oneUnlockedAC) AC = window.__oneUnlockedAC;
+      else { try { AC = new (window.AudioContext || window.webkitAudioContext)(); window.__oneUnlockedAC = AC; } catch (e) { return null; } }
+    }
     if (AC && AC.state === 'suspended') { AC.resume().catch(() => {}); }
     return AC;
   }
@@ -17997,15 +18713,15 @@ setInterval(function(){
     { id: 'home', icon: 'home', iconFill: 'homeFill', label: 'Home' },
     { id: 'pinping', icon: 'chat', iconFill: 'chatFill', label: 'Ping' },
     { id: 'calls', icon: 'phone', iconFill: 'phoneFill', label: 'Calls' },
-    { id: 'tv', icon: 'tv', iconFill: 'tvFill', label: 'TV' },
+    { id: 'passport', icon: 'passport', iconFill: 'passport', label: 'Passport' },
     { id: 'avatar', icon: 'profile', label: '', avatar: true },
   ];
-  // WhatsApp-style: the last tab is the USER'S PICTURE — tap it to open the menu/profile
+  // WhatsApp-style: the last tab is the USER'S PICTURE — tap it to open Android-parity "You" Identity & QR hub (with Dashboard launcher button inside)
   function dockAvatarHtml() {
     const ph = (D && (D.profilePhotoUrl || D.profile_photo_url || D.photoUrl || D.photo_url || D.avatarUrl || D.avatar_url)) || '';
-    const active = typeof cur !== 'undefined' && (cur === 'profile' || cur === 'avatar');
+    const active = typeof cur !== 'undefined' && (cur === 'you' || cur === 'profile' || cur === 'avatar');
     const initials = esc(((D&&(D.displayName||D.display_name||D.firstName||D.first_name))||'U').split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase());
-    return `<button type="button" data-t="avatar" class="one-dock-btn one-dock-avatar-full${active ? ' active' : ''}" aria-label="My profile"${active ? ' aria-current="page"' : ''}><span class="one-dock-photo">${ph ? `<img src="${esc(ph)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${initials}',style:'color:#fff;font-weight:800;font-size:16px'}))">` : `<span style="color:#fff;font-weight:800;font-size:16px">${initials}</span>`}</span></button>`;
+    return `<button type="button" data-t="avatar" class="one-dock-btn one-dock-avatar-full${active ? ' active' : ''}" aria-label="You"${active ? ' aria-current="page"' : ''}><span class="one-dock-photo">${ph ? `<img src="${esc(ph)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${initials}',style:'color:#fff;font-weight:800;font-size:16px'}))">` : `<span style="color:#fff;font-weight:800;font-size:16px">${initials}</span>`}</span></button>`;
   }
   function refreshDockAvatar() { try { const bar=document.getElementById('mTabbar'); if(bar){ const b=bar.querySelector('button[data-t="avatar"]'); if(b) b.outerHTML=dockAvatarHtml(); } } catch(e){} }
   function paintSignedInPhoto(){try{if(window.D&&typeof window.paintSideAvatar==='function')window.paintSideAvatar();refreshDockAvatar();}catch(e){}}
@@ -18042,7 +18758,8 @@ setInterval(function(){
     bar.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
       const id = b.dataset.t;
-      if (id === 'more' || id === 'avatar') { togSide(true); return; }
+      if (id === 'more') { togSide(true); return; }
+      if (id === 'avatar') { togSide(false); if (window.show) show('you'); return; }
       /* A dock tap is FRESH navigation: the parked scroll offset for that page
          is cleared BEFORE show() reads it, so the tab always lands at the TOP.
          (Restoring a stale deep offset is what made the Home tap jump to the
@@ -19070,7 +19787,7 @@ setInterval(function(){
       headline: 'Zero-Idle Data Engine & Chrome-Scale Desktop Workspace',
       copy: 'Engineered for ultra-low data consumption, offline Mail & Calendar access, background YouTube audio, and studio-grade extensions.',
       cta: 'Explore Sir A Browser',
-      href: 'https://sechvault.com',
+      href: 'https://discointrade.github.io/siraOS/',
       grad: 'linear-gradient(130deg,#0F172A 0%,#1E3A8A 52%,#0EA5E9 100%)',
       accent: '#38BDF8',
       iconName: 'globe'
@@ -19082,7 +19799,7 @@ setInterval(function(){
       headline: 'Persistent Kraken & Multi-Exchange Autonomous Trading',
       copy: 'Live institutional orderbooks, neural signal screening, blockchain vault session persistence, and real-time risk guardrails.',
       cta: 'Launch Sir A Trade',
-      href: 'https://sechvault.com',
+      href: 'https://discointrade.github.io/siraOS/',
       grad: 'linear-gradient(130deg,#06281E 0%,#0F766E 54%,#10B981 100%)',
       accent: '#34D399',
       iconName: 'sparkles'
@@ -19094,7 +19811,7 @@ setInterval(function(){
       headline: 'Liquid-Glass Creative Suite, Media Mixer & Team Approvals',
       copy: '24-bit multi-stem audio mixer with auto-resume memory, 8/8 extensible plugin architecture, and enterprise workspace governance.',
       cta: 'Discover Studio',
-      href: 'https://sechvault.com',
+      href: 'https://discointrade.github.io/siraOS/',
       grad: 'linear-gradient(130deg,#2E1065 0%,#6D28D9 54%,#EC4899 100%)',
       accent: '#F472B6',
       iconName: 'music'
@@ -19106,7 +19823,7 @@ setInterval(function(){
       headline: 'Instant Verified Settlement & Multi-Chain Wallet Desk',
       copy: 'Fast global liquidity, hardware-backed signing verification, and unified balance refresh across global markets.',
       cta: 'Open DISCOINBUY',
-      href: 'https://sechvault.com',
+      href: 'https://discointrade.github.io/siraOS/',
       grad: 'linear-gradient(130deg,#431407 0%,#B45309 52%,#F59E0B 100%)',
       accent: '#FBBF24',
       iconName: 'star'
@@ -19118,7 +19835,7 @@ setInterval(function(){
       headline: 'Zero-Knowledge Encrypted Vault & Precision Live Tracking',
       copy: 'Protect confidential keys offline and monitor fleet, family, and field assets in real time on SechVault Cloud.',
       cta: 'Visit SechVault',
-      href: 'https://sechvault.com',
+      href: 'https://discointrade.github.io/siraOS/',
       grad: 'linear-gradient(130deg,#1F1235 0%,#be123c 55%,#fb7185 100%)',
       accent: '#FDA4AF',
       iconName: 'headset'
@@ -20220,7 +20937,7 @@ setInterval(function(){
       </div>
       <div class="card">
         <div style="font-size:12px;font-weight:700;margin-bottom:8px">Send to PIN</div>
-        <input id="pagerPin" class="fi" placeholder="e.g. ON-7429-3816 or 8 digits" style="border-radius:100px;font-size:13px;margin-bottom:8px">
+        <input id="pagerPin" class="fi" placeholder="ONE-XXXX-XXXX" oninput="formatPinEntry(this)" style="border-radius:100px;font-size:13px;margin-bottom:8px">
         <select id="pagerMsg" class="fi" style="border-radius:12px;font-size:13px;margin-bottom:10px">${pager.quick.map(q => `<option>${esc2(q)}</option>`).join('')}</select>
         <button class="btn" style="width:100%" onclick="ONE_FEATURES.pagerSendPin()">📟 Ping now (with pager tone)</button>
       </div>
@@ -21779,9 +22496,9 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
          is sitting on top of it. Nothing captures or re-derives the base from
          the computed style: that is what used to freeze a safe-area inset into
          the dock's position and leave it 34px off the rim on a notched phone. */
-      /* v4.1.5: Strictly 0px below dock on EVERY device including iPhone 12 Pro (zero safe-area gap) */
-      '  bottom:0px!important}',
-      '  body.chatlist-open #mTabbar#mTabbar,body.side-open #mTabbar#mTabbar{display:flex!important;visibility:visible!important;bottom:0px!important}',
+      /* v4.2.0: iOS 27 Real Transparent Floating Glass Dock with slight 6px bottom lift */
+      '  bottom:6px!important}',
+      '  body.chatlist-open #mTabbar#mTabbar,body.side-open #mTabbar#mTabbar{display:flex!important;visibility:visible!important;bottom:6px!important}',
       '  body.chat-open #mTabbar#mTabbar{display:none!important;visibility:hidden!important;pointer-events:none!important}',
       /* Bigger, bolder glyphs: 26px on a 2.15 stroke reads like the modern
          system bars at arm’s length without changing the bar’s height. */

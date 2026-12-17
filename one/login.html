@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=410"></script>
+  <script src="one-sovereign-runtime.js?v=420"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="one-version" content="4.1.0">
+  <meta name="one-version" content="4.2.0">
   <title>ONE Passport — Sign In or Create Account</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,13 +130,13 @@
          and that worker's activate() drops the previous generation's caches. */
       window.addEventListener('load', function(){
         var oneBuild=(document.querySelector('meta[name="one-build"]')||{}).content||'one';
-        navigator.serviceWorker.register('./sw.js?v='+oneBuild, { scope: '/', updateViaCache: 'none' }).catch(function(){});
+        navigator.serviceWorker.register('./sw.js?v='+oneBuild, { scope: './', updateViaCache: 'none' }).catch(function(){});
       });
     }
   </script>
   <link rel="mask-icon" href="icons/icon.svg?v=4518fb105b" color="#4F46E5">
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=415">
+  <link rel="stylesheet" href="one-v3-polish.css?v=420">
 </head>
 <body class="one-login-v3">
   <a href="./" class="one-v3-back-home">← ONE Passport</a>
@@ -616,7 +616,17 @@
       }
     }
     
-    // Existing sessions are validated by the dashboard against the server.
+    // Persistent Session Auto-Resume: stay permanently signed in until explicit logout
+    (function autoResumeSession() {
+      try {
+        if (/[?&](logout|signedout|switch|force)=1/i.test(location.search || '')) return;
+        const tok = (window.ONE_SOVEREIGN && typeof window.ONE_SOVEREIGN.getToken === 'function' ? window.ONE_SOVEREIGN.getToken() : '') ||
+          localStorage.getItem('one_token') || localStorage.getItem('one_session_token') || '';
+        if (tok && tok.length > 12) {
+          window.location.replace('dashboard.html');
+        }
+      } catch (e) {}
+    })();
     
     // ============================================
     // FORM VALIDATION UX

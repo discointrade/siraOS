@@ -1,20 +1,24 @@
 /* ============================================================================
- * ONE Passport v4.0.0 ("Sovereign Flagship") — Live Cloudflare D1 + Durable
- * Objects WebSocket Bridge (STRICT AUTH — Zero Unauthenticated Auto-Login)
- * Connects Web, Android & iOS to ONE unified siraOS Central Users Database
+ * ONE Passport v4.2.0 ("Sovereign Unification") — Live Cloudflare D1 + Durable
+ * Objects WebSocket Bridge + Offline-First Cache + Real-Time WebRTC Call Push
+ * + Permanent Persistent Login (localStorage + Cookie + Android Native Bridge)
+ * Connects Web, iPhone PWA & Android APK to ONE unified siraOS Central Database
  * at https://one-passport-realtime.discointrade-378.workers.dev
- * Founder PIN: ON-1111-1111 (1111 1111)
+ * Founder PIN: ON-1111-1111 (1111 1111) · Sir A (Founder)
  * ============================================================================ */
 (function () {
   'use strict';
   if (window.__ONE_SOVEREIGN_RUNTIME__) return;
-  window.__ONE_SOVEREIGN_RUNTIME__ = '4.1.0';
-  window.ONE_APP_VERSION = '4.1.0';
+  window.__ONE_SOVEREIGN_RUNTIME__ = '4.2.0';
+  window.ONE_APP_VERSION = '4.2.0';
 
   const CLOUD_API = 'https://one-passport-realtime.discointrade-378.workers.dev/api/one';
   const CLOUD_WS = 'wss://one-passport-realtime.discointrade-378.workers.dev/api/one/ws';
+  const PAYMENTS_API = 'https://sir-a-studio-payments.discointrade-378.workers.dev';
   const TOKEN_KEY = 'one_v4_session_token';
+  const CACHE_PREFIX = 'one_v42_cache:';
   window.ONE_CLOUD_API = CLOUD_API;
+  window.SIRA_PAYMENTS_API = PAYMENTS_API;
 
   const BASE_URL = (function () {
     try {
@@ -37,16 +41,69 @@
   let liveSocket = null;
   let wsReconnectTimer = null;
   let wsHeartbeatTimer = null;
+  let idleCallPollTimer = null;
 
+  // ── Permanent Persistent Token Storage (localStorage + Cookie + Android SharedPreferences) ──
+  function readCookie(name) {
+    try {
+      const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'));
+      return m ? decodeURIComponent(m[1]) : '';
+    } catch (e) { return ''; }
+  }
   function getSessionToken() {
-    try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; }
+    let tok = '';
+    try { tok = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+    if (!tok) tok = readCookie(TOKEN_KEY);
+    if (!tok && window.OneAndroid && typeof window.OneAndroid.getToken === 'function') {
+      try { tok = window.OneAndroid.getToken() || ''; } catch (e) {}
+    }
+    if (tok) {
+      try { localStorage.setItem(TOKEN_KEY, tok); } catch (e) {}
+    }
+    return tok;
   }
   function setSessionToken(tok) {
+    const val = String(tok || '').trim();
     try {
-      if (tok) localStorage.setItem(TOKEN_KEY, String(tok));
+      if (val) localStorage.setItem(TOKEN_KEY, val);
       else localStorage.removeItem(TOKEN_KEY);
     } catch (e) {}
+    try {
+      if (val) document.cookie = `${TOKEN_KEY}=${encodeURIComponent(val)}; Path=/; Max-Age=315360000; SameSite=Lax`;
+      else document.cookie = `${TOKEN_KEY}=; Path=/; Max-Age=0; SameSite=Lax`;
+    } catch (e) {}
+    try {
+      if (window.OneAndroid && typeof window.OneAndroid.saveToken === 'function') {
+        window.OneAndroid.saveToken(val);
+      }
+    } catch (e) {}
   }
+  window.ONE_GET_TOKEN = getSessionToken;
+  window.ONE_SET_TOKEN = setSessionToken;
+
+  // ── Offline-First Local Snapshot Cache ──
+  const ONE_CACHE = {
+    get(key) {
+      try {
+        const raw = localStorage.getItem(CACHE_PREFIX + key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    },
+    set(key, val) {
+      try { localStorage.setItem(CACHE_PREFIX + key, JSON.stringify(val)); } catch (e) {}
+    },
+    clearAll() {
+      try {
+        const keys = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith(CACHE_PREFIX)) keys.push(k);
+        }
+        keys.forEach(k => localStorage.removeItem(k));
+      } catch (e) {}
+    }
+  };
+  window.ONE_CACHE = ONE_CACHE;
 
   function jsonResp(obj, status) {
     return new Response(JSON.stringify(obj), {
@@ -54,6 +111,30 @@
       headers: { 'Content-Type': 'application/json; charset=utf-8' }
     });
   }
+
+  // ── Pre-Unlock WebAudio on First Tap (Critical for iOS Safari/PWA Ringtone & Dialer Tone) ──
+  function armAudioOnce() {
+    try {
+      if (!window.__oneUnlockedAC) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) {
+          const c = new Ctx();
+          window.__oneUnlockedAC = c;
+          if (c.state === 'suspended') c.resume().catch(() => {});
+          const o = c.createOscillator(), g = c.createGain();
+          g.gain.value = 0.00001;
+          o.connect(g).connect(c.destination);
+          o.start();
+          o.stop(c.currentTime + 0.02);
+        }
+      } else if (window.__oneUnlockedAC.state === 'suspended') {
+        window.__oneUnlockedAC.resume().catch(() => {});
+      }
+    } catch (e) {}
+  }
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(ev => {
+    window.addEventListener(ev, armAudioOnce, { passive: true, capture: true });
+  });
 
   async function loadTvChannels() {
     if (tvChannelsCache) return tvChannelsCache;
@@ -75,44 +156,98 @@
     return tvPackPromise;
   }
 
+  function triggerMessageAlert(senderName, text) {
+    try { if (window.ONE_FEATURES && ONE_FEATURES.playFor) ONE_FEATURES.playFor(senderName, 'receive'); } catch (e) {}
+    try { if (window.ONE_FEATURES && ONE_FEATURES.solidAlert) ONE_FEATURES.solidAlert(senderName, text); } catch (e) {}
+    try { if (window.OneAndroid && typeof window.OneAndroid.playMessageAlert === 'function') window.OneAndroid.playMessageAlert(String(senderName || 'ONE'), String(text || '')); } catch (e) {}
+    try {
+      if (document.hidden && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        new Notification(String(senderName || 'ONE Passport'), { body: String(text || '').slice(0, 100), icon: BASE_URL + 'icons/icon-192.png' });
+      }
+    } catch (e) {}
+  }
+
+  function handleIncomingCallEvent(data) {
+    if (!data || !data.callId) return;
+    const evt = {
+      callId: data.callId,
+      fromPin: data.fromPin || '',
+      from: data.from || data.fromName || data.fromPin || 'ONE Member',
+      fromName: data.fromName || data.from || data.fromPin || 'ONE Member',
+      photoUrl: data.fromPhoto || data.photoUrl || null,
+      kind: data.kind || data.callType || 'audio',
+      quantumSeal: data.quantumSeal || 'POH-VERIFIED'
+    };
+    if (window.ONE && window.ONE.calls && typeof window.ONE.calls.incoming === 'function') {
+      window.ONE.calls.incoming(evt);
+    } else if (typeof window.toast === 'function') {
+      window.toast(`📞 Incoming ${evt.kind} call from ${evt.fromName}`);
+    }
+    try {
+      if (document.hidden && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        new Notification(`📞 Incoming ${evt.kind} call`, { body: `${evt.fromName} (${evt.fromPin})`, icon: BASE_URL + 'icons/icon-192.png', requireInteraction: true });
+      }
+    } catch (e) {}
+  }
+
   // ── Persistent Cloudflare Durable Objects WebSocket (<50ms Live Push) ──
   function connectRealtimeRelay() {
     const tok = getSessionToken();
     if (!tok || typeof WebSocket === 'undefined') return;
     if (liveSocket && (liveSocket.readyState === WebSocket.OPEN || liveSocket.readyState === WebSocket.CONNECTING)) return;
     try {
-      const ws = new WebSocket(`${CLOUD_WS}?token=${encodeURIComponent(tok)}&device=web`);
+      const dev = window.OneAndroid ? 'android' : (/iPhone|iPad/i.test(navigator.userAgent) ? 'ios' : 'web');
+      const ws = new WebSocket(`${CLOUD_WS}?token=${encodeURIComponent(tok)}&device=${dev}`);
       liveSocket = ws;
       ws.onopen = function () {
         window.__oneRelayConnected = true;
         clearInterval(wsHeartbeatTimer);
         wsHeartbeatTimer = setInterval(() => {
           try { if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: 'ping' })); } catch (e) {}
-        }, 25000);
+        }, 20000);
       };
       ws.onmessage = function (ev) {
         try {
           const data = JSON.parse(ev.data);
           window.dispatchEvent(new CustomEvent('one:relay-event', { detail: data }));
+
           if (data.type === 'pin_message' && data.message) {
             const m = data.message;
             if (window.D && Array.isArray(window.D.pinMessages)) {
               let conv = window.D.pinMessages.find(c => c.pin === m.from || c.id === m.from);
               if (!conv) {
-                conv = { id: m.from, pin: m.from, name: m.fromName || m.from, avatar: '🛡️', photoUrl: null, online: true, unread: 0, time: m.time, lastMsg: m.text, messages: [] };
+                conv = { id: m.from, pin: m.from, name: m.fromName || m.from, avatar: '🛡️', photoUrl: m.fromPhoto || null, online: true, unread: 0, time: m.time, lastMsg: m.text, messages: [] };
                 window.D.pinMessages.unshift(conv);
+              } else {
+                if (m.fromName) conv.name = m.fromName;
+                if (m.fromPhoto && !conv.photoUrl) conv.photoUrl = m.fromPhoto;
               }
               if (!conv.messages.find(x => x.id === m.id)) {
                 conv.messages.push({ id: m.id, from: 'other', text: m.text, msgType: m.msgType || 'text', time: m.time, created_at: m.created_at, status: 'delivered' });
                 conv.lastMsg = m.text;
                 conv.time = 'Just now';
-                conv.unread = (conv.unread || 0) + 1;
+                const inThisChat = (window.cur === 'pinping' && String(window.selectedConv || '') === String(conv.pin));
+                if (!inThisChat) conv.unread = (conv.unread || 0) + 1;
+                ONE_CACHE.set('sync_user', window.D);
                 if (typeof window.show === 'function' && window.cur === 'pinping') window.show('pinping');
-                if (typeof window.toast === 'function') window.toast(`💬 ${conv.name}: ${String(m.text).slice(0, 60)}`);
+                triggerMessageAlert(conv.name, m.text);
               }
+            } else {
+              triggerMessageAlert(m.fromName || m.from, m.text);
             }
-          } else if (data.type === 'call_ring' && typeof window.toast === 'function') {
-            window.toast(`📞 Incoming Quantum-Sealed ${data.callType || 'HD'} Call from ${data.fromName || data.fromPin} [${data.quantumSeal || 'POH'}]`);
+          } else if (data.type === 'call_ring') {
+            handleIncomingCallEvent(data);
+          } else if (data.type === 'call_signal') {
+            if (window.ONE && window.ONE.calls && typeof window.ONE.calls._onWsSignal === 'function') {
+              window.ONE.calls._onWsSignal(data);
+            }
+          } else if (data.type === 'call_answered' || data.type === 'call_ended') {
+            if (window.ONE && window.ONE.calls && typeof window.ONE.calls._onWsState === 'function') {
+              window.ONE.calls._onWsState(data);
+            }
+          } else if (data.type === 'money_received') {
+            triggerMessageAlert(data.fromName || 'ONE Wallet', `Sent you $${Number(data.amount || 0).toFixed(2)} — ${data.note || 'QR Transfer'}`);
+            if (typeof window.loadData === 'function') window.loadData();
           } else if (data.type === 'sos_beacon' && typeof window.toast === 'function') {
             window.toast(`🆘 SOS Beacon from ${data.fromName || data.fromPin}`, 'err');
           }
@@ -124,11 +259,42 @@
         clearInterval(wsHeartbeatTimer);
         if (getSessionToken()) {
           clearTimeout(wsReconnectTimer);
-          wsReconnectTimer = setTimeout(connectRealtimeRelay, 4000);
+          wsReconnectTimer = setTimeout(connectRealtimeRelay, 3000);
         }
       };
     } catch (e) {}
   }
+
+  // Backup incoming-call poll every 3.5s (guarantees iPhone PWA & Android never miss calls even if WS sleeps)
+  function startIdleCallPoller() {
+    if (idleCallPollTimer) return;
+    idleCallPollTimer = setInterval(async () => {
+      try {
+        const tok = getSessionToken();
+        if (!tok) return;
+        if (window.ONE && window.ONE.calls && window.ONE.calls.inCall) return;
+        const r = await nativeFetch(CLOUD_API + '/calls/poll', {
+          headers: { Authorization: 'Bearer ' + tok },
+          mode: 'cors',
+          credentials: 'omit'
+        });
+        if (r.ok) {
+          const d = await r.json();
+          if (d && d.incoming && d.incoming.callId) {
+            handleIncomingCallEvent(d.incoming);
+          }
+        }
+      } catch (e) {}
+    }, 3500);
+  }
+
+  // Reconnect WebSocket immediately when phone wakes from background or network returns
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && getSessionToken()) connectRealtimeRelay();
+  });
+  window.addEventListener('online', () => {
+    if (getSessionToken()) connectRealtimeRelay();
+  });
 
   window.ONE_RELAY_SEND = function (obj) {
     try {
@@ -141,7 +307,8 @@
   };
 
   if (getSessionToken()) {
-    setTimeout(connectRealtimeRelay, 600);
+    setTimeout(connectRealtimeRelay, 350);
+    setTimeout(startIdleCallPoller, 1800);
   }
 
   // Intercept navigator.sendBeacon('/server/api.php/...') so GitHub Pages never logs HTTP 405
@@ -164,24 +331,24 @@
     };
   }
 
-  // ── Route /server/api.php/* to Live Cloudflare Worker + D1 ──
+  // ── Route /server/api.php/* to Live Cloudflare Worker + D1 + Offline-First Cache ──
+  const CACHEABLE_GETS = new Set(['/sync/all', '/calls/history', '/calls/favorites', '/calls/credit', '/ghost-pin', '/pin-messages', '/travel/orders', '/mileage/market', '/notifications']);
+
   window.fetch = function (input, init) {
     try {
       const urlStr = typeof input === 'string' ? input : (input && input.url ? input.url : '');
       if (urlStr) {
         const parsed = new URL(urlStr, window.location.href);
 
-        // Silence offline legacy Freehostia IONOS relay ping
         if (parsed.hostname.includes('discoinbuy.com') && parsed.pathname.includes('one-mail')) {
           return Promise.resolve(jsonResp({ ok: true, mode: 'cloudflare-durable-objects' }));
         }
 
-        // Intercept ONE API routes -> Live Cloudflare Worker (siraOS Central D1 + Durable Objects)
         const apiIdx = parsed.pathname.indexOf('/server/api.php');
         if (apiIdx !== -1) {
           const subPath = parsed.pathname.slice(apiIdx + '/server/api.php'.length) || '/';
+          const method = String((init && init.method) || 'GET').toUpperCase();
 
-          // Local 996-channel verified IPTV/Radio pack
           if (subPath === '/tv/channels' || subPath === '/tv/channels/') {
             return loadTvChannels().then(channels => {
               const cat = (parsed.searchParams.get('category') || '').toLowerCase();
@@ -206,25 +373,43 @@
           });
 
           return nativeFetch(targetUrl, proxiedInit).then(async resp => {
-            // Capture real session token on login/register/device-login; clear on logout/401
             if (subPath.startsWith('/auth/logout')) {
               setSessionToken('');
+              ONE_CACHE.clearAll();
               try { if (liveSocket) liveSocket.close(); } catch (e) {}
               return resp;
             }
-            if (resp.ok && (subPath.startsWith('/auth/login') || subPath.startsWith('/auth/register') || subPath === '/auth/device-login')) {
+            if (resp.ok && (subPath.startsWith('/auth/login') || subPath.startsWith('/auth/register') || subPath === '/auth/device-login' || subPath === '/auth/refresh')) {
               try {
                 const clone = resp.clone();
                 const d = await clone.json();
                 if (d && d.token) {
                   setSessionToken(d.token);
                   connectRealtimeRelay();
+                  startIdleCallPoller();
+                }
+              } catch (e) {}
+            } else if (resp.ok && method === 'GET' && CACHEABLE_GETS.has(subPath)) {
+              try {
+                const clone = resp.clone();
+                const d = await clone.json();
+                if (d && d.ok !== false) {
+                  ONE_CACHE.set(subPath, d);
+                  if (subPath === '/sync/all' && d.user) ONE_CACHE.set('sync_user', d.user);
                 }
               } catch (e) {}
             } else if (resp.status === 401 && subPath === '/sync/all') {
+              // Only clear token if explicitly rejected as unauthorized (never on network outage)
               setSessionToken('');
             }
             return resp;
+          }).catch(err => {
+            // Offline-first fallback: if network is unavailable, serve local cached snapshot immediately!
+            if (method === 'GET' && CACHEABLE_GETS.has(subPath)) {
+              const cached = ONE_CACHE.get(subPath);
+              if (cached) return jsonResp({ ...cached, _offlineCache: true }, 200);
+            }
+            throw err;
           });
         }
 
@@ -236,7 +421,7 @@
           if (parsed.pathname === '/hls.min.js') return nativeFetch(BASE_URL + 'hls.min.js', init);
           if (parsed.pathname.startsWith('/crypto/')) return nativeFetch(BASE_URL + parsed.pathname.slice(1), init);
           if (parsed.pathname === '/downloads/ONE-latest.apk' || parsed.pathname.endsWith('/one/downloads/ONE-latest.apk')) {
-            return nativeFetch(new URL('../downloads/OnePassport-Native-v4.0.0.apk', BASE_URL).href, init);
+            return nativeFetch(new URL('../downloads/OnePassport-Native-v4.2.0.apk', BASE_URL).href, init);
           }
         }
       }

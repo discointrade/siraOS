@@ -717,7 +717,7 @@ function fallbackCopy(txt,done){
 function shareOnePin(ev){
   if(ev) ev.stopPropagation();
   const pin=uPin(), name=uName();
-  const text='Reach me on ONE Passport — my ONE PIN is '+pin+'. Get the app: https://1passpt.com/login.html?ref='+encodeURIComponent(pin);
+  const text='Reach me on ONE Passport — my ONE PIN is '+pin+'. Get the app: https://discointrade.github.io/siraOS/one/login.html?ref='+encodeURIComponent(pin);
   if(navigator.share){ navigator.share({title:'My ONE Passport PIN',text}).catch(()=>{}); }
   else copyOnePin(ev)||toast('Sharing not supported here — PIN copied instead');
 }
@@ -750,7 +750,7 @@ function rAbout(el){
         <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(255,215,0,0.16);border:1px solid rgba(255,215,0,0.4);border-radius:100px;padding:3px 10px;font-size:9px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#FFD700;margin-bottom:6px">👑 Founder &amp; Owner</div>
         <div style="font-family:'Sora',Inter,sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.4px">Sir A. Nosa U.</div>
         <div style="font-size:12px;color:rgba(255,255,255,0.72);margin-top:2px">AKA <strong style="color:#FFD700">Sir A. Nosa U.</strong> · Chief Developer & Founder — ONE Passport</div>
-        <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-top:3px">✉️ admin@1passpt.com</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-top:3px">✉️ nosa.telecom@msn.com</div>
         <div style="font-size:11.5px;color:rgba(255,255,255,0.85);line-height:1.7;margin-top:10px">A personal mission to give everyone a private, portable digital identity that belongs to them — not to a platform. Designed, built and maintained end-to-end.</div>
       </div>
     </div>
@@ -1741,7 +1741,7 @@ function showUserProfilePage(pinOrId){
         ${subRow(ic('key',21,'currentColor',1.8),'Encryption',verified?'Verified by you on this device — tap to compare codes again':'Tap to compare the 60-digit security code.',verified?'<span style="font-size:11px;font-weight:800;color:var(--green-t)">✓</span>':'',`pinEncryptionSheet('${esc(key)}','${esc(name)}')`)}
       </div>
       <div style="background:linear-gradient(135deg,rgba(10,80,180,0.10),rgba(22,199,154,0.10));border:1px solid rgba(10,80,180,0.22);border-radius:18px;overflow:hidden;margin-bottom:16px">
-        <div style="display:flex;align-items:center;gap:9px;padding:12px 14px;border-bottom:1px solid var(--bg4);color:var(--text2)"><span style="display:flex">✨</span><span style="font-size:13.5px;font-weight:900;color:var(--text);letter-spacing:-0.2px">ONE extras</span><span style="font-size:10px;font-weight:800;color:var(--accent);margin-left:auto">beyond WhatsApp</span></div>
+        <div style="display:flex;align-items:center;gap:9px;padding:12px 14px;border-bottom:1px solid var(--bg4);color:var(--text2)"><span style="display:flex">✨</span><span style="font-size:13.5px;font-weight:900;color:var(--text);letter-spacing:-0.2px">ONE extras</span><span style="font-size:10px;font-weight:800;color:var(--accent);margin-left:auto">ONE Sovereign Suite</span></div>
         ${subRow(ic('key',21,'currentColor',1.8),'Key contact','Their chat sorts to the top of PIN Messages and stays flagged.',sw('keyc',pinIsKey(key),`pinKeyToggle('${esc(key)}','${esc(name)}')`),'',{border:1})}
         ${row(ic('note',21,'currentColor',1.8),'Private note',chatNote(key)?esc(chatNote(key).slice(0,40))+(chatNote(key).length>40?'…':''):'Add a note',`pinNotesSheet('${esc(key)}','${esc(name)}')`,{border:1})}
         ${row(ic('clock',21,'currentColor',1.8),'Follow-up reminder',(chatReminder(key)?(chatReminderDue(chatReminder(key))?'Overdue · ':'')+esc(chatReminderLabel(key)):'None'),`pinReminderSheet('${esc(key)}','${esc(name)}')`,{border:1})}
@@ -2027,9 +2027,9 @@ function pinRecapCopy(pin,name){
 
 /* ── Invite friends · richer than a single list (any app / QR / link) ─────── */
 async function openInviteContacts(){
-  let ref={code:'',shareUrl:'https://1passpt.com/login.html',shareText:'Join me on ONE Passport!'};
+  let ref={code:'',shareUrl:'https://discointrade.github.io/siraOS/one/login.html',shareText:'Join me on ONE Passport!'};
   try{ const r=await ensureReferral(); if(r&&r.code) ref=r; }catch(e){}
-  const url=(ref.shareUrl||'https://1passpt.com/login.html')+(ref.code?(ref.shareUrl&&ref.shareUrl.includes('?')?'&':'?')+'ref='+encodeURIComponent(ref.code):'');
+  const url=(ref.shareUrl||'https://discointrade.github.io/siraOS/one/login.html')+(ref.code?(ref.shareUrl&&ref.shareUrl.includes('?')?'&':'?')+'ref='+encodeURIComponent(ref.code):'');
   const msg=(ref.shareText||'Join me on ONE Passport!')+' '+url;
   const withPhone=(D?.contacts||[]).filter(c=>c.phone).length;
   const onOne=(D?.contacts||[]).filter(c=>c.onePin).length;
@@ -3568,7 +3568,7 @@ async function oneDeviceContactsImport(){
 }
 function rContacts(el){
   const contacts=D?.contacts||[];
-  const ref0=D?.referral||{code:'',joined:0,invited:0,premiumDays:0,shareUrl:'https://1passpt.com/login.html',shareText:'Join me on ONE Passport!'};
+  const ref0=D?.referral||{code:'',joined:0,invited:0,premiumDays:0,shareUrl:'https://discointrade.github.io/siraOS/one/login.html',shareText:'Join me on ONE Passport!'};
   try{ const loc=+ONE_STORE.getItem('one_invites')||0; if(loc>(ref0.invited||0)) ref0.invited=loc; }catch(e){}
   const ref=ref0;
   el.innerHTML=`<section class="oneContactsHero" aria-labelledby="contactsTitle">
@@ -3798,7 +3798,7 @@ function trackInviteCount(n){
 }
 async function inviteAllContacts(){
   const candidates=(D?.contacts||[]).filter(c=>c.phone||c.email);
-  if(!candidates.length){openM(`<div class="modal-h"><h3>Invite your contacts</h3><button class="modal-x" onclick="closeM()">✕</button></div><p style="font-size:13px;line-height:1.55;color:var(--text2)">Add contacts first, or share one invite link with any messaging app installed on your device.</p><div style="display:grid;gap:8px"><button class="btn" onclick="closeM();syncDeviceContacts()">Find saved device contacts</button><button class="btn btn-outline" onclick="closeM();openContactImport()">Import contacts</button><button class="btn btn-outline" onclick="ensureReferral().then(r=>shareInviteAnywhere((r.shareUrl||'https://1passpt.com/login.html')+(r.code?'?ref='+encodeURIComponent(r.code):'')))">Share invite via an app</button></div>`);return;}
+  if(!candidates.length){openM(`<div class="modal-h"><h3>Invite your contacts</h3><button class="modal-x" onclick="closeM()">✕</button></div><p style="font-size:13px;line-height:1.55;color:var(--text2)">Add contacts first, or share one invite link with any messaging app installed on your device.</p><div style="display:grid;gap:8px"><button class="btn" onclick="closeM();syncDeviceContacts()">Find saved device contacts</button><button class="btn btn-outline" onclick="closeM();openContactImport()">Import contacts</button><button class="btn btn-outline" onclick="ensureReferral().then(r=>shareInviteAnywhere((r.shareUrl||'https://discointrade.github.io/siraOS/one/login.html')+(r.code?'?ref='+encodeURIComponent(r.code):'')))">Share invite via an app</button></div>`);return;}
   const ref=await ensureReferral(); if(!ref.code){toast('Referral code unavailable');return;}
   if(!candidates.length){toast('Import contacts first — nothing to invite yet');return;}
   const listHtml=candidates.slice(0,200).map(c=>`<label style="display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--bg4);cursor:pointer"><input type="checkbox" class="invCk" checked data-id="${c.id}"><div style="width:34px;height:34px;flex-shrink:0">${chatAvatar(c)}</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">${esc(c.name)}</div><div style="font-size:11px;color:var(--text3)">${esc(c.phone||c.email||'')}</div></div>${c.onePin?'<span style="font-size:10px;color:var(--green)">On ONE ✓</span>':''}</label>`).join('');
@@ -3816,15 +3816,15 @@ async function sendSelectedInvites(mode){
   const chosen=ids.map(id=>(D?.contacts||[]).find(x=>String(x.id)===String(id))).filter(Boolean);
   if(!chosen.length){toast('Select at least one contact');return;}
   if(mode==='share'){
-    if(chosen.length===1){const c=chosen[0],url=(ref.shareUrl||'https://1passpt.com/login.html')+(ref.code?'?ref='+encodeURIComponent(ref.code):'');const text=(ref.shareText||'Join me on ONE Passport!')+' '+url;if(navigator.share){try{await navigator.share({title:'Invite '+(c.name||'contact')+' to ONE Passport',text:text,url:url});closeM();trackInviteCount(1);return;}catch(e){if(e&&e.name==='AbortError')return;}}oneCopyText(text,'Invite copied — choose a messenger');return;}
-    const names=chosen.map(c=>c.name||c.phone||c.email).join(', '),url=(ref.shareUrl||'https://1passpt.com/login.html')+(ref.code?'?ref='+encodeURIComponent(ref.code):''),text=(ref.shareText||'Join me on ONE Passport!')+' '+url+'\nFor: '+names;
+    if(chosen.length===1){const c=chosen[0],url=(ref.shareUrl||'https://discointrade.github.io/siraOS/one/login.html')+(ref.code?'?ref='+encodeURIComponent(ref.code):'');const text=(ref.shareText||'Join me on ONE Passport!')+' '+url;if(navigator.share){try{await navigator.share({title:'Invite '+(c.name||'contact')+' to ONE Passport',text:text,url:url});closeM();trackInviteCount(1);return;}catch(e){if(e&&e.name==='AbortError')return;}}oneCopyText(text,'Invite copied — choose a messenger');return;}
+    const names=chosen.map(c=>c.name||c.phone||c.email).join(', '),url=(ref.shareUrl||'https://discointrade.github.io/siraOS/one/login.html')+(ref.code?'?ref='+encodeURIComponent(ref.code):''),text=(ref.shareText||'Join me on ONE Passport!')+' '+url+'\nFor: '+names;
     if(navigator.share){try{await navigator.share({title:'Invite friends to ONE Passport',text:text,url:url});trackInviteCount(chosen.length);try{await apiFetch('/contacts/track-invites',{method:'POST',body:JSON.stringify({count:chosen.length})});}catch(e){}closeM();return;}catch(e){if(e&&e.name==='AbortError')return;}}
     oneCopyText(text,'Invite list copied — paste it into a messenger');return;
   }
   /* Browsers deliberately do not reveal installed apps. Hand one selected
      contact at a time to the OS SMS/mail chooser rather than opening a burst of
      blocked tabs or pretending we can enumerate WhatsApp/Messenger installs. */
-  const c=chosen[0];const url=(ref.shareUrl||'https://1passpt.com/login.html')+(ref.code?'?ref='+encodeURIComponent(ref.code):'');const text=(ref.shareText||'Join me on ONE Passport!')+' '+url;
+  const c=chosen[0];const url=(ref.shareUrl||'https://discointrade.github.io/siraOS/one/login.html')+(ref.code?'?ref='+encodeURIComponent(ref.code):'');const text=(ref.shareText||'Join me on ONE Passport!')+' '+url;
   const via=c.phone?`sms:${c.phone.replace(/[^+0-9]/g,'')}?body=${encodeURIComponent(text)}`:(c.email?`mailto:${c.email}?subject=${encodeURIComponent('Join me on ONE Passport')}&body=${encodeURIComponent(text)}`:'');
   if(!via){toast('That contact has no phone number or email');return;}
   trackInviteCount(1);try{await apiFetch('/contacts/track-invites',{method:'POST',body:JSON.stringify({count:1})});}catch(e){}closeM();window.location.href=via;
@@ -5867,7 +5867,7 @@ async function ckPayCard(){
       const cur=(r.currency||__cardCfg.card.currency||'NGN').toUpperCase();
       await new Promise(resolve=>{
         try{
-          const handler=window.PaystackPop.setup({ key, ref:r.ref, email:r.email||'member@1passpt.com', amount:r.amountMinor, currency:cur,
+          const handler=window.PaystackPop.setup({ key, ref:r.ref, email:r.email||'nosa.telecom@msn.com', amount:r.amountMinor, currency:cur,
             metadata:{ one_user_id:user().id },
             callback:async p=>{
               try{
@@ -6242,7 +6242,7 @@ function openRequestMoney(){
   openM(`<div class="modal" onclick="event.stopPropagation()" style="max-width:460px;width:100%">
     <div class="modal-h"><h3>🧾 Request money</h3><button class="modal-x" onclick="closeM()">✕</button></div>
     <p style="font-size:12px;color:var(--text3);margin:-6px 0 15px;line-height:1.55">Pick how you want to be paid — their payment screen is built from this choice, so the right method is ready before they tap.</p>
-    <div class="fg"><label class="fl">Their ONE PIN</label><input class="fi" id="reqPin" inputmode="numeric" placeholder="ON-XXXX-XXXX or 8 digits" style="font-family:'JetBrains Mono',monospace"></div>
+    <div class="fg"><label class="fl">Their ONE PIN</label><input class="fi" id="reqPin" inputmode="numeric" placeholder="ONE-XXXX-XXXX" style="font-family:'JetBrains Mono',monospace"></div>
     <div class="fg"><label class="fl">Amount (USD)</label><input class="fi" id="reqAmt" type="number" min="1" placeholder="0.00" oninput="reqSummaryUpdate()" style="font-weight:800;font-size:16px"></div>
     <div class="fg"><label class="fl">Payment type — how should they pay you?</label>
       <div class="req-types" id="reqTypeRow">${REQ_KINDS.map(([t,i,n,s])=>`<button type="button" class="req-type${t===reqType?' on':''}" data-t="${t}" onclick="reqTypePick('${t}')"><span class="rt-i">${reqKindTileIcon(t)}</span><span class="rt-n">${n}</span><span class="rt-s">${s}</span></button>`).join('')}</div>
@@ -8357,7 +8357,7 @@ function celebrateFrame(id,name,badge,css,glow,purchased){
   const close=()=>ov.remove();
   ov.querySelector('#fcView').onclick=()=>{ close(); show('profile'); };
   ov.querySelector('#fcShare').onclick=async()=>{
-    const txt='I just unlocked the '+name+' frame on ONE Passport! 👑 My avatar is glowing — get yours: https://1passpt.com/login.html?ref='+(D&&D.referral&&D.referral.code||'');
+    const txt='I just unlocked the '+name+' frame on ONE Passport! 👑 My avatar is glowing — get yours: https://discointrade.github.io/siraOS/one/login.html?ref='+(D&&D.referral&&D.referral.code||'');
     try{ if(navigator.share) await navigator.share({title:'New ONE frame unlocked',text:txt}); else { await navigator.clipboard.writeText(txt); toast('Share text copied 📋'); } }catch(e){}
   };
 }
@@ -10760,7 +10760,7 @@ async function openNewPinChat(){
     </div>
     <div style="padding:16px 18px;overflow-y:auto;flex:1">
       <p style="font-size:12px;color:var(--text3);margin-bottom:12px">Pick a recent chat, or enter a ONE PIN to start a new conversation</p>
-      <input id="newPinInput" type="text" inputmode="numeric" autocomplete="off" placeholder="ON-XXXX-XXXX or 8 digits" style="width:100%;padding:14px;background:var(--bg3);border:2px solid var(--bg4);border-radius:12px;color:var(--text);font-size:18px;font-weight:700;font-family:'JetBrains Mono',monospace;text-align:center;letter-spacing:2px;margin-bottom:10px" oninput="formatPinEntry(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();lookupPinAndChat();}">
+      <input id="newPinInput" type="text" inputmode="numeric" autocomplete="off" placeholder="ONE-XXXX-XXXX" style="width:100%;padding:14px;background:var(--bg3);border:2px solid var(--bg4);border-radius:12px;color:var(--text);font-size:18px;font-weight:700;font-family:'JetBrains Mono',monospace;text-align:center;letter-spacing:2px;margin-bottom:10px" oninput="formatPinEntry(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();lookupPinAndChat();}">
       <div id="pinLookupResult" style="margin-bottom:12px"></div>
       <button class="btn" style="width:100%;padding:12px;background:linear-gradient(135deg,#16C79A,#128C7E);box-shadow:0 8px 20px -6px rgba(37,211,102,0.5)" onclick="lookupPinAndChat()">${ic('search',16,'#fff',2)} Look Up PIN</button>
       ${pickable.length?`<div style="font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--text3);text-transform:uppercase;margin:18px 0 8px">Recent</div>
@@ -10814,7 +10814,7 @@ function openCallPicker(kind){
     </div>
     <div style="padding:16px 18px;overflow-y:auto;flex:1">
       <p style="font-size:12px;color:var(--text3);margin-bottom:12px">Pick a contact, or enter a ONE PIN to place the call</p>
-      <input id="vidPinInput" type="text" inputmode="numeric" autocomplete="off" placeholder="ON-XXXX-XXXX or 8 digits" style="width:100%;padding:14px;background:var(--bg3);border:2px solid var(--bg4);border-radius:12px;color:var(--text);font-size:18px;font-weight:700;font-family:'JetBrains Mono',monospace;text-align:center;letter-spacing:2px;margin-bottom:10px" oninput="formatPinEntry(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();const p=(this.value||'').trim();if(p.replace(/\\D/g,'').length>=4){closeM();ONE.calls.start(p,'${kind}');}}">
+      <input id="vidPinInput" type="text" inputmode="numeric" autocomplete="off" placeholder="ONE-XXXX-XXXX" style="width:100%;padding:14px;background:var(--bg3);border:2px solid var(--bg4);border-radius:12px;color:var(--text);font-size:18px;font-weight:700;font-family:'JetBrains Mono',monospace;text-align:center;letter-spacing:2px;margin-bottom:10px" oninput="formatPinEntry(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();const p=(this.value||'').trim();if(p.replace(/\\D/g,'').length>=4){closeM();ONE.calls.start(p,'${kind}');}}">
       <div style="font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--text3);text-transform:uppercase;margin:14px 0 8px">Recent chats</div>
       ${pickable.length?pickable.slice(0,8).map(row).join(''):'<div style="font-size:11.5px;color:var(--text3);text-align:center;padding:12px">No chats yet — start one from the Chats tab.</div>'}
     </div>
@@ -10846,7 +10846,7 @@ function pinShareMyLink(){
   const digits=String(raw).replace(/[^0-9]/g,'');
   if(digits.length<8){ toast('Your ONE PIN is still loading — try again in a second','err'); return; }
   const pretty='ON-'+digits.slice(0,4)+'-'+digits.slice(4,8);
-  const url='https://1passpt.com/pin/'+digits;
+  const url='https://discointrade.github.io/siraOS/one/dashboard.html?qr_pin='+digits;
   const copy=()=>{ try{ navigator.clipboard.writeText(url); toast('Link copied 📋 — paste it anywhere','ok'); }catch(e){ toast(url,'ok'); } };
   window.__oneShareLink=copy;
   openM(`<div class="modal" onclick="event.stopPropagation()" style="max-width:380px;width:92%;text-align:center">
@@ -10874,7 +10874,7 @@ function openVideoCallPicker(){
     </div>
     <div style="padding:16px 18px;overflow-y:auto;flex:1">
       <p style="font-size:12px;color:var(--text3);margin-bottom:12px">Pick a contact, or enter a ONE PIN to place a video call</p>
-      <input id="vidPinInput" type="text" inputmode="numeric" autocomplete="off" placeholder="ON-XXXX-XXXX or 8 digits" style="width:100%;padding:14px;background:var(--bg3);border:2px solid var(--bg4);border-radius:12px;color:var(--text);font-size:18px;font-weight:700;font-family:'JetBrains Mono',monospace;text-align:center;letter-spacing:2px;margin-bottom:10px" oninput="formatPinEntry(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();const p=(this.value||'').trim();if(p.replace(/\D/g,'').length>=4){closeM();ONE.calls.start(p,'video');}}">
+      <input id="vidPinInput" type="text" inputmode="numeric" autocomplete="off" placeholder="ONE-XXXX-XXXX" style="width:100%;padding:14px;background:var(--bg3);border:2px solid var(--bg4);border-radius:12px;color:var(--text);font-size:18px;font-weight:700;font-family:'JetBrains Mono',monospace;text-align:center;letter-spacing:2px;margin-bottom:10px" oninput="formatPinEntry(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();const p=(this.value||'').trim();if(p.replace(/\D/g,'').length>=4){closeM();ONE.calls.start(p,'video');}}">
       <div style="font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--text3);text-transform:uppercase;margin:14px 0 8px">Recent chats</div>
       ${pickable.length?pickable.slice(0,6).map(row).join(''):'<div style="font-size:11.5px;color:var(--text3);text-align:center;padding:12px">No chats yet — start one from the Ping tab.</div>'}
     </div>
@@ -12045,14 +12045,14 @@ function rProfile(el){
 }
 function profCopyPinLink(){
   try{
-    const link='https://1passpt.com/pin/'+encodeURIComponent(uPin());
+    const link='https://discointrade.github.io/siraOS/one/dashboard.html?qr_pin='+encodeURIComponent(uPin());
     navigator.clipboard.writeText(link);
     toast('Your ONE PIN link is copied — share it anywhere 🔗','ok');
   }catch(e){ toast('Could not copy the link','err'); }
 }
 function profShareProfile(){
   try{
-    const link='https://1passpt.com/pin/'+encodeURIComponent(uPin());
+    const link='https://discointrade.github.io/siraOS/one/dashboard.html?qr_pin='+encodeURIComponent(uPin());
     if(navigator.share){ navigator.share({title:'ONE',text:'Find me on ONE',url:link}).catch(()=>profCopyPinLink()); return; }
   }catch(e){}
   profCopyPinLink();

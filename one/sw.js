@@ -11,32 +11,24 @@
 //     old shell, the old scripts and the old icon set all go at once.
 // The literal below is only the fallback for a bare /sw.js registration.
 const BUILD = (function () {
-  try { return new URL(self.location.href).searchParams.get('v') || 'v415_20261217'; }
-  catch (e) { return 'v415_20261217'; }
+  try { return new URL(self.location.href).searchParams.get('v') || 'v420_20261217'; }
+  catch (e) { return 'v420_20261217'; }
 })();
 const CACHE_NAME = 'one-' + BUILD;
 const STATIC_CACHE = 'one-static-' + BUILD;
 const DYNAMIC_CACHE = 'one-dynamic-' + BUILD;
 
 const STATIC_ASSETS = [
-  '/',
+  './',
   './index.html',
   './login.html',
   './dashboard.html',
-  '/one-store.js',      // account-state store: every module reads through it
-  '/one-app-core.js',   // the dashboard shell's extracted core — without it, nothing boots
-  /* no '/one-dash.css' here: it 404s in production (the deployed dashboard.html
-     is the built monolith, which INLINES that stylesheet) and the shell that
-     links it is a development artefact. Precaching it only spent an 8 s request
-     warm nothing — it is a build input, not a served file. */
-  '/one-elite.js',      // the visual layer — without it every screen loses its pass
-  '/one-upgrade.js',    // section module — the lazy ones (one-life.js, calls-engine.js)
-                        // cache themselves on first use via the dynamic cache below
-  '/downloads.html',
-  '/blog.html',
-  '/manifest.json',
-  '/sw.js',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap'
+  './one-sovereign-runtime.js?v=420',
+  './one-v3-polish.css?v=420',
+  './qr.min.js?v=e259e455fb',
+  './downloads.html',
+  './manifest.json',
+  './sw.js'
 ];
 
 // Install — cache static assets RESILIENTLY: one missing/404 asset must never
