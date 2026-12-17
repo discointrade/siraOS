@@ -24,7 +24,7 @@ const STATIC_ASSETS = [
   './login.html',
   './dashboard.html',
   './one-sovereign-runtime.js?v=441',
-  './one-v3-polish.css?v=441',
+  './one-v3-polish.css?v=442',
   './qr.min.js?v=e259e455fb',
   './downloads.html',
   './blog.html',
