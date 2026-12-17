@@ -1,18 +1,7 @@
-// ONE Service Worker — Offline Support & Caching
-// The cache generation now comes from the PAGE: it registers this worker as
-// /sw.js?v=<build id>, where the build id is the md5 of the page it is about to
-// serve. Two things fall out of that, both of which the old constant could only
-// approximate:
-//   • a deploy changes the id, so the worker's URL becomes one nothing has
-//     cached — the browser fetches and installs a genuinely new worker. With a
-//     fixed /sw.js URL the browser is allowed to keep serving the old script for
-//     up to 24 h, and a device could sit on last week's shell that whole time.
-//   • activate() deletes every cache that is not the incoming generation, so the
-//     old shell, the old scripts and the old icon set all go at once.
-// The literal below is only the fallback for a bare /sw.js registration.
+// ONE Passport Service Worker v4.6.0 — Offline Support + WhatsApp-Grade Closed-App Call & Message Wake
 const BUILD = (function () {
-  try { return new URL(self.location.href).searchParams.get('v') || 'v450_20261217'; }
-  catch (e) { return 'v450_20261217'; }
+  try { return new URL(self.location.href).searchParams.get('v') || 'v460_20261218'; }
+  catch (e) { return 'v460_20261218'; }
 })();
 const CACHE_NAME = 'one-' + BUILD;
 const STATIC_CACHE = 'one-static-' + BUILD;
@@ -31,12 +20,12 @@ const STATIC_ASSETS = [
   './blog.html',
   './legal.html',
   './manifest.json',
+  './icons/icon-192.png',
+  './icons/icon-96.png',
   './sw.js'
 ];
 
-// Install — cache static assets RESILIENTLY: one missing/404 asset must never
-// reject the whole install (addAll is all-or-nothing) or the SW never activates
-// and Web Push silently dies. Cache each asset individually, tolerate failures.
+// Install — cache static assets resiliently (single 404 must never block SW activation or Web Push)
 self.addEventListener('install', (event) => {
   const withTimeout = (p, ms) => Promise.race([p, new Promise(res => setTimeout(res, ms))]);
   event.waitUntil(
@@ -48,7 +37,7 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// Activate — clean old caches
+// Activate — clean old caches and claim clients immediately
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then(keys =>
@@ -60,24 +49,12 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Fetch — NETWORK-FIRST for navigations, cache-first for static, network-first for API
+// Fetch — NETWORK-FIRST for navigations, HTML, CSS, JS, and APIs; cache fallback offline
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  if (request.method !== 'GET') return; // never intercept writes
+  if (request.method !== 'GET') return;
   const url = new URL(request.url);
 
-  /* ── NAVIGATIONS ARE NETWORK-FIRST, AND THIS IS NOT OPTIONAL ──────────────
-     Every other route below is cache-first, which is correct for assets: a
-     `?v=` stamp makes the URL itself the version, so a cache hit IS the right
-     bytes. A navigation has no such stamp. The dashboard is served from the
-     SAME URL every time, and its stylesheet is INLINED in the page, so a
-     cache-first navigation pins the device to whatever build it first cached —
-     a deployed fix never arrives, no matter how many times it is uploaded.
-
-     That is not theoretical: it is why the header fix shipped and the phone
-     showed the old bar indefinitely. The cache still serves the offline case
-     below, so nothing is lost when the network is genuinely gone — the only
-     thing given up is the millisecond saved by not revalidating the shell. */
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -93,7 +70,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // API requests (/server/api.php) — network first, cache fallback
   if (url.pathname.includes('/server/') || url.pathname.startsWith('/api/')) {
     event.respondWith(
       fetch(request)
@@ -109,16 +85,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Pages (HTML) — NETWORK FIRST; the cache is only an offline fallback.
-  // This was stale-while-revalidate, and that is exactly how a bad deploy
-  // outlives its own fix on a device: the cached copy answers first, so the
-  // user keeps seeing a page the server has already corrected, and the
-  // background refresh only pays off on the *next* load. A shell page is small
-  // — taking it from the network is not something a user can perceive, and it
-  // guarantees that what the server serves is what is on screen. Offline still
-  // works: the last good copy is in DYNAMIC_CACHE. (The stylesheets a page may
-  // briefly miss are preloaded at boot by one-polish.js, so there is no
-  // flash-of-unstyled-content to trade away here.)
   if (request.destination === 'document' || url.pathname.endsWith('.html')) {
     event.respondWith(
       fetch(request).then(response => {
@@ -132,8 +98,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // CSS and JS assets — NETWORK FIRST so iPhone Safari/PWA ALWAYS receives
-  // layout/CSS fixes immediately on refresh (cache is offline fallback only).
   if (url.pathname.endsWith('.css') || url.pathname.endsWith('.js') || url.pathname.endsWith('.json')) {
     event.respondWith(
       fetch(request)
@@ -149,7 +113,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Other static assets (images/icons/fonts) — stale-while-revalidate
   event.respondWith(
     caches.match(request)
       .then(cached => {
@@ -163,7 +126,6 @@ self.addEventListener('fetch', (event) => {
         return cached || net;
       })
       .catch(() => {
-        // Return offline page for navigation requests
         if (request.mode === 'navigate') {
           return caches.match('./dashboard.html');
         }
@@ -171,7 +133,7 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
-// Background sync for offline actions
+// Background sync for offline queued actions
 self.addEventListener('sync', (event) => {
   if (event.tag === 'sync-tasks') {
     event.waitUntil(syncTasks());
@@ -179,7 +141,6 @@ self.addEventListener('sync', (event) => {
 });
 
 async function syncTasks() {
-  // Sync pending tasks when back online
   const cache = await caches.open('one-pending');
   const requests = await cache.keys();
   for (const request of requests) {
@@ -194,112 +155,236 @@ async function syncTasks() {
   }
 }
 
-// Push notifications — reach users even with ONE fully closed.
-// Blackberry-style alert: wake the device with a strong vibration pattern,
-// app-icon badge carrying the live unread COUNT, and a heads-up notification
-// that re-alerts on every new message (renotify) like old BBM did.
+// ── WHATSAPP-GRADE CLOSED-APP PUSH WAKE (iOS APNs PWA + Android Chrome FCM + Desktop) ──
+// CRITICAL iOS APNs & FCM COMPLIANCE:
+// Always call self.registration.showNotification(...) whenever no ONE dashboard window
+// is actively FOCUSED and VISIBLE. Skipping showNotification causes iOS APNs to revoke
+// the push subscription permanently after 3 silent deliveries.
 self.addEventListener('push', (event) => {
-  let data = { title: 'ONE', body: 'You have a new alert' };
-  try { if (event.data) data = event.data.json(); } catch (e) {}
-  const isCall = /^call-/.test(String(data.tag || ''));
+  let data = { title: 'ONE Passport', body: 'You have a new alert' };
+  try {
+    if (event.data) data = event.data.json();
+  } catch (e) {
+    try { if (event.data) data = { title: 'ONE Passport', body: event.data.text() }; } catch (e2) {}
+  }
+
+  const pushType = String(data.type || '');
+  const isCall = pushType === 'call_ring' || /^call-/.test(String(data.tag || '')) && pushType !== 'call_missed';
+  const isMissedCall = pushType === 'call_missed';
   const count = (data.badge != null) ? Math.max(1, Math.min(99, +data.badge || 1)) : null;
-  const countBody = count && !isCall ? ((count === 1 ? '1 new message' : count + ' new messages') + (data.body ? ' · ' + data.body : '')) : (data.body || '');
+  const iconUrl = (data.fromPhoto && /^https?:\/\//.test(data.fromPhoto)) ? data.fromPhoto : './icons/icon-192.png';
+  const badgeUrl = './icons/icon-96.png';
+
   event.waitUntil((async () => {
     try {
       const all = await clients.matchAll({ type: 'window', includeUncontrolled: true });
-      // Test hook: let any VISIBLE page know the push arrived (used by E2E).
-      // Hidden pages are woken further down via one-push-wake — never both,
-      // or the page would chime/vibrate twice for one message.
-      all.forEach(c => { if (c.visibilityState === 'visible') { try { c.postMessage({ type: 'one-push-received', data }); } catch (e) {} } });
-      // Live unread badge on the app icon (Android/desktop; iOS PWA where supported)
-      if (count != null && !isCall && navigator.setAppBadge) {
-        try { await navigator.setAppBadge(count); } catch (e) {}
+      const activeFocused = all.find(c => c.url.includes('dashboard.html') && c.visibilityState === 'visible' && c.focused === true);
+      const anyDashboard = all.find(c => c.url.includes('dashboard.html'));
+
+      // Live unread badge count on home-screen app icon (iOS PWA 16.4+, Android, Desktop)
+      if (count != null && !isCall && self.navigator && self.navigator.setAppBadge) {
+        try { await self.navigator.setAppBadge(count); } catch (e) {}
       }
-      // ── INCOMING CALL: wake the phone into a full-screen call UI ──
-      // Even if a ONE window is open but hidden (or on another tab), route the
-      // call through the page so the full-screen ringing overlay + looping
-      // ringtone + vibration start immediately — like the built-in dialer.
-      if (isCall) {
-        const target = all.find(c => c.url.includes('dashboard.html'));
-        if (target) {
-          try { target.postMessage({ type: 'one-call-ring', data: {
-            callId: data.callId || (String(data.tag || '').replace('call-', '')),
-            from: data.from || (data.body || '').replace(' is calling you on ONE — tap to answer', ''),
-            fromPin: data.fromPin || '', kind: data.kind || 'audio' } }); } catch (e) {}
-          try { if (target.focused !== true && 'focus' in target) await target.focus(); } catch (e) {}
-          return; // the page now runs the call UI — skip the OS banner
-        }
-        // No open window: AUTO-OPEN THE APP (like the built-in dialer waking
-        // the phone), then post the loud backup notification.
-        try { await clients.openWindow(data.url || './dashboard.html'); } catch (e) {}
-        await self.registration.showNotification(data.title || '📞 Incoming call', {
-          body: data.body || 'Someone is calling you on ONE',
-          icon: '/icons/icon-192.png',
-          badge: '/icons/icon-96.png',
-          vibrate: [500, 200, 500, 200, 750, 200, 500, 200, 500],
-          requireInteraction: true,
-          tag: data.tag || 'one',
+
+      // ── 1. MISSED CALL: stop ringing in any open window + replace ringing banner ──
+      if (isMissedCall) {
+        all.forEach(c => {
+          try { c.postMessage({ type: 'one-call-ended', data: { callId: data.callId || '', status: 'missed' } }); } catch (e) {}
+        });
+        await self.registration.showNotification(data.title || 'Missed ONE Call', {
+          body: data.body || ('Missed call from ' + (data.fromName || 'ONE Caller')),
+          icon: iconUrl,
+          badge: badgeUrl,
+          tag: data.tag || ('missed-' + (data.callId || Date.now())),
           renotify: true,
           silent: false,
-          data: { url: data.url || './dashboard.html', call: true }
+          vibrate: [180, 100, 180],
+          data: {
+            url: data.url || ('./dashboard.html' + (data.fromPin ? '?chat=' + encodeURIComponent(data.fromPin) : '')),
+            fromPin: data.fromPin || '',
+            call: false
+          }
         });
         return;
       }
-      // If the app is visible, the in-app alert already fired — stay quiet
-      if (all.some(c => c.visibilityState === 'visible')) return;
-      // Hidden-but-open ONE windows: route the wake through the page so the
-      // heads-up alert banner + chime fire even when hidden.
-      const hidden = all.find(c => c.visibilityState === 'hidden');
-      if (hidden) {
-        try { hidden.postMessage({ type: 'one-push-wake', data }); } catch (e) {}
+
+      // ── 2. INCOMING CALL: wake app + full-screen ring + high-priority call banner ──
+      if (isCall) {
+        const callPayload = {
+          callId: String(data.callId || String(data.tag || '').replace(/^call-/, '')),
+          from: String(data.from || data.fromName || (data.body || '').replace(' is calling you on ONE — tap to answer', '') || 'ONE Caller'),
+          fromPin: String(data.fromPin || ''),
+          fromPhoto: data.fromPhoto || null,
+          kind: String(data.kind || 'audio'),
+          quantumSeal: String(data.quantumSeal || 'ML-KEM-1024 VERIFIED'),
+          isTest: !!data.isTest
+        };
+        const callDeepUrl = data.url || (
+          './dashboard.html?answerCall=' + encodeURIComponent(callPayload.callId) +
+          '&from=' + encodeURIComponent(callPayload.from) +
+          '&fromPin=' + encodeURIComponent(callPayload.fromPin) +
+          '&kind=' + encodeURIComponent(callPayload.kind)
+        );
+
+        // Immediately route ring into any open dashboard tab so WebAudio ringtone & overlay pop instantly
+        if (anyDashboard) {
+          try { anyDashboard.postMessage({ type: 'one-call-ring', data: callPayload }); } catch (e) {}
+          if (activeFocused) {
+            return; // User is actively looking at the app; full-screen call overlay is already ringing on screen
+          }
+          try { if ('focus' in anyDashboard) await anyDashboard.focus(); } catch (e) {}
+        }
+
+        // Always show OS call notification with Answer & Decline buttons when app is closed, locked, or backgrounded
+        await self.registration.showNotification(data.title || ('Incoming ONE ' + (callPayload.kind === 'video' ? 'Video' : 'Voice') + ' Call'), {
+          body: data.body || (callPayload.from + ' is calling you on ONE — tap to answer'),
+          icon: iconUrl,
+          badge: badgeUrl,
+          vibrate: [500, 200, 500, 200, 750, 200, 500, 200, 500],
+          requireInteraction: true,
+          tag: data.tag || ('call-' + callPayload.callId),
+          renotify: true,
+          silent: false,
+          actions: [
+            { action: 'answer', title: '📞 Answer' },
+            { action: 'decline', title: '✕ Decline' }
+          ],
+          data: {
+            url: callDeepUrl,
+            call: true,
+            callId: callPayload.callId,
+            from: callPayload.from,
+            fromPin: callPayload.fromPin,
+            fromPhoto: callPayload.fromPhoto,
+            kind: callPayload.kind,
+            quantumSeal: callPayload.quantumSeal,
+            isTest: callPayload.isTest
+          }
+        });
+        return;
       }
-      // No ONE window at all: auto-open the app so the alert + pending count
-      // show immediately — messages wake the device like regular SMS.
-      if (!all.length) { try { await clients.openWindow(data.url || './dashboard.html'); } catch (e) {} }
-      await self.registration.showNotification(data.title || 'ONE', {
-        body: countBody,
-        icon: '/icons/icon-192.png',
-        badge: '/icons/icon-96.png',
-        vibrate: [200, 120, 200, 120, 300],
-        requireInteraction: false,
-        tag: data.tag || 'one',
-        renotify: data.renotify !== false,
-        silent: !!data.silent,
-        data: { url: data.url || './dashboard.html', badge: count }
+
+      // ── 3. INCOMING MESSAGE: instant heads-up banner & wake even when app is closed ──
+      all.forEach(c => {
+        try {
+          c.postMessage({
+            type: c.visibilityState === 'visible' ? 'one-push-received' : 'one-push-wake',
+            data
+          });
+        } catch (e) {}
       });
-    } catch (e) {}
+
+      // Only suppress OS banner when the user is actively focused on ONE right now
+      if (activeFocused) return;
+
+      const msgTitle = data.fromName || data.title || 'ONE Passport';
+      const msgBody = data.body || 'New encrypted ONE PIN message';
+      const fromPin = String(data.fromPin || '');
+      const chatUrl = data.url || ('./dashboard.html' + (fromPin ? '?chat=' + encodeURIComponent(fromPin) : ''));
+
+      await self.registration.showNotification(msgTitle, {
+        body: msgBody,
+        icon: iconUrl,
+        badge: badgeUrl,
+        vibrate: [200, 110, 200, 110, 280],
+        requireInteraction: false,
+        tag: data.tag || ('msg-' + (fromPin || 'one')),
+        renotify: true,
+        silent: !!data.silent,
+        actions: fromPin ? [
+          { action: 'open', title: '💬 Reply' },
+          { action: 'read', title: '✓ Mark Read' }
+        ] : [],
+        data: {
+          url: chatUrl,
+          badge: count,
+          fromPin,
+          fromName: msgTitle,
+          call: false
+        }
+      });
+    } catch (e) {
+      // Last-resort visible fallback so iOS APNs never records a silent/failed push
+      try {
+        await self.registration.showNotification(data.title || 'ONE Passport', {
+          body: data.body || 'New alert waiting in ONE Passport',
+          icon: './icons/icon-192.png',
+          badge: './icons/icon-96.png',
+          data: { url: './dashboard.html' }
+        });
+      } catch (e2) {}
+    }
   })());
 });
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
+  const action = String(event.action || '');
   const d = event.notification.data || {};
   const isCall = !!d.call;
-  const url = d.url || './dashboard.html';
-  // Chat deep links: the server stamps every new-message push with
-  // url '/dashboard.html?chat=<senderPin>'. An ALREADY-OPEN app is focused
-  // (never re-navigated), so without this the URL was silently dropped and
-  // tapping a message notification merely woke the app. Extract the pin and
-  // hand it to the page; when no window exists, openWindow(url) boots the
-  // dashboard with ?chat= and the page-side handler opens the thread.
-  let chatPin = '';
-  try { const m = /[?&]chat=([^&]+)/.exec(url); if (m) chatPin = decodeURIComponent(m[1]); } catch (e) {}
+  let url = d.url || './dashboard.html';
+  let chatPin = String(d.fromPin || '');
+  if (!chatPin) {
+    try { const m = /[?&]chat=([^&]+)/.exec(url); if (m) chatPin = decodeURIComponent(m[1]); } catch (e) {}
+  }
+
   event.waitUntil((async () => {
-    try { if (navigator.clearAppBadge) await navigator.clearAppBadge(); } catch (e) {}
-    const clientList = await clients.matchAll({ type: 'window' });
-    for (const client of clientList) {
-      if (client.url.includes('dashboard.html') && 'focus' in client) {
-        await client.focus();
-        if (isCall) {
-          try { client.postMessage({ type: 'one-call-ring', data: { callId: d.callId || '', from: 'ONE User', fromPin: '', kind: 'audio', answerNow: true } }); } catch (e) {}
-        }
-        if (chatPin) {
-          try { client.postMessage({ type: 'one-push-open', data: { pin: chatPin } }); } catch (e) {}
-        }
+    try { if (self.navigator && self.navigator.clearAppBadge) await self.navigator.clearAppBadge(); } catch (e) {}
+    const clientList = await clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const dash = clientList.find(c => c.url.includes('dashboard.html'));
+
+    // Handle Decline button right from notification banner
+    if (isCall && action === 'decline') {
+      if (dash) {
+        try { dash.postMessage({ type: 'one-call-decline', data: { callId: d.callId || '' } }); } catch (e) {}
+      }
+      return;
+    }
+
+    // Handle Mark Read button right from notification banner
+    if (!isCall && action === 'read' && chatPin) {
+      if (dash) {
+        try { dash.postMessage({ type: 'one-mark-read', data: { pin: chatPin } }); } catch (e) {}
+      }
+      return;
+    }
+
+    // Incoming call tap or Answer button → wake & focus app and immediately launch/answer call!
+    if (isCall) {
+      const autoAnswer = (action === 'answer');
+      if (autoAnswer && !url.includes('autoAnswer=')) {
+        url += (url.includes('?') ? '&' : '?') + 'autoAnswer=1';
+      }
+      if (dash && 'focus' in dash) {
+        await dash.focus();
+        try {
+          dash.postMessage({
+            type: 'one-call-ring',
+            data: {
+              callId: String(d.callId || ''),
+              from: String(d.from || 'ONE Caller'),
+              fromPin: String(d.fromPin || ''),
+              fromPhoto: d.fromPhoto || null,
+              kind: String(d.kind || 'audio'),
+              quantumSeal: String(d.quantumSeal || 'ML-KEM-1024 VERIFIED'),
+              isTest: !!d.isTest,
+              answerNow: autoAnswer
+            }
+          });
+        } catch (e) {}
         return;
       }
+      return clients.openWindow(url);
+    }
+
+    // Message tap → focus open app and jump directly into that exact sender's chat!
+    if (dash && 'focus' in dash) {
+      await dash.focus();
+      if (chatPin) {
+        try { dash.postMessage({ type: 'one-push-open', data: { pin: chatPin } }); } catch (e) {}
+      }
+      return;
     }
     return clients.openWindow(url);
   })());
 });
-

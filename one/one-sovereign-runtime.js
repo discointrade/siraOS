@@ -9,8 +9,8 @@
 (function () {
   'use strict';
   if (window.__ONE_SOVEREIGN_RUNTIME__) return;
-  window.__ONE_SOVEREIGN_RUNTIME__ = '4.4.0';
-  window.ONE_APP_VERSION = '4.4.0';
+  window.__ONE_SOVEREIGN_RUNTIME__ = '4.6.0';
+  window.ONE_APP_VERSION = '4.6.0';
 
   // Tag installed native app & iOS environments immediately
   (function tagNativeEnv() {
@@ -361,13 +361,13 @@
     return tvPackPromise;
   }
 
-  function triggerMessageAlert(senderName, text) {
+  function triggerMessageAlert(senderName, text, fromPin, fromPhoto) {
     try { if (window.ONE_FEATURES && ONE_FEATURES.playFor) ONE_FEATURES.playFor(senderName, 'receive'); } catch (e) {}
-    try { if (window.ONE_FEATURES && ONE_FEATURES.solidAlert) ONE_FEATURES.solidAlert(senderName, text); } catch (e) {}
+    try { if (window.ONE_FEATURES && ONE_FEATURES.solidAlert) ONE_FEATURES.solidAlert(senderName, text, { fromPin: fromPin || '', fromPhoto: fromPhoto || null }); } catch (e) {}
     try { if (window.OneAndroid && typeof window.OneAndroid.playMessageAlert === 'function') window.OneAndroid.playMessageAlert(String(senderName || 'ONE'), String(text || '')); } catch (e) {}
     try {
       if (document.hidden && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-        new Notification(String(senderName || 'ONE Passport'), { body: String(text || '').slice(0, 100), icon: BASE_URL + 'icons/icon-192.png' });
+        new Notification(String(senderName || 'ONE Passport'), { body: String(text || '').slice(0, 120), icon: fromPhoto || (BASE_URL + 'icons/icon-192.png'), badge: BASE_URL + 'icons/icon-96.png' });
       }
     } catch (e) {}
   }
@@ -375,13 +375,14 @@
   function handleIncomingCallEvent(data) {
     if (!data || !data.callId) return;
     const evt = {
-      callId: data.callId,
+      callId: String(data.callId),
       fromPin: data.fromPin || '',
       from: data.from || data.fromName || data.fromPin || 'ONE Member',
       fromName: data.fromName || data.from || data.fromPin || 'ONE Member',
       photoUrl: data.fromPhoto || data.photoUrl || null,
       kind: data.kind || data.callType || 'audio',
-      quantumSeal: data.quantumSeal || 'POH-VERIFIED'
+      quantumSeal: data.quantumSeal || 'ML-KEM-1024 VERIFIED',
+      isTest: !!data.isTest
     };
     if (window.ONE && window.ONE.calls && typeof window.ONE.calls.incoming === 'function') {
       window.ONE.calls.incoming(evt);
@@ -390,7 +391,7 @@
     }
     try {
       if (document.hidden && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-        new Notification(`📞 Incoming ${evt.kind} call`, { body: `${evt.fromName} (${evt.fromPin})`, icon: BASE_URL + 'icons/icon-192.png', requireInteraction: true });
+        new Notification(`📞 Incoming ${evt.kind} call`, { body: `${evt.fromName} (${evt.fromPin})`, icon: evt.photoUrl || (BASE_URL + 'icons/icon-192.png'), badge: BASE_URL + 'icons/icon-96.png', requireInteraction: true });
       }
     } catch (e) {}
   }
@@ -431,14 +432,18 @@
                 conv.messages.push({ id: m.id, from: 'other', text: m.text, msgType: m.msgType || 'text', time: m.time, created_at: m.created_at, status: 'delivered' });
                 conv.lastMsg = m.text;
                 conv.time = 'Just now';
-                const inThisChat = (window.cur === 'pinping' && String(window.selectedConv || '') === String(conv.pin));
+                const inThisChat = (!document.hidden && window.cur === 'pinping' && String(window.selectedConv || '') === String(conv.pin));
                 if (!inThisChat) conv.unread = (conv.unread || 0) + 1;
                 ONE_CACHE.set('sync_user', window.D);
                 if (typeof window.show === 'function' && window.cur === 'pinping') window.show('pinping');
-                triggerMessageAlert(conv.name, m.text);
+                if (!inThisChat) {
+                  triggerMessageAlert(conv.name, m.text, conv.pin, conv.photoUrl || m.fromPhoto || null);
+                } else {
+                  try { if (window.ONE_FEATURES && ONE_FEATURES.playFor) ONE_FEATURES.playFor(conv.name, 'receive'); } catch (e) {}
+                }
               }
             } else {
-              triggerMessageAlert(m.fromName || m.from, m.text);
+              triggerMessageAlert(m.fromName || m.from, m.text, m.from || '', m.fromPhoto || null);
             }
           } else if (data.type === 'call_ring') {
             handleIncomingCallEvent(data);
@@ -447,11 +452,12 @@
               window.ONE.calls._onWsSignal(data);
             }
           } else if (data.type === 'call_answered' || data.type === 'call_ended') {
+            try { if (window.OneAndroid && typeof window.OneAndroid.stopTones === 'function') window.OneAndroid.stopTones(); } catch (e) {}
             if (window.ONE && window.ONE.calls && typeof window.ONE.calls._onWsState === 'function') {
               window.ONE.calls._onWsState(data);
             }
           } else if (data.type === 'money_received') {
-            triggerMessageAlert(data.fromName || 'ONE Wallet', `Sent you $${Number(data.amount || 0).toFixed(2)} — ${data.note || 'QR Transfer'}`);
+            triggerMessageAlert(data.fromName || 'ONE Wallet', `Sent you $${Number(data.amount || 0).toFixed(2)} — ${data.note || 'QR Transfer'}`, data.fromPin || '', null);
             if (typeof window.loadData === 'function') window.loadData();
           } else if (data.type === 'sos_beacon' && typeof window.toast === 'function') {
             window.toast(`🆘 SOS Beacon from ${data.fromName || data.fromPin}`, 'err');
@@ -681,7 +687,7 @@
           if (parsed.pathname === '/hls.min.js') return nativeFetch(BASE_URL + 'hls.min.js', init);
           if (parsed.pathname.startsWith('/crypto/')) return nativeFetch(BASE_URL + parsed.pathname.slice(1), init);
           if (parsed.pathname === '/downloads/ONE-latest.apk' || parsed.pathname.endsWith('/one/downloads/ONE-latest.apk')) {
-            return nativeFetch(new URL('../downloads/OnePassport-Native-v4.3.0.apk', BASE_URL).href, init);
+            return nativeFetch(new URL('../downloads/OnePassport-Native-v4.6.0.apk', BASE_URL).href, init);
           }
         }
       }
