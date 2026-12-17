@@ -1504,6 +1504,13 @@
           const k = pill.getAttribute('data-fit-k');
           const v = pill.getAttribute('data-fit-v');
           state[k] = v;
+          if (k === 'arch' && v === 'arm64' && state.os === 'windows') {
+            state.os = 'macos';
+            fitRoot.querySelectorAll('.sira-fit-pill[data-fit-k="os"]').forEach(p => p.classList.toggle('active', p.getAttribute('data-fit-v') === 'macos'));
+          } else if (k === 'arch' && v === 'x86_64' && state.os === 'macos') {
+            state.os = 'windows';
+            fitRoot.querySelectorAll('.sira-fit-pill[data-fit-k="os"]').forEach(p => p.classList.toggle('active', p.getAttribute('data-fit-v') === 'windows'));
+          }
           fitRoot.querySelectorAll(`.sira-fit-pill[data-fit-k="${k}"]`).forEach(p => p.classList.remove('active'));
           pill.classList.add('active');
           renderFit();
