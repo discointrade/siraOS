@@ -1037,12 +1037,16 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif; line-height: 1.6;
     }
     @media (prefers-color-scheme: dark) { body { background: #0b0f17; color: #e2e8f0; } }
-    header { background: #0f172a; color: #f8fafc; padding: 0.9rem 1.5rem; }
-    .hdr-in { max-width: 76rem; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    header { background: #0f172a; color: #f8fafc; padding: 0.9rem clamp(20px, 6.2vw, 96px); }
+    .hdr-in { max-width: 1120px; width: 100%; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
     .nav { list-style: none; display: flex; flex-wrap: wrap; gap: 1.1rem; margin: 0; padding: 0; font-size: 0.875rem; }
     .nav a { color: #cbd5e1; text-decoration: none; }
     .nav a:hover { color: #ffffff; text-decoration: underline; }
-    main { max-width: 76rem; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    main { width: min(1120px, calc(100% - (clamp(20px, 6.2vw, 96px) * 2))); max-width: 1120px; margin: 0 auto; padding: 2.5rem 0 4rem; }
+    @media (max-width: 640px) {
+      header { padding: 0.9rem 20px; }
+      main { width: calc(100% - 40px); padding: 2rem 0 3.5rem; }
+    }
     .kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2563eb; margin: 0 0 0.4rem; }
     @media (prefers-color-scheme: dark) { .kicker { color: #60a5fa; } }
     h1 { font-size: clamp(1.85rem, 3.2vw, 2.6rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.18; margin: 0 0 0.75rem; }

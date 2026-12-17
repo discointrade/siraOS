@@ -1,19 +1,22 @@
 /* ============================================================================
- * ONE Passport v4.4.0 ("Sovereign Flagship") — Exact PayPal & siraOS 1120px
- * Margins (32px desktop / 20px mobile), Razor-Sharp iPhone Top Capsules (0 Top
- * Blur), Instant Zero-Click Scroll & Response, Distinct High-Contrast Hero
- * Banners on Every Page, & Premium Standardized Elevated Panels
+ * ONE Passport v4.4.1 ("Sovereign Flagship") — Exact PayPal.com Side Margins
+ * (clamp(20px, 6.2vw, 96px) + 1120px rail on EVERY page & section), Strict
+ * Zero-Gap Flush Bottom Phone Dock (100lvh + bottom: 0px permanently),
+ * Razor-Sharp iPhone Top Capsules (0 Top Blur), Instant Zero-Click Scroll,
+ * Distinct High-Contrast Hero Banners & Standardized Elevated Panels
  * ============================================================================ */
 
 :root {
   --one-rail: 1120px;
   --one-app-rail: 1120px;
   --one-edge: 16px;
-  --one-gutter: max(32px, calc((100% - 1120px) / 2));
+  --one-pp-min: clamp(20px, 6.2vw, 96px);
+  --one-gutter: max(var(--one-pp-min), calc((100% - 1120px) / 2));
 }
 
 @media (max-width: 640px) {
   :root {
+    --one-pp-min: 20px;
     --one-gutter: 20px;
   }
 }
@@ -129,18 +132,48 @@ body.dark:not(.one-dash-body) nav.nav {
   box-shadow: 0 4px 20px -10px rgba(0, 0, 0, 0.65) !important;
 }
 
-/* Lock EVERY landing page section, social proof strip & footer onto exact 1120px PayPal/siraOS rail */
+/* Lock EVERY landing page section, deep-dive, social proof strip & footer onto exact PayPal.com 1120px / 6.2vw rail */
 body:not(.one-dash-body) section,
+body:not(.one-dash-body) .deep-dive,
 body:not(.one-dash-body) .social-proof,
 body:not(.one-dash-body) footer.footer {
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
   padding-left: var(--one-gutter) !important;
   padding-right: var(--one-gutter) !important;
   box-sizing: border-box !important;
 }
 
-body:not(.one-dash-body) section {
+body:not(.one-dash-body) section,
+body:not(.one-dash-body) .deep-dive {
   padding-top: clamp(56px, 5.5vw, 84px) !important;
   padding-bottom: clamp(56px, 5.5vw, 84px) !important;
+}
+body:not(.one-dash-body) .deep-dive {
+  background: #FFFFFF !important;
+}
+body.dark:not(.one-dash-body) .deep-dive {
+  background: #070D1B !important;
+}
+body:not(.one-dash-body) .deep-dive-grid {
+  max-width: 1120px !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+body:not(.one-dash-body) .deep-dive-grid:last-child {
+  margin-bottom: 0 !important;
+}
+/* Belt-and-suspenders: if any .deep-dive-grid ever sits outside <section class="deep-dive">, still keep PayPal gutter! */
+body:not(.one-dash-body) > .deep-dive-grid {
+  max-width: none !important;
+  padding-left: var(--one-gutter) !important;
+  padding-right: var(--one-gutter) !important;
 }
 
 /* Rich, unmistakably Sovereign Deep Navy Hero Panel (PayPal / siraOS Flagship Contrast) */
@@ -273,10 +306,21 @@ body:not(.one-dash-body) .ai-content,
 body:not(.one-dash-body) .showcase-inner,
 body:not(.one-dash-body) .features-grid,
 body:not(.one-dash-body) .platforms-grid,
+body:not(.one-dash-body) .versions-header,
+body:not(.one-dash-body) .versions-table-wrap,
 body:not(.one-dash-body) .versions-grid,
+body:not(.one-dash-body) .use-cases-header,
 body:not(.one-dash-body) .use-cases-grid,
+body:not(.one-dash-body) .live-demo-header,
+body:not(.one-dash-body) .live-demo-stage,
+body:not(.one-dash-body) .connector-header,
+body:not(.one-dash-body) .connector-grid,
+body:not(.one-dash-body) .desktop-header,
 body:not(.one-dash-body) .desktop-content,
 body:not(.one-dash-body) .one-band-in,
+body:not(.one-dash-body) .one-band-inner,
+body:not(.one-dash-body) .cta-content,
+body:not(.one-dash-body) .proof-stats,
 body:not(.one-dash-body) .footer-grid,
 body:not(.one-dash-body) .footer-bottom,
 body:not(.one-dash-body) .footer-inner,
@@ -371,24 +415,29 @@ body.dark:not(.one-dash-body) .ai-card {
   box-shadow: 0 16px 38px -20px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
 }
 
-/* Blog & Legal Sub-Page Exact 1120px / 32px Rail Alignment + Distinct Hero Headers */
+/* Blog, Legal, Downloads & Admin Sub-Page Exact PayPal.com 1120px / 6.2vw Rail Alignment */
 body:not(.one-dash-body) .main#blogContent,
+body:not(.one-dash-body) .article-view,
 body:not(.one-dash-body) .wrap,
 body:not(.one-dash-body) .nav-in,
 body:not(.one-dash-body) .rail {
+  width: min(1120px, calc(100% - (var(--one-pp-min) * 2))) !important;
   max-width: 1120px !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  padding-left: 32px !important;
-  padding-right: 32px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
 }
 @media (max-width: 640px) {
   body:not(.one-dash-body) .main#blogContent,
+  body:not(.one-dash-body) .article-view,
   body:not(.one-dash-body) .wrap,
   body:not(.one-dash-body) .nav-in,
   body:not(.one-dash-body) .rail {
-    padding-left: 20px !important;
-    padding-right: 20px !important;
+    width: calc(100% - 40px) !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
   }
 }
 body:not(.one-dash-body) .categories {
@@ -412,6 +461,7 @@ body.one-legal-page section.doc {
   background: #101A31 !important;
   border: 1px solid rgba(148, 163, 184, 0.18) !important;
   box-shadow: 0 18px 44px -24px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  padding: clamp(22px, 3vw, 32px) !important;
 }
 body.one-downloads-page {
   background: #060B16 !important;
@@ -559,7 +609,7 @@ body.dark .one-stage-pillar p { color: #CBD5E1; }
 /* Login Page Polish */
 body.one-login-v3 .helper, body.one-login-v3 .footer, body.one-login-v3 .footer a, body.one-login-v3 .muted, body.one-login-v3 .sub, body.one-login-v3 label { color: #CBD5E1 !important; }
 body.one-login-v3 input[type="date"] { color-scheme: dark !important; color: #F8FAFC !important; background: rgba(15, 23, 42, 0.72) !important; }
-.one-v3-back-home { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 100px; background: #0F172A; border: 1px solid rgba(148, 163, 184, 0.35); color: #E2E8F0; text-decoration: none; font-size: 12.5px; font-weight: 700; position: fixed; top: 16px; left: 16px; z-index: 40; }
+.one-v3-back-home { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 100px; background: #0F172A; border: 1px solid rgba(148, 163, 184, 0.35); color: #E2E8F0; text-decoration: none; font-size: 12.5px; font-weight: 700; position: fixed; top: 18px; left: max(20px, var(--one-pp-min)); z-index: 40; }
 
 /* ============================================================================
  * PART B: DASHBOARD SHELL v4.1.2 — WHATSAPP iOS 26 TRANSPARENT LIQUID GLASS,
@@ -583,24 +633,28 @@ body.one-dash-body #typingIndicator.is-active { display: flex !important; }
   pointer-events: none !important;
 }
 
-/* 1. TRUE EDGE-TO-EDGE FULL-VIEWPORT SHELL — INSTANT ZERO-CLICK SCROLL ON ALL DEVICES
-      Eliminates min-height: 100lvh iOS first-swipe trap + enables instant touch/wheel/key scroll! */
+/* 1. TRUE EDGE-TO-EDGE FULL-VIEWPORT SHELL — ZERO-GAP FLUSH DOCK + INSTANT ZERO-CLICK SCROLL
+      CRITICAL REGRESSION GUARD: NEVER remove `min-height: 100lvh !important;` or add
+      `max-height: 100%` on `html body.one-dash-body`! On iPhone Safari & standalone iOS PWA
+      (`viewport-fit=cover`), removing 100lvh or capping max-height:100% shrinks the layout
+      viewport 34–37px above the physical bottom glass edge and brings back the blank space
+      below the dock! Instant zero-click scroll is handled by touch-action + one-sovereign-runtime.js
+      without ever sacrificing 100lvh physical glass height. */
 html {
   width: 100% !important;
   height: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
   background: var(--bg) !important;
-  overscroll-behavior: none !important;
 }
 html body.one-dash-body {
   width: 100% !important;
   height: 100% !important;
-  max-height: 100% !important;
+  min-height: 100% !important;
+  min-height: 100lvh !important;
   margin: 0 !important;
   padding: 0 !important;
   overflow: hidden !important;
-  overscroll-behavior: none !important;
   touch-action: pan-y !important;
   position: relative !important;
   background: var(--bg) !important;
@@ -867,9 +921,9 @@ html body.one-dash-body.pwa-banner-open:not(.chat-open):not(.chatlist-open) .con
   padding-top: calc(74px + env(safe-area-inset-top, 0px)) !important;
   padding-left: var(--one-edge) !important;
   padding-right: var(--one-edge) !important;
-  padding-bottom: 76px !important;
+  padding-bottom: 58px !important;
   scroll-padding-top: calc(78px + env(safe-area-inset-top, 0px)) !important;
-  scroll-padding-bottom: 80px !important;
+  scroll-padding-bottom: 62px !important;
   box-sizing: border-box !important;
 }
 
@@ -1025,8 +1079,9 @@ html body.one-dash-body.chat-open.one-kb-up #chatComposer {
   padding-bottom: 4px !important;
 }
 
-/* 4. iOS 27 / WHATSAPP REAL ULTRA-TRANSPARENT LIQUID GLASS FLOATING DOCK
-      Lifted slightly (8px clean gap from bottom edge) while content scrolls 100% edge-to-edge behind it! */
+/* 4. iOS 27 / WHATSAPP REAL ULTRA-TRANSPARENT LIQUID GLASS ZERO-GAP FLUSH BOTTOM DOCK
+      STRICT bottom: 0px EVERYWHERE — LITERALLY 0px BLANK SPACE BELOW THE DOCK ON iPHONE &
+      EVERY PHONE SCREEN, CONTENT EXTENDS 100% BEHIND IT! DO NOT LIFT ABOVE 0px! */
 html body.one-dash-body:not(.chat-open) #mTabbar#mTabbar,
 html body.one-dash-body.chatlist-open #mTabbar#mTabbar,
 html body.one-dash-body.side-open #mTabbar#mTabbar {
@@ -1037,8 +1092,8 @@ html body.one-dash-body.side-open #mTabbar#mTabbar {
   position: fixed !important;
   left: var(--one-edge) !important;
   right: var(--one-edge) !important;
-  --one-dock-gap: 8px !important;
-  bottom: 8px !important;
+  --one-dock-gap: 0px !important;
+  bottom: 0px !important;
   width: auto !important;
   max-width: none !important;
   padding: 0 !important;
@@ -1054,7 +1109,7 @@ html body.one-dash-body.side-open #mTabbar#mTabbar {
   html body.one-dash-body.chatlist-open #mTabbar#mTabbar {
     left: calc(240px + max(var(--one-edge), calc((100vw - 240px - var(--one-app-rail)) / 2))) !important;
     right: max(var(--one-edge), calc((100vw - 240px - var(--one-app-rail)) / 2)) !important;
-    bottom: 8px !important;
+    bottom: 0px !important;
   }
 }
 
@@ -1372,14 +1427,16 @@ body.one-dash-body.dark .card {
 .bento-card-h h3 { font-family: 'Sora', Inter, sans-serif; font-size: 15px; font-weight: 800; margin: 0; color: var(--text); display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bento-link { border: none; background: transparent; color: var(--accent, #38BDF8); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; padding: 0; flex-shrink: 0; white-space: nowrap; }
 
-/* Mobile Safety Guard (Matches siraOS 20px mobile gutter 1:1) */
+/* Mobile Safety Guard (Matches PayPal / siraOS 20px mobile gutter 1:1 on EVERY section) */
 @media (max-width: 640px) {
   html, body { overflow-x: clip !important; }
   body:not(.one-dash-body) .nav { height: 60px !important; padding-left: 20px !important; padding-right: 20px !important; }
   body:not(.one-dash-body) section,
+  body:not(.one-dash-body) .deep-dive,
   body:not(.one-dash-body) .social-proof,
   body:not(.one-dash-body) div.hero,
   body:not(.one-dash-body) footer.footer { padding-left: 20px !important; padding-right: 20px !important; }
+  body:not(.one-dash-body) .versions-table-wrap { margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; width: 100% !important; }
   .hero h1, .hero-title { font-size: clamp(32px, 8.6vw, 44px) !important; line-height: 1.12 !important; }
   #heroApkBar, .one-v3-command-card { padding: 16px !important; }
   .one-v3-cmd-actions { width: 100%; }
@@ -1391,7 +1448,8 @@ html.one-android-native body.one-dash-body header.top {
   padding-top: max(12px, env(safe-area-inset-top, 0px), var(--one-android-top, 0px)) !important;
 }
 html.one-android-native body.one-dash-body #mTabbar#mTabbar {
-  bottom: calc(10px + var(--one-android-bottom, 0px)) !important;
+  --one-dock-gap: var(--one-android-bottom, 0px) !important;
+  bottom: var(--one-android-bottom, 0px) !important;
 }
 html.one-android-native #pwa-install-banner,
 html.one-native-app #pwa-install-banner,
@@ -1410,5 +1468,5 @@ html body.one-dash-body.chat-open #chatComposer #pinInput {
   overflow-y: auto !important;
 }
 html.one-android-native body.one-dash-body #C {
-  padding-bottom: calc(74px + max(env(safe-area-inset-bottom, 0px), var(--one-android-bottom, 0px))) !important;
+  padding-bottom: calc(60px + var(--one-android-bottom, 0px)) !important;
 }

@@ -11,8 +11,8 @@
 //     old shell, the old scripts and the old icon set all go at once.
 // The literal below is only the fallback for a bare /sw.js registration.
 const BUILD = (function () {
-  try { return new URL(self.location.href).searchParams.get('v') || 'v440_20261217'; }
-  catch (e) { return 'v440_20261217'; }
+  try { return new URL(self.location.href).searchParams.get('v') || 'v441_20261217'; }
+  catch (e) { return 'v441_20261217'; }
 })();
 const CACHE_NAME = 'one-' + BUILD;
 const STATIC_CACHE = 'one-static-' + BUILD;
@@ -23,8 +23,8 @@ const STATIC_ASSETS = [
   './index.html',
   './login.html',
   './dashboard.html',
-  './one-sovereign-runtime.js?v=440',
-  './one-v3-polish.css?v=440',
+  './one-sovereign-runtime.js?v=441',
+  './one-v3-polish.css?v=441',
   './qr.min.js?v=e259e455fb',
   './downloads.html',
   './blog.html',

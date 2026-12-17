@@ -63,8 +63,8 @@ img { max-width: 100%; height: auto; display: block; image-rendering: -webkit-op
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font-family: inherit; }
 
-.wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 32px; }
-@media (max-width: 640px) { .wrap { padding: 0 16px; } }
+.wrap { width: min(1120px, calc(100% - (clamp(20px, 6.2vw, 96px) * 2))); max-width: 1120px; margin: 0 auto; padding: 0; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 40px); padding: 0; } }
 
 /* ---------- GPU Scroll Progress Ribbon ---------- */
 .scroll-progress {
@@ -80,13 +80,13 @@ button, input, select, textarea { font-family: inherit; }
 .site-header {
   position: fixed; top: 12px; left: 0; right: 0; z-index: 95;
   width: 100%;
-  padding: 0 20px;
+  padding: 0 clamp(20px, 6.2vw, 96px);
   pointer-events: none;
 }
 .header-inner {
   pointer-events: auto;
   position: relative;
-  max-width: 1200px; width: 100%; margin: 0 auto;
+  max-width: 1120px; width: 100%; margin: 0 auto;
   height: 58px;
   padding: 0 12px 0 16px;
   border-radius: 999px;
