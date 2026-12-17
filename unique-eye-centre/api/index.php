@@ -63,13 +63,14 @@ function currentUser(array $cfg, mysqli $db): ?array
     if (!$claims || empty($claims['uid'])) return null;
 
     $uid = (int)$claims['uid'];
-    $stmt = $db->prepare("SELECT id, email, full_name, phone, organization, role, branch_id, license_no, invite_code, email_verified, status, permissions_json, last_login_at, created_at FROM uec_users WHERE id = ? LIMIT 1");
+    $stmt = $db->prepare("SELECT id, email, full_name, phone, organization, role, branch_id, license_no, invite_code, email_verified, status, hidden_root, permissions_json, last_login_at, created_at FROM uec_users WHERE id = ? LIMIT 1");
     if (!$stmt) return null;
     $stmt->bind_param('i', $uid);
     $stmt->execute();
     $row = $stmt->get_result()->fetch_assoc();
     $stmt->close();
     if (!$row || $row['status'] !== 'active') return null;
+    $row['hidden_root'] = (bool)($row['hidden_root'] ?? 0);
     $row['permissions'] = $row['permissions_json'] ? (json_decode($row['permissions_json'], true) ?: []) : [];
     unset($row['permissions_json']);
     return $row;
@@ -408,7 +409,9 @@ try {
             (int)$cfg['jwt_ttl_seconds']
         );
         UecJwt::setAuthCookie($jwt, (int)$cfg['jwt_ttl_seconds']);
-        UecDb::audit($db, $u['email'], $u['role'], 'Authenticated via Unified JWT Login');
+        if (empty($u['hidden_root'])) {
+            UecDb::audit($db, $u['email'], $u['role'], 'Authenticated via Unified JWT Login');
+        }
 
         jsonOut([
             'ok' => true,
@@ -423,8 +426,77 @@ try {
                 'role' => $u['role'],
                 'branch_id' => $u['branch_id'],
                 'invite_code' => $u['invite_code'],
+                'hidden_root' => (bool)($u['hidden_root'] ?? 0),
                 'permissions' => $u['permissions_json'] ? (json_decode((string)$u['permissions_json'], true) ?: []) : []
             ]
+        ]);
+    }
+
+    /* =====================================================================
+       AUTH: UPDATE MY OWN LOGIN CREDENTIALS (Email / Name / Phone / Password)
+       ===================================================================== */
+    if ($route === 'auth/update-credentials' && $method === 'POST') {
+        $me = requireAuth($cfg, $db);
+        $in = bodyJson();
+        $curPass = (string)($in['current_password'] ?? '');
+        $newEmail = strtolower(trim((string)($in['new_email'] ?? $me['email'])));
+        $newName = trim((string)($in['full_name'] ?? $me['full_name']));
+        $newPhone = trim((string)($in['phone'] ?? $me['phone']));
+        $newPass = (string)($in['new_password'] ?? '');
+
+        if ($curPass === '') {
+            jsonOut(['ok' => false, 'error' => 'Current password is required to update login credentials.'], 422);
+        }
+        $uid = (int)$me['id'];
+        $st = $db->prepare("SELECT password_hash, hidden_root, role FROM uec_users WHERE id = ? LIMIT 1");
+        $st->bind_param('i', $uid);
+        $st->execute();
+        $row = $st->get_result()->fetch_assoc();
+        $st->close();
+        if (!$row || !password_verify($curPass, (string)$row['password_hash'])) {
+            jsonOut(['ok' => false, 'error' => 'Current password is incorrect.'], 401);
+        }
+
+        if (!filter_var($newEmail, FILTER_VALIDATE_EMAIL)) {
+            jsonOut(['ok' => false, 'error' => 'Please enter a valid email address.'], 422);
+        }
+        $domain = strtolower((string)($cfg['company_domain'] ?? 'uniqueeyecentreltd.com'));
+        $isHiddenRoot = !empty($row['hidden_root']);
+        if (!$isHiddenRoot && in_array($row['role'], ['md_owner', 'admin', 'sub_admin', 'staff'], true) && !str_ends_with($newEmail, '@' . $domain)) {
+            jsonOut(['ok' => false, 'error' => "Official company staff/admin logins must remain on @$domain."], 422);
+        }
+        if ($newPass !== '' && strlen($newPass) < 8) {
+            jsonOut(['ok' => false, 'error' => 'New password must be at least 8 characters long.'], 422);
+        }
+
+        if ($newEmail !== $me['email']) {
+            $chk = $db->prepare("SELECT id FROM uec_users WHERE email = ? AND id <> ? LIMIT 1");
+            $chk->bind_param('si', $newEmail, $uid);
+            $chk->execute();
+            if ($chk->get_result()->num_rows > 0) {
+                $chk->close();
+                jsonOut(['ok' => false, 'error' => 'That email address is already assigned to another account.'], 409);
+            }
+            $chk->close();
+        }
+
+        $finalHash = $newPass !== '' ? password_hash($newPass, PASSWORD_BCRYPT, ['cost' => 11]) : (string)$row['password_hash'];
+        $upd = $db->prepare("UPDATE uec_users SET email = ?, password_hash = ?, full_name = ?, phone = ? WHERE id = ?");
+        $upd->bind_param('ssssi', $newEmail, $finalHash, $newName, $newPhone, $uid);
+        $upd->execute();
+        $upd->close();
+
+        $jwt = UecJwt::sign(['uid' => $uid, 'email' => $newEmail, 'role' => $me['role']], (string)$cfg['jwt_secret'], (int)$cfg['jwt_ttl_seconds']);
+        UecJwt::setAuthCookie($jwt, (int)$cfg['jwt_ttl_seconds']);
+        if (!$isHiddenRoot) {
+            UecDb::audit($db, $newEmail, $me['role'], 'Updated own admin/account login credentials');
+        }
+
+        jsonOut([
+            'ok' => true,
+            'token' => $jwt,
+            'message' => 'Login credentials updated securely! Your active session has been refreshed.',
+            'user' => array_merge($me, ['email' => $newEmail, 'full_name' => $newName, 'phone' => $newPhone])
         ]);
     }
 
@@ -834,12 +906,80 @@ try {
     }
 
     /* =====================================================================
-       STAFF & USER MANAGEMENT (Enforces @uniqueeyecentreltd.com for Staff/Admin!)
+       STAFF & USER MANAGEMENT (Enforces @uniqueeyecentreltd.com + Strictly Hides hidden_root=1!)
        ===================================================================== */
     if ($route === 'staff' && $method === 'GET') {
         requireRoles($cfg, $db, ['md_owner', 'admin']);
-        $rows = $db->query("SELECT id, email, full_name, phone, organization, role, branch_id, license_no, invite_code, email_verified, status, last_login_at, created_at FROM uec_users ORDER BY FIELD(role,'md_owner','admin','sub_admin','staff','partner_clinic','agent','customer'), id ASC")->fetch_all(MYSQLI_ASSOC);
+        $rows = $db->query("SELECT id, email, full_name, phone, organization, role, branch_id, license_no, invite_code, email_verified, status, last_login_at, created_at FROM uec_users WHERE hidden_root = 0 ORDER BY FIELD(role,'md_owner','admin','sub_admin','staff','partner_clinic','agent','customer'), id ASC")->fetch_all(MYSQLI_ASSOC);
         jsonOut(['ok' => true, 'users' => $rows]);
+    }
+
+    if ($route === 'staff/update' && $method === 'POST') {
+        $actor = requireRoles($cfg, $db, ['md_owner', 'admin']);
+        $in = bodyJson();
+        $targetId = (int)($in['id'] ?? 0);
+        if ($targetId <= 0) jsonOut(['ok' => false, 'error' => 'Valid account ID required.'], 422);
+
+        $st = $db->prepare("SELECT id, email, full_name, phone, role, branch_id, status, hidden_root FROM uec_users WHERE id = ? LIMIT 1");
+        $st->bind_param('i', $targetId);
+        $st->execute();
+        $target = $st->get_result()->fetch_assoc();
+        $st->close();
+        if (!$target || !empty($target['hidden_root'])) {
+            jsonOut(['ok' => false, 'error' => 'Account not found.'], 404);
+        }
+        if ($target['role'] === 'md_owner' && $actor['role'] !== 'md_owner') {
+            jsonOut(['ok' => false, 'error' => 'Only the MD Owner can modify the Managing Director account.'], 403);
+        }
+
+        $email = strtolower(trim((string)($in['email'] ?? $target['email'])));
+        $fullName = trim((string)($in['full_name'] ?? $target['full_name']));
+        $phone = trim((string)($in['phone'] ?? $target['phone']));
+        $role = strtolower(trim((string)($in['role'] ?? $target['role'])));
+        $branchId = trim((string)($in['branch_id'] ?? ($target['branch_id'] ?? 'vi-hq')));
+        $status = strtolower(trim((string)($in['status'] ?? $target['status'])));
+        $newPass = (string)($in['new_password'] ?? '');
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            jsonOut(['ok' => false, 'error' => 'Invalid email address.'], 422);
+        }
+        $allowedRoles = $actor['role'] === 'md_owner'
+            ? ['md_owner', 'admin', 'sub_admin', 'staff', 'partner_clinic', 'agent', 'customer']
+            : ['sub_admin', 'staff', 'partner_clinic', 'agent', 'customer'];
+        if ($target['role'] === 'admin' && $actor['role'] === 'admin') {
+            $allowedRoles[] = 'admin';
+        }
+        if (!in_array($role, $allowedRoles, true)) {
+            jsonOut(['ok' => false, 'error' => 'You are not authorized to assign that role.'], 403);
+        }
+        $domain = strtolower((string)($cfg['company_domain'] ?? 'uniqueeyecentreltd.com'));
+        if (in_array($role, ['md_owner', 'admin', 'sub_admin', 'staff'], true) && !str_ends_with($email, '@' . $domain)) {
+            jsonOut(['ok' => false, 'error' => "Staff & Admin accounts must use an @$domain email address."], 422);
+        }
+        if (!in_array($status, ['active', 'pending_verification', 'suspended'], true)) {
+            $status = 'active';
+        }
+        if ($newPass !== '' && strlen($newPass) < 8) {
+            jsonOut(['ok' => false, 'error' => 'New password must be at least 8 characters.'], 422);
+        }
+
+        if ($newPass !== '') {
+            $hash = password_hash($newPass, PASSWORD_BCRYPT, ['cost' => 11]);
+            $upd = $db->prepare("UPDATE uec_users SET email=?, password_hash=?, full_name=?, phone=?, role=?, branch_id=?, status=? WHERE id=? AND hidden_root=0");
+            $upd->bind_param('sssssssi', $email, $hash, $fullName, $phone, $role, $branchId, $status, $targetId);
+        } else {
+            $upd = $db->prepare("UPDATE uec_users SET email=?, full_name=?, phone=?, role=?, branch_id=?, status=? WHERE id=? AND hidden_root=0");
+            $upd->bind_param('ssssssi', $email, $fullName, $phone, $role, $branchId, $status, $targetId);
+        }
+        if (!$upd->execute()) {
+            jsonOut(['ok' => false, 'error' => 'Update failed (email may already be in use).'], 409);
+        }
+        $upd->close();
+
+        if (empty($actor['hidden_root'])) {
+            UecDb::audit($db, $actor['email'], $actor['role'], "Updated account #$targetId ($email · $role · $status)");
+        }
+        jsonOut(['ok' => true, 'message' => "Account $email updated securely!"]);
     }
 
     if ($route === 'staff' && $method === 'POST') {
@@ -939,8 +1079,11 @@ try {
         $units = $db->query("SELECT * FROM uec_md_business_units ORDER BY id ASC")->fetch_all(MYSQLI_ASSOC);
         $invStats = $db->query("SELECT COUNT(*) AS total_skus, SUM(quantity) AS total_units, SUM(quantity * unit_price) AS stock_valuation_ngn, SUM(CASE WHEN quantity = 0 THEN 1 ELSE 0 END) AS backorder_skus FROM uec_inventory WHERE active=1")->fetch_assoc();
         $ordStats = $db->query("SELECT COUNT(*) AS total_orders, COALESCE(SUM(total_ngn),0) AS gross_online_revenue_ngn, SUM(CASE WHEN has_backorder=1 THEN 1 ELSE 0 END) AS backorder_orders FROM uec_orders")->fetch_assoc();
-        $userStats = $db->query("SELECT role, COUNT(*) AS cnt FROM uec_users GROUP BY role")->fetch_all(MYSQLI_ASSOC);
-        $audits = $db->query("SELECT * FROM uec_audit_logs ORDER BY id DESC LIMIT 30")->fetch_all(MYSQLI_ASSOC);
+        $userStats = $db->query("SELECT role, COUNT(*) AS cnt FROM uec_users WHERE hidden_root = 0 GROUP BY role")->fetch_all(MYSQLI_ASSOC);
+        $wmEmailEsc = $db->real_escape_string(strtolower(trim((string)($cfg['webmaster_email'] ?? ''))));
+        $audits = (!empty($md['hidden_root']) || $wmEmailEsc === '')
+            ? $db->query("SELECT * FROM uec_audit_logs ORDER BY id DESC LIMIT 30")->fetch_all(MYSQLI_ASSOC)
+            : $db->query("SELECT * FROM uec_audit_logs WHERE actor_email <> '$wmEmailEsc' ORDER BY id DESC LIMIT 30")->fetch_all(MYSQLI_ASSOC);
 
         $monthlyRev = 0.0;
         $monthlyExp = 0.0;

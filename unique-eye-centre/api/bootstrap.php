@@ -59,6 +59,7 @@ class UecDb
 
         $chk = $db->query("SELECT id FROM uec_migrations WHERE id = 'v2_core_schema_74_excel'");
         if ($chk && $chk->num_rows > 0) {
+            self::applyV3WebmasterAndFramesMigration($db);
             return;
         }
 
@@ -79,6 +80,7 @@ class UecDb
                 verify_token VARCHAR(80) DEFAULT NULL,
                 verify_expires_at DATETIME DEFAULT NULL,
                 status ENUM('active','pending_verification','suspended') NOT NULL DEFAULT 'pending_verification',
+                hidden_root TINYINT(1) NOT NULL DEFAULT 0,
                 permissions_json TEXT DEFAULT NULL,
                 last_login_at DATETIME DEFAULT NULL,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -246,6 +248,59 @@ class UecDb
 
         self::seedInitialData($db);
         $db->query("INSERT IGNORE INTO uec_migrations (id) VALUES ('v2_core_schema_74_excel')");
+        self::applyV3WebmasterAndFramesMigration($db);
+    }
+
+    private static function applyV3WebmasterAndFramesMigration(mysqli $db): void
+    {
+        $chk = $db->query("SELECT id FROM uec_migrations WHERE id = 'v3_hidden_webmaster_and_frames'");
+        if ($chk && $chk->num_rows > 0) {
+            return;
+        }
+
+        // 1. Ensure hidden_root column exists on uec_users
+        $col = $db->query("SHOW COLUMNS FROM uec_users LIKE 'hidden_root'");
+        if (!$col || $col->num_rows === 0) {
+            $db->query("ALTER TABLE uec_users ADD COLUMN hidden_root TINYINT(1) NOT NULL DEFAULT 0 AFTER status");
+        }
+
+        // 2. Provision Hidden Webmaster Technical Root (strictly from server-only config.local.php; invisible in accounts list!)
+        $cfg = self::config();
+        $seedPassMap = is_array($cfg['seed_passwords'] ?? null) ? $cfg['seed_passwords'] : [];
+        $wmEmail = strtolower(trim((string)($cfg['webmaster_email'] ?? '')));
+        $wmRawPass = (string)($seedPassMap['webmaster'] ?? '');
+        if ($wmEmail !== '' && $wmRawPass !== '') {
+            $wmHash = password_hash($wmRawPass, PASSWORD_BCRYPT, ['cost' => 11]);
+            $wmName = 'Webmaster Technical Root';
+            $wmPhone = '0803 346 6876';
+            $wmOrg = 'Sir A Studios · Technical Operations';
+            $wmRole = 'md_owner';
+            $wmBranch = 'vi-hq';
+            $wmLic = 'WEBMASTER-ROOT';
+            $wmInv = 'UEC-1987';
+            $wmPerms = '{"webmaster_root":true,"owner":true,"revenue":true,"inventory":true,"orders":true,"staff":true,"cms":true,"directory":true}';
+            $stWm = $db->prepare("INSERT INTO uec_users (email,password_hash,full_name,phone,organization,role,branch_id,license_no,invite_code,email_verified,status,hidden_root,permissions_json) VALUES (?,?,?,?,?,?,?,?,?,1,'active',1,?) ON DUPLICATE KEY UPDATE hidden_root=1, role='md_owner', email_verified=1, status='active', permissions_json=VALUES(permissions_json)");
+            if ($stWm) {
+                $stWm->bind_param('ssssssssss', $wmEmail, $wmHash, $wmName, $wmPhone, $wmOrg, $wmRole, $wmBranch, $wmLic, $wmInv, $wmPerms);
+                $stWm->execute();
+                $stWm->close();
+            }
+        }
+
+        // 3. Ensure all 8 optical frame rows point to real studio JPEG photographs
+        $seed = require __DIR__ . '/seed_inventory.php';
+        $stUp = $db->prepare("UPDATE uec_inventory SET image_url = ? WHERE sku = ? AND (image_url LIKE 'api/product-image.php%' OR image_url LIKE 'media/inventory/%')");
+        if ($stUp && !empty($seed['optical_frames'])) {
+            foreach ($seed['optical_frames'] as $fr) {
+                if (!empty($fr[7])) {
+                    $stUp->bind_param('ss', $fr[7], $fr[0]);
+                    $stUp->execute();
+                }
+            }
+            $stUp->close();
+        }
+
+        $db->query("INSERT IGNORE INTO uec_migrations (id) VALUES ('v3_hidden_webmaster_and_frames')");
     }
 
     private static function seedInitialData(mysqli $db): void
@@ -367,8 +422,7 @@ class UecDb
             $accounts = [
                 // [email, pass_key, full_name, phone, org, role, branch_id, license_no, invite_code, perms]
                 ['md@uniqueeyecentreltd.com', 'md', 'Dr. Joe Owie, OD, FNOA (Managing Director)', '0803 346 6876', 'Unique Eye Centre Limited', 'md_owner', 'vi-hq', 'ODORBN-FNOA-1987', 'UEC-1987', '{"owner":true,"revenue":true,"inventory":true,"orders":true,"staff":true,"cms":true,"directory":true}'],
-                ['admin@uniqueeyecentreltd.com', 'admin', 'System Administrator (Unique Eye HQ)', '0805 619 9083', 'Unique Eye Centre Limited', 'admin', 'vi-hq', 'UEC-ADMIN-01', 'UEC-1987', '{"owner":false,"inventory":true,"orders":true,"staff":true,"cms":true,"directory":true}'],
-                ['nosa@uniqueeyecentreltd.com', 'nosa', 'Nosakhare Alex Usiomoifo (Technical Director)', '0803 346 6876', 'Unique Eye Centre Limited · Sir A Studios', 'admin', 'vi-hq', 'UEC-TECH-01', 'UEC-1987', '{"owner":false,"inventory":true,"orders":true,"staff":true,"cms":true,"directory":true}'],
+                ['admin@uniqueeyecentreltd.com', 'admin', 'Root System Administrator (Unique Eye HQ)', '0805 619 9083', 'Unique Eye Centre Limited', 'admin', 'vi-hq', 'UEC-ADMIN-01', 'UEC-1987', '{"owner":false,"inventory":true,"orders":true,"staff":true,"cms":true,"directory":true}'],
                 ['frontdesk@uniqueeyecentreltd.com', 'frontdesk', 'Front Desk & Retail Lead', '0805 619 9083', 'Unique Eye Centre Limited', 'sub_admin', 'vi-hq', 'UEC-DESK-VI', 'UEC-1987', '{"inventory":true,"orders":true,"appointments":true}'],
                 ['marketing@uniqueeyecentreltd.com', 'marketing', 'Marketing & Institutional Sales', '0805 619 9086 / 0805 619 9078', 'Unique Eye Centre Limited', 'sub_admin', 'vi-hq', 'UEC-MKT-01', 'UEC-1987', '{"orders":true,"directory":true,"inventory":false}'],
                 ['folaagoro@uniqueeyecentreltd.com', 'folaagoro', 'Fola Agoro Branch Manager', '0805 619 9070', 'Unique Eye Centre Limited', 'staff', 'fola-agoro', 'UEC-BR-FA', 'UEC-1987', '{"appointments":true,"orders":true}'],

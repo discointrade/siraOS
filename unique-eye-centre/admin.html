@@ -100,6 +100,7 @@
             <button type="button" class="ops-tab" data-tab="appointments">📅 4-Branch Appointments</button>
             <button type="button" class="ops-tab" data-tab="staff" id="tabBtnStaff" style="display:none;">👥 @uniqueeyecentreltd.com Staff &amp; Users</button>
             <button type="button" class="ops-tab" data-tab="directory">🗂️ Advanced Directory</button>
+            <button type="button" class="ops-tab" data-tab="security">🔐 Update My Login &amp; Password</button>
           </div>
 
           <div id="opsGlobalMsg" class="ops-msg"></div>
@@ -370,16 +371,82 @@
               </form>
             </div>
 
+            <!-- EDIT / RESET ANY VISIBLE STAFF OR ADMIN ACCOUNT -->
+            <div class="ops-card" id="staffEditCard" style="display:none; border-color:rgba(14,165,233,0.5);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <h3 id="staffEditTitle" style="margin:0;">Update Account Login &amp; Permissions</h3>
+                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('staffEditCard').style.display='none'">Close</button>
+              </div>
+              <form id="staffEditForm">
+                <input type="hidden" id="edUserId" value="0">
+                <div class="form-grid">
+                  <div class="field"><label>Full Name *</label><input id="edUserName" type="text" required></div>
+                  <div class="field"><label>Login Email *</label><input id="edUserEmail" type="email" required></div>
+                  <div class="field"><label>Phone</label><input id="edUserPhone" type="tel"></div>
+                  <div class="field">
+                    <label>Role</label>
+                    <select id="edUserRole">
+                      <option value="staff">Clinic / Retail Staff</option>
+                      <option value="sub_admin">Sub-Admin</option>
+                      <option value="admin" id="edOptAdmin">System Administrator</option>
+                      <option value="md_owner" id="edOptMd" style="display:none;">MD Owner</option>
+                      <option value="partner_clinic">Partner Clinic</option>
+                      <option value="agent">Authorized Sub-Agent</option>
+                      <option value="customer">Customer</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Branch</label>
+                    <select id="edUserBranch">
+                      <option value="vi-hq">Victoria Island Flagship HQ</option>
+                      <option value="fola-agoro">Fola Agoro Branch</option>
+                      <option value="shomolu">Shomolu Branch</option>
+                      <option value="ajah-lagos">Ajah Branch</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Account Status</label>
+                    <select id="edUserStatus">
+                      <option value="active">Active</option>
+                      <option value="suspended">Suspended</option>
+                      <option value="pending_verification">Pending Email Verification</option>
+                    </select>
+                  </div>
+                  <div class="field full"><label>Reset Password (leave blank to keep existing password)</label><input id="edUserPass" type="password" minlength="8" placeholder="New password (min 8 chars) — optional"></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm" style="margin-top:14px;">💾 Save Account Changes</button>
+              </form>
+            </div>
+
             <div class="ops-card">
               <h3 style="margin:0 0 14px;">All Verified Accounts (Staff, Partner Clinics, Agents &amp; Customers)</h3>
               <div class="admin-table-wrap">
                 <table class="admin-table">
                   <thead>
-                    <tr><th>Full Name</th><th>Email</th><th>Role</th><th>Branch / Org</th><th>Verified</th><th>Last Login</th></tr>
+                    <tr><th>Full Name</th><th>Email</th><th>Role</th><th>Branch / Org</th><th>Verified / Status</th><th>Last Login</th><th>Actions</th></tr>
                   </thead>
                   <tbody id="staffTableBody"></tbody>
                 </table>
               </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB: UPDATE MY LOGIN & SECURITY ==================== -->
+          <div id="pane-security" style="display:none;">
+            <div class="ops-card" style="max-width:720px;">
+              <span class="bento-pill">SELF-SERVICE CREDENTIAL MANAGEMENT</span>
+              <h2 style="margin:8px 0 6px; font-size:1.35rem;">Update My Admin / Account Login &amp; Password</h2>
+              <p style="font-size:0.86rem; color:var(--muted); margin:0 0 18px;">Change your sign-in email address, display name, hotline, or password. Your active JWT session refreshes immediately without signing you out.</p>
+              <form id="myCredsForm">
+                <div class="form-grid">
+                  <div class="field"><label for="myFullName">Display Name *</label><input id="myFullName" type="text" required></div>
+                  <div class="field"><label for="myPhone">Phone Number</label><input id="myPhone" type="tel"></div>
+                  <div class="field full"><label for="myNewEmail">Login Email Address *</label><input id="myNewEmail" type="email" required></div>
+                  <div class="field"><label for="myCurPass">Current Password (Required to confirm) *</label><input id="myCurPass" type="password" required placeholder="Enter current password"></div>
+                  <div class="field"><label for="myNewPass">New Password (Optional, min 8 chars)</label><input id="myNewPass" type="password" minlength="8" placeholder="Leave blank to keep current password"></div>
+                </div>
+                <button type="submit" id="myCredsSubmitBtn" class="btn btn-primary btn-flash" style="margin-top:16px;">🔐 Save Updated Login Credentials →</button>
+              </form>
             </div>
           </div>
 
@@ -435,6 +502,7 @@
     const ALLOWED_OPS_ROLES = ['md_owner', 'admin', 'sub_admin', 'staff'];
     let currentInventory = [];
     let currentMdUnits = [];
+    let currentStaffUsers = [];
     let activeTab = 'inventory';
 
     function flashMsg(text, isErr = false) {
@@ -448,7 +516,7 @@
     function switchTab(tab) {
       activeTab = tab;
       document.querySelectorAll('.ops-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
-      ['owner', 'inventory', 'orders', 'appointments', 'staff', 'directory'].forEach((id) => {
+      ['owner', 'inventory', 'orders', 'appointments', 'staff', 'directory', 'security'].forEach((id) => {
         const el = document.getElementById('pane-' + id);
         if (el) el.style.display = id === tab ? 'block' : 'none';
       });
@@ -528,6 +596,24 @@
       } catch (err) { flashMsg(err.message, true); }
     };
 
+    window.editAccount = function (id) {
+      const usr = currentStaffUsers.find((x) => Number(x.id) === Number(id));
+      if (!usr) return;
+      const me = UEC.getUser();
+      document.getElementById('staffEditCard').style.display = 'block';
+      document.getElementById('staffEditTitle').textContent = `Update Login & Role: ${usr.full_name} (${usr.email})`;
+      document.getElementById('edUserId').value = usr.id;
+      document.getElementById('edUserName').value = usr.full_name || '';
+      document.getElementById('edUserEmail').value = usr.email || '';
+      document.getElementById('edUserPhone').value = usr.phone || '';
+      document.getElementById('edUserRole').value = usr.role || 'staff';
+      document.getElementById('edUserBranch').value = usr.branch_id || 'vi-hq';
+      document.getElementById('edUserStatus').value = usr.status || 'active';
+      document.getElementById('edUserPass').value = '';
+      document.getElementById('edOptMd').style.display = (me && me.role === 'md_owner') ? '' : 'none';
+      document.getElementById('staffEditCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
     window.editMdUnit = function (id) {
       const u = currentMdUnits.find((x) => Number(x.id) === Number(id));
       if (!u) return;
@@ -559,6 +645,9 @@
         ? `👑 MD Owner Command — ${u.full_name}`
         : `Operations Portal — ${u.full_name}`;
       document.getElementById('opsUserMeta').textContent = `${u.email} · Role: ${u.role.replace('_', ' ').toUpperCase()} · Verified Session`;
+      if (document.getElementById('myFullName')) document.getElementById('myFullName').value = u.full_name || '';
+      if (document.getElementById('myPhone')) document.getElementById('myPhone').value = u.phone || '';
+      if (document.getElementById('myNewEmail')) document.getElementById('myNewEmail').value = u.email || '';
 
       const isMd = u.role === 'md_owner';
       const isAdmin = isMd || u.role === 'admin';
@@ -631,13 +720,15 @@
 
         if (isAdmin) {
           const stRes = await UEC.api('staff');
-          document.getElementById('staffTableBody').innerHTML = (stRes.users || []).map((usr) => `<tr>
+          currentStaffUsers = stRes.users || [];
+          document.getElementById('staffTableBody').innerHTML = currentStaffUsers.map((usr) => `<tr>
             <td><strong>${usr.full_name}</strong></td>
             <td><code>${usr.email}</code></td>
             <td><span class="bento-pill">${usr.role}</span></td>
             <td>${usr.branch_id || usr.organization || '—'}</td>
-            <td>${Number(usr.email_verified) ? '<span class="stock-ok-pill">✓ Verified</span>' : '<span class="bo-split-pill">Pending OTP</span>'}</td>
+            <td>${usr.status === 'suspended' ? '<span class="bo-split-pill" style="background:#fee2e2;color:#991b1b;">Suspended</span>' : (Number(usr.email_verified) ? '<span class="stock-ok-pill">✓ Active</span>' : '<span class="bo-split-pill">Pending OTP</span>')}</td>
             <td style="font-size:0.78rem; color:var(--muted);">${usr.last_login_at || 'Never'}</td>
+            <td><button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.74rem;" onclick="editAccount(${usr.id})">⚙ Edit / Reset</button></td>
           </tr>`).join('');
         }
 
@@ -814,6 +905,56 @@
           flashMsg(res.message || 'Staff account provisioned!');
           await loadAllOpsData();
         } catch (err) { flashMsg(err.message, true); }
+      });
+
+      document.getElementById('staffEditForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const res = await UEC.api('staff/update', {
+            method: 'POST',
+            body: {
+              id: Number(document.getElementById('edUserId').value || 0),
+              full_name: document.getElementById('edUserName').value.trim(),
+              email: document.getElementById('edUserEmail').value.trim().toLowerCase(),
+              phone: document.getElementById('edUserPhone').value.trim(),
+              role: document.getElementById('edUserRole').value,
+              branch_id: document.getElementById('edUserBranch').value,
+              status: document.getElementById('edUserStatus').value,
+              new_password: document.getElementById('edUserPass').value
+            }
+          });
+          document.getElementById('staffEditCard').style.display = 'none';
+          flashMsg(res.message || 'Account updated securely!');
+          await loadAllOpsData();
+        } catch (err) { flashMsg(err.message, true); }
+      });
+
+      document.getElementById('myCredsForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('myCredsSubmitBtn');
+        btn.disabled = true; btn.textContent = 'Saving...';
+        try {
+          const res = await UEC.api('auth/update-credentials', {
+            method: 'POST',
+            body: {
+              full_name: document.getElementById('myFullName').value.trim(),
+              phone: document.getElementById('myPhone').value.trim(),
+              new_email: document.getElementById('myNewEmail').value.trim().toLowerCase(),
+              current_password: document.getElementById('myCurPass').value,
+              new_password: document.getElementById('myNewPass').value
+            }
+          });
+          if (res.token) UEC.setToken(res.token);
+          document.getElementById('myCurPass').value = '';
+          document.getElementById('myNewPass').value = '';
+          await UEC.refreshBootstrap();
+          flashMsg(res.message || 'Your login credentials have been updated!');
+          await loadAllOpsData();
+        } catch (err) {
+          flashMsg(err.message, true);
+        } finally {
+          btn.disabled = false; btn.textContent = '🔐 Save Updated Login Credentials →';
+        }
       });
 
       document.getElementById('dirAddForm').addEventListener('submit', async (e) => {
