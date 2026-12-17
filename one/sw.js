@@ -11,8 +11,8 @@
 //     old shell, the old scripts and the old icon set all go at once.
 // The literal below is only the fallback for a bare /sw.js registration.
 const BUILD = (function () {
-  try { return new URL(self.location.href).searchParams.get('v') || 'v414_20261217'; }
-  catch (e) { return 'v414_20261217'; }
+  try { return new URL(self.location.href).searchParams.get('v') || 'v415_20261217'; }
+  catch (e) { return 'v415_20261217'; }
 })();
 const CACHE_NAME = 'one-' + BUILD;
 const STATIC_CACHE = 'one-static-' + BUILD;
@@ -137,8 +137,24 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets — stale-while-revalidate: serve fast, refresh in background
-  // (keeps offline speed but guarantees a new deploy is picked up on the next load)
+  // CSS and JS assets — NETWORK FIRST so iPhone Safari/PWA ALWAYS receives
+  // layout/CSS fixes immediately on refresh (cache is offline fallback only).
+  if (url.pathname.endsWith('.css') || url.pathname.endsWith('.js') || url.pathname.endsWith('.json')) {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(DYNAMIC_CACHE).then(cache => cache.put(request, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
+
+  // Other static assets (images/icons/fonts) — stale-while-revalidate
   event.respondWith(
     caches.match(request)
       .then(cached => {

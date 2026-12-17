@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="one-build" content="v414-20261217-edge2edge">
-  <meta name="one-version" content="4.1.4">
+  <meta name="one-build" content="v415-20261217-zero-gap">
+  <meta name="one-version" content="4.1.5">
   <title>ONE Passport — Your Personal Operating System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,7 @@
        so anyone who never loads index.html was never told a new build existed
        and simply kept whatever shell the service worker had cached. -->
   <script src="one-updater.js?v=49e75f1085" defer></script>
-  <script src="one-upgrade.js?v=414" defer></script>
+  <script src="one-upgrade.js?v=415" defer></script>
   <script src="qr.min.js?v=e259e455fb" defer></script>
   <script src="one-polish.js?v=b9b2b6bdef" defer></script>
   <script src="one-academy-content.js?v=b93d6caf96" defer></script>
@@ -859,8 +859,8 @@
            oneDockMeasure reads this very value back (never the viewport) so the
            page's bottom clearance follows it and the last card on a screen ends
            exactly at the panel's top edge. */
-        --one-dock-gap:2px;
-        bottom:max(2px,calc(env(safe-area-inset-bottom,0px) - 28px)) !important;
+        --one-dock-gap:0px;
+        bottom:0px !important;
         width:auto !important;
         padding:0 !important;
         background:transparent !important;border-top:0 !important;box-shadow:none !important;
@@ -1277,9 +1277,9 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
      the 8px the design asks for. A gap that does not depend on env() is also the
      only kind that can be verified from a desktop: what the measurement harness
      reads at 390x844 is what the phone shows. */
-  body #mTabbar{left:max(14px,env(safe-area-inset-left,0px)) !important;right:max(14px,env(safe-area-inset-right,0px)) !important;--one-dock-gap:2px;bottom:max(2px,calc(env(safe-area-inset-bottom,0px) - 28px)) !important}
+  body #mTabbar{left:14px !important;right:14px !important;--one-dock-gap:0px;bottom:0px !important}
   body.chat-open #mTabbar{display:none !important;visibility:hidden !important;pointer-events:none !important}
-  @media(max-width:820px){#mTabbar#mTabbar{bottom:max(2px,calc(env(safe-area-inset-bottom,0px) - 28px)) !important}}
+  @media(max-width:820px){#mTabbar#mTabbar{bottom:0px !important}}
   body #mTabbar .dock-glass{min-height:64px !important;padding:6px 8px !important;gap:2px !important;border-radius:32px !important;border-color:var(--one-glass-edge,var(--line-2)) !important;background:var(--one-glass-dock,var(--dock-glass)) !important}
   body #mTabbar .one-dock-btn{min-height:50px !important;justify-content:center !important;gap:3px !important;color:var(--dock-text);padding:0 !important}
   body #mTabbar .one-dock-btn .dk{width:48px !important;height:29px !important;border:0;align-self:center !important}
@@ -1310,7 +1310,7 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
 }
 </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=414b">
+  <link rel="stylesheet" href="one-v3-polish.css?v=415">
 </head>
 <body class="one-dash-body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -3487,7 +3487,7 @@ window.oneGoFromMenu = oneGoFromMenu;
 // be slow on a bad connection. So this wrapper WAITS for the module, SELF-HEALS
 // by re-fetching the script once (cache-busted), and always finishes on a real
 // screen the user can leave.
-var ONE_MODULE_SRC = { ONE_UP: 'one-upgrade.js?v=414', ONE_ACADEMY: 'one-academy.js?v=064085f240', ONE_FEATURES: 'one-life.js?v=f0e9a095ac' };
+var ONE_MODULE_SRC = { ONE_UP: 'one-upgrade.js?v=415', ONE_ACADEMY: 'one-academy.js?v=064085f240', ONE_FEATURES: 'one-life.js?v=f0e9a095ac' };
 function oneModRoute(mod, fn, label, arg){
   return function(el){
     var M = window[mod];
@@ -21779,9 +21779,10 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
          is sitting on top of it. Nothing captures or re-derives the base from
          the computed style: that is what used to freeze a safe-area inset into
          the dock's position and leave it 34px off the rim on a notched phone. */
-      /* v4.1.0: Keep dock flush at 3px from bottom on all pages without floating lift */
-      '  bottom:calc(3px + env(safe-area-inset-bottom,0px))!important}',
-      '  body.chat-open #mTabbar#mTabbar,body.chatlist-open #mTabbar#mTabbar,body.side-open #mTabbar#mTabbar{display:flex!important;visibility:visible!important}',
+      /* v4.1.5: Strictly 0px below dock on EVERY device including iPhone 12 Pro (zero safe-area gap) */
+      '  bottom:0px!important}',
+      '  body.chatlist-open #mTabbar#mTabbar,body.side-open #mTabbar#mTabbar{display:flex!important;visibility:visible!important;bottom:0px!important}',
+      '  body.chat-open #mTabbar#mTabbar{display:none!important;visibility:hidden!important;pointer-events:none!important}',
       /* Bigger, bolder glyphs: 26px on a 2.15 stroke reads like the modern
          system bars at arm’s length without changing the bar’s height. */
       '  #mTabbar .one-dock-btn .dk{width:52px;height:31px;border-radius:100px}',
@@ -21792,11 +21793,11 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
          thicker" instead of "the icon, chosen". */
       '  #mTabbar .one-dock-btn.active .dk .ic-f svg{fill:currentColor}',
       '  #mTabbar .one-dock-btn span.dl{font-size:10.5px;font-weight:800;letter-spacing:.1px}',
-      '  #mTabbar .dock-glass{min-height:64px}',
-      /* The chat keeps the composer clear of the bar it can no longer hide. */
-      '  body.chat-open #chatComposer{padding-bottom:calc(12px + env(safe-area-inset-bottom))!important}',
-      '  body.chat-open #chatMsgs{padding-bottom:6px!important}',
-      '  body.chat-open .content{padding-bottom:var(--onex-dock-h,74px)!important}',
+      '  #mTabbar .dock-glass{height:58px!important;min-height:58px!important}',
+      /* Open chat runs 100% edge-to-edge top=0 to bottom=0 with composer flush at bottom */
+      '  body.chat-open #chatComposer{padding-bottom:8px!important}',
+      '  body.chat-open #chatMsgs{padding-bottom:8px!important}',
+      '  body.chat-open .content{padding:0!important}',
       '}',
       /* ── PAGE HERO (compact, portable liquid-glass command header) ─────── */
       '#C > .onex-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:16px 18px 15px;margin-bottom:14px;color:#E8EAED;',
@@ -22118,10 +22119,9 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
        change re-hides it for a frame. */
     try {
       if (bar.dataset.chatHidden) delete bar.dataset.chatHidden;
-      if (document.body.classList.contains('chat-open')) { /* keep the bar, drop the flag */ }
+      bar.style.setProperty('bottom', '0px', 'important');
     } catch (e) {}
     var h = dockHeight();
-    dockLift();
     return h;
   }
   function watchDock() {
