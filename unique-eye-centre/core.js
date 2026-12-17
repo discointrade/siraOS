@@ -209,12 +209,21 @@
     }
     const sep = route.includes('?') ? '&' : '?';
     const url = `${API_BASE}?route=${encodeURIComponent(route.split('?')[0])}${route.includes('?') ? '&' + route.split('?')[1] : ''}${method === 'GET' ? '&_t=' + Date.now() : ''}`;
-    const res = await fetch(url, {
-      method,
-      headers,
-      credentials: 'include',
-      body: isForm ? opts.body : (opts.body ? (typeof opts.body === 'string' ? opts.body : JSON.stringify(opts.body)) : undefined)
-    });
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const isCrossOrigin = API_BASE.startsWith('http');
+    const timer = ctrl && isCrossOrigin && route === 'bootstrap' ? setTimeout(() => ctrl.abort(), 2400) : null;
+    let res;
+    try {
+      res = await fetch(url, {
+        method,
+        headers,
+        credentials: 'include',
+        signal: ctrl ? ctrl.signal : undefined,
+        body: isForm ? opts.body : (opts.body ? (typeof opts.body === 'string' ? opts.body : JSON.stringify(opts.body)) : undefined)
+      });
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
     const text = await res.text();
     let json = null;
     try { json = JSON.parse(text); } catch {
@@ -389,10 +398,21 @@
     if (!prod) { showToast('Item is still loading — try again in a moment.'); return; }
     const cart = loadCart();
     const existing = cart.find((c) => String(c.id) === String(prod.id));
+    const snapItem = {
+      id: prod.id,
+      sku: prod.sku,
+      description: prod.description,
+      brand: prod.brand,
+      category: prod.category,
+      unit_price: prod.unit_price,
+      quantity: prod.quantity,
+      backorder_lead_time: prod.backorder_lead_time,
+      image_url: prod.image_url
+    };
     if (existing) {
-      existing.qty += Math.max(1, Number(qty) || 1);
+      Object.assign(existing, snapItem, { qty: existing.qty + Math.max(1, Number(qty) || 1) });
     } else {
-      cart.push({ id: prod.id, sku: prod.sku, qty: Math.max(1, Number(qty) || 1) });
+      cart.push({ ...snapItem, qty: Math.max(1, Number(qty) || 1) });
     }
     saveCart(cart);
     refreshCartUI();
@@ -431,7 +451,8 @@
     let hasBackorder = false;
 
     cart.forEach((c) => {
-      const prod = runtime.inventory.find((p) => String(p.id) === String(c.id) || p.sku === c.sku);
+      const liveProd = runtime.inventory.find((p) => String(p.id) === String(c.id) || p.sku === c.sku);
+      const prod = liveProd || (c.description ? normalizeProduct(c) : null);
       if (!prod) return;
       const qty = Math.max(1, Number(c.qty) || 1);
       const inStockQty = Math.min(Math.max(0, prod.quantity), qty);
@@ -844,9 +865,9 @@
 
     const navItems = [
       { id: 'home', href: 'index.html', label: 'Home' },
-      { id: 'oems', href: 'oems.html', label: 'Keeler & OEMs' },
+      { id: 'oems', href: 'oems.html', label: 'Keeler OEMs' },
       { id: 'shop', href: 'shop.html', label: 'Shop' },
-      { id: 'team', href: 'team.html', label: 'Team & Directory' },
+      { id: 'team', href: 'team.html', label: 'Team' },
       { id: 'branches', href: 'branches.html', label: 'Branches' },
       { id: 'outreach', href: 'outreach.html', label: 'Outreach' },
       { id: 'contact', href: 'contact.html', label: 'Contact' }
