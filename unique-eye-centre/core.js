@@ -12,13 +12,10 @@
   const CART_KEY  = 'uec_session_cart_v5';
   const CURR_KEY  = 'uec_session_curr_v5';
 
-  // Auto-resolve live production PHP/MySQL API URL
+  // Auto-resolve live production Cloudflare Edge D1 + Workers AI API URL (always-on everywhere)
+  const CLOUDFLARE_EDGE_API = 'https://unique-eye-api.discointrade-378.workers.dev/api/index.php';
   function resolveApiBase() {
-    const h = (window.location.hostname || '').toLowerCase();
-    if (h === 'uniqueeyecentreltd.com' || h === 'www.uniqueeyecentreltd.com' || h === 'localhost' || h === '127.0.0.1') {
-      return 'api/index.php';
-    }
-    return 'https://uniqueeyecentreltd.com/api/index.php';
+    return CLOUDFLARE_EDGE_API;
   }
   const API_BASE = resolveApiBase();
 
@@ -239,7 +236,7 @@
     const text = await res.text();
     let json = null;
     try { json = JSON.parse(text); } catch {
-      throw new Error(`API returned non-JSON (HTTP ${res.status}). Ensure uniqueeyecentreltd.com DNS points to Freehostia.`);
+      throw new Error(`API returned non-JSON (HTTP ${res.status}). Please retry in a moment.`);
     }
     if (!res.ok || (json && json.ok === false)) {
       const err = new Error((json && json.error) || `Request failed (${res.status})`);
@@ -260,6 +257,18 @@
     services: 'Clinical & Biomed Services'
   };
 
+  function resolveAutoProductPhotoUrl(name, brand, cat, sku) {
+    return `${API_BASE}?route=product-image&sku=${encodeURIComponent(sku || name)}&name=${encodeURIComponent(name || 'Ophthalmic Equipment')}&brand=${encodeURIComponent(brand || '')}&cat=${encodeURIComponent(cat || '')}`;
+  }
+
+  function resolveProductImage(rawUrl, desc, brand, cat, sku) {
+    const u = String(rawUrl || '').trim();
+    if (!u || u.endsWith('.svg') || u.includes('api/product-image.php')) {
+      return resolveAutoProductPhotoUrl(desc, brand, cat, sku);
+    }
+    return u;
+  }
+
   function normalizeProduct(row) {
     const qty = Number(row.quantity ?? row.stock ?? 0);
     const price = Number(row.unit_price ?? row.priceNgn ?? 0);
@@ -267,6 +276,7 @@
     const cat = String(row.category ?? row.cat ?? 'diagnostics');
     const brand = String(row.brand ?? 'Unique Eye Supply');
     const sku = String(row.sku ?? ('UEC-' + String(row.sn || row.id || 0).padStart(3, '0')));
+    const resolvedImg = resolveProductImage(row.image_url || row.img, desc, brand, cat, sku);
     return {
       id: Number(row.id ?? row.sn ?? 0),
       sn: Number(row.sn ?? row.id ?? 0),
@@ -282,8 +292,8 @@
       cat,
       catLabel: CAT_LABELS[cat] || 'Ophthalmic Stock',
       brand,
-      image_url: row.image_url || row.img || generateProductImageDataUri(desc, brand, cat, sku),
-      img: row.image_url || row.img || generateProductImageDataUri(desc, brand, cat, sku),
+      image_url: resolvedImg,
+      img: resolvedImg,
       short_desc: row.short_desc || row.desc || `${brand} clinical stock · Backorder lead time: ${row.backorder_lead_time || '2–3 Weeks'}.`,
       desc: row.short_desc || row.desc || `${brand} clinical stock · Backorder lead time: ${row.backorder_lead_time || '2–3 Weeks'}.`,
       allow_backorder: row.allow_backorder !== false && row.allow_backorder !== 0,
@@ -1215,6 +1225,8 @@
     formatMoney,
     showToast,
     generateProductImageDataUri,
+    resolveAutoProductPhotoUrl,
+    resolveProductImage,
     addToCart,
     updateCartQty,
     clearCart,

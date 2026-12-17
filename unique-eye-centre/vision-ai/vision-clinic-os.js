@@ -9,13 +9,7 @@
 (function () {
   'use strict';
 
-  const API_BASE = (() => {
-    const h = (window.location.hostname || '').toLowerCase();
-    if (h === 'uniqueeyecentreltd.com' || h === 'www.uniqueeyecentreltd.com' || h === 'localhost' || h === '127.0.0.1') {
-      return '../api/index.php';
-    }
-    return 'https://uniqueeyecentreltd.com/api/index.php';
-  })();
+  const API_BASE = 'https://unique-eye-api.discointrade-378.workers.dev/api/index.php';
 
   const JWT_KEY = 'uec_clinic_jwt_v5';
 
@@ -55,7 +49,7 @@
     const text = await res.text();
     let json = null;
     try { json = JSON.parse(text); } catch {
-      throw new Error('Server API unavailable until uniqueeyecentreltd.com DNS points to Freehostia.');
+      throw new Error(`Clinic OS API returned non-JSON (HTTP ${res.status}). Please retry.`);
     }
     if (!res.ok || (json && json.ok === false)) {
       throw new Error((json && json.error) || `Request failed (${res.status})`);

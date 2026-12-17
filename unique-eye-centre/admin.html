@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5.0">
+  <link rel="stylesheet" href="styles.css?v=5.2">
   <style>
     .ops-gate-wrap { min-height: 76vh; display: flex; align-items: center; justify-content: center; padding: 120px 20px 60px; background: radial-gradient(circle at 20% 20%, #0d255b 0%, #040d24 68%); }
     .ops-gate-card { width: min(460px, 100%); background: #fff; border-radius: 26px; padding: 34px 30px; box-shadow: 0 30px 70px rgba(0,0,0,0.45); }
@@ -28,7 +28,7 @@
     .kpi-card.gold strong { color: #fff; }
     .ops-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; margin-bottom: 22px; box-shadow: 0 8px 24px rgba(4,13,36,0.04); }
     .excel-drop { border: 2px dashed #93c5fd; border-radius: 16px; padding: 20px; background: #f0f7ff; display: grid; gap: 12px; }
-    .inv-thumb { width: 52px; height: 38px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: #07132f; }
+    .inv-thumb { width: 56px; height: 44px; object-fit: contain; padding: 3px; border-radius: 9px; border: 1px solid var(--line); background: #ffffff; }
     .ops-msg { padding: 11px 14px; border-radius: 12px; font-size: 0.84rem; font-weight: 700; margin: 10px 0; display: none; }
     .ops-msg.ok { display: block; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
     .ops-msg.err { display: block; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
@@ -47,7 +47,7 @@
           <img src="media/uec-logo.svg" alt="Unique Eye Centre" style="width:50px; height:34px; object-fit:contain;">
           <div>
             <strong style="font-family:var(--font-display); font-size:1.2rem; color:#040d24; display:block;">Unique Eye Centre Account</strong>
-            <span style="font-size:0.78rem; color:var(--muted);">JWT Secured · MySQL 8.4 Authentication</span>
+            <span style="font-size:0.78rem; color:var(--muted);">JWT Secured · Cloudflare Edge D1 + AI Studio</span>
           </div>
         </div>
         <p style="font-size:0.86rem; color:var(--muted); margin:0 0 18px; line-height:1.5;">
@@ -78,7 +78,7 @@
         <div class="wrap">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
             <div>
-              <div style="font-size:0.74rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#7dd3fc;">UNIQUE EYE CENTRE LIMITED · LIVE MYSQL ERP</div>
+              <div style="font-size:0.74rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#7dd3fc;">UNIQUE EYE CENTRE LIMITED · LIVE CLOUDFLARE EDGE ERP</div>
               <h1 id="opsWelcomeTitle" style="color:#fff; font-size:clamp(1.6rem,3vw,2.3rem); margin:6px 0 6px;">Operations Command Portal</h1>
               <div id="opsUserMeta" style="font-size:0.86rem; color:#cbd5e1;">—</div>
             </div>
@@ -266,7 +266,14 @@
                     </select>
                   </div>
                   <div class="field"><label>Brand / OEM</label><input id="fBrand" type="text" placeholder="Auto-detected (Keeler, Heine, Labomed...)"></div>
-                  <div class="field"><label>Custom Image URL (Leave blank to Auto-Generate)</label><input id="fImg" type="text" placeholder="Auto-generates crisp studio image when blank"></div>
+                  <div class="field">
+                    <label>Product Photo (Auto-Detects &amp; Generates Real Studio Photo when blank)</label>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                      <img id="fImgPreview" src="" alt="" style="width:46px; height:46px; object-fit:contain; border-radius:10px; border:1px solid var(--line); background:#fff; padding:2px; display:none; flex-shrink:0;">
+                      <input id="fImg" type="text" placeholder="Leave blank to auto-detect & generate real AI photo" style="flex:1; min-width:0;">
+                      <button type="button" id="btnGenRealPhoto" class="btn btn-outline btn-sm" style="white-space:nowrap; font-size:0.76rem; padding:8px 11px;">✨ Auto AI Photo</button>
+                    </div>
+                  </div>
                 </div>
                 <div style="display:flex; gap:18px; margin:12px 0; font-size:0.84rem; font-weight:700;">
                   <label style="display:flex; align-items:center; gap:7px;"><input type="checkbox" id="fAllowBo" checked> Enable Customer Backorders when Out of Stock / Qty Exceeded</label>
@@ -497,7 +504,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=5.0"></script>
+  <script src="core.js?v=5.2"></script>
   <script>
     const ALLOWED_OPS_ROLES = ['md_owner', 'admin', 'sub_admin', 'staff'];
     let currentInventory = [];
@@ -562,6 +569,7 @@
           <td><span style="font-size:0.8rem; font-weight:800; color:#92400e; background:#fef3c7; padding:3px 9px; border-radius:999px;">⏳ ${it.backorder_lead_time}</span></td>
           <td style="white-space:nowrap;">
             ${canEdit ? `<button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.75rem;" onclick="editItem(${it.id})">Edit</button>` : '<span style="color:var(--muted);font-size:0.76rem;">View</span>'}
+            ${canEdit ? `<button type="button" class="btn btn-outline btn-sm" title="Auto-detect & regenerate real AI studio photo" style="padding:4px 8px; font-size:0.75rem; margin-left:4px;" onclick="regenProductPhoto(${it.id}, this)">📷</button>` : ''}
             ${canDel ? `<button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.75rem; color:var(--crimson); margin-left:4px;" onclick="deleteItem(${it.id}, '${it.description.replace(/'/g, '')}')">✕</button>` : ''}
           </td>
         </tr>`;
@@ -582,9 +590,30 @@
       document.getElementById('fCat').value = it.category || 'diagnostics';
       document.getElementById('fBrand').value = it.brand || '';
       document.getElementById('fImg').value = it.image_url || '';
+      const prev = document.getElementById('fImgPreview');
+      if (prev) { prev.src = it.image_url || ''; prev.style.display = it.image_url ? 'block' : 'none'; }
       document.getElementById('fAllowBo').checked = it.allow_backorder !== false;
       document.getElementById('fFeatured').checked = !!it.featured;
       document.getElementById('itemFormCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    window.regenProductPhoto = async function (id, btnEl) {
+      const it = currentInventory.find((x) => x.id === id);
+      if (!it) return;
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳'; }
+      try {
+        const res = await UEC.api('inventory/generate-image', {
+          method: 'POST',
+          body: { id: it.id, sku: it.sku, description: it.description, brand: it.brand, category: it.category, force: true, update_db: true }
+        });
+        flashMsg(`Generated fresh real studio photograph for ${it.description}!`);
+        await UEC.refreshBootstrap();
+        await loadAllOpsData();
+      } catch (err) {
+        flashMsg(err.message || 'AI photo generation failed.', true);
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = '📷'; }
+      }
     };
 
     window.deleteItem = async function (id, name) {
@@ -825,8 +854,38 @@
         document.getElementById('invItemForm').reset();
         document.getElementById('fId').value = '0';
         document.getElementById('fLead').value = '2–3 Weeks';
-        document.getElementById('itemFormTitle').textContent = 'Add New Stock Product (Auto-Generates Image)';
+        const prev = document.getElementById('fImgPreview');
+        if (prev) { prev.src = ''; prev.style.display = 'none'; }
+        document.getElementById('itemFormTitle').textContent = 'Add New Stock Product (Auto-Detects & Generates Real Studio Photo)';
         document.getElementById('itemFormCard').style.display = 'block';
+      });
+
+      document.getElementById('btnGenRealPhoto')?.addEventListener('click', async () => {
+        const desc = document.getElementById('fDesc').value.trim();
+        if (!desc) { flashMsg('Enter the product DESCRIPTION first so AI can detect the exact instrument.', true); return; }
+        const btn = document.getElementById('btnGenRealPhoto');
+        btn.disabled = true; btn.textContent = '⏳ Generating...';
+        try {
+          const res = await UEC.api('inventory/generate-image', {
+            method: 'POST',
+            body: {
+              id: Number(document.getElementById('fId').value || 0),
+              description: desc,
+              brand: document.getElementById('fBrand').value.trim(),
+              category: document.getElementById('fCat').value,
+              force: true,
+              update_db: false
+            }
+          });
+          document.getElementById('fImg').value = res.image_url;
+          const prev = document.getElementById('fImgPreview');
+          if (prev) { prev.src = res.image_url; prev.style.display = 'block'; }
+          flashMsg(`Auto-detected "${desc}" and generated real studio product photograph!`);
+        } catch (err) {
+          flashMsg(err.message || 'Auto AI photo generation failed.', true);
+        } finally {
+          btn.disabled = false; btn.textContent = '✨ Auto AI Photo';
+        }
       });
 
       document.getElementById('invItemForm').addEventListener('submit', async (e) => {
