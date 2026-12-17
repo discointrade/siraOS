@@ -32,6 +32,7 @@ $palettes = [
     'services'       => ['#081733', '#153466', '#d41e28', '#93c5fd', 'CLINICAL SERVICE']
 ];
 [$bg1, $bg2, $acc1, $acc2, $catTag] = $palettes[$cat] ?? $palettes['diagnostics'];
+$eCatTag = htmlspecialchars($catTag, ENT_QUOTES, 'UTF-8');
 
 // Choose crisp domain-accurate ophthalmic hardware vector silhouette
 if (preg_match('/FRAME|EYEWEAR|GLASS|SUNGLASS/', $u)) {
@@ -138,7 +139,7 @@ echo <<<SVG
 
   <!-- Bottom Label Strip -->
   <rect x="0" y="314" width="600" height="106" fill="rgba(4,11,29,0.78)"/>
-  <text x="28" y="343" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="11" fill="{$acc2}" letter-spacing="1.4">{$catTag} · UNIQUE EYE CENTRE LTD</text>
+  <text x="28" y="343" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="11" fill="{$acc2}" letter-spacing="1.4">{$eCatTag} · UNIQUE EYE CENTRE LTD</text>
   <text x="28" y="376" font-family="Outfit,Inter,Arial,sans-serif" font-weight="900" font-size="22" fill="#ffffff">{$eName}</text>
   <text x="28" y="399" font-family="Inter,Arial,sans-serif" font-weight="600" font-size="11.5" fill="rgba(226,238,255,0.72)">Authentic Clinical Stock · Nationwide Delivery &amp; Backorder Support</text>
 </svg>

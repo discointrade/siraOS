@@ -334,7 +334,7 @@
         return `
           <article class="product-card" data-specular>
             <div class="prod-img-wrap">
-              <img src="${p.image_url}" alt="${p.description}" decoding="async">
+              <img src="${p.image_url}" alt="${p.description}" decoding="async" onerror="this.src=UEC.generateProductImageDataUri('${p.description.replace(/'/g, '')}','${p.brand.replace(/'/g, '')}','${p.category}','${p.sku}')">
               <span class="prod-badge">${p.brand}</span>
               <span class="prod-brand-pill">S/N #${p.sn}</span>
             </div>

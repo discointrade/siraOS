@@ -372,7 +372,7 @@ class UecDb
                     $slug = preg_replace('/[^A-Z0-9]+/', '', strtoupper($desc));
                     $sku = 'UEC-' . str_pad((string)$sn, 3, '0', STR_PAD_LEFT) . '-' . substr($slug ?: 'ITEM', 0, 6);
                     $lineTotal = (float)$qty * (float)$price;
-                    $imgUrl = 'api/product-image.php?name=' . rawurlencode($desc) . '&brand=' . rawurlencode($brand) . '&cat=' . rawurlencode($cat) . '&sku=' . rawurlencode($sku);
+                    $imgUrl = 'media/inventory/sn-' . str_pad((string)$sn, 3, '0', STR_PAD_LEFT) . '.svg';
                     $shortDesc = "Official Unique Eye Centre Limited stock item ($brand) · S/N #$sn. Backorder supported for quantities beyond current warehouse stock (Est. $lead).";
                     $feat = in_array($sn, $featuredSns, true) ? 1 : 0;
                     $stmtI->bind_param('issiddsssssi', $sn, $sku, $desc, $qty, $price, $lineTotal, $cat, $brand, $imgUrl, $shortDesc, $lead, $feat);
