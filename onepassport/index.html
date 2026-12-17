@@ -60,9 +60,16 @@
       display: grid; place-items: center; font-weight: 900; font-size: 1rem; color: #fff;
       box-shadow: 0 8px 22px rgba(0, 102, 255, 0.35); flex-shrink: 0;
     }
-    .op-brand-title { font-weight: 800; font-size: 1.02rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 6px; }
-    .op-brand-sub { font-size: 0.72rem; color: var(--emerald); font-weight: 700; display: flex; align-items: center; gap: 5px; }
-    .op-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); display: inline-block; }
+    .op-brand-title { font-weight: 800; font-size: 0.96rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .op-brand-sub { font-size: 0.70rem; color: var(--emerald); font-weight: 700; display: flex; align-items: center; gap: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .op-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); display: inline-block; flex-shrink: 0; }
+    .op-top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    @media (max-width: 480px) {
+      .op-topbar { padding: calc(12px + var(--safe-top)) 12px 10px; gap: 8px; }
+      .op-brand-sub { display: none; }
+      .op-v4-link { display: none !important; }
+      .op-pin-pill { padding: 6px 10px; font-size: 0.72rem; }
+    }
 
     .op-pin-pill {
       display: inline-flex; align-items: center; gap: 6px;
@@ -274,11 +281,11 @@
       <div class="op-brand">
         <div class="op-logo-mark">1P</div>
         <div style="min-width:0;">
-          <div class="op-brand-title">ONE Passport <span style="font-size:0.68rem; color:#60a5fa; font-weight:800;">v10.5</span></div>
+          <div class="op-brand-title">ONE Passport <span style="font-size:0.68rem; color:#60a5fa; font-weight:800;">v4.4</span></div>
           <div class="op-brand-sub"><span class="op-dot"></span> Encrypted Ping PIN &amp; HD VoIP</div>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><a href="../one/" style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;font-size:0.75rem;font-weight:800;text-decoration:none;white-space:nowrap">✨ ONE Passport v4.0 →</a><button type="button" class="op-pin-pill" id="topPinCopy" title="Tap to copy your Ping PIN">PIN: <span id="topPinVal">1P-…</span> 📋</button></div>
+      <div class="op-top-actions"><a class="op-v4-link" href="../one/" style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;font-size:0.75rem;font-weight:800;text-decoration:none;white-space:nowrap">✨ ONE Portal v4.4 →</a><button type="button" class="op-pin-pill" id="topPinCopy" title="Tap to copy your Ping PIN">PIN: <span id="topPinVal">1P-…</span> 📋</button></div>
     </header>
 
     <!-- Main Content Views -->
