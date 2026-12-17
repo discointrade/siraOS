@@ -530,7 +530,7 @@
       };
       V.state.triageQueue.unshift(alertItem);
       V.logAudit(prof.name, `AI Emergency Triage classified as ${level} (${alertItem.id})`);
-      V.emit();
+      V.emit(`Urgent Triage Alert (${level}) from ${prof.name}`);
 
       document.getElementById('triageResultBox').innerHTML = `
         <div class="card-header">
@@ -546,7 +546,7 @@
           <span class="badge cyan">Synced</span>
         </div>
         <div class="cta-row">
-          <button class="btn btn-sm btn-cyan" data-goto="clinic">Open Clinic Priority Queue</button>
+          <button class="btn btn-sm btn-cyan" data-goto="appointments">📅 Book Urgent Visit / Message Doctor</button>
           <button class="btn btn-sm" data-goto="virtual">Ask 24/7 Virtual Clinic</button>
         </div>
       `;
@@ -862,7 +862,7 @@
 
       <!-- Family Vault Cards -->
       <div class="grid-3" style="margin-bottom:14px;">
-        ${V.state.profiles.map((p) => `
+        ${V.getScopedProfiles().map((p) => `
           <div class="card" style="${p.id === prof.id ? 'border-color:var(--accent-2);' : ''}">
             <div class="card-header" style="margin-bottom:8px;">
               <div>

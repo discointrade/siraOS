@@ -100,7 +100,7 @@
           <button class="btn btn-sm btn-cyan" data-goto="family">+ Manage Family</button>
         </div>
         <div class="tab-bar" style="margin-bottom:0;">
-          ${V.state.profiles.map((p) => `
+          ${V.getScopedProfiles().map((p) => `
             <button class="pill-btn ${p.id === prof.id ? 'active' : ''}" data-switch-prof="${V.esc(p.id)}">
               ${p.category === 'child' ? '🧒' : p.category === 'elderly' ? '👴' : '👤'} ${V.esc(p.name)} (${p.age}y)
             </button>
@@ -215,8 +215,8 @@
               <button class="quick-tile" data-goto="lab"><span class="quick-tile-ico">🧪</span><span class="quick-tile-title">Digital Eye Lab</span><span class="quick-tile-sub">Acuity, Ishihara, Contrast, Amsler</span></button>
               <button class="quick-tile" data-goto="monitor"><span class="quick-tile-ico">⏱️</span><span class="quick-tile-title">Vision Monitor</span><span class="quick-tile-sub">20-20-20 breaks & screen health</span></button>
               <button class="quick-tile" data-goto="rx"><span class="quick-tile-ico">💊</span><span class="quick-tile-title">Rx & Surgery</span><span class="quick-tile-sub">Drops, glasses & recovery tracker</span></button>
-              <button class="quick-tile" data-goto="virtual"><span class="quick-tile-ico">🤖</span><span class="quick-tile-title">24/7 Virtual Clinic</span><span class="quick-tile-sub">AI concierge & booking</span></button>
-              <button class="quick-tile" data-goto="saas"><span class="quick-tile-ico">🏥</span><span class="quick-tile-title">Clinic SaaS</span><span class="quick-tile-sub">Subscribe & white-label clinic</span></button>
+              <button class="quick-tile" data-goto="profile"><span class="quick-tile-ico">🪪</span><span class="quick-tile-title">Medical Profile</span><span class="quick-tile-sub">Vision Pass, history &amp; clinic link</span></button>
+              <button class="quick-tile" data-goto="appointments"><span class="quick-tile-ico">📅</span><span class="quick-tile-title">My Clinic &amp; Video</span><span class="quick-tile-sub">Book visit &amp; doctor chat</span></button>
             </div>
           </div>
         </div>
@@ -818,7 +818,7 @@
               </div>
               <div class="cta-row">
                 <button class="btn btn-emerald" id="btnTransmitScan">📤 Transmit to ${V.esc(tenant.shortName)} Inbox</button>
-                <button class="btn" data-goto="doctor">🩺 View Doctor Clinical Brief</button>
+                <button class="btn" data-goto="appointments">📅 Message / Book My Clinic</button>
               </div>
             ` : `
               <p class="card-sub" style="margin-bottom:12px;">Capture a high-quality live eye frame or upload an eye photograph (or run one of the 18 AI Screening Modules below) to generate your structured screening report.</p>
@@ -1073,8 +1073,9 @@
         if (!exists) {
           rt.lastReport.status = 'Transmitted · Pending Clinician Sign-Off';
           V.state.scans.unshift(Object.assign({}, rt.lastReport));
+          tenant.scansUsed = (tenant.scansUsed || 0) + 1;
           V.logAudit(prof.name, `Transmitted AI Smart Scan ${rt.lastReport.id} to ${tenant.name} Remote Screening Inbox`);
-          V.emit();
+          V.emit(`New AI Smart Eye Scan from ${prof.name}`);
         }
         V.toast(`Transmitted securely to ${tenant.shortName} Remote Screening Inbox!`);
       });
