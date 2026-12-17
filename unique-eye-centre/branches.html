@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.3">
+  <link rel="stylesheet" href="styles.css?v=4.4">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -20,7 +20,7 @@
         <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Multi-State Branches &amp; Logistics</span></div>
         <div class="eyebrow"><i class="live-pulse-dot"></i><span id="liveStatusHero">Checking Victoria Island WAT Hours…</span></div>
         <h1>Multi-State Branches &amp; <span class="hl-emerald">All-36-States</span> Logistics.</h1>
-        <p>From our Victoria Island Flagship HQ at Edo House to our regional hubs in Garki (Abuja FCT), Palm Groove (Lagos Mainland), and Ajah/Lekki—plus insured air and doorstep delivery to every state in Nigeria.</p>
+        <p>From our Victoria Island Flagship HQ at Edo House to our active Lagos &amp; regional branches in Fola Agoro, Shomolu, Ajah, Palm Groove, and Garki (Abuja FCT)—plus insured air and doorstep delivery to every state in Nigeria.</p>
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
           <a href="book.html" class="btn btn-white-glow btn-flash btn-lg">Book Branch Visit →</a>
           <a href="orders.html" class="btn btn-primary btn-lg">Track Live Shipment</a>
@@ -39,10 +39,13 @@
         </div>
 
         <div class="branch-filter-tabs" role="tablist" aria-label="Filter branches by state">
-          <button type="button" class="branch-tab active" data-bfilter="all">All Active Hubs</button>
-          <button type="button" class="branch-tab" data-bfilter="lagos">Lagos State (VI HQ · Mainland · Ajah)</button>
+          <button type="button" class="branch-tab active" data-bfilter="all">All Active Branches</button>
+          <button type="button" class="branch-tab" data-bfilter="lagos">Lagos State (VI HQ · Fola Agoro · Shomolu · Ajah · Palm Groove)</button>
           <button type="button" class="branch-tab" data-bfilter="abuja">Abuja FCT (Garki Hub)</button>
         </div>
+
+        <!-- Direct Department & Executive Hotlines Bar -->
+        <div id="deptHotlinesStrip" style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:0 0 26px;"></div>
 
         <div class="states-banner-grid" id="branchesGrid"></div>
 
@@ -110,7 +113,7 @@
                 <label for="calcState">Destination State / Zone</label>
                 <select id="calcState">
                   <option value="lagos-vi">Lagos — Victoria Island / Ikoyi / Lekki / Ajah</option>
-                  <option value="lagos-mainland">Lagos — Mainland (Ikeja / Yaba / Surulere / Palm Groove)</option>
+                  <option value="lagos-mainland">Lagos — Mainland (Fola Agoro / Shomolu / Palm Groove / Ikeja / Yaba / Surulere)</option>
                   <option value="abuja">Abuja (FCT — Garki / Wuse / Maitama / Gwarinpa)</option>
                   <option value="sw">South-West (Ogun, Oyo/Ibadan, Osun, Ondo, Ekiti)</option>
                   <option value="ss-se">South-South &amp; South-East (Benin City, Port Harcourt, Warri, Enugu, Awka, Uyo, Owerri)</option>
@@ -170,7 +173,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=4.1"></script>
+  <script src="core.js?v=4.2"></script>
   <script>
     let activeBranchFilter = 'all';
 
@@ -189,6 +192,20 @@
     function renderBranches() {
       const data = UEC.loadData();
       document.getElementById('liveStatusHero').textContent = getWatStatus();
+      const cleanDial = (ph) => '+234' + String(ph || '').replace(/\D/g, '').replace(/^0/, '');
+
+      const deptStrip = document.getElementById('deptHotlinesStrip');
+      if (deptStrip) {
+        const dir = (data.site.contactDirectory || []).filter((d) => d.category !== 'branch');
+        deptStrip.innerHTML = dir.map((d) => `
+          <a href="tel:${cleanDial(d.phone)}" style="display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:999px; background:rgba(255,255,255,0.09); border:1px solid rgba(147,197,253,0.28); color:#ffffff; font-size:0.8rem; font-weight:700; text-decoration:none;">
+            <span style="color:#fda4af;">☎</span>
+            <span style="color:#cbd5e1;">${d.label}:</span>
+            <strong style="color:#ffffff;">${d.phone}</strong>
+          </a>
+        `).join('');
+      }
+
       const list = data.branches.filter((b) => {
         if (activeBranchFilter === 'all') return true;
         if (activeBranchFilter === 'lagos') return b.state.toLowerCase().includes('lagos');
@@ -198,14 +215,22 @@
       const grid = document.getElementById('branchesGrid');
       grid.style.gridTemplateColumns = list.length === 1 ? 'minmax(280px, 520px)' : '';
       grid.style.justifyContent = list.length === 1 ? 'center' : '';
-      grid.innerHTML = list.map((b) => `
+      grid.innerHTML = list.map((b) => {
+        const phoneChips = Array.isArray(b.directPhones) && b.directPhones.length
+          ? b.directPhones.map((dp) => `
+              <a href="tel:${cleanDial(dp.phone)}" style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:rgba(244,63,94,0.16); border:1px solid rgba(253,164,175,0.35); color:#ffe4e6; font-size:0.78rem; font-weight:800; text-decoration:none;">
+                ☎ <span style="opacity:0.88; font-weight:600;">${dp.label}:</span> ${dp.phone}
+              </a>
+            `).join('')
+          : `<a href="tel:${cleanDial(b.phone)}" style="color:#fda4af; font-weight:800; text-decoration:none;">☎ ${b.phone}</a>`;
+        return `
         <article class="state-card ${b.isHq ? 'hq-star' : ''}" id="${b.id}">
           <span class="state-tag">${b.tag || b.state}</span>
           <h3>${b.name}</h3>
           <div style="font-size:0.8rem; font-weight:800; color:#93c5fd; margin-bottom:8px;">📍 ${b.state}</div>
           <p>${b.address}</p>
-          <div style="font-size:0.81rem; color:#e8f1ff; margin-bottom:6px;"><strong style="color:#ffffff;">Hours:</strong> ${b.hours}</div>
-          <div style="font-size:0.84rem; color:#fda4af; font-weight:800; margin-bottom:12px;">☎ ${b.phone}</div>
+          <div style="font-size:0.81rem; color:#e8f1ff; margin-bottom:8px;"><strong style="color:#ffffff;">Hours:</strong> ${b.hours}</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">${phoneChips}</div>
           <ul style="list-style:none; padding:0; margin:0 0 18px; display:grid; gap:6px; font-size:0.8rem; color:#e2ecff; flex:1;">
             ${(b.services || []).map((sv) => `<li><span style="color:#34d399; font-weight:900;">✓</span> ${sv}</li>`).join('')}
           </ul>
@@ -214,7 +239,8 @@
             ${b.isHq ? `<a href="${data.site.mapsUrl}" target="_blank" rel="noopener" class="btn btn-glass-light btn-sm">Google Maps ↗</a>` : ''}
           </div>
         </article>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function recalcFreight() {
@@ -225,7 +251,7 @@
       const baseMap = {
         'pickup': { origin: 'Victoria Island HQ (Self-Pickup)', eta: 'Ready in 2–4 Hours (Mon–Sat)', fee: 0 },
         'lagos-vi': { origin: 'Victoria Island HQ, Lagos', eta: 'Same Day (3–6 Hours)', fee: 6500 },
-        'lagos-mainland': { origin: 'Victoria Island / Palm Groove Hub', eta: 'Same Day – 24 Hours', fee: 8500 },
+        'lagos-mainland': { origin: 'Fola Agoro / Shomolu / Palm Groove Hub', eta: 'Same Day – 24 Hours', fee: 8500 },
         'abuja': { origin: 'Garki Regional Branch / Air Freight', eta: '24 – 48 Hours', fee: 18000 },
         'sw': { origin: 'Victoria Island HQ Dispatch', eta: '24 – 48 Hours', fee: 14000 },
         'ss-se': { origin: 'Lagos Air & Insured Road Freight', eta: '24 – 72 Hours', fee: 22000 },

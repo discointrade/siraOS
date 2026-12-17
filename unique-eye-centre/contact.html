@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.3">
+  <link rel="stylesheet" href="styles.css?v=4.4">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -44,8 +44,8 @@
               </div>
 
               <div style="padding:14px 16px; border-radius:16px; background:#f7f9fd; border:1px solid var(--line);">
-                <div style="font-size:0.74rem; font-weight:800; color:var(--crimson); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Verified Phone Hotlines</div>
-                <div id="ctPhonesGrid" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+                <div style="font-size:0.74rem; font-weight:800; color:var(--crimson); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">Verified Branch &amp; Department Hotlines</div>
+                <div id="ctPhonesGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px;"></div>
               </div>
 
               <div style="padding:14px 16px; border-radius:16px; background:#f7f9fd; border:1px solid var(--line);">
@@ -131,7 +131,7 @@
             </article>
             <article class="bento-card bento-wide">
               <h3 style="font-size:1.15rem; margin-bottom:8px;">Should I call ahead before walking into a branch?</h3>
-              <p>Appointments are recommended so we can confirm whether your specific visit is scheduled for equipment demonstration, biomedical drop-off, or clinical optometry care at Victoria Island, Palm Groove, Ajah, or Garki Abuja.</p>
+              <p>Appointments are recommended so we can confirm whether your specific visit is scheduled for equipment demonstration, biomedical drop-off, or clinical optometry care at Victoria Island HQ, Fola Agoro, Shomolu, Ajah, Palm Groove, or Garki Abuja.</p>
             </article>
             <article class="bento-card bento-wide">
               <h3 style="font-size:1.15rem; margin-bottom:8px;">Which payment methods are accepted online and in-showroom?</h3>
@@ -145,7 +145,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=4.1"></script>
+  <script src="core.js?v=4.2"></script>
   <script>
     function hydrateContact() {
       const s = UEC.loadData().site;
@@ -165,9 +165,14 @@
       document.getElementById('ctLiLink').href = s.linkedinUrl;
       document.getElementById('ctLiLink').innerHTML = `${UEC.ICONS.linkedin} <span>LinkedIn</span>`;
 
-      const allPhones = [s.primaryPhone, ...(s.extraPhones || [])];
-      document.getElementById('ctPhonesGrid').innerHTML = allPhones.map((ph, i) => `
-        <a href="tel:+234${ph.replace(/\D/g, '').replace(/^0/, '')}" class="btn ${i === 0 ? 'btn-primary' : 'btn-outline'} btn-sm">☎ ${ph}</a>
+      const dir = (s.contactDirectory && s.contactDirectory.length)
+        ? s.contactDirectory
+        : [s.primaryPhone, ...(s.extraPhones || [])].map((ph, i) => ({ label: i === 0 ? 'Primary Hotline' : 'Branch / Desk Line', phone: ph, primary: i === 0 }));
+      document.getElementById('ctPhonesGrid').innerHTML = dir.map((item) => `
+        <a href="tel:+234${item.phone.replace(/\D/g, '').replace(/^0/, '')}" style="display:flex; flex-direction:column; gap:2px; padding:10px 12px; border-radius:12px; background:${item.primary ? 'linear-gradient(135deg, #0b1c3f, #17346c)' : '#ffffff'}; border:1px solid ${item.primary ? 'rgba(11,28,63,0.4)' : 'var(--line-strong)'}; color:${item.primary ? '#ffffff' : '#0b162c'}; text-decoration:none; box-shadow:0 4px 12px rgba(0,20,53,0.05);">
+          <span style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:${item.primary ? '#93c5fd' : 'var(--crimson)'};">${item.label}</span>
+          <strong style="font-size:0.93rem; font-weight:900; letter-spacing:-0.01em;">☎ ${item.phone}</strong>
+        </a>
       `).join('');
     }
 

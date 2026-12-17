@@ -1,4 +1,4 @@
-const CACHE_NAME = 'uec-vision-ai-v1.0.1';
+const CACHE_NAME = 'uec-vision-ai-v1.0.2';
 const ASSETS = [
   './',
   './index.html',

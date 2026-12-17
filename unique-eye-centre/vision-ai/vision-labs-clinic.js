@@ -474,12 +474,22 @@
           </div>
 
           <div class="card">
-            <div class="card-header"><h2 class="card-title">📞 Direct Clinic Escalation</h2></div>
+            <div class="card-header"><h2 class="card-title">📞 Direct Clinic Escalation &amp; Branch Lines</h2></div>
             <p class="card-sub" style="margin-bottom:12px;">${V.esc(tenant.name)} · ${V.esc(tenant.city)}</p>
-            <div class="cta-row">
-              <a class="btn btn-danger" href="tel:${V.esc(tenant.phone.replace(/\s+/g, ''))}">📞 Call Hotline: ${V.esc(tenant.phone)}</a>
+            <div class="cta-row" style="margin-bottom:${Array.isArray(tenant.branchDirectory) && tenant.branchDirectory.length ? '12px' : '0'};">
+              <a class="btn btn-danger" href="tel:${V.esc((tenant.frontDeskPhone || tenant.phone).replace(/\s+/g, ''))}">📞 Front Desk: ${V.esc(tenant.frontDeskPhone || tenant.phone)}</a>
               <a class="btn btn-emerald" target="_blank" rel="noopener" href="https://wa.me/${V.esc(tenant.whatsapp)}?text=${encodeURIComponent('URGENT EYE TRIAGE ALERT from Unique Eye Vision AI for ' + prof.name)}">💬 WhatsApp Urgent Desk</a>
             </div>
+            ${Array.isArray(tenant.branchDirectory) && tenant.branchDirectory.length ? `
+              <div class="stack" style="gap:6px;">
+                ${tenant.branchDirectory.map((d) => `
+                  <a class="list-row" href="tel:${V.esc(d.phone.replace(/\s+/g, ''))}" style="text-decoration:none;color:inherit;">
+                    <div class="list-row-left"><div class="list-row-title" style="font-size:0.82rem;">☎ ${V.esc(d.label)}</div></div>
+                    <span class="badge cyan">${V.esc(d.phone)}</span>
+                  </a>
+                `).join('')}
+              </div>
+            ` : ''}
           </div>
         </div>
       </div>

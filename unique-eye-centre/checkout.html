@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.3">
+  <link rel="stylesheet" href="styles.css?v=4.4">
 </head>
 <body class="co-page-bg">
   <div id="uecHeaderHost"></div>
@@ -84,7 +84,7 @@
                     <select id="coState">
                       <option value="pickup" data-fee="0">Self-Pickup — Victoria Island Flagship HQ (Suite 101, Edo House) · FREE</option>
                       <option value="lagos-island" data-fee="6500" selected>Lagos Island (Victoria Island / Ikoyi / Lekki / Ajah) · ₦6,500 (Free ≥ ₦1.5M)</option>
-                      <option value="lagos-mainland" data-fee="8500">Lagos Mainland (Ikeja / Palm Groove / Yaba / Surulere) · ₦8,500 (Free ≥ ₦1.5M)</option>
+                      <option value="lagos-mainland" data-fee="8500">Lagos Mainland (Fola Agoro / Shomolu / Palm Groove / Ikeja / Yaba / Surulere) · ₦8,500 (Free ≥ ₦1.5M)</option>
                       <option value="abuja" data-fee="18000">Abuja FCT (Garki Hub / Wuse / Maitama / Gwarinpa) · ₦18,000</option>
                       <option value="sw" data-fee="14000">South-West (Ogun, Ibadan/Oyo, Osun, Ondo, Ekiti) · ₦14,000</option>
                       <option value="ss-se" data-fee="22000">South-South &amp; South-East (Benin, PH, Warri, Enugu, Awka, Uyo, Owerri) · ₦22,000</option>
@@ -180,7 +180,7 @@
                 <div class="co-trust-chip">🔒 256-Bit SSL</div>
                 <div class="co-trust-chip">★ Keeler Genuine</div>
                 <div class="co-trust-chip">🚚 36-State Freight</div>
-                <div class="co-trust-chip">☎ <span id="coHelpPhone">0803 346 6876</span></div>
+                <div class="co-trust-chip">☎ <span id="coHelpPhone">0805 619 9083 (Front Desk) · 0803 346 6876 (MD)</span></div>
               </div>
             </div>
           </aside>
@@ -230,7 +230,7 @@
             </div>
 
             <div style="padding:14px 16px; border-radius:14px; background:#eff6ff; border:1px solid #cce0ff; font-size:0.8rem; color:var(--navy); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-              <span>✓ Stock deducted &amp; logged to Unique Eye Centre Admin Portal · Tel: <strong id="invPhone">0803 346 6876</strong></span>
+              <span>✓ Stock deducted &amp; logged to Unique Eye Centre Admin Portal · Tel: <strong id="invPhone">0805 619 9083 / 0803 346 6876</strong></span>
               <strong style="color:var(--emerald);">Authentic OEM Warranty Guaranteed</strong>
             </div>
           </div>
@@ -257,7 +257,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=4.1"></script>
+  <script src="core.js?v=4.2"></script>
   <script>
     const coState = {
       selectedGw: 'paystack',
@@ -523,7 +523,7 @@
       document.getElementById('invCompName').textContent = s.companyName.toUpperCase();
       document.getElementById('invMd').textContent = s.mdName;
       document.getElementById('invHq').textContent = s.hqAddress;
-      document.getElementById('invPhone').textContent = s.primaryPhone;
+      document.getElementById('invPhone').textContent = `${s.frontDeskPhone || '0805 619 9083'} (Front Desk) · ${s.primaryPhone} (MD)`;
       document.getElementById('invStamp').textContent = order.gatewayId === 'proformaLpo' ? 'STAMPED PRO-FORMA / LPO' : 'ORDER CONFIRMED · VERIFIED';
       document.getElementById('invRef').textContent = order.ref;
       document.getElementById('invDate').textContent = order.createdAt;
@@ -569,7 +569,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       const s = UEC.loadData().site;
-      document.getElementById('coHelpPhone').textContent = s.primaryPhone;
+      document.getElementById('coHelpPhone').textContent = `${s.frontDeskPhone || '0805 619 9083'} (Front Desk) · ${s.primaryPhone} (MD)`;
 
       const params = new URLSearchParams(window.location.search);
       if (params.get('mode') === 'proforma') {

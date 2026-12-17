@@ -196,8 +196,18 @@
         shortName: 'Unique Eye Centre',
         tagline: '...Your Vision, Our Priority · Est. 1987',
         md: 'Dr. Joe Owie, MD',
-        city: 'Victoria Island, Lagos (+ Ajah, Palm Groove, Garki Abuja)',
+        city: 'Victoria Island HQ, Lagos (+ Fola Agoro, Shomolu, Ajah, Palm Groove & Garki Abuja)',
         phone: '0803 346 6876',
+        frontDeskPhone: '0805 619 9083',
+        branchDirectory: [
+          { label: 'Front Desk / Retail', phone: '0805 619 9083' },
+          { label: 'MD — Unique Eye Centre Ltd.', phone: '0803 346 6876' },
+          { label: 'Marketing', phone: '0805 619 9086' },
+          { label: 'Marketing', phone: '0805 619 9078' },
+          { label: 'Fola Agoro Branch', phone: '0805 619 9070' },
+          { label: 'Shomolu Branch', phone: '0805 619 9072' },
+          { label: 'Ajah Branch', phone: '0805 619 9077' }
+        ],
         whatsapp: '2348033466876',
         email: 'uniqueeyecustomerservice@gmail.com',
         inviteCode: 'UEC-1987',
@@ -205,7 +215,7 @@
         planStatus: 'Flagship Network Owner',
         accent: '#d41e28',
         accent2: '#0ea5e9',
-        branches: 4,
+        branches: 6,
         verified: true
       },
       {
@@ -466,7 +476,24 @@
       const raw = localStorage.getItem(STORE_KEY);
       if (!raw) return deepClone(DEFAULT_STATE);
       const parsed = JSON.parse(raw);
-      return Object.assign(deepClone(DEFAULT_STATE), parsed);
+      const merged = Object.assign(deepClone(DEFAULT_STATE), parsed);
+      // Keep flagship Unique Eye Centre branch & phone directory synced for returning users
+      if (Array.isArray(merged.tenants)) {
+        const defFlagship = DEFAULT_STATE.tenants.find((t) => t.id === 'uec-flagship');
+        merged.tenants = merged.tenants.map((t) => {
+          if (t.id === 'uec-flagship' && defFlagship) {
+            return Object.assign({}, t, {
+              city: defFlagship.city,
+              phone: defFlagship.phone,
+              frontDeskPhone: defFlagship.frontDeskPhone,
+              branchDirectory: deepClone(defFlagship.branchDirectory),
+              branches: defFlagship.branches
+            });
+          }
+          return t;
+        });
+      }
+      return merged;
     } catch (_) {
       return deepClone(DEFAULT_STATE);
     }

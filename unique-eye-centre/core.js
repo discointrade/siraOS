@@ -31,8 +31,18 @@
       hoursSaturday: '9:30 AM – 3:30 PM',
       hoursSunday: 'Closed (Online Store Open 24/7)',
       primaryPhone: '0803 346 6876',
+      frontDeskPhone: '0805 619 9083',
       whatsappNumber: '2348033466876',
-      extraPhones: ['0805 619 9070', '0805 619 9086', '0808 552 6370', '0805 619 9072', '0805 619 9083'],
+      extraPhones: ['0805 619 9083', '0805 619 9070', '0805 619 9072', '0805 619 9077', '0805 619 9086', '0805 619 9078'],
+      contactDirectory: [
+        { label: 'Front Desk / Retail', phone: '0805 619 9083', category: 'desk', primary: true },
+        { label: 'MD — Unique Eye Centre Ltd.', phone: '0803 346 6876', category: 'executive', primary: true },
+        { label: 'Marketing', phone: '0805 619 9086', category: 'marketing' },
+        { label: 'Marketing', phone: '0805 619 9078', category: 'marketing' },
+        { label: 'Fola Agoro Branch', phone: '0805 619 9070', category: 'branch' },
+        { label: 'Shomolu Branch', phone: '0805 619 9072', category: 'branch' },
+        { label: 'Ajah Branch', phone: '0805 619 9077', category: 'branch' }
+      ],
       email: 'uniqueeyecustomerservice@gmail.com',
       ratingText: '4.2 / 5.0',
       facebookUrl: 'https://www.facebook.com/p/Unique-Eye-Centre-Ltd-100075623210430/',
@@ -48,7 +58,7 @@
         'UNIQUE EYE CENTRE LIMITED · EST. 1987 (39+ YEARS)',
         'MAJOR AUTHORIZED DISTRIBUTOR FOR KEELER (UK)',
         'HEINE · WELCH ALLYN · ICARE · VOLK · CANON · SONOMED · GRAFTON OPTICAL · G-MEDICS · SUN KINGDOM',
-        'MULTI-STATE BRANCHES: VICTORIA ISLAND HQ · AJAH · PALM GROOVE · GARKI ABUJA',
+        'MULTI-STATE BRANCHES: VICTORIA ISLAND HQ · FOLA AGORO · SHOMOLU · AJAH · PALM GROOVE · GARKI ABUJA',
         'NATIONWIDE DOORSTEP DELIVERY ACROSS ALL 36 STATES + FCT',
         'GUARANTEED BIOMEDICAL REPAIRS, CALIBRATION & TURNKEY CLINIC SETUP'
       ],
@@ -80,7 +90,7 @@
           pillLabel: 'Major Keeler & OEMs'
         },
         {
-          eyebrow: 'Multi-State Presence · Victoria Island · Ajah · Palm Groove · Garki Abuja',
+          eyebrow: 'Multi-State Presence · Victoria Island HQ · Fola Agoro · Shomolu · Ajah · Palm Groove · Garki Abuja',
           title: 'Multi-State Branches. Turnkey Clinic Setup & Repairs.',
           highlight: 'Turnkey Clinic Setup',
           highlightClass: 'hl-emerald',
@@ -108,6 +118,8 @@
       ]
     },
 
+    _directoryVer: 2,
+
     branches: [
       {
         id: 'vi-hq',
@@ -116,22 +128,61 @@
         tag: '★ Flagship Headquarters',
         isHq: true,
         address: 'Suite 101, Edo House (Edo State Liaison Office), Plot 1225, Ahmadu Bello Way / Bishop Oluwole St., Victoria Island, Lagos 106104',
-        phone: '0803 346 6876 / 0805 619 9070',
+        phone: '0805 619 9083 (Front Desk / Retail) · 0803 346 6876 (MD)',
+        directPhones: [
+          { label: 'Front Desk / Retail', phone: '0805 619 9083' },
+          { label: 'Marketing', phone: '0805 619 9086' },
+          { label: 'Marketing', phone: '0805 619 9078' },
+          { label: 'MD — Unique Eye Centre Ltd.', phone: '0803 346 6876' }
+        ],
         hours: 'Mon–Fri 8:30 AM – 5:30 PM · Sat 9:30 AM – 3:30 PM',
-        services: ['Ophthalmic Equipment Showroom', 'Keeler & OEM Institutional Desk', 'Optical Dispensing & Eye Checkup', 'Biomedical Repair & Calibration Lab'],
+        services: ['Ophthalmic Equipment Showroom & Front Desk Retail', 'Keeler & OEM Institutional & Marketing Desk', 'Optical Dispensing & Clinical Eye Checkup', 'Biomedical Repair & Calibration Lab'],
         deliveryBaseNgn: 0
       },
       {
-        id: 'garki-abuja',
-        name: 'Garki Regional Branch',
-        state: 'Abuja (FCT)',
-        tag: 'Federal Capital Hub',
+        id: 'fola-agoro',
+        name: 'Fola Agoro Branch',
+        state: 'Lagos Mainland',
+        tag: 'Lagos Mainland Branch',
         isHq: false,
-        address: 'Garki Commercial District, Abuja, Federal Capital Territory (Call ahead for showroom/clinic direction)',
-        phone: '0805 619 9086 / 0808 552 6370',
-        hours: 'Mon–Fri 8:30 AM – 5:00 PM · Sat 10:00 AM – 3:00 PM',
-        services: ['Federal Hospital & Ministry LPO Desk', 'Northern & North-Central Distribution', 'Equipment Demonstrations', 'Optical & Clinical Consultations'],
-        deliveryBaseNgn: 18000
+        address: 'Fola Agoro, Shomolu / Yaba Axis, Lagos Mainland (Appointments recommended — call branch line directly)',
+        phone: '0805 619 9070',
+        directPhones: [
+          { label: 'Fola Agoro Branch', phone: '0805 619 9070' }
+        ],
+        hours: 'Mon–Fri 8:30 AM – 5:30 PM · Sat 9:30 AM – 3:30 PM',
+        services: ['Clinical Eye Checkups & Glaucoma Screening', 'Optical Frames, Prescription Lenses & Eye Supplements', 'Mainland Retail & Consumables Dispensing', 'Instrument Drop-Off & Patient Support'],
+        deliveryBaseNgn: 7500
+      },
+      {
+        id: 'shomolu',
+        name: 'Shomolu Branch',
+        state: 'Lagos Mainland',
+        tag: 'Lagos Mainland Branch',
+        isHq: false,
+        address: 'Shomolu Commercial Axis, Lagos Mainland (Appointments recommended — call branch line directly)',
+        phone: '0805 619 9072',
+        directPhones: [
+          { label: 'Shomolu Branch', phone: '0805 619 9072' }
+        ],
+        hours: 'Mon–Fri 8:30 AM – 5:30 PM · Sat 9:30 AM – 3:30 PM',
+        services: ['Comprehensive Eye Exams & Vision Screening', 'Optical Boutique, Designer Frames & Supplements', 'Mainland Consumables Pickup', 'Equipment Servicing Drop-Off'],
+        deliveryBaseNgn: 7500
+      },
+      {
+        id: 'ajah-lagos',
+        name: 'Ajah Branch',
+        state: 'Lagos Island / Lekki–Epe Axis',
+        tag: 'Lekki–Epe Branch',
+        isHq: false,
+        address: 'Ajah / Lekki-Epe Expressway Axis, Lagos State (Call branch line ahead to confirm stock or clinic slot)',
+        phone: '0805 619 9077',
+        directPhones: [
+          { label: 'Ajah Branch', phone: '0805 619 9077' }
+        ],
+        hours: 'Mon–Fri 9:00 AM – 5:30 PM · Sat 10:00 AM – 3:00 PM',
+        services: ['Fast Island & Lekki–Epe Consumables Dispatch', 'Optical Boutique, Frames & Eye Supplements', 'Clinical Vision Screening Appointments'],
+        deliveryBaseNgn: 7500
       },
       {
         id: 'palmgroove',
@@ -140,22 +191,31 @@
         tag: 'Lagos Mainland Hub',
         isHq: false,
         address: 'Palm Groove / Ikorodu Road Axis, Lagos Mainland (Appointments recommended)',
-        phone: '0805 619 9072 / 0803 346 6876',
+        phone: '0805 619 9083 (Front Desk) · 0805 619 9072 (Shomolu Axis)',
+        directPhones: [
+          { label: 'Front Desk / Retail', phone: '0805 619 9083' },
+          { label: 'Shomolu Axis', phone: '0805 619 9072' }
+        ],
         hours: 'Mon–Fri 8:30 AM – 5:30 PM · Sat 9:30 AM – 3:30 PM',
         services: ['Mainland Consumables Pickup', 'Optical Frames & Lenses', 'Clinical Eye Checkups', 'Instrument Drop-Off for Servicing'],
         deliveryBaseNgn: 7500
       },
       {
-        id: 'ajah-lagos',
-        name: 'Ajah / Lekki Corridor Branch',
-        state: 'Lagos Island Axis',
-        tag: 'Lekki–Epe Hub',
+        id: 'garki-abuja',
+        name: 'Garki Regional Branch',
+        state: 'Abuja (FCT)',
+        tag: 'Federal Capital Hub',
         isHq: false,
-        address: 'Ajah / Lekki-Epe Expressway Axis, Lagos State (Call ahead to confirm stock or clinic slot)',
-        phone: '0805 619 9083 / 0803 346 6876',
-        hours: 'Mon–Fri 9:00 AM – 5:30 PM · Sat 10:00 AM – 3:00 PM',
-        services: ['Fast Island Consumables Dispatch', 'Optical Boutique & Eye Supplements', 'Vision Screening Appointments'],
-        deliveryBaseNgn: 7500
+        address: 'Garki Commercial District, Abuja, Federal Capital Territory (Call Marketing or Regional Desk ahead)',
+        phone: '0805 619 9086 / 0805 619 9078 (Marketing) · 0808 552 6370',
+        directPhones: [
+          { label: 'Marketing', phone: '0805 619 9086' },
+          { label: 'Marketing', phone: '0805 619 9078' },
+          { label: 'Regional Desk', phone: '0808 552 6370' }
+        ],
+        hours: 'Mon–Fri 8:30 AM – 5:00 PM · Sat 10:00 AM – 3:00 PM',
+        services: ['Federal Hospital & Ministry LPO Desk', 'Northern & North-Central Distribution', 'Equipment Demonstrations', 'Optical & Clinical Consultations'],
+        deliveryBaseNgn: 18000
       }
     ],
 
@@ -930,11 +990,40 @@
       DEFAULT_DATA.products.forEach((defP) => {
         if (!existingIds.has(defP.id)) mergedProds.push(deepClone(defP));
       });
+      // Automatically upgrade cached v1 branch/phone directory to verified v2 numbers & branches (Fola Agoro, Shomolu, Ajah, Front Desk, Marketing & MD)
+      let mergedBranches = Array.isArray(parsed.branches) ? [...parsed.branches] : deepClone(DEFAULT_DATA.branches);
+      const mergedSite = { ...deepClone(DEFAULT_DATA.site), ...(parsed.site || {}) };
+      if ((parsed._directoryVer || 0) < DEFAULT_DATA._directoryVer) {
+        const defById = Object.fromEntries(DEFAULT_DATA.branches.map((b) => [b.id, b]));
+        const seenBranchIds = new Set();
+        mergedBranches = mergedBranches.map((b) => {
+          seenBranchIds.add(b.id);
+          if (defById[b.id]) {
+            return {
+              ...b,
+              name: defById[b.id].name,
+              phone: defById[b.id].phone,
+              directPhones: deepClone(defById[b.id].directPhones || [])
+            };
+          }
+          return b;
+        });
+        // Add any newly added official branches (e.g. Fola Agoro, Shomolu) in clean order
+        DEFAULT_DATA.branches.forEach((defB) => {
+          if (!seenBranchIds.has(defB.id)) mergedBranches.push(deepClone(defB));
+        });
+        mergedSite.extraPhones = deepClone(DEFAULT_DATA.site.extraPhones);
+        mergedSite.contactDirectory = deepClone(DEFAULT_DATA.site.contactDirectory);
+        mergedSite.frontDeskPhone = DEFAULT_DATA.site.frontDeskPhone;
+        mergedSite.announcementMarquee = deepClone(DEFAULT_DATA.site.announcementMarquee);
+      }
       return {
         ...deepClone(DEFAULT_DATA),
         ...parsed,
+        _directoryVer: DEFAULT_DATA._directoryVer,
+        branches: mergedBranches,
         products: mergedProds,
-        site: { ...deepClone(DEFAULT_DATA.site), ...(parsed.site || {}) },
+        site: mergedSite,
         payments: {
           ...deepClone(DEFAULT_DATA.payments),
           ...(parsed.payments || {}),
@@ -1505,8 +1594,18 @@
                   <div><span>Saturday</span><strong>${s.hoursSaturday}</strong></div>
                 </div>
                 <div class="footer-hq-phones">
-                  <a href="tel:${cleanDial(s.primaryPhone)}" class="footer-phone-chip primary">☎ ${s.primaryPhone}</a>
-                  ${s.extraPhones.slice(0, 2).map((p) => `<a href="tel:${cleanDial(p)}" class="footer-phone-chip">☎ ${p}</a>`).join('')}
+                  ${(s.contactDirectory && s.contactDirectory.length
+                    ? s.contactDirectory
+                    : [
+                        { label: 'Front Desk / Retail', phone: '0805 619 9083', primary: true },
+                        { label: 'MD — Unique Eye Centre Ltd.', phone: s.primaryPhone, primary: true },
+                        { label: 'Marketing', phone: '0805 619 9086' },
+                        { label: 'Marketing', phone: '0805 619 9078' },
+                        { label: 'Fola Agoro Branch', phone: '0805 619 9070' },
+                        { label: 'Shomolu Branch', phone: '0805 619 9072' },
+                        { label: 'Ajah Branch', phone: '0805 619 9077' }
+                      ]
+                  ).map((entry) => `<a href="tel:${cleanDial(entry.phone)}" class="footer-phone-chip ${entry.primary ? 'primary' : ''}" title="${entry.label}: ${entry.phone}"><span>☎ ${entry.label}</span><strong>${entry.phone}</strong></a>`).join('')}
                 </div>
                 <div class="footer-hq-links">
                   <a href="mailto:${s.email}">${ICONS.mailEnvelope}<span>${s.email}</span></a>

@@ -1111,13 +1111,23 @@ h1, h2, h3, h4 {
 .footer-hq-hours > div { display: flex; justify-content: space-between; gap: 8px; }
 .footer-hq-hours span { color: rgba(255, 255, 255, 0.68); }
 .footer-hq-hours strong { color: #6ee7b7; }
-.footer-hq-phones { display: flex; flex-wrap: wrap; gap: 6px; }
+.footer-hq-phones { display: grid; gap: 5px; }
 .footer-phone-chip {
-  padding: 5px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;
-  background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.18); color: #ffffff;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 10px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; line-height: 1.25;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); color: #ffffff;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+  min-width: 0; max-width: 100%;
 }
-.footer-phone-chip.primary { background: var(--crimson); border-color: var(--crimson); }
-.footer-phone-chip:hover { background: #ffffff; color: #000000; }
+.footer-phone-chip span {
+  opacity: 0.88; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+}
+.footer-phone-chip strong {
+  font-weight: 900; white-space: nowrap; flex-shrink: 0; letter-spacing: 0.01em;
+}
+.footer-phone-chip.primary { background: rgba(212, 30, 40, 0.86); border-color: rgba(253, 164, 175, 0.42); }
+.footer-phone-chip:hover { background: #ffffff; color: #000000; border-color: #ffffff; }
+.footer-phone-chip:hover span { opacity: 1; }
 .footer-hq-links { display: grid; gap: 5px; font-size: 0.78rem; font-weight: 700; }
 .footer-hq-links a { color: rgba(235, 243, 255, 0.86); }
 .footer-hq-links a:hover { color: #ffffff; text-decoration: underline; }
