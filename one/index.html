@@ -9535,7 +9535,7 @@
         if (btn) {
           fetch('android-version.json?t=' + Date.now(), { cache: 'no-store' })
             .then((r) => (r.ok ? r.json() : null))
-            .then((m) => fetch('../downloads/OnePassport-Native-v4.0.0.apk', { method: 'HEAD' })
+            .then((m) => fetch('../downloads/OnePassport-Native-v4.2.0.apk', { method: 'HEAD' })
               .then((r) => ({ m, exists: r.ok }))
               .catch(() => ({ m, exists: false })))
             .then(({ m, exists }) => {
@@ -9543,7 +9543,7 @@
               if (m && m.sha256 && exists) {
                 // The APK is cached for hours, so the published hash is what
                 // makes this a link to *this* build rather than yesterday's.
-                btn.href = '../downloads/OnePassport-Native-v4.0.0.apk?v=' + String(m.sha256).slice(0, 10);
+                btn.href = '../downloads/OnePassport-Native-v4.2.0.apk?v=' + String(m.sha256).slice(0, 10);
                 btn.setAttribute('download', '');
                 btn.innerHTML = PLAY_MARK + 'Download ONE v' + m.version + ' (APK)';
               }
@@ -9598,7 +9598,7 @@ checkLoginStatus();
   fetch('android-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(m){
     if(!m||!m.sha256)return;
     var mb=m.size?(m.size/1048576).toFixed(1)+' MB':'';
-    btn.href='../downloads/OnePassport-Native-v4.0.0.apk?v='+String(m.sha256).slice(0,10);
+    btn.href=(m.apk||'../downloads/OnePassport-Native-v4.2.0.apk')+'?v='+String(m.sha256).slice(0,10);
     btn.textContent='⬇ Download Android APK v'+(m.version||'3.0.0')+(mb?' · '+mb:'');
     if(meta)meta.textContent='Verified V2/V3 Release APK · SHA-256 '+String(m.sha256).slice(0,16)+'… · Device Contacts, Live TV & AI Music';
   }).catch(function(){});

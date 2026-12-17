@@ -11,8 +11,8 @@
 //     old shell, the old scripts and the old icon set all go at once.
 // The literal below is only the fallback for a bare /sw.js registration.
 const BUILD = (function () {
-  try { return new URL(self.location.href).searchParams.get('v') || 'v420_20261217'; }
-  catch (e) { return 'v420_20261217'; }
+  try { return new URL(self.location.href).searchParams.get('v') || 'v421_20261217'; }
+  catch (e) { return 'v421_20261217'; }
 })();
 const CACHE_NAME = 'one-' + BUILD;
 const STATIC_CACHE = 'one-static-' + BUILD;
