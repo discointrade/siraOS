@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=450"></script>
+  <script src="one-sovereign-runtime.js?v=460"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="one-build" content="v450-20261217-wa-unified">
-  <meta name="one-version" content="4.5.0">
+  <meta name="one-build" content="v460-20261218-sovereign-crystal">
+  <meta name="one-version" content="4.6.0">
   <title>ONE Passport — Your Personal Operating System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5262,7 +5262,7 @@
     .connector-info h3, .demo-info h3 { color: var(--band-accent); }
   </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=450">
+  <link rel="stylesheet" href="one-v3-polish.css?v=460">
 </head>
 <body>
 
@@ -5596,12 +5596,16 @@
         <div class="proof-stat-label">eIDAS 2.0 Ready</div>
       </div>
       <div class="proof-stat">
-        <div class="proof-stat-number counter" data-target="5">0</div>
+        <div class="proof-stat-number counter" data-target="6">6+</div>
         <div class="proof-stat-label">Platforms</div>
       </div>
       <div class="proof-stat">
-        <div class="proof-stat-number counter" data-target="20">0</div>
+        <div class="proof-stat-number counter" data-target="25">25+</div>
         <div class="proof-stat-label">Core Features</div>
+      </div>
+      <div class="proof-stat">
+        <div class="proof-stat-number counter" data-target="996">996+</div>
+        <div class="proof-stat-label">Live TV &amp; Radio</div>
       </div>
       <div class="proof-stat">
         <div class="proof-stat-number">W3C</div>
@@ -5933,13 +5937,13 @@
       <div class="phone-mockup-wrapper">
         <div class="phone-mockup">
           <div class="phone-mockup-screen">
-            <div class="screen-passport">
+            <div class="screen-passport" id="passportMockupScreen">
               <div class="passport-header">
                 <div class="passport-avatar">👤</div>
                 <div class="passport-name">Alex Morgan</div>
-                <h4 style="font-size: 8px; color: rgba(255,255,255,0.78); letter-spacing: 1px; margin-top: 4px;">ONE PASSPORT</h4>
+                <h4>ONE PASSPORT · W3C eIDAS 2.0</h4>
               </div>
-              <div class="passport-credential">
+              <div class="passport-credential is-selected" role="button" tabindex="0" data-cred="EU Digital ID" data-did="did:ebsi:eu-id-9f4a82c1" data-proof="Ed25519 · Selective Age &amp; Residency Only">
                 <div class="credential-icon">🛂</div>
                 <div class="credential-info">
                   <div class="credential-name">EU Digital ID</div>
@@ -5947,7 +5951,7 @@
                 </div>
                 <div class="credential-badge">✓</div>
               </div>
-              <div class="passport-credential">
+              <div class="passport-credential" role="button" tabindex="0" data-cred="MSc Computer Science" data-did="did:web:uni.edu:deg-4810" data-proof="W3C VC 2.0 · Cryptographically Signed Transcript">
                 <div class="credential-icon">🎓</div>
                 <div class="credential-info">
                   <div class="credential-name">MSc Computer Science</div>
@@ -5955,7 +5959,7 @@
                 </div>
                 <div class="credential-badge">✓</div>
               </div>
-              <div class="passport-credential">
+              <div class="passport-credential" role="button" tabindex="0" data-cred="Senior Developer" data-did="did:web:sirastudios.org:emp-209" data-proof="Zero-Knowledge Role Proof · Active Employment">
                 <div class="credential-icon">💼</div>
                 <div class="credential-info">
                   <div class="credential-name">Senior Developer</div>
@@ -5963,7 +5967,7 @@
                 </div>
                 <div class="credential-badge">✓</div>
               </div>
-              <div class="passport-credential">
+              <div class="passport-credential" role="button" tabindex="0" data-cred="Driving License" data-did="did:gov:mdl-iso-18013-5" data-proof="ISO/IEC 18013-5 mDL · NFC &amp; QR Ready">
                 <div class="credential-icon">🚗</div>
                 <div class="credential-info">
                   <div class="credential-name">Driving License</div>
@@ -5971,13 +5975,18 @@
                 </div>
                 <div class="credential-badge">✓</div>
               </div>
-              <div class="passport-credential">
+              <div class="passport-credential" role="button" tabindex="0" data-cred="Health Insurance" data-did="did:health:ehic-7741b" data-proof="HIPAA/GDPR Vault · Emergency SOS Ready">
                 <div class="credential-icon">🏥</div>
                 <div class="credential-info">
                   <div class="credential-name">Health Insurance</div>
                   <div class="credential-status">✓ Verified by Provider</div>
                 </div>
                 <div class="credential-badge">✓</div>
+              </div>
+              <div class="passport-proof-drawer" id="passportProofDrawer" aria-live="polite">
+                <strong>✓ Active Proof: EU Digital ID</strong>
+                <span>Ed25519 · Selective Age &amp; Residency Only</span><br>
+                <code>did:ebsi:eu-id-9f4a82c1</code>
               </div>
             </div>
           </div>
@@ -5998,42 +6007,45 @@
         <div class="show-card reveal">
           <div class="glow" style="background:#E50914"></div>
           <div class="show-icon tv">📺</div>
+          <div class="show-live-pill">● 996+ Live TV &amp; Radio Channels</div>
           <div class="show-kicker">Streaming · Always Alive</div>
           <div class="show-name">ONE TV</div>
-          <p class="show-copy">50+ always-on live channels — world news, movies, sports &amp; football, music, kids — with a full programme guide, quality control and continue-watching. Zero subscription. Zero buffering drama.</p>
+          <p class="show-copy">996+ always-on live global TV &amp; radio channels — world news, cinema, live football &amp; sports, music, kids — with a real-time EPG programme guide, adaptive HD quality, and continue-watching. Zero subscription. Zero buffering drama.</p>
           <ul class="show-feats">
-            <li>Al Jazeera, Sky News, NBC, CBS, Red Bull TV, FIFA &amp; more</li>
-            <li>EPG guide — see what's on now &amp; next on every channel</li>
-            <li>Auto-tunes the top news channel the moment you open it</li>
-            <li>Dead streams auto-retire so the guide stays alive</li>
+            <li>Al Jazeera, Sky News, NBC News NOW, Reuters TV, FIFA &amp; 990+ more</li>
+            <li>Live EPG guide — see what's on now &amp; next on every channel</li>
+            <li>Auto-tunes your favorite verified live feed the moment you open it</li>
+            <li>Auto-healing stream failover retires dead feeds so the guide stays live</li>
           </ul>
           <a class="show-cta" href="login.html">Watch free TV →</a>
         </div>
         <div class="show-card reveal">
           <div class="glow" style="background:#10B981"></div>
           <div class="show-icon call">📞</div>
+          <div class="show-live-pill">● DTLS-SRTP P2P + Lock-Screen Wake</div>
           <div class="show-kicker">Peer-to-Peer · Encrypted</div>
           <div class="show-name">Free Calling</div>
-          <p class="show-copy">Voice &amp; video calls flow directly between members — media never touches our servers. Find anyone by their ONE PIN and ring them anywhere in the world, for free, forever.</p>
+          <p class="show-copy">Crystal HD voice &amp; video calls flow directly between members over encrypted WebRTC — media never touches third-party relays. Reach anyone by their ONE PIN anywhere in the world, for free, forever.</p>
           <ul class="show-feats">
-            <li>Crystal voice + full video, P2P and DTLS-encrypted</li>
-            <li>Ring, talk, hang up — no phone numbers, no minutes</li>
-            <li>Push alerts ring you even when ONE is closed</li>
-            <li>Call history with duration tracking</li>
+            <li>Crystal HD voice + 1080p video, direct P2P and DTLS-SRTP encrypted</li>
+            <li>Ring, talk, hang up — no phone numbers, no SIM cards, no minutes</li>
+            <li>Cloudflare Durable Objects + VAPID push wake locked phones reliably</li>
+            <li>Auto-resolved Caller ID by ONE PIN with complete call history &amp; duration</li>
           </ul>
           <a class="show-cta" href="login.html">Start calling →</a>
         </div>
         <div class="show-card reveal">
           <div class="glow" style="background:#7C3AED"></div>
           <div class="show-icon life">🌱</div>
-          <div class="show-kicker">Journal · Habits · Money</div>
+          <div class="show-live-pill">● Offline-First + siraOS AI Buddy</div>
+          <div class="show-kicker">Journal · Habits · Money · Travel</div>
           <div class="show-name">Life+ Toolkit</div>
-          <p class="show-copy">Your day, organized: a private journal with mood tracking, a habit streak board, quick expense logging with weekly totals, a focus timer — and the pager for instant pings to anyone.</p>
+          <p class="show-copy">Your entire day, organized offline-first: a private mood journal, habit streak board, instant expense &amp; weekly spend ledger, Pomodoro focus timer, anti-expiry travel miles vault, and walkie-style Pager pings.</p>
           <ul class="show-feats">
-            <li>Journal with moods · habit tracker with streaks</li>
-            <li>Expense log + weekly spending total</li>
-            <li>Pomodoro focus timer built in</li>
-            <li>Pager — walkie-style instant pings</li>
+            <li>Private encrypted journal with moods · habit tracker with streaks</li>
+            <li>Quick expense log + real-time weekly spending &amp; budget insights</li>
+            <li>Built-in Pomodoro focus timer + Offline AI Buddy powered by siraOS</li>
+            <li>Pager walkie-style instant pings &amp; real-time Travel + Miles Protection</li>
           </ul>
           <a class="show-cta" href="login.html">Organize your life →</a>
         </div>
@@ -6958,6 +6970,28 @@
     document.querySelectorAll('.counter[data-target]').forEach(counter => {
       counterObserver.observe(counter);
     });
+
+    // Interactive W3C Credential Proof Inspector inside #passportMockupScreen
+    (function () {
+      const screen = document.getElementById('passportMockupScreen');
+      const drawer = document.getElementById('passportProofDrawer');
+      if (!screen || !drawer) return;
+      const cards = screen.querySelectorAll('.passport-credential[data-cred]');
+      function selectCard(card) {
+        cards.forEach(c => c.classList.remove('is-selected'));
+        card.classList.add('is-selected');
+        const cred = card.getAttribute('data-cred') || 'Credential';
+        const did = card.getAttribute('data-did') || 'did:one:verified';
+        const proof = card.getAttribute('data-proof') || 'W3C Verifiable Credential';
+        drawer.innerHTML = '<strong>✓ Active Proof: ' + cred + '</strong><span>' + proof + '</span><br><code>' + did + '</code>';
+      }
+      cards.forEach(card => {
+        card.addEventListener('click', () => selectCard(card));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectCard(card); }
+        });
+      });
+    })();
 
     // ============================================
     // CHAT ANIMATION

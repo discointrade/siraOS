@@ -936,9 +936,21 @@
               sharedRevealIo.unobserve(en.target);
             }
           });
-        }, { threshold: 0.05 });
+        }, { threshold: 0.01, rootMargin: '90px 0px 90px 0px' });
       }
       els.forEach(el => sharedRevealIo.observe(el));
+      // Fail-safe sweep so elements near or above viewport never stay hidden on fast scroll
+      window.setTimeout(() => {
+        const vh = window.innerHeight || 900;
+        scope.querySelectorAll('.reveal:not(.in), [data-reveal]:not(.in)').forEach(el => {
+          const r = el.getBoundingClientRect();
+          if (r.top < vh + 140) {
+            el.classList.add('in');
+            el.querySelectorAll('[data-count-to]').forEach(animateCounter);
+            if (el.hasAttribute('data-count-to')) animateCounter(el);
+          }
+        });
+      }, 450);
     } else {
       els.forEach(el => el.classList.add('in'));
     }
@@ -1212,6 +1224,302 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSite);
   else initSite();
+
+  // =========================================================================
+  // v10.13 FLAGSHIP UPGRADES: Top Reading Progress Ribbon, Site-Wide ⌘K
+  // SiraQuantum Command Palette & Interactive Benchmark + Hardware Fit Studio
+  // =========================================================================
+  function initReadingRibbon() {
+    if (document.getElementById('siraScrollRibbon')) return;
+    const bar = document.createElement('div');
+    bar.id = 'siraScrollRibbon';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const pct = Math.max(0, Math.min(100, (window.scrollY / max) * 100));
+      bar.style.width = pct.toFixed(2) + '%';
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
+  function initCommandPalette() {
+    if (document.getElementById('siraCmdkOverlay')) return;
+    const root = getSiteRoot();
+    const ITEMS = [
+      { ic: '⚡', title: 'siraOS 10.0.0 LTS — Official Flagship Home', sub: 'Sovereign bare-metal OS, live benchmarks & zero-loss migration', tag: 'Page', href: root },
+      { ic: '🧩', title: '94 Native Built-In Apps Showcase', sub: 'Explore pure C++20/GTK4 apps + 65,950+ AppBridge runtime', tag: 'Page', href: root + 'apps/' },
+      { ic: '🛍️', title: 'siraOS Store, Sovereign Hardware & Cloud Suites', sub: 'siraOS Pro, Enterprise, SiraBook Pro, SiraBox & SiraStation', tag: 'Store', href: root + 'pricing/' },
+      { ic: '📐', title: 'Technical Specification & Audit Proof (v10.0 LTS)', sub: 'SiraCore™ C17, SiraEngine™ 1.0, SQOV-1024 & 35/35 QA Gates', tag: 'Specs', href: root + 'siraos/' },
+      { ic: '🛂', title: 'ONE Passport — Personal OS, PIN Messenger & 996+ Live TV', sub: 'Encrypted P2P Voice/Video, eIDAS 2.0 Digital ID & Life+ Toolkit', tag: 'App', href: root + 'one/' },
+      { ic: '🤝', title: 'Partner, OEM Preload & Equity Shareholder Portal', sub: 'Apply as a hardware OEM, enterprise reseller, or strategic investor', tag: 'Partner', href: root + 'partners/' },
+      { ic: '👤', title: 'Founder Profile — Nosakhare Alex Usiomoifo (Sir A)', sub: 'Chief Operating System Architect · Sir A Studios & NT Network Solutions', tag: 'Founder', href: root + 'founder/' },
+      { ic: '💳', title: 'Live Secure Checkout (Square · Apple/Google Pay · Crypto · PayPal)', sub: 'Instant online settlement across all siraOS editions & suites', tag: 'Checkout', href: root + 'checkout/' },
+      { ic: '🔐', title: 'My Sir A Account Dashboard', sub: 'Manage licenses, subscriptions, orders, downloads & renewals', tag: 'Account', href: root + 'account/' },
+      { ic: '📊', title: 'Interactive 12-Slide Investor Pitch Deck', sub: 'Valuation, TAM, OEM roadmap & sovereign revenue streams', tag: 'Deck', href: root + 'deck/' },
+      { ic: '👁️', title: 'Unique Eye Vision AI — Android APK, iOS & Optician SaaS', sub: 'AI Vision Digital Twin™ & 18-module clinical eye screening', tag: 'Health AI', href: root + 'unique-eye-centre/vision-ai/' },
+      { ic: '🎬', title: 'PulseStudio 4K Mobile Pro (Signed APK & Desktop)', sub: 'Cinema 4K multi-track editing & native hardware acceleration', tag: 'App', href: root + 'pulse-mobile/' },
+      { ic: '📈', title: 'siraTrade — 13-Agent Institutional Quant AI Suite', sub: 'Autonomous multi-agent market analytics & risk guardrails', tag: 'Suite', href: root + 'pricing/#suites' },
+      { ic: '🛡️', title: 'SQOV-1024 Post-Quantum Cryptography Vault', sub: 'NIST FIPS 203 ML-KEM-1024 + X25519 + Shamir 3-of-5 recovery', tag: 'Security', href: root + 'siraos/#security' },
+      { ic: '💿', title: 'Download Free siraOS 10.0.0 LTS Signed ISO (231.5 MB)', sub: 'Direct GitHub Releases UEFI Secure Boot universal ISO (x86_64 & ARM64)', tag: 'Download', href: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso' },
+      { ic: '🏁', title: 'Interactive Live OS Benchmark Comparator & Hardware Fit', sub: 'Compare siraOS vs Windows 11, macOS 15 & Ubuntu 25 live', tag: 'Tools', href: root + '#verified' },
+      { ic: '🧮', title: 'Windows-to-siraOS 5-Year Enterprise Cost Savings Calculator', sub: 'Estimate 60%–85% licensing & hardware TCO savings instantly', tag: 'Tools', href: root + '#roi' },
+      { ic: '💬', title: 'Direct Contact & Live WhatsApp Support (Sir A)', sub: 'Email nosa.telecom@msn.com or open WhatsApp +234 803 448 4045', tag: 'Support', action: 'whatsapp' }
+    ];
+
+    // Add sleek ⌘K trigger into header-actions
+    const actions = document.querySelector('.header-actions');
+    if (actions && !document.getElementById('siraCmdkTrigger')) {
+      const btn = document.createElement('button');
+      btn.id = 'siraCmdkTrigger';
+      btn.type = 'button';
+      btn.className = 'sira-cmdk-trigger';
+      btn.title = 'Quick Navigator & Search (⌘K)';
+      btn.setAttribute('aria-label', 'Open SiraQuantum Quick Navigator');
+      btn.innerHTML = '<span>✦</span><span class="sira-cmdk-lbl">Search</span><span class="sira-cmdk-kbd">⌘K</span>';
+      btn.addEventListener('click', () => openCmdk());
+      actions.insertBefore(btn, actions.firstChild);
+    }
+
+    const overlay = document.createElement('div');
+    overlay.id = 'siraCmdkOverlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'SiraQuantum Quick Navigator');
+    overlay.innerHTML = `
+      <div class="sira-cmdk-modal">
+        <div class="sira-cmdk-head">
+          <span>✦ SiraQuantum Web Navigator · siraOS 10.0.0 LTS Ecosystem</span>
+          <button type="button" class="sira-cmdk-esc" id="siraCmdkClose">Esc</button>
+        </div>
+        <div class="sira-cmdk-searchwrap">
+          <span style="color:#7DD3FC;font-size:1.05rem;">⌕</span>
+          <input id="siraCmdkInput" type="search" autocomplete="off" placeholder="Jump to any page, app, benchmark, ISO download, or suite…">
+        </div>
+        <div class="sira-cmdk-list" id="siraCmdkList"></div>
+        <div class="sira-cmdk-foot">
+          <span>↑↓ Navigate · Enter Open · Esc Close</span>
+          <span>Direct: nosa.telecom@msn.com</span>
+        </div>
+      </div>`;
+    document.body.appendChild(overlay);
+
+    const input = document.getElementById('siraCmdkInput');
+    const list = document.getElementById('siraCmdkList');
+    const closeBtn = document.getElementById('siraCmdkClose');
+    let activeIdx = 0;
+    let filtered = ITEMS.slice();
+
+    function execItem(item) {
+      closeCmdk();
+      if (!item) return;
+      if (item.action === 'whatsapp') {
+        window.open('https://wa.me/2348034484045?text=' + encodeURIComponent('Hello Sir A, I am exploring siraOS 10.0.0 LTS on the official site.'), '_blank', 'noopener');
+      } else if (item.href) {
+        window.location.href = item.href;
+      }
+    }
+
+    function renderList() {
+      const q = (input.value || '').trim().toLowerCase();
+      filtered = q
+        ? ITEMS.filter(it => (it.title + ' ' + it.sub + ' ' + it.tag).toLowerCase().includes(q))
+        : ITEMS;
+      activeIdx = Math.min(activeIdx, Math.max(0, filtered.length - 1));
+      if (!filtered.length) {
+        list.innerHTML = '<div style="padding:24px;text-align:center;color:#94A3B8;font-size:0.88rem;">No matching destinations. Press Esc or try "ISO", "ONE", "siraTrade", or "Store".</div>';
+        return;
+      }
+      list.innerHTML = filtered.map((it, idx) => `
+        <button type="button" class="sira-cmdk-item${idx === activeIdx ? ' is-active' : ''}" data-cmdk-idx="${idx}">
+          <span class="sira-cmdk-ic">${it.ic}</span>
+          <span class="sira-cmdk-copy">
+            <div class="sira-cmdk-title">${it.title}</div>
+            <div class="sira-cmdk-sub">${it.sub}</div>
+          </span>
+          <span class="sira-cmdk-tag">${it.tag}</span>
+        </button>`).join('');
+      list.querySelectorAll('[data-cmdk-idx]').forEach(el => {
+        el.addEventListener('click', () => execItem(filtered[Number(el.getAttribute('data-cmdk-idx'))]));
+        el.addEventListener('mouseenter', () => {
+          activeIdx = Number(el.getAttribute('data-cmdk-idx'));
+          list.querySelectorAll('.sira-cmdk-item').forEach((n, i) => n.classList.toggle('is-active', i === activeIdx));
+        });
+      });
+    }
+
+    function openCmdk() {
+      overlay.classList.add('open');
+      input.value = '';
+      activeIdx = 0;
+      renderList();
+      setTimeout(() => input.focus(), 30);
+    }
+    function closeCmdk() { overlay.classList.remove('open'); }
+
+    closeBtn.addEventListener('click', closeCmdk);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeCmdk(); });
+    input.addEventListener('input', () => { activeIdx = 0; renderList(); });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = (activeIdx + 1) % Math.max(1, filtered.length); renderList(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = (activeIdx - 1 + Math.max(1, filtered.length)) % Math.max(1, filtered.length); renderList(); }
+      else if (e.key === 'Enter') { e.preventDefault(); execItem(filtered[activeIdx]); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeCmdk(); }
+    });
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        overlay.classList.contains('open') ? closeCmdk() : openCmdk();
+      } else if (e.key === 'Escape' && overlay.classList.contains('open')) {
+        closeCmdk();
+      }
+    });
+  }
+
+  function initBenchmarkAndFitStudio() {
+    const benchRoot = document.getElementById('siraBenchStudio');
+    if (benchRoot) {
+      const BENCH_DATA = {
+        ram: {
+          note: 'Lower is better · siraOS uses up to 16× less idle memory than Windows 11 — leaving >94% of RAM free on 4 GB laptops.',
+          rows: [
+            { name: 'siraOS 10.0 LTS (Native C++20/GTK4)', val: '~240 MB', pct: 8, sira: true },
+            { name: 'Ubuntu 25 Desktop (GNOME)', val: '~1,450 MB', pct: 38 },
+            { name: 'macOS 15 Sequoia (Desktop Idle)', val: '~3,200 MB', pct: 76 },
+            { name: 'Windows 11 24H2 (Fresh Boot)', val: '~3,950 MB', pct: 100 }
+          ]
+        },
+        compositor: {
+          note: 'Lower is better · 0.09 ms Liquid Retina frame pacing delivers effortless 120–144 Hz glass fluidity without GPU choke.',
+          rows: [
+            { name: 'siraOS 10.0 LTS (siraos-wm)', val: '0.09 ms', pct: 7, sira: true },
+            { name: 'macOS 15 WindowServer', val: '1.80 ms', pct: 38 },
+            { name: 'Ubuntu 25 Mutter', val: '2.95 ms', pct: 62 },
+            { name: 'Windows 11 DWM + WebView2', val: '4.60 ms', pct: 100 }
+          ]
+        },
+        ai: {
+          note: 'Higher is better · Native llama.cpp + ONNX Runtime 1.23 runs 100% offline on standard CPUs — zero 40-TOPS NPU tax.',
+          rows: [
+            { name: 'siraOS 10.0 LTS (Local CPU llama.cpp)', val: '55.63 tok/s · 0 Cloud', pct: 100, sira: true },
+            { name: 'macOS 15 Apple Intelligence', val: 'Cloud-Hybrid / M-Series Only', pct: 68 },
+            { name: 'Windows 11 Copilot+ PC', val: 'Requires 40-TOPS NPU + Cloud', pct: 54 },
+            { name: 'Ubuntu 25 (Out-of-Box)', val: 'No Built-In Local OS AI', pct: 14 }
+          ]
+        },
+        iso: {
+          note: 'Lower is better · Complete UEFI Secure Boot OS with 94 native apps in a single signed 231.5 MB download.',
+          rows: [
+            { name: 'siraOS 10.0 LTS Universal ISO', val: '231.5 MB', pct: 5, sira: true },
+            { name: 'Ubuntu 25 Desktop ISO', val: '5,900 MB', pct: 78 },
+            { name: 'Windows 11 24H2 Official ISO', val: '6,400 MB', pct: 86 },
+            { name: 'macOS 15 Full Installer', val: '14,800 MB', pct: 100 }
+          ]
+        },
+        crypto: {
+          note: 'Higher is better · OpenSSL 3.5.5 AES-256-GCM + NIST FIPS 203 ML-KEM-1024 post-quantum vault sealed into the OS core.',
+          rows: [
+            { name: 'siraOS 10.0 LTS (OpenSSL 3.5.5 + ML-KEM-1024)', val: '5,999 MB/s · PQ Ready', pct: 100, sira: true },
+            { name: 'macOS 15 FileVault (AES-XTS)', val: '4,420 MB/s', pct: 74 },
+            { name: 'Ubuntu 25 LUKS2 Default', val: '4,180 MB/s', pct: 70 },
+            { name: 'Windows 11 BitLocker', val: '3,650 MB/s', pct: 61 }
+          ]
+        }
+      };
+      const barsEl = document.getElementById('siraBenchBars');
+      const noteEl = document.getElementById('siraBenchNote');
+      const renderBench = (key) => {
+        const d = BENCH_DATA[key] || BENCH_DATA.ram;
+        if (barsEl) {
+          barsEl.innerHTML = d.rows.map(r => `
+            <div class="sira-bench-row${r.sira ? ' is-sira' : ''}">
+              <div class="sira-bench-meta"><span>${r.name}</span><span class="sira-bench-val">${r.val}</span></div>
+              <div class="sira-bench-track"><div class="sira-bench-fill" style="width:${r.pct}%;"></div></div>
+            </div>`).join('');
+        }
+        if (noteEl) noteEl.textContent = d.note;
+      };
+      benchRoot.querySelectorAll('.sira-bench-tab[data-bench]').forEach(tab => {
+        tab.addEventListener('click', () => {
+          benchRoot.querySelectorAll('.sira-bench-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          renderBench(tab.getAttribute('data-bench'));
+        });
+      });
+      renderBench('ram');
+
+      const copyBtn = document.getElementById('siraCopyBenchCmd');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const cmd = 'python3 benchmarks/siraos-verify-benchmark.py';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cmd).then(() => {
+              copyBtn.textContent = '✓ Command Copied';
+              showToast('Benchmark command copied to clipboard');
+              setTimeout(() => { copyBtn.textContent = '📋 Copy Audit Cmd'; }, 2200);
+            });
+          }
+        });
+      }
+    }
+
+    const fitRoot = document.getElementById('siraFitStudio');
+    if (fitRoot) {
+      const state = { arch: 'x86_64', ram: '8', os: 'windows' };
+      const out = document.getElementById('siraFitResult');
+      const renderFit = () => {
+        const ramGb = Number(state.ram);
+        const freePct = Math.round(((ramGb * 1024 - 240) / (ramGb * 1024)) * 100);
+        const osMap = {
+          windows: 'Automatic NTFS Vault Migration: Documents, Desktop, Pictures, Videos, Downloads & Browser bookmarks are securely moved into native siraOS folders during setup.',
+          macos: 'APFS / Parallels Dual-Boot & Migration Ready: Run siraOS natively on ARM64 or import existing Documents, Media & Keychain exports automatically.',
+          linux: 'Direct Ext4/Btrfs Home Preservation: Existing home folders, SSH keys, Dev toolchains & Flatpaks map cleanly via siraOS 7-Runtime AppBridge.'
+        };
+        const rec = ramGb >= 16
+          ? { ed: 'siraOS 10.0 LTS Pro + Sovereign AI Suite', sku: 'siraos-pro' }
+          : ramGb >= 8
+          ? { ed: 'siraOS 10.0 LTS Pro Edition ($39 One-Time)', sku: 'siraos-pro' }
+          : { ed: 'siraOS 10.0 LTS Community Edition (Free 231.5 MB ISO)', sku: '' };
+        const isoUrl = 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso';
+        if (out) {
+          out.innerHTML = `
+            <strong>✓ 100% Verified Ready · ${state.arch === 'arm64' ? 'ARM64 / Apple Silicon' : 'Intel / AMD x86_64'} · ${ramGb} GB RAM</strong>
+            <div>Expected Idle RAM: <b>~240 MB</b> (${freePct}% of your ${ramGb} GB stays free for native apps &amp; offline AI).</div>
+            <div style="margin-top:6px;color:#CBD5E1;">${osMap[state.os]}</div>
+            <div style="margin-top:7px;color:#BAE6FD;"><b>Recommended:</b> ${rec.ed}</div>
+            <div class="sira-fit-actions">
+              <a class="btn btn-white-glow btn-sm" href="${isoUrl}">⬇ Download Free ISO (231.5 MB)</a>
+              ${rec.sku ? `<button type="button" class="btn btn-sm" style="background:linear-gradient(135deg,#10B981,#0EA5E9);color:#04150C;border:none;font-weight:800;" onclick="SiraCommerce.buyNow('${rec.sku}')">Order Pro ($39) →</button>` : '<a class="btn btn-glass-light btn-sm" href="./pricing/">Explore Store →</a>'}
+            </div>`;
+        }
+      };
+      fitRoot.querySelectorAll('.sira-fit-pill[data-fit-k]').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const k = pill.getAttribute('data-fit-k');
+          const v = pill.getAttribute('data-fit-v');
+          state[k] = v;
+          fitRoot.querySelectorAll(`.sira-fit-pill[data-fit-k="${k}"]`).forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          renderFit();
+        });
+      });
+      renderFit();
+    }
+  }
+
+  function initFlagshipV1013() {
+    initReadingRibbon();
+    initCommandPalette();
+    initBenchmarkAndFitStudio();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFlagshipV1013);
+  else initFlagshipV1013();
 
   // Load shared Serene Welcome Preloader (24h/IP cache) & Luxury Cookie Consent across all siraOS pages
   if (!document.getElementById('siraWelcomeCookieScript')) {

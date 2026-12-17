@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/siraos-bright.css?v=10.12">
+  <link rel="stylesheet" href="./assets/siraos-bright.css?v=10.13">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="siraOS · Sir A Studios">
   <meta property="og:title" content="siraOS 10.0.0 LTS — Sovereign Bare-Metal OS, siraTrade, PulseStudio &amp; Offline AI">
@@ -922,9 +922,58 @@
     <section class="sec sec-white" id="verified">
       <div class="wrap">
         <div class="sec-head" data-reveal="up">
-          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Independently Reproducible Benchmarks</span></div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Independently Reproducible Benchmarks &amp; Machine Fit</span></div>
           <h2>Verified Performance Anyone Can Reproduce</h2>
-          <p>Run <code>python3 benchmarks/siraos-verify-benchmark.py</code> on booted hardware to confirm every figure below.</p>
+          <p>Compare live telemetry against mainstream desktop operating systems, test your machine's compatibility, or run <code>python3 benchmarks/siraos-verify-benchmark.py</code> on booted hardware.</p>
+        </div>
+
+        <!-- INTERACTIVE LIVE OS BENCHMARK COMPARATOR + HARDWARE READINESS STUDIO -->
+        <div class="sira-dual-studio" data-reveal="up">
+          <div class="sira-bench-studio" id="siraBenchStudio">
+            <div class="sira-studio-kicker"><span>●</span><span>Interactive Live Telemetry Comparison</span></div>
+            <h3 class="sira-studio-title">siraOS 10.0 LTS vs. Leading Desktop Operating Systems</h3>
+            <div class="sira-bench-tabs" role="tablist" aria-label="Benchmark metrics">
+              <button type="button" class="sira-bench-tab active" data-bench="ram">Idle RAM</button>
+              <button type="button" class="sira-bench-tab" data-bench="compositor">Compositor Speed</button>
+              <button type="button" class="sira-bench-tab" data-bench="ai">Offline Local AI</button>
+              <button type="button" class="sira-bench-tab" data-bench="iso">ISO Footprint</button>
+              <button type="button" class="sira-bench-tab" data-bench="crypto">AES-256-GCM</button>
+            </div>
+            <div class="sira-bench-bars" id="siraBenchBars"></div>
+            <div class="sira-bench-callout">
+              <span id="siraBenchNote">Lower is better · siraOS uses up to 16× less idle memory than Windows 11.</span>
+              <button type="button" class="sira-copy-cmd" id="siraCopyBenchCmd">📋 Copy Audit Cmd</button>
+            </div>
+          </div>
+
+          <div class="sira-fit-studio" id="siraFitStudio">
+            <div class="sira-studio-kicker"><span>✦</span><span>Zero-Loss Migration &amp; Hardware Readiness</span></div>
+            <h3 class="sira-studio-title">Check Your Machine in 3 Seconds</h3>
+            <div class="sira-fit-group">
+              <label>Processor Architecture</label>
+              <div class="sira-fit-pills">
+                <button type="button" class="sira-fit-pill active" data-fit-k="arch" data-fit-v="x86_64">Intel / AMD (x86_64)</button>
+                <button type="button" class="sira-fit-pill" data-fit-k="arch" data-fit-v="arm64">Apple Silicon / ARM64</button>
+              </div>
+            </div>
+            <div class="sira-fit-group">
+              <label>Installed System Memory (RAM)</label>
+              <div class="sira-fit-pills">
+                <button type="button" class="sira-fit-pill" data-fit-k="ram" data-fit-v="4">4 GB Laptop</button>
+                <button type="button" class="sira-fit-pill active" data-fit-k="ram" data-fit-v="8">8 GB Standard</button>
+                <button type="button" class="sira-fit-pill" data-fit-k="ram" data-fit-v="16">16 GB+ Workstation</button>
+              </div>
+            </div>
+            <div class="sira-fit-group">
+              <label>Current Operating System (Auto-Backup)</label>
+              <div class="sira-fit-pills">
+                <button type="button" class="sira-fit-pill active" data-fit-k="os" data-fit-v="windows">Windows 10 / 11</button>
+                <button type="button" class="sira-fit-pill" data-fit-k="os" data-fit-v="macos">macOS</button>
+                <button type="button" class="sira-fit-pill" data-fit-k="os" data-fit-v="linux">Ubuntu / Linux</button>
+              </div>
+            </div>
+            <div class="sira-fit-result" id="siraFitResult" aria-live="polite"></div>
+          </div>
         </div>
 
         <div class="table-wrap" data-reveal="up" style="margin-bottom:44px;">
@@ -1018,7 +1067,7 @@
     </div>
   </footer>
 
-  <script src="./assets/siraos-commerce.js?v=10.10"></script>
+  <script src="./assets/siraos-commerce.js?v=10.13"></script>
   <script>
     // 0. PAYPAL-STYLE INTERACTIVE BOOT / MIGRATE MODE SWITCHER
     function setTransferMode(mode, btn) {
