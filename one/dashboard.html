@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=441"></script>
+  <script src="one-sovereign-runtime.js?v=450"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="one-build" content="v441-20261217-flush-dock">
-  <meta name="one-version" content="4.4.1">
+  <meta name="one-build" content="v450-20261217-wa-unified">
+  <meta name="one-version" content="4.5.0">
   <title>ONE Passport — Your Personal Operating System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@
   <script src="one-updater.js?v=49e75f1085" defer></script>
   <script src="one-upgrade.js?v=420" defer></script>
   <script src="qr.min.js?v=e259e455fb" defer></script>
-  <script src="one-polish.js?v=b9b2b6bdef" defer></script>
+  <script src="one-polish.js?v=450" defer></script>
   <script src="one-academy-content.js?v=b93d6caf96" defer></script>
   <script src="one-academy.js?v=064085f240" defer></script>
   <script src="one-ai-core.js?v=f0a70dd31e" defer></script>
@@ -681,7 +681,7 @@
        motion — not a shadow — is what was read as "the count is blurry /
        doesn't display properly". A frozen badge is a legible badge, so the
        animation is gone and every softening property is named out. */
-    .notif-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:100px;background:var(--red);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px;box-shadow:none;text-shadow:none;filter:none;-webkit-filter:none;backdrop-filter:none;-webkit-backdrop-filter:none;transform:none;animation:none;transition:none;-webkit-font-smoothing:antialiased}
+    .notif-badge{position:absolute;top:1px;right:1px;min-width:18px;height:18px;border-radius:999px;background:#FF2D3A;color:#FFFFFF;-webkit-text-fill-color:#FFFFFF;font-size:11px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;padding:0 5px;border:1.5px solid var(--bg2,#FFFFFF);box-shadow:none;text-shadow:none;filter:none;-webkit-filter:none;backdrop-filter:none;-webkit-backdrop-filter:none;transform:none;animation:none;transition:none;-webkit-font-smoothing:antialiased;z-index:20}
     .notif-badge:empty,.notif-badge[data-count="0"]{display:none}
     /* The panel hangs off the BELL WRAPPER (a 40px box at the right of the
        capsule). With right:0 a 380px panel started at -47px — off the left edge
@@ -1277,9 +1277,9 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
      the 8px the design asks for. A gap that does not depend on env() is also the
      only kind that can be verified from a desktop: what the measurement harness
      reads at 390x844 is what the phone shows. */
-  body #mTabbar{left:14px !important;right:14px !important;--one-dock-gap:0px;bottom:0px !important}
+  body #mTabbar{left:14px !important;right:14px !important;--one-dock-gap:10px;bottom:10px !important}
   body.chat-open #mTabbar{display:none !important;visibility:hidden !important;pointer-events:none !important}
-  @media(max-width:820px){#mTabbar#mTabbar{bottom:0px !important}}
+  @media(max-width:820px){#mTabbar#mTabbar{bottom:10px !important}}
   body #mTabbar .dock-glass{min-height:64px !important;padding:6px 8px !important;gap:2px !important;border-radius:32px !important;border-color:var(--one-glass-edge,var(--line-2)) !important;background:var(--one-glass-dock,var(--dock-glass)) !important}
   body #mTabbar .one-dock-btn{min-height:50px !important;justify-content:center !important;gap:3px !important;color:var(--dock-text);padding:0 !important}
   body #mTabbar .one-dock-btn .dk{width:48px !important;height:29px !important;border:0;align-self:center !important}
@@ -1310,7 +1310,7 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
 }
 </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=442">
+  <link rel="stylesheet" href="one-v3-polish.css?v=450">
 </head>
 <body class="one-dash-body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -3978,7 +3978,7 @@ function rHome(el){
       <!-- 1. Sleek Bento Command Greeting Strip (No Heavy Legacy Blue Hero) -->
       <section class="bento-top-strip">
         <div class="bento-greet">
-          <div style="font-size:10.5px;font-weight:800;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent);margin-bottom:4px">ONE SOVEREIGN OS v4.4 · ${esc(new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</div>
+          <div style="font-size:10.5px;font-weight:800;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent-t,var(--accent));margin-bottom:4px">ONE SOVEREIGN OS v4.5 · ${esc(new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</div>
           <h2>${_g.tod}, ${esc(name)}</h2>
           <p>${esc(u.email||uEmail())} · ${pinConvs.length} encrypted threads · ${progs.length} verified travel programs</p>
         </div>
@@ -10753,8 +10753,8 @@ function rPinPing(el){
   const myPhoto=(D&&(D.profilePhotoUrl||D.photoUrl))||'';
   const myInitials=((D&&(D.displayName||D.firstName))||'U').split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
   el.innerHTML=`
-    <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;background:var(--dock-glass,rgba(255,255,255,0.62));border:1px solid var(--dock-border,rgba(255,255,255,0.5));border-radius:24px;padding:10px 14px;box-shadow:none">
-      <div style="font-family:-apple-system,'SF Pro Display',sans-serif;font-size:26px;font-weight:800;letter-spacing:-0.5px;color:var(--text);flex:1">Ping</div>
+    <div class="one-ping-head" style="display:flex;align-items:center;gap:6px;margin-bottom:10px;border-radius:20px;padding:12px 16px;box-shadow:none">
+      <div style="font-family:'Sora',-apple-system,'SF Pro Display',sans-serif;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:var(--one-hero-ink,var(--text));flex:1">Ping</div>
       <button onclick="openVideoCallPicker()" title="Video call" style="width:38px;height:38px;border-radius:50%;border:none;background:transparent;color:var(--accent);cursor:pointer;display:flex;align-items:center;justify-content:center">${ic('video',20,'currentColor',1.9)}</button>
       <button onclick="openNewPinChat()" title="New ping" style="width:38px;height:38px;border-radius:50%;border:none;background:transparent;color:var(--accent);cursor:pointer;display:flex;align-items:center;justify-content:center">${ic('pinping',20,'currentColor',1.9)}</button>
       <button onclick="show('profile')" title="My profile" style="width:38px;height:38px;border-radius:50%;border:2px solid var(--accent);background:var(--grad1);cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800;flex-shrink:0">${myPhoto?`<img src="${esc(myPhoto)}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">`:myInitials}</button>
@@ -10781,7 +10781,7 @@ function rPinPing(el){
         </div>
       </div>`).join('')||'<div style="text-align:center;padding:40px;color:var(--text3)">No conversations yet 💬<br><button class="btn btn-sm" style="margin-top:12px" onclick="openNewPinChat()">Start PIN Ping</button></div>'}
     </div>
-    <button onclick="openNewPinChat()" title="New message" style="position:fixed;right:18px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:965;width:58px;height:58px;border-radius:50%;border:none;background:linear-gradient(135deg,#16C79A,#128C7E);box-shadow:0 10px 28px -6px rgba(37,211,102,0.7);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" onmousedown="this.style.transform='scale(.94)'" onmouseup="this.style.transform='scale(1.06)'">${ic('pinping',24,'#fff',2)}</button>`;
+    <button onclick="openNewPinChat()" title="New message" style="position:fixed;right:18px;bottom:80px;z-index:965;width:54px;height:54px;border-radius:50%;border:none;background:linear-gradient(135deg,#16C79A,#128C7E);box-shadow:0 10px 26px -6px rgba(37,211,102,0.58);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" onmousedown="this.style.transform='scale(.94)'" onmouseup="this.style.transform='scale(1.06)'">${ic('pinping',23,'#fff',2)}</button>`;
 }
 let hideTyping=false;
 // WhatsApp-style date separators between calendar days (shared helper)
@@ -10810,7 +10810,7 @@ function chatEmojiRow(pin){
   const composer=document.getElementById('chatComposer'); if(!composer) return;
   row=document.createElement('div');
   row.id='chatEmojiRow';
-  row.style.cssText='position:fixed;left:0;right:0;bottom:calc(112px + env(safe-area-inset-bottom));z-index:99997;max-height:58dvh;display:flex;flex-direction:column;background:var(--bg2,#0F1830);border:1px solid var(--bg4,rgba(255,255,255,0.12));border-radius:22px 22px 0 0;box-shadow:0 -18px 60px rgba(0,0,0,0.55);overflow:hidden';
+  row.style.cssText='position:fixed;left:0;right:0;bottom:60px;z-index:99997;max-height:54dvh;display:flex;flex-direction:column;background:var(--bg2,#0F1830);border:1px solid var(--bg4,rgba(255,255,255,0.12));border-radius:22px 22px 0 0;box-shadow:0 -18px 60px rgba(0,0,0,0.55);overflow:hidden';
   const CATS={
     "Smileys": [
       '😀', '😃', '😄', '😁', '😆', '😅', '🤣', '😂', '🙂', '🙃', '🫠', '😉', '😊', '😇', '🥰', '😍', '🤩', '😘', '😗', '😚', '😙', '🥲', '😋', '😛', '😜', '🤪', '😝', '🤑', '🤗', '🤭', '🫢', '🫣', '🤫', '🤔', '🫡', '🤐', '🤨', '😐', '😑', '😶', '🫥', '😏', '😒', '🙄', '😬', '🤥', '😌', '😔', '😪', '🤤', '😴', '😷', '🤒', '🤕', '🤢', '🤮', '🤧', '🥵', '🥶', '🥴', '😵', '🤯', '🤠', '🥳', '🥸', '😎', '🤓', '🧐', '😕', '🫤', '😟', '🙁', '☹️', '😮', '😯', '😲', '😳', '🥺', '🥹', '😦', '😧', '😨', '😰', '😥', '😢', '😭', '😱', '😖', '😣', '😞', '😓', '😩', '😫', '🥱', '😤', '😡', '🤬', '😈', '👿', '💀', '☠️', '💩', '🤡', '👻', '👽', '👾', '🤖', '😺', '😸', '😹', '😻', '😼', '😽', '🙀', '😿', '😾'
@@ -11768,28 +11768,28 @@ function renderChat(el){
     <!-- Selection bar comes FIRST: while messages are picked it takes the
          header's place, exactly the way WhatsApp swaps its own header. -->
     ${oneSelBarHtml(selMode)}
-    <div id="oneChatHead" style="display:flex;align-items:center;gap:10px;background:var(--bg2);border-bottom:1px solid var(--bg4);padding:calc(10px + env(safe-area-inset-top)) 12px 10px;z-index:5;flex-shrink:0${selMode?';display:none':''}">
-      <button onclick="selectedConv=null;show('pinping')" title="Back" aria-label="Back" style="border-radius:12px;width:40px;height:40px;padding:0;flex-shrink:0;border:none;background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5 7.5 12l7.5 7.5"/></svg></button>
-      <div style="flex-shrink:0;cursor:pointer" onclick="showUserProfilePage('${esc(conv.pin||conv.id)}')" title="View contact info">${chatAvatar(conv,42,conv.online)}</div>
-      <div style="flex:1;min-width:0;cursor:pointer" onclick="showUserProfilePage('${esc(conv.pin||conv.id)}')" title="View contact info"><div style="font-size:16.5px;font-weight:800;letter-spacing:-0.2px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)">${esc(conv.name)}${peerCrown(conv)}</div>
-      <div style="font-size:11.5px;color:var(--text3);display:flex;align-items:center;gap:5px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap;min-width:0">${conv.typing?'<span style="color:var(--green-t);font-weight:600">typing…</span>':(isContact?'':`<span style="color:var(--text3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">tap to add to contacts</span>${conv.pin?'<span style="opacity:.55">·</span>':''}`)}${conv.pin?`<span style='font-family:monospace;opacity:.8;white-space:nowrap;flex-shrink:0'>${esc(conv.pin)}</span>`:''}${!conv.typing&&isContact?`<span style="display:flex;align-items:center;gap:3px;white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:${conv.online?'#16C79A':'var(--text3)'}"></span> <span style="${conv.online?'color:var(--green-t);font-weight:600':''}">${conv.online?'online':'Offline'}</span></span>`:''}</div></div>
-      <div style="display:flex;gap:6px;flex-shrink:0">
-        <button onclick="ONE.calls.start('${esc(conv.pin)}','video')" title="Video call" aria-label="Video call" style="border-radius:50%;width:38px;height:38px;padding:0;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text)">${ic('video',21,'currentColor',2)}</button>
-        <button onclick="ONE.calls.start('${esc(conv.pin)}','audio')" title="Voice call" aria-label="Voice call" style="border-radius:50%;width:38px;height:38px;padding:0;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text)">${ic('phone',20,'currentColor',2)}</button>
+    <div id="oneChatHead" style="display:flex;align-items:center;gap:8px;background:var(--one-hero-bg,var(--bg2));border-bottom:1px solid var(--one-hero-border,var(--bg4));padding:calc(6px + env(safe-area-inset-top)) 10px 6px;z-index:5;flex-shrink:0${selMode?';display:none':''}">
+      <button onclick="selectedConv=null;show('pinping')" title="Back" aria-label="Back" style="border-radius:12px;width:36px;height:36px;padding:0;flex-shrink:0;border:none;background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5 7.5 12l7.5 7.5"/></svg></button>
+      <div style="flex-shrink:0;cursor:pointer" onclick="showUserProfilePage('${esc(conv.pin||conv.id)}')" title="View contact info">${chatAvatar(conv,38,conv.online)}</div>
+      <div style="flex:1;min-width:0;cursor:pointer" onclick="showUserProfilePage('${esc(conv.pin||conv.id)}')" title="View contact info"><div style="font-size:15.5px;font-weight:800;letter-spacing:-0.2px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)">${esc(conv.name)}${peerCrown(conv)}</div>
+      <div style="font-size:11px;color:var(--text3);display:flex;align-items:center;gap:5px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap;min-width:0">${conv.typing?'<span style="color:var(--green-t);font-weight:600">typing…</span>':(isContact?'':`<span style="color:var(--text3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">tap to add to contacts</span>${conv.pin?'<span style="opacity:.55">·</span>':''}`)}${conv.pin?`<span style='font-family:monospace;opacity:.8;white-space:nowrap;flex-shrink:0'>${esc(conv.pin)}</span>`:''}${!conv.typing&&isContact?`<span style="display:flex;align-items:center;gap:3px;white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:${conv.online?'#16C79A':'var(--text3)'}"></span> <span style="${conv.online?'color:var(--green-t);font-weight:600':''}">${conv.online?'online':'Offline'}</span></span>`:''}</div></div>
+      <div style="display:flex;gap:4px;flex-shrink:0">
+        <button onclick="ONE.calls.start('${esc(conv.pin)}','video')" title="Video call" aria-label="Video call" style="border-radius:50%;width:36px;height:36px;padding:0;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text)">${ic('video',20,'currentColor',2)}</button>
+        <button onclick="ONE.calls.start('${esc(conv.pin)}','audio')" title="Voice call" aria-label="Voice call" style="border-radius:50%;width:36px;height:36px;padding:0;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text)">${ic('phone',19,'currentColor',2)}</button>
       </div>
     </div>
-    <div style="flex:1;min-height:120px;overflow-y:auto;padding:18px 14px;background:var(--bg3);position:relative;overscroll-behavior:contain" id="chatMsgs">
+    <div style="flex:1 1 0%;min-height:0;overflow-y:auto;padding:12px 14px 8px;background:var(--bg3);position:relative;overscroll-behavior:contain" id="chatMsgs">
       ${chatMsgsHtml(conv,selMode)}
       <div id="typingIndicator" style="display:none;margin-bottom:8px"><div style="max-width:280px;padding:8px 14px;background:var(--card);border-radius:16px;border:1px solid rgba(10,80,180,0.1);box-shadow:0 2px 10px -6px rgba(0,0,0,0.4)"><div style="font-size:9px;color:var(--text3);margin-bottom:4px">${esc(conv.name)} is typing</div><div style="display:flex;gap:3px;align-items:center"><div id="peerTypingText" style="min-width:0"></div><span style="width:5px;height:5px;border-radius:50%;background:#16C79A;animation:tp 1s ease infinite"></span><span style="width:5px;height:5px;border-radius:50%;background:#16C79A;animation:tp 1s ease .2s infinite"></span><span style="width:5px;height:5px;border-radius:50%;background:#16C79A;animation:tp 1s ease .4s infinite"></span></div></div></div>
     </div>
     <style>@keyframes tp{0%,100%{opacity:.3}50%{opacity:1}}</style>
-    ${typeof ONE_FEATURES!=='undefined'?ONE_FEATURES.replyBarHtml():''}
-    <div id="chatComposer" style="display:flex;flex-direction:column;gap:8px;z-index:961;padding:8px 12px calc(12px + env(safe-area-inset-bottom));background:var(--bg);flex-shrink:0;margin-top:auto">
-      <!-- Live translate preview — the message translates AS YOU TYPE when translate is on -->
+    <div id="chatComposer" style="display:flex;flex-direction:column;gap:0;z-index:961;padding:6px 10px max(8px,env(safe-area-inset-bottom));background:var(--bg2);border-top:1px solid var(--line-1,var(--bg4));flex-shrink:0">
+      ${typeof ONE_FEATURES!=='undefined'?ONE_FEATURES.replyBarHtml():''}
+      <!-- Live translate preview — collapses cleanly when empty -->
       <div id="trPreviewHost"></div>
-      <!-- Text field — WhatsApp-exact visible wide composer on iPhone Safari/PWA & Android (16px prevents iOS zoom, zero duplicate send button) -->
-      <div class="one-compose-pill" style="display:flex;align-items:center;gap:6px;background:var(--bg3);border:1.5px solid var(--bg4,rgba(127,140,166,0.34));border-radius:24px;padding:4px 12px;min-height:44px">
-        <textarea id="pinInput" aria-label="Message" placeholder="Message" rows="1" autocomplete="on" autocorrect="on" spellcheck="true" style="flex:1 1 auto;min-width:130px;width:100%;font-size:16px !important;padding:9px 4px;resize:none;max-height:112px;overflow-y:auto;line-height:1.38;min-height:40px;font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;border:none !important;background:transparent !important;color:var(--text) !important;-webkit-text-fill-color:var(--text) !important;caret-color:#16C79A !important;opacity:1 !important;outline:none !important;box-shadow:none !important" oninput="pinInputGrow();pinInputVal=this.value;pinDraftSave();showTypingToOther();chatLiveTranslatePreview()">${esc(pinInputVal)}</textarea>
+      <!-- Text field — WhatsApp-exact single-row wide composer (16px prevents iOS zoom, ZERO useless gap) -->
+      <div class="one-compose-pill" style="display:flex;align-items:flex-end;gap:4px;background:var(--card,var(--bg3));border:1px solid var(--line-2,var(--bg4));border-radius:22px;padding:3px 8px;min-height:40px">
+        <textarea id="pinInput" aria-label="Message" placeholder="Message" rows="1" autocomplete="on" autocorrect="on" spellcheck="true" style="flex:1 1 auto;min-width:90px;width:100%;font-size:16px !important;padding:6px 4px;resize:none;max-height:100px;overflow-y:auto;line-height:1.35;min-height:24px;font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;border:none !important;background:transparent !important;color:var(--text) !important;-webkit-text-fill-color:var(--text) !important;caret-color:#16C79A !important;opacity:1 !important;outline:none !important;box-shadow:none !important" oninput="pinInputGrow();pinInputVal=this.value;pinDraftSave();showTypingToOther();chatLiveTranslatePreview()">${esc(pinInputVal)}</textarea>
       </div>
       <!-- Features row UNDER the text field — bigger, bolder, all working on tap -->
       <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
@@ -12755,7 +12755,7 @@ function toggleLiveWords(){
 }
 window.toggleLiveWords=toggleLiveWords;
 // Composer grows vertically as the text wraps — never one long horizontal line.
-function pinInputGrow(){const t=document.getElementById('pinInput');if(!t)return;t.style.height='auto';t.style.height=Math.min(132,Math.max(44,t.scrollHeight))+'px';chatMicSendSwap();oneAutoTypeBar();}
+function pinInputGrow(){const t=document.getElementById('pinInput');if(!t)return;t.style.height='auto';t.style.height=Math.min(100,Math.max(24,t.scrollHeight))+'px';chatMicSendSwap();oneAutoTypeBar();}
 // WhatsApp flow: the green button is a MIC when the composer is empty and
 // becomes the SEND plane the moment text is entered — swaps back when cleared.
 function chatMicSendSwap(){
@@ -15881,6 +15881,22 @@ function applyTheme(saveChoice,choice){
      stylesheet still owns the layout. */
   r.style.setProperty('--side-bg',P.side);
   r.style.setProperty('--side-border',P.sideBorder);
+  // ── Unified Theme-Adaptive Hero Tokens (Auto-follow EVERY color theme, always slightly darker than --bg!) ──
+  const _darkenHex=(hex,ratio)=>{
+    const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(String(hex||'').trim());
+    if(!m) return sun?'#D5DCE6':'#0E1525';
+    const d=v=>Math.max(0,Math.min(255,Math.round(parseInt(v,16)*(1-ratio))));
+    return '#'+[d(m[1]),d(m[2]),d(m[3])].map(x=>x.toString(16).padStart(2,'0')).join('');
+  };
+  const heroBg1 = currentTheme==='black' ? '#040508' : _darkenHex(P.bg, sun ? 0.08 : 0.28);
+  const heroBg2 = currentTheme==='black' ? '#080B12' : _darkenHex(P.bg, sun ? 0.13 : 0.38);
+  const heroBorder = sun ? 'rgba(15,23,42,0.12)' : (P.sideBorder || 'rgba(255,255,255,0.14)');
+  const heroPillBg = sun ? 'rgba(15,23,42,0.06)' : 'rgba(255,255,255,0.09)';
+  const heroPillBorder = sun ? 'rgba(15,23,42,0.14)' : 'rgba(255,255,255,0.18)';
+  [['--one-hero-bg',heroBg1],['--one-hero-bg2',heroBg2],['--one-hero-border',heroBorder],
+   ['--one-hero-ink',P.text],['--one-hero-sub',P.text2],
+   ['--one-hero-pill-bg',heroPillBg],['--one-hero-pill-border',heroPillBorder],['--one-hero-pill-ink',P.text]]
+    .forEach(([k,v])=>r.style.setProperty(k,v));
   /* The header's surface comes from the stylesheet (transparent on the phone,
      the WhatsApp reading). Painting a solid theme colour inline here used to
      cover the page even after the transparent rule was in place — an inline
@@ -16136,7 +16152,7 @@ function wakeOnPush(data){
       try{solidAlert(title,body);}catch(e){}
     }
     const badge=document.getElementById('notifBadge');
-    if(badge&&badge.style.display!=='none'){badge.style.animation='pulse 0.6s ease 2';setTimeout(function(){badge.style.animation='';},1300);}
+    if(badge&&badge.style.display!=='none'){badge.style.animation='none';}
     // Live unread count on the device: app-icon badge (Android/desktop; iOS PWA where
     // supported) + in-app nav badge. Data comes from the push payload (server-computed).
     var ul=0;
@@ -21755,9 +21771,9 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
   }
   function replyBarHtml() {
     if (!replyCtx) return '';
-    return `<div id="replyBar" style="display:flex;align-items:center;gap:8px;background:rgba(10,80,180,0.10);border:1px solid rgba(10,80,180,0.25);border-radius:10px;padding:6px 10px;margin-bottom:6px">
-      <div style="flex:1;min-width:0"><div style="font-size:10px;font-weight:700;color:var(--accent)">${esc(replyCtx.author)} ↩</div><div style="font-size:11px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(replyCtx.snippet)}</div></div>
-      <button onclick="ONE_FEATURES.replyCancel()" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px">✕</button>
+    return `<div id="replyBar" style="display:flex;align-items:center;gap:8px;background:var(--card,var(--bg3));border-left:3.5px solid #25D366;border-radius:10px;padding:6px 10px;margin:0 0 6px;box-shadow:0 1px 4px rgba(0,0,0,0.08)">
+      <div style="flex:1;min-width:0"><div style="font-size:11px;font-weight:800;color:#25D366;line-height:1.25">${esc(replyCtx.author)}</div><div style="font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3">${esc(replyCtx.snippet)}</div></div>
+      <button type="button" onclick="ONE_FEATURES.replyCancel()" aria-label="Cancel reply" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:15px;padding:4px;line-height:1">✕</button>
     </div>`;
   }
   function replyCurrent(convId, msgId) { const hit = msgById(convId, msgId); if (hit && window.selectedConv !== undefined) window.selectedConv = hit.conv.id; if (window.show) show('pinping'); }
@@ -22517,9 +22533,9 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
          is sitting on top of it. Nothing captures or re-derives the base from
          the computed style: that is what used to freeze a safe-area inset into
          the dock's position and leave it 34px off the rim on a notched phone. */
-      /* v4.4.1: Strict ZERO-GAP flush bottom dock (0px below dock permanently — NEVER lift above 0px!) */
-      '  bottom:0px!important}',
-      '  body.chatlist-open #mTabbar#mTabbar,body.side-open #mTabbar#mTabbar{display:flex!important;visibility:visible!important;bottom:0px!important}',
+      /* v4.5.0: Small clean 10px floating lift inside the 100% full-bleed extended screen */
+      '  bottom:10px!important}',
+      '  body.chatlist-open #mTabbar#mTabbar,body.side-open #mTabbar#mTabbar{display:flex!important;visibility:visible!important;bottom:10px!important}',
       '  body.chat-open #mTabbar#mTabbar{display:none!important;visibility:hidden!important;pointer-events:none!important}',
       /* Bigger, bolder glyphs: 26px on a 2.15 stroke reads like the modern
          system bars at arm’s length without changing the bar’s height. */
@@ -22858,7 +22874,7 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
     try {
       if (bar.dataset.chatHidden) delete bar.dataset.chatHidden;
       const isNativeAndroid = document.documentElement.classList.contains('one-android-native') || !!window.OneAndroid;
-      bar.style.setProperty('bottom', isNativeAndroid ? 'var(--one-android-bottom, 0px)' : '0px', 'important');
+      bar.style.setProperty('bottom', isNativeAndroid ? 'calc(10px + var(--one-android-bottom, 0px))' : '10px', 'important');
     } catch (e) {}
     var h = dockHeight();
     return h;

@@ -1,9 +1,10 @@
 /* ============================================================================
- * ONE Passport v4.4.1 ("Sovereign Flagship") — Exact PayPal.com Side Margins
- * (clamp(20px, 6.2vw, 96px) + 1120px rail on EVERY page & section), Strict
- * Zero-Gap Flush Bottom Phone Dock (100lvh + bottom: 0px permanently),
- * Razor-Sharp iPhone Top Capsules (0 Top Blur), Instant Zero-Click Scroll,
- * Distinct High-Contrast Hero Banners & Standardized Elevated Panels
+ * ONE Passport v4.5.0 ("Sovereign WhatsApp-Unified") — WhatsApp-Exact Single-Row
+ * Compose & Reply Box (0px Useless Gap, Spacious Chat History), Small 10px
+ * Floating Glass Dock Inside 100% Full-Bleed Edge-to-Edge App (100lvh),
+ * Zero-Blur Razor-Sharp Top Panel Capsules & Alert Count Badge, Unified
+ * Theme-Adaptive Hero Panels Slightly Darker Than Every Theme Background, &
+ * Exact PayPal.com Side Margins (clamp(20px, 6.2vw, 96px) / 1120px Rail)
  * ============================================================================ */
 
 :root {
@@ -176,7 +177,88 @@ body:not(.one-dash-body) > .deep-dive-grid {
   padding-right: var(--one-gutter) !important;
 }
 
-/* Rich, unmistakably Sovereign Deep Navy Hero Panel (PayPal / siraOS Flagship Contrast) */
+/* Unified Theme-Adaptive Website Hero Panel — Auto-Changes With EVERY Selected Color Theme
+   and ALWAYS Renders Cleanly Slightly Darker Than the Main Page Background! */
+body:not(.one-dash-body) {
+  --site-hero-bg1: #E6EDF8;
+  --site-hero-bg2: #D8E4F5;
+  --site-hero-border: rgba(0, 20, 53, 0.11);
+  --site-hero-ink: #0B152B;
+  --site-hero-sub: #334155;
+  --site-hero-pill-bg: rgba(255, 255, 255, 0.82);
+  --site-hero-pill-border: rgba(0, 20, 53, 0.12);
+  --site-hero-card-bg: rgba(255, 255, 255, 0.86);
+  --site-hero-grad: linear-gradient(125deg, #003087 0%, #0052FF 52%, #0284C7 100%);
+}
+body.theme-ocean:not(.one-dash-body) {
+  --site-hero-bg1: #D4ECFE;
+  --site-hero-bg2: #BFE3FD;
+  --site-hero-border: rgba(12, 74, 110, 0.16);
+  --site-hero-ink: #082F49;
+  --site-hero-sub: #0C4A6E;
+  --site-hero-grad: linear-gradient(125deg, #0369A1 0%, #0284C7 55%, #0EA5E9 100%);
+}
+body.theme-emerald:not(.one-dash-body) {
+  --site-hero-bg1: #D1FAE5;
+  --site-hero-bg2: #B7F4D8;
+  --site-hero-border: rgba(6, 78, 59, 0.16);
+  --site-hero-ink: #052E16;
+  --site-hero-sub: #065F46;
+  --site-hero-grad: linear-gradient(125deg, #047857 0%, #059669 55%, #10B981 100%);
+}
+body.theme-rose:not(.one-dash-body) {
+  --site-hero-bg1: #FFE0E5;
+  --site-hero-bg2: #FECDD6;
+  --site-hero-border: rgba(136, 19, 55, 0.15);
+  --site-hero-ink: #4C0519;
+  --site-hero-sub: #881337;
+  --site-hero-grad: linear-gradient(125deg, #BE123C 0%, #E11D48 55%, #F43F5E 100%);
+}
+body.theme-amber:not(.one-dash-body) {
+  --site-hero-bg1: #FDEFC0;
+  --site-hero-bg2: #FCE39A;
+  --site-hero-border: rgba(120, 53, 15, 0.16);
+  --site-hero-ink: #451A03;
+  --site-hero-sub: #78350F;
+  --site-hero-grad: linear-gradient(125deg, #B45309 0%, #D97706 55%, #F59E0B 100%);
+}
+body.theme-sunset:not(.one-dash-body) {
+  --site-hero-bg1: #FCE4C8;
+  --site-hero-bg2: #FAD4AC;
+  --site-hero-border: rgba(124, 45, 18, 0.16);
+  --site-hero-ink: #431407;
+  --site-hero-sub: #7C2D12;
+  --site-hero-grad: linear-gradient(125deg, #C2410C 0%, #EA580C 55%, #EF4444 100%);
+}
+body.dark:not(.one-dash-body),
+body.theme-dark:not(.one-dash-body) {
+  --site-hero-bg1: #040812;
+  --site-hero-bg2: #081022;
+  --site-hero-border: rgba(148, 163, 184, 0.20);
+  --site-hero-ink: #F8FAFC;
+  --site-hero-sub: #CBD5E1;
+  --site-hero-pill-bg: rgba(255, 255, 255, 0.09);
+  --site-hero-pill-border: rgba(148, 194, 255, 0.24);
+  --site-hero-card-bg: rgba(15, 23, 42, 0.78);
+  --site-hero-grad: linear-gradient(125deg, #93C5FD 0%, #38BDF8 50%, #34D399 100%);
+}
+body.theme-midnight:not(.one-dash-body) {
+  --site-hero-bg1: #070D1A;
+  --site-hero-bg2: #0C162B;
+  --site-hero-border: rgba(148, 163, 184, 0.20);
+  --site-hero-ink: #F8FAFC;
+  --site-hero-sub: #CBD5E1;
+  --site-hero-pill-bg: rgba(255, 255, 255, 0.09);
+  --site-hero-pill-border: rgba(148, 194, 255, 0.24);
+  --site-hero-card-bg: rgba(15, 23, 42, 0.78);
+  --site-hero-grad: linear-gradient(125deg, #7DD3FC 0%, #38BDF8 50%, #34D399 100%);
+}
+body.theme-ocean.dark:not(.one-dash-body) { --site-hero-bg1: #050D1A; --site-hero-bg2: #081528; }
+body.theme-emerald.dark:not(.one-dash-body) { --site-hero-bg1: #05100B; --site-hero-bg2: #081A12; }
+body.theme-rose.dark:not(.one-dash-body) { --site-hero-bg1: #11060A; --site-hero-bg2: #1A0A10; }
+body.theme-amber.dark:not(.one-dash-body) { --site-hero-bg1: #110D04; --site-hero-bg2: #1A1406; }
+body.theme-sunset.dark:not(.one-dash-body) { --site-hero-bg1: #120904; --site-hero-bg2: #1C0F08; }
+
 body:not(.one-dash-body) section.hero,
 body:not(.one-dash-body) div.hero {
   padding-top: 108px !important;
@@ -184,117 +266,94 @@ body:not(.one-dash-body) div.hero {
   padding-left: var(--one-gutter) !important;
   padding-right: var(--one-gutter) !important;
   min-height: auto !important;
-  background: radial-gradient(1100px 580px at 14% -8%, rgba(0, 112, 224, 0.34), transparent 60%),
-              radial-gradient(960px 540px at 88% 8%, rgba(79, 70, 229, 0.32), transparent 62%),
-              linear-gradient(155deg, #030C22 0%, #071E4D 48%, #0A2E66 100%) !important;
-  color: #F8FAFC !important;
-  border-bottom: 1px solid rgba(125, 211, 252, 0.24) !important;
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.10), 0 24px 56px -28px rgba(0, 20, 53, 0.45) !important;
+  background: linear-gradient(155deg, var(--site-hero-bg1) 0%, var(--site-hero-bg2) 100%) !important;
+  color: var(--site-hero-ink) !important;
+  border-bottom: 1px solid var(--site-hero-border) !important;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.16), 0 18px 42px -28px rgba(0, 20, 53, 0.24) !important;
 }
-body:not(.one-dash-body) div.hero h1,
-body:not(.one-dash-body) div.hero p {
-  color: #F8FAFC !important;
+body:not(.one-dash-body) div.hero h1 {
+  color: var(--site-hero-ink) !important;
 }
 body:not(.one-dash-body) div.hero p {
-  color: #DCE8FF !important;
+  color: var(--site-hero-sub) !important;
 }
 body:not(.one-dash-body) div.hero h1 span {
-  background: linear-gradient(125deg, #93C5FD 0%, #38BDF8 50%, #34D399 100%) !important;
+  background: var(--site-hero-grad) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
 }
 body:not(.one-dash-body) div.hero .hero-badge {
-  background: rgba(255, 255, 255, 0.12) !important;
-  border: 1px solid rgba(148, 194, 255, 0.34) !important;
-  color: #F8FAFC !important;
+  background: var(--site-hero-pill-bg) !important;
+  border: 1px solid var(--site-hero-pill-border) !important;
+  color: var(--site-hero-ink) !important;
 }
 body:not(.one-dash-body) div.hero .search-input {
   background: rgba(255, 255, 255, 0.96) !important;
   color: #0B152B !important;
-  border: 2px solid rgba(147, 197, 253, 0.45) !important;
-  box-shadow: 0 16px 38px -16px rgba(0, 0, 0, 0.45) !important;
+  border: 1.5px solid var(--site-hero-pill-border) !important;
+  box-shadow: 0 14px 32px -16px rgba(0, 20, 53, 0.22) !important;
 }
 body:not(.one-dash-body) div.hero .search-count {
-  color: #CBD5E1 !important;
+  color: var(--site-hero-sub) !important;
 }
 body:not(.one-dash-body) section.hero .one-hero-rail {
   position: relative !important;
   z-index: 3 !important;
 }
 body:not(.one-dash-body) section.hero .hero-video-scrim {
-  background: radial-gradient(1100px 580px at 14% -8%, rgba(56, 189, 248, 0.22), transparent 60%),
-              radial-gradient(960px 540px at 88% 8%, rgba(124, 58, 237, 0.26), transparent 62%),
-              linear-gradient(160deg, rgba(6, 13, 34, 0.82) 0%, rgba(12, 28, 68, 0.74) 48%, rgba(7, 16, 41, 0.92) 100%) !important;
+  background: linear-gradient(160deg, var(--site-hero-bg1) 0%, var(--site-hero-bg2) 100%) !important;
+  opacity: 0.92 !important;
 }
 body:not(.one-dash-body) section.hero .hero-video-wrap video.on {
-  opacity: 0.24 !important;
+  opacity: 0.12 !important;
 }
 body:not(.one-dash-body) section.hero .hero-title,
 body:not(.one-dash-body) section.hero h1 {
-  color: #FFFFFF !important;
+  color: var(--site-hero-ink) !important;
   text-shadow: none !important;
 }
-body:not(.one-dash-body) section.hero .hero-title .gradient-text {
-  background: linear-gradient(125deg, #93C5FD 0%, #38BDF8 45%, #34D399 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  text-shadow: none !important;
-}
+body:not(.one-dash-body) section.hero .hero-title .gradient-text,
 body:not(.one-dash-body) section.hero .hero-slide-word,
 body:not(.one-dash-body) section.hero .hero-slide-word .slide-char {
-  background: linear-gradient(125deg, #7DD3FC 0%, #38BDF8 50%, #34D399 100%) !important;
+  background: var(--site-hero-grad) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
-  color: #7DD3FC !important;
+  color: var(--site-hero-ink) !important;
   -webkit-text-fill-color: transparent !important;
   text-shadow: none !important;
 }
 body:not(.one-dash-body) section.hero .hero-stats b {
-  color: #FFFFFF !important;
+  color: var(--site-hero-ink) !important;
 }
 body:not(.one-dash-body) section.hero .hero-stats span,
 body:not(.one-dash-body) section.hero .hero-compliance,
-body:not(.one-dash-body) section.hero .hero-compliance-item {
-  color: #CBD5E1 !important;
-}
+body:not(.one-dash-body) section.hero .hero-compliance-item,
 body:not(.one-dash-body) section.hero .hero-subtitle {
-  color: #DCE8FF !important;
+  color: var(--site-hero-sub) !important;
 }
-body:not(.one-dash-body) section.hero .hero-badge {
-  background: rgba(255, 255, 255, 0.10) !important;
-  border: 1px solid rgba(148, 194, 255, 0.30) !important;
-  color: #F8FAFC !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-}
+body:not(.one-dash-body) section.hero .hero-badge,
 body:not(.one-dash-body) section.hero .hero-feature-pill {
-  background: rgba(255, 255, 255, 0.10) !important;
-  border: 1px solid rgba(148, 194, 255, 0.26) !important;
-  color: #F1F5F9 !important;
+  background: var(--site-hero-pill-bg) !important;
+  border: 1px solid var(--site-hero-pill-border) !important;
+  color: var(--site-hero-ink) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 body:not(.one-dash-body) section.hero .one-stage-pillar {
-  background: rgba(12, 24, 54, 0.78) !important;
-  border: 1px solid rgba(148, 194, 255, 0.24) !important;
-  box-shadow: 0 16px 36px -20px rgba(0, 0, 0, 0.65) !important;
-  color: #F8FAFC !important;
+  background: var(--site-hero-card-bg) !important;
+  border: 1px solid var(--site-hero-pill-border) !important;
+  box-shadow: 0 14px 32px -20px rgba(0, 20, 53, 0.22) !important;
+  color: var(--site-hero-ink) !important;
 }
 body:not(.one-dash-body) section.hero .one-stage-pillar.one-stage-sos {
-  background: linear-gradient(135deg, rgba(159, 18, 57, 0.34), rgba(12, 24, 54, 0.84)) !important;
-  border-color: rgba(251, 113, 133, 0.42) !important;
+  border-color: rgba(225, 29, 72, 0.35) !important;
 }
 body:not(.one-dash-body) section.hero .one-stage-pillar h3 {
-  color: #FFFFFF !important;
+  color: var(--site-hero-ink) !important;
 }
 body:not(.one-dash-body) section.hero .one-stage-pillar p {
-  color: #CBD5E1 !important;
-}
-body.dark:not(.one-dash-body) section.hero {
-  background: radial-gradient(1100px 580px at 14% -8%, rgba(56, 189, 248, 0.22), transparent 60%),
-              radial-gradient(960px 540px at 88% 8%, rgba(124, 58, 237, 0.26), transparent 62%),
-              linear-gradient(155deg, #050B1C 0%, #0B1B44 48%, #082346 100%) !important;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.20) !important;
+  color: var(--site-hero-sub) !important;
 }
 
 body:not(.one-dash-body) .one-hero-rail,
@@ -450,10 +509,8 @@ body.one-legal-page header.wrap {
   max-width: none !important;
   width: 100% !important;
   padding: calc(74px + env(safe-area-inset-top, 0px)) var(--one-gutter) 52px !important;
-  background: radial-gradient(960px 440px at 18% -10%, rgba(0, 112, 224, 0.34), transparent 62%),
-              radial-gradient(820px 420px at 86% 12%, rgba(99, 102, 241, 0.30), transparent 64%),
-              linear-gradient(155deg, #040D24 0%, #092154 55%, #0A3066 100%) !important;
-  border-bottom: 1px solid rgba(125, 211, 252, 0.24) !important;
+  background: linear-gradient(155deg, #040812 0%, #081122 100%) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22) !important;
   box-shadow: 0 22px 54px -26px rgba(0, 0, 0, 0.72) !important;
   margin-bottom: 34px !important;
 }
@@ -464,13 +521,12 @@ body.one-legal-page section.doc {
   padding: clamp(22px, 3vw, 32px) !important;
 }
 body.one-downloads-page {
-  background: #060B16 !important;
+  background: #0B1222 !important;
 }
 body.one-downloads-page .hero-card {
-  background: radial-gradient(920px 420px at 88% -12%, rgba(37, 211, 102, 0.22), transparent 58%),
-              linear-gradient(138deg, #04122B 0%, #0A2B66 55%, #0A4168 100%) !important;
-  border: 1px solid rgba(125, 211, 252, 0.34) !important;
-  box-shadow: 0 28px 66px -26px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  background: linear-gradient(155deg, #050914 0%, #091020 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  box-shadow: 0 28px 66px -26px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
 body.one-downloads-page .card {
   background: #0F192E !important;
@@ -498,10 +554,10 @@ body.one-downloads-page .card {
   display: inline !important;
   min-width: 0 !important;
   width: auto !important;
-  background: linear-gradient(125deg, #7DD3FC 0%, #38BDF8 50%, #34D399 100%) !important;
+  background: var(--site-hero-grad, linear-gradient(125deg, #003087 0%, #0052FF 55%, #0284C7 100%)) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
-  color: #7DD3FC !important;
+  color: var(--site-hero-ink, #0B152B) !important;
   -webkit-text-fill-color: transparent !important;
   text-shadow: none !important;
   transition: opacity 0.28s ease, transform 0.28s ease !important;
@@ -733,31 +789,32 @@ html body.one-dash-body:not(.chat-open):not(.chatlist-open) header.top::after {
   -webkit-backdrop-filter: none !important;
 }
 
-/* Razor-Sharp Floating Top Capsules — Crisp rim top-to-bottom on Web, Android & iPhone */
+/* Razor-Sharp Floating Top Capsules — ZERO backdrop-filter blur artifacts & ZERO translate3d bitmap rasterization!
+   Every icon, title & notification alert count badge renders in 100% crisp native Retina vector sharpness on iPhone, Android & Web! */
 html body.one-dash-body header.top .top-grp,
 html body.one-dash-body header.top #topGrpL,
 html body.one-dash-body header.top #topGrpR {
   position: relative !important;
   z-index: 6 !important;
   pointer-events: auto !important;
-  background: rgba(255, 255, 255, 0.88) !important;
-  backdrop-filter: blur(18px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  background: color-mix(in srgb, var(--card, #FFFFFF) 96%, #FFFFFF 4%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 1px solid rgba(15, 23, 42, 0.12) !important;
-  box-shadow:
-    0 8px 24px -10px rgba(15, 23, 42, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.18), 0 1px 2px rgba(15, 23, 42, 0.06) !important;
   border-radius: 999px !important;
   height: 44px !important;
   min-height: 44px !important;
   display: inline-flex !important;
   align-items: center !important;
-  color: #0B1220 !important;
+  color: var(--text, #0B1220) !important;
   opacity: 1 !important;
-  -webkit-transform: translate3d(0, 0, 0) !important;
-  transform: translate3d(0, 0, 0) !important;
-  -webkit-backface-visibility: hidden !important;
-  backface-visibility: hidden !important;
+  -webkit-transform: none !important;
+  transform: none !important;
+  -webkit-backface-visibility: visible !important;
+  backface-visibility: visible !important;
+  filter: none !important;
+  -webkit-filter: none !important;
 }
 html body.one-dash-body header.top #topGrpL {
   overflow: hidden !important;
@@ -766,7 +823,7 @@ html body.one-dash-body header.top #topGrpR {
   overflow: visible !important;
 }
 
-/* Refined Sovereign Midnight Slate Dark Top Capsules + razor-sharp #FFFFFF ink */
+/* Dark Themes: Theme-Adaptive Crisp Satin Top Capsules + Pure #FFFFFF Ink */
 html[data-sun="0"] body.one-dash-body header.top .top-grp,
 html[data-sun="0"] body.one-dash-body header.top #topGrpL,
 html[data-sun="0"] body.one-dash-body header.top #topGrpR,
@@ -776,53 +833,19 @@ html[data-theme="midnight"] body.one-dash-body header.top #topGrpR,
 body.one-dash-body.dark header.top .top-grp,
 body.one-dash-body.dark header.top #topGrpL,
 body.one-dash-body.dark header.top #topGrpR {
-  background: rgba(24, 35, 58, 0.86) !important;
-  backdrop-filter: blur(18px) saturate(185%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(185%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  box-shadow:
-    0 10px 28px -10px rgba(4, 10, 24, 0.56),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+  background: color-mix(in srgb, var(--bg2, #1E2A3E) 96%, #000000 4%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--side-border, rgba(255, 255, 255, 0.22)) !important;
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
   color: #FFFFFF !important;
 }
 
-/* iPhone / iOS WebKit Specific Fix: Eliminate CoreAnimation CABackdropLayer top-arc feather/blur!
-   iOS Safari & Standalone PWAs feather -webkit-backdrop-filter near the status-bar safe-area &
-   overflow:visible rounded pills. Switching iOS top capsules to crisp high-opacity satin glass
-   with extra Dynamic-Island clearance makes them 100% razor-sharp like Android & Desktop Web! */
+/* iPhone / iOS Dynamic-Island Top Clearance */
 @supports (-webkit-touch-callout: none) {
   html body.one-dash-body:not(.chat-open):not(.chatlist-open) header.top {
     padding-top: calc(16px + env(safe-area-inset-top, 0px)) !important;
     min-height: calc(72px + env(safe-area-inset-top, 0px)) !important;
-  }
-  html body.one-dash-body header.top .top-grp,
-  html body.one-dash-body header.top #topGrpL,
-  html body.one-dash-body header.top #topGrpR {
-    background: rgba(255, 255, 255, 0.96) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: 1px solid rgba(15, 23, 42, 0.14) !important;
-    box-shadow:
-      0 8px 24px -10px rgba(15, 23, 42, 0.22),
-      0 1px 2px rgba(15, 23, 42, 0.08) !important;
-  }
-  html[data-sun="0"] body.one-dash-body header.top .top-grp,
-  html[data-sun="0"] body.one-dash-body header.top #topGrpL,
-  html[data-sun="0"] body.one-dash-body header.top #topGrpR,
-  html[data-theme="midnight"] body.one-dash-body header.top .top-grp,
-  html[data-theme="midnight"] body.one-dash-body header.top #topGrpL,
-  html[data-theme="midnight"] body.one-dash-body header.top #topGrpR,
-  body.one-dash-body.dark header.top .top-grp,
-  body.one-dash-body.dark header.top #topGrpL,
-  body.one-dash-body.dark header.top #topGrpR {
-    background: rgba(22, 33, 56, 0.95) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: 1px solid rgba(148, 163, 184, 0.28) !important;
-    box-shadow:
-      0 10px 28px -10px rgba(2, 6, 18, 0.65),
-      inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
   }
   html body.one-dash-body:not(.chat-open):not(.chatlist-open) #C,
   html body.one-dash-body:not(.chat-open):not(.chatlist-open) .content {
@@ -830,14 +853,8 @@ body.one-dash-body.dark header.top #topGrpR {
     scroll-padding-top: calc(82px + env(safe-area-inset-top, 0px)) !important;
   }
 }
-html.one-ios-device body.one-dash-body header.top .top-grp,
-html.one-ios-device body.one-dash-body header.top #topGrpL,
-html.one-ios-device body.one-dash-body header.top #topGrpR {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
 
-/* Everything INSIDE top capsules stays 100% razor-sharp — zero blur, zero faintness */
+/* Everything INSIDE top capsules stays 100% razor-sharp — zero blur, zero transform, zero animation */
 html body.one-dash-body header.top .top-grp *,
 html body.one-dash-body header.top #topGrpL *,
 html body.one-dash-body header.top #topGrpR * {
@@ -846,7 +863,56 @@ html body.one-dash-body header.top #topGrpR * {
   filter: none !important;
   -webkit-filter: none !important;
   text-shadow: none !important;
+  box-shadow: none !important;
   opacity: 1 !important;
+}
+
+/* Razor-Sharp Alert Count Badge (#notifBadge) — Positioned cleanly inside top-right of bell, crisp cutout ring, ZERO blur! */
+html body.one-dash-body header.top #notifBell {
+  position: relative !important;
+  overflow: visible !important;
+}
+html body.one-dash-body header.top #notifBadge,
+html body.one-dash-body header.top .notif-badge {
+  position: absolute !important;
+  top: 1px !important;
+  right: 1px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  padding: 0 5px !important;
+  border-radius: 999px !important;
+  background: #FF2D3A !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  font-variant-numeric: tabular-nums !important;
+  border: 1.5px solid var(--card, #FFFFFF) !important;
+  z-index: 25 !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  animation: none !important;
+  transition: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+html[data-sun="0"] body.one-dash-body header.top #notifBadge,
+html[data-sun="0"] body.one-dash-body header.top .notif-badge,
+body.one-dash-body.dark header.top #notifBadge,
+body.one-dash-body.dark header.top .notif-badge {
+  border-color: var(--bg2, #1E2A3E) !important;
+}
+html body.one-dash-body header.top #notifBadge:empty,
+html body.one-dash-body header.top #notifBadge[data-count="0"] {
+  display: none !important;
 }
 
 html body.one-dash-body header.top #topGrpL {
@@ -921,9 +987,9 @@ html body.one-dash-body.pwa-banner-open:not(.chat-open):not(.chatlist-open) .con
   padding-top: calc(74px + env(safe-area-inset-top, 0px)) !important;
   padding-left: var(--one-edge) !important;
   padding-right: var(--one-edge) !important;
-  padding-bottom: 58px !important;
+  padding-bottom: 80px !important;
   scroll-padding-top: calc(78px + env(safe-area-inset-top, 0px)) !important;
-  scroll-padding-bottom: 62px !important;
+  scroll-padding-bottom: 84px !important;
   box-sizing: border-box !important;
 }
 
@@ -1048,23 +1114,43 @@ html body.one-dash-body.chat-open #chatPage {
   }
 }
 html body.one-dash-body.chat-open #oneChatHead {
-  padding-top: calc(10px + env(safe-area-inset-top, 0px)) !important;
-  padding-left: 10px !important;
-  padding-right: 12px !important;
-  background: color-mix(in srgb, var(--bg2, #F2F3EE) 80%, transparent) !important;
-  backdrop-filter: blur(22px) saturate(200%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(200%) !important;
-  border-bottom: 1px solid var(--line-1, rgba(15, 23, 42, 0.08)) !important;
+  padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 6px !important;
+  background: var(--one-hero-bg, var(--bg2, #F2F3EE)) !important;
+  border-bottom: 1px solid var(--one-hero-border, var(--line-1, rgba(15, 23, 42, 0.08))) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html body.one-dash-body.chat-open.one-kb-up #oneChatHead {
+  padding-top: max(4px, env(safe-area-inset-top, 0px)) !important;
+  padding-bottom: 5px !important;
+}
+html body.one-dash-body.chat-open #chatMsgs {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  padding: 12px 14px 8px !important;
 }
 html body.one-dash-body.chat-open #chatComposer {
-  padding: 8px 12px 10px !important;
-  background: var(--bg) !important;
+  gap: 0 !important;
+  margin-top: 0 !important;
+  padding: 6px 10px max(8px, env(safe-area-inset-bottom, 0px)) !important;
+  background: var(--bg2, var(--bg)) !important;
+  border-top: 1px solid var(--line-1, var(--bg4)) !important;
+}
+html body.one-dash-body.chat-open #chatComposer.oneWriting #oneAssistHost,
+html body.one-dash-body.chat-open #chatComposer:focus-within #oneAssistHost,
+html body.one-dash-body.chat-open.one-kb-up #oneAssistHost,
+html body.one-dash-body.chat-open #trPreviewHost:empty {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 html body.one-dash-body.chat-open #pinInput {
   color: var(--text, #0F172A) !important;
   -webkit-text-fill-color: var(--text, #0F172A) !important;
   font-size: 16px !important;
-  line-height: 1.38 !important;
+  line-height: 1.35 !important;
   opacity: 1 !important;
   visibility: visible !important;
   display: block !important;
@@ -1076,12 +1162,12 @@ body.one-dash-body.dark.chat-open #pinInput {
   -webkit-text-fill-color: #F8FAFC !important;
 }
 html body.one-dash-body.chat-open.one-kb-up #chatComposer {
-  padding-bottom: 4px !important;
+  padding-bottom: 6px !important;
 }
 
-/* 4. iOS 27 / WHATSAPP REAL ULTRA-TRANSPARENT LIQUID GLASS ZERO-GAP FLUSH BOTTOM DOCK
-      STRICT bottom: 0px EVERYWHERE — LITERALLY 0px BLANK SPACE BELOW THE DOCK ON iPHONE &
-      EVERY PHONE SCREEN, CONTENT EXTENDS 100% BEHIND IT! DO NOT LIFT ABOVE 0px! */
+/* 4. iOS 27 / WHATSAPP ULTRA-TRANSPARENT LIQUID GLASS FLOATING BOTTOM DOCK
+      Small clean 10px lift INSIDE the 100% edge-to-edge full-bleed screen (min-height: 100lvh kept!)
+      so the app extends all the way to the very bottom physical glass edge while the dock flows over it! */
 html body.one-dash-body:not(.chat-open) #mTabbar#mTabbar,
 html body.one-dash-body.chatlist-open #mTabbar#mTabbar,
 html body.one-dash-body.side-open #mTabbar#mTabbar {
@@ -1092,8 +1178,8 @@ html body.one-dash-body.side-open #mTabbar#mTabbar {
   position: fixed !important;
   left: var(--one-edge) !important;
   right: var(--one-edge) !important;
-  --one-dock-gap: 0px !important;
-  bottom: 0px !important;
+  --one-dock-gap: 10px !important;
+  bottom: 10px !important;
   width: auto !important;
   max-width: none !important;
   padding: 0 !important;
@@ -1109,7 +1195,7 @@ html body.one-dash-body.side-open #mTabbar#mTabbar {
   html body.one-dash-body.chatlist-open #mTabbar#mTabbar {
     left: calc(240px + max(var(--one-edge), calc((100vw - 240px - var(--one-app-rail)) / 2))) !important;
     right: max(var(--one-edge), calc((100vw - 240px - var(--one-app-rail)) / 2)) !important;
-    bottom: 0px !important;
+    bottom: 10px !important;
   }
 }
 
@@ -1250,7 +1336,8 @@ html body.one-dash-body #mTabbar .one-dock-btn[data-t="avatar"] .one-dock-photo 
   display: block !important;
 }
 
-/* 5. LIVELY VIBRANT SOVEREIGN CALLS HERO — ZERO OUTER SQUARE GROUPING BORDER! */
+/* 5. UNIFIED THEME-ADAPTIVE HERO SYSTEM ACROSS EVERY SINGLE APP PAGE
+      Auto-changes with EVERY selected color theme & renders slightly darker than --bg! */
 html body.one-dash-body .one-calls-hero,
 html body.one-dash-body .one-calls-hero.one-calls-studio {
   background: transparent !important;
@@ -1260,35 +1347,85 @@ html body.one-dash-body .one-calls-hero.one-calls-studio {
   padding: 0 !important;
   border-radius: 0 !important;
 }
-html body.one-dash-body .one-call-story {
-  background:
-    radial-gradient(ellipse at 92% 6%, rgba(52, 211, 153, 0.66), transparent 54%),
-    radial-gradient(ellipse at 8% 94%, rgba(56, 189, 248, 0.52), transparent 56%),
-    linear-gradient(135deg, #059669 0%, #0EA5E9 54%, #4F46E5 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.30) !important;
-  box-shadow: 0 22px 54px -22px rgba(14, 165, 233, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
-  color: #FFFFFF !important;
-  border-radius: 28px !important;
+html body.one-dash-body .bento-top-strip,
+html body.one-dash-body .onex-slim-bar,
+html body.one-dash-body #C > .onex-hero,
+html body.one-dash-body .one-call-story,
+html body.one-dash-body .oneContactsHero,
+html body.one-dash-body .one-ping-head,
+html body.one-dash-body .one-music-hero,
+html body.one-dash-body .ac-hero,
+html body.one-dash-body .os-hero,
+html body.one-dash-body .one-hero {
+  background: linear-gradient(150deg,
+    var(--one-hero-bg, color-mix(in srgb, var(--bg, #E9EBEF) 90%, #000000 10%)) 0%,
+    var(--one-hero-bg2, color-mix(in srgb, var(--bg, #E9EBEF) 84%, #000000 16%)) 100%) !important;
+  border: 1px solid var(--one-hero-border, var(--line-2, rgba(15, 23, 42, 0.12))) !important;
+  box-shadow: 0 10px 26px -18px rgba(15, 23, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  color: var(--one-hero-ink, var(--text)) !important;
+  border-radius: 20px !important;
+}
+html[data-sun="0"] body.one-dash-body .bento-top-strip,
+html[data-sun="0"] body.one-dash-body .onex-slim-bar,
+html[data-sun="0"] body.one-dash-body #C > .onex-hero,
+html[data-sun="0"] body.one-dash-body .one-call-story,
+html[data-sun="0"] body.one-dash-body .oneContactsHero,
+html[data-sun="0"] body.one-dash-body .one-ping-head,
+html[data-sun="0"] body.one-dash-body .one-music-hero,
+html[data-sun="0"] body.one-dash-body .ac-hero,
+html[data-sun="0"] body.one-dash-body .os-hero,
+html[data-sun="0"] body.one-dash-body .one-hero {
+  box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+html body.one-dash-body .one-call-story h2,
+html body.one-dash-body .one-call-story h3,
+html body.one-dash-body .one-calls-title,
+html body.one-dash-body #C > .onex-hero h2,
+html body.one-dash-body .oneContactsHero h2,
+html body.one-dash-body .bento-greet h2,
+html body.one-dash-body .onex-slim-title {
+  color: var(--one-hero-ink, var(--text)) !important;
 }
 html body.one-dash-body .one-call-story .one-call-eyebrow,
-html body.one-dash-body .one-call-story .one-call-caption {
-  color: rgba(240, 253, 250, 0.94) !important;
+html body.one-dash-body .one-call-story .one-call-caption,
+html body.one-dash-body #C > .onex-hero .onex-sub,
+html body.one-dash-body .oneContactsHero p,
+html body.one-dash-body .bento-greet p,
+html body.one-dash-body .onex-slim-sub {
+  color: var(--one-hero-sub, var(--text2)) !important;
+}
+html body.one-dash-body .one-call-story .onex-trust,
+html body.one-dash-body #C > .onex-hero .onex-chip,
+html body.one-dash-body #C > .onex-hero .onex-act:not(.onex-primary) {
+  background: var(--one-hero-pill-bg, rgba(15, 23, 42, 0.07)) !important;
+  border: 1px solid var(--one-hero-pill-border, rgba(15, 23, 42, 0.14)) !important;
+  color: var(--one-hero-pill-ink, var(--text)) !important;
+}
+html body.one-dash-body .one-call-story .onex-trust svg,
+html body.one-dash-body #C > .onex-hero .onex-chip svg {
+  stroke: currentColor !important;
+}
+html body.one-dash-body #C > .onex-hero .onex-art {
+  opacity: 0.10 !important;
+}
+html body.one-dash-body #C > .onex-hero .onex-act.onex-primary {
+  background: linear-gradient(135deg, #0A50B4, #0284C7) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
 }
 html body.one-dash-body .one-calls-studio .one-calls-cta {
-  background: linear-gradient(135deg, #059669, #0EA5E9) !important;
+  background: linear-gradient(135deg, #059669, #10B981) !important;
   color: #FFFFFF !important;
-  border-color: rgba(167, 243, 208, 0.45) !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
 }
 
 /* Crisp High-Contrast Toast Pill (Never black text on dark green) */
 html body.one-dash-body .toast {
-  background: rgba(22, 34, 54, 0.92) !important;
+  background: rgba(22, 34, 54, 0.94) !important;
   color: #FFFFFF !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  backdrop-filter: blur(18px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
   box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.5) !important;
-  bottom: 70px !important;
+  bottom: 78px !important;
 }
 
 /* Crisp High-Contrast Outline Buttons & Links in Dark Themes (Settings, Email, Payments) */
@@ -1309,68 +1446,58 @@ body.one-dash-body.dark #C .bento-link {
   color: #7DD3FC !important;
 }
 
-/* 4. DISTINCT EXECUTIVE HERO HEADER FOR ALL APP SUB-PAGES (Clear Hero vs Body Panel Separation!) */
+/* 4. UNIFIED COMPACT SUB-PAGE HERO BAR (Follows Selected Color Theme Automatically) */
 .onex-slim-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
-  padding: 18px 22px !important;
-  margin-bottom: 18px !important;
-  border-radius: 22px !important;
-  background: radial-gradient(560px 260px at 92% -12%, rgba(56, 189, 248, 0.28), transparent 60%),
-              linear-gradient(132deg, #05142E 0%, #0A2E6C 56%, #0B4A78 100%) !important;
-  border: 1px solid rgba(125, 211, 252, 0.28) !important;
-  box-shadow: 0 18px 40px -22px rgba(4, 18, 43, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
-  color: #FFFFFF !important;
+  padding: 16px 18px !important;
+  margin-bottom: 14px !important;
 }
 .onex-slim-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.onex-slim-ic { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.45); }
-.onex-slim-title { font-family: 'Sora', Inter, sans-serif; font-size: 18px !important; font-weight: 800; color: #FFFFFF !important; letter-spacing: -0.025em; line-height: 1.2; }
-.onex-slim-sub { font-size: 12px !important; color: rgba(219, 234, 254, 0.88) !important; margin-top: 2px; }
+.onex-slim-ic { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.35); }
+.onex-slim-title { font-family: 'Sora', Inter, sans-serif; font-size: 17px !important; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; }
+.onex-slim-sub { font-size: 12px !important; margin-top: 2px; line-height: 1.4; }
 .onex-slim-acts { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-.onex-slim-btn { display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.24) !important; background: rgba(255, 255, 255, 0.12) !important; color: #FFFFFF !important; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; transition: background 0.18s ease, transform 0.15s ease; }
-.onex-slim-btn:hover { background: rgba(255, 255, 255, 0.22) !important; transform: translateY(-1px); }
-.onex-slim-btn.primary { background: linear-gradient(135deg, #10B981, #059669) !important; border-color: rgba(167, 243, 208, 0.45) !important; color: #FFFFFF !important; }
+.onex-slim-btn { display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--one-hero-pill-border, rgba(15, 23, 42, 0.14)) !important; background: var(--one-hero-pill-bg, rgba(15, 23, 42, 0.06)) !important; color: var(--one-hero-pill-ink, var(--text)) !important; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; transition: background 0.18s ease, transform 0.15s ease; }
+.onex-slim-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.onex-slim-btn.primary { background: linear-gradient(135deg, #10B981, #059669) !important; border-color: rgba(16, 185, 129, 0.45) !important; color: #FFFFFF !important; }
 
-/* 5. MASTERCLASS BENTO HOME DASHBOARD — DISTINCT SOVEREIGN NAVY HERO + ELEVATED STANDARD PANELS */
-.bento-wrap { display: flex; flex-direction: column; gap: 18px; width: 100%; }
+/* 5. MASTERCLASS BENTO HOME DASHBOARD — UNIFIED THEME-ADAPTIVE HERO + WHATSAPP CLEAN RHYTHM */
+.bento-wrap { display: flex; flex-direction: column; gap: 14px; width: 100%; }
 .bento-top-strip {
   position: relative;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
-  padding: 24px 26px !important;
-  border-radius: 24px !important;
-  background: radial-gradient(640px 300px at 94% -10%, rgba(56, 189, 248, 0.34), transparent 58%),
-              radial-gradient(520px 260px at 8% 110%, rgba(16, 185, 129, 0.22), transparent 60%),
-              linear-gradient(132deg, #04122B 0%, #0A2E6E 54%, #0B4D7A 100%) !important;
-  border: 1px solid rgba(125, 211, 252, 0.30) !important;
-  box-shadow: 0 22px 48px -22px rgba(4, 18, 43, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
-  color: #FFFFFF !important;
+  padding: 20px 22px !important;
 }
-.bento-greet > div:first-child { color: #7DD3FC !important; }
-.bento-greet h2 { font-family: 'Sora', Inter, sans-serif; font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.03em; color: #FFFFFF !important; margin: 0 0 5px; }
-.bento-greet p { font-size: 13px; color: rgba(219, 234, 254, 0.88) !important; margin: 0; }
+.bento-greet > div:first-child { color: var(--accent-t, #0A50B4) !important; }
+.bento-greet h2 { font-family: 'Sora', Inter, sans-serif; font-size: clamp(21px, 3vw, 28px); font-weight: 800; letter-spacing: -0.03em; margin: 0 0 4px; }
+.bento-greet p { font-size: 12.5px; margin: 0; }
 .bento-pin-cluster { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .bento-pin-pill {
-  display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16) !important; color: #FFFFFF !important; border: 1px solid rgba(147, 197, 253, 0.45) !important;
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px;
+  background: var(--one-hero-pill-bg, rgba(15, 23, 42, 0.08)) !important;
+  color: var(--one-hero-pill-ink, var(--text)) !important;
+  border: 1px solid var(--one-hero-pill-border, rgba(15, 23, 42, 0.16)) !important;
   font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
-  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.4);
 }
-.bento-pin-pill .mono { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.06em; color: #7DD3FC !important; }
+.bento-pin-pill .mono { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.06em; color: var(--accent-t, #0A50B4) !important; }
 .bento-ghost-btn {
-  display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12) !important; border: 1px solid rgba(255, 255, 255, 0.24) !important;
-  color: #FFFFFF !important; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
-  transition: background 0.18s ease, transform 0.15s ease;
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 999px;
+  background: var(--one-hero-pill-bg, rgba(15, 23, 42, 0.06)) !important;
+  border: 1px solid var(--one-hero-pill-border, rgba(15, 23, 42, 0.14)) !important;
+  color: var(--one-hero-pill-ink, var(--text)) !important;
+  font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  transition: opacity 0.18s ease, transform 0.15s ease;
 }
-.bento-ghost-btn:hover { background: rgba(255, 255, 255, 0.22) !important; transform: translateY(-1px); }
+.bento-ghost-btn:hover { opacity: 0.88; transform: translateY(-1px); }
 
 .bento-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 960px) { .bento-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1448,8 +1575,8 @@ html.one-android-native body.one-dash-body header.top {
   padding-top: max(12px, env(safe-area-inset-top, 0px), var(--one-android-top, 0px)) !important;
 }
 html.one-android-native body.one-dash-body #mTabbar#mTabbar {
-  --one-dock-gap: var(--one-android-bottom, 0px) !important;
-  bottom: var(--one-android-bottom, 0px) !important;
+  --one-dock-gap: calc(10px + var(--one-android-bottom, 0px)) !important;
+  bottom: calc(10px + var(--one-android-bottom, 0px)) !important;
 }
 html.one-android-native #pwa-install-banner,
 html.one-native-app #pwa-install-banner,
@@ -1460,13 +1587,13 @@ html.pwa-installed #pwa-install-banner {
 }
 html body.one-dash-body.chat-open #chatComposer #pinInput {
   flex: 1 1 auto !important;
-  min-width: 135px !important;
-  padding: 9px 4px !important;
-  line-height: 1.38 !important;
-  min-height: 40px !important;
-  max-height: 112px !important;
+  min-width: 90px !important;
+  padding: 6px 4px !important;
+  line-height: 1.35 !important;
+  min-height: 24px !important;
+  max-height: 100px !important;
   overflow-y: auto !important;
 }
 html.one-android-native body.one-dash-body #C {
-  padding-bottom: calc(60px + var(--one-android-bottom, 0px)) !important;
+  padding-bottom: calc(80px + var(--one-android-bottom, 0px)) !important;
 }

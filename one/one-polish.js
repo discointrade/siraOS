@@ -1043,20 +1043,17 @@
       /* Short viewports (a phone in landscape, a small window): every pixel of
          height is precious, so the suggestion rail steps aside and the tool row
          becomes slimmer while staying complete and evenly sized. */
-      '@media(max-height:560px){#chatComposer{gap:5px!important;padding-top:5px!important;padding-bottom:6px!important}#oneAssistHost{visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important}.oneToolsBar .oneTB{height:46px;border-radius:14px}.oneToolsBar .oneTB svg{width:22px;height:22px}}', 
+      /* Short viewports (keyboard up / landscape): keep composer ultra-compact WhatsApp 1-row! */
+      '@media(max-height:560px){#chatComposer{gap:0!important;padding-top:5px!important;padding-bottom:6px!important}#oneAssistHost{display:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important}}',
       /* "On" is a colour, not a plate: the glyph itself turns violet (+ the dot). */
       '.oneTBon{border:none!important;background:transparent!important;color:#C9A6FF!important}',
-      '.oneTBdot{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:#FFB300;box-shadow:0 0 0 2px var(--bg)}',
-      /* ONE Assist — a thin chip rail above the box, NOT a card. It used to be a
-         bordered 121px block with its own header row, which ate the composer's
-         room and pushed the tool row off-screen once the keyboard was up. */
-      '#oneAssistHost{display:flex;flex-direction:row;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 1px;margin-bottom:9px}',
-      /* The suggested lines sit ABOVE the field, never on it: 9px of air under
-         the chips row, on both the assist strip and the smart replies. */
-      '#oneSmartReplies{margin-bottom:9px}',
+      '.oneTBdot{position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:#FFB300;box-shadow:0 0 0 2px var(--bg)}',
+      /* ONE Assist — compact single-line quick chips at rest; collapses to 0px (display:none) the instant you tap to type! */
+      '#oneAssistHost{display:flex;flex-direction:row;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 1px;margin:0 0 6px;min-height:0}',
+      '#oneSmartReplies{margin:0}',
       '#oneAssistHost::-webkit-scrollbar{display:none}',
-      '#oneAssistHost:empty{display:none}',
-      '#oneAssistHost .oneChip{font-size:12px;font-weight:700;padding:7px 13px;background:var(--bg2)}',
+      '#oneAssistHost:empty{display:none!important;margin:0!important;padding:0!important}',
+      '#oneAssistHost .oneChip{font-size:12px;font-weight:700;padding:6px 12px;background:var(--card,var(--bg2));border-radius:999px;flex-shrink:0}',
       '.oneEmoGrid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;align-content:start}',
       '@media(max-width:420px){.oneEmoGrid{grid-template-columns:repeat(7,1fr)}}',
       '.oneAssistHead{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:900;letter-spacing:1.15px;text-transform:uppercase;color:var(--text3);margin:0 2px 7px}',
@@ -1064,64 +1061,36 @@
       '.oneAssistRow{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}',
       '.oneAssistRow::-webkit-scrollbar{display:none}',
       '.oneChipLove{border-color:rgba(251,123,162,.5)!important;background:rgba(251,123,162,.10)!important;color:#FF9BB2!important}',
-      /* ── ONE AI, ONE MATERIAL ────────────────────────────────────────────────
-         Every AI control wears the same tight violet (no two-hue gradient, no
-         coloured glow). A purple blur under a small pill is what made the AI
-         affordance read as soft and smudged against the composer; one solid ink
-         with a hairline edge stays sharp on light and dark alike. */
       '.oneChipAi{border:1px solid rgba(124,108,246,.55)!important;background:linear-gradient(160deg,#6C5CE7,#5B4FE0)!important;color:#fff!important;box-shadow:none!important;text-shadow:none!important}',
       '.oneChipFix{border-color:rgba(255,199,120,.45)!important;background:rgba(255,199,120,.10)!important;color:#FFC978!important}',
       '.oneChipFix s{opacity:.6}',
-      '#oneSmartReplies button{font-size:12.5px!important;font-weight:800!important;padding:9px 15px!important;border-radius:100px!important;background:var(--bg3)!important}',
-      /* ── THE WHATSAPP COMPOSER ────────────────────────────────────────────
-         The box, the camera and the voice note share ONE line, and the two
-         tools you reach for mid-sentence (live translate, ONE AI) live INSIDE
-         the box on its right edge where the thumb already is. The remaining
-         tools wait in a tray the field reveals the moment it is touched, so at
-         rest the composer is two short rows and never fights the keyboard. */
-      '.oneComposerRow{display:flex;align-items:flex-end;gap:7px;width:100%}',
-      /* WhatsApp's field is THIN. 40px tall, 22px radius, 6px of text padding:
-         the old 32px-min-height pill with 9px padding read as a fat box. */
-      /* 38px tall in total — the field is a LINE, not a box. The 52px it
-         measured came from the two inline glyphs inside it (34px + their 6px
-         margin), which is why the box grew back every time the padding was
-         trimmed: the pill is only as thin as the tallest thing in it. */
-      /* The core markup carries INLINE min-heights (48px pill / 34px field); only
-         !important outranks an inline style, so the WhatsApp-thin box needs it. */
-      '.oneFieldPill{flex:1;min-width:0;display:flex;align-items:flex-end;gap:2px;padding:2px 3px 2px 3px!important;border-radius:20px!important;min-height:38px!important}',
-      '.oneFieldPill #pinInput{padding:5px 2px 5px 5px!important;min-height:24px!important;max-height:104px!important;font-size:15.5px!important;line-height:1.3!important}',
-      '.oneInlineTB{flex:0 0 auto;width:31px;height:31px;margin-bottom:3px;padding:0;border:none;border-radius:50%;background:transparent;color:var(--text3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .12s ease,color .12s ease}',
+      '#oneSmartReplies button{font-size:12px!important;font-weight:700!important;padding:6px 12px!important;border-radius:100px!important;background:var(--bg3)!important}',
+      /* ── WHATSAPP-EXACT SINGLE-ROW COMPOSER ───────────────────────────────
+         [ + ]  [ 😊  Message...  ✨  📷 ]  [ 🎙 / ➤ ]
+         ZERO invisible spacer above attach, ZERO auto-popping tray on focus,
+         leaving maximum vertical space for chat message history above the keyboard! */
+      '.oneComposerRow{display:flex;align-items:flex-end;gap:7px;width:100%;margin:0;padding:0}',
+      '.onePlusBtn{flex:0 0 auto;width:38px;height:38px;margin-bottom:1px;padding:0;border-radius:50%;border:1px solid var(--line-2,var(--bg4));background:var(--card,var(--bg3));color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .16s ease,background .15s ease}',
+      '.onePlusBtn:hover{background:var(--raise-2,var(--bg4))}',
+      '#chatComposer.trayOpen .onePlusBtn{transform:rotate(45deg);background:var(--accent,#0A50B4);color:#fff;border-color:transparent}',
+      '.oneFieldPill{flex:1 1 auto;min-width:0;display:flex;align-items:flex-end;gap:2px;padding:3px 6px!important;border-radius:22px!important;min-height:40px!important;background:var(--card,var(--bg3))!important;border:1px solid var(--line-2,var(--bg4))!important}',
+      '.oneFieldPill #pinInput{flex:1 1 auto;min-width:80px!important;padding:6px 4px!important;min-height:24px!important;max-height:100px!important;font-size:16px!important;line-height:1.35!important}',
+      '.oneInlineTB{flex:0 0 auto;width:30px;height:30px;margin-bottom:2px;padding:0;border:none;border-radius:50%;background:transparent;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .12s ease,color .12s ease}',
       '.oneInlineTB:hover{background:var(--raise-2,var(--bg4));color:var(--text)}',
-      '#oneAIInlineBtn{color:#8B7BFF}',
-      '#oneComposerRow .oneFieldPill{background:var(--card,var(--bg3))!important;border-color:var(--line-2,var(--bg4))!important}',
-      '#oneComposerRow #oneAIInlineBtn{outline:2px solid rgba(108,92,231,.26);outline-offset:1px}',
-
-      '.oneMediaBtn{flex:0 0 auto;width:42px;height:42px;padding:0;border-radius:50%;border:1.5px solid rgba(127,140,166,.28);background:var(--bg4);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center}',
-      '.oneMediaBtn:hover{background:var(--raise-2,var(--bg4))}',
-      '.oneMediaBtn.oneMicBtn{width:46px;height:46px;border:none;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 6px 18px rgba(37,211,102,.35)}',
-      '.oneComposerRow .oneFieldPill{background:var(--card,var(--bg3))!important;border-color:var(--line-2,var(--bg4))!important}',
-      '.oneComposerRow #oneAIInlineBtn{outline:2px solid rgba(108,92,231,.26);outline-offset:1px}',
-      /* ONE AI sits ON the composer line, first of the three round media
-         buttons — the box, ✨, the camera and the voice note all in one row, so
-         Enhance is one thumb-tap away instead of hidden inside the field. */
-      /* ── ONE AI: ONE flat violet, and a rim that makes it read SHARP ───────
-         The glyph was white on a violet gradient with a dim border, so against
-         the composer's own surface the button melted into it at the edges. A
-         FLAT fill (a gradient across a 42px circle is invisible anyway) plus a
-         bright rim gives it a hard, clean outline on every theme, and no blur,
-         no glow and no text-shadow means the glyph is as sharp as it is drawn. */
-      '.oneMediaBtn.oneAIBtn{border:1.5px solid rgba(167,139,250,.9);background:#6C5CE7;color:#fff;box-shadow:none;text-shadow:none;-webkit-filter:none;filter:none}',
-      /* While the box is in use the suggestion rail steps aside INSTANTLY: the
-         class lands on the first touch of the field, before a single character
-         is typed, so the pickup lines never sit under the typing thumb. */
-      '#chatComposer.oneWriting #oneAssistHost{visibility:hidden!important;pointer-events:none!important}',
-      '#oneAssistHost{min-height:32px;max-height:40px;contain:layout paint;transform:translateZ(0)}',
+      '#oneAIInlineBtn{color:#7C6CF6}',
+      '.oneMediaBtn{flex:0 0 auto;width:40px;height:40px;padding:0;border-radius:50%;border:none;background:var(--bg4);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center}',
+      '.oneMediaBtn.oneMicBtn{width:40px;height:40px;border:none;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 4px 12px rgba(37,211,102,.32)}',
+      /* CRITICAL: Use display:none (NEVER visibility:hidden!) when typing or keyboard is open so ZERO blank gap sits between chat history & composer! */
+      '#chatComposer.oneWriting #oneAssistHost,#chatComposer:focus-within #oneAssistHost,body.one-kb-up #oneAssistHost{display:none!important;margin:0!important;padding:0!important;height:0!important}',
+      '#trPreviewHost:empty{display:none!important;margin:0!important;padding:0!important}',
       '#chatComposer,#chatComposer *{scroll-behavior:auto!important}',
       '#oneEmojiBtn{color:var(--text2)}',
       '#oneEmojiBtn:hover{color:var(--text)}',
-      '.oneFeatureTray{display:none;flex-wrap:wrap;gap:8px;align-items:center;padding:2px 2px 4px}',
-      '#chatComposer:focus-within .oneFeatureTray,#chatComposer.trayOpen .oneFeatureTray{display:flex}',
-      '.oneFeatureTray .oneTB{width:46px;height:46px;padding:0;border-radius:50%;border:1.5px solid rgba(127,140,166,.28);background:var(--bg4);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative}',
+      /* Attach & tools drawer ONLY opens when user taps the + button (.trayOpen), NEVER automatically on focus! */
+      '.oneFeatureTray{display:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;align-items:center;padding:6px 2px 8px;margin-bottom:4px;border-bottom:1px solid var(--line-1,var(--bg4))}',
+      '.oneFeatureTray::-webkit-scrollbar{display:none}',
+      '#chatComposer.trayOpen .oneFeatureTray{display:flex}',
+      '.oneFeatureTray .oneTB{height:38px;padding:0 12px;gap:6px;border-radius:999px;border:1px solid var(--line-2,var(--bg4));background:var(--card,var(--bg3));color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;font-size:12px;font-weight:700;font-family:inherit}',
       '.oneFeatureTray .oneTB:hover{background:var(--raise-2,var(--bg4))}',
     ].join('');
     (document.head || document.documentElement).appendChild(s);
@@ -1144,19 +1113,14 @@
       (onctx ? ' oncontextmenu="' + onctx + '"' : '') +
       ' title="' + esc(title) + '" aria-label="' + esc(title) + '">' + ic(icon, 21, 'currentColor', 1.9) + '</button>';
   }
-  /** A circular cell in the tool tray that the field reveals on focus. */
-  function trayTB(icon, title, onclick, id, extra) {
-    return '<button' + (id ? ' id="' + id + '"' : '') + ' class="oneTB" onclick="' + onclick + '" title="' + esc(title) + '" aria-label="' + esc(title) + '">' + (extra || '') + ic(icon, 22, 'currentColor', 1.9) + '</button>';
+  /** A clean labeled pill inside the on-demand + attach & tools drawer. */
+  function trayTB(icon, title, onclick, id, extra, label) {
+    return '<button type="button"' + (id ? ' id="' + id + '"' : '') + ' class="oneTB" onclick="try{document.getElementById(\'chatComposer\').classList.remove(\'trayOpen\');}catch(e){}' + onclick + '" title="' + esc(title) + '" aria-label="' + esc(title) + '">' + (extra || '') + ic(icon, 17, 'currentColor', 2) + (label ? '<span>' + esc(label) + '</span>' : '') + '</button>';
   }
 
-  /** The composer, in WhatsApp's shape.
-   *
-   *  The old row was seven equal cells UNDER the box — none of them where the
-   *  thumb already was, and the row ate the height the keyboard needed (on a
-   *  short screen it was clipped outright). Now the box, the camera and the
-   *  voice note share ONE line exactly as WhatsApp draws them; translate and
-   *  ONE AI sit INSIDE the box on its right edge; and the rest wait in a tray
-   *  the field reveals the moment it is touched. Two short rows at rest. */
+  /** WhatsApp-exact single-row composer:
+   *  [ + ]  [ 😊  Message...  ✨  📷 ]  [ 🎙 / ➤ ]
+   *  Clicking to type NEVER expands an extra attach row or invisible spacer! */
   function rebuildToolbar(pin) {
     const bar = $('chatComposer');
     const input = $('pinInput');
@@ -1168,8 +1132,6 @@
     composerStyles();
     const p = jsq(String(pin || ''));
 
-    /* Already shaped on this DOM (a re-render made a fresh one): just refresh
-       the live state of the tools rather than rebuilding them again. */
     const built = $('oneComposerRow');
     if (built && pill.parentNode === built) {
       toolState(pin);
@@ -1177,43 +1139,50 @@
       return;
     }
 
-    /* ── the field: the always-there tools ride INSIDE it ──────────────────
-       Emoji on the LEFT (WhatsApp's own place for it) and live translate on
-       the right. Both are painted with the composer, with NOTHING typed and
-       nothing focused, so the very first tap opens the library — the sheet no
-       longer waits for the field to be focused (and the keyboard to jump). ── */
+    /* Pill: Emoji (left) + wide Message input + AI Enhance + Camera (right) */
     pill.id = 'oneFieldPill';
     pill.classList.add('oneFieldPill');
     pill.querySelectorAll('.oneInlineTB').forEach(function (b) { b.remove(); });
     pill.insertAdjacentHTML('afterbegin',
-      inlineTB('smile', 'oneEmojiBtn', 'Emoji & stickers — opens straight away', 'chatEmojiRow(' + p + ')'));
+      inlineTB('smile', 'oneEmojiBtn', 'Emoji & stickers', 'chatEmojiRow(' + p + ')'));
     pill.insertAdjacentHTML('beforeend',
-      inlineTB('globe', 'chatTransBtn', 'Live translate — type in your language, they read theirs', 'toggleChatTranslate(' + p + ')',
-        'event.preventDefault();chatTransLangs[' + p + ']=null;trPersist();toggleChatTranslate(' + p + ')'));
+      inlineTB('sparkles', 'oneAIInlineBtn', 'ONE AI Enhance — rewrites, tones, replies', 'oneAIEnhance(null)') +
+      inlineTB('camera', 'camBtn', 'Camera — take a photo', 'ONE_FEATURES.media.camera()'));
 
-    /* ── the tray: everything that is not tapped mid-sentence ── */
+    /* On-demand Attach & Chat Tools drawer — ONLY opens when user taps + button! */
     let tray = $('oneFeatureTray');
     if (!tray) { tray = document.createElement('div'); tray.id = 'oneFeatureTray'; tray.className = 'oneFeatureTray'; }
     if (tray.parentNode !== bar) bar.insertBefore(tray, oldRow);
     tray.innerHTML =
-      trayTB('attach', 'Attach — photos, files', 'ONE_FEATURES.media.attachSheet()') +
+      trayTB('attach', 'Attach photos or files', 'ONE_FEATURES.media.attachSheet()', '', '', 'Attach') +
+      trayTB('globe', 'Live translate', 'toggleChatTranslate(' + p + ')', 'chatTransBtn', '', 'Translate') +
       trayTB('timer', 'Disappearing messages',
         'window.ONE_FEATURES_disappearToggle&&window.ONE_FEATURES_disappearToggle(' + p + ')', 'disappearBtn',
-        '<span id="disappearChip" style="display:none;position:absolute;top:-4px;right:-4px;background:#FFB300;color:#111;border-radius:100px;padding:1px 5px;font-size:8px;font-weight:800">⏱</span>') +
-      trayTB('grid', 'All chat tools', 'oneChatTools(' + p + ')', 'oneToolsBtn');
+        '<span id="disappearChip" style="display:none;position:absolute;top:-4px;right:-4px;background:#FFB300;color:#111;border-radius:100px;padding:1px 5px;font-size:8px;font-weight:800">⏱</span>', 'Timer') +
+      trayTB('grid', 'All chat tools', 'oneChatTools(' + p + ')', 'oneToolsBtn', '', 'Tools');
 
-    /* ── the row: the box, ✨ Enhance, the camera and the voice note, on ONE
-       line. Enhance is the first of the round buttons — same baseline, same
-       height, directly beside the camera and the mic. ── */
+    /* Single sleek WhatsApp composer row: [+] + [pill] + [mic/send] */
     let row = $('oneComposerRow');
     if (!row) { row = document.createElement('div'); row.id = 'oneComposerRow'; row.className = 'oneComposerRow'; }
     if (row.parentNode !== bar) bar.insertBefore(row, oldRow);
     oldRow.remove();
-    row.insertBefore(pill, row.firstChild);
+    row.innerHTML = '';
+    const plusBtn = document.createElement('button');
+    plusBtn.id = 'onePlusBtn';
+    plusBtn.type = 'button';
+    plusBtn.className = 'onePlusBtn';
+    plusBtn.title = 'Attach file, translate, timer & tools';
+    plusBtn.setAttribute('aria-label', 'Attach and tools');
+    plusBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+    plusBtn.onclick = function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      bar.classList.toggle('trayOpen');
+    };
+    row.appendChild(plusBtn);
+    row.appendChild(pill);
     row.insertAdjacentHTML('beforeend',
-      '<button id="oneAIInlineBtn" class="oneMediaBtn oneAIBtn" onclick="oneAIEnhance(null)" title="ONE AI Enhance — rewrites, tones, pickup lines" aria-label="ONE AI Enhance">' + ic('sparkles', 22, 'currentColor', 2.1) + '</button>' +
-      '<button id="camBtn" class="oneMediaBtn" onclick="ONE_FEATURES.media.camera()" title="Camera — take a photo" aria-label="Camera">' + ic('camera', 22, 'currentColor', 2.2) + '</button>' +
-      '<button id="micBtn" class="oneMediaBtn oneMicBtn" data-mode="mic" onclick="ONE_FEATURES.media.record()" title="Voice note" aria-label="Voice note">' + ic('mic', 22, '#fff', 2.1) + '</button>');
+      '<button id="micBtn" type="button" class="oneMediaBtn oneMicBtn" data-mode="mic" onclick="ONE_FEATURES.media.record()" title="Voice note" aria-label="Voice note">' + ic('mic', 20, '#fff', 2.2) + '</button>');
 
     toolState(pin);
     try { if (typeof chatMicSendSwap === 'function') chatMicSendSwap(); } catch (e) {}
@@ -1506,64 +1475,18 @@
 
   function patchComposer() {
     const bar = $('chatComposer');
-    if (!bar || bar.dataset.polished === '5') return;
-    bar.dataset.polished = '5';
+    if (!bar || bar.dataset.polished === '6') return;
+    bar.dataset.polished = '6';
     try { rebuildToolbar(pinOfOpenChat()); } catch (e) {}
-    /* Reveal the tool tray while the box is in use. CSS :focus-within covers
-       the pointer/keyboard case; this class also keeps it open while the box
-       holds a draft, and the 400ms hold means a tap on a tray tool always
-       lands (Safari blurs the field on that very tap) instead of vanishing
-       under the finger. */
-    if (!bar.dataset.trayBound) {
-      bar.dataset.trayBound = '1';
-      const sync = function () {
-        if (bar.dataset.trayHold) return;
-        const inp = $('pinInput');
-        const has = !!(inp && inp.value.trim());
-        const active = document.activeElement;
-        const inside = !!(active && bar.contains(active));
-        bar.classList.toggle('trayOpen', has || inside);
-      };
-      bar.addEventListener('pointerdown', function (ev) {
-        /* A tap on a TRAY TOOL must never collapse the tray under the tap:
-           the hold lasts until after the click lands (Safari blurs the field
-           on that very tap, the old focusout wiped trayOpen, and the tap then
-           hit a button that had been hidden for a frame — which is exactly
-           why the tools only ever opened after something was typed). */
-        const t = ev.target;
-        if (t && t.closest && t.closest('.oneFeatureTray')) {
-          bar.dataset.trayHold = '1';
-          setTimeout(function () { delete bar.dataset.trayHold; }, 800);
-          return;
-        }
-        bar.dataset.trayHold = '1';
-        setTimeout(function () { delete bar.dataset.trayHold; }, 400);
-      }, true);
-      bar.addEventListener('focusin', function () { setTimeout(sync, 0); });
-      bar.addEventListener('focusout', function () { setTimeout(sync, 80); });
-      bar.addEventListener('input', sync);
-      /* Safety net: if the field blurs while the pointer is still on a tray
-         tool (or the click is mid-flight), re-open the tray for that frame. */
-      bar.addEventListener('pointerover', function (ev) {
-        const t = ev.target;
-        if (!(t && t.closest && t.closest('.oneFeatureTray'))) return;
-        if (!bar.classList.contains('trayOpen')) bar.classList.add('trayOpen');
-      }, true);
-    }      /* Keep the assist rail in layout while a person types. Visibility avoids
-       changing the composer's height during pointer/focus/scroll, which had
-       shifted the Enhance control and caused the apparent flicker. */
+    /* WhatsApp-exact: tapping #pinInput collapses quick chips & tray cleanly
+       so ZERO blank space or extra rows steal room from chat message history! */
     if (!bar.dataset.writeBound) {
       bar.dataset.writeBound = '1';
-      bar.addEventListener('pointerdown', function (ev) {
-        const t = ev.target;
-        // Tool buttons must stay under the pointer through mouseup. Hiding the
-        // suggestion rail on mic/camera pointerdown moves the row and loses
-        // the click before its handler can run. Only touching the field writes.
-        if (t && t.closest && (t.closest('button') || t.closest('#oneAssistHost'))) return;
-        bar.classList.add('oneWriting');
-      }, true);
       bar.addEventListener('focusin', function (ev) {
-        if (ev.target && ev.target.id === 'pinInput') bar.classList.add('oneWriting');
+        if (ev.target && ev.target.id === 'pinInput') {
+          bar.classList.add('oneWriting');
+          bar.classList.remove('trayOpen');
+        }
       });
       bar.addEventListener('focusout', function () {
         setTimeout(function () {
@@ -1572,8 +1495,6 @@
         }, 80);
       });
     }
-    // The assist panel owns the space above the text box: it renders the
-    // contextual quick replies AND the writing tools in one organised block.
     try { oneAssistStrip(); } catch (e) {}
     try { paintSmartReplies(); } catch (e) {}
   }
@@ -1622,7 +1543,7 @@
   let mo = null;
   try {
     mo = new MutationObserver(function () {
-      if ($('chatComposer') && $('chatComposer').dataset.polished !== '4') patchComposer();
+      if ($('chatComposer') && $('chatComposer').dataset.polished !== '6') patchComposer();
     });
     mo.observe(document.body, { childList: true, subtree: true });
   } catch (e) {}
