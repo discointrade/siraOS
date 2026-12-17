@@ -9,8 +9,45 @@
 (function () {
   'use strict';
   if (window.__ONE_SOVEREIGN_RUNTIME__) return;
-  window.__ONE_SOVEREIGN_RUNTIME__ = '4.2.0';
-  window.ONE_APP_VERSION = '4.2.0';
+  window.__ONE_SOVEREIGN_RUNTIME__ = '4.3.0';
+  window.ONE_APP_VERSION = '4.3.0';
+
+  // Tag installed native app environments immediately (suppresses any web install banner)
+  (function tagNativeEnv() {
+    try {
+      const ua = navigator.userAgent || '';
+      const q = location.search || '';
+      const isAndroidNative = !!(window.OneAndroid || /OnePassportAndroid|; wv\)/i.test(ua) || /[?&]platform=android/i.test(q));
+      const isIosApp = !!(window.navigator.standalone === true || /[?&](platform=ios|source=pwa|app=1)/i.test(q));
+      const isStand = !!(window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches));
+      if (isAndroidNative) document.documentElement.classList.add('one-android-native', 'one-native-app', 'pwa-installed');
+      if (isIosApp || isStand) document.documentElement.classList.add('one-native-app', 'pwa-installed');
+      if (isAndroidNative || isIosApp || isStand) {
+        try { localStorage.setItem('one_installed_native', '1'); } catch (e) {}
+      }
+      // Sync Light/Dark theme to Android native status & navigation bar colors
+      const syncAndroidTheme = () => {
+        try {
+          if (window.OneAndroid && typeof window.OneAndroid.setTheme === 'function') {
+            const isDark = document.documentElement.getAttribute('data-sun') === '0' ||
+              (document.body && document.body.classList.contains('dark')) ||
+              document.documentElement.getAttribute('data-theme') === 'midnight';
+            window.OneAndroid.setTheme(!!isDark);
+          }
+        } catch (e) {}
+      };
+      if (isAndroidNative) {
+        document.addEventListener('DOMContentLoaded', () => {
+          syncAndroidTheme();
+          try {
+            const mo = new MutationObserver(syncAndroidTheme);
+            mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-sun', 'data-theme', 'class'] });
+            if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+          } catch (e) {}
+        });
+      }
+    } catch (e) {}
+  })();
 
   const CLOUD_API = 'https://one-passport-realtime.discointrade-378.workers.dev/api/one';
   const CLOUD_WS = 'wss://one-passport-realtime.discointrade-378.workers.dev/api/one/ws';
@@ -306,6 +343,61 @@
     return false;
   };
 
+  // Native Android & Push Wake Deep-Link Handlers (incoming call over lock screen or tapped message)
+  window.__oneNativeIncomingCall = function (callId, from, fromPin, kind, autoAnswer) {
+    try {
+      if (!callId) return;
+      const fire = () => {
+        if (window.ONE && window.ONE.calls && typeof window.ONE.calls.incoming === 'function') {
+          window.ONE.calls.incoming({
+            callId: String(callId),
+            from: String(from || 'ONE Caller'),
+            fromPin: String(fromPin || ''),
+            kind: String(kind || 'audio'),
+            answerNow: !!autoAnswer
+          });
+          if (autoAnswer && typeof window.ONE.calls.accept === 'function') {
+            setTimeout(() => { try { window.ONE.calls.accept(); } catch (e) {} }, 250);
+          }
+          return true;
+        }
+        return false;
+      };
+      if (!fire()) {
+        let tries = 0;
+        const iv = setInterval(() => {
+          if (fire() || ++tries > 30) clearInterval(iv);
+        }, 200);
+      }
+    } catch (e) {}
+  };
+  window.__oneNativeOpenChat = function (pin) {
+    try {
+      if (!pin) return;
+      const goChat = () => {
+        if (typeof window.openPinChat === 'function') { window.openPinChat(String(pin)); return true; }
+        if (typeof window.show === 'function') { window.selectedConv = String(pin); window.show('pinping'); return true; }
+        return false;
+      };
+      if (!goChat()) {
+        let tries = 0;
+        const iv = setInterval(() => { if (goChat() || ++tries > 25) clearInterval(iv); }, 250);
+      }
+    } catch (e) {}
+  };
+  // Handle URL deep links (?answerCall=... or ?chat=...) when opened from Push or Android Full-Screen Call Intent
+  document.addEventListener('DOMContentLoaded', () => {
+    try {
+      const sp = new URLSearchParams(location.search || '');
+      const ansId = sp.get('answerCall');
+      if (ansId) {
+        window.__oneNativeIncomingCall(ansId, sp.get('from') || 'ONE Caller', sp.get('fromPin') || '', sp.get('kind') || 'audio', sp.get('autoAnswer') === '1');
+      } else if (sp.get('chat')) {
+        window.__oneNativeOpenChat(sp.get('chat'));
+      }
+    } catch (e) {}
+  });
+
   if (getSessionToken()) {
     setTimeout(connectRealtimeRelay, 350);
     setTimeout(startIdleCallPoller, 1800);
@@ -421,7 +513,7 @@
           if (parsed.pathname === '/hls.min.js') return nativeFetch(BASE_URL + 'hls.min.js', init);
           if (parsed.pathname.startsWith('/crypto/')) return nativeFetch(BASE_URL + parsed.pathname.slice(1), init);
           if (parsed.pathname === '/downloads/ONE-latest.apk' || parsed.pathname.endsWith('/one/downloads/ONE-latest.apk')) {
-            return nativeFetch(new URL('../downloads/OnePassport-Native-v4.2.0.apk', BASE_URL).href, init);
+            return nativeFetch(new URL('../downloads/OnePassport-Native-v4.3.0.apk', BASE_URL).href, init);
           }
         }
       }

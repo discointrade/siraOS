@@ -62,20 +62,70 @@ body:not(.one-dash-body) section {
   padding-bottom: clamp(48px, 5vw, 76px) !important;
 }
 
+/* Rich, unmistakably darker Sovereign Deep Navy / Royal Indigo Hero Panel */
 body:not(.one-dash-body) section.hero {
-  padding-top: 96px !important;
-  padding-bottom: 56px !important;
+  padding-top: 100px !important;
+  padding-bottom: 60px !important;
   min-height: auto !important;
-  background: radial-gradient(1100px 560px at 18% -6%, rgba(56, 189, 248, 0.24), transparent 62%),
-              radial-gradient(960px 520px at 86% 6%, rgba(79, 70, 229, 0.20), transparent 64%),
-              linear-gradient(180deg, #E2ECFB 0%, #D4E3FA 48%, #EAF1FC 100%) !important;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.10) !important;
+  background: radial-gradient(1100px 580px at 14% -8%, rgba(56, 189, 248, 0.26), transparent 60%),
+              radial-gradient(960px 540px at 88% 8%, rgba(124, 58, 237, 0.28), transparent 62%),
+              linear-gradient(155deg, #071029 0%, #0E2255 48%, #0B2D58 100%) !important;
+  color: #F8FAFC !important;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.20) !important;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+body:not(.one-dash-body) section.hero .hero-title,
+body:not(.one-dash-body) section.hero h1 {
+  color: #FFFFFF !important;
+}
+body:not(.one-dash-body) section.hero .hero-title .gradient-text {
+  background: linear-gradient(125deg, #93C5FD 0%, #38BDF8 45%, #34D399 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+body:not(.one-dash-body) section.hero .hero-slide-word {
+  background: linear-gradient(135deg, #38BDF8 0%, #818CF8 55%, #34D399 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+body:not(.one-dash-body) section.hero .hero-subtitle {
+  color: #DCE8FF !important;
+}
+body:not(.one-dash-body) section.hero .hero-badge {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(148, 194, 255, 0.30) !important;
+  color: #F8FAFC !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+body:not(.one-dash-body) section.hero .hero-feature-pill {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(148, 194, 255, 0.26) !important;
+  color: #F1F5F9 !important;
+}
+body:not(.one-dash-body) section.hero .one-stage-pillar {
+  background: rgba(12, 24, 54, 0.78) !important;
+  border: 1px solid rgba(148, 194, 255, 0.24) !important;
+  box-shadow: 0 16px 36px -20px rgba(0, 0, 0, 0.65) !important;
+  color: #F8FAFC !important;
+}
+body:not(.one-dash-body) section.hero .one-stage-pillar.one-stage-sos {
+  background: linear-gradient(135deg, rgba(159, 18, 57, 0.34), rgba(12, 24, 54, 0.84)) !important;
+  border-color: rgba(251, 113, 133, 0.42) !important;
+}
+body:not(.one-dash-body) section.hero .one-stage-pillar h3 {
+  color: #FFFFFF !important;
+}
+body:not(.one-dash-body) section.hero .one-stage-pillar p {
+  color: #CBD5E1 !important;
 }
 body.dark:not(.one-dash-body) section.hero {
-  background: radial-gradient(1100px 560px at 18% -6%, rgba(56, 189, 248, 0.18), transparent 62%),
-              radial-gradient(960px 520px at 86% 6%, rgba(99, 102, 241, 0.22), transparent 64%),
-              linear-gradient(180deg, #081226 0%, #0E1F42 48%, #0A142B 100%) !important;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+  background: radial-gradient(1100px 580px at 14% -8%, rgba(56, 189, 248, 0.22), transparent 60%),
+              radial-gradient(960px 540px at 88% 8%, rgba(124, 58, 237, 0.26), transparent 62%),
+              linear-gradient(155deg, #050B1C 0%, #0B1B44 48%, #082346 100%) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.20) !important;
 }
 
 body:not(.one-dash-body) .one-hero-rail,
@@ -308,18 +358,20 @@ html body.one-dash-body .main {
   background: var(--bg) !important;
 }
 
-/* Floating Transparent Top Panel — ONLY scrolling content behind it fades softly (WhatsApp iOS 26 style) */
+/* Floating Transparent Top Panel — Capsules sit 100% crisp & fully visible ABOVE the subtle scroll fade */
 html body.one-dash-body:not(.chat-open):not(.chatlist-open) header.top {
   position: absolute !important;
   top: 0 !important;
   left: 0 !important;
   right: 0 !important;
   z-index: 950 !important;
+  isolation: isolate !important;
+  overflow: visible !important;
   width: 100% !important;
   height: auto !important;
-  min-height: calc(56px + env(safe-area-inset-top, 0px)) !important;
-  padding-top: calc(8px + env(safe-area-inset-top, 0px)) !important;
-  padding-bottom: 8px !important;
+  min-height: calc(64px + env(safe-area-inset-top, 0px)) !important;
+  padding-top: calc(12px + env(safe-area-inset-top, 0px)) !important;
+  padding-bottom: 10px !important;
   padding-left: var(--one-edge) !important;
   padding-right: var(--one-edge) !important;
   background: transparent !important;
@@ -335,8 +387,7 @@ html body.one-dash-body:not(.chat-open):not(.chatlist-open) header.top {
   box-sizing: border-box !important;
 }
 
-/* Soft edge fade ONLY for page content scrolling behind the transparent top panel
-   (display:block overrides dashboard.html's header.top::before{display:none!important}!) */
+/* Soft edge fade STRICTLY behind the capsules (z-index: 0 vs capsules z-index: 6) so top of capsules NEVER blurs or clips */
 html body.one-dash-body:not(.chat-open):not(.chatlist-open) header.top::before {
   content: '' !important;
   display: block !important;
@@ -344,33 +395,32 @@ html body.one-dash-body:not(.chat-open):not(.chatlist-open) header.top::before {
   left: 0 !important;
   right: 0 !important;
   top: 0 !important;
-  height: calc(76px + env(safe-area-inset-top, 0px)) !important;
-  z-index: -1 !important;
+  height: calc(64px + env(safe-area-inset-top, 0px)) !important;
+  z-index: 0 !important;
   pointer-events: none !important;
   background: linear-gradient(
     to bottom,
     var(--bg, #E9EBEF) 0%,
-    color-mix(in srgb, var(--bg, #E9EBEF) 76%, transparent) 48%,
+    color-mix(in srgb, var(--bg, #E9EBEF) 64%, transparent) 55%,
     color-mix(in srgb, var(--bg, #E9EBEF) 0%, transparent) 100%
   ) !important;
 }
 
-/* iOS 26 TRANSPARENT LIQUID GLASS TOP CAPSULES — Translucent luminous glass shell,
-   100% crisp, razor-sharp, unblurred, full-opacity text & icons inside!
-   Default (Light / Day / Sun palettes): frosted crystal glass + sharp #0B1220 ink. */
+/* iOS 26 TRANSPARENT LIQUID GLASS TOP CAPSULES — Floating cleanly at z-index: 6, full crisp rim top-to-bottom! */
 html body.one-dash-body header.top .top-grp,
 html body.one-dash-body header.top #topGrpL,
 html body.one-dash-body header.top #topGrpR {
+  position: relative !important;
+  z-index: 6 !important;
+  overflow: visible !important;
   pointer-events: auto !important;
-  background: rgba(255, 255, 255, 0.56) !important;
-  backdrop-filter: blur(22px) saturate(200%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(200%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(20px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
   box-shadow:
-    0 8px 26px -10px rgba(15, 23, 42, 0.18),
-    0 0 0 1px rgba(15, 23, 42, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96),
-    inset 0 -1px 0 rgba(15, 23, 42, 0.04) !important;
+    0 6px 20px -8px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
   border-radius: 999px !important;
   height: 44px !important;
   min-height: 44px !important;
@@ -582,7 +632,7 @@ html body.one-dash-body .oneBleed.waFill .waFoot {
   padding: 14px 20px 64px !important;
 }
 
-/* Open 1-on-1 Chat Thread (#chatPage): True Edge-to-Edge Top=0 to Bottom=0 (Zero blank gaps, WhatsApp-exact!) */
+/* Open 1-on-1 Chat Thread (#chatPage): VisualViewport-driven so iPhone keyboard NEVER covers #chatComposer while typing! */
 html body.one-dash-body.chat-open #C {
   padding: 0 !important;
   overflow: hidden !important;
@@ -594,11 +644,11 @@ html body.one-dash-body.chat-open #mTabbar#mTabbar {
 }
 html body.one-dash-body.chat-open #chatPage {
   position: fixed !important;
-  top: 0 !important;
-  bottom: 0 !important;
+  top: var(--chat-vv-top, 0px);
   left: 0 !important;
   right: 0 !important;
-  height: auto !important;
+  bottom: auto;
+  height: var(--chat-vv-h, 100dvh);
   width: 100% !important;
 }
 @media (min-width: 821px) {
@@ -965,13 +1015,19 @@ body.one-dash-body.dark #C .bento-link {
   .one-v3-cmd-actions a { flex: 1 1 auto; }
 }
 
-/* Native Android Edge-to-Edge Dynamic Safe Insets */
-html.one-android-native body.one-dash-body .tb,
-html.one-android-native body.one-dash-body header.tb {
-  padding-top: max(6px, env(safe-area-inset-top, 0px), var(--one-android-top, 0px)) !important;
+/* Native Android System-Bar Safe Insets (Zero overlap with Android Back/Home/Recents or Status Bar) */
+html.one-android-native body.one-dash-body header.top {
+  padding-top: max(12px, env(safe-area-inset-top, 0px), var(--one-android-top, 0px)) !important;
 }
 html.one-android-native body.one-dash-body #mTabbar#mTabbar {
-  bottom: calc(8px + max(env(safe-area-inset-bottom, 0px), var(--one-android-bottom, 0px))) !important;
+  bottom: calc(10px + var(--one-android-bottom, 0px)) !important;
+}
+html.one-android-native #pwa-install-banner,
+html.one-native-app #pwa-install-banner,
+html.pwa-installed #pwa-install-banner {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 html body.one-dash-body.chat-open #chatComposer #pinInput {
   flex: 1 1 auto !important;

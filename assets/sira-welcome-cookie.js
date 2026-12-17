@@ -661,6 +661,28 @@
   }
 
   function boot() {
+    // NEVER show website preload welcome veil or cookie banner inside ANY installed mobile app / APK / standalone PWA
+    try {
+      const ua = navigator.userAgent || '';
+      const q = location.search || '';
+      const host = (location.hostname || '').toLowerCase();
+      if (
+        host.endsWith('.uniqueeye.local') ||
+        window.UniqueEyeBridge ||
+        window.OneAndroid ||
+        window.PulseAndroidBridge ||
+        document.documentElement.hasAttribute('data-edition') ||
+        /UniqueEyeVisionAI|OnePassportAndroid|PulseStudio|; wv\)/i.test(ua) ||
+        /[?&](app=1|platform=android|platform=ios|source=pwa)/i.test(q) ||
+        window.navigator.standalone === true ||
+        (window.matchMedia && (
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.matchMedia('(display-mode: fullscreen)').matches
+        ))
+      ) {
+        return;
+      }
+    } catch (_) {}
     const cfg = detectSiteProfile();
     injectStyles(cfg);
 

@@ -1287,3 +1287,24 @@ table.data-table th {
     font-size: 1.24rem;
   }
 }
+
+/* Native Installed App Shell Mode (Zero web chrome, zero preloader/cookie veil, native touch feel) */
+html.uec-native-app,
+html.uec-native-app body {
+  overscroll-behavior: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-touch-callout: none !important;
+}
+html.uec-native-app .uec-web-only,
+html.uec-native-app #siraWelcomeVeil,
+html.uec-native-app #siraCookieBanner,
+html.uec-native-app #siraCookieModal,
+html.uec-native-app #btnFooterCookie,
+html.uec-native-app #btnDevCookie {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html.uec-native-app .bottom-dock {
+  padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+}

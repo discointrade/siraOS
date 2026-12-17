@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=420"></script>
+  <script src="one-sovereign-runtime.js?v=430"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="one-build" content="v420-20261217-sovereign-unification">
-  <meta name="one-version" content="4.2.0">
+  <meta name="one-build" content="v430-20261217-system-native">
+  <meta name="one-version" content="4.3.0">
   <title>ONE Passport — Your Personal Operating System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@
        loading it synchronously costs one parse and removes the ordering hazard
        rather than documenting it. -->
   <script src="one-store.js?v=81f9ce2285"></script>
-  <script src="pwa-install.js?v=5287c85c71" defer></script>
+  <script src="pwa-install.js?v=430" defer></script>
   <!-- The updater runs HERE, not only on the landing page: a bookmark, a
        home-screen icon and the PWA start_url all open /dashboard.html directly,
        so anyone who never loads index.html was never told a new build existed
@@ -1293,7 +1293,7 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
   body:has(#mTabbar) #pwa-install-banner .pwa-banner-content{min-width:0;padding-right:20px}
   body:has(#mTabbar) #pwa-install-banner .pwa-banner-actions{width:100%;justify-content:flex-end}
   body.pwa-banner-open:has(#mTabbar) .content{padding-bottom:calc(var(--one-dock-h,64px) + 180px) !important}
-  body.chat-open #chatPage{top:0!important;bottom:0!important}
+  /* #chatPage tracks window.visualViewport so iPhone keyboard never covers #chatComposer */
   body.chat-open #chatComposer{bottom:0!important}
   body.chat-open #chatMsgs{padding-bottom:14px!important}
 }
@@ -1310,7 +1310,7 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
 }
 </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=421">
+  <link rel="stylesheet" href="one-v3-polish.css?v=430">
 </head>
 <body class="one-dash-body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -4611,6 +4611,7 @@ function rYouView(el){
         ['📺','ONE TV & Music','Live world channels + radio streams','show(\'tv\')'],
         ['✈️','Global Travel & Miles','Flights, Hotels, Cars & Frequent Flyer Savings','show(\'travel\')'],
         ['👤','Edit Profile & Photo','Update avatar, status, and verified details','show(\'profile\')'],
+        ['🔔','Background Call & Message Wake Alerts','Enable Lock-Screen ringing & push wake alerts','enableOneBackgroundPush()'],
         ['⚙️','Settings & Audio Tones','Ringtones, caller tones, privacy & sync','show(\'settings\')'],
         [isDark?'☀️':'🌙', isDark?'Switch to Bright Day Theme':'Switch to Sovereign Midnight Theme','Saved instantly to siraOS cloud database','toggleTheme()'],
         ...(isAdmin ? [['🛡️','Admin Console (Travel & VoIP APIs)','Manage Duffel/Amadeus, Twilio/Telnyx & profit margins',"window.location.href='admin.html'"]] : [])
@@ -5571,9 +5572,30 @@ async function toggleOneWakeLock(){
     }else{toast('Wake Lock is managed automatically by your OS on this device');}
   }catch(e){toast('Could not toggle Wake Lock right now','err');}
 }
+function enableOneBackgroundPush(){
+  try{
+    if(window.OneAndroid){
+      if(typeof window.OneAndroid.requestBackgroundPermissions==='function') window.OneAndroid.requestBackgroundPermissions();
+      toast('Android Background Call & Message Wake Service is ACTIVE ✅','ok');
+      return;
+    }
+    if(typeof Notification==='undefined'){
+      toast('Add ONE Passport to Home Screen in Safari to enable iOS Lock-Screen Call & Message alerts.','info');
+      return;
+    }
+    Notification.requestPermission().then(async perm=>{
+      if(perm==='granted'){
+        if(typeof pushEnable==='function') await pushEnable(true);
+        toast('Background Call & Message Wake Push enabled ✅','ok');
+      }else{
+        toast('Allow notifications in Settings → Notifications → ONE Passport to wake on calls & messages.','err');
+      }
+    }).catch(()=>toast('Could not enable notifications on this browser','err'));
+  }catch(e){}
+}
 function openSystemAppHub(){
   const hasPicker=deviceContactPickerAvailable();
-  const isStandalone=!!(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||!!navigator.standalone||!!window.oneDesktop;
+  const isStandalone=!!(window.OneAndroid||document.documentElement.classList.contains('one-native-app')||(window.matchMedia&&(window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches))||navigator.standalone||window.oneDesktop);
   const notifState=(typeof Notification!=='undefined'&&Notification.permission)||'default';
   const hasBadge=!!(navigator.setAppBadge);
   const wakeOn=!!window.__oneWakeLock;
@@ -5586,18 +5608,18 @@ function openSystemAppHub(){
   </div>`;
   openM(`<div class="modal-h"><h3>${ic('shield',18,'currentColor',2)} ONE System App &amp; Permissions</h3><button class="modal-x" onclick="closeM()">✕</button></div>
     <div style="padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#09152E,#0B439C);color:#F1F5F9;margin-bottom:12px;border:1px solid rgba(255,255,255,.16)">
-      <div style="font-size:10px;font-weight:800;letter-spacing:1.2px;color:#7DD3FC">TRADITIONAL SYSTEM APP · v4.0.0</div>
-      <div style="font-size:14.5px;font-weight:800;margin-top:3px">${isStandalone?'Running as Installed System App':'Install ONE as a Native System App'}</div>
-      <div style="font-size:11.5px;color:rgba(241,245,249,.82);margin-top:3px;line-height:1.45">Signed Android APK (Play Protect Clean · V2/V3 Keystore Verified), Desktop Electron app, and System PWA with OS contacts, notifications &amp; media keys.</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-        <a href="../downloads/OnePassport-Mobile-v10.5.0.apk" download style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:100px;background:#F8FAFC;color:#09152E;font-size:11.5px;font-weight:900;text-decoration:none">⬇ Android APK v4.0.0</a>
+      <div style="font-size:10px;font-weight:800;letter-spacing:1.2px;color:#7DD3FC">SOVEREIGN SYSTEM APP · v4.3.0</div>
+      <div style="font-size:14.5px;font-weight:800;margin-top:3px">${isStandalone?'Running as Installed Native System App':'Install ONE as a Native System App'}</div>
+      <div style="font-size:11.5px;color:rgba(241,245,249,.82);margin-top:3px;line-height:1.45">${isStandalone?'Full native permissions, background call wake service, hardware-accelerated calling, and offline-first vault are active.':'Signed Android APK (V2/V3 RSA-4096 Keystore Verified) and iOS Standalone App with background call wake & OS contacts.'}</div>
+      ${isStandalone?'':`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <a href="../downloads/OnePassport-Native-v4.3.0.apk" download style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:100px;background:#F8FAFC;color:#09152E;font-size:11.5px;font-weight:900;text-decoration:none">⬇ Android APK v4.3.0</a>
         <a href="./downloads.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:100px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);color:#F8FAFC;font-size:11.5px;font-weight:800;text-decoration:none">All Device Installers →</a>
-      </div>
+      </div>`}
     </div>
     <div style="display:grid;gap:8px">
+      ${row('Background Call & Message Wake','Automatically ring out and wake your phone on incoming calls & messages even when closed or locked.',(window.OneAndroid||notifState==='granted')?'Active':'Tap to Enable',!!(window.OneAndroid||notifState==='granted'),(window.OneAndroid||notifState==='granted')?'Verify':'Enable Now','enableOneBackgroundPush()')}
       ${row('Device Contacts & ONE PIN Sync','Read from native Contact Picker or import/export vCard (.vcf) with automatic ONE PIN matching.',hasPicker?'Native Picker Ready':'vCard .vcf Bridge',true,hasPicker?'Sync Now':'Import / .vcf','closeM();syncDeviceContacts()')}
       ${row('Export to Phone / OS Contacts','Save your ONE circle directly into iOS, Android, macOS, or Windows Contacts.',(D?.contacts?.length||0)+' contacts',true,'Export .vcf','closeM();exportContactsVcard()')}
-      ${row('System Notifications & Alarms','Real-time incoming call rings, PIN message alerts, task alarms & app icon unread badging.',notifState==='granted'?'Granted'+(hasBadge?' · Badging':''):'Tap to Enable',notifState==='granted',notifState==='granted'?'Test Alert':'Allow','if(window.ensureNotifyPermission)ensureNotifyPermission().then(()=>toast(\'System notifications ready ✅\',\'ok\'))')}
       ${row('Screen Wake Lock & Media Keys','Keep display awake during live TV/calls and control ONE Music from lock-screen & headset buttons.',wakeOn?'Wake Lock ON':'Standby',wakeOn,wakeOn?'Release':'Keep Awake','toggleOneWakeLock()')}
     </div>`);
 }
@@ -11817,31 +11839,29 @@ function renderChat(el){
       const onVV=()=>{
         try{
           const page=document.getElementById('chatPage');
-          if(!page||!document.body.classList.contains('chat-open')){ if(page){page.style.height='';page.style.transform='';} try{document.body.classList.remove('one-kb-up');}catch(e){} return; }
-          const overlap=Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop));
-          const kbUp = overlap>40;
-          const wantH = kbUp ? vv.height+'px' : '';
-          const wantT = kbUp ? 'translateY('+Math.round(vv.offsetTop)+'px)' : '';
-          /* The keyboard is up. Flag it on the body so CSS can drop the
-             composer's resting breath (the 9px + the home-indicator inset):
-             with the keyboard out iOS still reports the safe-area inset, so
-             the field used to sit 30-40px ABOVE the keys. The flag is the one
-             hook the stylesheet needs to make the box TOUCH the keyboard. */
+          if(!page||!document.body.classList.contains('chat-open')){
+            if(page){page.style.removeProperty('height');page.style.removeProperty('top');page.style.removeProperty('bottom');page.style.transform='';}
+            document.documentElement.style.removeProperty('--chat-vv-h');
+            document.documentElement.style.removeProperty('--chat-vv-top');
+            try{document.body.classList.remove('one-kb-up');}catch(e){}
+            return;
+          }
+          const vH = Math.round(vv.height || window.innerHeight);
+          const vTop = Math.max(0, Math.round(vv.offsetTop || 0));
+          const overlap = Math.max(0, Math.round(window.innerHeight - vH - vTop));
+          const kbUp = overlap > 40 || (document.activeElement && document.activeElement.id === 'pinInput' && vH < window.innerHeight - 80);
           try{ if(document.body.classList.contains('one-kb-up')!==kbUp) document.body.classList.toggle('one-kb-up',kbUp); }catch(e){}
-          /* iOS fires visualViewport resize/scroll MANY times per second while
-             the keyboard opens, closes or is being dragged: writing the same
-             height/transform on every event re-lays-out the page each frame,
-             which is the flicker seen on the compose screen. Only a real change
-             is written now, and the thread is only re-pinned when the frame
-             actually moved. */
-          let moved=false;
-          if(page.style.height!==wantH){ page.style.height=wantH; moved=true; }
-          if(page.style.transform!==wantT){ page.style.transform=wantT; moved=true; }
-          /* The composer's zero-gap rule lives in the stylesheet, driven by the
-             body.one-kb-up flag this handler sets — no inline padding write to
-             fight the stylesheet with. */
-          const m2=document.getElementById('chatMsgs');
-          if(m2&&moved) m2.scrollTop=m2.scrollHeight;
+          const wantH = vH + 'px';
+          const wantTop = vTop + 'px';
+          document.documentElement.style.setProperty('--chat-vv-h', wantH);
+          document.documentElement.style.setProperty('--chat-vv-top', wantTop);
+          let moved = false;
+          if(page.style.height !== wantH){ page.style.setProperty('height', wantH, 'important'); moved = true; }
+          if(page.style.top !== wantTop){ page.style.setProperty('top', wantTop, 'important'); moved = true; }
+          page.style.setProperty('bottom', 'auto', 'important');
+          page.style.transform = '';
+          const m2 = document.getElementById('chatMsgs');
+          if(m2 && (moved || kbUp)) m2.scrollTop = m2.scrollHeight;
         }catch(e){}
       };
       /* …and the storm is coalesced into one pass per frame. */
@@ -11849,8 +11869,10 @@ function renderChat(el){
       const onVVq=()=>{ if(vvRaf)return; vvRaf=requestAnimationFrame(()=>{ vvRaf=null; onVV(); }); };
       vv.addEventListener('resize',onVVq);
       vv.addEventListener('scroll',onVVq);
-      window.addEventListener('focusin',()=>setTimeout(onVV,80));
-      window.addEventListener('focusout',()=>setTimeout(onVV,80));
+      window.addEventListener('focusin',()=>{ onVV(); setTimeout(onVV,60); setTimeout(onVV,220); setTimeout(onVV,420); });
+      window.addEventListener('focusout',()=>{ setTimeout(onVV,80); setTimeout(onVV,260); });
+      window.addEventListener('input',(ev)=>{ if(ev.target && ev.target.id==='pinInput') onVVq(); },true);
+      onVV();
       // iOS also scrolls the DOCUMENT when the keyboard opens — keep it pinned
       // at 0 so the fixed chat page (and its header) never slide off the frame.
       window.addEventListener('scroll',()=>{
@@ -22835,7 +22857,8 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
        change re-hides it for a frame. */
     try {
       if (bar.dataset.chatHidden) delete bar.dataset.chatHidden;
-      bar.style.setProperty('bottom', '8px', 'important');
+      const isNativeAndroid = document.documentElement.classList.contains('one-android-native') || !!window.OneAndroid;
+      bar.style.setProperty('bottom', isNativeAndroid ? 'calc(10px + var(--one-android-bottom, 0px))' : '8px', 'important');
     } catch (e) {}
     var h = dockHeight();
     return h;

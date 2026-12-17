@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=420"></script>
+  <script src="one-sovereign-runtime.js?v=430"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="one-version" content="4.2.0">
+  <meta name="one-version" content="4.3.0">
   <title>ONE Passport — Your Personal Operating System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5258,7 +5258,7 @@
     .connector-info h3, .demo-info h3 { color: var(--band-accent); }
   </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=420">
+  <link rel="stylesheet" href="one-v3-polish.css?v=430">
 </head>
 <body>
 
@@ -5458,7 +5458,7 @@
       <div class="hero-badge" style="margin-bottom:16px;padding:7px 16px">
         <img src="icons/icon.svg?v=4518fb105b" alt="" width="20" height="20" style="width:20px;height:20px;border-radius:6px;display:block">
         <span class="dot"></span>
-        <span>ONE PASSPORT v4.2.0 · Sovereign Messenger, Travel OS &amp; Offline AI</span>
+        <span>ONE PASSPORT v4.3.0 · Sovereign Messenger, Travel OS &amp; Offline AI</span>
       </div>
 
       <h1 class="hero-title">
@@ -5476,14 +5476,14 @@
         <div class="one-v3-cmd-copy">
           <div class="one-v3-cmd-kicker">
             <img src="icons/icon.svg?v=4518fb105b" alt="ONE Sovereign Crest" width="22" height="22" style="width:22px;height:22px;border-radius:6px;display:inline-block">
-            <span>SOVEREIGN UNIFICATION v4.2.0 · CLOUDFLARE DURABLE OBJECTS · ZERO PHONE NUMBER · E2EE</span>
+            <span>SOVEREIGN UNIFICATION v4.3.0 · ALWAYS-ON WAKE CALLS · VAPID PUSH · E2EE</span>
           </div>
           <div class="one-v3-cmd-title">Launch ONE Passport Web OS Instantly or Install Full-Parity Mobile</div>
           <p id="heroApkMeta" class="one-v3-cmd-sub">Sub-50ms PIN Messaging · Real HD Calls · ISO Scannable QR · Global Travel Engine · 996 Live TV &amp; Radio</p>
         </div>
         <div class="one-v3-cmd-actions">
           <a href="login.html" class="one-v3-btn-web">🚀 Launch Web App →</a>
-          <a id="heroApkBtn" href="../downloads/OnePassport-Native-v4.2.0.apk" download class="one-v3-btn-apk">⬇ Android APK v4.2</a>
+          <a id="heroApkBtn" href="../downloads/OnePassport-Native-v4.3.0.apk" download class="one-v3-btn-apk">⬇ Android APK v4.3</a>
           <a href="../downloads/OnePassport-iOS.mobileconfig" download class="one-v3-btn-apk">🍎 Apple iOS</a>
           <a href="dashboard.html#tv" class="one-v3-btn-apk">📺 ONE TV</a>
           <a href="downloads.html" class="one-v3-btn-apk">📦 Downloads</a>
@@ -9535,7 +9535,7 @@
         if (btn) {
           fetch('android-version.json?t=' + Date.now(), { cache: 'no-store' })
             .then((r) => (r.ok ? r.json() : null))
-            .then((m) => fetch('../downloads/OnePassport-Native-v4.2.0.apk', { method: 'HEAD' })
+            .then((m) => fetch('../downloads/OnePassport-Native-v4.3.0.apk', { method: 'HEAD' })
               .then((r) => ({ m, exists: r.ok }))
               .catch(() => ({ m, exists: false })))
             .then(({ m, exists }) => {
@@ -9543,7 +9543,7 @@
               if (m && m.sha256 && exists) {
                 // The APK is cached for hours, so the published hash is what
                 // makes this a link to *this* build rather than yesterday's.
-                btn.href = '../downloads/OnePassport-Native-v4.2.0.apk?v=' + String(m.sha256).slice(0, 10);
+                btn.href = '../downloads/OnePassport-Native-v4.3.0.apk?v=' + String(m.sha256).slice(0, 10);
                 btn.setAttribute('download', '');
                 btn.innerHTML = PLAY_MARK + 'Download ONE v' + m.version + ' (APK)';
               }
@@ -9569,7 +9569,7 @@
 
   <script src="one-3d-passport.js?v=7f82e9286c" defer></script>
   <script src="one-updater.js?v=49e75f1085" defer></script>
-  <script src="pwa-install.js?v=5287c85c71" defer></script>
+  <script src="pwa-install.js?v=430" defer></script>
 <script>
 // Show logged-in user in nav with name, avatar and logout
 function checkLoginStatus(){
@@ -9598,7 +9598,7 @@ checkLoginStatus();
   fetch('android-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(m){
     if(!m||!m.sha256)return;
     var mb=m.size?(m.size/1048576).toFixed(1)+' MB':'';
-    btn.href=(m.apk||'../downloads/OnePassport-Native-v4.2.0.apk')+'?v='+String(m.sha256).slice(0,10);
+    btn.href=(m.apk||'../downloads/OnePassport-Native-v4.3.0.apk')+'?v='+String(m.sha256).slice(0,10);
     btn.textContent='⬇ Download Android APK v'+(m.version||'3.0.0')+(mb?' · '+mb:'');
     if(meta)meta.textContent='Verified V2/V3 Release APK · SHA-256 '+String(m.sha256).slice(0,16)+'… · Device Contacts, Live TV & AI Music';
   }).catch(function(){});

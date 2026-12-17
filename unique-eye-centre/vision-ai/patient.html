@@ -13,8 +13,11 @@
   <link rel="manifest" href="./manifest-patient.json" />
   <link rel="apple-touch-icon" href="./icon-patient-180.png" />
   <link rel="icon" type="image/png" href="./icon-patient-192.png" />
-  <link rel="stylesheet" href="./vision-app.css?v=2.0.1" />
-  <script>window.UEC_APP_EDITION = 'patient';</script>
+  <link rel="stylesheet" href="./vision-app.css?v=2.1.0" />
+  <script>
+    window.UEC_APP_EDITION = 'patient';
+    (function(){try{var ua=navigator.userAgent||'';if(window.UniqueEyeBridge||location.hostname.endsWith('.uniqueeye.local')||/UniqueEyeVisionAI|; wv\)/i.test(ua)||window.navigator.standalone===true||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||/[?&](app=1|platform=android|platform=ios)/i.test(location.search||'')){document.documentElement.classList.add('uec-native-app');}}catch(e){}})();
+  </script>
 </head>
 <body>
   <div class="app-shell">
@@ -52,8 +55,8 @@
             <small style="display:block;font-size:0.68rem;color:var(--text-muted);">Sir A Studios · Developer Info</small>
           </span>
         </button>
-        <a class="btn btn-sm btn-cyan btn-block" href="./download.html">📲 Patient / Clinic Apps Hub</a>
-        <a class="btn btn-sm btn-block" href="https://discointrade.github.io/siraOS/unique-eye-centre/" target="_blank" rel="noopener">← Unique Eye Website</a>
+        <a class="btn btn-sm btn-cyan btn-block uec-web-only" href="./download.html">📲 Patient / Clinic Apps Hub</a>
+        <a class="btn btn-sm btn-block uec-web-only" href="https://discointrade.github.io/siraOS/unique-eye-centre/" target="_blank" rel="noopener">← Unique Eye Website</a>
       </div>
     </aside>
 
@@ -88,7 +91,7 @@
 
       <main class="view-stage" id="viewStage" aria-live="polite"></main>
 
-      <footer style="padding:14px 0 24px;width:min(1180px, calc(100% - clamp(32px, 12.4vw, 192px)));max-width:1180px;margin:0 auto;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:0.76rem;color:var(--text-muted);">
+      <footer class="uec-web-only" style="padding:14px 0 24px;width:min(1180px, calc(100% - clamp(32px, 12.4vw, 192px)));max-width:1180px;margin:0 auto;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:0.76rem;color:var(--text-muted);">
         <div>
           <strong>Unique Eye Care — Patient AI v2.0</strong> · Engineered by <strong style="color:var(--text);">Nosakhare Alex Usiomoifo (Sir A)</strong> · <strong style="color:var(--text);">Sir A Studios &amp; NT Network Solutions</strong>
         </div>
@@ -148,9 +151,8 @@
 
   <div class="toast-container" id="toastContainer"></div>
 
-  <!-- Physically isolated scripts: ZERO Clinic OS or Partner Pro code bundled -->
-  <script src="./vision-welcome-cookie.js"></script>
-  <script src="./vision-engine.js?v=2.0.0"></script>
+  <!-- Physically isolated scripts: ZERO web preloader / cookie banner, ZERO Clinic OS or Partner Pro code -->
+  <script src="./vision-engine.js?v=2.1.0"></script>
   <script src="./vision-3d-scan.js?v=2.0.0"></script>
   <script src="./vision-labs-clinic.js?v=2.0.0"></script>
   <script src="./vision-patient-modules.js?v=2.0.0"></script>

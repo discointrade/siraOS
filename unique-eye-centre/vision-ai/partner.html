@@ -13,8 +13,11 @@
   <link rel="manifest" href="./manifest-partner.json" />
   <link rel="apple-touch-icon" href="./icon-partner-180.png" />
   <link rel="icon" type="image/png" href="./icon-partner-192.png" />
-  <link rel="stylesheet" href="./vision-app.css?v=2.0.1" />
-  <script>window.UEC_APP_EDITION = 'partner';</script>
+  <link rel="stylesheet" href="./vision-app.css?v=2.1.0" />
+  <script>
+    window.UEC_APP_EDITION = 'partner';
+    (function(){try{var ua=navigator.userAgent||'';if(window.UniqueEyeBridge||location.hostname.endsWith('.uniqueeye.local')||/UniqueEyeVisionAI|; wv\)/i.test(ua)||window.navigator.standalone===true||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||/[?&](app=1|platform=android|platform=ios)/i.test(location.search||'')){document.documentElement.classList.add('uec-native-app');}}catch(e){}})();
+  </script>
 </head>
 <body>
   <div class="app-shell">
@@ -48,7 +51,7 @@
             <small style="display:block;font-size:0.68rem;color:var(--text-muted);">Sir A Studios · Partner Info</small>
           </span>
         </button>
-        <a class="btn btn-sm btn-cyan btn-block" href="./download.html">📲 Patient / Partner APKs</a>
+        <a class="btn btn-sm btn-cyan btn-block uec-web-only" href="./download.html">📲 Patient / Partner APKs</a>
       </div>
     </aside>
 
@@ -81,7 +84,7 @@
 
       <main class="view-stage" id="viewStage" aria-live="polite"></main>
 
-      <footer style="padding:14px 0 24px;width:min(1180px, calc(100% - clamp(32px, 12.4vw, 192px)));max-width:1180px;margin:0 auto;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:0.76rem;color:var(--text-muted);">
+      <footer class="uec-web-only" style="padding:14px 0 24px;width:min(1180px, calc(100% - clamp(32px, 12.4vw, 192px)));max-width:1180px;margin:0 auto;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:0.76rem;color:var(--text-muted);">
         <div>
           <strong>Unique Eye AI — Partner Clinic Pro v2.0</strong> · Powered by <strong>Unique Eye Centre Limited</strong> · Engineered by <strong style="color:var(--text);">Nosakhare Alex Usiomoifo (Sir A) · Sir A Studios</strong>
         </div>
@@ -138,9 +141,8 @@
 
   <div class="toast-container" id="toastContainer"></div>
 
-  <!-- Physically isolated scripts: ZERO Unique Eye HQ Clinic OS or Patient Consumer code -->
-  <script src="./vision-welcome-cookie.js"></script>
-  <script src="./vision-engine.js?v=2.0.0"></script>
+  <!-- Physically isolated scripts: ZERO web preloader / cookie banner, ZERO Clinic OS or Patient Consumer code -->
+  <script src="./vision-engine.js?v=2.1.0"></script>
   <script src="./vision-partner-pro.js?v=2.0.0"></script>
   <script>
     (function () {

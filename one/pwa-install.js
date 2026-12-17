@@ -8,9 +8,30 @@
 // "Later" parks it for the rest of this browser session (it returns next visit),
 // the ✕ parks it for 30 days, and installing retires it for a year.
 (function() {
-  // Don't show if already installed (standalone = installed)
-  if (window.matchMedia('(display-mode: standalone)').matches ||
-      window.navigator.standalone === true) {
+  // Detect ANY installed native app / Android WebView / iOS standalone / WebClip — NEVER show install banner inside an installed app!
+  const isInstalledApp = () => {
+    try {
+      const ua = navigator.userAgent || '';
+      const q = location.search || '';
+      if (window.OneAndroid || window.UniqueEyeBridge || window.PulseAndroidBridge) return true;
+      if (/OnePassportAndroid|UniqueEyeVisionAI|PulseStudio|; wv\)/i.test(ua)) return true;
+      if (/[?&](platform=android|platform=ios|source=pwa|app=1)/i.test(q)) return true;
+      if (document.referrer && document.referrer.startsWith('android-app://')) return true;
+      if (window.navigator.standalone === true) return true;
+      if (window.matchMedia && (
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.matchMedia('(display-mode: minimal-ui)').matches
+      )) return true;
+      if (localStorage.getItem('one_installed_native') === '1') return true;
+    } catch (e) {}
+    return false;
+  };
+  if (isInstalledApp()) {
+    try {
+      localStorage.setItem('one_installed_native', '1');
+      document.documentElement.classList.add('one-native-app', 'pwa-installed');
+    } catch (e) {}
     return;
   }
 
@@ -33,7 +54,7 @@
      release. The manifest CI rewrites on every build is the source of truth —
      with no sha256 published yet there is nothing to download, and the button
      falls back to the normal install flow rather than pointing at a 404. */
-  const APK_URL = '../downloads/OnePassport-Native-v4.2.0.apk';
+  const APK_URL = '../downloads/OnePassport-Native-v4.3.0.apk';
   const APK_MANIFEST = './android-version.json';
   const canInstallApk = () => /android/i.test(navigator.userAgent || '');
 
@@ -56,12 +77,9 @@
     return 'other';
   }
 
-  const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches ||
-    window.navigator.standalone === true;
+  const isStandalone = () => isInstalledApp();
 
-  // Guidance path for browsers with no native prompt (iOS/Safari/Firefox):
-  // show after first paint, and re-check every 30s (covers dismissal re-arm
-  // and late navigations). Chromium users get the real prompt instantly.
+  // Never show install guidance inside an installed app or on dashboard.html when native
   function maybeShowGuidance() {
     if (deferredPrompt || isStandalone()) return;
     if (parkedThisSession || Date.now() < dismissedUntil) return;
