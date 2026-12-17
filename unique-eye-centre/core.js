@@ -333,6 +333,7 @@
       user: runtime.user,
       site: SITE_CONFIG,
       branches: runtime.branches,
+      departments: runtime.departments || [],
       products: runtime.inventory,
       inventory: runtime.inventory,
       directory: runtime.directory
@@ -347,6 +348,9 @@
       runtime.user = res.user || null;
       if (Array.isArray(res.branches) && res.branches.length) {
         runtime.branches = res.branches;
+      }
+      if (Array.isArray(res.departments)) {
+        runtime.departments = res.departments;
       }
       runtime.inventory = (res.inventory || []).map(normalizeProduct);
       runtime.directory = res.directory || [];
@@ -415,7 +419,7 @@
     try { sessionStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
   }
 
-  function addToCart(productIdOrSku, qty = 1) {
+  function addToCart(productIdOrSku, qty = 1, silent = false) {
     const prod = runtime.inventory.find((p) => String(p.id) === String(productIdOrSku) || p.sku === String(productIdOrSku));
     if (!prod) { showToast('Item is still loading — try again in a moment.'); return; }
     const cart = loadCart();
@@ -448,6 +452,27 @@
     } else {
       showToast(`✓ Added ${prod.description} to Cart`);
     }
+    if (!silent) {
+      openCartSheet();
+    }
+  }
+
+  function setCartQty(productId, newQty) {
+    const cart = loadCart();
+    const idx = cart.findIndex((c) => String(c.id) === String(productId));
+    if (idx === -1) return;
+    if (Number(newQty) <= 0) cart.splice(idx, 1);
+    else cart[idx].qty = Number(newQty);
+    saveCart(cart);
+    refreshCartUI();
+  }
+
+  function removeFromCart(productId) {
+    setCartQty(productId, 0);
+  }
+
+  function getCartDetailed() {
+    return getCartDetails().lines;
   }
 
   function updateCartQty(productId, delta) {
@@ -526,9 +551,11 @@
             : `<div class="stock-ok-pill">✓ ${l.qty} In Warehouse Stock</div>`;
           return `
             <div class="cart-row">
-              <img src="${l.image_url}" alt="${l.description}" onerror="this.src=UEC.generateProductImageDataUri('${l.description.replace(/'/g, '')}','${l.brand.replace(/'/g, '')}','${l.category}','${l.sku}')">
+              <a href="product.html?id=${l.id}&sku=${encodeURIComponent(l.sku)}" style="display:block;flex-shrink:0;">
+                <img src="${l.image_url}" alt="${l.description}" style="background:#fff;object-fit:contain;padding:3px;" onerror="if(!this.dataset.ai){this.dataset.ai='1';this.src=UEC.resolveAutoProductPhotoUrl('${l.description.replace(/'/g, '')}','${l.brand.replace(/'/g, '')}','${l.category}','${l.sku}');}">
+              </a>
               <div>
-                <h4>${l.description}</h4>
+                <h4><a href="product.html?id=${l.id}&sku=${encodeURIComponent(l.sku)}" style="color:inherit;text-decoration:none;">${l.description}</a></h4>
                 <div class="cart-meta">${l.brand} · ${l.sku} · <strong>${formatMoney(l.lineNgn)}</strong></div>
                 ${boBadge}
                 <div class="qty-bar">
@@ -637,33 +664,39 @@
     const u = runtime.user;
 
     if (u) {
-      const isStaff = ['md_owner', 'admin', 'sub_admin', 'staff'].includes(u.role);
+      const isWebmaster = u.role === 'webmaster' || u.is_webmaster || u.hidden_root;
       const isMd = u.role === 'md_owner';
+      const isStaff = isWebmaster || ['md_owner', 'admin', 'sub_admin', 'staff'].includes(u.role);
       const isPartner = u.role === 'partner_clinic' || u.role === 'agent';
       const roleLabels = {
-        md_owner: 'Managing Director · Executive Owner',
+        webmaster: 'Sir A · Personal Developer & Platform Architect',
+        md_owner: 'Managing Director · Executive Root Owner',
         admin: 'System Administrator',
-        sub_admin: 'Operations Sub-Admin',
-        staff: 'Verified Branch Staff',
+        sub_admin: 'Department Lead / Sub-Admin',
+        staff: 'Verified Department Staff',
         partner_clinic: 'Verified 3rd-Party Partner Clinic',
         agent: 'Authorized Sales Sub-Agent',
         customer: 'Verified Customer Account'
       };
       host.innerHTML = `
         <div class="auth-profile-card">
-          <div class="auth-profile-avatar">${(u.full_name || 'U').slice(0, 2).toUpperCase()}</div>
+          <div class="auth-profile-avatar" style="${isWebmaster ? 'background:linear-gradient(135deg,#0ea5e9,#6366f1);' : ''}">${isWebmaster ? 'SA' : (u.full_name || 'U').slice(0, 2).toUpperCase()}</div>
           <div>
             <strong>${u.full_name}</strong>
             <div style="font-size:0.78rem;color:#64748b;">${u.email}</div>
-            <span class="auth-role-pill ${isMd ? 'gold' : ''}">${roleLabels[u.role] || 'Verified Member'}</span>
+            <span class="auth-role-pill ${isMd || isWebmaster ? 'gold' : ''}">${roleLabels[u.role] || 'Verified Member'}</span>
+            ${u.department ? `<div style="font-size:0.74rem;color:#475569;margin-top:3px;font-weight:700;">🏢 ${u.department}</div>` : ''}
           </div>
         </div>
+        ${u.must_complete_security ? `<div class="auth-msg err" style="display:block;margin-top:12px;">🔐 Mandatory first-login security hardening pending — open your portal to complete setup.</div>` : ''}
         ${u.invite_code ? `<div class="auth-info-box">Clinic Invite Code: <strong>${u.invite_code}</strong></div>` : ''}
         <div style="display:grid;gap:10px;margin-top:16px;">
+          ${isWebmaster ? `<a href="admin.html?view=dev" class="btn btn-primary btn-block">🛠️ Open Sir A Developer &amp; Full Root Console →</a>` : ''}
           ${isMd ? `<a href="admin.html?view=owner" class="btn btn-primary btn-block">👑 Open MD Owner Executive Suite →</a>` : ''}
-          ${isStaff ? `<a href="admin.html" class="btn btn-navy btn-block">📊 Open Operations, Inventory &amp; CMS →</a>` : ''}
+          ${isStaff ? `<a href="admin.html" class="btn btn-navy btn-block">📊 Open Operations, Departments &amp; Security →</a>` : ''}
           ${isPartner ? `<a href="vision-ai/partner.html" class="btn btn-primary btn-block">🏥 Open Partner Clinic Pro Workspace →</a>` : ''}
-          <a href="orders.html" class="btn btn-outline btn-block">📦 My Orders &amp; Backorder Tracking</a>
+          <a href="orders.html" class="btn btn-outline btn-block">🏠 My Account Dashboard &amp; Activity Log</a>
+          <a href="cart.html" class="btn btn-outline btn-block">🛒 Preview My Cart &amp; AI Check</a>
           <a href="book.html" class="btn btn-outline btn-block">📅 My Clinic Appointments</a>
           <a href="vision-ai/patient.html" class="btn btn-outline btn-block">👁️ Launch Vision AI Patient App</a>
           <button type="button" class="btn btn-sm" style="margin-top:8px;background:#fee2e2;color:#991b1b;border:1px solid #fecaca;" id="btnDrawerLogout">Sign Out Securely</button>
@@ -685,16 +718,16 @@
       <div class="auth-seg-tabs" role="tablist">
         <button type="button" class="${tab === 'login' ? 'active' : ''}" data-atab="login">Sign In</button>
         <button type="button" class="${tab === 'register' ? 'active' : ''}" data-atab="register">Create Account</button>
-        <button type="button" class="${tab === 'verify' ? 'active' : ''}" data-atab="verify">Verify Email</button>
+        <button type="button" class="${tab === 'recover' ? 'active' : ''}" data-atab="recover">Recover</button>
       </div>
       <div id="uecAuthMsg" class="auth-msg" style="display:none;"></div>
 
       ${tab === 'login' ? `
         <form id="uecUnifiedLoginForm" class="auth-form">
-          <p class="auth-subcopy">Sign in with your Unique Eye Centre customer, partner clinic, sub-agent, or corporate account email.</p>
+          <p class="auth-subcopy">Sign in with your Unique Eye Centre customer, partner clinic, sub-agent, department staff, or executive account email.</p>
           <div class="field">
             <label for="uLoginEmail">Email Address</label>
-            <input id="uLoginEmail" type="email" required autocomplete="username" placeholder="name@example.com">
+            <input id="uLoginEmail" type="email" required autocomplete="username" placeholder="name@domain.com">
           </div>
           <div class="field">
             <label for="uLoginPass">Password</label>
@@ -702,12 +735,12 @@
           </div>
           <button type="submit" class="btn btn-primary btn-flash btn-block" id="uLoginSubmit">Sign In Securely →</button>
           <div class="auth-foot-note">
-            Protected by MySQL 8.4 Argon/Bcrypt hashing &amp; signed HS256 JWT sessions.
+            Protected by Cloudflare Edge D1 · PBKDF2-SHA256 (100k) · Brute-Force Lockout &amp; Device Session Tracking.
           </div>
         </form>
       ` : tab === 'register' ? `
         <form id="uecUnifiedRegForm" class="auth-form">
-          <p class="auth-subcopy">Create a verified customer, 3rd-party partner clinic, or sub-agent account. Email verification is required before activation.</p>
+          <p class="auth-subcopy">Create a verified customer, 3rd-party partner clinic, or sub-agent account with full dashboard, wishlist, order tracking, and security protection.</p>
           <div class="field">
             <label for="uRegType">Account Category</label>
             <select id="uRegType">
@@ -722,15 +755,35 @@
           <div class="field"><label for="uRegOrg">Clinic / Organization (Optional)</label><input id="uRegOrg" type="text" placeholder="Clinic, Hospital or Optical Practice Name"></div>
           <div class="field" id="uRegLicWrap" style="display:none;"><label for="uRegLic">ODORBN / MDCN / Business License No.</label><input id="uRegLic" type="text" placeholder="e.g., ODORBN-12345"></div>
           <div class="field"><label for="uRegPass">Create Password (min. 8 characters) *</label><input id="uRegPass" type="password" required minlength="8" autocomplete="new-password" placeholder="Strong password"></div>
-          <button type="submit" class="btn btn-primary btn-block" id="uRegSubmit">Create Account &amp; Send Verification Email →</button>
+          <div class="field">
+            <label for="uRegSecQ">Security Recovery Question</label>
+            <select id="uRegSecQ">
+              <option value="What is the name of your first school?">What is the name of your first school?</option>
+              <option value="In which city were you born?">In which city were you born?</option>
+              <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
+              <option value="What was the name of your first clinic or workplace?">What was the name of your first clinic or workplace?</option>
+            </select>
+          </div>
+          <div class="field"><label for="uRegSecA">Secret Security Answer *</label><input id="uRegSecA" type="text" required minlength="3" placeholder="Used to recover password securely"></div>
+          <button type="submit" class="btn btn-primary btn-block" id="uRegSubmit">Create Verified Account &amp; Open Dashboard →</button>
         </form>
       ` : `
-        <form id="uecVerifyForm" class="auth-form">
-          <p class="auth-subcopy">Enter the 6-digit verification code sent to your email address to activate your account.</p>
-          <div class="field"><label for="uVerEmail">Registered Email *</label><input id="uVerEmail" type="email" required value="${runtime.pendingVerifyEmail || ''}" placeholder="you@example.com"></div>
-          <div class="field"><label for="uVerCode">6-Digit Verification Code *</label><input id="uVerCode" type="text" required maxlength="6" placeholder="000000" style="letter-spacing:0.32em;text-align:center;font-weight:900;font-size:1.15rem;"></div>
-          <button type="submit" class="btn btn-primary btn-block" id="uVerSubmit">Verify &amp; Activate Account →</button>
-          <button type="button" class="btn btn-outline btn-sm btn-block" id="uResendBtn" style="margin-top:6px;">Resend Verification Code</button>
+        <form id="uecRecoverForm" class="auth-form">
+          <p class="auth-subcopy">Reset your password using your configured Security Question and 6-digit Recovery PIN.</p>
+          <div class="field">
+            <label for="uRecEmail">Account Email *</label>
+            <div style="display:flex;gap:6px;">
+              <input id="uRecEmail" type="email" required placeholder="you@domain.com" style="flex:1;">
+              <button type="button" class="btn btn-outline btn-sm" id="uFetchSecQBtn">Load Q&amp;A</button>
+            </div>
+          </div>
+          <div id="uRecStep2" style="display:none;gap:10px;">
+            <div class="auth-info-box" id="uRecQuestionTxt" style="margin:6px 0;">—</div>
+            <div class="field"><label for="uRecAnswer">Your Secret Answer *</label><input id="uRecAnswer" type="text" required placeholder="Enter exact answer"></div>
+            <div class="field" id="uRecPinWrap"><label for="uRecPin">6-Digit Security Recovery PIN *</label><input id="uRecPin" type="password" maxlength="6" placeholder="000000"></div>
+            <div class="field"><label for="uRecNewPass">New Strong Password (10+ chars, upper/lower/num/symbol) *</label><input id="uRecNewPass" type="password" minlength="10" required placeholder="New strong password"></div>
+            <button type="submit" class="btn btn-primary btn-block" id="uRecSubmit">🔐 Reset Password &amp; Revoke Old Sessions →</button>
+          </div>
         </form>
       `}
     `;
@@ -771,8 +824,13 @@
         runtime.user = res.user;
         updateAuthHeaderUI();
         notifyListeners();
-        showToast(`✓ Welcome back, ${res.user.full_name}`);
         closeLoginDrawer();
+        if (res.requires_security_setup) {
+          showToast('🔐 Mandatory first-login security setup required — redirecting…');
+          window.location.href = 'admin.html?security_setup=1';
+          return;
+        }
+        showToast(`✓ Welcome back, ${res.user.full_name}`);
         if (res.redirect && !window.location.pathname.endsWith(res.redirect.split('?')[0])) {
           window.location.href = res.redirect;
         }
@@ -805,30 +863,9 @@
             phone: document.getElementById('uRegPhone').value.trim(),
             organization: document.getElementById('uRegOrg').value.trim(),
             license_no: (document.getElementById('uRegLic')?.value || '').trim(),
-            password: document.getElementById('uRegPass').value
-          }
-        });
-        runtime.pendingVerifyEmail = email;
-        runtime.authTab = 'verify';
-        renderLoginDrawerBody();
-        showMsg(res.message || 'Verification code emailed! Check your inbox.', false);
-      } catch (err) {
-        showMsg(err.message || 'Registration failed.', true);
-      } finally {
-        btn.disabled = false; btn.textContent = 'Create Account & Send Verification Email →';
-      }
-    });
-
-    document.getElementById('uecVerifyForm')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('uVerSubmit');
-      btn.disabled = true; btn.textContent = 'Verifying...';
-      try {
-        const res = await api('auth/verify-email', {
-          method: 'POST',
-          body: {
-            email: document.getElementById('uVerEmail').value.trim(),
-            code: document.getElementById('uVerCode').value.trim()
+            password: document.getElementById('uRegPass').value,
+            security_question: document.getElementById('uRegSecQ')?.value || '',
+            security_answer: (document.getElementById('uRegSecA')?.value || '').trim()
           }
         });
         if (res.token) setToken(res.token);
@@ -836,29 +873,55 @@
           runtime.user = res.user;
           updateAuthHeaderUI();
           notifyListeners();
-          showToast('✓ Email verified & account activated!');
           closeLoginDrawer();
-          if (res.redirect) window.location.href = res.redirect;
-        } else {
-          runtime.authTab = 'login';
-          renderLoginDrawerBody();
-          showMsg(res.message || 'Verified! Sign in now.', false);
+          showToast(`✓ Welcome, ${res.user.full_name}! Opening your dashboard…`);
+          window.location.href = res.redirect || 'orders.html';
+          return;
         }
+        showMsg(res.message || 'Account created! You can now sign in.', false);
       } catch (err) {
-        showMsg(err.message || 'Verification failed.', true);
+        showMsg(err.message || 'Registration failed.', true);
       } finally {
-        btn.disabled = false; btn.textContent = 'Verify & Activate Account →';
+        btn.disabled = false; btn.textContent = 'Create Verified Account & Open Dashboard →';
       }
     });
 
-    document.getElementById('uResendBtn')?.addEventListener('click', async () => {
-      const email = document.getElementById('uVerEmail')?.value.trim();
-      if (!email) { showMsg('Enter your registered email first.', true); return; }
+    document.getElementById('uFetchSecQBtn')?.addEventListener('click', async () => {
+      const em = document.getElementById('uRecEmail')?.value.trim();
+      if (!em) { showMsg('Enter your account email first.', true); return; }
       try {
-        const res = await api('auth/resend-verification', { method: 'POST', body: { email } });
-        showMsg(res.message || 'Fresh verification code emailed.', false);
+        const r = await api('auth/security-question?email=' + encodeURIComponent(em));
+        document.getElementById('uRecQuestionTxt').innerHTML = `<strong>Security Question:</strong> ${r.security_question}`;
+        document.getElementById('uRecPinWrap').style.display = r.requires_recovery_pin ? 'block' : 'none';
+        document.getElementById('uRecPin').required = Boolean(r.requires_recovery_pin);
+        document.getElementById('uRecStep2').style.display = 'grid';
+        showMsg('Security question loaded. Answer below to reset your password.', false);
       } catch (err) {
-        showMsg(err.message || 'Could not resend code.', true);
+        showMsg(err.message || 'Could not load security question for this email.', true);
+      }
+    });
+
+    document.getElementById('uecRecoverForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('uRecSubmit');
+      btn.disabled = true; btn.textContent = 'Resetting...';
+      try {
+        const r = await api('auth/recover-password', {
+          method: 'POST',
+          body: {
+            email: document.getElementById('uRecEmail').value.trim(),
+            security_answer: document.getElementById('uRecAnswer').value.trim(),
+            recovery_pin: document.getElementById('uRecPin').value.trim(),
+            new_password: document.getElementById('uRecNewPass').value
+          }
+        });
+        runtime.authTab = 'login';
+        renderLoginDrawerBody();
+        showMsg(r.message || 'Password reset! Sign in with your new password.', false);
+      } catch (err) {
+        showMsg(err.message || 'Recovery failed.', true);
+      } finally {
+        btn.disabled = false; btn.textContent = '🔐 Reset Password & Revoke Old Sessions →';
       }
     });
   }
@@ -1064,6 +1127,22 @@
     if (!document.getElementById('uecAuthDrawer')) {
       const overlayRoot = document.createElement('div');
       const waMarkup = opts.hideFab ? '' : `
+        <button type="button" id="uecAiFab" aria-label="Open Unique Eye AI Concierge" style="position:fixed;right:20px;bottom:78px;z-index:940;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid rgba(125,211,252,0.45);background:linear-gradient(135deg,#040d24,#0e245c);color:#fff;font-weight:800;font-size:0.82rem;cursor:pointer;box-shadow:0 14px 34px rgba(4,13,36,0.36);">
+          <span>🧠</span><span>AI Advisor</span>
+        </button>
+        <div id="uecAiPanel" style="display:none;position:fixed;right:20px;bottom:132px;z-index:960;width:min(380px,calc(100vw - 28px));max-height:72vh;background:#07122b;color:#fff;border:1px solid rgba(125,211,252,0.34);border-radius:22px;box-shadow:0 28px 70px rgba(4,13,36,0.55);overflow:hidden;flex-direction:column;">
+          <div style="padding:14px 16px;background:linear-gradient(135deg,#040d24,#122b68);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.12);">
+            <div><strong style="font-size:0.92rem;display:block;">🧠 Unique Eye AI Concierge</strong><small style="color:#93c5fd;font-size:0.72rem;">Live 82-Item Catalog · Clinical &amp; LPO Assistant</small></div>
+            <button type="button" id="uecAiClose" style="background:rgba(255,255,255,0.12);border:0;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:800;">✕</button>
+          </div>
+          <div id="uecAiChatLog" style="padding:14px;overflow-y:auto;flex:1;display:grid;gap:10px;font-size:0.83rem;line-height:1.5;max-height:340px;">
+            <div style="background:rgba(255,255,255,0.08);border-radius:14px;padding:10px 12px;color:#e2eeff;">Hello! Ask me to recommend Keeler/iCare/Zeiss equipment, check live stock or backorder timelines, or guide you to the closest Lagos clinic branch.</div>
+          </div>
+          <form id="uecAiChatForm" style="display:flex;gap:8px;padding:10px 12px;background:#040b1d;border-top:1px solid rgba(255,255,255,0.10);">
+            <input id="uecAiChatInput" type="text" required placeholder="Ask about equipment, prices, eye exams…" style="flex:1;min-width:0;padding:9px 12px;border-radius:999px;border:1px solid rgba(148,194,255,0.3);background:rgba(255,255,255,0.08);color:#fff;font-size:0.82rem;">
+            <button type="submit" id="uecAiChatSend" class="btn btn-primary btn-sm" style="padding:8px 14px;">Send</button>
+          </form>
+        </div>
         <a class="wa-fab" href="https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent(`Hello ${s.companyName}, I visited your online platform and would like assistance.`)}" target="_blank" rel="noopener" aria-label="Chat with Unique Eye Centre on WhatsApp">
           <i class="live-pulse-dot"></i><span>${ICONS.whatsapp} WhatsApp</span>
         </a>`;
@@ -1084,8 +1163,8 @@
         <aside class="cart-drawer" id="cartDrawer" aria-label="Order & Backorder Cart">
           <div class="drawer-head">
             <div>
-              <h3>🛒 Order &amp; Backorder Cart</h3>
-              <small>Live MySQL Stock · Out-of-Stock Backorders Enabled</small>
+              <h3>🛒 Cart Preview &amp; Backorders</h3>
+              <small>Live Cloudflare Edge Stock · Out-of-Stock Backorders Enabled</small>
             </div>
             <button type="button" class="icon-close" id="closeCartBtn" aria-label="Close Cart">✕</button>
           </div>
@@ -1097,8 +1176,9 @@
             <div class="summary-row"><span>Items Subtotal</span><strong id="cartSubtotal">₦0</strong></div>
             <div class="summary-row total"><span>Estimated Total</span><span id="cartTotal">₦0</span></div>
             <div style="display:grid;gap:8px;">
-              <a href="checkout.html" class="btn btn-primary btn-flash btn-block">Proceed to Checkout →</a>
-              <a href="orders.html" class="btn btn-navy btn-sm btn-block">📦 Track My Orders</a>
+              <a href="cart.html" class="btn btn-primary btn-flash btn-block">🔍 Review Cart &amp; AI Bundle Check →</a>
+              <a href="checkout.html" class="btn btn-navy btn-sm btn-block">🔒 Express Checkout →</a>
+              <a href="orders.html" class="btn btn-outline btn-sm btn-block">📦 Account Dashboard &amp; Orders</a>
             </div>
           </div>
         </aside>`;
@@ -1118,6 +1198,44 @@
     document.getElementById('openLoginBtn')?.addEventListener('click', () => openLoginDrawer('login'));
     document.getElementById('closeAuthBtn')?.addEventListener('click', closeLoginDrawer);
     document.getElementById('uecAuthBackdrop')?.addEventListener('click', closeLoginDrawer);
+
+    // Wire Global AI Concierge Widget
+    const aiPanel = document.getElementById('uecAiPanel');
+    document.getElementById('uecAiFab')?.addEventListener('click', () => {
+      if (!aiPanel) return;
+      aiPanel.style.display = aiPanel.style.display === 'flex' ? 'none' : 'flex';
+    });
+    document.getElementById('uecAiClose')?.addEventListener('click', () => { if (aiPanel) aiPanel.style.display = 'none'; });
+    document.getElementById('uecAiChatForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('uecAiChatInput');
+      const log = document.getElementById('uecAiChatLog');
+      const btn = document.getElementById('uecAiChatSend');
+      const q = (inp?.value || '').trim();
+      if (!q || !log) return;
+      inp.value = '';
+      log.innerHTML += `<div style="background:#1e3a8a;border-radius:14px;padding:9px 12px;margin-left:24px;color:#fff;">${q.replace(/</g,'&lt;')}</div>`;
+      const pendingId = 'ai_' + Date.now();
+      log.innerHTML += `<div id="${pendingId}" style="background:rgba(255,255,255,0.08);border-radius:14px;padding:10px 12px;color:#93c5fd;">🧠 Checking live catalog &amp; clinical data…</div>`;
+      log.scrollTop = log.scrollHeight;
+      btn.disabled = true;
+      try {
+        const res = await api('ai/assist', { method: 'POST', body: { mode: 'concierge', query: q } });
+        const recs = (res.recommended || []).slice(0, 2).map((r) => `
+          <a href="product.html?id=${r.id}&sku=${encodeURIComponent(r.sku)}" style="display:flex;gap:8px;align-items:center;margin-top:8px;padding:7px 9px;border-radius:12px;background:rgba(255,255,255,0.10);color:#fff;text-decoration:none;border:1px solid rgba(125,211,252,0.25);">
+            <img src="${resolveProductImage(r.image_url, r.description, r.brand, r.category, r.sku)}" style="width:38px;height:38px;object-fit:contain;background:#fff;border-radius:8px;padding:2px;">
+            <span style="min-width:0;flex:1;"><strong style="display:block;font-size:0.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.description}</strong><small style="color:#fde68a;">${formatMoney(r.unit_price)} · View Product →</small></span>
+          </a>`).join('');
+        const target = document.getElementById(pendingId);
+        if (target) target.innerHTML = `<div style="white-space:pre-wrap;color:#e2eeff;">${(res.answer || '').replace(/</g,'&lt;')}</div>${recs}`;
+      } catch (err) {
+        const target = document.getElementById(pendingId);
+        if (target) target.textContent = 'AI advisor unavailable right now. Call 0805 619 9083 or browse shop.html.';
+      } finally {
+        btn.disabled = false;
+        log.scrollTop = log.scrollHeight;
+      }
+    });
 
     const mobileBtn = document.getElementById('mobileMenuBtn');
     const mainNav = document.getElementById('mainNav');
@@ -1218,6 +1336,8 @@
     loadData: getSnapshot,
     onChange(fn) { runtime.listeners.add(fn); },
     getUser: () => runtime.user,
+    getProducts: () => runtime.inventory,
+    getDepartments: () => runtime.departments || [],
     getToken,
     setToken,
     getCurrency,
@@ -1229,8 +1349,11 @@
     resolveProductImage,
     addToCart,
     updateCartQty,
+    setCartQty,
+    removeFromCart,
     clearCart,
     getCartDetails,
+    getCartDetailed,
     refreshCartUI,
     openCartSheet,
     closeCartSheet,

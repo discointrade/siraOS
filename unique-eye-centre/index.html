@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5.1">
+  <link rel="stylesheet" href="styles.css?v=6.0">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -202,7 +202,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=5.2"></script>
+  <script src="core.js?v=6.0"></script>
   <script>
     let heroIdx = 0;
     let heroTimer = null;
@@ -298,26 +298,30 @@
         const badge = isBo
           ? `<span class="stock-pill backorder" style="font-size:0.68rem;">⏳ Backorder · ${f.backorder_lead_time}</span>`
           : `<span class="stock-pill" style="font-size:0.68rem;background:rgba(16,185,129,0.2);color:#a7f3d0;">✓ ${f.quantity} on Shelf</span>`;
+        const prodHref = `product.html?id=${f.id}&sku=${encodeURIComponent(f.sku)}`;
         return `
           <article class="rack-slot">
-            <div class="rack-frame-stage">
+            <a href="${prodHref}" class="rack-frame-stage" style="display:block;text-decoration:none;">
               <img src="${f.image_url}" alt="${f.description}" loading="lazy">
               <span class="rack-stage-tag">${f.sku}</span>
-            </div>
+            </a>
             <div class="rack-slot-details">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
                 <span style="font-size:0.68rem;font-weight:800;color:#7dd3fc;text-transform:uppercase;letter-spacing:0.06em;">${f.brand}</span>
                 ${badge}
               </div>
-              <h3>${f.description}</h3>
+              <h3><a href="${prodHref}" style="color:inherit;text-decoration:none;">${f.description}</a></h3>
               <p>${f.short_desc}</p>
               <div class="rack-price-row">
                 <span class="rack-price">${UEC.formatMoney(f.unit_price)}</span>
                 <a href="book.html?type=optical&frame=${encodeURIComponent(f.sku)}" style="font-size:0.74rem;font-weight:800;color:#fde68a;text-decoration:underline;">👓 Try in Clinic</a>
               </div>
-              <button type="button" class="btn ${isBo ? 'btn-glass-light' : 'btn-primary'} btn-sm btn-block" onclick="UEC.addToCart(${f.id})">
-                ${isBo ? `⏳ Backorder (${f.backorder_lead_time})` : '+ Add Frame to Cart'}
-              </button>
+              <div style="display:grid;grid-template-columns:auto 1fr;gap:7px;">
+                <a href="${prodHref}" class="btn btn-glass-light btn-sm">Details</a>
+                <button type="button" class="btn ${isBo ? 'btn-glass-light' : 'btn-primary'} btn-sm btn-block" onclick="UEC.addToCart(${f.id})">
+                  ${isBo ? `⏳ Backorder` : '+ Add to Cart'}
+                </button>
+              </div>
             </div>
           </article>`;
       }).join('');
@@ -331,19 +335,20 @@
         const isBo = p.quantity <= 0;
         const stCls = isBo ? 'backorder' : (p.quantity <= 2 ? 'low' : '');
         const stTxt = isBo ? `Backorder · ${p.backorder_lead_time}` : `In Stock (${p.quantity})`;
+        const prodHref = `product.html?id=${p.id}&sku=${encodeURIComponent(p.sku)}`;
         return `
           <article class="product-card" data-specular>
-            <div class="prod-img-wrap">
+            <a href="${prodHref}" class="prod-img-wrap" style="display:block;text-decoration:none;">
               <img src="${p.image_url}" alt="${p.description}" decoding="async" onerror="this.src=UEC.generateProductImageDataUri('${p.description.replace(/'/g, '')}','${p.brand.replace(/'/g, '')}','${p.category}','${p.sku}')">
               <span class="prod-badge">${p.brand}</span>
               <span class="prod-brand-pill">S/N #${p.sn}</span>
-            </div>
+            </a>
             <div class="prod-body">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
                 <span class="prod-cat" style="margin:0;">${p.catLabel}</span>
                 <span class="stock-pill ${stCls}">${stTxt}</span>
               </div>
-              <h3 class="prod-title">${p.description}</h3>
+              <h3 class="prod-title"><a href="${prodHref}" style="color:inherit;text-decoration:none;">${p.description}</a></h3>
               <p class="prod-desc">${p.short_desc}</p>
               <div class="prod-price-row">
                 <span class="prod-price">${UEC.formatMoney(p.unit_price)}</span>
@@ -353,7 +358,7 @@
                 <button type="button" class="btn ${isBo ? 'btn-navy' : 'btn-primary'} btn-sm" onclick="UEC.addToCart(${p.id})">
                   ${isBo ? '⏳ Place Backorder' : '+ Add to Cart'}
                 </button>
-                <a href="shop.html" class="btn btn-outline btn-sm">Details</a>
+                <a href="${prodHref}" class="btn btn-outline btn-sm">View Product →</a>
               </div>
             </div>
           </article>`;

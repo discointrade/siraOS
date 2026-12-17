@@ -62,7 +62,7 @@
     try {
       const me = await clinicApi('auth/me');
       cliRt.authUser = me.authenticated ? me.user : null;
-      if (cliRt.authUser && cliRt.authUser.role === 'md_owner') {
+      if (cliRt.authUser && ['webmaster', 'md_owner'].includes(cliRt.authUser.role) && !cliRt.authUser.must_complete_security) {
         cliRt.mdOverview = await clinicApi('md/overview');
       } else {
         cliRt.mdOverview = null;
@@ -77,12 +77,15 @@
 
   async function loginClinicAccount(email, password) {
     const res = await clinicApi('auth/login', { method: 'POST', body: { email, password } });
-    if (!res.user || !['md_owner', 'admin', 'sub_admin', 'staff'].includes(res.user.role)) {
+    if (!res.user || !['webmaster', 'md_owner', 'admin', 'sub_admin', 'staff'].includes(res.user.role)) {
       throw new Error('This app is reserved strictly for authorized Unique Eye Centre personnel.');
+    }
+    if (res.requires_security_setup || res.user.must_complete_security) {
+      throw new Error('Mandatory first-login security setup required! Please open the Web Operations Portal (admin.html) to update your email, strong password, security question & 6-digit PIN first.');
     }
     if (res.token) setJwt(res.token);
     cliRt.authUser = res.user;
-    if (res.user.role === 'md_owner') {
+    if (['webmaster', 'md_owner'].includes(res.user.role)) {
       cliRt.mdOverview = await clinicApi('md/overview');
     } else {
       cliRt.mdOverview = null;
@@ -90,9 +93,11 @@
     const V = window.UECVision;
     if (V) {
       V.state.clinicStaffName = res.user.full_name;
-      V.state.clinicStaffRole = res.user.role === 'md_owner' ? 'Managing Director & CEO (MD Owner)' : res.user.role.replace('_', ' ').toUpperCase();
+      V.state.clinicStaffRole = res.user.role === 'webmaster'
+        ? 'Sir A — Personal Developer & Root Architect'
+        : (res.user.role === 'md_owner' ? 'Managing Director & CEO (MD Owner)' : res.user.role.replace('_', ' ').toUpperCase());
       V.logAudit(res.user.email, `Signed into Clinic OS via JWT (${res.user.role})`);
-      if (res.user.role === 'md_owner') V.setTab('md_owner');
+      if (['webmaster', 'md_owner'].includes(res.user.role)) V.setTab('md_owner');
       else V.emit();
     }
     return res.user;
@@ -111,7 +116,7 @@
   }
 
   function isMdOwnerAuthenticated() {
-    return !!(cliRt.authUser && cliRt.authUser.role === 'md_owner');
+    return !!(cliRt.authUser && ['webmaster', 'md_owner'].includes(cliRt.authUser.role) && !cliRt.authUser.must_complete_security);
   }
 
   const STAFF_ROLES = [
@@ -963,16 +968,20 @@
     const roles = ov.accounts_by_role || [];
     const audits = ov.recent_audit_logs || [];
 
+    const isDevRoot = cliRt.authUser && cliRt.authUser.role === 'webmaster';
     container.innerHTML = `
       <section class="hero-banner" style="background:linear-gradient(135deg,#040b1d 0%,#14285b 55%,#451a03 100%);border:1px solid rgba(251,191,36,0.4);">
         <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-          <img src="./dr-joe-owie.jpg" onerror="this.src='../media/dr-joe-owie.jpg'" alt="Dr. Joe Owie, OD, FNOA" style="width:74px;height:74px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #fbbf24;">
+          ${isDevRoot
+            ? `<div style="width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#7c3aed);display:grid;place-items:center;font-size:2rem;border:3px solid #38bdf8;">🛠️</div>`
+            : `<img src="./dr-joe-owie.jpg" onerror="this.src='../media/dr-joe-owie.jpg'" alt="Dr. Joe Owie, OD, FNOA" style="width:74px;height:74px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #fbbf24;">`
+          }
           <div style="flex:1;min-width:220px;">
-            <div class="eyebrow" style="color:#fde68a;"><span class="pulse-dot"></span> MD OWNER EXCLUSIVE · JWT VERIFIED (${V.esc(cliRt.authUser.email)})</div>
-            <h1 class="hero-title" style="margin-bottom:4px;">Managing Director — Multi-Business Ownership Suite</h1>
-            <p class="hero-lead" style="margin:0;">Complete multi-division revenue, net profit, live ₦262.8M+ MySQL inventory valuation, and confidential audit command — strictly restricted to Dr. Joe Owie’s Owner session.</p>
+            <div class="eyebrow" style="color:${isDevRoot ? '#7dd3fc' : '#fde68a'};"><span class="pulse-dot"></span> ${isDevRoot ? 'SIR A PERSONAL DEVELOPER ROOT' : 'MD OWNER EXCLUSIVE'} · JWT VERIFIED (${V.esc(cliRt.authUser.email)})</div>
+            <h1 class="hero-title" style="margin-bottom:4px;">${isDevRoot ? 'Sir A — Full Platform &amp; Executive Root View' : 'Managing Director — Multi-Business Ownership Suite'}</h1>
+            <p class="hero-lead" style="margin:0;">Complete multi-division revenue, net profit, live ₦262.8M+ Cloudflare Edge D1 inventory valuation, and confidential audit command.</p>
           </div>
-          <button type="button" class="btn btn-sm btn-cyan" id="btnMdRefreshLive">↻ Sync MySQL</button>
+          <button type="button" class="btn btn-sm btn-cyan" id="btnMdRefreshLive">↻ Sync D1</button>
         </div>
       </section>
 

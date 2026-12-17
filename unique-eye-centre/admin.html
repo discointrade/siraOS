@@ -9,16 +9,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5.2">
+  <link rel="stylesheet" href="styles.css?v=6.0">
   <style>
     .ops-gate-wrap { min-height: 76vh; display: flex; align-items: center; justify-content: center; padding: 120px 20px 60px; background: radial-gradient(circle at 20% 20%, #0d255b 0%, #040d24 68%); }
-    .ops-gate-card { width: min(460px, 100%); background: #fff; border-radius: 26px; padding: 34px 30px; box-shadow: 0 30px 70px rgba(0,0,0,0.45); }
+    .ops-gate-card { width: min(520px, 100%); background: #fff; border-radius: 26px; padding: 34px 30px; box-shadow: 0 30px 70px rgba(0,0,0,0.45); }
     .ops-hero { background: linear-gradient(135deg, #040d24 0%, #0b2254 60%, #16306e 100%); color: #fff; padding: 106px 0 34px; }
     .ops-tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0; }
     .ops-tab { border: 1.5px solid var(--line-strong); background: #fff; color: var(--ink-2); font-weight: 800; font-size: 0.84rem; padding: 10px 16px; border-radius: 999px; cursor: pointer; transition: all .2s; }
     .ops-tab.active { background: #0a1b44; color: #fff; border-color: #0a1b44; }
     .ops-tab.md-gold { border-color: rgba(217,119,6,0.45); background: linear-gradient(135deg,#fffbeb,#fef3c7); color: #92400e; }
     .ops-tab.md-gold.active { background: linear-gradient(135deg,#b45309,#d97706); color: #fff; border-color: #b45309; box-shadow: 0 8px 20px rgba(217,119,6,0.35); }
+    .ops-tab.dev-cyan { border-color: rgba(14,165,233,0.5); background: linear-gradient(135deg,#f0f9ff,#e0f2fe); color: #0369a1; }
+    .ops-tab.dev-cyan.active { background: linear-gradient(135deg,#0284c7,#4f46e5); color: #fff; border-color: #0284c7; box-shadow: 0 8px 20px rgba(2,132,199,0.38); }
+    .perm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 8px; margin-top: 8px; padding: 12px; background: #f8fafd; border: 1px solid var(--line); border-radius: 14px; }
+    .perm-item { display: flex; align-items: center; gap: 7px; font-size: 0.78rem; font-weight: 700; color: #0a1b44; cursor: pointer; }
+    .pw-rules { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.72rem; font-weight: 800; margin-top: 6px; }
+    .pw-rule { padding: 3px 9px; border-radius: 999px; background: #f1f5f9; color: #64748b; }
+    .pw-rule.pass { background: #dcfce7; color: #166534; }
     .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
     .kpi-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: 0 6px 20px rgba(4,13,36,0.05); }
     .kpi-card span { display: block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
@@ -72,6 +79,86 @@
       </div>
     </section>
 
+    <!-- MANDATORY FIRST-LOGIN EXECUTIVE SECURITY HARDENING WIZARD (DR. JOE & NEW STAFF) -->
+    <section id="mandatorySecurityGate" class="ops-gate-wrap" style="display:none;">
+      <div class="ops-gate-card" style="width:min(640px,100%);">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+          <div style="width:48px; height:48px; border-radius:14px; background:linear-gradient(135deg,#b45309,#d97706); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.5rem;">🔐</div>
+          <div>
+            <span style="display:inline-block; padding:3px 9px; border-radius:999px; background:#fef3c7; color:#92400e; font-size:0.7rem; font-weight:900; letter-spacing:0.06em;">MANDATORY FIRST-LOGIN SECURITY HARDENING</span>
+            <strong id="secWizardHeading" style="font-family:var(--font-display); font-size:1.25rem; color:#040d24; display:block; margin-top:2px;">Secure Your Executive Account Before Continuing</strong>
+          </div>
+        </div>
+        <p style="font-size:0.85rem; color:var(--muted); margin:0 0 16px; line-height:1.55;">
+          Welcome! For maximum executive protection, you must rotate your temporary login email &amp; password, set a private Security Question &amp; Answer, and configure a 6-digit Security Recovery PIN before your root dashboard unlocks.
+        </p>
+        <div id="secWizardMsg" class="ops-msg"></div>
+        <form id="mandatorySecForm" style="display:grid; gap:12px;">
+          <div class="form-grid">
+            <div class="field">
+              <label for="secCurEmail">Current Temporary Email</label>
+              <input id="secCurEmail" type="email" readonly style="background:#f1f5f9; color:#475569;">
+            </div>
+            <div class="field">
+              <label for="secCurPass">Current Temporary Password *</label>
+              <input id="secCurPass" type="password" required placeholder="Re-enter initial password">
+            </div>
+            <div class="field full">
+              <label for="secNewEmail">New Permanent Executive Login Email (Must Change) *</label>
+              <input id="secNewEmail" type="email" required placeholder="e.g. drjoe@uniqueeyeclinicltd.com or personal executive email">
+            </div>
+            <div class="field">
+              <label for="secNewPass">New Strong Password (10+ chars) *</label>
+              <input id="secNewPass" type="password" required minlength="10" autocomplete="new-password" placeholder="Upper, lower, number & symbol">
+            </div>
+            <div class="field">
+              <label for="secConfirmPass">Confirm New Password *</label>
+              <input id="secConfirmPass" type="password" required minlength="10" autocomplete="new-password" placeholder="Repeat new password">
+            </div>
+          </div>
+          <div class="pw-rules" id="secPwRules">
+            <span class="pw-rule" id="prLen">10+ Chars</span>
+            <span class="pw-rule" id="prUp">A–Z</span>
+            <span class="pw-rule" id="prLo">a–z</span>
+            <span class="pw-rule" id="prNum">0–9</span>
+            <span class="pw-rule" id="prSym">!@# Symbol</span>
+          </div>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="secQuestion">Private Security Question *</label>
+              <select id="secQuestion" required>
+                <option value="What is the name of the first clinic or institution where you practiced?">What is the name of the first clinic or institution where you practiced?</option>
+                <option value="In which city were you born?">In which city were you born?</option>
+                <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
+                <option value="What was the name of your primary school?">What was the name of your primary school?</option>
+                <option value="What is the name of your favorite mentor or professor?">What is the name of your favorite mentor or professor?</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="secAnswer">Secret Answer (PBKDF2 Encrypted) *</label>
+              <input id="secAnswer" type="text" required minlength="3" placeholder="Private answer only you know">
+            </div>
+            <div class="field">
+              <label for="secRecPin">6-Digit Security Recovery PIN *</label>
+              <input id="secRecPin" type="password" required pattern="[0-9]{6}" maxlength="6" placeholder="6 numeric digits (e.g. 849201)">
+            </div>
+            <div class="field full">
+              <label for="secRecPhone">Executive Recovery Hotline / Mobile *</label>
+              <input id="secRecPhone" type="tel" required placeholder="e.g. 0803 346 6876">
+            </div>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; font-weight:700; color:#040d24; padding:10px 12px; border-radius:12px; background:#f0f9ff; border:1px solid #bae6fd;">
+            <input type="checkbox" id="secTwofa" checked>
+            <span>🛡️ Enable Enhanced Device Session Tracking &amp; Security Alerts on Every Login</span>
+          </label>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+            <button type="submit" id="secWizardSubmit" class="btn btn-primary btn-flash" style="flex:1;">🔐 Complete Security Hardening &amp; Unlock Portal →</button>
+            <button type="button" id="secWizardLogout" class="btn btn-outline btn-sm">Sign Out</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
     <!-- AUTHENTICATED OPERATIONS & MD OWNER WORKSPACE -->
     <div id="opsWorkspace" style="display:none;">
       <section class="ops-hero">
@@ -94,28 +181,58 @@
       <section class="sec" style="padding:26px 0 80px;">
         <div class="wrap">
           <div class="ops-tab-bar" id="opsTabBar">
+            <button type="button" class="ops-tab dev-cyan" data-tab="dev" id="tabBtnDev" style="display:none;">🛠️ Sir A Developer Root Console</button>
             <button type="button" class="ops-tab md-gold" data-tab="owner" id="tabBtnOwner" style="display:none;">👑 MD Owner Executive Suite</button>
-            <button type="button" class="ops-tab active" data-tab="inventory">📦 Stock Inventory &amp; Excel Import</button>
+            <button type="button" class="ops-tab active" data-tab="inventory">📦 Stock Inventory &amp; AI Studio</button>
             <button type="button" class="ops-tab" data-tab="orders">🧾 Orders &amp; Backorders</button>
             <button type="button" class="ops-tab" data-tab="appointments">📅 4-Branch Appointments</button>
-            <button type="button" class="ops-tab" data-tab="staff" id="tabBtnStaff" style="display:none;">👥 @uniqueeyecentreltd.com Staff &amp; Users</button>
+            <button type="button" class="ops-tab" data-tab="staff" id="tabBtnStaff" style="display:none;">🏢 Departments &amp; Staff RBAC</button>
+            <button type="button" class="ops-tab" data-tab="activity" id="tabBtnActivity">🛡️ Activity &amp; Login Sessions</button>
             <button type="button" class="ops-tab" data-tab="directory">🗂️ Advanced Directory</button>
-            <button type="button" class="ops-tab" data-tab="security">🔐 Update My Login &amp; Password</button>
+            <button type="button" class="ops-tab" data-tab="security">🔐 My Security &amp; Q&amp;A</button>
           </div>
 
           <div id="opsGlobalMsg" class="ops-msg"></div>
+
+          <!-- ==================== TAB: SIR A PERSONAL DEVELOPER ROOT CONSOLE (STRICTLY WEBMASTER ONLY) ==================== -->
+          <div id="pane-dev" style="display:none;">
+            <div class="md-owner-banner" style="background:linear-gradient(135deg,#040b1d 0%,#0b2a5b 55%,#312e81 100%); border-color:rgba(56,189,248,0.45);">
+              <div style="width:76px; height:76px; border-radius:20px; background:linear-gradient(135deg,#0ea5e9,#6366f1); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:1.8rem; font-weight:900; color:#fff; border:2px solid #7dd3fc;">SA</div>
+              <div style="flex:1; min-width:240px;">
+                <span style="display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(56,189,248,0.22); border:1px solid rgba(125,211,252,0.5); color:#7dd3fc; font-size:0.72rem; font-weight:900; letter-spacing:0.08em;">SIR A PERSONAL DEVELOPER ROOT · INVISIBLE TO REGULAR STAFF</span>
+                <h2 style="color:#fff; margin:8px 0 4px; font-size:1.55rem;">Sir A — Sovereign Platform Architect &amp; Full System Root</h2>
+                <p style="margin:0; color:#dbeafe; font-size:0.86rem;">Exclusive personal developer command for <strong>nosa.telecom@msn.com</strong>. Full Cloudflare D1 telemetry, FLUX.1 &amp; Llama 3.1 AI diagnostics, account unlock controls, and complete platform access.</p>
+              </div>
+              <button type="button" class="btn btn-white-glow btn-sm" id="btnRunDevBrief">🧠 AI Platform Briefing</button>
+            </div>
+            <div class="kpi-strip" id="devKpiStrip"></div>
+            <div id="devAiBox" class="ops-card" style="display:none; background:#07122b; color:#e2eeff; border-color:rgba(125,211,252,0.35); white-space:pre-wrap; line-height:1.6;"></div>
+            <div class="ops-card">
+              <h3 style="margin:0 0 12px;">All Platform Accounts (Live Security, Lockout &amp; Onboarding Status)</h3>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead><tr><th>User</th><th>Email</th><th>Role / Dept</th><th>Security Setup</th><th>Lockout / Fails</th><th>Last Login / IP</th><th>Actions</th></tr></thead>
+                  <tbody id="devUsersBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
 
           <!-- ==================== TAB: MD OWNER EXCLUSIVE SUITE ==================== -->
           <div id="pane-owner" style="display:none;">
             <div class="md-owner-banner">
               <img src="media/dr-joe-owie.jpg" alt="Dr. Joe Owie, OD, FNOA">
               <div style="flex:1; min-width:240px;">
-                <span style="display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(251,191,36,0.2); border:1px solid rgba(251,191,36,0.5); color:#fde68a; font-size:0.72rem; font-weight:900; letter-spacing:0.08em; text-transform:uppercase;">MD OWNER EXCLUSIVE · RESTRICTED ACCESS</span>
+                <span style="display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(251,191,36,0.2); border:1px solid rgba(251,191,36,0.5); color:#fde68a; font-size:0.72rem; font-weight:900; letter-spacing:0.08em; text-transform:uppercase;">MD OWNER EXECUTIVE SUITE · FULL HOSPITAL &amp; COMMERCIAL GOVERNANCE</span>
                 <h2 style="color:#fff; margin:8px 0 4px; font-size:1.55rem;">Dr. Joe Owie — Multi-Business Revenue &amp; Ownership Command</h2>
-                <p style="margin:0; color:#e2e8f0; font-size:0.86rem;">Strictly restricted to the Managing Director / Owner JWT session. Manage multi-business divisions, cashflow margins, live stock valuation, and full system audit trails.</p>
+                <p style="margin:0; color:#e2e8f0; font-size:0.86rem;">Manage multi-business divisions, cashflow margins, live stock valuation, department staff provisioning, AI briefings, and full system audit trails.</p>
               </div>
-              <button type="button" class="btn btn-white-glow btn-sm" id="btnAddBizUnit">+ Add Business Division</button>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-glass-light btn-sm" id="btnRunMdAiBrief">🧠 AI Executive Briefing</button>
+                <button type="button" class="btn btn-white-glow btn-sm" id="btnAddBizUnit">+ Add Business Division</button>
+              </div>
             </div>
+            <div id="mdAiBriefBox" class="ops-card" style="display:none; background:linear-gradient(145deg,#06132f,#0f265c); color:#e2eeff; border-color:rgba(125,211,252,0.35); white-space:pre-wrap; line-height:1.6;"></div>
 
             <div class="kpi-strip" id="mdKpiStrip"></div>
 
@@ -344,23 +461,29 @@
             </div>
           </div>
 
-          <!-- ==================== TAB: STAFF & USERS (@uniqueeyecentreltd.com) ==================== -->
+          <!-- ==================== TAB: DEPARTMENTS & STAFF RBAC PROVISIONING ==================== -->
           <div id="pane-staff" style="display:none;">
             <div class="ops-card">
-              <span class="bento-pill">STRICT COMPANY DOMAIN POLICY</span>
-              <h3 style="margin:8px 0 6px;">Provision New Staff Account (<code>@uniqueeyecentreltd.com</code> Required)</h3>
-              <p style="font-size:0.84rem; color:var(--muted); margin:0 0 16px;">Every staff, sub-admin, and administrative user MUST hold an official <strong>@uniqueeyecentreltd.com</strong> corporate email address. Staff accounts are verified automatically and added to the Team Directory.</p>
+              <span class="bento-pill">ENTERPRISE DEPARTMENT &amp; GRANULAR RBAC PROVISIONING</span>
+              <h3 style="margin:8px 0 6px;">Create Department Staff / Admin Account with Custom Permissions</h3>
+              <p style="font-size:0.84rem; color:var(--muted); margin:0 0 16px;">Select a hospital/optical department to auto-apply recommended permissions, then fine-tune each individual account right below. Supports <strong>@uniqueeyeclinicltd.com</strong> &amp; <strong>@uniqueeyecentreltd.com</strong> (or external emails when enabled).</p>
               <form id="staffCreateForm">
                 <div class="form-grid">
                   <div class="field"><label>Full Name *</label><input id="stName" type="text" required placeholder="e.g. Dr. Adaobi Eze"></div>
-                  <div class="field"><label>Corporate Email (@uniqueeyecentreltd.com) *</label><input id="stEmail" type="email" required placeholder="firstname@uniqueeyecentreltd.com"></div>
+                  <div class="field"><label>Account Email *</label><input id="stEmail" type="email" required placeholder="firstname@uniqueeyeclinicltd.com"></div>
                   <div class="field"><label>Phone Number *</label><input id="stPhone" type="tel" required placeholder="0805 619 90XX"></div>
                   <div class="field">
-                    <label>Role *</label>
+                    <label>Hospital / Company Department *</label>
+                    <select id="stDept"></select>
+                  </div>
+                  <div class="field">
+                    <label>Access Tier / Role *</label>
                     <select id="stRole">
-                      <option value="staff">Clinic / Retail Staff</option>
-                      <option value="sub_admin">Sub-Admin (Inventory &amp; Directory Manager)</option>
+                      <option value="staff">Department Staff</option>
+                      <option value="sub_admin">Department Lead / Sub-Admin</option>
                       <option value="admin" id="optRoleAdmin" style="display:none;">System Administrator (MD Provisioned)</option>
+                      <option value="partner_clinic">Partner Clinic Account</option>
+                      <option value="agent">Authorized Regional Agent</option>
                     </select>
                   </div>
                   <div class="field">
@@ -372,16 +495,41 @@
                       <option value="ajah-lagos">Ajah Branch</option>
                     </select>
                   </div>
-                  <div class="field"><label>Initial Password (min 8 chars) *</label><input id="stPass" type="password" minlength="8" required placeholder="Strong temporary password"></div>
+                  <div class="field"><label>Temporary Initial Password (min 8 chars) *</label><input id="stPass" type="password" minlength="8" required placeholder="Strong temporary password"></div>
+                  <div class="field" style="display:flex; flex-direction:column; justify-content:center; gap:8px;">
+                    <label style="display:flex; align-items:center; gap:7px; font-size:0.8rem; font-weight:700; cursor:pointer;"><input type="checkbox" id="stForceSec" checked> 🔐 Require First-Login Email/Password &amp; Security Q&amp;A Setup</label>
+                    <label style="display:flex; align-items:center; gap:7px; font-size:0.8rem; font-weight:700; cursor:pointer;"><input type="checkbox" id="stAllowExt"> Allow External / Non-Company Email Domain</label>
+                  </div>
                 </div>
-                <button type="submit" class="btn btn-primary btn-sm" style="margin-top:14px;">+ Provision Verified Staff Account</button>
+                <div style="margin-top:14px;">
+                  <strong style="font-size:0.82rem; color:#040d24;">Granular Account Permissions (RBAC Rights):</strong>
+                  <div class="perm-grid" id="stPermGrid"></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm" style="margin-top:14px;">+ Create Department Account &amp; Apply Rights →</button>
               </form>
+            </div>
+
+            <!-- CREATE / MANAGE DEPARTMENTS -->
+            <div class="ops-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+                <h3 style="margin:0;">Active Hospital &amp; Company Departments (<span id="deptCountBadge">10</span>)</h3>
+                <button type="button" class="btn btn-outline btn-sm" onclick="const f=document.getElementById('deptAddForm');f.style.display=f.style.display==='none'?'block':'none';">+ Add New Department</button>
+              </div>
+              <form id="deptAddForm" style="display:none; padding:14px; border-radius:14px; background:#f8fafd; border:1px solid var(--line); margin-bottom:14px;">
+                <div class="form-grid">
+                  <div class="field"><label>Department Name *</label><input id="dpName" type="text" required placeholder="e.g. Pediatric Optometry Unit"></div>
+                  <div class="field"><label>Default Role</label><select id="dpDefRole"><option value="staff">Department Staff</option><option value="sub_admin">Sub-Admin / Lead</option><option value="admin">Admin</option></select></div>
+                  <div class="field full"><label>Description / Scope</label><input id="dpDesc" type="text" placeholder="Clinical responsibilities & branch coverage"></div>
+                </div>
+                <button type="submit" class="btn btn-navy btn-sm" style="margin-top:10px;">Save Department</button>
+              </form>
+              <div id="deptCardsGrid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px;"></div>
             </div>
 
             <!-- EDIT / RESET ANY VISIBLE STAFF OR ADMIN ACCOUNT -->
             <div class="ops-card" id="staffEditCard" style="display:none; border-color:rgba(14,165,233,0.5);">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <h3 id="staffEditTitle" style="margin:0;">Update Account Login &amp; Permissions</h3>
+                <h3 id="staffEditTitle" style="margin:0;">Update Account Login, Department &amp; Permissions</h3>
                 <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('staffEditCard').style.display='none'">Close</button>
               </div>
               <form id="staffEditForm">
@@ -390,11 +538,12 @@
                   <div class="field"><label>Full Name *</label><input id="edUserName" type="text" required></div>
                   <div class="field"><label>Login Email *</label><input id="edUserEmail" type="email" required></div>
                   <div class="field"><label>Phone</label><input id="edUserPhone" type="tel"></div>
+                  <div class="field"><label>Department</label><select id="edUserDept"></select></div>
                   <div class="field">
                     <label>Role</label>
                     <select id="edUserRole">
-                      <option value="staff">Clinic / Retail Staff</option>
-                      <option value="sub_admin">Sub-Admin</option>
+                      <option value="staff">Department Staff</option>
+                      <option value="sub_admin">Sub-Admin / Lead</option>
                       <option value="admin" id="edOptAdmin">System Administrator</option>
                       <option value="md_owner" id="edOptMd" style="display:none;">MD Owner</option>
                       <option value="partner_clinic">Partner Clinic</option>
@@ -415,22 +564,30 @@
                     <label>Account Status</label>
                     <select id="edUserStatus">
                       <option value="active">Active</option>
-                      <option value="suspended">Suspended</option>
-                      <option value="pending_verification">Pending Email Verification</option>
+                      <option value="suspended">Suspended (Revokes Sessions)</option>
+                      <option value="pending_verification">Pending Verification</option>
                     </select>
                   </div>
-                  <div class="field full"><label>Reset Password (leave blank to keep existing password)</label><input id="edUserPass" type="password" minlength="8" placeholder="New password (min 8 chars) — optional"></div>
+                  <div class="field"><label>Reset Password (Optional, min 8 chars)</label><input id="edUserPass" type="password" minlength="8" placeholder="Leave blank to keep existing"></div>
                 </div>
-                <button type="submit" class="btn btn-primary btn-sm" style="margin-top:14px;">💾 Save Account Changes</button>
+                <div style="display:flex; gap:18px; flex-wrap:wrap; margin-top:10px; font-size:0.8rem; font-weight:700;">
+                  <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" id="edForceSec"> Force First-Login Security Wizard on Next Sign-In</label>
+                  <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" id="edUnlock"> Clear Failed Attempts / Unlock Account</label>
+                </div>
+                <div style="margin-top:12px;">
+                  <strong style="font-size:0.82rem;">Account Rights &amp; Module Permissions:</strong>
+                  <div class="perm-grid" id="edPermGrid"></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm" style="margin-top:14px;">💾 Save Account &amp; Permission Changes</button>
               </form>
             </div>
 
             <div class="ops-card">
-              <h3 style="margin:0 0 14px;">All Verified Accounts (Staff, Partner Clinics, Agents &amp; Customers)</h3>
+              <h3 style="margin:0 0 14px;">All Accounts Across Departments, Partner Clinics, Agents &amp; Customers</h3>
               <div class="admin-table-wrap">
                 <table class="admin-table">
                   <thead>
-                    <tr><th>Full Name</th><th>Email</th><th>Role</th><th>Branch / Org</th><th>Verified / Status</th><th>Last Login</th><th>Actions</th></tr>
+                    <tr><th>Full Name</th><th>Email</th><th>Department &amp; Role</th><th>Rights Summary</th><th>Security / Status</th><th>Last Login</th><th>Actions</th></tr>
                   </thead>
                   <tbody id="staffTableBody"></tbody>
                 </table>
@@ -438,21 +595,68 @@
             </div>
           </div>
 
-          <!-- ==================== TAB: UPDATE MY LOGIN & SECURITY ==================== -->
+          <!-- ==================== TAB: ACTIVITY LOG & LOGIN SESSIONS ==================== -->
+          <div id="pane-activity" style="display:none;">
+            <div class="ops-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+                <div>
+                  <span class="bento-pill">LIVE SECURITY TELEMETRY</span>
+                  <h3 style="margin:6px 0 0;">Active Device Login Sessions</h3>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btnRevokeOtherSessions">🚫 Sign Out All Other Devices</button>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead><tr><th>Account</th><th>Device / Browser</th><th>IP Address</th><th>Signed In</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody id="sessionsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ops-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+                <h3 style="margin:0;">Complete User &amp; System Activity Log</h3>
+                <select id="actCatFilter" style="padding:8px 14px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:700;">
+                  <option value="all">All Categories</option>
+                  <option value="auth">Sign-Ins &amp; Sign-Outs</option>
+                  <option value="security">Security, Lockouts &amp; Passwords</option>
+                  <option value="inventory">Inventory &amp; Excel Imports</option>
+                  <option value="orders">Orders &amp; Backorders</option>
+                  <option value="appointments">Appointments</option>
+                  <option value="staff">Departments &amp; Staff RBAC</option>
+                  <option value="ai">AI Studio &amp; Photo Generation</option>
+                </select>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead><tr><th>Timestamp</th><th>Actor</th><th>Category</th><th>Action</th><th>IP Address</th></tr></thead>
+                  <tbody id="activityTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB: UPDATE MY LOGIN, SECURITY Q&A & RECOVERY PIN ==================== -->
           <div id="pane-security" style="display:none;">
-            <div class="ops-card" style="max-width:720px;">
-              <span class="bento-pill">SELF-SERVICE CREDENTIAL MANAGEMENT</span>
-              <h2 style="margin:8px 0 6px; font-size:1.35rem;">Update My Admin / Account Login &amp; Password</h2>
-              <p style="font-size:0.86rem; color:var(--muted); margin:0 0 18px;">Change your sign-in email address, display name, hotline, or password. Your active JWT session refreshes immediately without signing you out.</p>
+            <div class="ops-card" style="max-width:780px;">
+              <span class="bento-pill">EXECUTIVE CREDENTIAL &amp; RECOVERY SECURITY CENTER</span>
+              <h2 style="margin:8px 0 6px; font-size:1.35rem;">Update Login Email, Password, Security Q&amp;A &amp; 6-Digit PIN</h2>
+              <p style="font-size:0.86rem; color:var(--muted); margin:0 0 18px;">Every sensitive update is verified with your current password, PBKDF2-SHA256 encrypted in Cloudflare D1, and immediately refreshes your signed session.</p>
               <form id="myCredsForm">
                 <div class="form-grid">
                   <div class="field"><label for="myFullName">Display Name *</label><input id="myFullName" type="text" required></div>
-                  <div class="field"><label for="myPhone">Phone Number</label><input id="myPhone" type="tel"></div>
+                  <div class="field"><label for="myPhone">Phone / Recovery Hotline</label><input id="myPhone" type="tel"></div>
                   <div class="field full"><label for="myNewEmail">Login Email Address *</label><input id="myNewEmail" type="email" required></div>
-                  <div class="field"><label for="myCurPass">Current Password (Required to confirm) *</label><input id="myCurPass" type="password" required placeholder="Enter current password"></div>
+                  <div class="field"><label for="myCurPass">Current Password (Required to Confirm) *</label><input id="myCurPass" type="password" required placeholder="Enter current password"></div>
                   <div class="field"><label for="myNewPass">New Password (Optional, min 8 chars)</label><input id="myNewPass" type="password" minlength="8" placeholder="Leave blank to keep current password"></div>
+                  <div class="field full"><label for="mySecQ">Private Security Question</label><input id="mySecQ" type="text" placeholder="e.g. In which city were you born?"></div>
+                  <div class="field"><label for="mySecA">New Secret Answer (Optional — blank keeps existing)</label><input id="mySecA" type="text" placeholder="Encrypted PBKDF2 hash"></div>
+                  <div class="field"><label for="myRecPin">New 6-Digit Recovery PIN (Optional)</label><input id="myRecPin" type="password" maxlength="6" pattern="[0-9]{6}" placeholder="6 numeric digits"></div>
                 </div>
-                <button type="submit" id="myCredsSubmitBtn" class="btn btn-primary btn-flash" style="margin-top:16px;">🔐 Save Updated Login Credentials →</button>
+                <label style="display:flex; align-items:center; gap:8px; margin-top:12px; font-size:0.84rem; font-weight:700;">
+                  <input type="checkbox" id="myTwofa"> 🛡️ Enable Enhanced Session Security &amp; Login Activity Alerts
+                </label>
+                <button type="submit" id="myCredsSubmitBtn" class="btn btn-primary btn-flash" style="margin-top:16px;">🔐 Save Updated Security &amp; Credentials →</button>
               </form>
             </div>
           </div>
@@ -504,13 +708,47 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=5.2"></script>
+  <script src="core.js?v=6.0"></script>
   <script>
-    const ALLOWED_OPS_ROLES = ['md_owner', 'admin', 'sub_admin', 'staff'];
+    const ALLOWED_OPS_ROLES = ['webmaster', 'md_owner', 'admin', 'sub_admin', 'staff'];
+    const ALL_PERMS = [
+      ['inventory', '📦 Manage Stock & Excel'],
+      ['inventory_delete', '🗑️ Delete Stock Items'],
+      ['orders', '🧾 Orders & Backorders'],
+      ['appointments', '📅 4-Branch Appointments'],
+      ['staff_manage', '👥 Create / Edit Staff'],
+      ['departments', '🏢 Manage Departments'],
+      ['directory', '🗂️ Edit Directory'],
+      ['ai_studio', '✨ AI Photo & Assistant'],
+      ['revenue', '💰 View Revenue / KPIs'],
+      ['owner', '👑 MD Executive Suite'],
+      ['audit_view', '🛡️ View Activity Logs'],
+      ['security_admin', '🔐 Revoke Sessions / Unlock'],
+      ['export_data', '⬇ Export CSV / Reports'],
+      ['vision_ai_clinic', '👁️ Clinic OS Vision AI']
+    ];
     let currentInventory = [];
     let currentMdUnits = [];
     let currentStaffUsers = [];
+    let currentDepartments = [];
     let activeTab = 'inventory';
+
+    function renderPermCheckboxes(containerId, selectedPerms = {}, prefix = 'p_') {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = ALL_PERMS.map(([k, lbl]) => `
+        <label class="perm-item">
+          <input type="checkbox" data-perm="${k}" id="${prefix}${k}" ${selectedPerms && selectedPerms[k] ? 'checked' : ''}>
+          <span>${lbl}</span>
+        </label>`).join('');
+    }
+    function readPermCheckboxes(containerId) {
+      const out = {};
+      document.querySelectorAll(`#${containerId} input[data-perm]`).forEach((cb) => {
+        if (cb.checked) out[cb.dataset.perm] = true;
+      });
+      return out;
+    }
 
     function flashMsg(text, isErr = false) {
       const box = document.getElementById('opsGlobalMsg');
@@ -523,18 +761,19 @@
     function switchTab(tab) {
       activeTab = tab;
       document.querySelectorAll('.ops-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
-      ['owner', 'inventory', 'orders', 'appointments', 'staff', 'directory', 'security'].forEach((id) => {
+      ['dev', 'owner', 'inventory', 'orders', 'appointments', 'staff', 'activity', 'directory', 'security'].forEach((id) => {
         const el = document.getElementById('pane-' + id);
         if (el) el.style.display = id === tab ? 'block' : 'none';
       });
+      if (tab === 'activity') loadActivityAndSessions();
     }
 
     function renderInventoryTable() {
       const q = (document.getElementById('invSearch')?.value || '').trim().toLowerCase();
       const flt = document.getElementById('invFilter')?.value || 'all';
       const u = UEC.getUser();
-      const canEdit = u && ['md_owner', 'admin', 'sub_admin'].includes(u.role);
-      const canDel = u && ['md_owner', 'admin'].includes(u.role);
+      const canEdit = u && (['webmaster', 'md_owner', 'admin', 'sub_admin'].includes(u.role) || (u.permissions && u.permissions.inventory));
+      const canDel = u && (['webmaster', 'md_owner', 'admin'].includes(u.role) || (u.permissions && u.permissions.inventory_delete));
 
       const list = currentInventory.filter((it) => {
         if (flt === 'instock' && it.quantity <= 0) return false;
@@ -630,7 +869,7 @@
       if (!usr) return;
       const me = UEC.getUser();
       document.getElementById('staffEditCard').style.display = 'block';
-      document.getElementById('staffEditTitle').textContent = `Update Login & Role: ${usr.full_name} (${usr.email})`;
+      document.getElementById('staffEditTitle').textContent = `Update Login, Department & Rights: ${usr.full_name} (${usr.email})`;
       document.getElementById('edUserId').value = usr.id;
       document.getElementById('edUserName').value = usr.full_name || '';
       document.getElementById('edUserEmail').value = usr.email || '';
@@ -639,9 +878,82 @@
       document.getElementById('edUserBranch').value = usr.branch_id || 'vi-hq';
       document.getElementById('edUserStatus').value = usr.status || 'active';
       document.getElementById('edUserPass').value = '';
-      document.getElementById('edOptMd').style.display = (me && me.role === 'md_owner') ? '' : 'none';
+      document.getElementById('edForceSec').checked = Boolean(usr.must_complete_security);
+      document.getElementById('edUnlock').checked = false;
+      const deptSel = document.getElementById('edUserDept');
+      if (deptSel) {
+        if (![...deptSel.options].some((o) => o.value === usr.department) && usr.department) {
+          deptSel.add(new Option(usr.department, usr.department));
+        }
+        deptSel.value = usr.department || deptSel.options[0]?.value || '';
+      }
+      renderPermCheckboxes('edPermGrid', usr.permissions || {}, 'edp_');
+      document.getElementById('edOptMd').style.display = (me && (me.role === 'md_owner' || me.role === 'webmaster')) ? '' : 'none';
       document.getElementById('staffEditCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
+
+    window.revokeSession = async function (sid) {
+      if (!confirm('Revoke this login session immediately?')) return;
+      try {
+        await UEC.api('auth/sessions/revoke', { method: 'POST', body: { session_id: sid } });
+        flashMsg('Device session revoked immediately.');
+        await loadActivityAndSessions();
+      } catch (err) { flashMsg(err.message, true); }
+    };
+
+    window.unlockUser = async function (uid, email) {
+      try {
+        await UEC.api('staff/update', { method: 'POST', body: { id: uid, unlock_account: true, status: 'active' } });
+        flashMsg(`Unlocked ${email} cleanly!`);
+        await loadAllOpsData();
+      } catch (err) { flashMsg(err.message, true); }
+    };
+
+    async function loadActivityAndSessions() {
+      const u = UEC.getUser();
+      if (!u || u.must_complete_security) return;
+      const scope = (['webmaster','md_owner','admin'].includes(u.role) || (u.permissions && u.permissions.audit_view)) ? 'all' : 'mine';
+      const cat = document.getElementById('actCatFilter')?.value || 'all';
+      try {
+        const [sessRes, actRes] = await Promise.all([
+          UEC.api(`auth/sessions?scope=${scope}`),
+          UEC.api(`activity?scope=${scope}&category=${encodeURIComponent(cat)}`)
+        ]);
+        const curSid = sessRes.current_session_id;
+        document.getElementById('sessionsTableBody').innerHTML = (sessRes.sessions || []).map((s) => `<tr>
+          <td><strong>${s.full_name || s.email}</strong><div style="font-size:0.74rem;color:var(--muted);">${s.email} · ${s.role}</div></td>
+          <td>${s.device_label || 'Browser'}${s.session_id === curSid ? ' <span class="stock-pill" style="margin-left:4px;">This Device</span>' : ''}</td>
+          <td><code>${s.ip_address || '—'}</code></td>
+          <td style="font-size:0.78rem;">${s.created_at || ''}</td>
+          <td>${Number(s.revoked) ? '<span class="bo-split-pill">Revoked</span>' : '<span class="stock-ok-pill">Active</span>'}</td>
+          <td>${Number(s.revoked) ? '—' : `<button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px;font-size:0.74rem;color:var(--crimson);" onclick="revokeSession('${s.session_id}')">Revoke</button>`}</td>
+        </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:16px;">No active sessions recorded yet.</td></tr>';
+
+        document.getElementById('activityTableBody').innerHTML = (actRes.logs || []).map((l) => `<tr>
+          <td style="font-size:0.76rem;white-space:nowrap;">${l.created_at || ''}</td>
+          <td><strong>${l.actor_email}</strong><div style="font-size:0.72rem;color:var(--muted);">${(l.actor_role || '').toUpperCase()}</div></td>
+          <td><span class="bento-pill">${(l.category || 'general').toUpperCase()}</span></td>
+          <td style="font-size:0.82rem;">${l.action_text}</td>
+          <td><code style="font-size:0.76rem;">${l.ip_address || '—'}</code></td>
+        </tr>`).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:16px;">No activity logs matching filter.</td></tr>';
+      } catch (err) { flashMsg(err.message, true); }
+    }
+
+    async function runAiExecutiveBrief(targetBoxId, btnEl) {
+      const box = document.getElementById(targetBoxId);
+      if (!box) return;
+      box.style.display = 'block';
+      box.textContent = '🧠 Workers AI (Llama 3.1 8B) is analyzing live D1 stock, backorders, orders & security telemetry…';
+      if (btnEl) btnEl.disabled = true;
+      try {
+        const res = await UEC.api('ai/assist', { method: 'POST', body: { mode: 'executive_brief' } });
+        box.textContent = '🧠 LIVE AI EXECUTIVE INTELLIGENCE BRIEFING:\n\n' + (res.answer || 'No briefing available.');
+      } catch (err) {
+        box.textContent = 'AI briefing error: ' + err.message;
+      } finally {
+        if (btnEl) btnEl.disabled = false;
+      }
+    }
 
     window.editMdUnit = function (id) {
       const u = currentMdUnits.find((x) => Number(x.id) === Number(id));
@@ -664,24 +976,44 @@
       const u = UEC.getUser();
       if (!u || !ALLOWED_OPS_ROLES.includes(u.role)) {
         document.getElementById('opsLoginGate').style.display = 'flex';
+        document.getElementById('mandatorySecurityGate').style.display = 'none';
         document.getElementById('opsWorkspace').style.display = 'none';
         return;
       }
 
+      if (u.must_complete_security) {
+        document.getElementById('opsLoginGate').style.display = 'none';
+        document.getElementById('opsWorkspace').style.display = 'none';
+        document.getElementById('mandatorySecurityGate').style.display = 'flex';
+        document.getElementById('secCurEmail').value = u.email || '';
+        document.getElementById('secRecPhone').value = u.phone || '';
+        document.getElementById('secWizardHeading').textContent = `${u.full_name} — Complete First-Login Security Hardening`;
+        return;
+      }
+
       document.getElementById('opsLoginGate').style.display = 'none';
+      document.getElementById('mandatorySecurityGate').style.display = 'none';
       document.getElementById('opsWorkspace').style.display = 'block';
-      document.getElementById('opsWelcomeTitle').textContent = u.role === 'md_owner'
-        ? `👑 MD Owner Command — ${u.full_name}`
-        : `Operations Portal — ${u.full_name}`;
-      document.getElementById('opsUserMeta').textContent = `${u.email} · Role: ${u.role.replace('_', ' ').toUpperCase()} · Verified Session`;
+
+      const isWebmaster = u.role === 'webmaster' || u.is_webmaster || u.hidden_root;
+      const isMd = u.role === 'md_owner' || isWebmaster;
+      const isAdmin = isMd || u.role === 'admin' || (u.permissions && u.permissions.staff_manage);
+      const canMutateInv = isAdmin || u.role === 'sub_admin' || (u.permissions && u.permissions.inventory);
+
+      document.getElementById('opsWelcomeTitle').textContent = isWebmaster
+        ? `🛠️ Sir A — Personal Developer & Platform Root Command`
+        : (u.role === 'md_owner' ? `👑 MD Owner Command — ${u.full_name}` : `Operations Portal — ${u.full_name}`);
+      document.getElementById('opsUserMeta').textContent = isWebmaster
+        ? `${u.email} · Sir A Studios Platform Architect · Unrestricted Root Session`
+        : `${u.email} · ${u.department || 'Operations'} · Role: ${u.role.replace('_', ' ').toUpperCase()} · Verified Session`;
+
       if (document.getElementById('myFullName')) document.getElementById('myFullName').value = u.full_name || '';
       if (document.getElementById('myPhone')) document.getElementById('myPhone').value = u.phone || '';
       if (document.getElementById('myNewEmail')) document.getElementById('myNewEmail').value = u.email || '';
+      if (document.getElementById('mySecQ')) document.getElementById('mySecQ').value = u.security_question || '';
+      if (document.getElementById('myTwofa')) document.getElementById('myTwofa').checked = Boolean(u.twofa_enabled);
 
-      const isMd = u.role === 'md_owner';
-      const isAdmin = isMd || u.role === 'admin';
-      const canMutateInv = isAdmin || u.role === 'sub_admin';
-
+      document.getElementById('tabBtnDev').style.display = isWebmaster ? 'inline-flex' : 'none';
       document.getElementById('tabBtnOwner').style.display = isMd ? 'inline-flex' : 'none';
       document.getElementById('tabBtnStaff').style.display = isAdmin ? 'inline-flex' : 'none';
       document.getElementById('optRoleAdmin').style.display = isMd ? '' : 'none';
@@ -689,19 +1021,42 @@
       document.getElementById('btnExportCsv').href = `${UEC.API_BASE}?route=inventory/export-csv`;
 
       const params = new URLSearchParams(window.location.search);
-      if (isMd && params.get('view') === 'owner') {
+      if (isWebmaster && (params.get('view') === 'dev' || activeTab === 'inventory')) {
+        switchTab('dev');
+      } else if (isMd && !isWebmaster && params.get('view') === 'owner') {
         switchTab('owner');
+      } else if (!isWebmaster && activeTab === 'dev') {
+        switchTab(isMd ? 'owner' : 'inventory');
       } else if (!isMd && activeTab === 'owner') {
         switchTab('inventory');
       }
 
       try {
-        const [invRes, ordRes, aptRes, dirRes] = await Promise.all([
+        const [invRes, ordRes, aptRes, dirRes, deptRes] = await Promise.all([
           UEC.api('inventory'),
           UEC.api('orders'),
           UEC.api('appointments'),
-          UEC.api('directory')
+          UEC.api('directory'),
+          UEC.api('departments')
         ]);
+
+        currentDepartments = deptRes.departments || [];
+        document.getElementById('deptCountBadge').textContent = String(currentDepartments.length);
+        const deptOpts = currentDepartments.map((d) => `<option value="${d.name}">${d.name}</option>`).join('');
+        const stDeptEl = document.getElementById('stDept');
+        const edDeptEl = document.getElementById('edUserDept');
+        if (stDeptEl && !stDeptEl.options.length) {
+          stDeptEl.innerHTML = deptOpts;
+          const first = currentDepartments[0];
+          renderPermCheckboxes('stPermGrid', first ? first.default_perms : {}, 'stp_');
+        }
+        if (edDeptEl) edDeptEl.innerHTML = deptOpts;
+        document.getElementById('deptCardsGrid').innerHTML = currentDepartments.map((d) => `
+          <div style="padding:12px 14px; border-radius:14px; background:#f8fafd; border:1px solid var(--line);">
+            <strong style="display:block; font-size:0.86rem; color:#040d24;">🏢 ${d.name}</strong>
+            <div style="font-size:0.75rem; color:var(--muted); margin:4px 0 6px;">${d.description || ''}</div>
+            <span class="bento-pill">Default: ${(d.default_role || 'staff').toUpperCase()}</span>
+          </div>`).join('');
 
         currentInventory = (invRes.items || []).map((r) => ({
           ...r,
@@ -750,16 +1105,44 @@
         if (isAdmin) {
           const stRes = await UEC.api('staff');
           currentStaffUsers = stRes.users || [];
-          document.getElementById('staffTableBody').innerHTML = currentStaffUsers.map((usr) => `<tr>
-            <td><strong>${usr.full_name}</strong></td>
-            <td><code>${usr.email}</code></td>
-            <td><span class="bento-pill">${usr.role}</span></td>
-            <td>${usr.branch_id || usr.organization || '—'}</td>
-            <td>${usr.status === 'suspended' ? '<span class="bo-split-pill" style="background:#fee2e2;color:#991b1b;">Suspended</span>' : (Number(usr.email_verified) ? '<span class="stock-ok-pill">✓ Active</span>' : '<span class="bo-split-pill">Pending OTP</span>')}</td>
-            <td style="font-size:0.78rem; color:var(--muted);">${usr.last_login_at || 'Never'}</td>
-            <td><button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.74rem;" onclick="editAccount(${usr.id})">⚙ Edit / Reset</button></td>
+          document.getElementById('staffTableBody').innerHTML = currentStaffUsers.map((usr) => {
+            const pKeys = Object.keys(usr.permissions || {}).filter((k) => usr.permissions[k]);
+            return `<tr>
+              <td><strong>${usr.full_name}</strong><div style="font-size:0.74rem;color:var(--muted);">${usr.phone || ''}</div></td>
+              <td><code>${usr.email}</code></td>
+              <td><strong>${usr.department || 'General'}</strong><div><span class="bento-pill" style="margin-top:3px;">${usr.role.replace('_', ' ')}</span></div></td>
+              <td style="font-size:0.74rem;max-width:210px;">${pKeys.length ? pKeys.slice(0, 5).join(', ') + (pKeys.length > 5 ? ` +${pKeys.length - 5} more` : '') : 'Standard'}</td>
+              <td>
+                ${usr.status === 'suspended' ? '<span class="bo-split-pill" style="background:#fee2e2;color:#991b1b;">Suspended</span>' : '<span class="stock-ok-pill">✓ Active</span>'}
+                ${usr.must_complete_security ? '<div class="bo-split-pill" style="margin-top:4px;">🔐 Pending 1st-Login Setup</div>' : ''}
+              </td>
+              <td style="font-size:0.76rem; color:var(--muted);">${usr.last_login_at || 'Never'}${usr.last_ip ? `<div>${usr.last_ip}</div>` : ''}</td>
+              <td><button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.74rem;" onclick="editAccount(${usr.id})">⚙ Edit Rights</button></td>
+            </tr>`;
+          }).join('');
+        }
+
+        if (isWebmaster) {
+          const devRes = await UEC.api('dev/system');
+          const tc = devRes.table_counts || {};
+          document.getElementById('devKpiStrip').innerHTML = `
+            <div class="kpi-card gold"><span>Cloudflare D1 Users</span><strong>${tc.uec_users || 0}</strong></div>
+            <div class="kpi-card"><span>Departments</span><strong>${tc.uec_departments || 0}</strong></div>
+            <div class="kpi-card"><span>AI Studio Photos Cached</span><strong>${tc.uec_product_images || 0}</strong></div>
+            <div class="kpi-card"><span>Active Login Sessions</span><strong>${(devRes.active_sessions || []).length}</strong></div>
+            <div class="kpi-card"><span>Total Audit Events</span><strong>${tc.uec_audit_logs || 0}</strong></div>`;
+          document.getElementById('devUsersBody').innerHTML = (devRes.all_users || []).map((u2) => `<tr>
+            <td><strong>${u2.full_name}</strong>${Number(u2.hidden_root) ? ' <span class="bento-pill" style="background:#e0f2fe;color:#0369a1;">SIR A ROOT</span>' : ''}</td>
+            <td><code>${u2.email}</code></td>
+            <td>${u2.role} · <small>${u2.department || ''}</small></td>
+            <td>${Number(u2.must_complete_security) ? '<span class="bo-split-pill">Pending Hardening</span>' : '<span class="stock-ok-pill">Secured</span>'}</td>
+            <td>${u2.locked_until ? `<span class="bo-split-pill">Locked (${u2.failed_login_count})</span>` : `${u2.failed_login_count || 0} fails`}</td>
+            <td style="font-size:0.76rem;">${u2.last_login_at || 'Never'}<br><small>${u2.last_ip || ''}</small></td>
+            <td>${Number(u2.hidden_root) ? '—' : `<button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px;font-size:0.74rem;" onclick="unlockUser(${u2.id}, '${u2.email}')">Unlock / Activate</button>`}</td>
           </tr>`).join('');
         }
+
+        if (activeTab === 'activity') await loadActivityAndSessions();
 
         if (isMd) {
           const mdRes = await UEC.api('md/overview');
@@ -826,11 +1209,16 @@
           });
           if (res.token) UEC.setToken(res.token);
           await UEC.refreshBootstrap();
+          if (res.requires_security_setup) {
+            await loadAllOpsData();
+            return;
+          }
           if (!ALLOWED_OPS_ROLES.includes(res.user.role)) {
             window.location.href = res.redirect || 'orders.html';
             return;
           }
-          if (res.user.role === 'md_owner') switchTab('owner');
+          if (res.user.role === 'webmaster') switchTab('dev');
+          else if (res.user.role === 'md_owner') switchTab('owner');
           await loadAllOpsData();
         } catch (err) {
           msg.className = 'ops-msg err';
@@ -941,13 +1329,101 @@
         }
       });
 
+      // Mandatory First-Login Security Hardening Form (Dr. Joe & New Staff)
+      document.getElementById('secNewPass')?.addEventListener('input', (e) => {
+        const v = e.target.value || '';
+        document.getElementById('prLen').classList.toggle('pass', v.length >= 10);
+        document.getElementById('prUp').classList.toggle('pass', /[A-Z]/.test(v));
+        document.getElementById('prLo').classList.toggle('pass', /[a-z]/.test(v));
+        document.getElementById('prNum').classList.toggle('pass', /[0-9]/.test(v));
+        document.getElementById('prSym').classList.toggle('pass', /[^A-Za-z0-9]/.test(v));
+      });
+      document.getElementById('secWizardLogout')?.addEventListener('click', async () => {
+        try { await UEC.api('auth/logout', { method: 'POST' }); } catch {}
+        UEC.setToken('');
+        await UEC.refreshBootstrap();
+        loadAllOpsData();
+      });
+      document.getElementById('mandatorySecForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('secWizardMsg');
+        msg.className = 'ops-msg';
+        const np = document.getElementById('secNewPass').value;
+        const cp = document.getElementById('secConfirmPass').value;
+        if (np !== cp) { msg.className = 'ops-msg err'; msg.textContent = 'New password and confirmation do not match.'; return; }
+        const btn = document.getElementById('secWizardSubmit');
+        btn.disabled = true; btn.textContent = '🔐 Securing Executive Account…';
+        try {
+          const res = await UEC.api('auth/complete-security-setup', {
+            method: 'POST',
+            body: {
+              current_password: document.getElementById('secCurPass').value,
+              new_email: document.getElementById('secNewEmail').value.trim().toLowerCase(),
+              new_password: np,
+              security_question: document.getElementById('secQuestion').value,
+              security_answer: document.getElementById('secAnswer').value.trim(),
+              recovery_pin: document.getElementById('secRecPin').value.trim(),
+              recovery_phone: document.getElementById('secRecPhone').value.trim(),
+              twofa_enabled: document.getElementById('secTwofa').checked
+            }
+          });
+          if (res.token) UEC.setToken(res.token);
+          await UEC.refreshBootstrap();
+          switchTab('owner');
+          await loadAllOpsData();
+          flashMsg(res.message || 'Executive security hardening completed! Full MD Root Portal unlocked.');
+        } catch (err) {
+          msg.className = 'ops-msg err';
+          msg.textContent = err.message || 'Security setup failed.';
+        } finally {
+          btn.disabled = false; btn.textContent = '🔐 Complete Security Hardening & Unlock Portal →';
+        }
+      });
+
+      document.getElementById('stDept')?.addEventListener('change', (e) => {
+        const d = currentDepartments.find((x) => x.name === e.target.value);
+        if (d) {
+          if (d.default_role && [...document.getElementById('stRole').options].some((o) => o.value === d.default_role)) {
+            document.getElementById('stRole').value = d.default_role;
+          }
+          renderPermCheckboxes('stPermGrid', d.default_perms || {}, 'stp_');
+        }
+      });
+
+      document.getElementById('deptAddForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const res = await UEC.api('departments', {
+            method: 'POST',
+            body: {
+              name: document.getElementById('dpName').value.trim(),
+              default_role: document.getElementById('dpDefRole').value,
+              description: document.getElementById('dpDesc').value.trim(),
+              default_perms: { appointments: true, orders: true, directory: true }
+            }
+          });
+          document.getElementById('deptAddForm').reset();
+          document.getElementById('deptAddForm').style.display = 'none';
+          flashMsg(res.message || 'Department created!');
+          await loadAllOpsData();
+        } catch (err) { flashMsg(err.message, true); }
+      });
+
+      document.getElementById('btnRunMdAiBrief')?.addEventListener('click', (e) => runAiExecutiveBrief('mdAiBriefBox', e.currentTarget));
+      document.getElementById('btnRunDevBrief')?.addEventListener('click', (e) => runAiExecutiveBrief('devAiBox', e.currentTarget));
+      document.getElementById('actCatFilter')?.addEventListener('change', loadActivityAndSessions);
+      document.getElementById('btnRevokeOtherSessions')?.addEventListener('click', async () => {
+        if (!confirm('Sign out all other active devices on your account?')) return;
+        try {
+          const r = await UEC.api('auth/sessions/revoke', { method: 'POST', body: { all_others: true } });
+          flashMsg(r.message || 'All other devices signed out.');
+          await loadActivityAndSessions();
+        } catch (err) { flashMsg(err.message, true); }
+      });
+
       document.getElementById('staffCreateForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const email = document.getElementById('stEmail').value.trim().toLowerCase();
-        if (!email.endsWith('@uniqueeyecentreltd.com')) {
-          flashMsg('All staff accounts MUST use an @uniqueeyecentreltd.com email address.', true);
-          return;
-        }
         try {
           const res = await UEC.api('staff', {
             method: 'POST',
@@ -955,13 +1431,17 @@
               full_name: document.getElementById('stName').value.trim(),
               email,
               phone: document.getElementById('stPhone').value.trim(),
+              department: document.getElementById('stDept').value,
               role: document.getElementById('stRole').value,
               branch_id: document.getElementById('stBranch').value,
-              password: document.getElementById('stPass').value
+              password: document.getElementById('stPass').value,
+              must_complete_security: document.getElementById('stForceSec').checked,
+              allow_external_domain: document.getElementById('stAllowExt').checked,
+              permissions: readPermCheckboxes('stPermGrid')
             }
           });
           document.getElementById('staffCreateForm').reset();
-          flashMsg(res.message || 'Staff account provisioned!');
+          flashMsg(res.message || 'Department staff account created!');
           await loadAllOpsData();
         } catch (err) { flashMsg(err.message, true); }
       });
@@ -976,14 +1456,18 @@
               full_name: document.getElementById('edUserName').value.trim(),
               email: document.getElementById('edUserEmail').value.trim().toLowerCase(),
               phone: document.getElementById('edUserPhone').value.trim(),
+              department: document.getElementById('edUserDept').value,
               role: document.getElementById('edUserRole').value,
               branch_id: document.getElementById('edUserBranch').value,
               status: document.getElementById('edUserStatus').value,
-              new_password: document.getElementById('edUserPass').value
+              new_password: document.getElementById('edUserPass').value,
+              must_complete_security: document.getElementById('edForceSec').checked,
+              unlock_account: document.getElementById('edUnlock').checked,
+              permissions: readPermCheckboxes('edPermGrid')
             }
           });
           document.getElementById('staffEditCard').style.display = 'none';
-          flashMsg(res.message || 'Account updated securely!');
+          flashMsg(res.message || 'Account & permissions updated securely!');
           await loadAllOpsData();
         } catch (err) { flashMsg(err.message, true); }
       });
@@ -1000,19 +1484,25 @@
               phone: document.getElementById('myPhone').value.trim(),
               new_email: document.getElementById('myNewEmail').value.trim().toLowerCase(),
               current_password: document.getElementById('myCurPass').value,
-              new_password: document.getElementById('myNewPass').value
+              new_password: document.getElementById('myNewPass').value,
+              security_question: document.getElementById('mySecQ').value.trim(),
+              security_answer: document.getElementById('mySecA').value.trim(),
+              recovery_pin: document.getElementById('myRecPin').value.trim(),
+              twofa_enabled: document.getElementById('myTwofa').checked
             }
           });
           if (res.token) UEC.setToken(res.token);
           document.getElementById('myCurPass').value = '';
           document.getElementById('myNewPass').value = '';
+          document.getElementById('mySecA').value = '';
+          document.getElementById('myRecPin').value = '';
           await UEC.refreshBootstrap();
-          flashMsg(res.message || 'Your login credentials have been updated!');
+          flashMsg(res.message || 'Your security & login credentials have been updated!');
           await loadAllOpsData();
         } catch (err) {
           flashMsg(err.message, true);
         } finally {
-          btn.disabled = false; btn.textContent = '🔐 Save Updated Login Credentials →';
+          btn.disabled = false; btn.textContent = '🔐 Save Updated Security & Credentials →';
         }
       });
 

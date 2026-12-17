@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5.2">
+  <link rel="stylesheet" href="styles.css?v=6.0">
 </head>
 <body class="co-page-bg">
   <div id="uecHeaderHost"></div>
@@ -17,8 +17,8 @@
   <main>
     <section class="page-hero" style="padding:112px 0 54px;">
       <div class="wrap">
-        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="shop.html">Shop</a> <span>/</span> <span>Executive Checkout</span></div>
-        <div class="eyebrow"><i class="live-pulse-dot"></i><span>MySQL Live Stock &amp; Backorder Fulfillment · Paystack · Flutterwave · OPay · PayPal · Stripe · LPO</span></div>
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="shop.html">Shop</a> <span>/</span> <a href="cart.html">Cart Preview</a> <span>/</span> <span>Executive Checkout</span></div>
+        <div class="eyebrow"><i class="live-pulse-dot"></i><span>Cloudflare Edge D1 Live Stock &amp; Backorder Fulfillment · Smart Geo Auto-Fill · Paystack · Flutterwave · OPay · PayPal · Stripe · LPO</span></div>
         <h1>Executive <span class="hl-emerald">Checkout</span> &amp; Payment Suite.</h1>
         <p>Order available warehouse stock and guaranteed backorders in one unified transaction — engineered for Nigerian eye hospitals, optometrists, diaspora sponsors, and individual patients.</p>
       </div>
@@ -27,9 +27,9 @@
     <section class="sec" style="padding:46px 0 76px;">
       <div class="wrap">
         <div class="checkout-steps" id="coStepsBar">
-          <span class="co-step-pill done" id="st1">✓ 1. Order &amp; Backorder Bag</span>
-          <span class="co-step-pill active" id="st2">2. Delivery &amp; Billing</span>
-          <span class="co-step-pill active" id="st3">3. Payment Rail</span>
+          <a href="shop.html" class="co-step-pill done" id="st1" style="text-decoration:none;">✓ 1. Product Details</a>
+          <a href="cart.html" class="co-step-pill done" id="st2" style="text-decoration:none;">✓ 2. Cart Preview &amp; AI Check</a>
+          <span class="co-step-pill active" id="st3">3. Delivery &amp; Payment</span>
           <span class="co-step-pill" id="st4">4. Official Receipt / Invoice</span>
         </div>
 
@@ -59,7 +59,7 @@
               <div class="co-section-card">
                 <div class="co-section-head">
                   <h2 class="co-section-title"><span class="co-section-num">1</span>Buyer &amp; Nationwide Delivery</h2>
-                  <span class="bento-pill">4 LAGOS HUBS · 36 STATES</span>
+                  <span class="bento-pill" id="coGeoBadge">📍 AUTO-DETECTING LOCATION…</span>
                 </div>
 
                 <div class="form-grid">
@@ -118,7 +118,7 @@
               <div class="co-section-card">
                 <div class="co-section-head">
                   <h2 class="co-section-title"><span class="co-section-num">2</span>Select Payment Gateway</h2>
-                  <span style="font-size:0.78rem; color:var(--emerald); font-weight:800;">🔒 Direct MySQL Order Logging</span>
+                  <span style="font-size:0.78rem; color:var(--emerald); font-weight:800;">🔒 Direct Cloudflare Edge D1 Order Logging</span>
                 </div>
 
                 <div class="gw-accordion" id="gatewayAccordion"></div>
@@ -146,7 +146,7 @@
           <aside class="co-summary-card">
             <div class="co-summary-top">
               <h2>Order Summary (<span id="coItemCount">0</span>)</h2>
-              <a href="shop.html">+ Add More</a>
+              <a href="cart.html">← Edit / Preview Cart</a>
             </div>
             <div class="free-ship-wrap" id="coFreeShipBar"></div>
             <div id="coBackorderSummaryBanner" style="display:none; padding:11px 16px; background:#fffbeb; border-bottom:1px solid #fde68a; color:#92400e; font-size:0.78rem; font-weight:800; line-height:1.45;">
@@ -229,7 +229,7 @@
             </div>
 
             <div style="padding:14px 16px; border-radius:14px; background:#eff6ff; border:1px solid #cce0ff; font-size:0.8rem; color:var(--navy); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-              <span>✓ Logged directly in Unique Eye Centre MySQL ERP · Front Desk: <strong>0805 619 9083</strong> · MD: <strong>0803 346 6876</strong></span>
+              <span>✓ Logged directly in Unique Eye Centre Cloudflare Edge D1 ERP · Front Desk: <strong>0805 619 9083</strong> · MD: <strong>0803 346 6876</strong></span>
               <strong style="color:var(--emerald);">Authentic OEM Warranty Guaranteed</strong>
             </div>
           </div>
@@ -247,7 +247,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=5.2"></script>
+  <script src="core.js?v=6.0"></script>
   <script>
     const GATEWAYS = [
       { id: 'Paystack Nigeria (Cards · Bank Transfer · USSD)', title: 'Paystack Nigeria', badge: 'NGN · Instant', badgeClass: 'ng', desc: 'Pay instantly with Nigerian Verve, Visa, Mastercard, GTBank/Zenith/Access Instant Transfer, or USSD.' },
@@ -293,6 +293,11 @@
         if (!document.getElementById('coEmail').value) document.getElementById('coEmail').value = u.email || '';
         if (!document.getElementById('coPhone').value) document.getElementById('coPhone').value = u.phone || '';
         if (!document.getElementById('coOrg').value) document.getElementById('coOrg').value = u.organization || '';
+        if (!document.getElementById('coAddress').value && u.saved_address) document.getElementById('coAddress').value = u.saved_address;
+        if (u.saved_state) {
+          const stSel = document.getElementById('coState');
+          if ([...stSel.options].some((o) => o.value === u.saved_state)) stSel.value = u.saved_state;
+        }
       } else {
         info.innerHTML = '👤 Checking out as Guest — sign in to link orders, backorder schedules &amp; invoices to your verified account.';
         btn.style.display = '';
@@ -436,6 +441,29 @@
       UEC.ready.then(() => {
         syncUserPrefill();
         renderCheckoutSummary();
+        // Auto-detect visitor location via Cloudflare Edge Geo
+        UEC.api('geo').then((g) => {
+          const badge = document.getElementById('coGeoBadge');
+          const locTxt = [g.city, g.region, g.country].filter(Boolean).join(', ');
+          if (badge) badge.textContent = locTxt ? `📍 Auto-Detected: ${locTxt}` : '4 LAGOS HUBS · 36 STATES';
+          const u = UEC.getUser();
+          if ((!u || !u.saved_state) && g.suggested_shipping) {
+            const stSel = document.getElementById('coState');
+            if ([...stSel.options].some((o) => o.value === g.suggested_shipping)) {
+              stSel.value = g.suggested_shipping;
+              renderCheckoutSummary();
+            }
+          }
+          if (g.country && g.country !== 'NG' && g.suggested_currency && ['USD', 'GBP', 'EUR'].includes(g.suggested_currency)) {
+            if (!sessionStorage.getItem('uec_geo_curr_applied')) {
+              sessionStorage.setItem('uec_geo_curr_applied', '1');
+              UEC.setCurrency(g.suggested_currency);
+            }
+          }
+        }).catch(() => {
+          const badge = document.getElementById('coGeoBadge');
+          if (badge) badge.textContent = '4 LAGOS HUBS · 36 STATES';
+        });
       });
       UEC.onChange(() => { syncUserPrefill(); renderCheckoutSummary(); });
       window.addEventListener('uec:cart-change', renderCheckoutSummary);
@@ -457,7 +485,7 @@
 
         const btn = document.getElementById('placeOrderBtn');
         btn.disabled = true;
-        btn.textContent = '⏳ Logging Order & Reserving Stock in MySQL...';
+        btn.textContent = '⏳ Logging Order & Reserving Stock in Cloudflare Edge D1...';
 
         const payload = {
           customer: document.getElementById('coName').value.trim(),

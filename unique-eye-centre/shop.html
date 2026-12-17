@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5.1">
+  <link rel="stylesheet" href="styles.css?v=6.0">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -18,12 +18,12 @@
     <section class="page-hero">
       <div class="wrap">
         <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Online Shop &amp; Live Stock</span></div>
-        <div class="eyebrow"><i class="live-pulse-dot"></i><span>Live MySQL Stock Inventory · Backorder Ordering Enabled · Auto-Generated Studio Previews</span></div>
+        <div class="eyebrow"><i class="live-pulse-dot"></i><span>Cloudflare Edge D1 Live Inventory · Dedicated Product Pages · AI Cart Preview &amp; Backorder Engine</span></div>
         <h1>Online <span class="hl-crimson">Ophthalmic Equipment,</span> Frames &amp; Clinical Store.</h1>
         <p>Browse our complete 74-item official Stock Inventory Report plus our Luxury Optical Frames Rack. Need an out-of-stock unit or quantities greater than current warehouse stock? Order directly online on <strong>Guaranteed Backorder</strong> with clear delivery lead times.</p>
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a href="checkout.html" class="btn btn-white-glow btn-flash btn-lg">Go to Checkout →</a>
-          <a href="orders.html" class="btn btn-primary btn-lg">📦 Track Orders &amp; Backorders</a>
+          <a href="cart.html" class="btn btn-white-glow btn-flash btn-lg">🛒 Preview Cart &amp; AI Bundle Check →</a>
+          <a href="orders.html" class="btn btn-primary btn-lg">👤 My Dashboard &amp; Orders</a>
           <a href="checkout.html?mode=proforma" class="btn btn-glass-light btn-lg">📄 Hospital Pro-Forma / LPO</a>
         </div>
       </div>
@@ -86,7 +86,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=5.2"></script>
+  <script src="core.js?v=6.0"></script>
   <script>
     const shopState = { cat: 'ALL', brand: 'ALL', avail: 'ALL', search: '', sort: 'sn-asc' };
 
@@ -132,28 +132,30 @@
         const isFrame = p.category === 'optical_frames';
         const stCls = isBo ? 'backorder' : (p.quantity <= 2 ? 'low' : '');
         const stTxt = isBo ? `⏳ Backorder · ${p.backorder_lead_time}` : `In Stock: ${p.quantity}`;
+        const prodHref = `product.html?id=${p.id}&sku=${encodeURIComponent(p.sku)}`;
         return `
           <article class="product-card ${isFrame ? 'frame-card' : ''}" data-specular>
-            <div class="prod-img-wrap">
+            <a href="${prodHref}" class="prod-img-wrap" style="display:block; text-decoration:none;">
               <img src="${p.image_url}" alt="${p.description}" loading="lazy" onerror="this.src=UEC.generateProductImageDataUri('${p.description.replace(/'/g, '')}','${p.brand.replace(/'/g, '')}','${p.category}','${p.sku}')">
               <span class="prod-badge">${p.brand}</span>
               <span class="prod-brand-pill">${isFrame ? p.sku : 'S/N #' + p.sn}</span>
-            </div>
+            </a>
             <div class="prod-body">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
                 <span class="prod-cat" style="margin:0;">${p.catLabel}</span>
                 <span class="stock-pill ${stCls}">${stTxt}</span>
               </div>
-              <h3 class="prod-title">${p.description}</h3>
+              <h3 class="prod-title"><a href="${prodHref}" style="color:inherit;text-decoration:none;">${p.description}</a></h3>
               <p class="prod-desc">${p.short_desc}</p>
               <div class="prod-price-row">
                 <span class="prod-price">${p.unit_price > 0 ? UEC.formatMoney(p.unit_price) : 'Quote / Call'}</span>
                 <span class="prod-unit">${isFrame ? `<a href="book.html?type=optical&frame=${encodeURIComponent(p.sku)}" style="color:#fde68a;font-weight:800;text-decoration:underline;">👓 Free Clinic Fitting</a>` : `Backorder Est: <strong>${p.backorder_lead_time}</strong>`}</span>
               </div>
               <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
-                <input type="number" min="1" max="500" value="1" id="qty-${p.id}" aria-label="Order quantity for ${p.description}" style="width:68px;padding:8px 8px;border-radius:10px;border:1.5px solid var(--line);font-weight:800;text-align:center;color:#040d24;background:#fff;">
+                <a href="${prodHref}" class="btn btn-outline btn-sm" style="white-space:nowrap;">View Details</a>
+                <input type="number" min="1" max="500" value="1" id="qty-${p.id}" aria-label="Order quantity for ${p.description}" style="width:58px;padding:8px 6px;border-radius:10px;border:1.5px solid var(--line);font-weight:800;text-align:center;color:#040d24;background:#fff;">
                 <button type="button" class="btn ${isBo ? 'btn-navy' : 'btn-primary'} btn-sm" style="flex:1;" onclick="UEC.addToCart(${p.id}, Number(document.getElementById('qty-${p.id}').value || 1))">
-                  ${isBo ? '⏳ Order on Backorder' : '+ Add to Cart'}
+                  ${isBo ? '⏳ Backorder' : '+ Add to Cart'}
                 </button>
               </div>
             </div>

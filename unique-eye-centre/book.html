@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5.1">
+  <link rel="stylesheet" href="styles.css?v=6.0">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -18,7 +18,7 @@
     <section class="page-hero">
       <div class="wrap">
         <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Book Visit &amp; Calendar Scheduling</span></div>
-        <div class="eyebrow"><i class="live-pulse-dot"></i><span>4 Official Lagos Hubs · Live MySQL Calendar Sync · Google, Apple &amp; Outlook .ICS</span></div>
+        <div class="eyebrow"><i class="live-pulse-dot"></i><span>4 Official Lagos Hubs · Live AI Clinical Triage · Cloudflare Edge D1 Calendar Sync · .ICS</span></div>
         <h1>Schedule Your <span class="hl-crimson">Eye Checkup</span>, Demo or Consultation.</h1>
         <p>Reserve a clinical eye examination, glaucoma IOP screening, bespoke frame fitting, Keeler equipment showroom demo, or biomedical repair across Victoria Island HQ, Fola Agoro, Shomolu, and Ajah.</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -51,6 +51,22 @@
               <div id="selectedFramesText" style="font-size:0.86rem; font-weight:700;"></div>
               <a href="#bookingForm" class="btn btn-white-glow btn-sm">Confirm Fitting Slot Below ↓</a>
             </div>
+          </div>
+
+          <!-- AI SYMPTOM & CLINIC TRIAGE AUTO-FILL BAR -->
+          <div class="co-section-card" style="margin-bottom:24px; background:linear-gradient(135deg,#071330 0%,#122b64 100%); color:#fff; border:1px solid rgba(125,211,252,0.3);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
+              <div>
+                <div style="font-size:0.7rem; font-weight:900; letter-spacing:0.08em; text-transform:uppercase; color:#7dd3fc;">🧠 AI CLINICAL &amp; EQUIPMENT TRIAGE AUTO-FILL</div>
+                <h2 style="color:#fff; font-size:1.22rem; margin:4px 0 0;">Describe your symptoms, eyewear needs, or equipment demo — AI auto-selects your service &amp; nearest branch.</h2>
+              </div>
+              <span class="bento-pill" style="background:rgba(56,189,248,0.2);color:#bae6fd;">LIVE AI TRIAGE</span>
+            </div>
+            <div style="display:flex; gap:9px; flex-wrap:wrap;">
+              <input id="aiTriageInput" type="text" placeholder="e.g. Blurry vision and eye pressure check near Lekki / Ajah — or Keeler slit lamp demo for our hospital..." style="flex:1 1 280px; padding:12px 16px; border-radius:14px; border:1px solid rgba(255,255,255,0.24); background:rgba(255,255,255,0.1); color:#fff; font-weight:600;">
+              <button type="button" id="runAiTriageBtn" class="btn btn-primary btn-flash">✨ AI Auto-Select Slot →</button>
+            </div>
+            <div id="aiTriageResult" style="display:none; margin-top:12px; padding:13px 16px; border-radius:14px; background:rgba(255,255,255,0.09); border:1px solid rgba(125,211,252,0.26); font-size:0.86rem; line-height:1.55;"></div>
           </div>
 
           <div class="apt-layout">
@@ -111,7 +127,7 @@
               <div id="aptFormView">
                 <span class="bento-pill">STEP 3 · PATIENT OR INSTITUTION DETAILS</span>
                 <h2 style="font-size:1.45rem; margin:8px 0 6px;">Confirm Your Reservation</h2>
-                <p style="font-size:0.86rem; color:var(--muted); margin:0 0 16px;">Your appointment saves directly to Unique Eye Centre’s live MySQL clinic queue with instant Google, Apple, and Outlook calendar invites.</p>
+                <p style="font-size:0.86rem; color:var(--muted); margin:0 0 16px;">Your appointment saves directly to Unique Eye Centre’s live Cloudflare Edge D1 clinic queue with instant Google, Apple, and Outlook calendar invites.</p>
 
                 <div class="receipt-box" style="margin:0 0 18px; background:#f2f6ff; border-color:#d4e2f9;">
                   <div style="font-size:0.72rem; font-weight:900; color:var(--crimson); text-transform:uppercase; letter-spacing:0.06em;">Selected Reservation</div>
@@ -163,7 +179,7 @@
               <div id="aptSuccessView" style="display:none;">
                 <div class="order-success-box">
                   <div class="success-check">✓</div>
-                  <span class="invoice-stamp">SLOT RESERVED IN MYSQL</span>
+                  <span class="invoice-stamp">SLOT RESERVED IN CLOUDFLARE D1</span>
                   <h2 style="font-size:1.55rem; margin:12px 0 6px;">Appointment Confirmed!</h2>
                   <p style="font-size:0.88rem; color:var(--muted); margin:0 0 14px;">Reference: <strong id="confRef" style="color:#000; font-family:var(--mono);"></strong></p>
 
@@ -212,7 +228,7 @@
         <!-- LOOKUP EXISTING APPOINTMENT TAB -->
         <div id="bookingLookupWorkspace" style="display:none;">
           <div class="apt-panel" style="max-width:780px; margin:0 auto;">
-            <span class="bento-pill">LIVE MYSQL APPOINTMENT LOOKUP</span>
+            <span class="bento-pill">LIVE CLOUDFLARE D1 APPOINTMENT LOOKUP</span>
             <h2 style="font-size:1.55rem; margin:10px 0 8px;">Lookup &amp; Export Your Calendar Invite</h2>
             <p style="font-size:0.9rem; color:var(--muted); margin:0 0 18px;">Enter your exact Booking Reference (e.g. <code>UEC-APT-54821</code>) to retrieve your reservation directly from our live clinic database.</p>
             <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
@@ -229,7 +245,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=5.2"></script>
+  <script src="core.js?v=6.0"></script>
   <script>
     const APT_TYPES = [
       { id: 'eye-exam', title: 'Comprehensive Eye Checkup & IOP', desc: 'Autorefraction, slit-lamp exam, painless iCare glaucoma screening & retinal check.', meta: '45 mins · ₦25,000', defaultMode: 'In-Clinic Medical Checkup' },
@@ -484,7 +500,7 @@
         box.innerHTML = `<div class="receipt-box">Enter your Booking Reference (e.g. <code>UEC-APT-54821</code>) or <button type="button" class="btn btn-outline btn-sm" onclick="UEC.openLoginDrawer('login')">Sign In</button> to view your scheduled appointments.</div>`;
         return;
       }
-      box.innerHTML = `<div class="receipt-box">⏳ Checking live MySQL clinic queue...</div>`;
+      box.innerHTML = `<div class="receipt-box">⏳ Checking live Cloudflare Edge D1 clinic queue...</div>`;
       try {
         const res = await UEC.api(q ? 'appointments?ref=' + encodeURIComponent(q) : 'appointments');
         const matches = res.appointments || [];
@@ -625,6 +641,54 @@
       document.getElementById('backToNewBtn').addEventListener('click', showNew);
       document.getElementById('tabLookupBtn').addEventListener('click', showLookup);
       document.getElementById('runLookupBtn').addEventListener('click', runLookup);
+
+      // AI Symptom & Clinic Triage Auto-Fill Handler
+      async function runBookAiTriage() {
+        const q = document.getElementById('aiTriageInput').value.trim();
+        const out = document.getElementById('aiTriageResult');
+        const btn = document.getElementById('runAiTriageBtn');
+        if (!q) { UEC.showToast('Describe your symptoms, eyewear need, or demo request first.'); return; }
+        btn.disabled = true; btn.textContent = '🧠 Analyzing...';
+        out.style.display = 'block';
+        out.innerHTML = '⏳ AI Clinical Triage is selecting the best service, urgency &amp; nearest Lagos hub...';
+        try {
+          const res = await UEC.api('ai/assist', { method: 'POST', body: { mode: 'triage', query: q } });
+          const tr = res.triage || {};
+          const svc = (tr.recommended_service || '').toLowerCase();
+          let targetType = 'eye-exam';
+          if (svc.includes('frame') || svc.includes('fitting')) targetType = 'optical';
+          else if (svc.includes('demo') || svc.includes('keeler')) targetType = 'demo';
+          else if (svc.includes('biomed') || svc.includes('repair')) targetType = 'biomed';
+          else if (svc.includes('pediatric') || svc.includes('family')) targetType = 'pediatric';
+          state.typeId = targetType;
+          renderTypes();
+          renderOpticalFittingShowcase();
+          const bSel = document.getElementById('aptBranch');
+          const bKey = (tr.recommended_branch || '').toLowerCase();
+          const matchedOpt = [...bSel.options].find((o) => o.value.toLowerCase().includes(bKey.split(' ')[0] || 'victoria'));
+          if (matchedOpt) bSel.value = matchedOpt.value;
+          const mSel = document.getElementById('aptMode');
+          if (tr.visit_mode && [...mSel.options].some((o) => o.value === tr.visit_mode)) mSel.value = tr.visit_mode;
+          const notesEl = document.getElementById('bNotes');
+          if (notesEl && !notesEl.value.includes(q)) notesEl.value = (notesEl.value ? notesEl.value + ' | ' : '') + 'AI Triage: ' + q;
+          updateLiveSummary();
+          out.innerHTML = `
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <strong style="color:#fde68a;">✓ Auto-Selected: ${tr.recommended_service || 'Eye Checkup'}</strong>
+              <span class="bento-pill" style="background:rgba(16,185,129,0.22);color:#a7f3d0;">Urgency: ${tr.urgency || 'Routine'}</span>
+              <span class="bento-pill" style="background:rgba(56,189,248,0.22);color:#bae6fd;">📍 ${tr.recommended_branch || 'Victoria Island Flagship HQ'}</span>
+            </div>
+            <div>${tr.summary || ''}</div>
+            ${tr.preparation_tip ? `<div style="margin-top:6px;color:#bae6fd;font-size:0.8rem;">💡 <strong>Prep Tip:</strong> ${tr.preparation_tip}</div>` : ''}`;
+          UEC.showToast('✓ AI auto-selected your appointment service & nearest hub!');
+        } catch (err) {
+          out.innerHTML = `⚠️ ${err.message}`;
+        } finally {
+          btn.disabled = false; btn.textContent = '✨ AI Auto-Select Slot →';
+        }
+      }
+      document.getElementById('runAiTriageBtn').addEventListener('click', runBookAiTriage);
+      document.getElementById('aiTriageInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runBookAiTriage(); } });
     });
   </script>
 </body>

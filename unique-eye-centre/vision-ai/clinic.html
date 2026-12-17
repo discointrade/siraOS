@@ -150,7 +150,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <div>
           <h2 style="margin:0;font-size:1.08rem;">👤 Unique Eye Centre Account</h2>
-          <div class="card-sub">JWT-verified @uniqueeyecentreltd.com sign-in</div>
+          <div class="card-sub">JWT-verified @uniqueeyeclinicltd.com / @uniqueeyecentreltd.com sign-in</div>
         </div>
         <button type="button" class="icon-chip" id="btnCloseStaffAuth" aria-label="Close">✕</button>
       </div>
@@ -165,7 +165,7 @@
         <button type="button" class="btn btn-danger btn-block" id="btnStaffLogout">Sign Out</button>
       </div>
       <form id="staffAuthForm" style="display:grid;gap:10px;">
-        <input type="email" id="staffAuthEmail" required placeholder="name@uniqueeyecentreltd.com" autocomplete="email" />
+        <input type="email" id="staffAuthEmail" required placeholder="admin@uniqueeyeclinicltd.com" autocomplete="email" />
         <input type="password" id="staffAuthPass" required placeholder="Password" autocomplete="current-password" />
         <div id="staffAuthErr" style="display:none;color:#fca5a5;font-size:0.78rem;font-weight:700;"></div>
         <button type="submit" id="staffAuthSubmit" class="btn btn-primary btn-block">Sign In Securely →</button>
@@ -177,7 +177,7 @@
 
   <!-- Physically isolated scripts: ZERO web preloader / cookie banner, ONLY Unique Eye Clinic OS engine -->
   <script src="./vision-engine.js?v=2.1.0"></script>
-  <script src="./vision-clinic-os.js?v=2.0.0"></script>
+  <script src="./vision-clinic-os.js?v=6.0.0"></script>
   <script>
     (function () {
       'use strict';
@@ -203,7 +203,7 @@
         if (mdNavEl) mdNavEl.style.display = isMd ? 'flex' : 'none';
         const authBtn = document.getElementById('btnOpenStaffAuth');
         if (authBtn) {
-          authBtn.textContent = authU ? (isMd ? '👑 MD Owner' : '👤 ' + authU.full_name.split(' ')[0]) : '👤 Sign In';
+          authBtn.textContent = authU ? (authU.role === 'webmaster' ? '🛠️ Sir A Root' : (isMd ? '👑 MD Owner' : '👤 ' + authU.full_name.split(' ')[0])) : '👤 Sign In';
         }
         document.getElementById('staffAuthSignedInBox').style.display = authU ? 'block' : 'none';
         document.getElementById('staffAuthForm').style.display = authU ? 'none' : 'grid';
@@ -268,7 +268,7 @@
           );
           staffAuthModal.classList.remove('open');
           document.getElementById('staffAuthForm').reset();
-          V.toast(u.role === 'md_owner' ? '👑 MD Owner Executive Suite Unlocked!' : `✓ Signed in as ${u.full_name}`);
+          V.toast(u.role === 'webmaster' ? '🛠️ Sir A Personal Developer Root Unlocked!' : (u.role === 'md_owner' ? '👑 MD Owner Executive Suite Unlocked!' : `✓ Signed in as ${u.full_name}`));
         } catch (err) {
           errEl.textContent = err.message || 'Sign-in failed.';
           errEl.style.display = 'block';
