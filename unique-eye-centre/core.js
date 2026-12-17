@@ -175,13 +175,25 @@
     }
   ];
 
+  // Instant-render showcase of the 8 real clinic optical frames (overridden automatically by live MySQL / catalog)
+  const INITIAL_CLINIC_FRAMES = [
+    { id: 75, sn: 75, sku: 'FRM-TIT-01', description: 'Sovereign Pure Titanium Rimless Frame + 1.67 Blue-Shield', quantity: 18, unit_price: 125000, category: 'optical_frames', brand: 'Unique Eye Optical', backorder_lead_time: '5–7 Days', featured: true, image_url: 'media/frames/frame-01-titanium-rimless.jpg', short_desc: 'Featherweight Japanese beta-titanium rimless architectural frame with blue-light anti-glare prescription lenses.' },
+    { id: 76, sn: 76, sku: 'FRM-ACE-02', description: 'Victoria Island Heritage Tortoise Acetate Frame', quantity: 24, unit_price: 95000, category: 'optical_frames', brand: 'Unique Eye Optical', backorder_lead_time: '5–7 Days', featured: true, image_url: 'media/frames/frame-02-tortoise-acetate.jpg', short_desc: 'Hand-polished Italian Mazzucchelli cellulose acetate with five-barrel spring hinges & UV400 lenses.' },
+    { id: 77, sn: 77, sku: 'FRM-PRO-03', description: 'Executive Progressive Varifocal Photochromic Frame', quantity: 14, unit_price: 165000, category: 'optical_frames', brand: 'Unique Eye Optical', backorder_lead_time: '7–10 Days', featured: true, image_url: 'media/frames/frame-03-progressive-gunmetal.jpg', short_desc: 'Seamless distance-to-reading progressive lens package in gunmetal titanium that darkens automatically outdoors.' },
+    { id: 78, sn: 78, sku: 'FRM-AVI-04', description: 'Gilded Matte-Gold Clinical Aviator + Polarized UV400', quantity: 11, unit_price: 110000, category: 'optical_frames', brand: 'Unique Eye Optical', backorder_lead_time: '5–7 Days', featured: true, image_url: 'media/frames/frame-04-gold-aviator.jpg', short_desc: 'Precision brushed gold double-bridge eyewear engineered for prescription sun or clear anti-reflective wear.' },
+    { id: 79, sn: 79, sku: 'FRM-KID-05', description: 'Pediatric Myopia-Control Flexible Polycarbonate Frame', quantity: 22, unit_price: 68000, category: 'optical_frames', brand: 'Unique Eye Kids', backorder_lead_time: '5–7 Days', featured: true, image_url: 'media/frames/frame-05-kids-flex-blue.jpg', short_desc: 'Impact-resistant ultra-bendable kids frame with soft silicone bridge for school-age vision protection.' },
+    { id: 80, sn: 80, sku: 'FRM-MIN-06', description: 'Obsidian Matte Carbon Fiber Slim Rectangular Frame', quantity: 9, unit_price: 138000, category: 'optical_frames', brand: 'Unique Eye Optical', backorder_lead_time: '7–10 Days', featured: true, image_url: 'media/frames/frame-06-obsidian-carbon.jpg', short_desc: 'Aerospace carbon temples with matte obsidian finish — built for 12-hour digital executive comfort.' },
+    { id: 81, sn: 81, sku: 'FRM-GLD-07', description: 'Rose-Gold Cat-Eye Couture Optical Frame + Anti-Glare', quantity: 15, unit_price: 108000, category: 'optical_frames', brand: 'Unique Eye Optical', backorder_lead_time: '5–7 Days', featured: true, image_url: 'media/frames/frame-07-rosegold-cateye.jpg', short_desc: 'Refined ultra-thin stainless rose-gold silhouette tailored for single-vision or bifocal prescription lenses.' },
+    { id: 82, sn: 82, sku: 'FRM-SEN-08', description: 'Senior Low-Vision Contrast-Boost Magnifying Frame', quantity: 0, unit_price: 88000, category: 'optical_frames', brand: 'Unique Eye Care', backorder_lead_time: '10–14 Days', featured: true, image_url: 'media/frames/frame-08-senior-amber-reader.jpg', short_desc: 'High-contrast amber-filter comfort frame designed for post-cataract glare defense & effortless reading.' }
+  ];
+
   // In-memory reactive store populated strictly from live MySQL API (no localStorage DB!)
   const runtime = {
     apiConnected: false,
     loaded: false,
     user: null,
     branches: OFFICIAL_4_BRANCHES.slice(),
-    inventory: [],
+    inventory: INITIAL_CLINIC_FRAMES.map((r) => ({ ...r, name: r.description, stock: r.quantity, priceNgn: r.unit_price, line_total: r.quantity * r.unit_price, cat: r.category, catLabel: 'Optical Boutique Frames', img: r.image_url, desc: r.short_desc, allow_backorder: true, active: true })),
     directory: [],
     listeners: new Set(),
     authTab: 'login',
