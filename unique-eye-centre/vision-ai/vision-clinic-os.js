@@ -81,7 +81,7 @@
       throw new Error('This app is reserved strictly for authorized Unique Eye Centre personnel.');
     }
     if (res.requires_security_setup || res.user.must_complete_security) {
-      throw new Error('Mandatory first-login security setup required! Please open the Web Operations Portal (admin.html) to update your email, strong password, security question & 6-digit PIN first.');
+      throw new Error('Mandatory first-login security setup required! Please open the Web Operations Portal (/admin) to update your email, strong password, security question & 6-digit PIN first.');
     }
     if (res.token) setJwt(res.token);
     cliRt.authUser = res.user;
@@ -627,7 +627,7 @@
         <div class="card">
           <div class="card-header"><h2 class="card-title">📅 Full Web Calendar Integration</h2></div>
           <p class="card-sub" style="margin-bottom:12px;">All bookings made from the Unique Eye website calendar and Patient AI App converge automatically in this schedule.</p>
-          <a class="btn btn-cyan btn-sm" href="../book.html" target="_blank" rel="noopener">Open Public Web Booking Calendar ↗</a>
+          <a class="btn btn-cyan btn-sm" href="../book" target="_blank" rel="noopener">Open Public Web Booking Calendar ↗</a>
         </div>
       </div>
 
@@ -700,7 +700,7 @@
       <div class="card" style="margin-bottom:14px;">
         <div class="card-header">
           <div><h2 class="card-title">📦 Live Equipment &amp; Optical Inventory (${ops.inventory.length} SKUs)</h2><p class="card-sub">${lowCount} SKU(s) at or below reorder level.</p></div>
-          <a class="btn btn-sm btn-primary" href="../shop.html" target="_blank" rel="noopener">Open Online Storefront ↗</a>
+          <a class="btn btn-sm btn-primary" href="../shop" target="_blank" rel="noopener">Open Online Storefront ↗</a>
         </div>
         <div class="table-wrap">
           <table class="data-table">

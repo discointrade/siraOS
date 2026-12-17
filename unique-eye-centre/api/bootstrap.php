@@ -187,7 +187,7 @@ class UecDb
 
             "CREATE TABLE IF NOT EXISTS uec_directory (
                 id INT AUTO_INCREMENT PRIMARY KEY,
-                entry_type ENUM('staff','supplier','agent','partner_clinic','branch') NOT NULL,
+                entry_type ENUM('staff','supplier','agent','partner_clinic','branch','hmo') NOT NULL,
                 name VARCHAR(180) NOT NULL,
                 title_or_role VARCHAR(160) DEFAULT '',
                 organization VARCHAR(180) DEFAULT '',
@@ -324,29 +324,29 @@ class UecDb
             ],
             [
                 'fola-agoro', 'Fola Agoro Branch', 'Lagos State', 'Lagos Mainland Hub', 0,
-                'Fola Agoro, Shomolu / Yaba Axis, Lagos Mainland (Call branch line directly to confirm appointment or stock pickup)',
+                '1 Fola Agoro St, Shomolu, Lagos',
                 '0805 619 9070',
                 json_encode([['label' => 'Fola Agoro Branch', 'phone' => '0805 619 9070']]),
                 'Mon–Fri: 8:30 AM – 5:30 PM · Sat: 9:30 AM – 3:30 PM',
-                json_encode(['Clinical Optometry & Eye Examinations', 'Prescription Frames & Anti-Glare Lenses', 'Contact Lenses & Eye Drops Retail', 'Mainland Order Pickup & Consultations']),
+                json_encode(['Clinical Optometry & Eye Examinations', 'Prescription Frames & Anti-Glare Lenses', '49 Accredited HMOs Accepted', 'Mainland Order Pickup & Consultations']),
                 2
             ],
             [
                 'shomolu', 'Shomolu Branch', 'Lagos State', 'Lagos Mainland Hub', 0,
-                'Shomolu Commercial Axis, Lagos Mainland (Call branch line directly for optometry checkup or frame dispensing)',
+                '33 Shipeolu St, Palm Grove, Lagos 102216, Lagos, Nigeria',
                 '0805 619 9072',
                 json_encode([['label' => 'Shomolu Branch', 'phone' => '0805 619 9072']]),
                 'Mon–Fri: 8:30 AM – 5:30 PM · Sat: 9:30 AM – 3:30 PM',
-                json_encode(['Routine Eye Screening & Refraction', 'Designer Frames & Blue-Light Lenses', 'Ophthalmic Consumables & Contact Solutions', 'Mainland Clinic Support Desk']),
+                json_encode(['Routine Eye Screening & Refraction', 'Designer Frames & Blue-Light Lenses', '49 Accredited HMOs Accepted', 'Ophthalmic Consumables & Contact Solutions']),
                 3
             ],
             [
                 'ajah-lagos', 'Ajah Branch', 'Lagos State', 'Lekki / Ajah Corridor', 0,
-                'Ajah / Lekki-Epe Expressway Axis, Lagos State (Call branch line ahead to confirm stock or clinical appointment)',
+                'Addo Rd, Eti-Osa, Lekki 106104, Lagos',
                 '0805 619 9077',
                 json_encode([['label' => 'Ajah Branch', 'phone' => '0805 619 9077']]),
                 'Mon–Fri: 8:30 AM – 5:30 PM · Sat: 9:30 AM – 3:30 PM',
-                json_encode(['Family & Pediatric Eye Checkups', 'Designer Frames & Prescription Fitting', 'Contact Lenses & Ocular Supplements', 'Lekki-Ajah Express Dispatch Hub']),
+                json_encode(['Family & Pediatric Eye Checkups', 'Designer Frames & Prescription Fitting', '49 Accredited HMOs Accepted', 'Lekki-Ajah Express Dispatch Hub']),
                 4
             ]
         ];
@@ -449,9 +449,9 @@ class UecDb
                 ['staff', 'Dr. Joe Owie, OD, FNOA', 'Managing Director & Chief Executive Officer', 'Unique Eye Centre Limited', 'md@uniqueeyecentreltd.com', '0803 346 6876', 'Victoria Island Flagship HQ, Lagos', 'Past President & Fellow of the Nigerian Optometric Association (NOA) · UNIBEN Alumnus · ICCOBA Lagos President & National VP', 'media/dr-joe-owie.jpg', 1],
                 ['staff', 'Front Desk & Optical Retail Team', 'Client Concierge & Optical Dispensing', 'Unique Eye Centre Limited', 'frontdesk@uniqueeyecentreltd.com', '0805 619 9083', 'Suite 101, Edo House, Victoria Island', 'Patient Check-In, Frame Fitting, Retail POS & Direct Order Support', 'media/team-unique-eye.jpg', 2],
                 ['staff', 'Marketing & Institutional Procurement Desk', 'Hospital Tenders, OEM Supply & Corporate CSR', 'Unique Eye Centre Limited', 'marketing@uniqueeyecentreltd.com', '0805 619 9086 / 0805 619 9078', 'Victoria Island HQ · Nationwide Supply', 'Keeler & Global OEM Hospital LPOs, Clinic Setup & Partner Clinic SaaS', 'media/team-unique-eye.jpg', 3],
-                ['staff', 'Fola Agoro Branch Clinical Team', 'Branch Optometry & Optical Care', 'Unique Eye Centre Limited', 'folaagoro@uniqueeyecentreltd.com', '0805 619 9070', 'Fola Agoro, Lagos Mainland', 'Comprehensive Eye Exams, Prescription Dispensing & Mainland Pickup', '', 4],
-                ['staff', 'Shomolu Branch Clinical Team', 'Branch Optometry & Optical Dispensing', 'Unique Eye Centre Limited', 'shomolu@uniqueeyecentreltd.com', '0805 619 9072', 'Shomolu, Lagos Mainland', 'Refraction, Designer Frames, Blue-Shield Lenses & Consumables', '', 5],
-                ['staff', 'Ajah Branch Clinical Team', 'Lekki-Ajah Optometry & Family Care', 'Unique Eye Centre Limited', 'ajah@uniqueeyecentreltd.com', '0805 619 9077', 'Ajah / Lekki Axis, Lagos', 'Family & Pediatric Optometry, Contact Lenses & Express Dispatch', '', 6],
+                ['staff', 'Fola Agoro Branch Clinical Team', 'Branch Optometry & Optical Care', 'Unique Eye Centre Limited', 'folaagoro@uniqueeyecentreltd.com', '0805 619 9070', '1 Fola Agoro St, Shomolu, Lagos', 'Comprehensive Eye Exams, Prescription Dispensing & Mainland Pickup', '', 4],
+                ['staff', 'Shomolu Branch Clinical Team', 'Branch Optometry & Optical Dispensing', 'Unique Eye Centre Limited', 'shomolu@uniqueeyecentreltd.com', '0805 619 9072', '33 Shipeolu St, Palm Grove, Lagos 102216, Lagos, Nigeria', 'Refraction, Designer Frames, Blue-Shield Lenses & Consumables', '', 5],
+                ['staff', 'Ajah Branch Clinical Team', 'Lekki-Ajah Optometry & Family Care', 'Unique Eye Centre Limited', 'ajah@uniqueeyecentreltd.com', '0805 619 9077', 'Addo Rd, Eti-Osa, Lekki 106104, Lagos', 'Family & Pediatric Optometry, Contact Lenses & Express Dispatch', '', 6],
 
                 // Global OEM Suppliers
                 ['supplier', 'Keeler Ltd. (United Kingdom)', 'Major Authorized OEM Partner', 'Halma Medical Sector · Windsor UK', 'marketing@uniqueeyecentreltd.com', '0805 619 9086', 'Windsor, United Kingdom → Nigeria Exclusive Supply', 'PSL Portable Slit Lamps, Desktop & IntelliPuff Tonometers, Ophthalmoscopes, Retinoscopes, Cryo & BIO', '', 10],

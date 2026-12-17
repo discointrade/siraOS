@@ -98,7 +98,7 @@
               <div class="card-sub">License: <strong>${V.esc(tenant.licenseNo || 'Verified')}</strong> · Hotline: <strong>${V.esc(tenant.phone)}</strong></div>
               <div class="cta-row">
                 <button class="btn btn-sm btn-cyan" id="btnCopyPartnerCode">📋 Copy Invite Code</button>
-                <a class="btn btn-sm btn-emerald" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Download the Unique Eye Care — Patient AI app (https://discointrade.github.io/siraOS/unique-eye-centre/vision-ai/download.html) and connect to ' + tenant.name + ' using our Clinic Invite Code: ' + tenant.inviteCode)}">💬 Share on WhatsApp</a>
+                <a class="btn btn-sm btn-emerald" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Download the Unique Eye Care — Patient AI app (https://discointrade.github.io/siraOS/unique-eye-centre/vision-ai/download) and connect to ' + tenant.name + ' using our Clinic Invite Code: ' + tenant.inviteCode)}">💬 Share on WhatsApp</a>
               </div>
             </div>
           </div>
@@ -504,7 +504,7 @@
             <p class="card-sub" style="margin-bottom:10px;">Partner clinics enjoy preferential wholesale supply on Keeler Slit Lamps, Heine Sets, iCare Tonometers, Volk Lenses &amp; Canon Fundus Cameras direct from Unique Eye Centre HQ (Marketing: 0805 619 9086 / 0805 619 9078).</p>
             <div class="cta-row">
               <button class="btn btn-sm btn-primary" id="btnOrderWholesale">⚡ Submit Partner Wholesale Quote Request</button>
-              <a class="btn btn-sm" href="../shop.html" target="_blank" rel="noopener">Browse Catalog ↗</a>
+              <a class="btn btn-sm" href="../shop" target="_blank" rel="noopener">Browse Catalog ↗</a>
             </div>
           </div>
         </div>

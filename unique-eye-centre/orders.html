@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#040D24">
   <title>My Account Dashboard, Orders, Wishlist &amp; Security — Unique Eye Centre Limited</title>
@@ -9,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6.0">
+  <link rel="stylesheet" href="styles.css?v=6.1">
   <style>
     .acct-hero-banner {
       background: linear-gradient(135deg, #040d24 0%, #0d255b 60%, #1c1033 100%);
@@ -127,7 +128,7 @@
   <main>
     <section class="page-hero" style="padding:114px 0 56px;">
       <div class="wrap">
-        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Account Dashboard &amp; Live Tracking</span></div>
+        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Account Dashboard &amp; Live Tracking</span></div>
         <div class="eyebrow"><i class="live-pulse-dot"></i><span>Cloudflare Edge D1 Account Portal · AI Assistant · Wishlist · Active Device Sessions &amp; Activity Log</span></div>
         <h1>Your <span class="hl-sky">Account Dashboard</span>, Orders &amp; Security Hub.</h1>
         <p>Track any verified order reference live from Cloudflare Edge D1, manage your orders, backorders, clinic visits, saved wishlist, default checkout address, active devices, and security settings — backed by live AI.</p>
@@ -173,10 +174,10 @@
                 <div id="acctMetaLine" style="font-size:0.84rem; color:#cbd5e1;">—</div>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <a id="acctAdminShortcut" href="admin.html" class="btn btn-primary btn-sm" style="display:none;">Open Operations Portal →</a>
-                <a href="cart.html" class="btn btn-white-glow btn-sm">🛒 Cart Preview</a>
-                <a href="shop.html" class="btn btn-glass-light btn-sm">🏪 Shop Catalog</a>
-                <a href="book.html" class="btn btn-glass-light btn-sm">📅 Book Visit</a>
+                <a id="acctAdminShortcut" href="admin" class="btn btn-primary btn-sm" style="display:none;">Open Operations Portal →</a>
+                <a href="cart" class="btn btn-white-glow btn-sm">🛒 Cart Preview</a>
+                <a href="shop" class="btn btn-glass-light btn-sm">🏪 Shop Catalog</a>
+                <a href="book" class="btn btn-glass-light btn-sm">📅 Book Visit</a>
               </div>
             </div>
 
@@ -230,9 +231,9 @@
                   <button type="button" class="btn btn-outline btn-sm" onclick="switchAcctTab('security')">Full Log →</button>
                 </div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:16px;">
-                  <a href="shop.html" class="btn btn-navy btn-sm">🏪 Browse 82 SKUs</a>
-                  <a href="cart.html" class="btn btn-primary btn-sm">🛒 Preview Cart</a>
-                  <a href="book.html" class="btn btn-outline btn-sm">📅 Book Eye Exam</a>
+                  <a href="shop" class="btn btn-navy btn-sm">🏪 Browse 82 SKUs</a>
+                  <a href="cart" class="btn btn-primary btn-sm">🛒 Preview Cart</a>
+                  <a href="book" class="btn btn-outline btn-sm">📅 Book Eye Exam</a>
                   <button type="button" class="btn btn-outline btn-sm" onclick="switchAcctTab('profile')">📍 Edit Saved Address</button>
                 </div>
                 <div style="font-size:0.75rem; font-weight:900; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:8px;">Recent Account Events</div>
@@ -374,7 +375,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=6.0"></script>
+  <script src="core.js?v=6.1"></script>
   <script>
     let dashCache = null;
 
@@ -410,7 +411,7 @@
       });
       if (added) {
         UEC.showToast(`✓ Added ${added} line item(s) from ${o.order_ref} to your cart!`);
-        window.location.href = 'cart.html';
+        window.location.href = 'cart';
       } else {
         UEC.showToast('Items are no longer active in live catalog — browse Shop.');
       }
@@ -450,7 +451,7 @@
           recs.innerHTML = list.map((p) => `
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.16);">
               <div style="min-width:0;">
-                <a href="product.html?id=${p.id}&sku=${encodeURIComponent(p.sku)}" style="color:#fff;font-weight:800;font-size:0.84rem;text-decoration:none;display:block;">${p.description}</a>
+                <a href="product?id=${p.id}&sku=${encodeURIComponent(p.sku)}" style="color:#fff;font-weight:800;font-size:0.84rem;text-decoration:none;display:block;">${p.description}</a>
                 <span style="font-size:0.75rem;color:#fde68a;font-weight:700;">${UEC.formatMoney(p.unit_price)} · ${p.quantity > 0 ? p.quantity + ' in stock' : 'Backorder ' + p.backorder_lead_time}</span>
               </div>
               <button type="button" class="btn btn-primary btn-sm" onclick="UEC.addToCart(${p.id}, 1)">+ Cart</button>
@@ -484,7 +485,7 @@
             ${items.map((it) => `
               <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
                 <span>
-                  <strong>${it.qty_ordered}×</strong> <a href="product.html?id=${it.inventory_id || ''}&sku=${encodeURIComponent(it.sku || '')}" style="color:var(--navy);font-weight:700;text-decoration:none;">${it.description}</a>
+                  <strong>${it.qty_ordered}×</strong> <a href="product?id=${it.inventory_id || ''}&sku=${encodeURIComponent(it.sku || '')}" style="color:var(--navy);font-weight:700;text-decoration:none;">${it.description}</a>
                   ${Number(it.qty_backorder) > 0 ? `<span class="bo-split-pill" style="margin-left:6px;">${it.qty_in_stock > 0 ? it.qty_in_stock + ' Stock + ' : ''}${it.qty_backorder} Backorder · ${it.backorder_lead_time}</span>` : ''}
                 </span>
                 <strong>${UEC.formatMoney(it.line_total)}</strong>
@@ -557,7 +558,7 @@
         return;
       }
       if (u.must_complete_security) {
-        window.location.href = 'admin.html';
+        window.location.href = 'admin';
         return;
       }
       signedOut.style.display = 'none';
@@ -574,13 +575,13 @@
       if (['webmaster', 'md_owner', 'admin', 'sub_admin', 'staff'].includes(u.role)) {
         adminBtn.style.display = 'inline-flex';
         if (u.role === 'webmaster') {
-          adminBtn.href = 'admin.html?view=dev';
+          adminBtn.href = 'admin?view=dev';
           adminBtn.textContent = '🛠️ Sir A Developer Root →';
         } else if (u.role === 'md_owner') {
-          adminBtn.href = 'admin.html?view=owner';
+          adminBtn.href = 'admin?view=owner';
           adminBtn.textContent = '👑 MD Owner Suite →';
         } else {
-          adminBtn.href = 'admin.html';
+          adminBtn.href = 'admin';
           adminBtn.textContent = 'Open Operations Portal →';
         }
       } else {
@@ -637,7 +638,7 @@
         // Orders pane
         document.getElementById('pane-orders').innerHTML = orders.length
           ? orders.map(renderOrderCard).join('')
-          : `<div class="co-section-card" style="text-align:center;"><h3>No Orders Logged Yet</h3><p style="color:var(--muted); margin:0 0 14px;">Explore our live 82-item ophthalmic equipment &amp; optical frames stock to place an instant order or backorder.</p><a href="shop.html" class="btn btn-primary btn-sm">Browse Live Stock →</a></div>`;
+          : `<div class="co-section-card" style="text-align:center;"><h3>No Orders Logged Yet</h3><p style="color:var(--muted); margin:0 0 14px;">Explore our live 82-item ophthalmic equipment &amp; optical frames stock to place an instant order or backorder.</p><a href="shop" class="btn btn-primary btn-sm">Browse Live Stock →</a></div>`;
 
         // Appointments pane
         document.getElementById('pane-apts').innerHTML = apts.length
@@ -655,16 +656,16 @@
                   <div style="display:flex; gap:8px; flex-wrap:wrap;">
                     <button type="button" class="btn btn-navy btn-sm" onclick='UEC.downloadIcs(${JSON.stringify(aptObj).replace(/'/g, "&#39;")})'>⬇ .ICS Calendar</button>
                     <a href="${cal.googleUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📆 Google Calendar</a>
-                    <a href="book.html" class="btn btn-outline btn-sm">+ Book New Slot</a>
+                    <a href="book" class="btn btn-outline btn-sm">+ Book New Slot</a>
                   </div>
                 </article>`;
             }).join('')
-          : `<div class="co-section-card" style="text-align:center;"><h3>No Appointments Scheduled</h3><p style="color:var(--muted); margin:0 0 14px;">Book a comprehensive eye checkup, Keeler equipment demo, or optical fitting across our 4 Lagos hubs.</p><a href="book.html" class="btn btn-navy btn-sm">Book Appointment →</a></div>`;
+          : `<div class="co-section-card" style="text-align:center;"><h3>No Appointments Scheduled</h3><p style="color:var(--muted); margin:0 0 14px;">Book a comprehensive eye checkup, Keeler equipment demo, or optical fitting across our 4 Lagos hubs.</p><a href="book" class="btn btn-navy btn-sm">Book Appointment →</a></div>`;
 
         // Wishlist pane
         document.getElementById('pane-wishlist').innerHTML = wish.length
           ? `<div class="wish-grid">${wish.map((w) => {
-              const href = `product.html?id=${w.id}&sku=${encodeURIComponent(w.sku || '')}`;
+              const href = `product?id=${w.id}&sku=${encodeURIComponent(w.sku || '')}`;
               const isBo = Number(w.quantity) <= 0;
               return `
                 <article class="wish-card">
@@ -683,7 +684,7 @@
                   </div>
                 </article>`;
             }).join('')}</div>`
-          : `<div class="co-section-card" style="text-align:center;"><h3>Your Wishlist Is Empty</h3><p style="color:var(--muted); margin:0 0 14px;">Click "Save to Wishlist" on any product page to keep equipment or optical frames bookmarked to your cloud account.</p><a href="shop.html" class="btn btn-primary btn-sm">Explore Catalog →</a></div>`;
+          : `<div class="co-section-card" style="text-align:center;"><h3>Your Wishlist Is Empty</h3><p style="color:var(--muted); margin:0 0 14px;">Click "Save to Wishlist" on any product page to keep equipment or optical frames bookmarked to your cloud account.</p><a href="shop" class="btn btn-primary btn-sm">Explore Catalog →</a></div>`;
 
         // Active sessions pane
         document.getElementById('acctSessionsList').innerHTML = sessions.length

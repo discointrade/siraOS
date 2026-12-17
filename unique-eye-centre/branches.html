@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#040D24">
   <title>Multi-State Branches &amp; Nationwide Delivery — Unique Eye Centre Limited</title>
@@ -9,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6.0">
+  <link rel="stylesheet" href="styles.css?v=6.1">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -17,13 +18,13 @@
   <main>
     <section class="page-hero">
       <div class="wrap">
-        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Multi-State Branches &amp; Logistics</span></div>
+        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Multi-State Branches &amp; Logistics</span></div>
         <div class="eyebrow"><i class="live-pulse-dot"></i><span id="liveStatusHero">Checking Victoria Island WAT Hours…</span></div>
         <h1>Multi-State Branches &amp; <span class="hl-emerald">All-36-States</span> Logistics.</h1>
         <p>From our Victoria Island Flagship HQ at Edo House to our active Lagos branches in Fola Agoro, Shomolu, and Ajah—plus insured air and doorstep delivery to every state in Nigeria.</p>
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a href="book.html" class="btn btn-white-glow btn-flash btn-lg">Book Branch Visit →</a>
-          <a href="orders.html" class="btn btn-primary btn-lg">Track Live Shipment</a>
+          <a href="book" class="btn btn-white-glow btn-flash btn-lg">Book Branch Visit →</a>
+          <a href="orders" class="btn btn-primary btn-lg">Track Live Shipment</a>
           <a href="#freightCalculator" class="btn btn-glass-light btn-lg">36-State Cost Estimator</a>
         </div>
       </div>
@@ -72,7 +73,7 @@
               <li>South-South &amp; South-East: Edo, Rivers, Delta, Akwa Ibom, Enugu, Anambra &amp; Imo</li>
               <li>North-Central &amp; North: Direct Air Cargo from Lagos HQ to Abuja FCT, Kaduna, Kano, Jos, Kwara &amp; Borno</li>
             </ul>
-            <a href="shop.html" class="btn btn-white-glow btn-sm">Shop Equipment for Nationwide Delivery →</a>
+            <a href="shop" class="btn btn-white-glow btn-sm">Shop Equipment for Nationwide Delivery →</a>
           </article>
 
           <article class="bento-card bento-wide keeler-flagship" data-specular data-reveal="up" data-delay="2">
@@ -88,8 +89,8 @@
               <li>Annual Biomedical Preventive Maintenance Contracts (AMC) available</li>
             </ul>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <a href="book.html?type=biomed" class="btn btn-primary btn-sm">Schedule Field Engineer →</a>
-              <a href="checkout.html?mode=proforma" class="btn btn-glass-light btn-sm">Request LPO Freight Quote</a>
+              <a href="book?type=biomed" class="btn btn-primary btn-sm">Schedule Field Engineer →</a>
+              <a href="checkout?mode=proforma" class="btn btn-glass-light btn-sm">Request LPO Freight Quote</a>
             </div>
           </article>
         </div>
@@ -162,8 +163,8 @@
             </div>
             <p style="font-size:0.83rem; color:var(--muted); margin:0 0 18px; line-height:1.55;">Orders above <strong>₦1,500,000</strong> inside Lagos qualify for <strong>FREE Victoria Island / Mainland courier dispatch</strong>. Institutional LPO freight is itemized on your stamped Pro-Forma Invoice.</p>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <a href="shop.html" class="btn btn-primary btn-flash">Shop Equipment Now →</a>
-              <a href="checkout.html" class="btn btn-navy">Go to Checkout</a>
+              <a href="shop" class="btn btn-primary btn-flash">Shop Equipment Now →</a>
+              <a href="checkout" class="btn btn-navy">Go to Checkout</a>
             </div>
           </div>
         </div>
@@ -173,7 +174,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=6.0"></script>
+  <script src="core.js?v=6.1"></script>
   <script>
     let activeBranchFilter = 'all';
 
@@ -235,8 +236,8 @@
             ${(b.services || []).map((sv) => `<li><span style="color:#34d399; font-weight:900;">✓</span> ${sv}</li>`).join('')}
           </ul>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-            <a href="book.html?branch=${encodeURIComponent(b.id)}" class="btn btn-white-glow btn-sm">Book Branch Visit</a>
-            ${b.isHq ? `<a href="${data.site.mapsUrl}" target="_blank" rel="noopener" class="btn btn-glass-light btn-sm">Google Maps ↗</a>` : ''}
+            <a href="book?branch=${encodeURIComponent(b.id)}" class="btn btn-white-glow btn-sm">Book Branch Visit</a>
+            <a href="${b.mapsUrl || `https://maps.google.com/?q=${encodeURIComponent(b.address || b.name)}`}" target="_blank" rel="noopener" class="btn btn-glass-light btn-sm">Google Maps ↗</a>
           </div>
         </article>
       `;
@@ -283,6 +284,8 @@
       });
       window.addEventListener('uec:currency-changed', recalcFreight);
       UEC.mountShell('branches', { darkHeroTop: true });
+      UEC.ready.then(renderBranches);
+      UEC.onChange(renderBranches);
     });
   </script>
 </body>

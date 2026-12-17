@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#040D24">
   <title>Product Specifications &amp; Clinical Details — Unique Eye Centre Limited</title>
@@ -9,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6.0">
+  <link rel="stylesheet" href="styles.css?v=6.1">
   <style>
     .pd-shell { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: start; }
     .pd-gallery-card { background: #ffffff; border: 1px solid var(--line); border-radius: 26px; padding: 26px; box-shadow: 0 20px 54px -26px rgba(4,13,36,0.16); position: sticky; top: 96px; }
@@ -42,7 +43,7 @@
   <main>
     <section class="page-hero" style="padding:106px 0 40px;">
       <div class="wrap">
-        <div class="breadcrumb" id="pdBreadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="shop.html">Live Stock Catalog</a> <span>/</span> <span>Product Details</span></div>
+        <div class="breadcrumb" id="pdBreadcrumb"><a href="./">Home</a> <span>/</span> <a href="shop">Live Stock Catalog</a> <span>/</span> <span>Product Details</span></div>
         <div class="eyebrow"><i class="live-pulse-dot"></i><span>Factory-Serialized Authentic Stock · Real-Time Inventory &amp; Backorder Guarantee · AI Advisor</span></div>
         <h1 id="pdHeroTitle" style="font-size:clamp(1.7rem,3.3vw,2.6rem);">Loading Product Specifications…</h1>
       </div>
@@ -111,7 +112,7 @@
 
               <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;">
                 <button type="button" id="pdWishBtn" class="btn btn-outline btn-sm">❤️ Save to Account Wishlist</button>
-                <a id="pdDemoLink" href="book.html?type=demo" class="btn btn-outline btn-sm">📅 Book Showroom Demo / Fitting</a>
+                <a id="pdDemoLink" href="book?type=demo" class="btn btn-outline btn-sm">📅 Book Showroom Demo / Fitting</a>
                 <a id="pdWaLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">💬 WhatsApp Quote</a>
               </div>
 
@@ -151,7 +152,7 @@
                 <span class="bento-pill">AI-MATCHED CLINICAL PAIRINGS</span>
                 <h2 style="margin:6px 0 0; font-size:clamp(1.35rem,2.4vw,1.9rem);">Recommended Complementary Equipment &amp; Supplies</h2>
               </div>
-              <a href="shop.html" class="btn btn-outline btn-sm">Browse All 82 Items →</a>
+              <a href="shop" class="btn btn-outline btn-sm">Browse All 82 Items →</a>
             </div>
             <div class="products-grid" id="pdRelatedGrid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));"></div>
           </div>
@@ -162,7 +163,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=6.0"></script>
+  <script src="core.js?v=6.1"></script>
   <script>
     let currentProduct = null;
 
@@ -186,7 +187,7 @@
       currentProduct = prod;
       document.title = `${prod.description} — Unique Eye Centre Limited`;
       document.getElementById('pdHeroTitle').textContent = prod.description;
-      document.getElementById('pdBreadcrumb').innerHTML = `<a href="index.html">Home</a> <span>/</span> <a href="shop.html">Shop</a> <span>/</span> <a href="shop.html?cat=${encodeURIComponent(prod.category)}">${prod.catLabel || prod.category}</a> <span>/</span> <span>${prod.description}</span>`;
+      document.getElementById('pdBreadcrumb').innerHTML = `<a href="./">Home</a> <span>/</span> <a href="shop">Shop</a> <span>/</span> <a href="shop?cat=${encodeURIComponent(prod.category)}">${prod.catLabel || prod.category}</a> <span>/</span> <span>${prod.description}</span>`;
 
       const imgEl = document.getElementById('pdMainImg');
       imgEl.src = UEC.resolveProductImage(prod.image_url, prod.description, prod.brand, prod.category, prod.sku);
@@ -214,7 +215,7 @@
       document.getElementById('pdLeadTime').textContent = prod.backorder_lead_time || '2–3 Weeks';
 
       const isFrame = prod.category === 'optical_frames';
-      document.getElementById('pdDemoLink').href = isFrame ? `book.html?type=optical&frame=${encodeURIComponent(prod.sku)}` : `book.html?type=demo&item=${encodeURIComponent(prod.description)}`;
+      document.getElementById('pdDemoLink').href = isFrame ? `book?type=optical&frame=${encodeURIComponent(prod.sku)}` : `book?type=demo&item=${encodeURIComponent(prod.description)}`;
       document.getElementById('pdDemoLink').textContent = isFrame ? '👓 Book Free Clinic Frame Fitting' : '📅 Book Live Showroom Demo';
       document.getElementById('pdWaLink').href = `https://wa.me/${UEC.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hello Unique Eye Centre, I am viewing ${prod.description} (SKU: ${prod.sku}, Price: ${UEC.formatMoney(prod.unit_price, 'NGN')}) and would like a formal quote / availability confirmation.`)}`;
 
@@ -229,19 +230,19 @@
         const rBo = Number(r.quantity) <= 0;
         return `
           <article class="product-card">
-            <a href="product.html?id=${r.id}&sku=${encodeURIComponent(r.sku)}" class="prod-img-wrap" style="display:block;">
+            <a href="product?id=${r.id}&sku=${encodeURIComponent(r.sku)}" class="prod-img-wrap" style="display:block;">
               <img src="${rImg}" alt="${r.description}" loading="lazy">
               <span class="prod-badge">${r.brand}</span>
               <span class="prod-brand-pill">S/N #${r.sn}</span>
             </a>
             <div class="prod-body">
-              <h3 class="prod-title"><a href="product.html?id=${r.id}&sku=${encodeURIComponent(r.sku)}" style="color:inherit;text-decoration:none;">${r.description}</a></h3>
+              <h3 class="prod-title"><a href="product?id=${r.id}&sku=${encodeURIComponent(r.sku)}" style="color:inherit;text-decoration:none;">${r.description}</a></h3>
               <div class="prod-price-row">
                 <span class="prod-price">${Number(r.unit_price) > 0 ? UEC.formatMoney(r.unit_price) : 'Quote'}</span>
                 <span class="stock-pill ${rBo ? 'backorder' : ''}">${rBo ? 'Backorder' : 'In Stock: ' + r.quantity}</span>
               </div>
               <div style="display:flex;gap:8px;margin-top:8px;">
-                <a href="product.html?id=${r.id}&sku=${encodeURIComponent(r.sku)}" class="btn btn-outline btn-sm" style="flex:1;text-align:center;">View Details</a>
+                <a href="product?id=${r.id}&sku=${encodeURIComponent(r.sku)}" class="btn btn-outline btn-sm" style="flex:1;text-align:center;">View Details</a>
                 <button type="button" class="btn btn-primary btn-sm" onclick="UEC.addToCart(${r.id}, 1)">+ Cart</button>
               </div>
             </div>
@@ -277,7 +278,7 @@
       const params = new URLSearchParams(window.location.search);
       const id = Number(params.get('id') || 0);
       const sku = params.get('sku') || '';
-      if (!id && !sku) { window.location.href = 'shop.html'; return; }
+      if (!id && !sku) { window.location.href = 'shop'; return; }
       try {
         const q = id ? `product?id=${id}` : `product?sku=${encodeURIComponent(sku)}`;
         const res = await UEC.api(q);
@@ -286,7 +287,7 @@
         await UEC.ready;
         const found = UEC.getProducts().find((x) => (id && x.id === id) || (sku && x.sku === sku));
         if (!found) {
-          document.getElementById('pdLoading').innerHTML = `<h3>Product not found</h3><p style="color:var(--muted);">Return to our 82-item live catalog.</p><a href="shop.html" class="btn btn-primary btn-sm">Browse Catalog →</a>`;
+          document.getElementById('pdLoading').innerHTML = `<h3>Product not found</h3><p style="color:var(--muted);">Return to our 82-item live catalog.</p><a href="shop" class="btn btn-primary btn-sm">Browse Catalog →</a>`;
           return;
         }
         renderProductView(found, [
@@ -321,7 +322,7 @@
         if (!currentProduct) return;
         const qty = Math.max(1, Number(document.getElementById('pdQtyInput').value || 1));
         UEC.addToCart(currentProduct.id, qty, true);
-        window.location.href = 'cart.html';
+        window.location.href = 'cart';
       });
       document.getElementById('pdWishBtn').addEventListener('click', async () => {
         if (!currentProduct) return;

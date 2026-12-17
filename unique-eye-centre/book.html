@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#040D24">
   <title>Book Medical Eye Checkup, Demo or Consultation — Unique Eye Centre Limited</title>
@@ -9,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6.0">
+  <link rel="stylesheet" href="styles.css?v=6.1">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -17,7 +18,7 @@
   <main>
     <section class="page-hero">
       <div class="wrap">
-        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Book Visit &amp; Calendar Scheduling</span></div>
+        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Book Visit &amp; Calendar Scheduling</span></div>
         <div class="eyebrow"><i class="live-pulse-dot"></i><span>4 Official Lagos Hubs · Live AI Clinical Triage · Cloudflare Edge D1 Calendar Sync · .ICS</span></div>
         <h1>Schedule Your <span class="hl-crimson">Eye Checkup</span>, Demo or Consultation.</h1>
         <p>Reserve a clinical eye examination, glaucoma IOP screening, bespoke frame fitting, Keeler equipment showroom demo, or biomedical repair across Victoria Island HQ, Fola Agoro, Shomolu, and Ajah.</p>
@@ -155,13 +156,16 @@
                       <input id="bOrg" type="text" placeholder="Individual Patient or Clinic Name">
                     </div>
                     <div class="field full">
-                      <label for="bHmo">HMO / Payment Preference</label>
+                      <label for="bHmo">HMO / Payment Preference (49 Accredited HMOs Accepted)</label>
                       <select id="bHmo">
                         <option value="Self-Pay (Card / Transfer / Paystack)">Self-Pay (Card / Transfer / Paystack)</option>
-                        <option value="Corporate / Hospital Institutional Account">Corporate / Hospital Account</option>
-                        <option value="AXA Mansard / Hygeia / Reliance HMO (Verify)">AXA Mansard / Hygeia / Reliance HMO (Verify)</option>
-                        <option value="Complimentary Equipment Showroom Demo">Complimentary Showroom Demo</option>
+                        <option value="Corporate / Hospital Institutional Account">Corporate / Hospital Institutional Account</option>
+                        <option value="Complimentary Equipment Showroom Demo">Complimentary Equipment Showroom Demo</option>
                       </select>
+                    </div>
+                    <div class="field full" id="bHmoIdWrap" style="display:none;">
+                      <label for="bHmoId">HMO Enrollee / Policy Number (Optional — Speeds Up Pre-Authorization)</label>
+                      <input id="bHmoId" type="text" placeholder="e.g. AXA/2026/004192 or HMO Member ID">
                     </div>
                     <div class="field full">
                       <label for="bNotes">Clinical Symptoms, Prescription Info, or Equipment Models of Interest</label>
@@ -245,7 +249,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=6.0"></script>
+  <script src="core.js?v=6.1"></script>
   <script>
     const APT_TYPES = [
       { id: 'eye-exam', title: 'Comprehensive Eye Checkup & IOP', desc: 'Autorefraction, slit-lamp exam, painless iCare glaucoma screening & retinal check.', meta: '45 mins · ₦25,000', defaultMode: 'In-Clinic Medical Checkup' },
@@ -410,9 +414,40 @@
     function renderBranchesSelect() {
       const branches = UEC.loadData().branches || UEC.OFFICIAL_4_BRANCHES;
       const sel = document.getElementById('aptBranch');
-      sel.innerHTML = branches.map((b) => `<option value="${b.name}">${b.name} (${b.state})</option>`).join('') +
+      const prev = sel.value;
+      sel.innerHTML = branches.map((b) => `<option value="${b.name}">${b.name} — ${b.address}</option>`).join('') +
         `<option value="Virtual Video Consultation (Nationwide)">Virtual Video Consultation (Nationwide)</option>` +
         `<option value="On-Site Hospital / Clinic Visit (36 States)">On-Site Hospital / Clinic Visit (36 States)</option>`;
+      if (prev && [...sel.options].some((o) => o.value === prev)) sel.value = prev;
+    }
+
+    function populateHmoSelect(preselectHmo = '') {
+      const sel = document.getElementById('bHmo');
+      if (!sel || sel.dataset.hmosLoaded) return;
+      const hmos = UEC.ACCREDITED_HMOS || [];
+      if (hmos.length) {
+        const grp = document.createElement('optgroup');
+        grp.label = `49 Accredited Eye Care HMOs Accepted`;
+        hmos.forEach((h) => {
+          const opt = document.createElement('option');
+          opt.value = `HMO — ${h.name}`;
+          opt.textContent = `${h.no}. ${h.name} (Accredited Eye Care HMO)`;
+          grp.appendChild(opt);
+        });
+        sel.appendChild(grp);
+        sel.dataset.hmosLoaded = '1';
+      }
+      const toggleIdField = () => {
+        const w = document.getElementById('bHmoIdWrap');
+        if (w) w.style.display = sel.value.startsWith('HMO — ') ? 'block' : 'none';
+      };
+      sel.addEventListener('change', toggleIdField);
+      if (preselectHmo) {
+        const target = `HMO — ${preselectHmo}`;
+        const found = [...sel.options].find((o) => o.value.toLowerCase() === target.toLowerCase() || o.value.toLowerCase().includes(preselectHmo.toLowerCase()));
+        if (found) sel.value = found.value;
+      }
+      toggleIdField();
     }
 
     function renderCalendar() {
@@ -544,6 +579,7 @@
       renderBranchesSelect();
 
       const params = new URLSearchParams(window.location.search);
+      populateHmoSelect(params.get('hmo') || '');
       if (params.get('type') && APT_TYPES.some((t) => t.id === params.get('type'))) state.typeId = params.get('type');
       if (params.get('frame')) {
         state.typeId = 'optical';
@@ -589,6 +625,9 @@
         btn.textContent = '⏳ Saving Appointment to Clinic Queue...';
 
         const typeObj = APT_TYPES.find((x) => x.id === state.typeId) || APT_TYPES[0];
+        const hmoVal = document.getElementById('bHmo').value;
+        const hmoId = (document.getElementById('bHmoId')?.value || '').trim();
+        const fullHmo = hmoId ? `${hmoVal} (Enrollee ID: ${hmoId})` : hmoVal;
         const payload = {
           name: document.getElementById('bName').value.trim(),
           org: document.getElementById('bOrg').value.trim() || 'Individual Patient',
@@ -599,7 +638,7 @@
           date: state.selectedDate,
           time: state.selectedSlot,
           mode: document.getElementById('aptMode').value,
-          hmo: document.getElementById('bHmo').value,
+          hmo: fullHmo,
           notes: document.getElementById('bNotes').value.trim()
         };
 

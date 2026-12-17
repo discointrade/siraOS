@@ -1,11 +1,10 @@
-const CACHE_NAME = 'uec-vision-ai-v6.0.0';
+const CACHE_NAME = 'uec-vision-ai-v6.1.0';
 const ASSETS = [
   './',
-  './index.html',
-  './patient.html',
-  './clinic.html',
-  './partner.html',
-  './download.html',
+  './patient',
+  './clinic',
+  './partner',
+  './download',
   './vision-app.css',
   './vision-welcome-cookie.js',
   './vision-engine.js',

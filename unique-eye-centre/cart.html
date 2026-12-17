@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#040D24">
   <title>Cart Review &amp; AI Procurement Check — Unique Eye Centre Limited</title>
@@ -9,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6.0">
+  <link rel="stylesheet" href="styles.css?v=6.1">
   <style>
     .cart-shell { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr); gap: 26px; align-items: start; }
     .cart-item-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px; border-radius: 18px; background: #ffffff; border: 1px solid var(--line); }
@@ -28,7 +29,7 @@
   <main>
     <section class="page-hero" style="padding:108px 0 46px;">
       <div class="wrap">
-        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="shop.html">Shop</a> <span>/</span> <span>Cart Preview</span></div>
+        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <a href="shop">Shop</a> <span>/</span> <span>Cart Preview</span></div>
         <div class="eyebrow"><i class="live-pulse-dot"></i><span>Pre-Checkout Stock Verification · Backorder Split Transparency · AI Bundle Optimizer</span></div>
         <h1>Review Your <span class="hl-sky">Order Cart</span> Before Checkout.</h1>
         <p>Inspect every selected ophthalmic device, confirm live VI HQ stock vs guaranteed backorder lead times, and run our AI compatibility check before advancing to payment.</p>
@@ -48,7 +49,7 @@
           <div style="font-size:2.6rem; margin-bottom:10px;">🛒</div>
           <h2 style="margin:0 0 8px;">Your Order Cart Is Currently Empty</h2>
           <p style="color:var(--muted); max-width:520px; margin:0 auto 20px;">Explore our 82 real-photographed Keeler UK, Zeiss, iCare, Labomed, and boutique eyewear items to add to your order.</p>
-          <a href="shop.html" class="btn btn-primary btn-flash">Browse Full Live Catalog →</a>
+          <a href="shop" class="btn btn-primary btn-flash">Browse Full Live Catalog →</a>
         </div>
 
         <div id="cartFilledShell" class="cart-shell" style="display:none;">
@@ -56,7 +57,7 @@
             <div class="co-section-card">
               <div class="co-section-head">
                 <h2 class="co-section-title"><span class="co-section-num">🛒</span>Selected Items (<span id="cpTotalQty">0</span>)</h2>
-                <a href="shop.html" class="btn btn-outline btn-sm">+ Continue Shopping</a>
+                <a href="shop" class="btn btn-outline btn-sm">+ Continue Shopping</a>
               </div>
               <div id="cpItemsList" style="display:grid; gap:12px;"></div>
             </div>
@@ -94,7 +95,7 @@
                 <div class="summary-row" style="margin:0; padding-top:10px; border-top:1px solid var(--line); font-size:1.1rem;"><span>Estimated Total</span><strong id="cpTotal" style="color:#040d24;">₦0</strong></div>
               </div>
 
-              <a href="checkout.html" class="btn btn-primary btn-flash btn-lg btn-block" style="text-align:center;">🔒 Proceed to Secure Checkout →</a>
+              <a href="checkout" class="btn btn-primary btn-flash btn-lg btn-block" style="text-align:center;">🔒 Proceed to Secure Checkout →</a>
               <button type="button" id="cpClearBtn" class="btn btn-outline btn-sm btn-block" style="margin-top:10px;">Clear Cart</button>
               <div style="margin-top:12px; font-size:0.76rem; color:var(--muted); text-align:center; line-height:1.45;">
                 Supports Paystack · Flutterwave · OPay · Bank Transfer · Hospital LPO · PayPal · Stripe
@@ -108,7 +109,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=6.0"></script>
+  <script src="core.js?v=6.1"></script>
   <script>
     let lastAiSig = '';
 
@@ -133,7 +134,7 @@
             <div class="cart-rec-card">
               <img src="${UEC.resolveProductImage(r.image_url, r.description, r.brand, r.category, r.sku)}" alt="${r.description}">
               <div style="min-width:0; flex:1;">
-                <a href="product.html?id=${r.id}&sku=${encodeURIComponent(r.sku)}" style="color:#fff; font-size:0.8rem; font-weight:800; text-decoration:none; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${r.description}</a>
+                <a href="product?id=${r.id}&sku=${encodeURIComponent(r.sku)}" style="color:#fff; font-size:0.8rem; font-weight:800; text-decoration:none; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${r.description}</a>
                 <div style="font-size:0.75rem; color:#fde68a; font-weight:800;">${UEC.formatMoney(r.unit_price)}</div>
                 <button type="button" class="btn btn-glass-light btn-sm" style="margin-top:6px; padding:4px 10px; font-size:0.72rem;" onclick="UEC.addToCart(${r.id}, 1, true)">+ Add to Cart</button>
               </div>
@@ -167,12 +168,12 @@
         boTotal += l.backorderQty;
         return `
           <div class="cart-item-row">
-            <a href="product.html?id=${l.id}&sku=${encodeURIComponent(l.sku)}" class="cart-thumb-box">
+            <a href="product?id=${l.id}&sku=${encodeURIComponent(l.sku)}" class="cart-thumb-box">
               <img src="${l.image_url}" alt="${l.description}">
             </a>
             <div style="min-width:0;">
               <div style="font-size:0.72rem; font-weight:800; color:var(--muted);">${l.brand} · <code>${l.sku}</code></div>
-              <a href="product.html?id=${l.id}&sku=${encodeURIComponent(l.sku)}" style="font-weight:900; font-size:0.98rem; color:#040d24; text-decoration:none; display:block; margin:2px 0 4px;">${l.description}</a>
+              <a href="product?id=${l.id}&sku=${encodeURIComponent(l.sku)}" style="font-weight:900; font-size:0.98rem; color:#040d24; text-decoration:none; display:block; margin:2px 0 4px;">${l.description}</a>
               <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                 <span style="font-size:0.82rem; font-weight:800; color:var(--navy);">${UEC.formatMoney(l.unit_price)} each</span>
                 ${l.backorderQty > 0

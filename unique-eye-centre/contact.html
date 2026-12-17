@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#040D24">
   <title>Contact &amp; Flagship HQ — Unique Eye Centre Limited</title>
@@ -9,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6.0">
+  <link rel="stylesheet" href="styles.css?v=6.1">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -17,13 +18,13 @@
   <main>
     <section class="page-hero">
       <div class="wrap">
-        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Contact &amp; Support</span></div>
+        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Contact &amp; Support</span></div>
         <div class="eyebrow"><i class="live-pulse-dot"></i><span>Direct Multi-Channel Desk · Fast Response Mon–Sat</span></div>
         <h1>Speak Directly With <span class="hl-crimson">Unique Eye Centre</span>.</h1>
         <p>Reach our Victoria Island Flagship HQ, institutional hospital procurement desk, biomedical servicing engineers, or clinical optometry team via phone, WhatsApp, email, or online inquiry.</p>
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a href="book.html" class="btn btn-white-glow btn-flash btn-lg">Book Calendar Appointment →</a>
-          <a href="branches.html" class="btn btn-glass-light btn-lg">View All Multi-State Branches</a>
+          <a href="book" class="btn btn-white-glow btn-flash btn-lg">Book Calendar Appointment →</a>
+          <a href="branches" class="btn btn-glass-light btn-lg">View All Multi-State Branches</a>
         </div>
       </div>
     </section>
@@ -38,9 +39,14 @@
 
             <div style="display:grid; gap:14px;">
               <div style="padding:14px 16px; border-radius:16px; background:#f7f9fd; border:1px solid var(--line);">
-                <div style="font-size:0.74rem; font-weight:800; color:var(--crimson); text-transform:uppercase; letter-spacing:0.06em;">Flagship Address</div>
+                <div style="font-size:0.74rem; font-weight:800; color:var(--crimson); text-transform:uppercase; letter-spacing:0.06em;">Flagship Headquarters Address</div>
                 <p id="ctAddress" style="margin:6px 0 10px; font-weight:700; color:#000; font-size:0.92rem; line-height:1.55;"></p>
-                <a id="ctMapsBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📍 Open in Google Maps</a>
+                <a id="ctMapsBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📍 Open HQ in Google Maps</a>
+              </div>
+
+              <div style="padding:14px 16px; border-radius:16px; background:#f7f9fd; border:1px solid var(--line);">
+                <div style="font-size:0.74rem; font-weight:800; color:var(--crimson); text-transform:uppercase; letter-spacing:0.06em;">All 4 Official Lagos Branch Addresses</div>
+                <div id="ctBranchesAddrGrid" class="branch-addr-mini-grid"></div>
               </div>
 
               <div style="padding:14px 16px; border-radius:16px; background:#f7f9fd; border:1px solid var(--line);">
@@ -134,8 +140,8 @@
               <p>Appointments are recommended so we can confirm whether your specific visit is scheduled for equipment demonstration, biomedical drop-off, or clinical optometry care at Victoria Island HQ, Fola Agoro, Shomolu, or Ajah.</p>
             </article>
             <article class="bento-card bento-wide">
-              <h3 style="font-size:1.15rem; margin-bottom:8px;">Which payment methods are accepted online and in-showroom?</h3>
-              <p>We support Paystack (Cards, Bank Transfer, USSD, Apple Pay), Flutterwave, Instant NIBSS/OPay Bank Transfer, PayPal, Stripe International Cards, Corporate LPO, and POS Credit/Debit Cards at our showrooms.</p>
+              <h3 style="font-size:1.15rem; margin-bottom:8px;">Which payment methods &amp; HMOs are accepted online and in-clinic?</h3>
+              <p>We support Paystack (Cards, Bank Transfer, USSD, Apple Pay), Flutterwave, Instant NIBSS/OPay Bank Transfer, PayPal, Stripe International Cards, Corporate LPO, POS Cards, plus <strong>49 Accredited HMOs</strong> (including AXA Mansard, Hygeia, Leadway, Reliance, Total Health Trust, MetroHealth, Clearline, Novo, Mediplan &amp; more — <a href="./#hmoPartnersSection" style="color:var(--crimson); font-weight:800;">view full HMO list →</a>).</p>
             </article>
           </div>
         </div>
@@ -145,7 +151,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=6.0"></script>
+  <script src="core.js?v=6.1"></script>
   <script>
     function hydrateContact() {
       const s = UEC.loadData().site;
@@ -174,6 +180,26 @@
           <strong style="font-size:0.93rem; font-weight:900; letter-spacing:-0.01em;">☎ ${item.phone}</strong>
         </a>
       `).join('');
+
+      const brHost = document.getElementById('ctBranchesAddrGrid');
+      if (brHost) {
+        const branches = UEC.loadData().branches || UEC.OFFICIAL_4_BRANCHES || [];
+        brHost.innerHTML = branches.map((b) => {
+          const mapLink = b.mapsUrl || `https://maps.google.com/?q=${encodeURIComponent(b.address || b.name)}`;
+          const primaryNum = (Array.isArray(b.directPhones) && b.directPhones[0]) ? b.directPhones[0].phone : String(b.phone || '').split('(')[0].trim();
+          const cleanTel = '+234' + primaryNum.replace(/\D/g, '').replace(/^0/, '');
+          return `
+            <div class="branch-addr-mini-card">
+              <strong>${b.isHq ? '★ ' : '📍 '}${b.name}</strong>
+              <p>${b.address}</p>
+              <div class="branch-addr-mini-actions">
+                <a href="tel:${cleanTel}" style="color:var(--crimson);">☎ ${primaryNum}</a>
+                <span style="color:#cbd5e1;">·</span>
+                <a href="${mapLink}" target="_blank" rel="noopener" style="color:var(--navy);">Google Maps ↗</a>
+              </div>
+            </div>`;
+        }).join('');
+      }
     }
 
     function buildContactPayload() {
@@ -213,6 +239,8 @@
       });
 
       UEC.mountShell('contact', { darkHeroTop: true });
+      UEC.ready.then(hydrateContact);
+      UEC.onChange(hydrateContact);
     });
   </script>
 </body>

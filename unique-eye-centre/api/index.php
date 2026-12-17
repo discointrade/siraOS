@@ -95,11 +95,11 @@ function requireRoles(array $cfg, mysqli $db, array $roles): array
 function portalRouteForRole(string $role): string
 {
     return match ($role) {
-        'md_owner' => 'admin.html?view=owner',
-        'admin', 'sub_admin', 'staff' => 'admin.html',
-        'partner_clinic' => 'vision-ai/partner.html',
-        'agent' => 'orders.html?mode=agent',
-        default => 'orders.html'
+        'md_owner' => 'admin?view=owner',
+        'admin', 'sub_admin', 'staff' => 'admin',
+        'partner_clinic' => 'vision-ai/partner',
+        'agent' => 'orders?mode=agent',
+        default => 'orders'
     };
 }
 

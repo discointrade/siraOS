@@ -96,7 +96,7 @@ class UecMailer
     public static function sendVerificationEmail(array $cfg, string $to, string $name, string $code, string $token): array
     {
         $siteUrl = rtrim((string)($cfg['site_url'] ?? 'https://uniqueeyecentreltd.com'), '/');
-        $verifyLink = "$siteUrl/index.html?verify_email=" . urlencode($to) . "&verify_token=" . urlencode($token);
+        $verifyLink = "$siteUrl/?verify_email=" . urlencode($to) . "&verify_token=" . urlencode($token);
         $safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
         $html = <<<HTML
 <!doctype html><html><body style="font-family:Inter,Arial,sans-serif;background:#f4f7fc;padding:24px;color:#0a1633;">

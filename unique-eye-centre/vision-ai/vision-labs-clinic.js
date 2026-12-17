@@ -739,7 +739,7 @@
             <div class="list-row"><div class="list-row-left"><div class="list-row-title">Contact Lens Spec: ${V.esc(cl.brand)}</div><div class="list-row-sub">OD ${V.esc(cl.odPower)} / OS ${V.esc(cl.osPower)} · BC ${V.esc(cl.bc)} · DIA ${V.esc(cl.dia)} · Next Refill: ${V.esc(cl.nextRefill)}</div></div></div>
           </div>
           <div class="cta-row" style="margin-top:12px;">
-            <a class="btn btn-sm btn-cyan" href="../shop.html" target="_blank" rel="noopener">🛍 Order Replacement Lenses / Frames</a>
+            <a class="btn btn-sm btn-cyan" href="../shop" target="_blank" rel="noopener">🛍 Order Replacement Lenses / Frames</a>
             <button class="btn btn-sm" id="btnRefillRemind">🔔 Schedule Auto-Refill Alert</button>
           </div>
         </div>
@@ -1355,7 +1355,7 @@
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">📅 Live Clinic Appointment Schedule</h2>
-            <a class="btn btn-sm btn-cyan" href="../book.html" target="_blank" rel="noopener">Open Full Web Calendar ↗</a>
+            <a class="btn btn-sm btn-cyan" href="../book" target="_blank" rel="noopener">Open Full Web Calendar ↗</a>
           </div>
           <div class="table-wrap">
             <table class="data-table">
@@ -1383,7 +1383,7 @@
             <div class="card-header"><h2 class="card-title">📊 Financial & Optical Operations</h2><span class="badge green">Live Workspace</span></div>
             <div class="stack" style="gap:9px;">
               <div class="list-row"><div class="list-row-left"><div class="list-row-title">Remote Screening Conversion Rate</div><div class="list-row-sub">AI home screenings resulting in booked clinical consultations</div></div><strong>68%</strong></div>
-              <div class="list-row"><div class="list-row-left"><div class="list-row-title">Optical & Equipment Supply Link</div><div class="list-row-sub">Direct OEM restock for Keeler, Heine, iCare, Volk, Canon & Sonomed</div></div><a class="btn btn-sm btn-primary" href="../shop.html" target="_blank" rel="noopener">Restock Hub ↗</a></div>
+              <div class="list-row"><div class="list-row-left"><div class="list-row-title">Optical & Equipment Supply Link</div><div class="list-row-sub">Direct OEM restock for Keeler, Heine, iCare, Volk, Canon & Sonomed</div></div><a class="btn btn-sm btn-primary" href="../shop" target="_blank" rel="noopener">Restock Hub ↗</a></div>
               <div class="list-row"><div class="list-row-left"><div class="list-row-title">Staff Role-Based Access Control (RBAC)</div><div class="list-row-sub">Managing Director · Ophthalmologists · Optometrists · Opticians · Biomedical Eng.</div></div><span class="badge cyan">Enforced</span></div>
             </div>
           </div>

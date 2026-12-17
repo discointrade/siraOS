@@ -8,6 +8,16 @@
 (function () {
   'use strict';
 
+  // Immediately strip any legacy .html or /index.html from the browser address bar (preserves query + hash)
+  if (typeof window !== 'undefined' && window.location && window.location.protocol !== 'file:' && window.history && window.history.replaceState) {
+    const p = window.location.pathname;
+    if (/\/index\.html$/i.test(p)) {
+      window.history.replaceState(null, '', p.replace(/index\.html$/i, '') + window.location.search + window.location.hash);
+    } else if (/\.html$/i.test(p)) {
+      window.history.replaceState(null, '', p.replace(/\.html$/i, '') + window.location.search + window.location.hash);
+    }
+  }
+
   const TOKEN_KEY = 'uec_jwt_ephemeral_v5';
   const CART_KEY  = 'uec_session_cart_v5';
   const CURR_KEY  = 'uec_session_curr_v5';
@@ -69,9 +79,10 @@
       'MAJOR AUTHORIZED DISTRIBUTOR FOR KEELER (UK)',
       'HEINE · WELCH ALLYN · ICARE · VOLK · CANON · SONOMED · GRAFTON OPTICAL · G-MEDICS · LABOMED · ZEISS',
       '4 OFFICIAL LAGOS BRANCHES: VICTORIA ISLAND HQ · FOLA AGORO · SHOMOLU · AJAH',
+      '49 ACCREDITED HMOs ACCEPTED FOR CLINICAL EYE CARE & OPTICAL DISPENSING',
       'FRONT DESK: 0805 619 9083 · MARKETING: 0805 619 9086 / 0805 619 9078 · MD: 0803 346 6876',
       'LIVE MYSQL INVENTORY · BACKORDER FULFILLMENT · NATIONWIDE 36-STATE INSURED DELIVERY',
-      'PAYSTACK · FLUTTERWAVE · OPAY · PAYPAL · STRIPE · HOSPITAL LPO'
+      'PAYSTACK · FLUTTERWAVE · OPAY · PAYPAL · STRIPE · HOSPITAL LPO · 49 HMOs'
     ],
     heroSlides: [
       {
@@ -82,9 +93,9 @@
         lead: 'Equipping Nigeria’s teaching hospitals, private eye clinics, and optometry practices with factory-authentic Keeler UK, iCare, Labomed, SK Med, Heine, Volk, Zeiss & G-Medics instruments — backed by live warehouse stock and guaranteed backorder fulfillment.',
         img: 'media/hero-showroom.jpg',
         cta1Text: 'Shop Live Inventory →',
-        cta1Href: 'shop.html',
+        cta1Href: 'shop',
         cta2Text: 'Book Consultation / Demo',
-        cta2Href: 'book.html',
+        cta2Href: 'book',
         pillLabel: 'Keeler & OEM Equipment'
       },
       {
@@ -97,20 +108,20 @@
         cta1Text: 'Explore Optical Frames Rack',
         cta1Href: '#framesRackSection',
         cta2Text: 'Book Biomedical Engineer',
-        cta2Href: 'book.html?type=biomed',
+        cta2Href: 'book?type=biomed',
         pillLabel: 'Backorders & Biomed'
       },
       {
-        eyebrow: '4 Active Lagos Branches · Victoria Island HQ · Fola Agoro · Shomolu · Ajah',
+        eyebrow: '4 Active Lagos Branches · 49 Accredited HMOs Accepted Across Lagos',
         title: 'Leadership Since 1987 & Bespoke Luxury Eyewear Boutique.',
         highlight: 'Luxury Eyewear',
         highlightClass: 'hl-gold',
-        lead: 'Led by Dr. Joe Owie, OD, FNOA (Past President of the Nigerian Optometric Association), delivering comprehensive glaucoma & retinal eye checkups, designer titanium frames, and Vision AI mobile care across Nigeria.',
+        lead: 'Led by Dr. Joe Owie, OD, FNOA (Past President of the Nigerian Optometric Association), delivering comprehensive glaucoma & retinal eye checkups, 49 accredited HMOs, designer titanium frames, and Vision AI mobile care across Nigeria.',
         img: 'media/optical-boutique.jpg',
         cta1Text: 'Meet Leadership & Team →',
-        cta1Href: 'team.html',
+        cta1Href: 'team',
         cta2Text: 'Book Medical Eye Checkup',
-        cta2Href: 'book.html?type=eye-exam',
+        cta2Href: 'book?type=eye-exam',
         pillLabel: 'Leadership & Optical'
       }
     ]
@@ -124,6 +135,7 @@
       tag: '★ Flagship Headquarters',
       isHq: true,
       address: 'Suite 101, Edo House (Edo State Liaison Office), Plot 1225, Ahmadu Bello Way / Bishop Oluwole St., Victoria Island, Lagos 106104',
+      mapsUrl: 'https://maps.google.com/?q=Suite+101+Edo+House+Ahmadu+Bello+Way+Victoria+Island+Lagos',
       phone: '0805 619 9083 (Front Desk / Retail) · 0803 346 6876 (MD)',
       directPhones: [
         { label: 'Front Desk / Retail', phone: '0805 619 9083' },
@@ -140,11 +152,12 @@
       state: 'Lagos State',
       tag: 'Lagos Mainland Hub',
       isHq: false,
-      address: 'Fola Agoro, Shomolu / Yaba Axis, Lagos Mainland (Call branch line directly to confirm clinic slot or stock pickup)',
+      address: '1 Fola Agoro St, Shomolu, Lagos',
+      mapsUrl: 'https://maps.google.com/?q=1+Fola+Agoro+St+Shomolu+Lagos+Nigeria',
       phone: '0805 619 9070',
       directPhones: [{ label: 'Fola Agoro Branch', phone: '0805 619 9070' }],
       hours: 'Mon–Fri: 8:30 AM – 5:30 PM · Sat: 9:30 AM – 3:30 PM',
-      services: ['Clinical Optometry & Eye Examinations', 'Prescription Frames & Anti-Glare Lenses', 'Contact Lenses & Eye Drops Retail', 'Mainland Order Pickup & Consultations']
+      services: ['Clinical Optometry & Eye Examinations', 'Prescription Frames & Anti-Glare Lenses', '49 Accredited HMOs Accepted', 'Mainland Order Pickup & Consultations']
     },
     {
       id: 'shomolu',
@@ -152,11 +165,12 @@
       state: 'Lagos State',
       tag: 'Lagos Mainland Hub',
       isHq: false,
-      address: 'Shomolu Commercial Axis, Lagos Mainland (Call branch line directly for optometry checkup or eyewear dispensing)',
+      address: '33 Shipeolu St, Palm Grove, Lagos 102216, Lagos, Nigeria',
+      mapsUrl: 'https://maps.google.com/?q=33+Shipeolu+St+Palm+Grove+Lagos+102216+Nigeria',
       phone: '0805 619 9072',
       directPhones: [{ label: 'Shomolu Branch', phone: '0805 619 9072' }],
       hours: 'Mon–Fri: 8:30 AM – 5:30 PM · Sat: 9:30 AM – 3:30 PM',
-      services: ['Routine Eye Screening & Refraction', 'Designer Frames & Blue-Shield Lenses', 'Ophthalmic Consumables & Contact Solutions', 'Mainland Clinic Support Desk']
+      services: ['Routine Eye Screening & Refraction', 'Designer Frames & Blue-Shield Lenses', '49 Accredited HMOs Accepted', 'Ophthalmic Consumables & Contact Solutions']
     },
     {
       id: 'ajah-lagos',
@@ -164,12 +178,66 @@
       state: 'Lagos State',
       tag: 'Lekki / Ajah Corridor',
       isHq: false,
-      address: 'Ajah / Lekki-Epe Expressway Axis, Lagos State (Call branch line ahead to confirm stock or clinical appointment)',
+      address: 'Addo Rd, Eti-Osa, Lekki 106104, Lagos',
+      mapsUrl: 'https://maps.google.com/?q=Addo+Rd+Eti-Osa+Lekki+106104+Lagos+Nigeria',
       phone: '0805 619 9077',
       directPhones: [{ label: 'Ajah Branch', phone: '0805 619 9077' }],
       hours: 'Mon–Fri: 8:30 AM – 5:30 PM · Sat: 9:30 AM – 3:30 PM',
-      services: ['Family & Pediatric Eye Checkups', 'Designer Frames & Prescription Fitting', 'Contact Lenses & Ocular Supplements', 'Lekki-Ajah Express Dispatch Hub']
+      services: ['Family & Pediatric Eye Checkups', 'Designer Frames & Prescription Fitting', '49 Accredited HMOs Accepted', 'Lekki-Ajah Express Dispatch Hub']
     }
+  ];
+
+  // Official 49 Accredited Eye Care HMOs Accepted Across Unique Eye Centre Limited
+  const ACCREDITED_HMOS = [
+    { no: '01', name: 'ALLY' },
+    { no: '02', name: 'ALTU HEALTH' },
+    { no: '03', name: 'AMAN' },
+    { no: '04', name: 'ANCHOR' },
+    { no: '05', name: 'ASHMED' },
+    { no: '06', name: 'ASPIRE' },
+    { no: '07', name: 'AXA MANSARD', alias: 'axamansard' },
+    { no: '08', name: 'BASTION' },
+    { no: '09', name: 'CENTURY MEDICAID' },
+    { no: '10', name: 'CLEARLINE' },
+    { no: '11', name: 'CROWN JEWEL' },
+    { no: '12', name: 'DIVINE MEDICAL' },
+    { no: '13', name: 'DOHEEC' },
+    { no: '14', name: 'DOT' },
+    { no: '15', name: 'FIRST MARINA' },
+    { no: '16', name: 'GNI HEALTHCARE' },
+    { no: '17', name: 'GREENSHIELD' },
+    { no: '18', name: 'GROOMING' },
+    { no: '19', name: 'HEALTHCARE PROFESSIONALS' },
+    { no: '20', name: 'HALLMARK' },
+    { no: '21', name: 'HEALTH SPRING' },
+    { no: '22', name: 'HEALTHCARE INTERNATIONAL' },
+    { no: '23', name: 'HYGEIA HMO', alias: 'hygela hygeia' },
+    { no: '24', name: 'IHMS' },
+    { no: '25', name: 'INTEGRATED HEALTHCARE' },
+    { no: '26', name: 'IVES' },
+    { no: '27', name: 'LEADWAY' },
+    { no: '28', name: 'LIFE WORTH' },
+    { no: '29', name: 'MASSLIFE' },
+    { no: '30', name: 'MB & O' },
+    { no: '31', name: 'MEDIPLAN' },
+    { no: '32', name: 'METROHEALTH' },
+    { no: '33', name: 'NEM' },
+    { no: '34', name: 'NOOR' },
+    { no: '35', name: 'NOVO' },
+    { no: '36', name: 'OCEANIC' },
+    { no: '37', name: 'PLATFORM PETROLEUM / CONSOLIDATED' },
+    { no: '38', name: 'PRECIOUS' },
+    { no: '39', name: 'PRINCETON' },
+    { no: '40', name: 'PROHEALTH' },
+    { no: '41', name: 'RELIANCE' },
+    { no: '42', name: 'ROTHAUGE' },
+    { no: '43', name: 'ROYAL CROSS MEDICAL' },
+    { no: '44', name: 'SERENE' },
+    { no: '45', name: 'TOTAL HEALTH TRUST (THT)' },
+    { no: '46', name: 'UNITED HEALTHCARE' },
+    { no: '47', name: 'VENUS' },
+    { no: '48', name: 'VEO' },
+    { no: '49', name: 'WOOT' }
   ];
 
   // Instant-render showcase of the 8 real clinic optical frames (overridden automatically by live MySQL / catalog)
@@ -347,7 +415,10 @@
       runtime.loaded = true;
       runtime.user = res.user || null;
       if (Array.isArray(res.branches) && res.branches.length) {
-        runtime.branches = res.branches;
+        runtime.branches = res.branches.map((b) => {
+          const fallback = OFFICIAL_4_BRANCHES.find((x) => x.id === b.id) || {};
+          return { ...fallback, ...b, mapsUrl: b.mapsUrl || fallback.mapsUrl || `https://maps.google.com/?q=${encodeURIComponent(b.address || b.name)}` };
+        });
       }
       if (Array.isArray(res.departments)) {
         runtime.departments = res.departments;
@@ -542,7 +613,7 @@
           <div style="font-size:2.2rem;margin-bottom:8px;">🛒</div>
           <strong style="color:#0a1633;">Your order cart is empty</strong>
           <p style="font-size:0.84rem;color:var(--muted);margin:6px 0 14px;">Browse our live MySQL inventory (74+ ophthalmic instruments &amp; designer frames). Out-of-stock &amp; bulk backorders supported!</p>
-          <a href="shop.html" class="btn btn-primary btn-sm" onclick="UEC.closeCartSheet()">Browse Live Stock →</a>
+          <a href="shop" class="btn btn-primary btn-sm" onclick="UEC.closeCartSheet()">Browse Live Stock →</a>
         </div>`;
       } else {
         listEl.innerHTML = det.lines.map((l) => {
@@ -551,11 +622,11 @@
             : `<div class="stock-ok-pill">✓ ${l.qty} In Warehouse Stock</div>`;
           return `
             <div class="cart-row">
-              <a href="product.html?id=${l.id}&sku=${encodeURIComponent(l.sku)}" style="display:block;flex-shrink:0;">
+              <a href="product?id=${l.id}&sku=${encodeURIComponent(l.sku)}" style="display:block;flex-shrink:0;">
                 <img src="${l.image_url}" alt="${l.description}" style="background:#fff;object-fit:contain;padding:3px;" onerror="if(!this.dataset.ai){this.dataset.ai='1';this.src=UEC.resolveAutoProductPhotoUrl('${l.description.replace(/'/g, '')}','${l.brand.replace(/'/g, '')}','${l.category}','${l.sku}');}">
               </a>
               <div>
-                <h4><a href="product.html?id=${l.id}&sku=${encodeURIComponent(l.sku)}" style="color:inherit;text-decoration:none;">${l.description}</a></h4>
+                <h4><a href="product?id=${l.id}&sku=${encodeURIComponent(l.sku)}" style="color:inherit;text-decoration:none;">${l.description}</a></h4>
                 <div class="cart-meta">${l.brand} · ${l.sku} · <strong>${formatMoney(l.lineNgn)}</strong></div>
                 ${boBadge}
                 <div class="qty-bar">
@@ -602,7 +673,8 @@
   function buildCalendarLinks(apt) {
     const dt = parseDateTimeToUtcStrings(apt.date, apt.time, 60);
     const title = `Unique Eye Centre: ${apt.service}`;
-    const location = `${apt.branch} — ${SITE_CONFIG.hqAddress}`;
+    const matchedBranch = runtime.branches.find((b) => apt.branch && (b.name === apt.branch || apt.branch.includes(b.name)));
+    const location = matchedBranch ? `${matchedBranch.name} — ${matchedBranch.address}` : `${apt.branch} — ${SITE_CONFIG.hqAddress}`;
     const desc = `Ref: ${apt.ref}\nClient: ${apt.name}\nPhone: ${apt.phone}\nHotline: ${SITE_CONFIG.frontDeskPhone}`;
     const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${dt.start}/${dt.end}&details=${encodeURIComponent(desc)}&location=${encodeURIComponent(location)}`;
     const outlookUrl = `https://outlook.live.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(title)}&startdt=${encodeURIComponent(dt.startIso)}&enddt=${encodeURIComponent(dt.endIso)}&body=${encodeURIComponent(desc)}&location=${encodeURIComponent(location)}`;
@@ -691,14 +763,14 @@
         ${u.must_complete_security ? `<div class="auth-msg err" style="display:block;margin-top:12px;">🔐 Mandatory first-login security hardening pending — open your portal to complete setup.</div>` : ''}
         ${u.invite_code ? `<div class="auth-info-box">Clinic Invite Code: <strong>${u.invite_code}</strong></div>` : ''}
         <div style="display:grid;gap:10px;margin-top:16px;">
-          ${isWebmaster ? `<a href="admin.html?view=dev" class="btn btn-primary btn-block">🛠️ Open Sir A Developer &amp; Full Root Console →</a>` : ''}
-          ${isMd ? `<a href="admin.html?view=owner" class="btn btn-primary btn-block">👑 Open MD Owner Executive Suite →</a>` : ''}
-          ${isStaff ? `<a href="admin.html" class="btn btn-navy btn-block">📊 Open Operations, Departments &amp; Security →</a>` : ''}
-          ${isPartner ? `<a href="vision-ai/partner.html" class="btn btn-primary btn-block">🏥 Open Partner Clinic Pro Workspace →</a>` : ''}
-          <a href="orders.html" class="btn btn-outline btn-block">🏠 My Account Dashboard &amp; Activity Log</a>
-          <a href="cart.html" class="btn btn-outline btn-block">🛒 Preview My Cart &amp; AI Check</a>
-          <a href="book.html" class="btn btn-outline btn-block">📅 My Clinic Appointments</a>
-          <a href="vision-ai/patient.html" class="btn btn-outline btn-block">👁️ Launch Vision AI Patient App</a>
+          ${isWebmaster ? `<a href="admin?view=dev" class="btn btn-primary btn-block">🛠️ Open Sir A Developer &amp; Full Root Console →</a>` : ''}
+          ${isMd ? `<a href="admin?view=owner" class="btn btn-primary btn-block">👑 Open MD Owner Executive Suite →</a>` : ''}
+          ${isStaff ? `<a href="admin" class="btn btn-navy btn-block">📊 Open Operations, Departments &amp; Security →</a>` : ''}
+          ${isPartner ? `<a href="vision-ai/partner" class="btn btn-primary btn-block">🏥 Open Partner Clinic Pro Workspace →</a>` : ''}
+          <a href="orders" class="btn btn-outline btn-block">🏠 My Account Dashboard &amp; Activity Log</a>
+          <a href="cart" class="btn btn-outline btn-block">🛒 Preview My Cart &amp; AI Check</a>
+          <a href="book" class="btn btn-outline btn-block">📅 My Clinic Appointments</a>
+          <a href="vision-ai/patient" class="btn btn-outline btn-block">👁️ Launch Vision AI Patient App</a>
           <button type="button" class="btn btn-sm" style="margin-top:8px;background:#fee2e2;color:#991b1b;border:1px solid #fecaca;" id="btnDrawerLogout">Sign Out Securely</button>
         </div>
       `;
@@ -827,12 +899,16 @@
         closeLoginDrawer();
         if (res.requires_security_setup) {
           showToast('🔐 Mandatory first-login security setup required — redirecting…');
-          window.location.href = 'admin.html?security_setup=1';
+          window.location.href = 'admin?security_setup=1';
           return;
         }
         showToast(`✓ Welcome back, ${res.user.full_name}`);
-        if (res.redirect && !window.location.pathname.endsWith(res.redirect.split('?')[0])) {
-          window.location.href = res.redirect;
+        if (res.redirect) {
+          const cleanRedir = String(res.redirect).replace(/\.html(\?|#|$)/i, '$1');
+          const curTail = window.location.pathname.replace(/\/$/, '').split('/').pop() || '';
+          if (curTail !== cleanRedir.split('?')[0]) {
+            window.location.href = cleanRedir;
+          }
         }
       } catch (err) {
         if (err.payload && err.payload.requires_verification) {
@@ -875,7 +951,7 @@
           notifyListeners();
           closeLoginDrawer();
           showToast(`✓ Welcome, ${res.user.full_name}! Opening your dashboard…`);
-          window.location.href = res.redirect || 'orders.html';
+          window.location.href = res.redirect ? String(res.redirect).replace(/\.html(\?|#|$)/i, '$1') : 'orders';
           return;
         }
         showMsg(res.message || 'Account created! You can now sign in.', false);
@@ -949,13 +1025,13 @@
     }
 
     const navItems = [
-      { id: 'home', href: 'index.html', label: 'Home' },
-      { id: 'oems', href: 'oems.html', label: 'Keeler OEMs' },
-      { id: 'shop', href: 'shop.html', label: 'Shop' },
-      { id: 'team', href: 'team.html', label: 'Team' },
-      { id: 'branches', href: 'branches.html', label: 'Branches' },
-      { id: 'outreach', href: 'outreach.html', label: 'Outreach' },
-      { id: 'contact', href: 'contact.html', label: 'Contact' }
+      { id: 'home', href: './', label: 'Home' },
+      { id: 'oems', href: 'oems', label: 'Keeler OEMs' },
+      { id: 'shop', href: 'shop', label: 'Shop' },
+      { id: 'team', href: 'team', label: 'Team' },
+      { id: 'branches', href: 'branches', label: 'Branches' },
+      { id: 'outreach', href: 'outreach', label: 'Outreach' },
+      { id: 'contact', href: 'contact', label: 'Contact' }
     ];
 
     const headerHost = document.getElementById('uecHeaderHost');
@@ -963,7 +1039,7 @@
       headerHost.innerHTML = `
         <header class="site-header ${isHeroDark ? '' : 'scrolled always-light'}" id="siteHeader">
           <div class="header-inner">
-            <a href="index.html" class="brand" aria-label="${s.companyName} Home">
+            <a href="./" class="brand" aria-label="${s.companyName} Home">
               <img src="${s.logoImg}" alt="${s.companyName} Emblem" class="brand-logo">
               <span class="brand-text-wrap">
                 <span class="brand-name">${s.shortBrand}</span>
@@ -975,9 +1051,9 @@
               ${navItems.map((n) => `<a href="${n.href}" class="${activePage === n.id ? 'active' : ''}">${n.label}</a>`).join('')}
               <div class="mobile-nav-extras">
                 <button type="button" id="mobileLoginLink" class="btn btn-primary btn-sm btn-block" onclick="UEC.openLoginDrawer('login')">👤 Sign In / Create Account</button>
-                <a href="vision-ai/download.html" class="btn btn-navy btn-sm btn-block">📱 Vision AI Mobile Suite (3 Apps)</a>
-                <a href="book.html" class="btn btn-outline btn-sm btn-block">📅 Book Checkup / Equipment Demo</a>
-                <a href="orders.html" class="btn btn-outline btn-sm btn-block">📦 Track My Orders &amp; Backorders</a>
+                <a href="vision-ai/download" class="btn btn-navy btn-sm btn-block">📱 Vision AI Mobile Suite (3 Apps)</a>
+                <a href="book" class="btn btn-outline btn-sm btn-block">📅 Book Checkup / Equipment Demo</a>
+                <a href="orders" class="btn btn-outline btn-sm btn-block">📦 Track My Orders &amp; Backorders</a>
                 <a href="tel:+234${s.frontDeskPhone.replace(/\D/g, '').replace(/^0/, '')}" class="btn btn-outline btn-sm btn-block">☎ Front Desk: ${s.frontDeskPhone}</a>
               </div>
             </nav>
@@ -997,7 +1073,7 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 <span class="auth-btn-lbl">Login</span>
               </button>
-              <a href="book.html" class="nav-cta-pill">Book Visit</a>
+              <a href="book" class="nav-cta-pill">Book Visit</a>
               <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
             </div>
           </div>
@@ -1018,8 +1094,8 @@
                 <p>Order directly from our live MySQL equipment &amp; optical frames stock, place guaranteed backorders for specialized OEM systems, or book a clinical eye exam.</p>
               </div>
               <div class="footer-cta-actions">
-                <a href="vision-ai/download.html" class="btn btn-white-glow btn-flash">📱 Vision AI Suite (3 Apps) →</a>
-                <a href="book.html" class="btn btn-glass-light">📅 Book Calendar Visit</a>
+                <a href="vision-ai/download" class="btn btn-white-glow btn-flash">📱 Vision AI Suite (3 Apps) →</a>
+                <a href="book" class="btn btn-glass-light">📅 Book Calendar Visit</a>
                 <a href="https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent(`Hello ${s.companyName}, I would like assistance from your Victoria Island HQ desk.`)}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.whatsapp} WhatsApp HQ</a>
               </div>
             </div>
@@ -1050,25 +1126,26 @@
               <div class="footer-col">
                 <h4>Shop &amp; Commerce</h4>
                 <ul>
-                  <li><a href="shop.html">Live Ophthalmic Inventory</a></li>
-                  <li><a href="index.html#framesRackSection">Optical Boutique Frames Rack</a></li>
-                  <li><a href="oems.html">Keeler &amp; Global Partner OEMs</a></li>
-                  <li><a href="orders.html">Track Orders &amp; Backorders</a></li>
-                  <li><a href="checkout.html">Secure Multi-Gateway Checkout</a></li>
+                  <li><a href="shop">Live Ophthalmic Inventory</a></li>
+                  <li><a href="./#framesRackSection">Optical Boutique Frames Rack</a></li>
+                  <li><a href="oems">Keeler &amp; Global Partner OEMs</a></li>
+                  <li><a href="./#hmoPartnersSection">49 Accredited HMOs Accepted</a></li>
+                  <li><a href="orders">Track Orders &amp; Backorders</a></li>
+                  <li><a href="checkout">Secure Multi-Gateway Checkout</a></li>
                 </ul>
               </div>
 
               <div class="footer-col">
                 <h4>Company &amp; Clinical</h4>
                 <ul>
-                  <li><a href="index.html">Flagship Home</a></li>
-                  <li><a href="team.html">MD, Staffs &amp; Advanced Directory</a></li>
-                  <li><a href="about.html">Heritage Since ${s.estYear} &amp; Repairs</a></li>
-                  <li><a href="branches.html">4 Lagos Branches &amp; Logistics</a></li>
-                  <li><a href="outreach.html">Community CSR Outreach</a></li>
-                  <li><a href="vision-ai/download.html">Vision AI Mobile Suite (Android/iOS)</a></li>
-                  <li><a href="book.html">Calendar Eye Checkup Booking</a></li>
-                  <li><a href="contact.html">Direct Contact &amp; FAQs</a></li>
+                  <li><a href="./">Flagship Home</a></li>
+                  <li><a href="team">MD, Staffs &amp; Advanced Directory</a></li>
+                  <li><a href="about">Heritage Since ${s.estYear} &amp; Repairs</a></li>
+                  <li><a href="branches">4 Lagos Branches &amp; Logistics</a></li>
+                  <li><a href="outreach">Community CSR Outreach</a></li>
+                  <li><a href="vision-ai/download">Vision AI Mobile Suite (Android/iOS)</a></li>
+                  <li><a href="book">Calendar Eye Checkup Booking</a></li>
+                  <li><a href="contact">Direct Contact &amp; FAQs</a></li>
                 </ul>
               </div>
 
@@ -1098,6 +1175,7 @@
                 <span class="trust-pill">PayPal Global</span>
                 <span class="trust-pill">Stripe 3DS</span>
                 <span class="trust-pill">Hospital LPO</span>
+                <span class="trust-pill ng">49 Accredited HMOs</span>
                 <span class="trust-pill oem">★ Keeler UK Authorized</span>
                 <span class="trust-pill oem">4 Lagos Hubs · 36-State Shipping</span>
               </div>
@@ -1113,7 +1191,7 @@
                 <span>Engineered by <strong>Nosakhare Alex Usiomoifo (Sir A)</strong></span>
               </div>
               <div class="footer-bottom-actions">
-                <a href="orders.html" class="sira-credit">📦 Track Orders</a>
+                <a href="orders" class="sira-credit">📦 Track Orders</a>
                 <button type="button" class="sira-credit" style="cursor:pointer;" onclick="UEC.openLoginDrawer('login')">👤 Account Portal (Customers · Partners · Agents)</button>
                 <button type="button" class="sira-credit" style="cursor:pointer;" onclick="window.SiraWelcomeCookie && window.SiraWelcomeCookie.openCookieSettings()">🛡️ Cookie Preferences</button>
                 <a href="https://discointrade.github.io/siraOS/founder/" target="_blank" rel="noopener" class="sira-credit">✦ Sir A Studios</a>
@@ -1176,9 +1254,9 @@
             <div class="summary-row"><span>Items Subtotal</span><strong id="cartSubtotal">₦0</strong></div>
             <div class="summary-row total"><span>Estimated Total</span><span id="cartTotal">₦0</span></div>
             <div style="display:grid;gap:8px;">
-              <a href="cart.html" class="btn btn-primary btn-flash btn-block">🔍 Review Cart &amp; AI Bundle Check →</a>
-              <a href="checkout.html" class="btn btn-navy btn-sm btn-block">🔒 Express Checkout →</a>
-              <a href="orders.html" class="btn btn-outline btn-sm btn-block">📦 Account Dashboard &amp; Orders</a>
+              <a href="cart" class="btn btn-primary btn-flash btn-block">🔍 Review Cart &amp; AI Bundle Check →</a>
+              <a href="checkout" class="btn btn-navy btn-sm btn-block">🔒 Express Checkout →</a>
+              <a href="orders" class="btn btn-outline btn-sm btn-block">📦 Account Dashboard &amp; Orders</a>
             </div>
           </div>
         </aside>`;
@@ -1222,7 +1300,7 @@
       try {
         const res = await api('ai/assist', { method: 'POST', body: { mode: 'concierge', query: q } });
         const recs = (res.recommended || []).slice(0, 2).map((r) => `
-          <a href="product.html?id=${r.id}&sku=${encodeURIComponent(r.sku)}" style="display:flex;gap:8px;align-items:center;margin-top:8px;padding:7px 9px;border-radius:12px;background:rgba(255,255,255,0.10);color:#fff;text-decoration:none;border:1px solid rgba(125,211,252,0.25);">
+          <a href="product?id=${r.id}&sku=${encodeURIComponent(r.sku)}" style="display:flex;gap:8px;align-items:center;margin-top:8px;padding:7px 9px;border-radius:12px;background:rgba(255,255,255,0.10);color:#fff;text-decoration:none;border:1px solid rgba(125,211,252,0.25);">
             <img src="${resolveProductImage(r.image_url, r.description, r.brand, r.category, r.sku)}" style="width:38px;height:38px;object-fit:contain;background:#fff;border-radius:8px;padding:2px;">
             <span style="min-width:0;flex:1;"><strong style="display:block;font-size:0.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.description}</strong><small style="color:#fde68a;">${formatMoney(r.unit_price)} · View Product →</small></span>
           </a>`).join('');
@@ -1230,7 +1308,7 @@
         if (target) target.innerHTML = `<div style="white-space:pre-wrap;color:#e2eeff;">${(res.answer || '').replace(/</g,'&lt;')}</div>${recs}`;
       } catch (err) {
         const target = document.getElementById(pendingId);
-        if (target) target.textContent = 'AI advisor unavailable right now. Call 0805 619 9083 or browse shop.html.';
+        if (target) target.textContent = 'AI advisor unavailable right now. Call 0805 619 9083 or browse our Live Shop.';
       } finally {
         btn.disabled = false;
         log.scrollTop = log.scrollHeight;
@@ -1328,6 +1406,7 @@
     ICONS,
     SITE_CONFIG,
     OFFICIAL_4_BRANCHES,
+    ACCREDITED_HMOS,
     CURRENCY_RATES,
     CAT_LABELS,
     ready: readyPromise,
