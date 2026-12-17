@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Unique Eye Centre — Clinic OS | 6-Branch Clinical &amp; Enterprise Operations</title>
-  <meta name="description" content="Official Flagship Clinical & Enterprise Operations OS strictly for Unique Eye Centre Limited (Est. 1987 · Dr. Joe Owie, MD). Victoria Island HQ, Fola Agoro, Shomolu, Ajah, Palm Groove & Garki Abuja." />
+  <title>Unique Eye Centre — Clinic OS | 4-Branch Clinical &amp; Enterprise Operations</title>
+  <meta name="description" content="Official Flagship Clinical & Enterprise Operations OS strictly for Unique Eye Centre Limited (Est. 1987 · Dr. Joe Owie, OD, FNOA). Victoria Island HQ, Fola Agoro, Shomolu & Ajah." />
   <meta name="author" content="Nosakhare Alex Usiomoifo (Sir A) — Sir A Studios & NT Network Solutions" />
   <meta name="theme-color" content="#040b1d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -26,12 +26,13 @@
         <img src="./icon-clinic-192.png" alt="Unique Eye Centre Clinic OS" class="side-brand-icon" />
         <div class="side-brand-meta">
           <div class="side-brand-title">Unique Eye Clinic OS</div>
-          <div class="side-brand-sub">Flagship 6-Branch Operations</div>
+          <div class="side-brand-sub">Flagship 4-Branch Operations</div>
         </div>
       </div>
 
       <div class="side-group-label">Clinical Operations</div>
-      <button class="nav-item" data-nav="command"><span class="nav-icon">🏛️</span><span>6-Branch Command</span><span class="nav-badge">HQ</span></button>
+      <button class="nav-item" data-nav="command"><span class="nav-icon">🏛️</span><span>4-Branch Command</span><span class="nav-badge">HQ</span></button>
+      <button class="nav-item" data-nav="md_owner" id="navMdOwner" style="display:none;background:linear-gradient(135deg,rgba(217,119,6,0.22),rgba(180,83,9,0.16));border-color:rgba(251,191,36,0.45);color:#fde68a;"><span class="nav-icon">👑</span><span>MD Owner Executive</span><span class="nav-badge gold">CEO</span></button>
       <button class="nav-item" data-nav="inbox"><span class="nav-icon">📷</span><span>Screening &amp; Triage Inbox</span><span class="nav-badge emerald">Live</span></button>
       <button class="nav-item" data-nav="doctor"><span class="nav-icon">🩺</span><span>Doctor EHR &amp; Telemed</span></button>
       <button class="nav-item" data-nav="appts"><span class="nav-icon">📅</span><span>Branch Appointments</span></button>
@@ -51,7 +52,7 @@
           </span>
         </button>
         <a class="btn btn-sm btn-cyan btn-block" href="./download.html">📲 App Suite Downloads</a>
-        <a class="btn btn-sm btn-block" href="https://discointrade.github.io/siraOS/unique-eye-centre/admin.html" target="_blank" rel="noopener">↗ Web CMS Admin Portal</a>
+        <a class="btn btn-sm btn-block" href="../admin.html">↗ Web Operations &amp; Excel ERP</a>
       </div>
     </aside>
 
@@ -62,11 +63,12 @@
           <div class="tenant-pill" style="cursor:default;">
             <span class="tenant-dot" style="background:#d41e28;"></span>
             <span class="tenant-pill-name">Unique Eye Centre HQ</span>
-            <span class="tenant-tier-tag">UEC-1987 · 6 HUBS</span>
+            <span class="tenant-tier-tag">UEC-1987 · 4 HUBS</span>
           </div>
         </div>
 
         <div class="top-right">
+          <button class="btn btn-sm btn-cyan" id="btnOpenStaffAuth" style="padding:6px 11px;font-size:0.75rem;">👤 Sign In</button>
           <select id="currSelect" class="icon-chip" aria-label="Currency" style="padding:0 8px;width:auto;">
             <option value="NGN">₦ NGN</option><option value="USD">$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option>
           </select>
@@ -123,7 +125,7 @@
           <img src="./icon-clinic-192.png" alt="Unique Eye Clinic OS" style="width:52px;height:52px;border-radius:14px;" />
           <div>
             <h2 style="margin:0;font-size:1.1rem;">Unique Eye Centre — Clinic OS v2.0</h2>
-            <div class="card-sub">Flagship 6-Branch Clinical &amp; Enterprise Suite · com.uniqueeye.visionai.clinic</div>
+            <div class="card-sub">Flagship 4-Branch Clinical &amp; Enterprise Suite · com.uniqueeye.visionai.clinic</div>
           </div>
         </div>
         <button type="button" class="icon-chip" id="btnCloseDevModal" aria-label="Close">✕</button>
@@ -136,6 +138,35 @@
         <a class="btn btn-sm btn-cyan" href="https://discointrade.github.io/siraOS/founder/" target="_blank" rel="noopener">👤 Founder Dossier</a>
         <a class="btn btn-sm" href="../index.html">🌐 Unique Eye Website</a>
       </div>
+    </div>
+  </div>
+
+  <!-- Unified Staff / Executive Account Sign-In Modal (MD Owner Suite unlocks ONLY on MD JWT login!) -->
+  <div class="modal-overlay" id="staffAuthModal" role="dialog" aria-modal="true" aria-label="Account Sign In">
+    <div class="modal-box" style="max-width:410px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;font-size:1.08rem;">👤 Unique Eye Centre Account</h2>
+          <div class="card-sub">JWT-verified @uniqueeyecentreltd.com sign-in</div>
+        </div>
+        <button type="button" class="icon-chip" id="btnCloseStaffAuth" aria-label="Close">✕</button>
+      </div>
+      <div id="staffAuthSignedInBox" style="display:none;margin-bottom:12px;">
+        <div class="list-row" style="margin-bottom:10px;">
+          <div class="list-row-left">
+            <div class="list-row-title" id="staffAuthName">—</div>
+            <div class="list-row-sub" id="staffAuthMeta">—</div>
+          </div>
+          <span class="badge green">JWT Active</span>
+        </div>
+        <button type="button" class="btn btn-danger btn-block" id="btnStaffLogout">Sign Out</button>
+      </div>
+      <form id="staffAuthForm" style="display:grid;gap:10px;">
+        <input type="email" id="staffAuthEmail" required placeholder="name@uniqueeyecentreltd.com" autocomplete="email" />
+        <input type="password" id="staffAuthPass" required placeholder="Password" autocomplete="current-password" />
+        <div id="staffAuthErr" style="display:none;color:#fca5a5;font-size:0.78rem;font-weight:700;"></div>
+        <button type="submit" id="staffAuthSubmit" class="btn btn-primary btn-block">Sign In Securely →</button>
+      </form>
     </div>
   </div>
 
@@ -164,8 +195,24 @@
         document.querySelectorAll('[data-nav]').forEach((el) => el.classList.toggle('active', el.dataset.nav === V.state.activeTab));
         document.querySelectorAll('[data-dock]').forEach((el) => el.classList.toggle('active', el.dataset.dock === V.state.activeTab && !el.classList.contains('scan-highlight')));
 
+        const isMd = C.isMdOwnerAuthenticated();
+        const authU = C.getAuthUser();
+        const mdNavEl = document.getElementById('navMdOwner');
+        if (mdNavEl) mdNavEl.style.display = isMd ? 'flex' : 'none';
+        const authBtn = document.getElementById('btnOpenStaffAuth');
+        if (authBtn) {
+          authBtn.textContent = authU ? (isMd ? '👑 MD Owner' : '👤 ' + authU.full_name.split(' ')[0]) : '👤 Sign In';
+        }
+        document.getElementById('staffAuthSignedInBox').style.display = authU ? 'block' : 'none';
+        document.getElementById('staffAuthForm').style.display = authU ? 'none' : 'grid';
+        if (authU) {
+          document.getElementById('staffAuthName').textContent = authU.full_name;
+          document.getElementById('staffAuthMeta').textContent = `${authU.email} · ${authU.role.replace('_', ' ').toUpperCase()}`;
+        }
+
         const tab = V.state.activeTab;
-        if (tab === 'command') C.renderClinicCommandView(viewStage);
+        if (tab === 'md_owner') C.renderMdOwnerView(viewStage);
+        else if (tab === 'command') C.renderClinicCommandView(viewStage);
         else if (tab === 'inbox') C.renderClinicInboxView(viewStage);
         else if (tab === 'doctor') C.renderClinicDoctorView(viewStage);
         else if (tab === 'appts') C.renderClinicApptsView(viewStage);
@@ -201,6 +248,39 @@
           V.state.unlocked = true; document.getElementById('unlockPinInput').value = ''; V.toast('Clinic OS unlocked!'); V.emit();
         } else V.toast('Incorrect Staff PIN (default 1987).');
       });
+
+      const staffAuthModal = document.getElementById('staffAuthModal');
+      document.getElementById('btnOpenStaffAuth').addEventListener('click', () => { closeDrawer(); staffAuthModal.classList.add('open'); });
+      document.getElementById('btnCloseStaffAuth').addEventListener('click', () => staffAuthModal.classList.remove('open'));
+      staffAuthModal.addEventListener('click', (e) => { if (e.target === staffAuthModal) staffAuthModal.classList.remove('open'); });
+      document.getElementById('staffAuthForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('staffAuthErr');
+        errEl.style.display = 'none';
+        const btn = document.getElementById('staffAuthSubmit');
+        btn.disabled = true; btn.textContent = 'Signing in...';
+        try {
+          const u = await C.loginClinicAccount(
+            document.getElementById('staffAuthEmail').value.trim(),
+            document.getElementById('staffAuthPass').value
+          );
+          staffAuthModal.classList.remove('open');
+          document.getElementById('staffAuthForm').reset();
+          V.toast(u.role === 'md_owner' ? '👑 MD Owner Executive Suite Unlocked!' : `✓ Signed in as ${u.full_name}`);
+        } catch (err) {
+          errEl.textContent = err.message || 'Sign-in failed.';
+          errEl.style.display = 'block';
+        } finally {
+          btn.disabled = false; btn.textContent = 'Sign In Securely →';
+        }
+      });
+      document.getElementById('btnStaffLogout').addEventListener('click', async () => {
+        await C.logoutClinicAccount();
+        staffAuthModal.classList.remove('open');
+        V.toast('Signed out.');
+      });
+
+      C.restoreJwtSession().then(() => renderApp());
 
       const params = new URLSearchParams(window.location.search);
       if (params.get('tab')) V.setTab(params.get('tab'));

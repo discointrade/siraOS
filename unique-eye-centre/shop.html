@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#040D24">
-  <title>Online Ophthalmic Shop (28+ Products &amp; Services) — Unique Eye Centre Limited</title>
+  <title>Live Ophthalmic Shop &amp; Backorder Store (82+ Items) — Unique Eye Centre Limited</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.4">
+  <link rel="stylesheet" href="styles.css?v=5.0">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -17,13 +17,13 @@
   <main>
     <section class="page-hero">
       <div class="wrap">
-        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Online Shop</span></div>
-        <div class="eyebrow"><i class="live-pulse-dot"></i><span>28+ Live Ophthalmic Products &amp; Services · Side-by-Side Compare · Save Quotes</span></div>
-        <h1>Online <span class="hl-crimson">Ophthalmic Equipment,</span> Consumables &amp; Optical Store.</h1>
-        <p>Live warehouse stock synced directly with our Admin CMS—featuring Keeler UK slit lamps &amp; BIOs, Canon OCT &amp; fundus cameras, iCare tonometers, Volk lenses, optical lab edgers, photochromic eyewear, and hospital biomedical contracts.</p>
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Online Shop &amp; Live Stock</span></div>
+        <div class="eyebrow"><i class="live-pulse-dot"></i><span>Live MySQL Stock Inventory · Backorder Ordering Enabled · Auto-Generated Studio Previews</span></div>
+        <h1>Online <span class="hl-crimson">Ophthalmic Equipment,</span> Frames &amp; Clinical Store.</h1>
+        <p>Browse our complete 74-item official Stock Inventory Report plus our Luxury Optical Frames Rack. Need an out-of-stock unit or quantities greater than current warehouse stock? Order directly online on <strong>Guaranteed Backorder</strong> with clear delivery lead times.</p>
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
           <a href="checkout.html" class="btn btn-white-glow btn-flash btn-lg">Go to Checkout →</a>
-          <a href="orders.html" class="btn btn-primary btn-lg">📦 My Orders &amp; Saved Quotes</a>
+          <a href="orders.html" class="btn btn-primary btn-lg">📦 Track Orders &amp; Backorders</a>
           <a href="checkout.html?mode=proforma" class="btn btn-glass-light btn-lg">📄 Hospital Pro-Forma / LPO</a>
         </div>
       </div>
@@ -35,43 +35,48 @@
           <div class="shop-top-row">
             <div class="search-box">
               <span>🔍</span>
-              <input type="search" id="shopSearch" placeholder="Search Keeler BIO, OCT scanner, Visual Field, iCare, Volk 20D, Optical Edger, AREDS2, SKU...">
+              <input type="search" id="shopSearch" placeholder="Search Keeler, iCare, Labomed OPM, SK Med Fundus, Zeiss, A/B Scan, FreshKon, Frames, S/N...">
             </div>
-            <select class="filter-select" id="brandSelect" aria-label="Filter by Partner Brand">
-              <option value="ALL">All Partner Brands</option>
-              <option value="Keeler">★ Keeler (Major Partner)</option>
-              <option value="Heine">Heine</option>
-              <option value="Welch Allyn">Welch Allyn</option>
-              <option value="iCare">iCare</option>
-              <option value="Volk">Volk</option>
-              <option value="Canon">Canon</option>
-              <option value="Sonomed">Sonomed</option>
-              <option value="Grafton Optical">Grafton Optical</option>
+            <select class="filter-select" id="brandSelect" aria-label="Filter by Brand">
+              <option value="ALL">All Brands / OEMs</option>
+              <option value="Keeler">★ Keeler (UK)</option>
+              <option value="iCare">iCare (Finland)</option>
+              <option value="SK Med">SK Med</option>
+              <option value="Labomed">Labomed</option>
+              <option value="Zeiss">Zeiss</option>
               <option value="G-medics">G-medics</option>
-              <option value="Sun Kingdom">Sun Kingdom</option>
-              <option value="Unique Eye Care">Unique Eye Care / Clinical</option>
+              <option value="Topcon">Topcon</option>
+              <option value="FreshKon">FreshKon</option>
+              <option value="Unique Eye Optical">Unique Eye Optical Frames</option>
+            </select>
+            <select class="filter-select" id="availSelect" aria-label="Filter by Availability">
+              <option value="ALL">All (In Stock + Backorder)</option>
+              <option value="instock">In Warehouse Stock Only</option>
+              <option value="backorder">Backorder Items (Qty 0)</option>
             </select>
             <select class="filter-select" id="sortSelect" aria-label="Sort Products">
-              <option value="featured">Sort: Featured</option>
+              <option value="sn-asc">Sort: Excel S/N Order</option>
+              <option value="featured">Sort: Featured First</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
-              <option value="stock-desc">Availability: Highest Stock</option>
+              <option value="stock-desc">Highest Quantity First</option>
             </select>
           </div>
 
           <div class="cat-tabs" id="catTabs" role="tablist">
-            <button type="button" class="cat-tab active" data-cat="ALL">All Products &amp; Services</button>
-            <button type="button" class="cat-tab" data-cat="diagnostics">Diagnostic Instruments</button>
-            <button type="button" class="cat-tab" data-cat="imaging">Imaging, OCT &amp; Labs</button>
-            <button type="button" class="cat-tab" data-cat="consumables">Lenses, Spares &amp; Consumables</button>
-            <button type="button" class="cat-tab" data-cat="optical">Optical &amp; Supplements</button>
-            <button type="button" class="cat-tab" data-cat="services">Clinical, Setup &amp; AMC Services</button>
+            <button type="button" class="cat-tab active" data-cat="ALL">All Inventory</button>
+            <button type="button" class="cat-tab" data-cat="diagnostics">Diagnostics &amp; Tonometers</button>
+            <button type="button" class="cat-tab" data-cat="imaging">Imaging, Scans &amp; OPM</button>
+            <button type="button" class="cat-tab" data-cat="surgical">Surgical Sets &amp; Kits</button>
+            <button type="button" class="cat-tab" data-cat="optical_frames">👓 Optical Frames Rack</button>
+            <button type="button" class="cat-tab" data-cat="optical_lab">Optical Lab &amp; Workshop</button>
+            <button type="button" class="cat-tab" data-cat="consumables">Charts, Strips &amp; Solutions</button>
           </div>
         </div>
 
         <div class="shop-status-bar">
           <div id="shopResultCount">Loading live inventory...</div>
-          <div>Tap <strong>♥</strong> to shortlist · Tap <strong>⚖</strong> to compare up to 3 instruments side-by-side</div>
+          <div>⏳ <strong>Backorders Supported:</strong> Order out-of-stock units or quantities exceeding warehouse stock with guaranteed lead times.</div>
         </div>
 
         <div class="products-grid" id="productsGrid"></div>
@@ -79,208 +84,116 @@
     </section>
   </main>
 
-  <!-- Floating Side-by-Side Compare Dock -->
-  <div class="compare-dock" id="compareDock" aria-live="polite">
-    <span style="font-size:0.82rem; font-weight:800;">⚖ Spec Compare (<span id="compareCount">0</span>/3)</span>
-    <button type="button" class="btn btn-primary btn-sm" style="padding:6px 14px;" onclick="openCompareModal()">Compare Now →</button>
-    <button type="button" class="btn btn-glass-light btn-sm" style="padding:6px 12px;" onclick="UEC.clearCompare()">Clear</button>
-  </div>
-
-  <!-- Quick-View Modal -->
-  <div class="modal-wrap" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div>
-          <span class="bento-kicker" id="qvBrand">Partner Brand</span>
-          <h3 id="qvTitle">Product Details</h3>
-        </div>
-        <button type="button" class="icon-close" onclick="closeQuickView()" aria-label="Close">✕</button>
-      </div>
-      <div id="qvBody"></div>
-    </div>
-  </div>
-
-  <!-- Side-by-Side Spec Comparison Modal -->
-  <div class="modal-wrap" id="compareModal" role="dialog" aria-modal="true" aria-label="Instrument Comparison">
-    <div class="modal-card" style="width:min(940px,100%);">
-      <div class="modal-head">
-        <div>
-          <span class="bento-kicker">CLINICAL PROCUREMENT COMPARE</span>
-          <h3>Side-by-Side Equipment &amp; Price Comparison</h3>
-        </div>
-        <button type="button" class="icon-close" onclick="closeCompareModal()" aria-label="Close">✕</button>
-      </div>
-      <div id="compareBody" class="admin-table-wrap"></div>
-    </div>
-  </div>
-
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=4.2"></script>
+  <script src="core.js?v=5.0"></script>
   <script>
-    const shopState = { cat: 'ALL', brand: 'ALL', search: '', sort: 'featured' };
+    const shopState = { cat: 'ALL', brand: 'ALL', avail: 'ALL', search: '', sort: 'sn-asc' };
 
     function renderShop() {
       const data = UEC.loadData();
-      const wish = UEC.getWishlist();
-      const comp = UEC.getCompare();
       const q = shopState.search.trim().toLowerCase();
-      let list = data.products.filter((p) => {
+      let list = (data.inventory || []).filter((p) => {
         if (!p.active) return false;
-        if (shopState.cat !== 'ALL' && p.cat !== shopState.cat) return false;
-        if (shopState.brand !== 'ALL' && p.brand !== shopState.brand) return false;
+        if (shopState.cat !== 'ALL' && p.category !== shopState.cat) return false;
+        if (shopState.brand !== 'ALL' && p.brand.toLowerCase() !== shopState.brand.toLowerCase()) return false;
+        if (shopState.avail === 'instock' && p.quantity <= 0) return false;
+        if (shopState.avail === 'backorder' && p.quantity > 0) return false;
         if (q) {
-          const hay = `${p.name} ${p.sku} ${p.brand} ${p.catLabel} ${p.desc} ${(p.specs || []).join(' ')}`.toLowerCase();
+          const hay = `${p.sn} ${p.description} ${p.sku} ${p.brand} ${p.catLabel} ${p.short_desc} ${p.backorder_lead_time}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
-      if (shopState.sort === 'price-asc') list.sort((a, b) => a.priceNgn - b.priceNgn);
-      else if (shopState.sort === 'price-desc') list.sort((a, b) => b.priceNgn - a.priceNgn);
-      else if (shopState.sort === 'stock-desc') list.sort((a, b) => b.stock - a.stock);
 
+      if (shopState.sort === 'sn-asc') list.sort((a, b) => a.sn - b.sn);
+      else if (shopState.sort === 'featured') list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.sn - b.sn);
+      else if (shopState.sort === 'price-asc') list.sort((a, b) => a.unit_price - b.unit_price);
+      else if (shopState.sort === 'price-desc') list.sort((a, b) => b.unit_price - a.unit_price);
+      else if (shopState.sort === 'stock-desc') list.sort((a, b) => b.quantity - a.quantity);
+
+      const inStockCnt = list.filter((x) => x.quantity > 0).length;
+      const boCnt = list.length - inStockCnt;
       document.getElementById('shopResultCount').innerHTML =
-        `Showing <strong>${list.length}</strong> live catalog items${shopState.brand !== 'ALL' ? ` · Brand: <strong>${shopState.brand}</strong>` : ''}`;
+        `Showing <strong>${list.length}</strong> live items (<strong>${inStockCnt}</strong> in stock · <strong>${boCnt}</strong> backorder-ready)`;
 
       const grid = document.getElementById('productsGrid');
       if (!list.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1; background:#fff; border:1px solid var(--line); border-radius:22px; padding:42px 24px; text-align:center;">
-          <h3>No matching items found</h3>
-          <p style="color:var(--muted); margin:8px 0 16px;">Reset your filters or request a custom institutional OEM quote.</p>
-          <button type="button" class="btn btn-navy btn-sm" onclick="resetFilters()">Reset All Filters</button>
+        grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:22px;padding:42px 24px;text-align:center;">
+          <h3>No matching inventory items found</h3>
+          <p style="color:var(--muted);margin:8px 0 16px;">Reset your filters or request a direct custom institutional procurement quote.</p>
+          <button type="button" class="btn btn-navy btn-sm" onclick="resetShopFilters()">Reset Filters</button>
         </div>`;
         return;
       }
 
       grid.innerHTML = list.map((p) => {
-        const isService = p.cat === 'services';
-        const stCls = p.stock <= 0 ? 'out' : (!isService && p.stock <= p.lowStockAt ? 'low' : '');
-        const stTxt = isService ? 'Bookable Online' : (p.stock <= 0 ? 'Out of Stock' : (p.stock <= p.lowStockAt ? `Low Stock (${p.stock})` : `In Stock (${p.stock})`));
-        const isW = wish.includes(p.id);
-        const isC = comp.includes(p.id);
+        const isBo = p.quantity <= 0;
+        const stCls = isBo ? 'backorder' : (p.quantity <= 2 ? 'low' : '');
+        const stTxt = isBo ? `⏳ Backorder · ${p.backorder_lead_time}` : `In Stock: ${p.quantity}`;
         return `
           <article class="product-card" data-specular>
             <div class="prod-img-wrap">
-              <img src="${p.img}" alt="${p.name}" decoding="async" style="cursor:pointer;" onclick="openQuickView('${p.id}')">
-              <span class="prod-badge ${p.badgeClass}">${p.badge}</span>
-              <div class="prod-img-actions">
-                <button type="button" class="prod-icon-btn ${isW ? 'active' : ''}" title="Save to Shortlist" onclick="UEC.toggleWishlist('${p.id}')">${isW ? '♥' : '♡'}</button>
-                <button type="button" class="prod-icon-btn ${isC ? 'active' : ''}" title="Compare Specs" onclick="UEC.toggleCompare('${p.id}')">⚖</button>
-              </div>
-              <span class="prod-brand-pill">${p.brand}</span>
+              <img src="${p.image_url}" alt="${p.description}" loading="lazy" onerror="this.src=UEC.generateProductImageDataUri('${p.description.replace(/'/g, '')}','${p.brand.replace(/'/g, '')}','${p.category}','${p.sku}')">
+              <span class="prod-badge">${p.brand}</span>
+              <span class="prod-brand-pill">S/N #${p.sn}</span>
             </div>
             <div class="prod-body">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
                 <span class="prod-cat" style="margin:0;">${p.catLabel}</span>
                 <span class="stock-pill ${stCls}">${stTxt}</span>
               </div>
-              <h3 class="prod-title" style="cursor:pointer;" onclick="openQuickView('${p.id}')">${p.name}</h3>
-              <p class="prod-desc">${p.desc}</p>
+              <h3 class="prod-title">${p.description}</h3>
+              <p class="prod-desc">${p.short_desc}</p>
               <div class="prod-price-row">
-                <span class="prod-price">${UEC.formatMoney(p.priceNgn, p.priceUsd)}</span>
-                <span class="prod-unit">${p.sku} · ${p.unit}</span>
+                <span class="prod-price">${p.unit_price > 0 ? UEC.formatMoney(p.unit_price) : 'Quote / Call'}</span>
+                <span class="prod-unit">Backorder Est: <strong>${p.backorder_lead_time}</strong></span>
               </div>
-              <div class="prod-actions">
-                <button type="button" class="btn btn-primary btn-sm" ${p.stock <= 0 ? 'disabled' : ''} onclick="UEC.addToCart('${p.id}', 1, false)">${p.stock <= 0 ? 'Backorder Only' : '+ Add to Cart'}</button>
-                <button type="button" class="btn-quote-icon" onclick="openQuickView('${p.id}')">Specs</button>
+              <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
+                <input type="number" min="1" max="500" value="1" id="qty-${p.id}" aria-label="Order quantity for ${p.description}" style="width:68px;padding:8px 8px;border-radius:10px;border:1.5px solid var(--line);font-weight:800;text-align:center;">
+                <button type="button" class="btn ${isBo ? 'btn-navy' : 'btn-primary'} btn-sm" style="flex:1;" onclick="UEC.addToCart(${p.id}, Number(document.getElementById('qty-${p.id}').value || 1))">
+                  ${isBo ? '⏳ Order on Backorder' : '+ Add to Cart'}
+                </button>
               </div>
             </div>
           </article>`;
       }).join('');
-      syncCompareDock();
     }
 
-    function syncCompareDock() {
-      const comp = UEC.getCompare();
-      document.getElementById('compareCount').textContent = String(comp.length);
-      document.getElementById('compareDock').classList.toggle('open', comp.length > 0);
-    }
-
-    window.openCompareModal = function () {
-      const data = UEC.loadData();
-      const items = UEC.getCompare().map((id) => data.products.find((p) => p.id === id)).filter(Boolean);
-      if (!items.length) return;
-      document.getElementById('compareBody').innerHTML = `
-        <table class="admin-table">
-          <thead>
-            <tr>
-              <th>Specification</th>
-              ${items.map((p) => `<th><strong>${p.name}</strong><br><small style="color:var(--crimson);">${p.brand} · ${p.sku}</small></th>`).join('')}
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Price</strong></td>${items.map((p) => `<td><strong style="font-size:1.05rem; color:#000;">${UEC.formatMoney(p.priceNgn, p.priceUsd)}</strong></td>`).join('')}</tr>
-            <tr><td><strong>Category</strong></td>${items.map((p) => `<td>${p.catLabel}</td>`).join('')}</tr>
-            <tr><td><strong>Availability</strong></td>${items.map((p) => `<td><span class="stock-pill">${p.cat === 'services' ? 'Bookable Online' : p.stock + ' units in stock'}</span></td>`).join('')}</tr>
-            <tr><td><strong>Package / Unit</strong></td>${items.map((p) => `<td>${p.unit}</td>`).join('')}</tr>
-            <tr><td><strong>Key Clinical Specs</strong></td>${items.map((p) => `<td><ul style="margin:0; padding-left:16px; display:grid; gap:5px; font-size:0.8rem;">${(p.specs || []).map((s) => `<li>${s}</li>`).join('')}</ul></td>`).join('')}</tr>
-            <tr><td><strong>Action</strong></td>${items.map((p) => `<td><button type="button" class="btn btn-primary btn-sm" onclick="UEC.addToCart('${p.id}', 1, true); closeCompareModal();">+ Add to Cart</button></td>`).join('')}</tr>
-          </tbody>
-        </table>`;
-      document.getElementById('compareModal').classList.add('open');
-    };
-    window.closeCompareModal = () => document.getElementById('compareModal').classList.remove('open');
-
-    window.resetFilters = function () {
-      shopState.cat = 'ALL'; shopState.brand = 'ALL'; shopState.search = ''; shopState.sort = 'featured';
+    function resetShopFilters() {
+      shopState.cat = 'ALL'; shopState.brand = 'ALL'; shopState.avail = 'ALL'; shopState.search = ''; shopState.sort = 'sn-asc';
       document.getElementById('shopSearch').value = '';
       document.getElementById('brandSelect').value = 'ALL';
-      document.getElementById('sortSelect').value = 'featured';
+      document.getElementById('availSelect').value = 'ALL';
+      document.getElementById('sortSelect').value = 'sn-asc';
       document.querySelectorAll('#catTabs .cat-tab').forEach((b) => b.classList.toggle('active', b.dataset.cat === 'ALL'));
       renderShop();
-    };
-
-    window.openQuickView = function (id) {
-      const data = UEC.loadData();
-      const p = data.products.find((x) => x.id === id);
-      if (!p) return;
-      document.getElementById('qvBrand').textContent = `${p.brand} · SKU ${p.sku} · ${p.catLabel}`;
-      document.getElementById('qvTitle').textContent = p.name;
-      document.getElementById('qvBody').innerHTML = `
-        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px; align-items:start;">
-          <div style="border-radius:18px; overflow:hidden; border:1px solid var(--line);"><img src="${p.img}" alt="${p.name}" style="width:100%; aspect-ratio:4/3; object-fit:cover;"></div>
-          <div>
-            <div style="font-family:var(--font-display); font-size:1.75rem; font-weight:900; color:#000; margin-bottom:4px;">${UEC.formatMoney(p.priceNgn, p.priceUsd)}</div>
-            <div style="font-size:0.82rem; color:var(--emerald); font-weight:800; margin-bottom:12px;">✓ ${p.unit} · Stock Available: ${p.cat === 'services' ? 'Open Slots' : p.stock + ' units'}</div>
-            <p style="font-size:0.9rem; color:var(--muted); margin:0 0 14px;">${p.desc}</p>
-            <ul class="bento-checks" style="margin-bottom:18px;">${(p.specs || []).map((s) => `<li>${s}</li>`).join('')}</ul>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary btn-flash" onclick="UEC.addToCart('${p.id}', 1, true); closeQuickView();">Add &amp; Open Cart</button>
-              <a href="checkout.html" onclick="UEC.addToCart('${p.id}', 1, false)" class="btn btn-navy">Buy Now →</a>
-              <button type="button" class="btn btn-outline btn-sm" onclick="UEC.toggleWishlist('${p.id}')">♥ Shortlist</button>
-            </div>
-          </div>
-        </div>`;
-      document.getElementById('quickViewModal').classList.add('open');
-    };
-    window.closeQuickView = () => document.getElementById('quickViewModal').classList.remove('open');
+    }
 
     document.addEventListener('DOMContentLoaded', () => {
-      const params = new URLSearchParams(location.search);
-      if (params.get('brand')) {
-        shopState.brand = params.get('brand');
-        document.getElementById('brandSelect').value = shopState.brand;
-      }
+      UEC.mountShell('shop', { darkHeroTop: true });
+      const params = new URLSearchParams(window.location.search);
       if (params.get('cat')) {
         shopState.cat = params.get('cat');
         document.querySelectorAll('#catTabs .cat-tab').forEach((b) => b.classList.toggle('active', b.dataset.cat === shopState.cat));
       }
-      UEC.mountShell('shop', { darkHeroTop: true });
       renderShop();
+      UEC.ready.then(renderShop);
+      UEC.onChange(renderShop);
+      window.addEventListener('uec:currency-change', renderShop);
 
+      document.getElementById('shopSearch').addEventListener('input', (e) => { shopState.search = e.target.value; renderShop(); });
+      document.getElementById('brandSelect').addEventListener('change', (e) => { shopState.brand = e.target.value; renderShop(); });
+      document.getElementById('availSelect').addEventListener('change', (e) => { shopState.avail = e.target.value; renderShop(); });
+      document.getElementById('sortSelect').addEventListener('change', (e) => { shopState.sort = e.target.value; renderShop(); });
       document.querySelectorAll('#catTabs .cat-tab').forEach((b) => {
         b.addEventListener('click', () => {
+          document.querySelectorAll('#catTabs .cat-tab').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
           shopState.cat = b.dataset.cat;
-          document.querySelectorAll('#catTabs .cat-tab').forEach((x) => x.classList.toggle('active', x === b));
           renderShop();
         });
       });
-      document.getElementById('brandSelect').addEventListener('change', (e) => { shopState.brand = e.target.value; renderShop(); });
-      document.getElementById('sortSelect').addEventListener('change', (e) => { shopState.sort = e.target.value; renderShop(); });
-      document.getElementById('shopSearch').addEventListener('input', (e) => { shopState.search = e.target.value; renderShop(); });
-      window.addEventListener('uec:currency-changed', renderShop);
-      window.addEventListener('uec:wishlist-changed', renderShop);
-      window.addEventListener('uec:compare-changed', renderShop);
     });
   </script>
 </body>

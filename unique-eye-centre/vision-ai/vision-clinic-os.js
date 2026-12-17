@@ -1,6 +1,7 @@
 /* ==========================================================================
-   UNIQUE EYE CENTRE — CLINIC OS (FLAGSHIP 6-BRANCH ENTERPRISE OPERATIONS)
-   Strictly Isolated to Unique Eye Centre Limited (Est. 1987 · Dr. Joe Owie, MD)
+   UNIQUE EYE CENTRE — CLINIC OS (FLAGSHIP 4-BRANCH ENTERPRISE OPERATIONS + MD OWNER SUITE)
+   Strictly Isolated to Unique Eye Centre Limited (Est. 1987 · Dr. Joe Owie, OD, FNOA)
+   MD Owner Multi-Business Revenue & Executive Suite unlocked STRICTLY via MD JWT Account Login!
    Zero Patient Consumer Clutter · Zero 3rd-Party Signup Sales Funnel
    Wired Live to Patient AI App (Invite Code UEC-1987) & Partner Network Oversight
    ========================================================================== */
@@ -8,25 +9,127 @@
 (function () {
   'use strict';
 
+  const API_BASE = (() => {
+    const h = (window.location.hostname || '').toLowerCase();
+    if (h === 'uniqueeyecentreltd.com' || h === 'www.uniqueeyecentreltd.com' || h === 'localhost' || h === '127.0.0.1') {
+      return '../api/index.php';
+    }
+    return 'https://uniqueeyecentreltd.com/api/index.php';
+  })();
+
+  const JWT_KEY = 'uec_clinic_jwt_v5';
+
   const cliRt = {
     selectedBranch: 'ALL',
     teleStream: null,
     consultNote: '',
     passSearch: '',
-    invFilter: 'ALL'
+    invFilter: 'ALL',
+    authUser: null,
+    mdOverview: null
   };
 
+  function getJwt() {
+    try { return sessionStorage.getItem(JWT_KEY) || ''; } catch { return ''; }
+  }
+  function setJwt(tok) {
+    try {
+      if (!tok) sessionStorage.removeItem(JWT_KEY);
+      else sessionStorage.setItem(JWT_KEY, tok);
+    } catch {}
+  }
+
+  async function clinicApi(route, opts = {}) {
+    const method = (opts.method || 'GET').toUpperCase();
+    const headers = {};
+    const tok = getJwt();
+    if (tok) headers['Authorization'] = 'Bearer ' + tok;
+    if (opts.body && typeof opts.body !== 'string') headers['Content-Type'] = 'application/json';
+    const url = `${API_BASE}?route=${encodeURIComponent(route)}${method === 'GET' ? '&_t=' + Date.now() : ''}`;
+    const res = await fetch(url, {
+      method,
+      headers,
+      credentials: 'include',
+      body: opts.body ? (typeof opts.body === 'string' ? opts.body : JSON.stringify(opts.body)) : undefined
+    });
+    const text = await res.text();
+    let json = null;
+    try { json = JSON.parse(text); } catch {
+      throw new Error('Server API unavailable until uniqueeyecentreltd.com DNS points to Freehostia.');
+    }
+    if (!res.ok || (json && json.ok === false)) {
+      throw new Error((json && json.error) || `Request failed (${res.status})`);
+    }
+    return json;
+  }
+
+  async function restoreJwtSession() {
+    if (!getJwt()) { cliRt.authUser = null; cliRt.mdOverview = null; return null; }
+    try {
+      const me = await clinicApi('auth/me');
+      cliRt.authUser = me.authenticated ? me.user : null;
+      if (cliRt.authUser && cliRt.authUser.role === 'md_owner') {
+        cliRt.mdOverview = await clinicApi('md/overview');
+      } else {
+        cliRt.mdOverview = null;
+      }
+      return cliRt.authUser;
+    } catch {
+      cliRt.authUser = null;
+      cliRt.mdOverview = null;
+      return null;
+    }
+  }
+
+  async function loginClinicAccount(email, password) {
+    const res = await clinicApi('auth/login', { method: 'POST', body: { email, password } });
+    if (!res.user || !['md_owner', 'admin', 'sub_admin', 'staff'].includes(res.user.role)) {
+      throw new Error('This app is reserved strictly for authorized Unique Eye Centre personnel.');
+    }
+    if (res.token) setJwt(res.token);
+    cliRt.authUser = res.user;
+    if (res.user.role === 'md_owner') {
+      cliRt.mdOverview = await clinicApi('md/overview');
+    } else {
+      cliRt.mdOverview = null;
+    }
+    const V = window.UECVision;
+    if (V) {
+      V.state.clinicStaffName = res.user.full_name;
+      V.state.clinicStaffRole = res.user.role === 'md_owner' ? 'Managing Director & CEO (MD Owner)' : res.user.role.replace('_', ' ').toUpperCase();
+      V.logAudit(res.user.email, `Signed into Clinic OS via JWT (${res.user.role})`);
+      if (res.user.role === 'md_owner') V.setTab('md_owner');
+      else V.emit();
+    }
+    return res.user;
+  }
+
+  async function logoutClinicAccount() {
+    try { await clinicApi('auth/logout', { method: 'POST' }); } catch {}
+    setJwt('');
+    cliRt.authUser = null;
+    cliRt.mdOverview = null;
+    const V = window.UECVision;
+    if (V) {
+      if (V.state.activeTab === 'md_owner') V.setTab('command');
+      else V.emit();
+    }
+  }
+
+  function isMdOwnerAuthenticated() {
+    return !!(cliRt.authUser && cliRt.authUser.role === 'md_owner');
+  }
+
   const STAFF_ROLES = [
-    { role: 'Managing Director (Super-Admin)', name: 'Dr. Joe Owie, MD', clearance: 'Full 6-Branch Executive + Partner Network Oversight' },
-    { role: 'Ophthalmologist / Surgeon', name: 'Dr. Joe Owie, MD', clearance: 'Clinical EHR, Surgery Companion, e-Rx & Scan Sign-Off' },
-    { role: 'Branch Optometrist', name: 'Senior Optometrist (Lagos / Abuja)', clearance: 'Refraction, Digital Eye Lab, Screening Inbox & Telemed' },
+    { role: 'Ophthalmologist / Senior Optometrist', name: 'Lead Clinical Optometrist', clearance: 'Clinical EHR, Surgery Companion, e-Rx & Scan Sign-Off' },
+    { role: 'Branch Optometrist (4 Lagos Hubs)', name: 'Branch Optometrist', clearance: 'Refraction, Digital Eye Lab, Screening Inbox & Telemed' },
     { role: 'Front Desk & Optical Retail', name: 'Front Desk Retail (0805 619 9083)', clearance: 'Vision Pass Check-In, Appointments & Optical POS' },
     { role: 'Biomedical Engineering', name: 'Lead Biomedical Engineer', clearance: 'Keeler OEM Calibration, Repairs & FHIR Device Bridge' },
     { role: 'Marketing & Institutional LPO', name: 'Marketing Desk (0805 619 9086 / 9078)', clearance: 'Hospital Tenders, Corporate CSR & Partner Clinic Onboarding' }
   ];
 
   /* ------------------------------------------------------------------------
-     1. FLAGSHIP 6-BRANCH EXECUTIVE COMMAND CENTER
+     1. FLAGSHIP 4-BRANCH EXECUTIVE COMMAND CENTER
      ------------------------------------------------------------------------ */
   function renderClinicCommandView(container) {
     const V = window.UECVision;
@@ -47,13 +150,14 @@
         <h1 class="hero-title">Multi-Branch Executive Command Center</h1>
         <p class="hero-lead">
           Active Staff Session: <strong>${V.esc(V.state.clinicStaffName)}</strong> · Role: <strong>${V.esc(V.state.clinicStaffRole)}</strong> ·
-          Patient App Sync Code: <code>${V.esc(tenant.inviteCode)}</code> · All 6 active hubs wired live.
+          Patient App Sync Code: <code>${V.esc(tenant.inviteCode)}</code> · All 4 official Lagos hubs wired live.
         </p>
         <div class="cta-row">
           <button class="btn btn-primary" data-goto="inbox">📷 Screening &amp; Triage Inbox (${pendingScans + triage.length})</button>
           <button class="btn btn-cyan" data-goto="doctor">🩺 Doctor EHR &amp; Telemed</button>
-          <button class="btn btn-emerald" data-goto="appts">📅 6-Branch Appointments (${appts.length})</button>
+          <button class="btn btn-emerald" data-goto="appts">📅 4-Branch Appointments (${appts.length})</button>
           <button class="btn" data-goto="inventory">📦 Keeler OEM &amp; Optical Stock</button>
+          ${isMdOwnerAuthenticated() ? `<button class="btn btn-primary" style="background:linear-gradient(135deg,#b45309,#d97706);" data-goto="md_owner">👑 MD Owner Executive Suite</button>` : ''}
         </div>
       </section>
 
@@ -79,18 +183,18 @@
       <div class="grid-4" style="margin-bottom:14px;">
         <div class="kpi-card"><div class="kpi-label">Active Patient EHR Twins</div><div class="kpi-val" style="color:#38bdf8;">${profiles.length}</div><div class="kpi-note">Synced from Patient AI App</div></div>
         <div class="kpi-card"><div class="kpi-label">Pending Remote Scans</div><div class="kpi-val" style="color:${pendingScans ? '#fbbf24' : '#34d399'};">${pendingScans} / ${scans.length}</div><div class="kpi-note">Awaiting MD / OD sign-off</div></div>
-        <div class="kpi-card"><div class="kpi-label">6-Branch Daily Traffic</div><div class="kpi-val" style="color:#34d399;">${totalVisits}</div><div class="kpi-note">${V.formatMoney(totalDailyRev)} daily volume</div></div>
+        <div class="kpi-card"><div class="kpi-label">4-Branch Daily Traffic</div><div class="kpi-val" style="color:#34d399;">${totalVisits}</div><div class="kpi-note">${V.formatMoney(totalDailyRev)} daily volume</div></div>
         <div class="kpi-card"><div class="kpi-label">Subscribed Partner Clinics</div><div class="kpi-val" style="color:#a78bfa;">${partners.length}</div><div class="kpi-note">Running Partner Clinic Pro</div></div>
       </div>
 
-      <!-- All 6 Unique Eye Centre Active Branches & Verified Direct Lines -->
+      <!-- All 4 Unique Eye Centre Official Lagos Branches & Verified Direct Lines -->
       <div class="card" style="margin-bottom:14px;">
         <div class="card-header">
           <div>
-            <h2 class="card-title">🏛️ Live 6-Branch Operations &amp; Verified Direct Desks</h2>
-            <p class="card-sub">Victoria Island HQ · Fola Agoro · Shomolu · Ajah · Palm Groove · Garki Abuja</p>
+            <h2 class="card-title">🏛️ Live 4-Branch Operations &amp; Verified Direct Desks</h2>
+            <p class="card-sub">Victoria Island Flagship HQ · Fola Agoro · Shomolu · Ajah (Lagos)</p>
           </div>
-          <span class="badge cyan">6 Active Hubs</span>
+          <span class="badge cyan">4 Official Hubs</span>
         </div>
         <div class="grid-3" style="gap:10px;">
           ${ops.branches.map((b) => `
@@ -498,13 +602,13 @@
 
     container.innerHTML = `
       <section class="hero-banner">
-        <div class="eyebrow"><span class="pulse-dot"></span> 6-BRANCH APPOINTMENT DESK &amp; VISION PASS CHECK-IN</div>
+        <div class="eyebrow"><span class="pulse-dot"></span> 4-BRANCH APPOINTMENT DESK &amp; VISION PASS CHECK-IN</div>
         <h1 class="hero-title">Live Patient Queue Across All Unique Eye Branches</h1>
-        <p class="hero-lead">Filter visits across Victoria Island HQ, Fola Agoro, Shomolu, Ajah, Palm Groove, and Garki Abuja. Check in patients instantly using their Patient AI Vision Pass ID.</p>
+        <p class="hero-lead">Filter visits across Victoria Island Flagship HQ, Fola Agoro, Shomolu, and Ajah (Lagos). Check in patients instantly using their Patient AI Vision Pass ID.</p>
       </section>
 
       <div class="tab-bar">
-        <button class="pill-btn ${cliRt.selectedBranch === 'ALL' ? 'active' : ''}" data-br-f="ALL">All 6 Branches (${allAppts.length})</button>
+        <button class="pill-btn ${cliRt.selectedBranch === 'ALL' ? 'active' : ''}" data-br-f="ALL">All 4 Official Branches (${allAppts.length})</button>
         ${ops.branches.map((b) => `<button class="pill-btn ${cliRt.selectedBranch === b.name ? 'active' : ''}" data-br-f="${V.esc(b.name)}">${V.esc(b.name.replace(' Flagship', '').replace(' Regional', ''))}</button>`).join('')}
       </div>
 
@@ -674,7 +778,7 @@
       <section class="hero-banner">
         <div class="eyebrow"><span class="pulse-dot"></span> ENTERPRISE GOVERNANCE · STAFF RBAC &amp; BRANCH FINANCIALS</div>
         <h1 class="hero-title">Staff Directory, Optical Sales &amp; Multi-Branch Revenue</h1>
-        <p class="hero-lead">Real-time operational overview across Victoria Island HQ, Fola Agoro, Shomolu, Ajah, Palm Groove, and Garki Abuja.</p>
+        <p class="hero-lead">Real-time operational overview across Victoria Island Flagship HQ, Fola Agoro, Shomolu, and Ajah (Lagos).</p>
       </section>
 
       <div class="grid-2" style="margin-bottom:14px;">
@@ -843,6 +947,132 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     9. MD OWNER EXCLUSIVE EXECUTIVE SUITE (STRICTLY md_owner JWT ONLY!)
+     ------------------------------------------------------------------------ */
+  function renderMdOwnerView(container) {
+    const V = window.UECVision;
+    if (!isMdOwnerAuthenticated()) {
+      container.innerHTML = `
+        <div class="card" style="max-width:520px;margin:24px auto;text-align:center;padding:28px;">
+          <div style="font-size:2.4rem;margin-bottom:10px;">🔒</div>
+          <h2 class="card-title" style="margin-bottom:6px;">Restricted Executive Workspace</h2>
+          <p class="card-sub" style="margin-bottom:16px;">Multi-business revenue, profit margins, and company ownership controls are accessible strictly through the Managing Director’s authenticated JWT account.</p>
+          <button type="button" class="btn btn-primary" onclick="document.getElementById('btnOpenStaffAuth')?.click()">Sign In with Authorized Account →</button>
+        </div>`;
+      return;
+    }
+
+    const ov = cliRt.mdOverview || {};
+    const sm = ov.summary || {};
+    const units = ov.business_units || [];
+    const roles = ov.accounts_by_role || [];
+    const audits = ov.recent_audit_logs || [];
+
+    container.innerHTML = `
+      <section class="hero-banner" style="background:linear-gradient(135deg,#040b1d 0%,#14285b 55%,#451a03 100%);border:1px solid rgba(251,191,36,0.4);">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <img src="./dr-joe-owie.jpg" onerror="this.src='../media/dr-joe-owie.jpg'" alt="Dr. Joe Owie, OD, FNOA" style="width:74px;height:74px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #fbbf24;">
+          <div style="flex:1;min-width:220px;">
+            <div class="eyebrow" style="color:#fde68a;"><span class="pulse-dot"></span> MD OWNER EXCLUSIVE · JWT VERIFIED (${V.esc(cliRt.authUser.email)})</div>
+            <h1 class="hero-title" style="margin-bottom:4px;">Managing Director — Multi-Business Ownership Suite</h1>
+            <p class="hero-lead" style="margin:0;">Complete multi-division revenue, net profit, live ₦262.8M+ MySQL inventory valuation, and confidential audit command — strictly restricted to Dr. Joe Owie’s Owner session.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-cyan" id="btnMdRefreshLive">↻ Sync MySQL</button>
+        </div>
+      </section>
+
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="kpi-card"><div class="kpi-label">Monthly Gross Revenue</div><div class="kpi-val" style="color:#fbbf24;">${V.formatMoney(sm.monthly_revenue_ngn || 0)}</div><div class="kpi-note">Across ${units.length} divisions</div></div>
+        <div class="kpi-card"><div class="kpi-label">Monthly Net Profit</div><div class="kpi-val" style="color:#34d399;">${V.formatMoney(sm.monthly_net_profit_ngn || 0)}</div><div class="kpi-note">${sm.net_margin_pct || 0}% net margin</div></div>
+        <div class="kpi-card"><div class="kpi-label">Warehouse Valuation</div><div class="kpi-val" style="color:#38bdf8;">${V.formatMoney(sm.stock_valuation_ngn || 0)}</div><div class="kpi-note">${sm.total_skus || 0} SKUs (${sm.backorder_ready_skus || 0} backorder)</div></div>
+        <div class="kpi-card"><div class="kpi-label">Online Sales &amp; Orders</div><div class="kpi-val" style="color:#a78bfa;">${V.formatMoney(sm.online_revenue_ngn || 0)}</div><div class="kpi-note">${sm.online_orders_count || 0} orders (${sm.backorder_orders_count || 0} w/ backorder)</div></div>
+      </div>
+
+      <!-- Multi-Business Divisions Portfolio -->
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">💼 Company Business Divisions &amp; Revenue Streams</h2>
+            <p class="card-sub">Manage Unique Eye Centre’s distinct business units, revenues, operating expenses &amp; targets live in MySQL.</p>
+          </div>
+          <span class="badge gold">Owner Exclusive</span>
+        </div>
+        <div class="stack" style="gap:9px;margin-bottom:14px;">
+          ${units.map((u) => `
+            <div class="list-row" style="flex-direction:column;align-items:stretch;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div>
+                  <div class="list-row-title">${V.esc(u.unit_name)}</div>
+                  <div class="list-row-sub">${V.esc(u.business_type)} · ${V.esc(u.branch_scope || 'All 4 Lagos Hubs')}</div>
+                </div>
+                <span class="badge green">Net: ${V.formatMoney(u.net_profit_ngn || 0)}/mo</span>
+              </div>
+              <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.78rem;color:var(--text-muted);">
+                <span>Rev: <strong style="color:#fbbf24;">${V.formatMoney(u.monthly_revenue_ngn || 0)}</strong></span>
+                <span>Exp: <strong style="color:#fca5a5;">${V.formatMoney(u.monthly_expense_ngn || 0)}</strong></span>
+                <span>Annual Target: <strong style="color:#38bdf8;">${V.formatMoney(u.annual_target_ngn || 0)}</strong></span>
+              </div>
+            </div>`).join('')}
+        </div>
+
+        <form id="appMdAddUnitForm" style="border-top:1px solid var(--border);padding-top:12px;display:grid;gap:8px;">
+          <strong style="font-size:0.84rem;">+ Add / Log Business Division Directly to MySQL</strong>
+          <div class="grid-2" style="gap:8px;">
+            <input id="appMdUName" type="text" required placeholder="Division Name (e.g. Surgical Consumables)" />
+            <input id="appMdUType" type="text" required placeholder="Business Type (e.g. Medical Supply)" />
+            <input id="appMdURev" type="number" min="0" required placeholder="Monthly Revenue (₦)" />
+            <input id="appMdUExp" type="number" min="0" required placeholder="Monthly Expense (₦)" />
+          </div>
+          <button type="submit" class="btn btn-sm btn-primary" style="justify-self:start;">💾 Save Business Division</button>
+        </form>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">👥 Verified Platform Accounts</h2></div>
+          <div class="stack" style="gap:6px;">
+            ${roles.map((r) => `<div class="list-row"><span class="list-row-title" style="text-transform:uppercase;">${V.esc(r.role.replace('_', ' '))}</span><span class="badge cyan">${r.cnt}</span></div>`).join('')}
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">🔐 Confidential MySQL Audit Log</h2></div>
+          <div class="stack" style="gap:6px;max-height:240px;overflow-y:auto;">
+            ${audits.slice(0, 12).map((a) => `<div class="list-row"><div class="list-row-left"><div class="list-row-title">${V.esc(a.actor_email)} (${V.esc(a.actor_role)})</div><div class="list-row-sub">${V.esc(a.created_at)} · ${V.esc(a.action_text)}</div></div></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('btnMdRefreshLive')?.addEventListener('click', async () => {
+      try {
+        cliRt.mdOverview = await clinicApi('md/overview');
+        V.toast('✓ Synced live MD Executive metrics from MySQL!');
+        V.emit();
+      } catch (err) { V.toast(err.message); }
+    });
+
+    document.getElementById('appMdAddUnitForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await clinicApi('md/business-units', {
+          method: 'POST',
+          body: {
+            unit_name: document.getElementById('appMdUName').value.trim(),
+            business_type: document.getElementById('appMdUType').value.trim(),
+            branch_scope: 'All 4 Lagos Branches',
+            monthly_revenue_ngn: Number(document.getElementById('appMdURev').value || 0),
+            monthly_expense_ngn: Number(document.getElementById('appMdUExp').value || 0),
+            annual_target_ngn: Number(document.getElementById('appMdURev').value || 0) * 12
+          }
+        });
+        cliRt.mdOverview = await clinicApi('md/overview');
+        V.toast('✓ Business Division saved to MySQL!');
+        V.emit();
+      } catch (err) { V.toast(err.message); }
+    });
+  }
+
   window.UECClinicOS = {
     renderClinicCommandView,
     renderClinicInboxView,
@@ -851,6 +1081,12 @@
     renderClinicInventoryView,
     renderClinicOpsView,
     renderClinicPartnersView,
-    renderClinicDevicesView
+    renderClinicDevicesView,
+    renderMdOwnerView,
+    restoreJwtSession,
+    loginClinicAccount,
+    logoutClinicAccount,
+    isMdOwnerAuthenticated,
+    getAuthUser: () => cliRt.authUser
   };
 })();

@@ -1158,7 +1158,6 @@ h1, h2, h3, h4 {
   color: #ffffff; font-size: 0.74rem; font-weight: 800; transition: all .16s ease;
 }
 .sira-credit:hover { background: rgba(255, 255, 255, 0.20); transform: translateY(-1px); }
-.sira-credit.admin-pill { background: rgba(56, 189, 248, 0.16); border-color: rgba(125, 211, 252, 0.36); color: #bae6fd; }
 
 /* ---------- Floating WhatsApp Concierge Pill + Non-Overlapping Toast ---------- */
 .wa-fab {
@@ -1830,4 +1829,182 @@ input[type="checkbox"]:not(.scm-switch input) {
   padding: 0;
   accent-color: #d41e28;
   cursor: pointer;
+}
+
+
+/* ==========================================================================
+   v5.0 UNIFIED SLIDE-OUT ACCOUNT LOGIN DRAWER, TOP LOGIN BUTTON,
+   BESPOKE ILLUMINATED OPTICAL FRAMES RACK & BACKORDER BADGES
+   ========================================================================== */
+.login-trigger-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 36px; padding: 0 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff; font: inherit; font-size: 0.79rem; font-weight: 800; cursor: pointer;
+  transition: all 0.18s ease; white-space: nowrap; flex-shrink: 0;
+}
+.site-header.scrolled .login-trigger-pill,
+.site-header.always-light .login-trigger-pill {
+  background: #f1f6ff; border-color: #cbd8ee; color: #0a1633;
+}
+.login-trigger-pill:hover {
+  background: var(--crimson); border-color: var(--crimson); color: #ffffff; transform: translateY(-1px);
+}
+.login-trigger-pill.signed-in {
+  background: linear-gradient(135deg, #0b2256, #153e8a); border-color: rgba(147, 197, 253, 0.45); color: #ffffff;
+}
+.auth-avatar {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--crimson); color: #fff;
+  display: inline-grid; place-items: center; font-size: 0.68rem; font-weight: 900;
+}
+
+.auth-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 260;
+  width: min(440px, 96vw); background: #ffffff; color: #0a1633;
+  box-shadow: -20px 0 60px rgba(4, 13, 36, 0.42);
+  display: flex; flex-direction: column;
+  transform: translateX(106%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.auth-drawer.open { transform: translateX(0); }
+.auth-drawer-body { padding: 20px 22px 28px; overflow-y: auto; flex: 1; }
+.auth-seg-tabs {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  padding: 5px; border-radius: 14px; background: #eef3fb; margin-bottom: 16px;
+}
+.auth-seg-tabs button {
+  border: 0; border-radius: 10px; padding: 9px 6px; background: transparent;
+  color: #465b82; font: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+  transition: all 0.16s ease;
+}
+.auth-seg-tabs button.active {
+  background: #ffffff; color: #040d24; box-shadow: 0 4px 12px rgba(4, 13, 36, 0.10);
+}
+.auth-form { display: grid; gap: 12px; }
+.auth-subcopy { margin: 0 0 4px; font-size: 0.82rem; color: #475569; line-height: 1.5; }
+.auth-msg { padding: 11px 13px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px; }
+.auth-msg.err { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+.auth-msg.ok  { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+.auth-foot-note { font-size: 0.73rem; color: #64748b; text-align: center; padding-top: 4px; }
+.auth-profile-card {
+  display: flex; align-items: center; gap: 13px; padding: 14px;
+  border-radius: 16px; background: #f4f7fc; border: 1px solid #dfe6f2;
+}
+.auth-profile-avatar {
+  width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+  background: linear-gradient(135deg, #0b1f4d, #d41e28); color: #fff;
+  display: grid; place-items: center; font-weight: 900; font-size: 1.05rem;
+}
+.auth-role-pill {
+  display: inline-block; margin-top: 4px; padding: 3px 9px; border-radius: 999px;
+  font-size: 0.69rem; font-weight: 800; background: #dbeafe; color: #1e40af;
+}
+.auth-role-pill.gold { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; border: 1px solid #f59e0b; }
+.auth-info-box {
+  margin-top: 10px; padding: 10px 13px; border-radius: 12px; background: #ecfdf5;
+  border: 1px solid #a7f3d0; color: #065f46; font-size: 0.8rem; font-weight: 700;
+}
+
+/* Backorder & Split-Stock Badges */
+.bo-split-pill {
+  display: inline-block; margin: 4px 0 6px; padding: 3px 8px; border-radius: 8px;
+  background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+  font-size: 0.71rem; font-weight: 800; line-height: 1.3;
+}
+.stock-ok-pill {
+  display: inline-block; margin: 4px 0 6px; padding: 3px 8px; border-radius: 8px;
+  background: #ecfdf5; color: #065f46; font-size: 0.71rem; font-weight: 800;
+}
+.stock-pill.backorder {
+  background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
+}
+
+/* ==========================================================================
+   BESPOKE ILLUMINATED LUXURY OPTICAL FRAMES RACK / DISPLAY SHELF (Landing Page)
+   ========================================================================== */
+.frames-boutique-sec {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.16), transparent 42%),
+    radial-gradient(circle at 86% 85%, rgba(14, 165, 233, 0.16), transparent 44%),
+    linear-gradient(180deg, #040c22 0%, #09183b 52%, #040c22 100%);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+.frames-boutique-sec .sec-head h2 { color: #ffffff; }
+.frames-boutique-sec .sec-head p { color: rgba(226, 238, 255, 0.80); }
+.frames-rack-cabinet {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(4, 11, 29, 0.65));
+  border: 1.5px solid rgba(253, 224, 71, 0.24);
+  border-radius: 28px;
+  padding: clamp(18px, 3vw, 32px);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.rack-top-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.rack-shelf-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;
+}
+.rack-slot {
+  position: relative;
+  display: flex; flex-direction: column;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(15, 28, 64, 0.72) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px; padding: 14px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.rack-slot::before {
+  content: ""; position: absolute; top: 0; left: 18%; right: 18%; height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.9), transparent);
+  border-radius: 999px;
+}
+.rack-slot::after {
+  content: ""; position: absolute; left: 10px; right: 10px; bottom: -8px; height: 6px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.05), rgba(148,184,255,0.34), rgba(255,255,255,0.05));
+  border-radius: 999px; filter: blur(1px);
+}
+.rack-slot:hover {
+  transform: translateY(-6px);
+  border-color: rgba(253, 224, 71, 0.55);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.45);
+}
+.rack-frame-stage {
+  border-radius: 14px; overflow: hidden; margin-bottom: 12px;
+  background: #06122c; border: 1px solid rgba(255, 255, 255, 0.12);
+  aspect-ratio: 10 / 7; position: relative;
+}
+.rack-frame-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rack-slot h3 { margin: 4px 0 6px; font-size: 0.92rem; color: #ffffff; line-height: 1.3; }
+.rack-slot p { margin: 0 0 12px; font-size: 0.76rem; color: rgba(226, 238, 255, 0.74); line-height: 1.45; flex: 1; }
+.rack-price-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.rack-price { font-size: 1.04rem; font-weight: 900; color: #fde68a; }
+
+/* MD Leadership Portrait & Team Directory */
+.md-hero-card {
+  display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 30px; align-items: center;
+  background: linear-gradient(145deg, #050f29 0%, #0e2558 55%, #1d1236 100%);
+  border: 1.5px solid rgba(253, 224, 71, 0.30); border-radius: 28px; padding: clamp(20px, 3vw, 34px);
+  color: #ffffff; box-shadow: 0 28px 68px rgba(4, 13, 36, 0.36);
+}
+.md-portrait-frame {
+  border-radius: 22px; overflow: hidden; border: 2px solid rgba(253, 224, 71, 0.45);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45); background: #ffffff; aspect-ratio: 1 / 1;
+}
+.md-portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.md-cred-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+.md-cred-pill {
+  padding: 5px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+  background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(253, 224, 71, 0.35); color: #fef3c7;
+}
+
+@media (max-width: 1080px) {
+  .rack-shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md-hero-card { grid-template-columns: 1fr; }
+  .md-portrait-frame { max-width: 300px; }
+}
+@media (max-width: 620px) {
+  .rack-shelf-grid { grid-template-columns: 1fr; }
+  .auth-btn-lbl { display: none; }
+  .login-trigger-pill { padding: 0 11px; }
 }

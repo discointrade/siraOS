@@ -1,0 +1,12 @@
+Options -Indexes
+RewriteEngine On
+
+# Protect sensitive config & database seed files from direct HTTP access
+<FilesMatch "^(config\.local\.php|config\.example\.php|seed_inventory\.php|bootstrap\.php|jwt\.php|mailer\.php|xlsx_parser\.php)$">
+    Require all denied
+</FilesMatch>
+
+# Route clean REST paths /api/auth/login -> /api/index.php?route=auth/login
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]

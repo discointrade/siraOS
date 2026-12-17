@@ -2,7 +2,7 @@
    UNIQUE EYE CENTRE — AI VISION INTELLIGENCE ENGINE v2.0
    Strictly Isolated 3-Edition Ecosystem:
      1. 'patient' -> Unique Eye Care — Patient AI (Users & Families)
-     2. 'clinic'  -> Unique Eye Centre — Clinic OS (Flagship 6-Branch Operations)
+     2. 'clinic'  -> Unique Eye Centre — Clinic OS (Flagship 4-Branch Operations + MD Owner Suite)
      3. 'partner' -> Unique Eye AI — Partner Clinic Pro (Subscribed 3rd-Party Clinics)
    Cross-App Real-Time Sync via BroadcastChannel + Shared Ecosystem Vault
    ========================================================================== */
@@ -40,7 +40,7 @@
       icon: './icon-clinic-192.png',
       icon512: './icon-clinic-512.png',
       defaultTab: 'command',
-      allowedTabs: ['command', 'inbox', 'doctor', 'appts', 'inventory', 'ops', 'partners', 'devices'],
+      allowedTabs: ['command', 'md_owner', 'inbox', 'doctor', 'appts', 'inventory', 'ops', 'partners', 'devices'],
       defaultAccent: '#d41e28',
       defaultAccent2: '#fbbf24'
     },
@@ -242,9 +242,7 @@
     { id: 'vi-hq', name: 'Victoria Island Flagship HQ', state: 'Lagos State', phone: '0805 619 9083', role: 'Front Desk / Retail & MD HQ', status: 'Open · Active', dailyVisits: 34, revenueNgn: 1850000 },
     { id: 'fola-agoro', name: 'Fola Agoro Branch', state: 'Lagos Mainland', phone: '0805 619 9070', role: 'Mainland Clinical & Optical Hub', status: 'Open · Active', dailyVisits: 19, revenueNgn: 740000 },
     { id: 'shomolu', name: 'Shomolu Branch', state: 'Lagos Mainland', phone: '0805 619 9072', role: 'Optometry & Optical Dispensing', status: 'Open · Active', dailyVisits: 16, revenueNgn: 620000 },
-    { id: 'ajah-lagos', name: 'Ajah Branch', state: 'Lagos Island / Lekki', phone: '0805 619 9077', role: 'Lekki-Epe Clinical & Family Hub', status: 'Open · Active', dailyVisits: 22, revenueNgn: 980000 },
-    { id: 'palmgroove', name: 'Palm Groove Branch', state: 'Lagos Mainland', phone: '0805 619 9083', role: 'Ikorodu Rd Optical & Screening', status: 'Open · Active', dailyVisits: 14, revenueNgn: 540000 },
-    { id: 'garki-abuja', name: 'Garki Regional Branch', state: 'Abuja FCT', phone: '0805 619 9086', role: 'North & Institutional OEM Hub', status: 'Open · Active', dailyVisits: 21, revenueNgn: 1420000 }
+    { id: 'ajah-lagos', name: 'Ajah Branch', state: 'Lagos Island / Lekki', phone: '0805 619 9077', role: 'Lekki-Epe Clinical & Family Hub', status: 'Open · Active', dailyVisits: 22, revenueNgn: 980000 }
   ];
 
   const DEFAULT_STATE = {
@@ -282,8 +280,8 @@
         name: 'Unique Eye Centre Limited',
         shortName: 'Unique Eye Centre',
         tagline: '...Your Vision, Our Priority · Est. 1987',
-        md: 'Dr. Joe Owie, MD',
-        city: 'Victoria Island HQ, Lagos (+ Fola Agoro, Shomolu, Ajah, Palm Groove & Garki Abuja)',
+        md: 'Dr. Joe Owie, OD, FNOA',
+        city: 'Victoria Island HQ, Lagos (+ Fola Agoro, Shomolu & Ajah Branches)',
         phone: '0803 346 6876',
         frontDeskPhone: '0805 619 9083',
         branchDirectory: [
@@ -302,7 +300,7 @@
         planStatus: 'Flagship Network Owner',
         accent: '#d41e28',
         accent2: '#0ea5e9',
-        branches: 6,
+        branches: 4,
         licenseNo: 'MDCN / ODORBN-LAG-1987',
         verified: true,
         scansUsed: 412
@@ -747,22 +745,22 @@
       inventory: [
         { sku: 'KEL-PSL-UK', name: 'Keeler PSL Classic Portable Slit Lamp (UK)', category: 'Keeler OEM Equipment', branch: 'Victoria Island HQ', stock: 7, minStock: 3, priceNgn: 4850000 },
         { sku: 'KEL-VAN-LED', name: 'Keeler Vantage Plus LED Indirect Ophthalmoscope', category: 'Keeler OEM Equipment', branch: 'Victoria Island HQ', stock: 5, minStock: 2, priceNgn: 3150000 },
-        { sku: 'ICR-IC200', name: 'iCare IC200 Rebound Tonometer (Finland)', category: 'Diagnostic Equipment', branch: 'Garki Regional Branch', stock: 4, minStock: 2, priceNgn: 3450000 },
+        { sku: 'ICR-IC200', name: 'iCare IC200 Rebound Tonometer (Finland)', category: 'Diagnostic Equipment', branch: 'Victoria Island HQ', stock: 4, minStock: 2, priceNgn: 3450000 },
         { sku: 'HNE-B200', name: 'Heine Beta 200 LED Diagnostic Set (Germany)', category: 'Diagnostic Equipment', branch: 'Fola Agoro Branch', stock: 9, minStock: 4, priceNgn: 920000 },
         { sku: 'VLK-90D-US', name: 'Volk 90D Double Aspheric Retinal Lens (USA)', category: 'Diagnostic Optics', branch: 'Shomolu Branch', stock: 12, minStock: 4, priceNgn: 385000 },
         { sku: 'OPT-TIT-BL', name: 'Executive Titanium Frame + 1.67 Blue-Shield Rx', category: 'Optical Retail', branch: 'Ajah Branch', stock: 26, minStock: 8, priceNgn: 115000 },
-        { sku: 'PHR-SH015', name: 'Sodium Hyaluronate 0.15% PF Eye Drops', category: 'Ophthalmic Pharmacy', branch: 'All 6 Branches', stock: 84, minStock: 25, priceNgn: 8500 },
+        { sku: 'PHR-SH015', name: 'Sodium Hyaluronate 0.15% PF Eye Drops', category: 'Ophthalmic Pharmacy', branch: 'All 4 Lagos Branches', stock: 84, minStock: 25, priceNgn: 8500 },
         { sku: 'PHR-LAT005', name: 'Latanoprost 0.005% Glaucoma Drops', category: 'Ophthalmic Pharmacy', branch: 'Victoria Island HQ', stock: 19, minStock: 20, priceNgn: 14500 }
       ],
       biomedTickets: [
         { id: 'BIO-204', client: 'Lagos University Teaching Hospital (LUTH)', device: 'Keeler Symphony Slit Lamp', issue: 'Optical axis alignment & LED calibration', status: 'In Workshop (VI HQ)', engineer: 'Engr. Emeka O.' },
-        { id: 'BIO-205', client: 'National Hospital Abuja', device: 'Canon CR-2 AF Fundus Camera', issue: 'Preventive Annual Maintenance (AMC)', status: 'Scheduled · Garki Team', engineer: 'Engr. Musa K.' },
+        { id: 'BIO-205', client: 'National Hospital Dispatch', device: 'Canon CR-2 AF Fundus Camera', issue: 'Preventive Annual Maintenance (AMC)', status: 'Scheduled · VI HQ Field Team', engineer: 'Engr. Musa K.' },
         { id: 'BIO-206', client: 'Unique Eye Fola Agoro Branch', device: 'iCare IC100 Tonometer', issue: 'Probe base recalibration', status: 'Completed ✓', engineer: 'Engr. Emeka O.' }
       ],
       staff: [
-        { name: 'Dr. Joe Owie, MD', role: 'Managing Director (Super-Admin)', branch: 'Victoria Island Flagship HQ', phone: '0803 346 6876', clearance: 'Full Enterprise + Partner Oversight' },
-        { name: 'Front Desk & Optical Retail', role: 'Front Desk / Retail Lead', branch: 'Victoria Island HQ & Palm Groove', phone: '0805 619 9083', clearance: 'Check-In, Retail POS & Appointments' },
-        { name: 'Marketing & Institutional Sales', role: 'OEM & Hospital Tenders Lead', branch: 'VI HQ & Garki Abuja', phone: '0805 619 9086 / 0805 619 9078', clearance: 'LPO Quotes, Partner Clinics & CRM' },
+        { name: 'Dr. Joe Owie, OD, FNOA', role: 'Managing Director & CEO (MD Owner)', branch: 'Victoria Island Flagship HQ', phone: '0803 346 6876', clearance: 'Full Enterprise + MD Owner Exclusive Financial Suite' },
+        { name: 'Front Desk & Optical Retail', role: 'Front Desk / Retail Lead', branch: 'Victoria Island Flagship HQ', phone: '0805 619 9083', clearance: 'Check-In, Retail POS & Appointments' },
+        { name: 'Marketing & Institutional Sales', role: 'OEM & Hospital Tenders Lead', branch: 'Victoria Island HQ (Nationwide Dispatch)', phone: '0805 619 9086 / 0805 619 9078', clearance: 'LPO Quotes, Partner Clinics & CRM' },
         { name: 'Fola Agoro Clinical Lead', role: 'Branch Optometrist', branch: 'Fola Agoro Branch', phone: '0805 619 9070', clearance: 'Clinical EHR, Refraction & Lab' },
         { name: 'Shomolu Clinical Lead', role: 'Branch Optometrist', branch: 'Shomolu Branch', phone: '0805 619 9072', clearance: 'Clinical EHR & Optical Dispensing' },
         { name: 'Ajah Clinical Lead', role: 'Branch Optometrist', branch: 'Ajah Branch', phone: '0805 619 9077', clearance: 'Pediatric, Clinical EHR & Optical' }
@@ -848,6 +846,7 @@
       merged.uecOperations = deepClone(def.uecOperations);
     } else {
       merged.uecOperations.branches = deepClone(UEC_BRANCHES);
+      merged.uecOperations.staff = deepClone(def.uecOperations.staff);
     }
     if (!merged.editionTabs) merged.editionTabs = deepClone(def.editionTabs);
     if (!merged.patientLinkedTenantId) merged.patientLinkedTenantId = 'uec-flagship';

@@ -4,1306 +4,872 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#040D24">
-  <title>Admin &amp; Sub-Admin CMS Portal — Unique Eye Centre Limited</title>
+  <title>Operations Portal &amp; Executive Suite — Unique Eye Centre Limited</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.4">
+  <link rel="stylesheet" href="styles.css?v=5.0">
+  <style>
+    .ops-gate-wrap { min-height: 76vh; display: flex; align-items: center; justify-content: center; padding: 120px 20px 60px; background: radial-gradient(circle at 20% 20%, #0d255b 0%, #040d24 68%); }
+    .ops-gate-card { width: min(460px, 100%); background: #fff; border-radius: 26px; padding: 34px 30px; box-shadow: 0 30px 70px rgba(0,0,0,0.45); }
+    .ops-hero { background: linear-gradient(135deg, #040d24 0%, #0b2254 60%, #16306e 100%); color: #fff; padding: 106px 0 34px; }
+    .ops-tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0; }
+    .ops-tab { border: 1.5px solid var(--line-strong); background: #fff; color: var(--ink-2); font-weight: 800; font-size: 0.84rem; padding: 10px 16px; border-radius: 999px; cursor: pointer; transition: all .2s; }
+    .ops-tab.active { background: #0a1b44; color: #fff; border-color: #0a1b44; }
+    .ops-tab.md-gold { border-color: rgba(217,119,6,0.45); background: linear-gradient(135deg,#fffbeb,#fef3c7); color: #92400e; }
+    .ops-tab.md-gold.active { background: linear-gradient(135deg,#b45309,#d97706); color: #fff; border-color: #b45309; box-shadow: 0 8px 20px rgba(217,119,6,0.35); }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .kpi-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: 0 6px 20px rgba(4,13,36,0.05); }
+    .kpi-card span { display: block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi-card strong { display: block; font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; color: #040d24; margin-top: 6px; }
+    .kpi-card.gold { background: linear-gradient(145deg,#07132f,#122960); color: #fff; border-color: rgba(251,191,36,0.35); }
+    .kpi-card.gold span { color: #fde68a; }
+    .kpi-card.gold strong { color: #fff; }
+    .ops-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; margin-bottom: 22px; box-shadow: 0 8px 24px rgba(4,13,36,0.04); }
+    .excel-drop { border: 2px dashed #93c5fd; border-radius: 16px; padding: 20px; background: #f0f7ff; display: grid; gap: 12px; }
+    .inv-thumb { width: 52px; height: 38px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: #07132f; }
+    .ops-msg { padding: 11px 14px; border-radius: 12px; font-size: 0.84rem; font-weight: 700; margin: 10px 0; display: none; }
+    .ops-msg.ok { display: block; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+    .ops-msg.err { display: block; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    .md-owner-banner { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; background: linear-gradient(135deg,#040d24 0%,#14285b 55%,#3b1d07 100%); color: #fff; border-radius: 22px; padding: 24px; margin-bottom: 22px; border: 1px solid rgba(251,191,36,0.35); }
+    .md-owner-banner img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid #fbbf24; }
+  </style>
 </head>
-<body class="admin-body">
-  <!-- LOGIN GATE -->
-  <div id="adminLoginScreen" class="admin-login-wrap">
-    <div class="admin-login-card">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:18px;">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <img id="loginLogo" src="media/uec-logo.svg" alt="Unique Eye Centre" style="width:54px; height:34px; object-fit:contain;">
+<body class="co-page-bg">
+  <div id="uecHeaderHost"></div>
+
+  <main>
+    <!-- UNIFIED STEALTH SIGN-IN GATE (Zero Demo Hints / Zero "Admin Login" Labels) -->
+    <section id="opsLoginGate" class="ops-gate-wrap">
+      <div class="ops-gate-card">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+          <img src="media/uec-logo.svg" alt="Unique Eye Centre" style="width:50px; height:34px; object-fit:contain;">
           <div>
-            <strong style="font-family:var(--font-display); font-size:1.35rem; color:#000; display:block;">Unique Eye Centre · Admin &amp; Sub-Admin CMS</strong>
-            <span style="font-size:0.8rem; color:var(--muted); font-weight:600;">Role-Based Staff Access · Live Inventory · Full Website CMS · Payment Gateways</span>
+            <strong style="font-family:var(--font-display); font-size:1.2rem; color:#040d24; display:block;">Unique Eye Centre Account</strong>
+            <span style="font-size:0.78rem; color:var(--muted);">JWT Secured · MySQL 8.4 Authentication</span>
           </div>
         </div>
-        <a href="index.html" class="btn btn-outline btn-sm">← Back to Live Website</a>
-      </div>
-
-      <form id="staffLoginForm" style="background:#f6f8fc; border:1px solid var(--line); border-radius:18px; padding:18px 20px; margin-bottom:20px;">
-        <div class="form-grid">
+        <p style="font-size:0.86rem; color:var(--muted); margin:0 0 18px; line-height:1.5;">
+          Sign in with your verified email address and password to access your authorized workspace.
+        </p>
+        <div id="gateMsg" class="ops-msg"></div>
+        <form id="gateLoginForm" style="display:grid; gap:12px;">
           <div class="field">
-            <label for="loginEmail">Staff / Admin Email</label>
-            <input id="loginEmail" type="email" required placeholder="md@uniqueeyecentreltd.com">
+            <label for="gateEmail">Email Address</label>
+            <input id="gateEmail" type="email" required autocomplete="email" placeholder="name@domain.com">
           </div>
           <div class="field">
-            <label for="loginPass">Staff Passcode</label>
-            <input id="loginPass" type="password" required placeholder="Enter staff passcode">
+            <label for="gatePass">Password</label>
+            <input id="gatePass" type="password" required autocomplete="current-password" placeholder="Enter your password">
           </div>
-        </div>
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:14px;">
-          <button type="submit" class="btn btn-primary btn-flash">Sign In to Admin Portal →</button>
-          <span id="loginError" style="color:var(--crimson); font-weight:800; font-size:0.84rem;"></span>
-        </div>
-      </form>
-
-      <div>
-        <div style="font-size:0.78rem; font-weight:900; color:var(--navy); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">1-Click Preview Login — Test Any Admin or Sub-Admin Staff Role:</div>
-        <p style="font-size:0.82rem; color:var(--muted); margin:0 0 10px;">Click any staff card below to immediately sign in and experience how granular RBAC permissions dynamically unlock or restrict modules:</p>
-        <div class="demo-roles-grid" id="demoRolesGrid"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- AUTHENTICATED ADMIN SHELL -->
-  <div id="adminPortalShell" class="admin-shell" style="display:none;">
-    <!-- Sidebar -->
-    <aside class="admin-sidebar">
-      <div style="display:flex; align-items:center; gap:10px; padding:4px 6px;">
-        <img id="sbLogo" src="media/uec-logo.svg" alt="Unique Eye Centre" style="width:42px; height:28px; object-fit:contain;">
-        <div style="min-width:0;">
-          <strong style="font-family:var(--font-display); font-size:1.02rem; display:block; color:#fff;">Unique Eye CMS</strong>
-          <span style="font-size:0.7rem; color:#fda4af; font-weight:800;">PLATFORM v3.0</span>
+          <button type="submit" id="gateSubmitBtn" class="btn btn-primary btn-flash btn-block" style="margin-top:4px;">Sign In Securely →</button>
+        </form>
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:0.8rem;">
+          <a href="index.html" style="color:var(--navy); font-weight:700;">← Return to Home</a>
+          <button type="button" style="background:none; border:none; color:var(--crimson); font-weight:800; cursor:pointer;" onclick="UEC.openLoginDrawer('register')">Create Customer / Partner Account</button>
         </div>
       </div>
+    </section>
 
-      <div style="padding:12px 14px; border-radius:14px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14);">
-        <div id="sbUserName" style="font-weight:800; font-size:0.88rem; color:#fff;">—</div>
-        <div id="sbUserRole" style="font-size:0.73rem; color:#93c5fd; font-weight:700; margin-top:2px;">—</div>
-        <div id="sbUserBranch" style="font-size:0.7rem; color:rgba(255,255,255,0.65); margin-top:2px;">—</div>
-      </div>
-
-      <nav class="admin-nav" id="adminSidebarNav">
-        <button type="button" class="admin-nav-btn active" data-tab="dashboard"><span>📊 Overview Dashboard</span></button>
-        <button type="button" class="admin-nav-btn" data-tab="inventory" data-perm="inventory"><span>📦 Inventory &amp; Products</span></button>
-        <button type="button" class="admin-nav-btn" data-tab="cms" data-perm="cms"><span>🎨 Full Site CMS &amp; Images</span></button>
-        <button type="button" class="admin-nav-btn" data-tab="orders" data-perm="orders"><span>🧾 Orders &amp; Hospital LPOs</span></button>
-        <button type="button" class="admin-nav-btn" data-tab="appointments" data-perm="bookings"><span>📅 Appointments Queue</span></button>
-        <button type="button" class="admin-nav-btn" data-tab="payments" data-perm="payments"><span>💳 Payment Gateways</span></button>
-        <button type="button" class="admin-nav-btn" data-tab="staff" data-perm="staff"><span>👥 Sub-Admins &amp; Rights</span></button>
-        <button type="button" class="admin-nav-btn" data-tab="audit"><span>🛡 Audit &amp; JSON Backup</span></button>
-      </nav>
-
-      <div style="margin-top:auto; display:grid; gap:8px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.12);">
-        <a href="index.html" target="_blank" rel="noopener" class="btn btn-glass-light btn-sm btn-block">🌐 Preview Live Site ↗</a>
-        <button type="button" id="logoutBtn" class="btn btn-primary btn-sm btn-block">Sign Out / Switch Role</button>
-      </div>
-    </aside>
-
-    <!-- Main Workspace -->
-    <main class="admin-main">
-      <div class="admin-topbar">
-        <div>
-          <h1 id="activeTabTitle" style="font-size:1.55rem; margin:0; color:#000;">Executive Overview</h1>
-          <div id="activeTabSub" style="font-size:0.82rem; color:var(--muted); font-weight:600;">All edits save live and immediately reflect across all 10 pages of the Unique Eye Centre website.</div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a href="shop.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Open Shop ↗</a>
-          <a href="book.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Open Calendar ↗</a>
-          <a href="checkout.html" target="_blank" rel="noopener" class="btn btn-navy btn-sm">Open Checkout ↗</a>
-        </div>
-      </div>
-
-      <!-- TAB 1: DASHBOARD -->
-      <section class="admin-tab-pane" id="tab-dashboard">
-        <div class="admin-kpi-grid" id="dashKpis"></div>
-
-        <div class="bento-grid" style="margin-bottom:22px;">
-          <div class="admin-card" style="grid-column:span 6; margin:0;">
-            <h3>⚠ Low-Stock Inventory Alerts</h3>
-            <div id="dashLowStock"></div>
-          </div>
-          <div class="admin-card" style="grid-column:span 6; margin:0;">
-            <h3>⚡ Live Website Pages &amp; Quick Links</h3>
-            <p style="font-size:0.84rem; color:var(--muted); margin:0 0 12px;">Open any standalone page in a new tab to verify live CMS text, images, inventory, and payment updates:</p>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <a href="index.html" target="_blank" class="btn btn-outline btn-sm">Home</a>
-              <a href="oems.html" target="_blank" class="btn btn-outline btn-sm">Keeler &amp; OEMs</a>
-              <a href="about.html" target="_blank" class="btn btn-outline btn-sm">Why Us</a>
-              <a href="shop.html" target="_blank" class="btn btn-outline btn-sm">Online Shop</a>
-              <a href="branches.html" target="_blank" class="btn btn-outline btn-sm">Branches</a>
-              <a href="outreach.html" target="_blank" class="btn btn-outline btn-sm">Outreach</a>
-              <a href="contact.html" target="_blank" class="btn btn-outline btn-sm">Contact</a>
-              <a href="book.html" target="_blank" class="btn btn-outline btn-sm">Calendar Booking</a>
-              <a href="orders.html" target="_blank" class="btn btn-outline btn-sm">Orders &amp; Tracker</a>
-              <a href="checkout.html" target="_blank" class="btn btn-outline btn-sm">Checkout</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="admin-card">
-          <h3>Recent Staff &amp; Platform Activity</h3>
-          <div class="admin-table-wrap">
-            <table class="admin-table">
-              <thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th></tr></thead>
-              <tbody id="dashAuditPreview"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 2: INVENTORY & PRODUCTS -->
-      <section class="admin-tab-pane" id="tab-inventory" style="display:none;">
-        <div class="admin-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+    <!-- AUTHENTICATED OPERATIONS & MD OWNER WORKSPACE -->
+    <div id="opsWorkspace" style="display:none;">
+      <section class="ops-hero">
+        <div class="wrap">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
             <div>
-              <h3 style="margin:0;">Live Ophthalmic &amp; Optical Inventory</h3>
-              <p style="margin:4px 0 0; font-size:0.83rem; color:var(--muted);">Adjust stock counts, toggle visibility/featured status, upload product photos, or add new instruments in real time.</p>
+              <div style="font-size:0.74rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#7dd3fc;">UNIQUE EYE CENTRE LIMITED · LIVE MYSQL ERP</div>
+              <h1 id="opsWelcomeTitle" style="color:#fff; font-size:clamp(1.6rem,3vw,2.3rem); margin:6px 0 6px;">Operations Command Portal</h1>
+              <div id="opsUserMeta" style="font-size:0.86rem; color:#cbd5e1;">—</div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" id="openNewProdBtn" class="btn btn-primary btn-sm">+ Add New Product</button>
-              <button type="button" id="exportInvCsvBtn" class="btn btn-outline btn-sm">⬇ Export Inventory CSV</button>
+              <button type="button" class="btn btn-glass-light btn-sm" id="opsRefreshAllBtn">↻ Sync Live DB</button>
+              <a href="shop.html" class="btn btn-glass-light btn-sm">🛒 Live Storefront</a>
+              <button type="button" class="btn btn-primary btn-sm" id="opsSignOutBtn">Sign Out</button>
             </div>
-          </div>
-
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-            <input id="invSearch" type="search" placeholder="Search by product name, SKU, or brand..." style="flex:1 1 240px; padding:10px 14px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:600;">
-            <select id="invCatFilter" class="filter-select">
-              <option value="all">All Categories</option>
-              <option value="diagnostics">Diagnostic Instruments</option>
-              <option value="imaging">Imaging &amp; Refraction</option>
-              <option value="consumables">Lenses &amp; Consumables</option>
-              <option value="optical">Optical &amp; Supplements</option>
-              <option value="services">Clinical &amp; Repair Services</option>
-              <option value="low">⚠ Low / Out of Stock Only</option>
-            </select>
-          </div>
-
-          <div class="admin-table-wrap">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Product / SKU</th>
-                  <th>Brand &amp; Category</th>
-                  <th>Price (₦ / $)</th>
-                  <th>Live Stock</th>
-                  <th>Status</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="invTableBody"></tbody>
-            </table>
           </div>
         </div>
       </section>
 
-      <!-- TAB 3: FULL SITE CMS & IMAGE MANAGER -->
-      <section class="admin-tab-pane" id="tab-cms" style="display:none;">
-        <!-- Company & Contact CMS -->
-        <div class="admin-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-            <h3 style="margin:0;">1. Core Company Info, Contacts, Hours &amp; Marquee</h3>
-            <button type="button" id="saveSiteInfoBtn" class="btn btn-primary btn-sm">💾 Save Site Info Live</button>
+      <section class="sec" style="padding:26px 0 80px;">
+        <div class="wrap">
+          <div class="ops-tab-bar" id="opsTabBar">
+            <button type="button" class="ops-tab md-gold" data-tab="owner" id="tabBtnOwner" style="display:none;">👑 MD Owner Executive Suite</button>
+            <button type="button" class="ops-tab active" data-tab="inventory">📦 Stock Inventory &amp; Excel Import</button>
+            <button type="button" class="ops-tab" data-tab="orders">🧾 Orders &amp; Backorders</button>
+            <button type="button" class="ops-tab" data-tab="appointments">📅 4-Branch Appointments</button>
+            <button type="button" class="ops-tab" data-tab="staff" id="tabBtnStaff" style="display:none;">👥 @uniqueeyecentreltd.com Staff &amp; Users</button>
+            <button type="button" class="ops-tab" data-tab="directory">🗂️ Advanced Directory</button>
           </div>
-          <div class="form-grid">
-            <div class="field"><label>Company Full Name</label><input id="cmsCompanyName" type="text"></div>
-            <div class="field"><label>Short Header Brand</label><input id="cmsShortBrand" type="text"></div>
-            <div class="field"><label>Established Year</label><input id="cmsEstYear" type="text"></div>
-            <div class="field"><label>Managing Director</label><input id="cmsMdName" type="text"></div>
-            <div class="field"><label>Tagline</label><input id="cmsTagline" type="text"></div>
-            <div class="field"><label>Sub-Tagline</label><input id="cmsSubTagline" type="text"></div>
-            <div class="field"><label>Primary Hotline</label><input id="cmsPrimaryPhone" type="text"></div>
-            <div class="field"><label>WhatsApp Digits (e.g. 234803...)</label><input id="cmsWaNumber" type="text"></div>
-            <div class="field full"><label>Additional Hotlines (comma separated)</label><input id="cmsExtraPhones" type="text"></div>
-            <div class="field"><label>Official Email</label><input id="cmsEmail" type="email"></div>
-            <div class="field"><label>Google Rating Text</label><input id="cmsRating" type="text"></div>
-            <div class="field"><label>Mon–Fri Hours</label><input id="cmsHoursWk" type="text"></div>
-            <div class="field"><label>Saturday Hours</label><input id="cmsHoursSat" type="text"></div>
-            <div class="field full"><label>Victoria Island HQ Full Address</label><input id="cmsHqAddress" type="text"></div>
-            <div class="field"><label>Facebook URL</label><input id="cmsFbUrl" type="url"></div>
-            <div class="field"><label>Instagram URL</label><input id="cmsIgUrl" type="url"></div>
-            <div class="field"><label>LinkedIn URL</label><input id="cmsLiUrl" type="url"></div>
-            <div class="field"><label>Google Maps URL</label><input id="cmsMapsUrl" type="url"></div>
-            <div class="field full"><label>Scrolling Announcement Marquee Lines (one per line)</label><textarea id="cmsMarquee" rows="4"></textarea></div>
-          </div>
-        </div>
 
-        <!-- Core Website Image Manager -->
-        <div class="admin-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-            <div>
-              <h3 style="margin:0;">2. Website Brand &amp; Gallery Image Replacement</h3>
-              <p style="margin:4px 0 0; font-size:0.82rem; color:var(--muted);">Upload any JPG/PNG/WebP directly from your computer or paste an image URL — automatically compressed and live across every page!</p>
+          <div id="opsGlobalMsg" class="ops-msg"></div>
+
+          <!-- ==================== TAB: MD OWNER EXCLUSIVE SUITE ==================== -->
+          <div id="pane-owner" style="display:none;">
+            <div class="md-owner-banner">
+              <img src="media/dr-joe-owie.jpg" alt="Dr. Joe Owie, OD, FNOA">
+              <div style="flex:1; min-width:240px;">
+                <span style="display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(251,191,36,0.2); border:1px solid rgba(251,191,36,0.5); color:#fde68a; font-size:0.72rem; font-weight:900; letter-spacing:0.08em; text-transform:uppercase;">MD OWNER EXCLUSIVE · RESTRICTED ACCESS</span>
+                <h2 style="color:#fff; margin:8px 0 4px; font-size:1.55rem;">Dr. Joe Owie — Multi-Business Revenue &amp; Ownership Command</h2>
+                <p style="margin:0; color:#e2e8f0; font-size:0.86rem;">Strictly restricted to the Managing Director / Owner JWT session. Manage multi-business divisions, cashflow margins, live stock valuation, and full system audit trails.</p>
+              </div>
+              <button type="button" class="btn btn-white-glow btn-sm" id="btnAddBizUnit">+ Add Business Division</button>
             </div>
-            <button type="button" id="saveCoreImgsBtn" class="btn btn-navy btn-sm">💾 Save Brand Images</button>
-          </div>
-          <div id="cmsCoreImagesList"></div>
-        </div>
 
-        <!-- 4 Hero Slides CMS -->
-        <div class="admin-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-            <div>
-              <h3 style="margin:0;">3. Landing Page Hero Slider (4 Slides + Photos)</h3>
-              <p style="margin:4px 0 0; font-size:0.82rem; color:var(--muted);">Edit headlines, eyebrow flashes, lead copy, CTA labels, and upload fresh background photography for each slide.</p>
+            <div class="kpi-strip" id="mdKpiStrip"></div>
+
+            <!-- Add / Edit Business Division Form -->
+            <div class="ops-card" id="mdUnitFormCard" style="display:none; border-color:rgba(217,119,6,0.4);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <h3 id="mdUnitFormTitle" style="margin:0;">Add / Update Business Division</h3>
+                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('mdUnitFormCard').style.display='none'">Close</button>
+              </div>
+              <form id="mdUnitForm">
+                <input type="hidden" id="mdUnitId" value="0">
+                <div class="form-grid">
+                  <div class="field"><label>Division / Business Name *</label><input id="mdUnitName" type="text" required placeholder="e.g. Keeler Ophthalmic Equipment Division"></div>
+                  <div class="field"><label>Business Type *</label>
+                    <select id="mdUnitType">
+                      <option>Ophthalmic Equipment Distribution</option>
+                      <option>Clinical Optometry &amp; Eye Care</option>
+                      <option>Luxury Optical Frames &amp; Dispensing</option>
+                      <option>Biomedical Engineering &amp; Repairs</option>
+                      <option>Vision AI SaaS &amp; Partner Subscriptions</option>
+                      <option>Institutional Tenders &amp; NGO Outreach</option>
+                      <option>Real Estate / Affiliate Venture</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>Branch / Market Scope</label><input id="mdUnitScope" type="text" value="All 4 Lagos Branches &amp; 36 States"></div>
+                  <div class="field"><label>Lead Officer / Manager</label><input id="mdUnitLead" type="text" placeholder="e.g. Head of Retail / Operations"></div>
+                  <div class="field"><label>Monthly Revenue (₦)</label><input id="mdUnitRev" type="number" min="0" step="1000" required value="0"></div>
+                  <div class="field"><label>Monthly Operating Expense (₦)</label><input id="mdUnitExp" type="number" min="0" step="1000" required value="0"></div>
+                  <div class="field"><label>Annual Revenue Target (₦)</label><input id="mdUnitTarget" type="number" min="0" step="10000" value="0"></div>
+                  <div class="field"><label>Confidential MD Notes</label><input id="mdUnitNotes" type="text" placeholder="Executive KPI notes or expansion targets"></div>
+                </div>
+                <div style="margin-top:14px; display:flex; gap:10px;">
+                  <button type="submit" class="btn btn-primary btn-sm">💾 Save Business Division to MySQL</button>
+                </div>
+              </form>
             </div>
-            <button type="button" id="saveHeroSlidesBtn" class="btn btn-primary btn-sm">💾 Save All 4 Hero Slides</button>
-          </div>
-          <div id="cmsHeroSlidesEditor"></div>
-        </div>
 
-        <!-- Multi-State Branches CMS -->
-        <div class="admin-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-            <h3 style="margin:0;">4. Multi-State Branches Manager</h3>
-            <button type="button" id="addBranchBtn" class="btn btn-navy btn-sm">+ Add New State Branch</button>
-          </div>
-          <div id="cmsBranchesEditor"></div>
-        </div>
-      </section>
-
-      <!-- TAB 4: ORDERS & HOSPITAL LPOs -->
-      <section class="admin-tab-pane" id="tab-orders" style="display:none;">
-        <div class="admin-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-            <div>
-              <h3 style="margin:0;">Orders, Paystack/PayPal/Stripe Receipts &amp; Hospital LPOs</h3>
-              <p style="margin:4px 0 0; font-size:0.82rem; color:var(--muted);">Update dispatch statuses in real time or export full order records for accounting.</p>
-            </div>
-            <button type="button" id="exportOrdersCsvBtn" class="btn btn-outline btn-sm">⬇ Export Orders CSV</button>
-          </div>
-          <div class="admin-table-wrap">
-            <table class="admin-table">
-              <thead>
-                <tr><th>Order Ref / Date</th><th>Customer &amp; Destination</th><th>Gateway &amp; Items</th><th>Total (₦)</th><th>Fulfillment Status</th></tr>
-              </thead>
-              <tbody id="ordersTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 5: APPOINTMENTS & MEDICAL CALENDAR QUEUE -->
-      <section class="admin-tab-pane" id="tab-appointments" style="display:none;">
-        <div class="admin-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-            <div>
-              <h3 style="margin:0;">Medical Eye Checkups, Demos &amp; Biomedical Appointments</h3>
-              <p style="margin:4px 0 0; font-size:0.82rem; color:var(--muted);">Confirm, reschedule, or export `.ics` invites directly to doctors’ and engineers’ calendars.</p>
-            </div>
-            <a href="book.html" target="_blank" class="btn btn-primary btn-sm">+ New Booking Page ↗</a>
-          </div>
-          <div class="admin-table-wrap">
-            <table class="admin-table">
-              <thead>
-                <tr><th>Ref &amp; Date/Time (WAT)</th><th>Patient / Organization</th><th>Service &amp; Branch</th><th>Status</th><th>Calendar / Action</th></tr>
-              </thead>
-              <tbody id="aptsTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 6: PAYMENT GATEWAYS (SUPER ADMIN) -->
-      <section class="admin-tab-pane" id="tab-payments" style="display:none;">
-        <div class="admin-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-            <div>
-              <h3 style="margin:0;">Nigeria &amp; Global Payment Gateways Configuration</h3>
-              <p style="margin:4px 0 0; font-size:0.82rem; color:var(--muted);">Enable/disable checkout rails, update merchant public keys, corporate bank account details, and promo codes live.</p>
-            </div>
-            <button type="button" id="savePaymentsBtn" class="btn btn-primary btn-sm">💾 Save Payment Settings Live</button>
-          </div>
-
-          <div class="form-grid">
-            <div class="field full" style="background:#f6f9fe; padding:14px; border-radius:14px; border:1px solid var(--line);">
-              <label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="gwPaystackOn"> <strong>Paystack (Nigeria — Cards, Transfer, USSD, Apple Pay)</strong></label>
-              <div class="form-grid" style="margin-top:8px;">
-                <div class="field"><label>Paystack Public Key</label><input id="gwPaystackKey" type="text"></div>
-                <div class="field"><label>Supported Currencies</label><input id="gwPaystackCurr" type="text"></div>
+            <div class="ops-card">
+              <h3 style="margin:0 0 14px;">Multi-Business Revenue &amp; Profit Portfolio</h3>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr><th>Business Division</th><th>Type</th><th>Scope</th><th>Monthly Revenue</th><th>Monthly Expense</th><th>Net Profit</th><th>Annual Target</th><th>Action</th></tr>
+                  </thead>
+                  <tbody id="mdUnitsBody"></tbody>
+                </table>
               </div>
             </div>
 
-            <div class="field full" style="background:#f6f9fe; padding:14px; border-radius:14px; border:1px solid var(--line);">
-              <label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="gwFlwOn"> <strong>Flutterwave (Nigeria &amp; Pan-Africa Multi-Currency)</strong></label>
-              <div class="form-grid" style="margin-top:8px;">
-                <div class="field"><label>Flutterwave Public Key</label><input id="gwFlwKey" type="text"></div>
-                <div class="field"><label>Supported Currencies</label><input id="gwFlwCurr" type="text"></div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px;">
+              <div class="ops-card">
+                <h3 style="margin:0 0 12px;">Platform Accounts by Role</h3>
+                <div id="mdRoleBreakdown" style="display:grid; gap:8px;"></div>
+              </div>
+              <div class="ops-card">
+                <h3 style="margin:0 0 12px;">Confidential Security &amp; ERP Audit Log</h3>
+                <div id="mdAuditList" style="max-height:300px; overflow-y:auto; display:grid; gap:8px; font-size:0.8rem;"></div>
               </div>
             </div>
-
-            <div class="field full" style="background:#f6f9fe; padding:14px; border-radius:14px; border:1px solid var(--line);">
-              <label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="gwBankOn"> <strong>OPay / NIBSS Corporate Bank Transfer</strong></label>
-              <div class="form-grid" style="margin-top:8px;">
-                <div class="field"><label>Bank Name</label><input id="gwBankName" type="text"></div>
-                <div class="field"><label>Account Name</label><input id="gwBankAcctName" type="text"></div>
-                <div class="field"><label>Account Number</label><input id="gwBankAcctNum" type="text"></div>
-                <div class="field"><label>USD / SWIFT Wire Note</label><input id="gwBankUsd" type="text"></div>
-              </div>
-            </div>
-
-            <div class="field" style="background:#f6f9fe; padding:14px; border-radius:14px; border:1px solid var(--line);">
-              <label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="gwPaypalOn"> <strong>PayPal Global Express</strong></label>
-              <div style="display:grid; gap:8px; margin-top:8px;">
-                <div class="field"><label>PayPal Client ID</label><input id="gwPaypalKey" type="text"></div>
-                <div class="field"><label>Merchant PayPal Email</label><input id="gwPaypalEmail" type="email"></div>
-              </div>
-            </div>
-
-            <div class="field" style="background:#f6f9fe; padding:14px; border-radius:14px; border:1px solid var(--line);">
-              <label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="gwStripeOn"> <strong>Stripe Global Cards / Apple Pay</strong></label>
-              <div style="display:grid; gap:8px; margin-top:8px;">
-                <div class="field"><label>Stripe Publishable Key</label><input id="gwStripeKey" type="text"></div>
-                <label style="display:flex; align-items:center; gap:8px; margin-top:6px;"><input type="checkbox" id="gwLpoOn"> Enable Hospital Pro-Forma / LPO</label>
-                <label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="gwPickupOn"> Enable Showroom Pickup POS/Cash</label>
-              </div>
-            </div>
-
-            <div class="field full">
-              <label>Active Promo Codes (format: CODE=PERCENT, comma separated)</label>
-              <input id="gwPromos" type="text" placeholder="HOSPITAL10=10, KEELER5=5, CLINIC2026=8, UNIQUEVIP=12">
-            </div>
           </div>
-        </div>
-      </section>
 
-      <!-- TAB 7: SUB-ADMINS & GRANULAR PERMISSIONS (SUPER ADMIN) -->
-      <section class="admin-tab-pane" id="tab-staff" style="display:none;">
-        <div class="admin-card">
-          <h3>Create New Sub-Admin / Staff Account</h3>
-          <p style="font-size:0.83rem; color:var(--muted); margin:0 0 14px;">Assign specific access rights for Store Clerks, Optometrists, CMS Media Staff, Regional Branch Managers, Accountants, or Biomedical Engineers.</p>
-          <form id="addStaffForm">
-            <div class="form-grid">
-              <div class="field"><label>Staff Full Name *</label><input id="stName" type="text" required placeholder="e.g. Mrs. Kemi Adewale"></div>
-              <div class="field"><label>Staff Email *</label><input id="stEmail" type="email" required placeholder="kemi@uniqueeyecentreltd.com"></div>
-              <div class="field"><label>Login Passcode *</label><input id="stPass" type="text" required placeholder="e.g. UEC-STAFF-2026"></div>
-              <div class="field"><label>Role / Staff Type *</label><input id="stRole" type="text" required placeholder="e.g. Sub-Admin · Garki Branch Lead"></div>
-              <div class="field full"><label>Assigned Branch</label><input id="stBranch" type="text" placeholder="e.g. Garki Regional Branch (Abuja FCT)"></div>
-            </div>
-            <label style="display:block; font-size:0.78rem; font-weight:800; color:var(--navy); margin-top:12px;">Granular Module Permissions:</label>
-            <div class="perm-grid">
-              <label class="perm-check"><input type="checkbox" id="pInv" checked> 📦 Inventory &amp; Stock</label>
-              <label class="perm-check"><input type="checkbox" id="pCms"> 🎨 Site CMS &amp; Images</label>
-              <label class="perm-check"><input type="checkbox" id="pOrd"> 🧾 Orders &amp; LPOs</label>
-              <label class="perm-check"><input type="checkbox" id="pBook"> 📅 Clinical Bookings</label>
-              <label class="perm-check"><input type="checkbox" id="pPay"> 💳 Payment Gateways</label>
-              <label class="perm-check"><input type="checkbox" id="pStaff"> 👥 Manage Sub-Admins</label>
-              <label class="perm-check"><input type="checkbox" id="pRep"> 🔧 Biomedical Repairs</label>
-            </div>
-            <button type="submit" class="btn btn-primary btn-sm">+ Create Sub-Admin Account</button>
-          </form>
-        </div>
+          <!-- ==================== TAB: INVENTORY & EXCEL IMPORT ==================== -->
+          <div id="pane-inventory">
+            <div class="kpi-strip" id="invKpiStrip"></div>
 
-        <div class="admin-card">
-          <h3>Active Admin &amp; Sub-Admin Directory</h3>
-          <div class="admin-table-wrap">
-            <table class="admin-table">
-              <thead><tr><th>Staff &amp; Branch</th><th>Email / Passcode</th><th>Role &amp; Assigned Rights</th><th>Status</th><th>Action</th></tr></thead>
-              <tbody id="staffTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 8: AUDIT LOG & JSON BACKUP -->
-      <section class="admin-tab-pane" id="tab-audit" style="display:none;">
-        <div class="admin-card">
-          <h3>Platform Data Backup, Restore &amp; Migration</h3>
-          <p style="font-size:0.84rem; color:var(--muted); margin:0 0 14px;">Export your complete CMS settings, uploaded images, inventory stock, sub-admin accounts, orders, and calendar appointments as a portable JSON file for backup or VPS server migration.</p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-            <button type="button" id="exportJsonBtn" class="btn btn-navy btn-sm">⬇ Export Full CMS JSON</button>
-            <label class="btn btn-outline btn-sm" style="cursor:pointer;">⬆ Import CMS JSON <input type="file" id="importJsonInput" accept="application/json" style="display:none;"></label>
-            <button type="button" id="resetFactoryBtn" class="btn btn-outline btn-sm" style="color:var(--crimson); border-color:rgba(212,30,40,0.4);">↺ Reset to Factory Defaults</button>
-          </div>
-        </div>
-
-        <div class="admin-card">
-          <h3>Full Staff Activity &amp; Audit Log</h3>
-          <div class="admin-table-wrap">
-            <table class="admin-table">
-              <thead><tr><th>Timestamp</th><th>Actor</th><th>Recorded Event</th></tr></thead>
-              <tbody id="fullAuditBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- ADD / EDIT PRODUCT MODAL -->
-  <div class="modal-wrap" id="prodEditModal" role="dialog" aria-modal="true">
-    <div class="modal-card" style="width:min(740px,100%);">
-      <div class="modal-head">
-        <div>
-          <h3 id="prodModalTitle">Edit Product</h3>
-          <div style="font-size:0.82rem; color:var(--muted);">Changes immediately sync to Shop, Landing Page &amp; Checkout</div>
-        </div>
-        <button type="button" class="icon-close" onclick="closeProdModal()">✕</button>
-      </div>
-      <form id="prodEditForm">
-        <input type="hidden" id="peId">
-        <div class="form-grid">
-          <div class="field full"><label>Product Name *</label><input id="peName" type="text" required></div>
-          <div class="field"><label>SKU Code *</label><input id="peSku" type="text" required></div>
-          <div class="field"><label>Brand / Manufacturer *</label><input id="peBrand" type="text" required></div>
-          <div class="field">
-            <label>Category</label>
-            <select id="peCat">
-              <option value="diagnostics">Diagnostic Instruments</option>
-              <option value="imaging">Imaging &amp; Refraction</option>
-              <option value="consumables">Lenses &amp; Consumables</option>
-              <option value="optical">Optical &amp; Supplements</option>
-              <option value="services">Clinical &amp; Repair Services</option>
-            </select>
-          </div>
-          <div class="field"><label>Unit Label (e.g. Complete Unit)</label><input id="peUnit" type="text"></div>
-          <div class="field"><label>Price (₦ NGN) *</label><input id="peNgn" type="number" min="0" required></div>
-          <div class="field"><label>Price ($ USD) *</label><input id="peUsd" type="number" min="0" required></div>
-          <div class="field"><label>Live Stock Quantity *</label><input id="peStock" type="number" min="0" required></div>
-          <div class="field"><label>Low-Stock Alert Threshold</label><input id="peLow" type="number" min="0" value="3"></div>
-          <div class="field"><label>Badge Label</label><input id="peBadge" type="text" placeholder="e.g. ★ Keeler Partner"></div>
-          <div class="field">
-            <label>Badge Color</label>
-            <select id="peBadgeCls">
-              <option value="">Navy (Default)</option>
-              <option value="crimson">Crimson Red</option>
-              <option value="emerald">Emerald Green</option>
-              <option value="gold">Executive Gold</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label>Product Photo (Upload Image OR Enter Path/URL)</label>
-            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-              <img id="peImgPreview" src="media/equip-diagnostics.jpg" alt="Preview" style="width:74px; height:52px; border-radius:8px; object-fit:cover; border:1px solid var(--line);">
-              <input id="peImgUrl" type="text" style="flex:1 1 200px;" placeholder="media/equip-diagnostics.jpg or https://...">
-              <label class="btn btn-outline btn-sm" style="cursor:pointer;">📁 Upload Photo <input type="file" id="peImgFile" accept="image/*" style="display:none;"></label>
-            </div>
-          </div>
-          <div class="field full"><label>Description</label><textarea id="peDesc" rows="2"></textarea></div>
-          <div class="field full"><label>Key Specs / Highlights (one per line)</label><textarea id="peSpecs" rows="3"></textarea></div>
-        </div>
-        <div style="display:flex; gap:16px; margin:12px 0 18px;">
-          <label style="font-size:0.84rem; font-weight:700;"><input type="checkbox" id="peActive" checked> Active (Visible in Shop)</label>
-          <label style="font-size:0.84rem; font-weight:700;"><input type="checkbox" id="peFeatured"> Featured on Landing Page</label>
-        </div>
-        <div style="display:flex; gap:10px; justify-content:flex-end;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="closeProdModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary btn-sm">💾 Save Product Live</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <script src="core.js?v=4.2"></script>
-  <script>
-    const CAT_LABELS = {
-      diagnostics: 'Diagnostic Instruments',
-      imaging: 'Imaging & Refraction',
-      consumables: 'Lenses & Consumables',
-      optical: 'Optical & Supplements',
-      services: 'Clinical & Repair Services'
-    };
-
-    const TAB_META = {
-      dashboard: ['Executive Overview', 'Live metrics across revenue, inventory stock alerts, orders, and calendar appointments.'],
-      inventory: ['Inventory & Products Manager', 'Update live stock, edit pricing, upload product photos, or publish new equipment to the Online Shop.'],
-      cms: ['Full Website CMS & Image Manager', 'Update company info, hotlines, hero slides, images, and multi-state branches across the entire site.'],
-      orders: ['Orders & Institutional LPOs', 'Track Paystack, Flutterwave, OPay, PayPal, Stripe & Hospital LPO orders and update fulfillment status.'],
-      appointments: ['Medical & Showroom Calendar Queue', 'Manage scheduled eye checkups, Keeler demos, and biomedical repairs with .ICS export.'],
-      payments: ['Payment Gateways & Promo Codes', 'Configure Nigeria-first and international checkout gateways (Super Admin restricted).'],
-      staff: ['Sub-Admins & Granular Staff Rights', 'Create staff accounts for different roles and enforce per-module permissions (Super Admin restricted).'],
-      audit: ['Audit Log & JSON Backup / Restore', 'Review all staff actions, export full platform backups, or restore from JSON.']
-    };
-
-    let activeSession = null;
-    let currentTab = 'dashboard';
-
-    function hasPerm(perm) {
-      if (!activeSession) return false;
-      if (!perm) return true;
-      return !!(activeSession.perms && activeSession.perms[perm]);
-    }
-
-    function renderLoginScreen() {
-      const data = UEC.loadData();
-      document.getElementById('loginLogo').src = data.site.logoImg;
-      document.getElementById('demoRolesGrid').innerHTML = data.staff.filter((st) => st.active).map((st) => {
-        const badges = Object.entries(st.perms || {}).filter(([, v]) => v).map(([k]) => k).join(' · ');
-        return `
-          <button type="button" class="demo-role-btn" data-quick-login="${st.id}">
-            <strong>${st.name}</strong>
-            <span>${st.role}</span>
-            <span style="color:var(--navy); font-weight:700; font-size:0.68rem;">Rights: ${badges}</span>
-            <code>${st.email} / ${st.passcode}</code>
-          </button>`;
-      }).join('');
-
-      document.querySelectorAll('[data-quick-login]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const st = UEC.loadData().staff.find((x) => x.id === btn.dataset.quickLogin);
-          if (st) signInStaff(st);
-        });
-      });
-    }
-
-    function signInStaff(staffObj) {
-      activeSession = staffObj;
-      UEC.setAdminSession(staffObj);
-      UEC.logAudit(staffObj.name, `Signed into Admin CMS Portal (${staffObj.role})`);
-      document.getElementById('adminLoginScreen').style.display = 'none';
-      document.getElementById('adminPortalShell').style.display = 'grid';
-      hydratePortalChrome();
-      switchTab('dashboard');
-      UEC.showToast(`✓ Welcome, ${staffObj.name}`);
-    }
-
-    function hydratePortalChrome() {
-      const data = UEC.loadData();
-      document.getElementById('sbLogo').src = data.site.logoImg;
-      document.getElementById('sbUserName').textContent = activeSession.name;
-      document.getElementById('sbUserRole').textContent = activeSession.role;
-      document.getElementById('sbUserBranch').textContent = activeSession.branch;
-
-      document.querySelectorAll('#adminSidebarNav .admin-nav-btn').forEach((btn) => {
-        const p = btn.dataset.perm;
-        const ok = hasPerm(p);
-        btn.disabled = !ok;
-        const lockEl = btn.querySelector('.lock-tag');
-        if (lockEl) lockEl.remove();
-        if (!ok) {
-          const sp = document.createElement('span');
-          sp.className = 'lock-tag';
-          sp.textContent = '🔒';
-          sp.style.fontSize = '0.75rem';
-          btn.appendChild(sp);
-        }
-      });
-    }
-
-    function switchTab(tabId) {
-      const btn = document.querySelector(`#adminSidebarNav .admin-nav-btn[data-tab="${tabId}"]`);
-      if (btn && btn.dataset.perm && !hasPerm(btn.dataset.perm)) {
-        UEC.showToast('🔒 Access denied for your current staff role.');
-        return;
-      }
-      currentTab = tabId;
-      document.querySelectorAll('#adminSidebarNav .admin-nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabId));
-      document.querySelectorAll('.admin-tab-pane').forEach((p) => { p.style.display = p.id === `tab-${tabId}` ? 'block' : 'none'; });
-      const meta = TAB_META[tabId] || ['Admin CMS', ''];
-      document.getElementById('activeTabTitle').textContent = meta[0];
-      document.getElementById('activeTabSub').textContent = meta[1];
-
-      if (tabId === 'dashboard') renderDashboard();
-      else if (tabId === 'inventory') renderInventory();
-      else if (tabId === 'cms') renderCmsEditors();
-      else if (tabId === 'orders') renderOrders();
-      else if (tabId === 'appointments') renderAppointments();
-      else if (tabId === 'payments') renderPaymentsEditor();
-      else if (tabId === 'staff') renderStaffEditor();
-      else if (tabId === 'audit') renderAuditTab();
-    }
-
-    /* ---------- TAB 1: DASHBOARD ---------- */
-    function renderDashboard() {
-      const data = UEC.loadData();
-      const totalRev = data.orders.reduce((s, o) => s + Number(o.totalNgn || 0), 0);
-      const activeApts = data.appointments.filter((a) => a.status !== 'Cancelled').length;
-      const lowItems = data.products.filter((p) => p.stock < 900 && p.stock <= (p.lowStockAt || 3));
-
-      document.getElementById('dashKpis').innerHTML = `
-        <div class="kpi-card"><small>Recorded Order Volume</small><strong style="font-size:1.65rem;">₦${Math.round(totalRev).toLocaleString('en-NG')}</strong><span>${data.orders.length} total orders &amp; LPOs</span></div>
-        <div class="kpi-card"><small>Calendar Appointments</small><strong style="font-size:1.65rem;">${activeApts}</strong><span>Active clinical &amp; demo bookings</span></div>
-        <div class="kpi-card"><small>Live Catalog SKUs</small><strong style="font-size:1.65rem;">${data.products.length}</strong><span>${data.products.filter((p) => p.active).length} active in Online Shop</span></div>
-        <div class="kpi-card"><small>Low-Stock Alerts</small><strong style="font-size:1.65rem; color:${lowItems.length ? 'var(--crimson)' : 'var(--emerald)'};">${lowItems.length}</strong><span>${lowItems.length ? 'Action recommended' : 'All stock healthy'}</span></div>
-      `;
-
-      document.getElementById('dashLowStock').innerHTML = lowItems.length
-        ? lowItems.map((p) => `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); font-size:0.84rem;">
-              <div><strong>${p.name}</strong><div style="font-size:0.74rem; color:var(--muted);">${p.sku} · Stock: <strong style="color:var(--crimson);">${p.stock}</strong></div></div>
-              ${hasPerm('inventory') ? `<button type="button" class="btn btn-navy btn-sm" onclick="quickRestock('${p.id}', 5)">+5 Units</button>` : '<span class="stock-pill low">Low</span>'}
-            </div>`).join('')
-        : `<div style="padding:14px; border-radius:12px; background:var(--emerald-soft); color:var(--emerald); font-weight:700; font-size:0.85rem;">✓ All inventory items are comfortably above threshold!</div>`;
-
-      document.getElementById('dashAuditPreview').innerHTML = data.auditLog.slice(0, 6).map((a) => `
-        <tr><td style="white-space:nowrap; font-size:0.78rem; color:var(--muted);">${a.ts}</td><td><strong>${a.actor}</strong></td><td>${a.action}</td></tr>
-      `).join('');
-    }
-
-    window.quickRestock = function (prodId, delta) {
-      if (!hasPerm('inventory')) return;
-      const data = UEC.loadData();
-      const p = data.products.find((x) => x.id === prodId);
-      if (!p) return;
-      p.stock = Math.max(0, Number(p.stock) + delta);
-      UEC.saveData(data);
-      UEC.logAudit(activeSession.name, `Adjusted stock for ${p.sku} (${p.name}) to ${p.stock}`);
-      UEC.showToast(`✓ Stock updated: ${p.name} → ${p.stock}`);
-      if (currentTab === 'dashboard') renderDashboard();
-      if (currentTab === 'inventory') renderInventory();
-    };
-
-    /* ---------- TAB 2: INVENTORY ---------- */
-    function renderInventory() {
-      const data = UEC.loadData();
-      const q = (document.getElementById('invSearch')?.value || '').trim().toLowerCase();
-      const cat = document.getElementById('invCatFilter')?.value || 'all';
-
-      const list = data.products.filter((p) => {
-        if (cat === 'low' && !(p.stock < 900 && p.stock <= (p.lowStockAt || 3))) return false;
-        if (cat !== 'all' && cat !== 'low' && p.cat !== cat) return false;
-        if (q && !(p.name + ' ' + p.sku + ' ' + p.brand).toLowerCase().includes(q)) return false;
-        return true;
-      });
-
-      document.getElementById('invTableBody').innerHTML = list.map((p) => {
-        const isSvc = p.stock >= 900;
-        const stCls = isSvc ? '' : (p.stock === 0 ? 'out' : (p.stock <= (p.lowStockAt || 3) ? 'low' : ''));
-        return `
-          <tr>
-            <td>
-              <div style="display:flex; align-items:center; gap:10px;">
-                <img src="${p.img}" alt="${p.name}" style="width:48px; height:36px; border-radius:8px; object-fit:cover; border:1px solid var(--line);">
+            <!-- EXCEL (.XLSX / .CSV) IMPORTER -->
+            <div class="ops-card" id="excelImportCard">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
                 <div>
-                  <strong style="color:#000; display:block;">${p.name}</strong>
-                  <small style="color:var(--muted); font-family:var(--mono);">${p.sku}</small>
+                  <span class="bento-pill">EXACT COMPANY EXCEL FORMAT</span>
+                  <h2 style="margin:6px 0 4px; font-size:1.25rem;">Import Stock Inventory (.xlsx / .csv) &amp; Auto-Generate Product Images</h2>
+                  <p style="margin:0; font-size:0.84rem; color:var(--muted);">Matches columns <code>S/N | DESCRIPTION | QUANTITY | UNIT PRICE | LINE TOTAL | BACKORDER LEAD TIME</code>. Every newly imported item receives an instant high-DPI product visual automatically.</p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary btn-sm" id="btnShowAddItem">+ Add Single Product</button>
+                  <a id="btnExportCsv" href="api/index.php?route=inventory/export-csv" class="btn btn-navy btn-sm">⬇ Export Stock Report (.CSV)</a>
                 </div>
               </div>
-            </td>
-            <td><strong>${p.brand}</strong><br><small style="color:var(--muted);">${p.catLabel}</small></td>
-            <td style="white-space:nowrap;"><strong>₦${Number(p.priceNgn).toLocaleString('en-NG')}</strong><br><small style="color:var(--muted);">$${Number(p.priceUsd).toLocaleString('en-US')} USD</small></td>
-            <td style="white-space:nowrap;">
-              ${isSvc ? '<span class="stock-pill">Bookable</span>' : `
-                <div style="display:inline-flex; align-items:center; gap:6px;">
-                  <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px;" onclick="quickRestock('${p.id}', -1)">−</button>
-                  <span class="stock-pill ${stCls}">${p.stock}</span>
-                  <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px;" onclick="quickRestock('${p.id}', 1)">+</button>
-                </div>`}
-            </td>
-            <td>
-              <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px; font-size:0.72rem;" onclick="toggleProdFlag('${p.id}', 'active')">${p.active ? '🟢 Live' : '⚪ Hidden'}</button>
-              <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px; font-size:0.72rem;" onclick="toggleProdFlag('${p.id}', 'featured')">${p.featured ? '★ Home' : '☆ Home'}</button>
-            </td>
-            <td style="white-space:nowrap;">
-              <button type="button" class="btn btn-navy btn-sm" style="padding:5px 11px; font-size:0.74rem;" onclick="openProdModal('${p.id}')">Edit</button>
-              <button type="button" class="btn btn-outline btn-sm" style="padding:5px 10px; font-size:0.74rem; color:var(--crimson);" onclick="deleteProduct('${p.id}')">✕</button>
-            </td>
-          </tr>`;
-      }).join('');
-    }
 
-    window.toggleProdFlag = function (id, field) {
-      if (!hasPerm('inventory')) return;
-      const data = UEC.loadData();
-      const p = data.products.find((x) => x.id === id);
-      if (!p) return;
-      p[field] = !p[field];
-      UEC.saveData(data);
-      UEC.logAudit(activeSession.name, `Toggled ${field}=${p[field]} on ${p.sku}`);
-      renderInventory();
-    };
+              <form id="excelImportForm" class="excel-drop">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="excelFileInput">Select Excel (.xlsx) or CSV Stock Sheet *</label>
+                    <input id="excelFileInput" type="file" accept=".xlsx,.csv" required style="background:#fff; padding:9px;">
+                  </div>
+                  <div class="field">
+                    <label for="excelDefaultLead">Default Backorder Lead Time (Optional)</label>
+                    <input id="excelDefaultLead" type="text" placeholder="e.g. 2–3 Weeks, 10–14 Days, 1 Month">
+                  </div>
+                </div>
+                <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:center; font-size:0.86rem; font-weight:700; color:#040d24;">
+                  <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
+                    <input type="radio" name="importMode" value="override" checked>
+                    <span>🔄 Override Existing Database Inventory (Replace stock sheet)</span>
+                  </label>
+                  <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
+                    <input type="radio" name="importMode" value="merge">
+                    <span>➕ Add / Merge into Existing Inventory</span>
+                  </label>
+                  <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
+                    <input type="checkbox" id="keepFramesRack" checked>
+                    <span>Preserve Optical Frames Rack items</span>
+                  </label>
+                </div>
+                <div>
+                  <button type="submit" id="excelUploadBtn" class="btn btn-primary btn-flash">⬆ Upload Excel &amp; Update Live Database →</button>
+                </div>
+              </form>
+            </div>
 
-    window.deleteProduct = function (id) {
-      if (!hasPerm('inventory')) return;
-      if (!confirm('Remove this product from the live catalog?')) return;
-      const data = UEC.loadData();
-      const target = data.products.find((x) => x.id === id);
-      data.products = data.products.filter((x) => x.id !== id);
-      UEC.saveData(data);
-      UEC.logAudit(activeSession.name, `Removed product ${target ? target.name : id}`);
-      UEC.showToast('Product removed from catalog.');
-      renderInventory();
-    };
+            <!-- ADD / EDIT SINGLE INVENTORY PRODUCT -->
+            <div class="ops-card" id="itemFormCard" style="display:none; border-color:rgba(14,165,233,0.45);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <h3 id="itemFormTitle" style="margin:0;">Add / Edit Stock Item</h3>
+                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('itemFormCard').style.display='none'">Close</button>
+              </div>
+              <form id="invItemForm">
+                <input type="hidden" id="fId" value="0">
+                <div class="form-grid">
+                  <div class="field"><label>S/N (Serial No.)</label><input id="fSn" type="number" min="1" placeholder="Auto"></div>
+                  <div class="field"><label>DESCRIPTION *</label><input id="fDesc" type="text" required placeholder="e.g. KEELER SLIT LAMP 40H"></div>
+                  <div class="field"><label>QUANTITY (0 = Backorder-Ready) *</label><input id="fQty" type="number" min="0" required value="1"></div>
+                  <div class="field"><label>UNIT PRICE (₦) *</label><input id="fPrice" type="number" min="0" step="100" required value="0"></div>
+                  <div class="field">
+                    <label>BACKORDER LEAD TIME (Days / Weeks / Months) *</label>
+                    <input id="fLead" type="text" list="leadTimePresets" required value="2–3 Weeks" placeholder="e.g. 5–7 Days / 2–3 Weeks / 1–2 Months">
+                    <datalist id="leadTimePresets">
+                      <option value="3–5 Days"></option>
+                      <option value="5–7 Days"></option>
+                      <option value="7–10 Days"></option>
+                      <option value="1–2 Weeks"></option>
+                      <option value="2–3 Weeks"></option>
+                      <option value="3–4 Weeks"></option>
+                      <option value="4–6 Weeks"></option>
+                      <option value="1–2 Months"></option>
+                      <option value="2–3 Months"></option>
+                    </datalist>
+                  </div>
+                  <div class="field">
+                    <label>Category</label>
+                    <select id="fCat">
+                      <option value="diagnostics">Diagnostic Instruments</option>
+                      <option value="imaging">Imaging &amp; Biometry</option>
+                      <option value="surgical">Surgical Sets &amp; Kits</option>
+                      <option value="consumables">Consumables &amp; Charts</option>
+                      <option value="optical_frames">Optical Boutique Frames (Landing Rack)</option>
+                      <option value="optical_lab">Optical Lab &amp; Workshop</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>Brand / OEM</label><input id="fBrand" type="text" placeholder="Auto-detected (Keeler, Heine, Labomed...)"></div>
+                  <div class="field"><label>Custom Image URL (Leave blank to Auto-Generate)</label><input id="fImg" type="text" placeholder="Auto-generates crisp studio image when blank"></div>
+                </div>
+                <div style="display:flex; gap:18px; margin:12px 0; font-size:0.84rem; font-weight:700;">
+                  <label style="display:flex; align-items:center; gap:7px;"><input type="checkbox" id="fAllowBo" checked> Enable Customer Backorders when Out of Stock / Qty Exceeded</label>
+                  <label style="display:flex; align-items:center; gap:7px;"><input type="checkbox" id="fFeatured"> Feature on Landing Page</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">💾 Save Inventory Item</button>
+              </form>
+            </div>
 
-    window.openProdModal = function (id) {
-      const data = UEC.loadData();
-      const p = id ? data.products.find((x) => x.id === id) : null;
-      document.getElementById('prodModalTitle').textContent = p ? `Edit: ${p.name}` : 'Add New Product / Service';
-      document.getElementById('peId').value = p ? p.id : '';
-      document.getElementById('peName').value = p ? p.name : '';
-      document.getElementById('peSku').value = p ? p.sku : 'UEC-' + Math.floor(1000 + Math.random() * 9000);
-      document.getElementById('peBrand').value = p ? p.brand : 'Keeler';
-      document.getElementById('peCat').value = p ? p.cat : 'diagnostics';
-      document.getElementById('peUnit').value = p ? p.unit : 'Complete Unit';
-      document.getElementById('peNgn').value = p ? p.priceNgn : 500000;
-      document.getElementById('peUsd').value = p ? p.priceUsd : 325;
-      document.getElementById('peStock').value = p ? p.stock : 10;
-      document.getElementById('peLow').value = p ? (p.lowStockAt ?? 3) : 3;
-      document.getElementById('peBadge').value = p ? p.badge : 'New Arrival';
-      document.getElementById('peBadgeCls').value = p ? (p.badgeClass || '') : 'crimson';
-      document.getElementById('peImgUrl').value = p ? p.img : 'media/equip-diagnostics.jpg';
-      document.getElementById('peImgPreview').src = p ? p.img : 'media/equip-diagnostics.jpg';
-      document.getElementById('peDesc').value = p ? p.desc : '';
-      document.getElementById('peSpecs').value = p ? (p.specs || []).join('\n') : '';
-      document.getElementById('peActive').checked = p ? !!p.active : true;
-      document.getElementById('peFeatured').checked = p ? !!p.featured : false;
-      document.getElementById('prodEditModal').classList.add('open');
-    };
-    window.closeProdModal = () => document.getElementById('prodEditModal').classList.remove('open');
-
-    /* ---------- TAB 3: FULL SITE CMS & IMAGE MANAGER ---------- */
-    function renderCmsEditors() {
-      const data = UEC.loadData();
-      const s = data.site;
-      document.getElementById('cmsCompanyName').value = s.companyName;
-      document.getElementById('cmsShortBrand').value = s.shortBrand;
-      document.getElementById('cmsEstYear').value = s.estYear;
-      document.getElementById('cmsMdName').value = s.mdName;
-      document.getElementById('cmsTagline').value = s.tagline;
-      document.getElementById('cmsSubTagline').value = s.subTagline;
-      document.getElementById('cmsPrimaryPhone').value = s.primaryPhone;
-      document.getElementById('cmsWaNumber').value = s.whatsappNumber;
-      document.getElementById('cmsExtraPhones').value = (s.extraPhones || []).join(', ');
-      document.getElementById('cmsEmail').value = s.email;
-      document.getElementById('cmsRating').value = s.ratingText;
-      document.getElementById('cmsHoursWk').value = s.hoursWeekday;
-      document.getElementById('cmsHoursSat').value = s.hoursSaturday;
-      document.getElementById('cmsHqAddress').value = s.hqAddress;
-      document.getElementById('cmsFbUrl').value = s.facebookUrl;
-      document.getElementById('cmsIgUrl').value = s.instagramUrl;
-      document.getElementById('cmsLiUrl').value = s.linkedinUrl;
-      document.getElementById('cmsMapsUrl').value = s.mapsUrl;
-      document.getElementById('cmsMarquee').value = (s.announcementMarquee || []).join('\n');
-
-      // Core images manager
-      const coreSlots = [
-        { key: 'logoImg', label: 'Company Brand Logo (Header, Footer & Invoices)' },
-        { key: 'teamImg', label: 'Clinical Team & Specialists Photograph' },
-        { key: 'outreachImg', label: 'ICCOBA 2026 / CSR Vision Outreach Photo' },
-        { key: 'flyer1Img', label: 'About Page · Equipment Showroom Flyer 1' },
-        { key: 'flyer2Img', label: 'About Page · Biomedical Repairs Flyer 2' }
-      ];
-      document.getElementById('cmsCoreImagesList').innerHTML = coreSlots.map((slot) => `
-        <div class="cms-img-row">
-          <img class="cms-img-thumb" id="thumb-${slot.key}" src="${s[slot.key]}" alt="${slot.label}">
-          <div>
-            <strong style="display:block; font-size:0.86rem; color:#000; margin-bottom:6px;">${slot.label}</strong>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <input type="text" id="url-${slot.key}" value="${s[slot.key]}" style="flex:1 1 220px; padding:8px 12px; border-radius:10px; border:1.5px solid var(--line-strong); font-size:0.8rem;">
-              <label class="btn btn-outline btn-sm" style="cursor:pointer;">📁 Upload Replacement <input type="file" accept="image/*" data-upload-core="${slot.key}" style="display:none;"></label>
+            <!-- LIVE EXCEL-FORMAT TABLE -->
+            <div class="ops-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+                <input id="invSearch" type="search" placeholder="Search S/N, DESCRIPTION, Brand..." style="flex:1 1 240px; padding:10px 16px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:600;">
+                <select id="invFilter" style="padding:10px 14px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:700;">
+                  <option value="all">All Stock Items</option>
+                  <option value="instock">In Stock Only (Qty &gt; 0)</option>
+                  <option value="backorder">Out of Stock / Backorder Only (Qty = 0)</option>
+                  <option value="optical_frames">Optical Boutique Frames Rack</option>
+                </select>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>S/N</th>
+                      <th>IMAGE</th>
+                      <th>DESCRIPTION</th>
+                      <th>QUANTITY</th>
+                      <th>UNIT PRICE</th>
+                      <th>LINE TOTAL</th>
+                      <th>BACKORDER LEAD TIME</th>
+                      <th>ACTIONS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="invTableBody"></tbody>
+                </table>
+              </div>
             </div>
           </div>
-        </div>`).join('');
 
-      document.querySelectorAll('[data-upload-core]').forEach((inp) => {
-        inp.addEventListener('change', async (e) => {
-          const file = e.target.files?.[0];
-          if (!file) return;
-          try {
-            const dataUrl = await UEC.compressImageFile(file, 1200, 0.80);
-            const k = inp.dataset.uploadCore;
-            document.getElementById(`url-${k}`).value = dataUrl;
-            document.getElementById(`thumb-${k}`).src = dataUrl;
-            UEC.showToast('✓ Image uploaded & compressed — click "Save Brand Images" to publish!');
-          } catch {
-            UEC.showToast('Could not read selected image file.');
-          }
-        });
+          <!-- ==================== TAB: ORDERS & BACKORDERS ==================== -->
+          <div id="pane-orders" style="display:none;">
+            <div class="ops-card">
+              <h3 style="margin:0 0 14px;">Live Customer, Hospital &amp; Backorder Queue</h3>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr><th>Order Ref</th><th>Customer / Hospital</th><th>Delivery</th><th>Gateway</th><th>Backorder Schedule</th><th>Total</th><th>Status</th></tr>
+                  </thead>
+                  <tbody id="ordersTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB: APPOINTMENTS ==================== -->
+          <div id="pane-appointments" style="display:none;">
+            <div class="ops-card">
+              <h3 style="margin:0 0 14px;">4-Branch Clinical Checkup &amp; Equipment Demo Queue</h3>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr><th>Ref</th><th>Patient / Institution</th><th>Service</th><th>Official Branch</th><th>Date &amp; Time (WAT)</th><th>Status</th></tr>
+                  </thead>
+                  <tbody id="aptsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB: STAFF & USERS (@uniqueeyecentreltd.com) ==================== -->
+          <div id="pane-staff" style="display:none;">
+            <div class="ops-card">
+              <span class="bento-pill">STRICT COMPANY DOMAIN POLICY</span>
+              <h3 style="margin:8px 0 6px;">Provision New Staff Account (<code>@uniqueeyecentreltd.com</code> Required)</h3>
+              <p style="font-size:0.84rem; color:var(--muted); margin:0 0 16px;">Every staff, sub-admin, and administrative user MUST hold an official <strong>@uniqueeyecentreltd.com</strong> corporate email address. Staff accounts are verified automatically and added to the Team Directory.</p>
+              <form id="staffCreateForm">
+                <div class="form-grid">
+                  <div class="field"><label>Full Name *</label><input id="stName" type="text" required placeholder="e.g. Dr. Adaobi Eze"></div>
+                  <div class="field"><label>Corporate Email (@uniqueeyecentreltd.com) *</label><input id="stEmail" type="email" required placeholder="firstname@uniqueeyecentreltd.com"></div>
+                  <div class="field"><label>Phone Number *</label><input id="stPhone" type="tel" required placeholder="0805 619 90XX"></div>
+                  <div class="field">
+                    <label>Role *</label>
+                    <select id="stRole">
+                      <option value="staff">Clinic / Retail Staff</option>
+                      <option value="sub_admin">Sub-Admin (Inventory &amp; Directory Manager)</option>
+                      <option value="admin" id="optRoleAdmin" style="display:none;">System Administrator (MD Provisioned)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Assigned Official Branch *</label>
+                    <select id="stBranch">
+                      <option value="vi-hq">Victoria Island Flagship HQ</option>
+                      <option value="fola-agoro">Fola Agoro Branch</option>
+                      <option value="shomolu">Shomolu Branch</option>
+                      <option value="ajah-lagos">Ajah Branch</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>Initial Password (min 8 chars) *</label><input id="stPass" type="password" minlength="8" required placeholder="Strong temporary password"></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm" style="margin-top:14px;">+ Provision Verified Staff Account</button>
+              </form>
+            </div>
+
+            <div class="ops-card">
+              <h3 style="margin:0 0 14px;">All Verified Accounts (Staff, Partner Clinics, Agents &amp; Customers)</h3>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr><th>Full Name</th><th>Email</th><th>Role</th><th>Branch / Org</th><th>Verified</th><th>Last Login</th></tr>
+                  </thead>
+                  <tbody id="staffTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB: ADVANCED DIRECTORY ==================== -->
+          <div id="pane-directory" style="display:none;">
+            <div class="ops-card">
+              <h3 style="margin:0 0 12px;">Add Entry to Advanced Directory (Branches · Staff · OEM Suppliers · Agents · Partner Clinics)</h3>
+              <form id="dirAddForm">
+                <div class="form-grid">
+                  <div class="field">
+                    <label>Directory Type *</label>
+                    <select id="dType">
+                      <option value="staff">Staff / Clinical Specialist</option>
+                      <option value="supplier">Global OEM Supplier</option>
+                      <option value="agent">Authorized Sub-Agent</option>
+                      <option value="partner_clinic">Subscribed Partner Clinic</option>
+                      <option value="branch">Official Branch Hub</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>Name / Company *</label><input id="dName" type="text" required placeholder="e.g. Volk Optical Inc. / Dr. Tunde A."></div>
+                  <div class="field"><label>Title / Designation</label><input id="dRole" type="text" placeholder="e.g. Authorized Distributor / Lead Optometrist"></div>
+                  <div class="field"><label>Organization</label><input id="dOrg" type="text" placeholder="Company or Clinic Name"></div>
+                  <div class="field"><label>Email</label><input id="dEmail" type="email" placeholder="contact@domain.com"></div>
+                  <div class="field"><label>Phone</label><input id="dPhone" type="tel" placeholder="0805 619 9083"></div>
+                  <div class="field"><label>Location</label><input id="dLoc" type="text" placeholder="Victoria Island, Lagos / UK"></div>
+                  <div class="field"><label>Specialty / Coverage</label><input id="dSpec" type="text" placeholder="e.g. Retinal Lenses &amp; Slit Lamps"></div>
+                </div>
+                <button type="submit" class="btn btn-navy btn-sm" style="margin-top:14px;">+ Save to Live Directory</button>
+              </form>
+            </div>
+
+            <div class="ops-card">
+              <h3 style="margin:0 0 14px;">Live Enterprise Directory Records</h3>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr><th>Type</th><th>Name</th><th>Role / Designation</th><th>Contact</th><th>Location</th><th>Specialty</th></tr>
+                  </thead>
+                  <tbody id="dirTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="uecFooterHost"></div>
+
+  <script src="core.js?v=5.0"></script>
+  <script>
+    const ALLOWED_OPS_ROLES = ['md_owner', 'admin', 'sub_admin', 'staff'];
+    let currentInventory = [];
+    let currentMdUnits = [];
+    let activeTab = 'inventory';
+
+    function flashMsg(text, isErr = false) {
+      const box = document.getElementById('opsGlobalMsg');
+      box.className = 'ops-msg ' + (isErr ? 'err' : 'ok');
+      box.textContent = text;
+      clearTimeout(box._t);
+      box._t = setTimeout(() => { box.className = 'ops-msg'; }, 6000);
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.ops-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+      ['owner', 'inventory', 'orders', 'appointments', 'staff', 'directory'].forEach((id) => {
+        const el = document.getElementById('pane-' + id);
+        if (el) el.style.display = id === tab ? 'block' : 'none';
+      });
+    }
+
+    function renderInventoryTable() {
+      const q = (document.getElementById('invSearch')?.value || '').trim().toLowerCase();
+      const flt = document.getElementById('invFilter')?.value || 'all';
+      const u = UEC.getUser();
+      const canEdit = u && ['md_owner', 'admin', 'sub_admin'].includes(u.role);
+      const canDel = u && ['md_owner', 'admin'].includes(u.role);
+
+      const list = currentInventory.filter((it) => {
+        if (flt === 'instock' && it.quantity <= 0) return false;
+        if (flt === 'backorder' && it.quantity > 0) return false;
+        if (flt === 'optical_frames' && it.category !== 'optical_frames') return false;
+        if (!q) return true;
+        return String(it.sn).includes(q) || it.description.toLowerCase().includes(q) || (it.brand || '').toLowerCase().includes(q) || (it.sku || '').toLowerCase().includes(q);
       });
 
-      // Hero 4 slides editor
-      document.getElementById('cmsHeroSlidesEditor').innerHTML = s.heroSlides.map((sl, i) => `
-        <div style="padding:16px; border-radius:16px; border:1.5px solid var(--line); background:#f9fbff; margin-bottom:14px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <strong style="color:var(--crimson);">Hero Slide ${i + 1} (${sl.pillLabel})</strong>
-            <label class="btn btn-outline btn-sm" style="cursor:pointer;">📁 Upload Slide Photo <input type="file" accept="image/*" data-upload-hero="${i}" style="display:none;"></label>
-          </div>
-          <div class="cms-img-row" style="margin-bottom:10px; background:#fff;">
-            <img class="cms-img-thumb" id="heroThumb-${i}" src="${sl.img}" alt="Slide ${i + 1}">
-            <div class="form-grid">
-              <div class="field"><label>Tab Pill Label</label><input id="hsPill-${i}" type="text" value="${sl.pillLabel}"></div>
-              <div class="field"><label>Image URL / Uploaded Data</label><input id="hsImg-${i}" type="text" value="${sl.img}"></div>
-            </div>
-          </div>
-          <div class="form-grid">
-            <div class="field full"><label>Eyebrow Live Flash Line</label><input id="hsEyebrow-${i}" type="text" value="${sl.eyebrow}"></div>
-            <div class="field"><label>Main Headline</label><input id="hsTitle-${i}" type="text" value="${sl.title}"></div>
-            <div class="field"><label>Highlighted Phrase Inside Headline</label><input id="hsHl-${i}" type="text" value="${sl.highlight}"></div>
-            <div class="field full"><label>Lead Description</label><textarea id="hsLead-${i}" rows="2">${sl.lead}</textarea></div>
-            <div class="field"><label>Button 1 Text</label><input id="hsCta1-${i}" type="text" value="${sl.cta1Text}"></div>
-            <div class="field"><label>Button 2 Text</label><input id="hsCta2-${i}" type="text" value="${sl.cta2Text}"></div>
-          </div>
-        </div>`).join('');
+      const totalVal = currentInventory.reduce((s, x) => s + (x.quantity * x.unit_price), 0);
+      const totalUnits = currentInventory.reduce((s, x) => s + x.quantity, 0);
+      const boReady = currentInventory.filter((x) => x.quantity === 0).length;
 
-      document.querySelectorAll('[data-upload-hero]').forEach((inp) => {
-        inp.addEventListener('change', async (e) => {
-          const file = e.target.files?.[0];
-          if (!file) return;
-          const idx = inp.dataset.uploadHero;
-          const dataUrl = await UEC.compressImageFile(file, 1360, 0.78);
-          document.getElementById(`hsImg-${idx}`).value = dataUrl;
-          document.getElementById(`heroThumb-${idx}`).src = dataUrl;
-          UEC.showToast(`✓ Hero Slide ${Number(idx) + 1} photo ready — click "Save All 4 Hero Slides"!`);
-        });
-      });
+      document.getElementById('invKpiStrip').innerHTML = `
+        <div class="kpi-card"><span>Total SKUs</span><strong>${currentInventory.length}</strong></div>
+        <div class="kpi-card"><span>Units in Stock</span><strong>${totalUnits.toLocaleString()}</strong></div>
+        <div class="kpi-card"><span>Exact Stock Valuation</span><strong style="color:var(--emerald);">${UEC.formatMoney(totalVal, 'NGN')}</strong></div>
+        <div class="kpi-card"><span>Backorder-Ready (Qty 0)</span><strong style="color:#d97706;">${boReady}</strong></div>`;
 
-      // Branches editor
-      document.getElementById('cmsBranchesEditor').innerHTML = data.branches.map((b, i) => `
-        <div style="padding:14px; border-radius:14px; border:1px solid var(--line); background:#f9fbff; margin-bottom:10px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-            <strong>${b.name} (${b.state})</strong>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="btn btn-navy btn-sm" onclick="saveBranchRow(${i})">Save Branch</button>
-              ${!b.isHq ? `<button type="button" class="btn btn-outline btn-sm" style="color:var(--crimson);" onclick="deleteBranchRow(${i})">Remove</button>` : ''}
-            </div>
-          </div>
-          <div class="form-grid">
-            <div class="field"><label>Branch Name</label><input id="brName-${i}" type="text" value="${b.name}"></div>
-            <div class="field"><label>State / Territory</label><input id="brState-${i}" type="text" value="${b.state}"></div>
-            <div class="field"><label>Phone(s)</label><input id="brPhone-${i}" type="text" value="${b.phone}"></div>
-            <div class="field"><label>Hours</label><input id="brHours-${i}" type="text" value="${b.hours}"></div>
-            <div class="field full"><label>Address</label><input id="brAddr-${i}" type="text" value="${b.address}"></div>
-          </div>
-        </div>`).join('');
-    }
-
-    window.saveBranchRow = function (i) {
-      if (!hasPerm('cms')) return;
-      const data = UEC.loadData();
-      const b = data.branches[i];
-      if (!b) return;
-      b.name = document.getElementById(`brName-${i}`).value.trim();
-      b.state = document.getElementById(`brState-${i}`).value.trim();
-      b.phone = document.getElementById(`brPhone-${i}`).value.trim();
-      b.hours = document.getElementById(`brHours-${i}`).value.trim();
-      b.address = document.getElementById(`brAddr-${i}`).value.trim();
-      UEC.saveData(data);
-      UEC.logAudit(activeSession.name, `Updated branch "${b.name}" in CMS`);
-      UEC.showToast(`✓ Branch "${b.name}" saved live!`);
-    };
-
-    window.deleteBranchRow = function (i) {
-      if (!hasPerm('cms')) return;
-      const data = UEC.loadData();
-      const removed = data.branches.splice(i, 1)[0];
-      UEC.saveData(data);
-      UEC.logAudit(activeSession.name, `Removed branch "${removed?.name}"`);
-      renderCmsEditors();
-      UEC.showToast('Branch removed.');
-    };
-
-    /* ---------- TAB 4: ORDERS ---------- */
-    function renderOrders() {
-      const data = UEC.loadData();
-      const statuses = ['Pending Payment', 'Awaiting Bank Transfer Verification', 'Pro-Forma / LPO Issued', 'Paid · Processing Dispatch', 'Confirmed · Dispatched', 'Delivered', 'Cancelled'];
-      document.getElementById('ordersTableBody').innerHTML = data.orders.map((o, idx) => `
-        <tr>
-          <td><strong style="font-family:var(--mono); color:var(--navy);">${o.ref}</strong><br><small style="color:var(--muted);">${o.createdAt}</small></td>
-          <td><strong>${o.customer}</strong>${o.org ? `<br><small>${o.org}</small>` : ''}<br><small style="color:var(--muted);">${o.phone} · ${o.state}</small></td>
-          <td><strong style="font-size:0.8rem;">${o.gateway}</strong><div style="font-size:0.75rem; color:var(--muted); margin-top:3px;">${(o.items || []).map((it) => `${it.qty}× ${it.name}`).join('<br>')}</div></td>
-          <td style="white-space:nowrap;"><strong>₦${Math.round(o.totalNgn || 0).toLocaleString('en-NG')}</strong></td>
-          <td>
-            <select onchange="updateOrderStatus(${idx}, this.value)" style="padding:7px 10px; border-radius:10px; border:1.5px solid var(--line-strong); font-weight:700; font-size:0.78rem;">
-              ${statuses.map((st) => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
-              ${!statuses.includes(o.status) ? `<option value="${o.status}" selected>${o.status}</option>` : ''}
-            </select>
-          </td>
-        </tr>`).join('');
-    }
-    window.updateOrderStatus = function (idx, val) {
-      if (!hasPerm('orders')) return;
-      const data = UEC.loadData();
-      if (!data.orders[idx]) return;
-      data.orders[idx].status = val;
-      UEC.saveData(data);
-      UEC.logAudit(activeSession.name, `Updated order ${data.orders[idx].ref} status → ${val}`);
-      UEC.showToast(`✓ Order ${data.orders[idx].ref} → ${val}`);
-    };
-
-    /* ---------- TAB 5: APPOINTMENTS ---------- */
-    function renderAppointments() {
-      const data = UEC.loadData();
-      const statuses = ['Confirmed', 'Confirmed · Calendar Synced', 'Pending Confirmation', 'Completed', 'Rescheduled', 'Cancelled'];
-      document.getElementById('aptsTableBody').innerHTML = data.appointments.map((a, idx) => `
-        <tr>
-          <td><strong style="font-family:var(--mono); color:var(--crimson);">${a.ref}</strong><br><strong style="font-size:0.82rem;">${a.date} · ${a.time}</strong></td>
-          <td><strong>${a.name}</strong><br><small style="color:var(--muted);">${a.org || 'Patient'} · ${a.phone}</small></td>
-          <td><strong style="font-size:0.82rem;">${a.service}</strong><br><small style="color:var(--muted);">${a.branch} (${a.mode})</small>${a.notes ? `<div style="font-size:0.74rem; color:var(--navy); margin-top:2px;">Note: ${a.notes}</div>` : ''}</td>
-          <td>
-            <select onchange="updateAptStatus(${idx}, this.value)" style="padding:7px 10px; border-radius:10px; border:1.5px solid var(--line-strong); font-weight:700; font-size:0.78rem;">
-              ${statuses.map((st) => `<option value="${st}" ${a.status === st ? 'selected' : ''}>${st}</option>`).join('')}
-            </select>
-          </td>
+      document.getElementById('invTableBody').innerHTML = list.map((it) => {
+        const lt = Math.round(it.quantity * it.unit_price);
+        const qtyBadge = it.quantity === 0
+          ? `<span class="bo-split-pill">0 · Backorder</span>`
+          : `<strong style="color:#065f46;">${it.quantity}</strong>`;
+        return `<tr>
+          <td><strong>${it.sn}</strong></td>
+          <td><img class="inv-thumb" src="${it.image_url}" alt="${it.description}" onerror="this.src=UEC.generateProductImageDataUri('${it.description.replace(/'/g, '')}','${(it.brand || '').replace(/'/g, '')}','${it.category}','${it.sku}')"></td>
+          <td><strong>${it.description}</strong><div style="font-size:0.74rem; color:var(--muted);">${it.brand} · <code>${it.sku}</code></div></td>
+          <td>${qtyBadge}</td>
+          <td>${UEC.formatMoney(it.unit_price, 'NGN')}</td>
+          <td><strong>${UEC.formatMoney(lt, 'NGN')}</strong></td>
+          <td><span style="font-size:0.8rem; font-weight:800; color:#92400e; background:#fef3c7; padding:3px 9px; border-radius:999px;">⏳ ${it.backorder_lead_time}</span></td>
           <td style="white-space:nowrap;">
-            <button type="button" class="btn btn-navy btn-sm" style="padding:5px 10px; font-size:0.74rem;" onclick="downloadAdminIcs(${idx})">⬇ .ICS</button>
+            ${canEdit ? `<button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.75rem;" onclick="editItem(${it.id})">Edit</button>` : '<span style="color:var(--muted);font-size:0.76rem;">View</span>'}
+            ${canDel ? `<button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.75rem; color:var(--crimson); margin-left:4px;" onclick="deleteItem(${it.id}, '${it.description.replace(/'/g, '')}')">✕</button>` : ''}
           </td>
-        </tr>`).join('');
-    }
-    window.updateAptStatus = function (idx, val) {
-      if (!hasPerm('bookings')) return;
-      const data = UEC.loadData();
-      if (!data.appointments[idx]) return;
-      data.appointments[idx].status = val;
-      UEC.saveData(data);
-      UEC.logAudit(activeSession.name, `Updated appointment ${data.appointments[idx].ref} → ${val}`);
-      UEC.showToast(`✓ Appointment ${data.appointments[idx].ref} updated.`);
-    };
-    window.downloadAdminIcs = function (idx) {
-      const apt = UEC.loadData().appointments[idx];
-      if (apt) UEC.downloadIcs(apt);
-    };
-
-    /* ---------- TAB 6: PAYMENT GATEWAYS ---------- */
-    function renderPaymentsEditor() {
-      const p = UEC.loadData().payments;
-      document.getElementById('gwPaystackOn').checked = !!p.paystack.enabled;
-      document.getElementById('gwPaystackKey').value = p.paystack.publicKey || '';
-      document.getElementById('gwPaystackCurr').value = p.paystack.currencies || '';
-
-      document.getElementById('gwFlwOn').checked = !!p.flutterwave.enabled;
-      document.getElementById('gwFlwKey').value = p.flutterwave.publicKey || '';
-      document.getElementById('gwFlwCurr').value = p.flutterwave.currencies || '';
-
-      document.getElementById('gwBankOn').checked = !!p.opayTransfer.enabled;
-      document.getElementById('gwBankName').value = p.opayTransfer.bankName || '';
-      document.getElementById('gwBankAcctName').value = p.opayTransfer.accountName || '';
-      document.getElementById('gwBankAcctNum').value = p.opayTransfer.accountNumber || '';
-      document.getElementById('gwBankUsd').value = p.opayTransfer.usdSwift || '';
-
-      document.getElementById('gwPaypalOn').checked = !!p.paypal.enabled;
-      document.getElementById('gwPaypalKey').value = p.paypal.clientId || '';
-      document.getElementById('gwPaypalEmail').value = p.paypal.merchantEmail || '';
-
-      document.getElementById('gwStripeOn').checked = !!p.stripe.enabled;
-      document.getElementById('gwStripeKey').value = p.stripe.publishableKey || '';
-      document.getElementById('gwLpoOn').checked = !!p.proformaLpo.enabled;
-      document.getElementById('gwPickupOn').checked = !!p.showroomPickup.enabled;
-
-      document.getElementById('gwPromos').value = Object.entries(p.promoCodes || {}).map(([k, v]) => `${k}=${v}`).join(', ');
-    }
-
-    /* ---------- TAB 7: STAFF & SUB-ADMINS ---------- */
-    function renderStaffEditor() {
-      const data = UEC.loadData();
-      document.getElementById('staffTableBody').innerHTML = data.staff.map((st, idx) => {
-        const permPills = Object.entries(st.perms || {}).filter(([, v]) => v).map(([k]) => `<span class="stock-pill" style="margin:2px 2px 0 0;">${k}</span>`).join('');
-        const isPrimaryMd = st.id === 'staff-md';
-        return `
-          <tr>
-            <td><strong>${st.name}</strong><br><small style="color:var(--muted);">${st.branch}</small></td>
-            <td><code style="font-size:0.76rem;">${st.email}</code><br><small style="color:var(--navy); font-weight:800;">Pass: ${st.passcode}</small></td>
-            <td><strong style="font-size:0.82rem; display:block; margin-bottom:4px;">${st.role}</strong>${permPills}</td>
-            <td><span class="stock-pill ${st.active ? '' : 'out'}">${st.active ? 'Active' : 'Suspended'}</span></td>
-            <td style="white-space:nowrap;">
-              ${isPrimaryMd ? '<small style="color:var(--muted); font-weight:700;">Primary Super Admin</small>' : `
-                <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px; font-size:0.74rem;" onclick="toggleStaffActive(${idx})">${st.active ? 'Suspend' : 'Activate'}</button>
-                <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px; font-size:0.74rem; color:var(--crimson);" onclick="deleteStaff(${idx})">✕</button>
-              `}
-            </td>
-          </tr>`;
+        </tr>`;
       }).join('');
     }
-    window.toggleStaffActive = function (idx) {
-      if (!hasPerm('staff')) return;
-      const data = UEC.loadData();
-      if (!data.staff[idx]) return;
-      data.staff[idx].active = !data.staff[idx].active;
-      UEC.saveData(data);
-      UEC.logAudit(activeSession.name, `Set ${data.staff[idx].name} active=${data.staff[idx].active}`);
-      renderStaffEditor();
+
+    window.editItem = function (id) {
+      const it = currentInventory.find((x) => x.id === id);
+      if (!it) return;
+      document.getElementById('itemFormCard').style.display = 'block';
+      document.getElementById('itemFormTitle').textContent = `Edit S/N #${it.sn} — ${it.description}`;
+      document.getElementById('fId').value = it.id;
+      document.getElementById('fSn').value = it.sn;
+      document.getElementById('fDesc').value = it.description;
+      document.getElementById('fQty').value = it.quantity;
+      document.getElementById('fPrice').value = it.unit_price;
+      document.getElementById('fLead').value = it.backorder_lead_time || '2–3 Weeks';
+      document.getElementById('fCat').value = it.category || 'diagnostics';
+      document.getElementById('fBrand').value = it.brand || '';
+      document.getElementById('fImg').value = it.image_url || '';
+      document.getElementById('fAllowBo').checked = it.allow_backorder !== false;
+      document.getElementById('fFeatured').checked = !!it.featured;
+      document.getElementById('itemFormCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
-    window.deleteStaff = function (idx) {
-      if (!hasPerm('staff')) return;
-      if (!confirm('Remove this sub-admin account permanently?')) return;
-      const data = UEC.loadData();
-      const rem = data.staff.splice(idx, 1)[0];
-      UEC.saveData(data);
-      UEC.logAudit(activeSession.name, `Removed sub-admin ${rem?.name}`);
-      renderStaffEditor();
+
+    window.deleteItem = async function (id, name) {
+      if (!confirm(`Permanently delete "${name}" from MySQL inventory?`)) return;
+      try {
+        await UEC.api('inventory/delete', { method: 'POST', body: { id } });
+        flashMsg(`Deleted "${name}" from database.`);
+        await loadAllOpsData();
+      } catch (err) { flashMsg(err.message, true); }
     };
 
-    /* ---------- TAB 8: AUDIT & BACKUP ---------- */
-    function renderAuditTab() {
-      const data = UEC.loadData();
-      document.getElementById('fullAuditBody').innerHTML = data.auditLog.map((a) => `
-        <tr><td style="white-space:nowrap; font-size:0.78rem; color:var(--muted);">${a.ts}</td><td><strong>${a.actor}</strong></td><td>${a.action}</td></tr>
-      `).join('');
-    }
+    window.editMdUnit = function (id) {
+      const u = currentMdUnits.find((x) => Number(x.id) === Number(id));
+      if (!u) return;
+      document.getElementById('mdUnitFormCard').style.display = 'block';
+      document.getElementById('mdUnitFormTitle').textContent = `Update Division: ${u.unit_name}`;
+      document.getElementById('mdUnitId').value = u.id;
+      document.getElementById('mdUnitName').value = u.unit_name;
+      document.getElementById('mdUnitType').value = u.business_type;
+      document.getElementById('mdUnitScope').value = u.branch_scope || '';
+      document.getElementById('mdUnitLead').value = u.lead_officer || '';
+      document.getElementById('mdUnitRev').value = u.monthly_revenue_ngn || 0;
+      document.getElementById('mdUnitExp').value = u.monthly_expense_ngn || 0;
+      document.getElementById('mdUnitTarget').value = u.annual_target_ngn || 0;
+      document.getElementById('mdUnitNotes').value = u.owner_notes || '';
+      document.getElementById('mdUnitFormCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
 
-    function downloadCsv(filename, rows) {
-      const csv = rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    /* ---------- EVENT WIRING ---------- */
-    document.addEventListener('DOMContentLoaded', () => {
-      renderLoginScreen();
-
-      const existing = UEC.getAdminSession();
-      if (existing) {
-        activeSession = existing;
-        document.getElementById('adminLoginScreen').style.display = 'none';
-        document.getElementById('adminPortalShell').style.display = 'grid';
-        hydratePortalChrome();
-        switchTab('dashboard');
+    async function loadAllOpsData() {
+      const u = UEC.getUser();
+      if (!u || !ALLOWED_OPS_ROLES.includes(u.role)) {
+        document.getElementById('opsLoginGate').style.display = 'flex';
+        document.getElementById('opsWorkspace').style.display = 'none';
+        return;
       }
 
-      document.getElementById('staffLoginForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const em = document.getElementById('loginEmail').value.trim().toLowerCase();
-        const pw = document.getElementById('loginPass').value.trim();
-        const found = UEC.loadData().staff.find((st) => st.email.toLowerCase() === em && st.passcode === pw && st.active);
-        if (!found) {
-          document.getElementById('loginError').textContent = 'Invalid email, passcode, or suspended account.';
-          return;
+      document.getElementById('opsLoginGate').style.display = 'none';
+      document.getElementById('opsWorkspace').style.display = 'block';
+      document.getElementById('opsWelcomeTitle').textContent = u.role === 'md_owner'
+        ? `👑 MD Owner Command — ${u.full_name}`
+        : `Operations Portal — ${u.full_name}`;
+      document.getElementById('opsUserMeta').textContent = `${u.email} · Role: ${u.role.replace('_', ' ').toUpperCase()} · Verified Session`;
+
+      const isMd = u.role === 'md_owner';
+      const isAdmin = isMd || u.role === 'admin';
+      const canMutateInv = isAdmin || u.role === 'sub_admin';
+
+      document.getElementById('tabBtnOwner').style.display = isMd ? 'inline-flex' : 'none';
+      document.getElementById('tabBtnStaff').style.display = isAdmin ? 'inline-flex' : 'none';
+      document.getElementById('optRoleAdmin').style.display = isMd ? '' : 'none';
+      document.getElementById('excelImportCard').style.display = canMutateInv ? 'block' : 'none';
+      document.getElementById('btnExportCsv').href = `${UEC.API_BASE}?route=inventory/export-csv`;
+
+      const params = new URLSearchParams(window.location.search);
+      if (isMd && params.get('view') === 'owner') {
+        switchTab('owner');
+      } else if (!isMd && activeTab === 'owner') {
+        switchTab('inventory');
+      }
+
+      try {
+        const [invRes, ordRes, aptRes, dirRes] = await Promise.all([
+          UEC.api('inventory'),
+          UEC.api('orders'),
+          UEC.api('appointments'),
+          UEC.api('directory')
+        ]);
+
+        currentInventory = (invRes.items || []).map((r) => ({
+          ...r,
+          id: Number(r.id),
+          sn: Number(r.sn),
+          quantity: Number(r.quantity),
+          unit_price: Number(r.unit_price)
+        }));
+        renderInventoryTable();
+
+        const orders = ordRes.orders || [];
+        document.getElementById('ordersTableBody').innerHTML = orders.length
+          ? orders.map((o) => `<tr>
+              <td><strong style="font-family:var(--mono); color:var(--navy);">${o.order_ref}</strong><div style="font-size:0.74rem; color:var(--muted);">${o.created_at || ''}</div></td>
+              <td><strong>${o.customer_name}</strong><div style="font-size:0.76rem; color:var(--muted);">${o.phone} · ${o.organization || 'Individual'}</div></td>
+              <td style="font-size:0.8rem;">${o.delivery_state}</td>
+              <td style="font-size:0.78rem;">${o.gateway}</td>
+              <td>${Number(o.has_backorder) ? `<span class="bo-split-pill">⏳ ${o.backorder_summary || 'Backorder Included'}</span>` : '<span class="stock-ok-pill">✓ Full Stock</span>'}</td>
+              <td><strong>${UEC.formatMoney(o.total_ngn, 'NGN')}</strong></td>
+              <td><span class="stock-pill">${o.status}</span></td>
+            </tr>`).join('')
+          : '<tr><td colspan="7" style="text-align:center; padding:20px; color:var(--muted);">No online orders recorded yet.</td></tr>';
+
+        const apts = aptRes.appointments || [];
+        document.getElementById('aptsTableBody').innerHTML = apts.length
+          ? apts.map((a) => `<tr>
+              <td><strong style="font-family:var(--mono); color:var(--crimson);">${a.booking_ref}</strong></td>
+              <td><strong>${a.full_name}</strong><div style="font-size:0.76rem; color:var(--muted);">${a.phone} · ${a.email || ''}</div></td>
+              <td>${a.service_name}</td>
+              <td><strong>${a.branch_name}</strong></td>
+              <td>${a.visit_date} · ${a.visit_time}</td>
+              <td><span class="stock-pill">${a.status}</span></td>
+            </tr>`).join('')
+          : '<tr><td colspan="6" style="text-align:center; padding:20px; color:var(--muted);">No appointments logged yet.</td></tr>';
+
+        const dirs = dirRes.directory || [];
+        document.getElementById('dirTableBody').innerHTML = dirs.map((d) => `<tr>
+          <td><span class="bento-pill">${d.entry_type}</span></td>
+          <td><strong>${d.name}</strong></td>
+          <td>${d.title_or_role || ''}</td>
+          <td style="font-size:0.8rem;">${d.email || ''}<br>${d.phone || ''}</td>
+          <td>${d.location || ''}</td>
+          <td style="font-size:0.8rem;">${d.specialty || ''}</td>
+        </tr>`).join('');
+
+        if (isAdmin) {
+          const stRes = await UEC.api('staff');
+          document.getElementById('staffTableBody').innerHTML = (stRes.users || []).map((usr) => `<tr>
+            <td><strong>${usr.full_name}</strong></td>
+            <td><code>${usr.email}</code></td>
+            <td><span class="bento-pill">${usr.role}</span></td>
+            <td>${usr.branch_id || usr.organization || '—'}</td>
+            <td>${Number(usr.email_verified) ? '<span class="stock-ok-pill">✓ Verified</span>' : '<span class="bo-split-pill">Pending OTP</span>'}</td>
+            <td style="font-size:0.78rem; color:var(--muted);">${usr.last_login_at || 'Never'}</td>
+          </tr>`).join('');
         }
-        document.getElementById('loginError').textContent = '';
-        signInStaff(found);
-      });
 
-      document.getElementById('logoutBtn').addEventListener('click', () => {
-        UEC.setAdminSession(null);
-        activeSession = null;
-        document.getElementById('adminPortalShell').style.display = 'none';
-        document.getElementById('adminLoginScreen').style.display = 'flex';
-        renderLoginScreen();
-      });
+        if (isMd) {
+          const mdRes = await UEC.api('md/overview');
+          const sm = mdRes.summary || {};
+          currentMdUnits = mdRes.business_units || [];
+          document.getElementById('mdKpiStrip').innerHTML = `
+            <div class="kpi-card gold"><span>Monthly Gross Revenue</span><strong>${UEC.formatMoney(sm.monthly_revenue_ngn, 'NGN')}</strong></div>
+            <div class="kpi-card gold"><span>Monthly Net Profit (${sm.net_margin_pct || 0}%)</span><strong style="color:#6ee7b7;">${UEC.formatMoney(sm.monthly_net_profit_ngn, 'NGN')}</strong></div>
+            <div class="kpi-card"><span>Live Warehouse Valuation</span><strong>${UEC.formatMoney(sm.stock_valuation_ngn, 'NGN')}</strong></div>
+            <div class="kpi-card"><span>Online Orders Revenue</span><strong>${UEC.formatMoney(sm.online_revenue_ngn, 'NGN')}</strong></div>
+            <div class="kpi-card"><span>Active SKUs / Backorder SKUs</span><strong>${sm.total_skus || 0} / ${sm.backorder_ready_skus || 0}</strong></div>`;
 
-      document.querySelectorAll('#adminSidebarNav .admin-nav-btn').forEach((btn) => {
+          document.getElementById('mdUnitsBody').innerHTML = currentMdUnits.map((bu) => `<tr>
+            <td><strong>${bu.unit_name}</strong><div style="font-size:0.74rem; color:var(--muted);">${bu.owner_notes || ''}</div></td>
+            <td><span class="bento-pill">${bu.business_type}</span></td>
+            <td style="font-size:0.8rem;">${bu.branch_scope || ''}</td>
+            <td><strong>${UEC.formatMoney(bu.monthly_revenue_ngn, 'NGN')}</strong></td>
+            <td style="color:#991b1b;">${UEC.formatMoney(bu.monthly_expense_ngn, 'NGN')}</td>
+            <td><strong style="color:#065f46;">${UEC.formatMoney(bu.net_profit_ngn, 'NGN')}</strong></td>
+            <td>${UEC.formatMoney(bu.annual_target_ngn, 'NGN')}</td>
+            <td><button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.75rem;" onclick="editMdUnit(${bu.id})">Edit</button></td>
+          </tr>`).join('');
+
+          document.getElementById('mdRoleBreakdown').innerHTML = (mdRes.accounts_by_role || []).map((r) => `
+            <div style="display:flex; justify-content:space-between; padding:9px 12px; background:#f8fafd; border-radius:10px; font-size:0.86rem;">
+              <strong style="text-transform:uppercase;">${r.role.replace('_', ' ')}</strong>
+              <span class="bento-pill">${r.cnt} account(s)</span>
+            </div>`).join('');
+
+          document.getElementById('mdAuditList').innerHTML = (mdRes.recent_audit_logs || []).map((al) => `
+            <div style="padding:8px 10px; border-radius:10px; background:#f8fafd; border:1px solid var(--line);">
+              <div style="display:flex; justify-content:space-between; gap:8px;">
+                <strong>${al.actor_email} <span style="color:var(--crimson);">(${al.actor_role})</span></strong>
+                <span style="color:var(--muted);">${al.created_at}</span>
+              </div>
+              <div style="color:var(--ink-2); margin-top:2px;">${al.action_text}</div>
+            </div>`).join('');
+        }
+      } catch (err) {
+        flashMsg(err.message, true);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      UEC.mountShell('admin', { darkHeroTop: true, hideFab: true });
+
+      document.querySelectorAll('.ops-tab').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // Inventory controls
-      document.getElementById('invSearch').addEventListener('input', renderInventory);
-      document.getElementById('invCatFilter').addEventListener('change', renderInventory);
-      document.getElementById('openNewProdBtn').addEventListener('click', () => openProdModal(null));
-
-      document.getElementById('peImgFile').addEventListener('change', async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const dataUrl = await UEC.compressImageFile(file, 960, 0.80);
-        document.getElementById('peImgUrl').value = dataUrl;
-        document.getElementById('peImgPreview').src = dataUrl;
-        UEC.showToast('✓ Product photo uploaded!');
-      });
-
-      document.getElementById('prodEditForm').addEventListener('submit', (e) => {
+      document.getElementById('gateLoginForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (!hasPerm('inventory')) return;
-        const data = UEC.loadData();
-        const existingId = document.getElementById('peId').value;
-        const cat = document.getElementById('peCat').value;
-        const payload = {
-          id: existingId || ('prod-' + Date.now()),
-          sku: document.getElementById('peSku').value.trim(),
-          name: document.getElementById('peName').value.trim(),
-          brand: document.getElementById('peBrand').value.trim(),
-          cat,
-          catLabel: CAT_LABELS[cat] || cat,
-          unit: document.getElementById('peUnit').value.trim() || 'Unit',
-          priceNgn: Number(document.getElementById('peNgn').value || 0),
-          priceUsd: Number(document.getElementById('peUsd').value || 0),
-          stock: Number(document.getElementById('peStock').value || 0),
-          lowStockAt: Number(document.getElementById('peLow').value || 3),
-          badge: document.getElementById('peBadge').value.trim() || 'Featured',
-          badgeClass: document.getElementById('peBadgeCls').value,
-          img: document.getElementById('peImgUrl').value.trim() || 'media/equip-diagnostics.jpg',
-          desc: document.getElementById('peDesc').value.trim(),
-          specs: document.getElementById('peSpecs').value.split('\n').map((s) => s.trim()).filter(Boolean),
-          active: document.getElementById('peActive').checked,
-          featured: document.getElementById('peFeatured').checked
-        };
-        const idx = data.products.findIndex((x) => x.id === existingId);
-        if (idx >= 0) data.products[idx] = payload;
-        else data.products.unshift(payload);
-        UEC.saveData(data);
-        UEC.logAudit(activeSession.name, `${idx >= 0 ? 'Updated' : 'Created'} product ${payload.sku} (${payload.name})`);
-        closeProdModal();
-        renderInventory();
-        UEC.showToast('✓ Product saved & live in Online Shop!');
+        const msg = document.getElementById('gateMsg');
+        msg.className = 'ops-msg';
+        const btn = document.getElementById('gateSubmitBtn');
+        btn.disabled = true; btn.textContent = 'Signing in...';
+        try {
+          const res = await UEC.api('auth/login', {
+            method: 'POST',
+            body: {
+              email: document.getElementById('gateEmail').value.trim(),
+              password: document.getElementById('gatePass').value
+            }
+          });
+          if (res.token) UEC.setToken(res.token);
+          await UEC.refreshBootstrap();
+          if (!ALLOWED_OPS_ROLES.includes(res.user.role)) {
+            window.location.href = res.redirect || 'orders.html';
+            return;
+          }
+          if (res.user.role === 'md_owner') switchTab('owner');
+          await loadAllOpsData();
+        } catch (err) {
+          msg.className = 'ops-msg err';
+          msg.textContent = err.message || 'Sign-in failed.';
+        } finally {
+          btn.disabled = false; btn.textContent = 'Sign In Securely →';
+        }
       });
 
-      // CMS Save Handlers
-      document.getElementById('saveSiteInfoBtn').addEventListener('click', () => {
-        if (!hasPerm('cms')) return;
-        const data = UEC.loadData();
-        const s = data.site;
-        s.companyName = document.getElementById('cmsCompanyName').value.trim();
-        s.shortBrand = document.getElementById('cmsShortBrand').value.trim();
-        s.estYear = document.getElementById('cmsEstYear').value.trim();
-        s.mdName = document.getElementById('cmsMdName').value.trim();
-        s.tagline = document.getElementById('cmsTagline').value.trim();
-        s.subTagline = document.getElementById('cmsSubTagline').value.trim();
-        s.primaryPhone = document.getElementById('cmsPrimaryPhone').value.trim();
-        s.whatsappNumber = document.getElementById('cmsWaNumber').value.trim();
-        s.extraPhones = document.getElementById('cmsExtraPhones').value.split(',').map((x) => x.trim()).filter(Boolean);
-        s.email = document.getElementById('cmsEmail').value.trim();
-        s.ratingText = document.getElementById('cmsRating').value.trim();
-        s.hoursWeekday = document.getElementById('cmsHoursWk').value.trim();
-        s.hoursSaturday = document.getElementById('cmsHoursSat').value.trim();
-        s.hqAddress = document.getElementById('cmsHqAddress').value.trim();
-        s.facebookUrl = document.getElementById('cmsFbUrl').value.trim();
-        s.instagramUrl = document.getElementById('cmsIgUrl').value.trim();
-        s.linkedinUrl = document.getElementById('cmsLiUrl').value.trim();
-        s.mapsUrl = document.getElementById('cmsMapsUrl').value.trim();
-        s.announcementMarquee = document.getElementById('cmsMarquee').value.split('\n').map((x) => x.trim()).filter(Boolean);
-        UEC.saveData(data);
-        UEC.logAudit(activeSession.name, 'Updated Website Company Info, Hotlines & Marquee via CMS');
-        UEC.showToast('✓ Website info updated live across all 10 pages!');
+      document.getElementById('opsSignOutBtn').addEventListener('click', async () => {
+        try { await UEC.api('auth/logout', { method: 'POST' }); } catch {}
+        UEC.setToken('');
+        await UEC.refreshBootstrap();
+        loadAllOpsData();
+      });
+      document.getElementById('opsRefreshAllBtn').addEventListener('click', loadAllOpsData);
+      document.getElementById('invSearch').addEventListener('input', renderInventoryTable);
+      document.getElementById('invFilter').addEventListener('change', renderInventoryTable);
+
+      document.getElementById('btnShowAddItem').addEventListener('click', () => {
+        document.getElementById('invItemForm').reset();
+        document.getElementById('fId').value = '0';
+        document.getElementById('fLead').value = '2–3 Weeks';
+        document.getElementById('itemFormTitle').textContent = 'Add New Stock Product (Auto-Generates Image)';
+        document.getElementById('itemFormCard').style.display = 'block';
       });
 
-      document.getElementById('saveCoreImgsBtn').addEventListener('click', () => {
-        if (!hasPerm('cms')) return;
-        const data = UEC.loadData();
-        ['logoImg', 'teamImg', 'outreachImg', 'flyer1Img', 'flyer2Img'].forEach((k) => {
-          const val = document.getElementById(`url-${k}`)?.value.trim();
-          if (val) data.site[k] = val;
-        });
-        if (!UEC.saveData(data)) {
-          UEC.showToast('Storage quota reached — try smaller images.');
+      document.getElementById('invItemForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const res = await UEC.api('inventory', {
+            method: 'POST',
+            body: {
+              id: Number(document.getElementById('fId').value || 0),
+              sn: Number(document.getElementById('fSn').value || 0),
+              description: document.getElementById('fDesc').value.trim(),
+              quantity: Number(document.getElementById('fQty').value || 0),
+              unit_price: Number(document.getElementById('fPrice').value || 0),
+              backorder_lead_time: document.getElementById('fLead').value.trim() || '2–3 Weeks',
+              category: document.getElementById('fCat').value,
+              brand: document.getElementById('fBrand').value.trim(),
+              image_url: document.getElementById('fImg').value.trim(),
+              allow_backorder: document.getElementById('fAllowBo').checked,
+              featured: document.getElementById('fFeatured').checked
+            }
+          });
+          document.getElementById('itemFormCard').style.display = 'none';
+          flashMsg(res.message || 'Inventory item saved!');
+          await UEC.refreshBootstrap();
+          await loadAllOpsData();
+        } catch (err) { flashMsg(err.message, true); }
+      });
+
+      document.getElementById('excelImportForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fileEl = document.getElementById('excelFileInput');
+        if (!fileEl.files || !fileEl.files[0]) return;
+        const mode = document.querySelector('input[name="importMode"]:checked')?.value || 'override';
+        if (mode === 'override' && !confirm('Override mode will replace existing stock items in MySQL with your uploaded Excel sheet. Continue?')) return;
+
+        const btn = document.getElementById('excelUploadBtn');
+        btn.disabled = true; btn.textContent = '⏳ Parsing Excel & Auto-Generating Images...';
+        try {
+          const fd = new FormData();
+          fd.append('file', fileEl.files[0]);
+          fd.append('mode', mode);
+          fd.append('default_backorder_lead', document.getElementById('excelDefaultLead').value.trim());
+          fd.append('keep_optical_rack', document.getElementById('keepFramesRack').checked ? '1' : '0');
+          const res = await UEC.api('inventory/import-excel', { method: 'POST', body: fd });
+          flashMsg(`✓ ${res.message} · Valuation: ${UEC.formatMoney(res.total_valuation_ngn, 'NGN')}`);
+          fileEl.value = '';
+          await UEC.refreshBootstrap();
+          await loadAllOpsData();
+        } catch (err) {
+          flashMsg(err.message, true);
+        } finally {
+          btn.disabled = false; btn.textContent = '⬆ Upload Excel & Update Live Database →';
+        }
+      });
+
+      document.getElementById('staffCreateForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('stEmail').value.trim().toLowerCase();
+        if (!email.endsWith('@uniqueeyecentreltd.com')) {
+          flashMsg('All staff accounts MUST use an @uniqueeyecentreltd.com email address.', true);
           return;
         }
-        UEC.logAudit(activeSession.name, 'Updated Core Brand & Gallery Images via CMS');
-        hydratePortalChrome();
-        UEC.showToast('✓ Brand & gallery images published live!');
+        try {
+          const res = await UEC.api('staff', {
+            method: 'POST',
+            body: {
+              full_name: document.getElementById('stName').value.trim(),
+              email,
+              phone: document.getElementById('stPhone').value.trim(),
+              role: document.getElementById('stRole').value,
+              branch_id: document.getElementById('stBranch').value,
+              password: document.getElementById('stPass').value
+            }
+          });
+          document.getElementById('staffCreateForm').reset();
+          flashMsg(res.message || 'Staff account provisioned!');
+          await loadAllOpsData();
+        } catch (err) { flashMsg(err.message, true); }
       });
 
-      document.getElementById('saveHeroSlidesBtn').addEventListener('click', () => {
-        if (!hasPerm('cms')) return;
-        const data = UEC.loadData();
-        data.site.heroSlides.forEach((sl, i) => {
-          sl.pillLabel = document.getElementById(`hsPill-${i}`).value.trim();
-          sl.img = document.getElementById(`hsImg-${i}`).value.trim();
-          sl.eyebrow = document.getElementById(`hsEyebrow-${i}`).value.trim();
-          sl.title = document.getElementById(`hsTitle-${i}`).value.trim();
-          sl.highlight = document.getElementById(`hsHl-${i}`).value.trim();
-          sl.lead = document.getElementById(`hsLead-${i}`).value.trim();
-          sl.cta1Text = document.getElementById(`hsCta1-${i}`).value.trim();
-          sl.cta2Text = document.getElementById(`hsCta2-${i}`).value.trim();
-        });
-        UEC.saveData(data);
-        UEC.logAudit(activeSession.name, 'Updated all 4 Landing Hero Slides & Photos via CMS');
-        UEC.showToast('✓ All 4 Hero Slides published live!');
-      });
-
-      document.getElementById('addBranchBtn').addEventListener('click', () => {
-        if (!hasPerm('cms')) return;
-        const data = UEC.loadData();
-        data.branches.push({
-          id: 'branch-' + Date.now(),
-          name: 'New Regional Branch',
-          state: 'Rivers State (Port Harcourt)',
-          tag: 'Regional Hub',
-          isHq: false,
-          address: 'Enter street address here',
-          phone: data.site.primaryPhone,
-          hours: 'Mon–Fri 8:30 AM – 5:00 PM',
-          services: ['Ophthalmic Equipment Sales', 'Optical & Clinical Care'],
-          deliveryBaseNgn: 20000
-        });
-        UEC.saveData(data);
-        renderCmsEditors();
-        UEC.showToast('Added new branch row — edit and click Save Branch!');
-      });
-
-      // Payments save
-      document.getElementById('savePaymentsBtn').addEventListener('click', () => {
-        if (!hasPerm('payments')) return;
-        const data = UEC.loadData();
-        const p = data.payments;
-        p.paystack.enabled = document.getElementById('gwPaystackOn').checked;
-        p.paystack.publicKey = document.getElementById('gwPaystackKey').value.trim();
-        p.paystack.currencies = document.getElementById('gwPaystackCurr').value.trim();
-
-        p.flutterwave.enabled = document.getElementById('gwFlwOn').checked;
-        p.flutterwave.publicKey = document.getElementById('gwFlwKey').value.trim();
-        p.flutterwave.currencies = document.getElementById('gwFlwCurr').value.trim();
-
-        p.opayTransfer.enabled = document.getElementById('gwBankOn').checked;
-        p.opayTransfer.bankName = document.getElementById('gwBankName').value.trim();
-        p.opayTransfer.accountName = document.getElementById('gwBankAcctName').value.trim();
-        p.opayTransfer.accountNumber = document.getElementById('gwBankAcctNum').value.trim();
-        p.opayTransfer.usdSwift = document.getElementById('gwBankUsd').value.trim();
-
-        p.paypal.enabled = document.getElementById('gwPaypalOn').checked;
-        p.paypal.clientId = document.getElementById('gwPaypalKey').value.trim();
-        p.paypal.merchantEmail = document.getElementById('gwPaypalEmail').value.trim();
-
-        p.stripe.enabled = document.getElementById('gwStripeOn').checked;
-        p.stripe.publishableKey = document.getElementById('gwStripeKey').value.trim();
-        p.proformaLpo.enabled = document.getElementById('gwLpoOn').checked;
-        p.showroomPickup.enabled = document.getElementById('gwPickupOn').checked;
-
-        const promos = {};
-        document.getElementById('gwPromos').value.split(',').forEach((pair) => {
-          const [k, v] = pair.split('=').map((x) => x.trim());
-          if (k && Number(v) > 0) promos[k.toUpperCase()] = Number(v);
-        });
-        p.promoCodes = promos;
-
-        UEC.saveData(data);
-        UEC.logAudit(activeSession.name, 'Updated Payment Gateway configurations & Promo Codes');
-        UEC.showToast('✓ Payment gateways saved live to Checkout!');
-      });
-
-      // Add Sub-Admin staff
-      document.getElementById('addStaffForm').addEventListener('submit', (e) => {
+      document.getElementById('dirAddForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (!hasPerm('staff')) return;
-        const data = UEC.loadData();
-        const st = {
-          id: 'staff-' + Date.now(),
-          name: document.getElementById('stName').value.trim(),
-          email: document.getElementById('stEmail').value.trim(),
-          passcode: document.getElementById('stPass').value.trim(),
-          role: document.getElementById('stRole').value.trim(),
-          branch: document.getElementById('stBranch').value.trim() || 'Victoria Island HQ',
-          active: true,
-          perms: {
-            inventory: document.getElementById('pInv').checked,
-            cms: document.getElementById('pCms').checked,
-            orders: document.getElementById('pOrd').checked,
-            bookings: document.getElementById('pBook').checked,
-            payments: document.getElementById('pPay').checked,
-            staff: document.getElementById('pStaff').checked,
-            repairs: document.getElementById('pRep').checked
-          }
-        };
-        data.staff.push(st);
-        UEC.saveData(data);
-        UEC.logAudit(activeSession.name, `Created sub-admin account for ${st.name} (${st.role})`);
-        document.getElementById('addStaffForm').reset();
-        renderStaffEditor();
-        UEC.showToast(`✓ Sub-Admin "${st.name}" created!`);
+        try {
+          const res = await UEC.api('directory', {
+            method: 'POST',
+            body: {
+              entry_type: document.getElementById('dType').value,
+              name: document.getElementById('dName').value.trim(),
+              title_or_role: document.getElementById('dRole').value.trim(),
+              organization: document.getElementById('dOrg').value.trim(),
+              email: document.getElementById('dEmail').value.trim(),
+              phone: document.getElementById('dPhone').value.trim(),
+              location: document.getElementById('dLoc').value.trim(),
+              specialty: document.getElementById('dSpec').value.trim()
+            }
+          });
+          document.getElementById('dirAddForm').reset();
+          flashMsg(res.message || 'Directory record added!');
+          await loadAllOpsData();
+        } catch (err) { flashMsg(err.message, true); }
       });
 
-      // CSV & JSON Exports
-      document.getElementById('exportInvCsvBtn').addEventListener('click', () => {
-        const rows = [['SKU', 'Name', 'Brand', 'Category', 'NGN', 'USD', 'Stock', 'Active']];
-        UEC.loadData().products.forEach((p) => rows.push([p.sku, p.name, p.brand, p.catLabel, p.priceNgn, p.priceUsd, p.stock, p.active]));
-        downloadCsv('unique-eye-centre-inventory.csv', rows);
+      document.getElementById('btnAddBizUnit').addEventListener('click', () => {
+        document.getElementById('mdUnitForm').reset();
+        document.getElementById('mdUnitId').value = '0';
+        document.getElementById('mdUnitFormTitle').textContent = 'Add New MD Business Division';
+        document.getElementById('mdUnitFormCard').style.display = 'block';
       });
-      document.getElementById('exportOrdersCsvBtn').addEventListener('click', () => {
-        const rows = [['Ref', 'Date', 'Customer', 'Phone', 'State', 'Gateway', 'Total NGN', 'Status']];
-        UEC.loadData().orders.forEach((o) => rows.push([o.ref, o.createdAt, o.customer, o.phone, o.state, o.gateway, o.totalNgn, o.status]));
-        downloadCsv('unique-eye-centre-orders.csv', rows);
+
+      document.getElementById('mdUnitForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const res = await UEC.api('md/business-units', {
+            method: 'POST',
+            body: {
+              id: Number(document.getElementById('mdUnitId').value || 0),
+              unit_name: document.getElementById('mdUnitName').value.trim(),
+              business_type: document.getElementById('mdUnitType').value,
+              branch_scope: document.getElementById('mdUnitScope').value.trim(),
+              lead_officer: document.getElementById('mdUnitLead').value.trim(),
+              monthly_revenue_ngn: Number(document.getElementById('mdUnitRev').value || 0),
+              monthly_expense_ngn: Number(document.getElementById('mdUnitExp').value || 0),
+              annual_target_ngn: Number(document.getElementById('mdUnitTarget').value || 0),
+              owner_notes: document.getElementById('mdUnitNotes').value.trim()
+            }
+          });
+          document.getElementById('mdUnitFormCard').style.display = 'none';
+          flashMsg(res.message || 'MD Business Division saved!');
+          await loadAllOpsData();
+        } catch (err) { flashMsg(err.message, true); }
       });
-      document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(UEC.loadData(), null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = 'unique-eye-centre-cms-backup.json'; document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        UEC.showToast('✓ Full CMS backup exported!');
-      });
-      document.getElementById('importJsonInput').addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(reader.result);
-            if (!parsed.site || !parsed.products) throw new Error('Invalid backup');
-            UEC.saveData(parsed);
-            UEC.logAudit(activeSession.name, 'Imported Full CMS JSON Backup');
-            switchTab(currentTab);
-            UEC.showToast('✓ CMS Backup restored cleanly!');
-          } catch {
-            UEC.showToast('Invalid JSON backup file.');
-          }
-        };
-        reader.readAsText(file);
-      });
-      document.getElementById('resetFactoryBtn').addEventListener('click', () => {
-        if (!hasPerm('staff') && !hasPerm('cms')) {
-          UEC.showToast('🔒 Only Super Admin or CMS Editor can reset defaults.');
-          return;
-        }
-        if (!confirm('Reset all CMS edits, inventory, orders, and sub-admins back to factory defaults?')) return;
-        UEC.resetData();
-        UEC.showToast('✓ Platform reset to factory defaults.');
-        switchTab('dashboard');
-      });
+
+      UEC.ready.then(loadAllOpsData);
+      UEC.onChange(loadAllOpsData);
     });
   </script>
 </body>

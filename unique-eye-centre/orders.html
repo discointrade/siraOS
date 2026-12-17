@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#040D24">
-  <title>My Orders, Live Shipment Tracker &amp; Saved Quotes — Unique Eye Centre Limited</title>
+  <title>My Orders, Backorder Schedule &amp; Appointments — Unique Eye Centre Limited</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.4">
+  <link rel="stylesheet" href="styles.css?v=5.0">
 </head>
 <body class="co-page-bg">
   <div id="uecHeaderHost"></div>
@@ -17,237 +17,250 @@
   <main>
     <section class="page-hero" style="padding:114px 0 56px;">
       <div class="wrap">
-        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Orders, Tracking &amp; Quotes</span></div>
-        <div class="eyebrow"><i class="live-pulse-dot"></i><span>Real-Time Nationwide Dispatch Tracking · Official Stamped Invoices</span></div>
-        <h1>Track Your <span class="hl-sky">Orders</span>, Quotes &amp; Appointments.</h1>
-        <p>Monitor hospital equipment deliveries across all 36 states, download or print official invoices, restore saved procurement quotes directly into your cart, and manage your saved equipment shortlist.</p>
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Orders &amp; Account Portal</span></div>
+        <div class="eyebrow"><i class="live-pulse-dot"></i><span>Live MySQL Order Tracking · Backorder Fulfillment ETA · JWT Account History</span></div>
+        <h1>Track Your <span class="hl-sky">Orders</span>, Backorders &amp; Appointments.</h1>
+        <p>Track any verified Unique Eye Centre order reference live from our MySQL database, review guaranteed backorder lead times, and access your authenticated customer, sub-agent, or partner clinic history.</p>
       </div>
     </section>
 
     <section class="sec" style="padding:46px 0 80px;">
       <div class="wrap">
-        <!-- LIVE 5-STAGE SHIPMENT TRACKER -->
+        <!-- LIVE PUBLIC REFERENCE TRACKER -->
         <div class="co-section-card" style="margin-bottom:28px;">
           <div class="co-section-head">
-            <h2 class="co-section-title"><span class="co-section-num">📦</span>Live Order &amp; Freight Tracker</h2>
-            <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">Try sample refs: <button type="button" class="btn btn-outline btn-sm" style="padding:3px 10px; font-size:0.72rem;" onclick="trackRef('UEC-2026-8412')">UEC-2026-8412</button> <button type="button" class="btn btn-outline btn-sm" style="padding:3px 10px; font-size:0.72rem;" onclick="trackRef('UEC-2026-8398')">UEC-2026-8398</button></span>
+            <h2 class="co-section-title"><span class="co-section-num">📦</span>Live Order &amp; Backorder Reference Tracker</h2>
+            <span class="bento-pill">REAL-TIME MYSQL LOOKUP</span>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-            <input id="trackInput" type="text" placeholder="Enter Order Reference (e.g. UEC-2026-8412) or Phone Number" style="flex:1 1 260px; padding:12px 16px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:700; background:#f8fafd;">
+            <input id="trackInput" type="text" placeholder="Enter your Order Reference (e.g. UEC-20261217-4821)" style="flex:1 1 260px; padding:12px 16px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:700; background:#f8fafd;">
             <button type="button" id="runTrackBtn" class="btn btn-primary btn-flash">Track Order Live →</button>
           </div>
           <div id="trackOutput"></div>
         </div>
 
-        <!-- PORTAL TABS -->
-        <div class="cat-tabs" style="margin-bottom:22px;">
-          <button type="button" class="cat-tab active" data-otab="orders">🧾 Order History &amp; Invoices (<span id="cntOrders">0</span>)</button>
-          <button type="button" class="cat-tab" data-otab="quotes">🔖 Saved Hospital Quotes (<span id="cntQuotes">0</span>)</button>
-          <button type="button" class="cat-tab" data-otab="wishlist">♡ Saved Equipment Shortlist (<span id="cntWish">0</span>)</button>
-          <button type="button" class="cat-tab" data-otab="apts">📅 My Calendar Appointments (<span id="cntApts">0</span>)</button>
+        <!-- ACCOUNT AUTH BANNER -->
+        <div id="acctSignedOutCard" class="co-section-card" style="text-align:center; padding:38px 24px;">
+          <div style="font-size:2.4rem; margin-bottom:10px;">🔐</div>
+          <h2 style="font-size:1.45rem; margin:0 0 8px;">Sign In to View Your Verified Account History</h2>
+          <p style="color:var(--muted); max-width:560px; margin:0 auto 20px; font-size:0.92rem;">
+            For your privacy and security, customer orders, sub-agent commissions, partner clinic bookings, and invoices are protected by JWT authentication and never stored in browser localStorage.
+          </p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-flash" onclick="UEC.openLoginDrawer('login')">👤 Sign In to Account</button>
+            <button type="button" class="btn btn-outline" onclick="UEC.openLoginDrawer('register')">✨ Create Customer / Partner / Agent Account</button>
+          </div>
         </div>
 
-        <!-- TAB PANES -->
-        <div id="pane-orders"></div>
-        <div id="pane-quotes" style="display:none;"></div>
-        <div id="pane-wishlist" style="display:none;"></div>
-        <div id="pane-apts" style="display:none;"></div>
+        <!-- AUTHENTICATED WORKSPACE -->
+        <div id="acctSignedInArea" style="display:none;">
+          <div class="co-section-card" style="margin-bottom:22px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; background:linear-gradient(135deg,#040d24,#0d255b); color:#fff; border:none;">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#7dd3fc;">AUTHENTICATED ACCOUNT PORTAL</div>
+              <h2 id="acctWelcomeName" style="color:#fff; margin:4px 0 4px; font-size:1.35rem;">—</h2>
+              <div id="acctMetaLine" style="font-size:0.84rem; color:#cbd5e1;">—</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a id="acctAdminShortcut" href="admin.html" class="btn btn-primary btn-sm" style="display:none;">Open Operations Portal →</a>
+              <a href="shop.html" class="btn btn-glass-light btn-sm">🛒 Shop Inventory</a>
+              <a href="book.html" class="btn btn-glass-light btn-sm">📅 Book Visit</a>
+            </div>
+          </div>
+
+          <div class="cat-tabs" style="margin-bottom:22px;">
+            <button type="button" class="cat-tab active" data-otab="orders">🧾 Orders &amp; Backorders (<span id="cntOrders">0</span>)</button>
+            <button type="button" class="cat-tab" data-otab="apts">📅 My Appointments (<span id="cntApts">0</span>)</button>
+          </div>
+
+          <div id="pane-orders"></div>
+          <div id="pane-apts" style="display:none;"></div>
+        </div>
       </div>
     </section>
   </main>
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=4.2"></script>
+  <script src="core.js?v=5.0"></script>
   <script>
     function statusToStage(statusStr) {
       const s = (statusStr || '').toLowerCase();
       if (s.includes('deliver')) return 5;
       if (s.includes('dispatch') || s.includes('transit')) return 4;
-      if (s.includes('prepar') || s.includes('air') || s.includes('process')) return 3;
-      if (s.includes('paid') || s.includes('confirm') || s.includes('pro-forma') || s.includes('reserved')) return 2;
+      if (s.includes('backorder') || s.includes('process')) return 3;
+      if (s.includes('paid') || s.includes('confirm')) return 2;
       return 1;
     }
 
-    function renderTracker(refQuery) {
-      const orders = UEC.loadData().orders;
-      const box = document.getElementById('trackOutput');
-      const q = (refQuery || '').trim().toLowerCase();
-      const order = q
-        ? orders.find((o) => o.ref.toLowerCase().includes(q) || (o.phone || '').replace(/\s+/g, '').includes(q.replace(/\s+/g, '')))
-        : orders[0];
-
-      if (!order) {
-        box.innerHTML = `<div class="receipt-box" style="margin:0;">No order found matching "<strong>${refQuery}</strong>". Double-check your reference or call ${UEC.loadData().site.primaryPhone}.</div>`;
-        return;
-      }
-
-      const stage = statusToStage(order.status);
-      const steps = [
-        ['1. Order Logged', 'Verified in Portal'],
-        ['2. Payment / LPO', order.gateway],
-        ['3. OEM Serial QC', 'Victoria Island HQ'],
-        ['4. Insured Transit', order.state.split('·')[0].trim()],
-        ['5. Delivered', 'Ready for Clinic Use']
-      ];
-
-      box.innerHTML = `
-        <div style="background:#f8fafd; border:1px solid #dce4f2; border-radius:18px; padding:18px 20px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
-            <div>
-              <span style="font-family:var(--mono); font-weight:900; font-size:1.05rem; color:var(--navy);">${order.ref}</span>
-              <span style="font-size:0.8rem; color:var(--muted); margin-left:8px;">Placed ${order.createdAt}</span>
-              <div style="font-size:0.9rem; font-weight:800; color:#000; margin-top:4px;">${order.customer}${order.org ? ' — ' + order.org : ''}</div>
-            </div>
-            <span class="invoice-stamp">${order.status}</span>
-          </div>
-          <div class="track-timeline">
-            ${steps.map((st, idx) => {
-              const num = idx + 1;
-              const cls = num < stage ? 'done' : (num === stage ? 'current' : '');
-              return `<div class="track-step ${cls}"><strong>${num < stage ? '✓ ' : ''}${st[0]}</strong><span>${st[1]}</span></div>`;
-            }).join('')}
-          </div>
-        </div>`;
-    }
-
-    window.trackRef = function (ref) {
-      document.getElementById('trackInput').value = ref;
-      renderTracker(ref);
-      window.scrollTo({ top: 180, behavior: 'smooth' });
-    };
-
-    window.reorderItems = function (ref) {
-      const order = UEC.loadData().orders.find((o) => o.ref === ref);
-      if (!order) return;
-      const prods = UEC.loadData().products;
-      let added = 0;
-      (order.items || []).forEach((line) => {
-        const match = prods.find((p) => p.id === line.id || p.name === line.name);
-        if (match) { UEC.addToCart(match.id, line.qty || 1, false); added++; }
-      });
-      if (added) {
-        UEC.showToast(`✓ Added ${added} item(s) from ${ref} to your cart!`);
-        UEC.openCartSheet();
-      }
-    };
-
-    function renderAllTabs() {
-      const data = UEC.loadData();
-      const quotes = UEC.getSavedQuotes();
-      const wishIds = UEC.getWishlist();
-      const wishProds = wishIds.map((id) => data.products.find((p) => p.id === id)).filter(Boolean);
-
-      document.getElementById('cntOrders').textContent = String(data.orders.length);
-      document.getElementById('cntQuotes').textContent = String(quotes.length);
-      document.getElementById('cntWish').textContent = String(wishProds.length);
-      document.getElementById('cntApts').textContent = String(data.appointments.length);
-
-      // Orders History
-      document.getElementById('pane-orders').innerHTML = data.orders.map((o) => `
+    function renderOrderCard(o) {
+      const items = o.items || [];
+      const hasBo = Number(o.has_backorder) === 1 || o.has_backorder === true;
+      return `
         <article class="order-card-v4">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; padding-bottom:14px; border-bottom:1px solid var(--line); margin-bottom:14px;">
             <div>
-              <strong style="font-family:var(--mono); font-size:1rem; color:var(--navy);">${o.ref}</strong>
-              <span style="font-size:0.78rem; color:var(--muted); margin-left:8px;">${o.createdAt}</span>
-              <div style="font-weight:800; color:#000; margin-top:4px;">${o.customer}${o.org ? ' · ' + o.org : ''}</div>
-              <div style="font-size:0.8rem; color:var(--muted);">${o.gateway} · ${o.state}</div>
+              <strong style="font-family:var(--mono); font-size:1rem; color:var(--navy);">${o.order_ref}</strong>
+              <span style="font-size:0.78rem; color:var(--muted); margin-left:8px;">${o.created_at || ''}</span>
+              <div style="font-weight:800; color:#000; margin-top:4px;">${o.customer_name}${o.organization ? ' · ' + o.organization : ''}</div>
+              <div style="font-size:0.8rem; color:var(--muted);">${o.gateway} · ${o.delivery_state}</div>
             </div>
             <div style="text-align:right;">
-              <div style="font-family:var(--font-display); font-size:1.35rem; font-weight:900; color:#000;">${UEC.formatMoney(o.totalNgn)}</div>
-              <span class="stock-pill" style="margin-top:4px;">${o.status}</span>
+              <div style="font-family:var(--font-display); font-size:1.35rem; font-weight:900; color:#000;">${UEC.formatMoney(o.total_ngn)}</div>
+              <span class="stock-pill ${hasBo ? 'low' : ''}" style="margin-top:4px;">${o.status}</span>
             </div>
           </div>
-          <div style="display:grid; gap:6px; margin-bottom:16px; font-size:0.85rem;">
-            ${(o.items || []).map((it) => `<div style="display:flex; justify-content:space-between; gap:10px;"><span><strong>${it.qty}×</strong> ${it.name}</span><strong>${UEC.formatMoney((it.priceNgn || 0) * (it.qty || 1))}</strong></div>`).join('')}
+          ${hasBo && o.backorder_summary ? `<div class="bo-split-pill" style="margin-bottom:12px;">⏳ ${o.backorder_summary}</div>` : ''}
+          <div style="display:grid; gap:7px; margin-bottom:16px; font-size:0.85rem;">
+            ${items.map((it) => `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span>
+                  <strong>${it.qty_ordered}×</strong> ${it.description}
+                  ${Number(it.qty_backorder) > 0 ? `<span class="bo-split-pill" style="margin-left:6px;">${it.qty_in_stock > 0 ? it.qty_in_stock + ' Stock + ' : ''}${it.qty_backorder} Backorder · ${it.backorder_lead_time}</span>` : ''}
+                </span>
+                <strong>${UEC.formatMoney(it.line_total)}</strong>
+              </div>`).join('')}
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-navy btn-sm" onclick="trackRef('${o.ref}')">📍 Track Live</button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="reorderItems('${o.ref}')">↻ Re-Order Items</button>
-            <a href="https://wa.me/${data.site.whatsappNumber}?text=${encodeURIComponent(`Hello Unique Eye Centre, checking status on Order ${o.ref} (${o.customer}).`)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">💬 Ask Dispatch</a>
+            <button type="button" class="btn btn-navy btn-sm" onclick="trackRef('${o.order_ref}')">📍 Live Timeline</button>
+            <a href="https://wa.me/${UEC.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hello Unique Eye Centre, checking status on Order ${o.order_ref} (${o.customer_name}).`)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">💬 Ask Dispatch</a>
           </div>
-        </article>`).join('');
+        </article>`;
+    }
 
-      // Saved Quotes
-      document.getElementById('pane-quotes').innerHTML = quotes.length
-        ? quotes.map((q) => `
-            <article class="order-card-v4">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
-                <div>
-                  <strong style="font-family:var(--mono); color:var(--crimson);">${q.id}</strong>
-                  <span style="font-size:0.8rem; color:var(--muted); margin-left:8px;">${q.createdAt}</span>
-                  <div style="font-weight:800; color:#000; margin-top:3px;">${q.label}</div>
-                </div>
-                <strong style="font-family:var(--font-display); font-size:1.25rem; color:#000;">${UEC.formatMoney(q.totalNgn)}</strong>
+    async function trackRef(refQuery) {
+      const q = (refQuery || '').trim();
+      const box = document.getElementById('trackOutput');
+      if (!q) {
+        box.innerHTML = `<div class="receipt-box" style="margin:0;">Enter your exact Order Reference (e.g. <code>UEC-20261217-4821</code>) to check live fulfillment &amp; backorder ETA.</div>`;
+        return;
+      }
+      box.innerHTML = `<div class="receipt-box" style="margin:0;">⏳ Querying live MySQL order registry...</div>`;
+      try {
+        const res = await UEC.api('orders?ref=' + encodeURIComponent(q));
+        const o = (res.orders || [])[0];
+        if (!o) {
+          box.innerHTML = `<div class="receipt-box" style="margin:0;">No order found matching <strong>${q}</strong>. Confirm your reference or call Front Desk: 0805 619 9083.</div>`;
+          return;
+        }
+        const stage = statusToStage(o.status);
+        const steps = [
+          ['1. Order Logged', 'MySQL Verified'],
+          ['2. Payment / LPO', o.gateway || 'Confirmed'],
+          ['3. Stock / Backorder', Number(o.has_backorder) ? 'Backorder Scheduled' : 'VI HQ Serial QC'],
+          ['4. Insured Transit', (o.delivery_state || 'Nigeria').slice(0, 26)],
+          ['5. Delivered', 'Clinic Ready']
+        ];
+        box.innerHTML = `
+          <div style="background:#f8fafd; border:1px solid #dce4f2; border-radius:18px; padding:18px 20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+              <div>
+                <span style="font-family:var(--mono); font-weight:900; font-size:1.05rem; color:var(--navy);">${o.order_ref}</span>
+                <span style="font-size:0.8rem; color:var(--muted); margin-left:8px;">${o.created_at || ''}</span>
+                <div style="font-size:0.9rem; font-weight:800; color:#000; margin-top:4px;">${o.customer_name}${o.organization ? ' — ' + o.organization : ''} · ${UEC.formatMoney(o.total_ngn)}</div>
               </div>
-              <div style="font-size:0.83rem; color:var(--muted); margin-bottom:14px;">${q.items.map((i) => `${i.qty}× ${i.name}`).join(' · ')}</div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary btn-sm" onclick="UEC.restoreQuoteToCart('${q.id}'); window.location.href='checkout.html';">Load to Checkout →</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="UEC.deleteSavedQuote('${q.id}'); renderAllTabs();">Remove</button>
-              </div>
-            </article>`).join('')
-        : `<div class="co-section-card" style="text-align:center;"><h3>No Saved Quotes Yet</h3><p style="color:var(--muted); margin:0 0 14px;">Add ophthalmic instruments to your cart and click <strong>🔖 Save Quote</strong> to bookmark hospital procurement estimates here.</p><a href="shop.html" class="btn btn-navy btn-sm">Browse Online Shop →</a></div>`;
-
-      // Wishlist
-      document.getElementById('pane-wishlist').innerHTML = wishProds.length
-        ? `<div class="products-grid">${wishProds.map((p) => `
-            <article class="product-card">
-              <div class="prod-img-wrap"><img src="${p.img}" alt="${p.name}"><span class="prod-brand-pill">${p.brand}</span></div>
-              <div class="prod-body">
-                <div class="prod-cat">${p.catLabel}</div>
-                <h3 class="prod-title">${p.name}</h3>
-                <div class="prod-price-row"><span class="prod-price">${UEC.formatMoney(p.priceNgn, p.priceUsd)}</span><span class="prod-unit">${p.unit}</span></div>
-                <div class="prod-actions">
-                  <button type="button" class="btn btn-primary btn-sm" onclick="UEC.addToCart('${p.id}', 1, true)">+ Add to Cart</button>
-                  <button type="button" class="btn-quote-icon" onclick="UEC.toggleWishlist('${p.id}'); renderAllTabs();">Remove</button>
-                </div>
-              </div>
-            </article>`).join('')}</div>`
-        : `<div class="co-section-card" style="text-align:center;"><h3>Your Equipment Shortlist Is Empty</h3><p style="color:var(--muted); margin:0 0 14px;">Tap the ♥ icon on any product in the Shop to save it for quick review or clinic comparison.</p><a href="shop.html" class="btn btn-navy btn-sm">Explore 28+ Products →</a></div>`;
-
-      // Calendar Appointments
-      document.getElementById('pane-apts').innerHTML = data.appointments.map((a) => {
-        const cal = UEC.buildCalendarLinks(a);
-        return `
-          <article class="order-card-v4">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
-              <div><strong style="font-family:var(--mono); color:var(--crimson);">${a.ref}</strong> · <strong>${a.date} at ${a.time} WAT</strong></div>
-              <span class="stock-pill ${a.status === 'Cancelled' ? 'out' : ''}">${a.status}</span>
+              <span class="invoice-stamp">${o.status}</span>
             </div>
-            <div style="font-weight:800; font-size:1.02rem; color:#000; margin-bottom:4px;">${a.service}</div>
-            <div style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">📍 ${a.branch} (${a.mode}) · 👤 ${a.name}</div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-navy btn-sm" onclick='UEC.downloadIcs(${JSON.stringify(a).replace(/'/g, "&#39;")})'>⬇ Download .ICS</button>
-              <a href="${cal.googleUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📆 Google Calendar</a>
-              <a href="book.html" class="btn btn-outline btn-sm">+ Book New Slot</a>
+            ${Number(o.has_backorder) && o.backorder_summary ? `<div class="bo-split-pill" style="margin-top:10px;">⏳ ${o.backorder_summary}</div>` : ''}
+            <div class="track-timeline">
+              ${steps.map((st, idx) => {
+                const num = idx + 1;
+                const cls = num < stage ? 'done' : (num === stage ? 'current' : '');
+                return `<div class="track-step ${cls}"><strong>${num < stage ? '✓ ' : ''}${st[0]}</strong><span>${st[1]}</span></div>`;
+              }).join('')}
             </div>
-          </article>`;
-      }).join('');
+          </div>`;
+      } catch (err) {
+        box.innerHTML = `<div class="receipt-box" style="margin:0; color:#991b1b;">${err.message}</div>`;
+      }
+    }
+    window.trackRef = trackRef;
+
+    async function loadAccountData() {
+      const u = UEC.getUser();
+      const signedOut = document.getElementById('acctSignedOutCard');
+      const signedIn = document.getElementById('acctSignedInArea');
+      if (!u) {
+        signedOut.style.display = 'block';
+        signedIn.style.display = 'none';
+        return;
+      }
+      signedOut.style.display = 'none';
+      signedIn.style.display = 'block';
+      document.getElementById('acctWelcomeName').textContent = u.full_name;
+      document.getElementById('acctMetaLine').textContent = `${u.email} · Account Tier: ${u.role.replace('_', ' ').toUpperCase()}${u.organization ? ' · ' + u.organization : ''}${u.invite_code ? ' · Clinic Code: ' + u.invite_code : ''}`;
+
+      const adminBtn = document.getElementById('acctAdminShortcut');
+      if (['md_owner', 'admin', 'sub_admin', 'staff'].includes(u.role)) {
+        adminBtn.style.display = 'inline-flex';
+        adminBtn.href = u.role === 'md_owner' ? 'admin.html?view=owner' : 'admin.html';
+        adminBtn.textContent = u.role === 'md_owner' ? '👑 Open MD Owner Suite →' : 'Open Operations Portal →';
+      } else {
+        adminBtn.style.display = 'none';
+      }
+
+      try {
+        const [ordRes, aptRes] = await Promise.all([
+          UEC.api('orders'),
+          UEC.api('appointments')
+        ]);
+        const orders = ordRes.orders || [];
+        const apts = aptRes.appointments || [];
+        document.getElementById('cntOrders').textContent = String(orders.length);
+        document.getElementById('cntApts').textContent = String(apts.length);
+
+        document.getElementById('pane-orders').innerHTML = orders.length
+          ? orders.map(renderOrderCard).join('')
+          : `<div class="co-section-card" style="text-align:center;"><h3>No Orders Logged Yet</h3><p style="color:var(--muted); margin:0 0 14px;">Explore our live 82-item ophthalmic equipment &amp; optical frames stock to place an instant order or backorder.</p><a href="shop.html" class="btn btn-primary btn-sm">Browse Live Stock →</a></div>`;
+
+        document.getElementById('pane-apts').innerHTML = apts.length
+          ? apts.map((a) => {
+              const aptObj = { ref: a.booking_ref, service: a.service_name, branch: a.branch_name, date: a.visit_date, time: a.visit_time, name: a.full_name, phone: a.phone };
+              const cal = UEC.buildCalendarLinks(aptObj);
+              return `
+                <article class="order-card-v4">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+                    <div><strong style="font-family:var(--mono); color:var(--crimson);">${a.booking_ref}</strong> · <strong>${a.visit_date} at ${a.visit_time} WAT</strong></div>
+                    <span class="stock-pill">${a.status}</span>
+                  </div>
+                  <div style="font-weight:800; font-size:1.02rem; color:#000; margin-bottom:4px;">${a.service_name}</div>
+                  <div style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">📍 ${a.branch_name} (${a.visit_mode}) · 👤 ${a.full_name}</div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <a href="${cal.googleUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📆 Google Calendar</a>
+                    <a href="book.html" class="btn btn-outline btn-sm">+ Book New Slot</a>
+                  </div>
+                </article>`;
+            }).join('')
+          : `<div class="co-section-card" style="text-align:center;"><h3>No Appointments Scheduled</h3><p style="color:var(--muted); margin:0 0 14px;">Book a comprehensive eye checkup, Keeler equipment demo, or optical fitting across our 4 Lagos hubs.</p><a href="book.html" class="btn btn-navy btn-sm">Book Appointment →</a></div>`;
+      } catch (err) {
+        document.getElementById('pane-orders').innerHTML = `<div class="co-section-card" style="color:#991b1b;">${err.message}</div>`;
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      renderAllTabs();
-      const params = new URLSearchParams(window.location.search);
-      const initTrack = params.get('track') || '';
-      if (initTrack) document.getElementById('trackInput').value = initTrack;
-      renderTracker(initTrack);
+      UEC.mountShell('orders', { darkHeroTop: true });
+      UEC.ready.then(() => {
+        loadAccountData();
+        const params = new URLSearchParams(window.location.search);
+        const ref = params.get('ref') || params.get('track') || '';
+        if (ref) {
+          document.getElementById('trackInput').value = ref;
+          trackRef(ref);
+        }
+      });
+      UEC.onChange(loadAccountData);
 
       document.getElementById('runTrackBtn').addEventListener('click', () => {
-        renderTracker(document.getElementById('trackInput').value);
+        trackRef(document.getElementById('trackInput').value);
       });
       document.querySelectorAll('[data-otab]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const t = btn.dataset.otab;
           document.querySelectorAll('[data-otab]').forEach((b) => b.classList.toggle('active', b === btn));
-          ['orders', 'quotes', 'wishlist', 'apts'].forEach((k) => {
+          ['orders', 'apts'].forEach((k) => {
             document.getElementById(`pane-${k}`).style.display = k === t ? 'block' : 'none';
           });
         });
       });
-
-      window.addEventListener('uec:currency-changed', () => { renderAllTabs(); renderTracker(document.getElementById('trackInput').value); });
-      window.addEventListener('uec:wishlist-changed', renderAllTabs);
-      UEC.mountShell('orders', { darkHeroTop: true });
     });
   </script>
 </body>

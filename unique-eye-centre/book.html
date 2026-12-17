@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.4">
+  <link rel="stylesheet" href="styles.css?v=5.0">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -18,12 +18,12 @@
     <section class="page-hero">
       <div class="wrap">
         <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Book Visit &amp; Calendar Scheduling</span></div>
-        <div class="eyebrow"><i class="live-pulse-dot"></i><span>Live Calendar Sync · Google Calendar · Apple &amp; Outlook .ICS</span></div>
+        <div class="eyebrow"><i class="live-pulse-dot"></i><span>4 Official Lagos Hubs · Live MySQL Calendar Sync · Google, Apple &amp; Outlook .ICS</span></div>
         <h1>Schedule Your <span class="hl-crimson">Eye Checkup</span>, Demo or Consultation.</h1>
-        <p>Reserve a clinical eye examination, glaucoma IOP screening, bespoke frame fitting, Keeler equipment showroom demonstration, or nationwide biomedical repair with instant calendar integration.</p>
+        <p>Reserve a clinical eye examination, glaucoma IOP screening, bespoke frame fitting, Keeler equipment showroom demo, or biomedical repair across Victoria Island HQ, Fola Agoro, Shomolu, and Ajah.</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" class="btn btn-white-glow btn-flash" id="tabNewBookingBtn">📅 New Appointment</button>
-          <button type="button" class="btn btn-glass-light" id="tabLookupBtn">🔎 Manage / Lookup Existing Booking</button>
+          <button type="button" class="btn btn-glass-light" id="tabLookupBtn">🔎 Lookup Existing Booking</button>
         </div>
       </div>
     </section>
@@ -33,13 +33,10 @@
         <!-- NEW APPOINTMENT WORKSPACE -->
         <div id="bookingNewWorkspace">
           <div class="apt-layout">
-            <!-- LEFT: Appointment Type + Interactive Monthly Calendar + Time Slots -->
             <div class="apt-panel" data-reveal="left">
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-                <div>
-                  <span class="bento-pill">STEP 1 · CHOOSE APPOINTMENT TYPE</span>
-                  <h2 style="font-size:1.45rem; margin:8px 0 0;">What Would You Like to Schedule?</h2>
-                </div>
+              <div style="margin-bottom:14px;">
+                <span class="bento-pill">STEP 1 · CHOOSE APPOINTMENT TYPE</span>
+                <h2 style="font-size:1.45rem; margin:8px 0 0;">What Would You Like to Schedule?</h2>
               </div>
 
               <div class="apt-type-grid" id="aptTypeGrid"></div>
@@ -51,7 +48,7 @@
 
               <div class="form-grid" style="margin-bottom:16px;">
                 <div class="field">
-                  <label for="aptBranch">Preferred Branch / Location</label>
+                  <label for="aptBranch">Preferred Official Branch / Mode</label>
                   <select id="aptBranch"></select>
                 </div>
                 <div class="field">
@@ -65,7 +62,6 @@
                 </div>
               </div>
 
-              <!-- Interactive Monthly Calendar -->
               <div class="cal-shell">
                 <div class="cal-head">
                   <button type="button" class="cal-nav-btn" id="calPrevBtn" aria-label="Previous Month">‹</button>
@@ -90,14 +86,12 @@
               <div class="slot-grid" id="timeSlotsGrid"></div>
             </div>
 
-            <!-- RIGHT: Patient / Hospital Form + Live Summary + Confirmation -->
             <div class="apt-panel" data-reveal="right">
               <div id="aptFormView">
                 <span class="bento-pill">STEP 3 · PATIENT OR INSTITUTION DETAILS</span>
                 <h2 style="font-size:1.45rem; margin:8px 0 6px;">Confirm Your Reservation</h2>
-                <p style="font-size:0.86rem; color:var(--muted); margin:0 0 16px;">Your appointment syncs immediately to our clinic queue and generates instant Google, Apple, and Outlook calendar invites.</p>
+                <p style="font-size:0.86rem; color:var(--muted); margin:0 0 16px;">Your appointment saves directly to Unique Eye Centre’s live MySQL clinic queue with instant Google, Apple, and Outlook calendar invites.</p>
 
-                <!-- Selected Slot Live Summary Pill -->
                 <div class="receipt-box" style="margin:0 0 18px; background:#f2f6ff; border-color:#d4e2f9;">
                   <div style="font-size:0.72rem; font-weight:900; color:var(--crimson); text-transform:uppercase; letter-spacing:0.06em;">Selected Reservation</div>
                   <strong id="sumService" style="display:block; font-size:0.98rem; color:#000; margin:4px 0;">—</strong>
@@ -109,11 +103,11 @@
                   <div class="form-grid">
                     <div class="field">
                       <label for="bName">Full Name *</label>
-                      <input id="bName" type="text" required placeholder="e.g. Dr. Chinedu Okafor / Mrs. Funke A.">
+                      <input id="bName" type="text" required placeholder="e.g. Dr. Chinedu Okafor">
                     </div>
                     <div class="field">
                       <label for="bPhone">Phone / WhatsApp *</label>
-                      <input id="bPhone" type="tel" required placeholder="e.g. 0803 346 6876">
+                      <input id="bPhone" type="tel" required placeholder="e.g. 0805 619 9083">
                     </div>
                     <div class="field">
                       <label for="bEmail">Email for Calendar Invite *</label>
@@ -121,38 +115,26 @@
                     </div>
                     <div class="field">
                       <label for="bOrg">Hospital / Clinic / Patient Type</label>
-                      <input id="bOrg" type="text" placeholder="Individual Patient or Hospital Name">
+                      <input id="bOrg" type="text" placeholder="Individual Patient or Clinic Name">
                     </div>
-                    <div class="field">
+                    <div class="field full">
                       <label for="bHmo">HMO / Payment Preference</label>
                       <select id="bHmo">
                         <option value="Self-Pay (Card / Transfer / Paystack)">Self-Pay (Card / Transfer / Paystack)</option>
                         <option value="Corporate / Hospital Institutional Account">Corporate / Hospital Account</option>
-                        <option value="AXA Mansard / Hygeia / Reliance HMO (Confirm Eligibility)">AXA Mansard / Hygeia / Reliance HMO (Verify)</option>
+                        <option value="AXA Mansard / Hygeia / Reliance HMO (Verify)">AXA Mansard / Hygeia / Reliance HMO (Verify)</option>
                         <option value="Complimentary Equipment Showroom Demo">Complimentary Showroom Demo</option>
-                      </select>
-                    </div>
-                    <div class="field">
-                      <label for="bGuests">Patients / Staff Attending</label>
-                      <select id="bGuests">
-                        <option value="1">1 Person</option>
-                        <option value="2">2 People</option>
-                        <option value="3-5">3 – 5 Hospital Staff / Family</option>
-                        <option value="6+">6+ Delegation / CSR Team</option>
                       </select>
                     </div>
                     <div class="field full">
                       <label for="bNotes">Clinical Symptoms, Prescription Info, or Equipment Models of Interest</label>
-                      <textarea id="bNotes" rows="3" placeholder="e.g. Glaucoma IOP check, dry eyes, Keeler PSL Classic demo, or slit lamp bulb calibration..."></textarea>
+                      <textarea id="bNotes" rows="3" placeholder="e.g. Glaucoma IOP check, luxury frame fitting, Keeler slit lamp demo, or biomedical calibration..."></textarea>
                     </div>
                   </div>
 
-                  <label style="display:flex; align-items:flex-start; gap:10px; margin:14px 0 16px; font-size:0.82rem; color:var(--ink-2); font-weight:600; cursor:pointer;">
-                    <input type="checkbox" id="bPrepCheck" checked style="margin-top:3px;">
-                    <span>Send me calendar reminders (.ics / Google / Outlook) &amp; confirm my slot directly with Unique Eye Centre front desk.</span>
-                  </label>
+                  <div id="bookErrorBox" style="display:none; padding:11px 14px; border-radius:12px; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:0.83rem; font-weight:700; margin:12px 0;"></div>
 
-                  <button type="submit" class="btn btn-primary btn-flash btn-lg btn-block">✓ Confirm Appointment &amp; Generate Calendar Sync</button>
+                  <button type="submit" id="bookSubmitBtn" class="btn btn-primary btn-flash btn-lg btn-block" style="margin-top:14px;">✓ Confirm Appointment &amp; Generate Calendar Sync</button>
                 </form>
               </div>
 
@@ -160,7 +142,7 @@
               <div id="aptSuccessView" style="display:none;">
                 <div class="order-success-box">
                   <div class="success-check">✓</div>
-                  <span class="invoice-stamp">SLOT RESERVED</span>
+                  <span class="invoice-stamp">SLOT RESERVED IN MYSQL</span>
                   <h2 style="font-size:1.55rem; margin:12px 0 6px;">Appointment Confirmed!</h2>
                   <p style="font-size:0.88rem; color:var(--muted); margin:0 0 14px;">Reference: <strong id="confRef" style="color:#000; font-family:var(--mono);"></strong></p>
 
@@ -187,7 +169,6 @@
             </div>
           </div>
 
-          <!-- Pre-Visit Preparation Strip -->
           <div class="bento-grid" style="margin-top:42px;">
             <article class="bento-card" data-reveal="up" data-delay="1">
               <div class="bento-kicker">FOR MEDICAL EYE CHECKUPS</div>
@@ -200,21 +181,21 @@
               <p>Test Keeler slit lamps, Heine diagnostic kits, Volk 90D/78D lenses, and Sonomed pachymeters live at Suite 101, Edo House, Victoria Island with immediate Pro-Forma invoicing.</p>
             </article>
             <article class="bento-card" data-reveal="up" data-delay="3">
-              <div class="bento-kicker">VISITOR COMFORT</div>
-              <h3 style="font-size:1.15rem; margin-bottom:8px;">Amenities &amp; Payments</h3>
-              <p>Appointments recommended · Credit &amp; debit cards accepted (POS, Paystack, Flutterwave, Transfers) · Restroom available on-site at Edo House, Victoria Island HQ.</p>
+              <div class="bento-kicker">4 OFFICIAL LAGOS HUBS</div>
+              <h3 style="font-size:1.15rem; margin-bottom:8px;">Direct Branch Hotlines</h3>
+              <p>Victoria Island HQ: <strong>0805 619 9083</strong> · Fola Agoro: <strong>0805 619 9070</strong> · Shomolu: <strong>0805 619 9072</strong> · Ajah: <strong>0805 619 9077</strong>.</p>
             </article>
           </div>
         </div>
 
-        <!-- LOOKUP / RESCHEDULE EXISTING APPOINTMENT TAB -->
+        <!-- LOOKUP EXISTING APPOINTMENT TAB -->
         <div id="bookingLookupWorkspace" style="display:none;">
           <div class="apt-panel" style="max-width:780px; margin:0 auto;">
-            <span class="bento-pill">SELF-SERVICE APPOINTMENT PORTAL</span>
-            <h2 style="font-size:1.55rem; margin:10px 0 8px;">Lookup, Export Calendar, or Cancel Your Booking</h2>
-            <p style="font-size:0.9rem; color:var(--muted); margin:0 0 18px;">Enter your Booking Reference (e.g. <code>UEC-APT-4108</code> or <code>UEC-APT-4115</code>) or phone number to retrieve your appointment and download its calendar invite.</p>
+            <span class="bento-pill">LIVE MYSQL APPOINTMENT LOOKUP</span>
+            <h2 style="font-size:1.55rem; margin:10px 0 8px;">Lookup &amp; Export Your Calendar Invite</h2>
+            <p style="font-size:0.9rem; color:var(--muted); margin:0 0 18px;">Enter your exact Booking Reference (e.g. <code>UEC-APT-54821</code>) to retrieve your reservation directly from our live clinic database.</p>
             <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
-              <input id="lookupQuery" type="text" placeholder="Enter Ref (UEC-APT-XXXX) or Phone Number" style="flex:1 1 240px; padding:12px 16px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:700;">
+              <input id="lookupQuery" type="text" placeholder="Enter Booking Ref (UEC-APT-XXXXX)" style="flex:1 1 240px; padding:12px 16px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:700;">
               <button type="button" id="runLookupBtn" class="btn btn-navy">Find Appointment</button>
               <button type="button" id="backToNewBtn" class="btn btn-outline">← New Booking</button>
             </div>
@@ -227,7 +208,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=4.2"></script>
+  <script src="core.js?v=5.0"></script>
   <script>
     const APT_TYPES = [
       { id: 'eye-exam', title: 'Comprehensive Eye Checkup & IOP', desc: 'Autorefraction, slit-lamp exam, painless iCare glaucoma screening & retinal check.', meta: '45 mins · ₦25,000', defaultMode: 'In-Clinic Medical Checkup' },
@@ -245,12 +226,8 @@
     today.setHours(0, 0, 0, 0);
 
     function toIsoDate(d) {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
-
     function nextOpenDate(start) {
       const d = new Date(start.getTime());
       d.setDate(d.getDate() + 1);
@@ -274,8 +251,7 @@
           <strong>${t.title}</strong>
           <span>${t.desc}</span>
           <em>${t.meta}</em>
-        </button>
-      `).join('');
+        </button>`).join('');
       document.querySelectorAll('[data-apt-type]').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.typeId = btn.dataset.aptType;
@@ -288,9 +264,9 @@
     }
 
     function renderBranchesSelect() {
-      const data = UEC.loadData();
+      const branches = UEC.loadData().branches || UEC.OFFICIAL_4_BRANCHES;
       const sel = document.getElementById('aptBranch');
-      sel.innerHTML = data.branches.map((b) => `<option value="${b.name}">${b.name} (${b.state})</option>`).join('') +
+      sel.innerHTML = branches.map((b) => `<option value="${b.name}">${b.name} (${b.state})</option>`).join('') +
         `<option value="Virtual Video Consultation (Nationwide)">Virtual Video Consultation (Nationwide)</option>` +
         `<option value="On-Site Hospital / Clinic Visit (36 States)">On-Site Hospital / Clinic Visit (36 States)</option>`;
     }
@@ -307,9 +283,7 @@
       for (let d = 1; d <= daysInMonth; d++) {
         const dt = new Date(state.viewYear, state.viewMonth, d);
         const iso = toIsoDate(dt);
-        const isPast = dt < today;
-        const isSun = dt.getDay() === 0;
-        const disabled = isPast || isSun;
+        const disabled = dt < today || dt.getDay() === 0;
         const cls = ['cal-day'];
         if (iso === todayIso) cls.push('today');
         if (iso === state.selectedDate) cls.push('selected');
@@ -329,23 +303,12 @@
     function renderSlots() {
       const [y, m, d] = state.selectedDate.split('-').map(Number);
       const dt = new Date(y, m - 1, d);
-      const isSat = dt.getDay() === 6;
-      const slots = isSat ? SATURDAY_SLOTS : WEEKDAY_SLOTS;
-      const branch = document.getElementById('aptBranch').value;
-      const booked = UEC.loadData().appointments
-        .filter((a) => a.date === state.selectedDate && a.branch === branch && a.status !== 'Cancelled')
-        .map((a) => a.time);
-
-      if (!slots.includes(state.selectedSlot) || booked.includes(state.selectedSlot)) {
-        state.selectedSlot = slots.find((sl) => !booked.includes(sl)) || slots[0];
-      }
-
+      const slots = dt.getDay() === 6 ? SATURDAY_SLOTS : WEEKDAY_SLOTS;
+      if (!slots.includes(state.selectedSlot)) state.selectedSlot = slots[0];
       document.getElementById('selectedDateReadable').textContent = dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-      document.getElementById('timeSlotsGrid').innerHTML = slots.map((sl) => {
-        const taken = booked.includes(sl);
-        return `<button type="button" class="slot-btn ${state.selectedSlot === sl && !taken ? 'active' : ''}" data-slot="${sl}" ${taken ? 'disabled title="Already reserved"' : ''}>${sl}${taken ? ' (Full)' : ''}</button>`;
-      }).join('');
-
+      document.getElementById('timeSlotsGrid').innerHTML = slots.map((sl) =>
+        `<button type="button" class="slot-btn ${state.selectedSlot === sl ? 'active' : ''}" data-slot="${sl}">${sl}</button>`
+      ).join('');
       document.querySelectorAll('[data-slot]').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.selectedSlot = btn.dataset.slot;
@@ -368,8 +331,7 @@
     function showSuccess(apt) {
       state.lastBooked = apt;
       const cal = UEC.buildCalendarLinks(apt);
-      const s = UEC.loadData().site;
-
+      const s = UEC.SITE_CONFIG;
       document.getElementById('aptFormView').style.display = 'none';
       document.getElementById('aptSuccessView').style.display = 'block';
       document.getElementById('confRef').textContent = apt.ref;
@@ -381,81 +343,69 @@
           <div><strong>Patient / Contact:</strong> ${apt.name} (${apt.phone})</div>
           <div><strong>Status:</strong> <span class="stock-pill">${apt.status}</span></div>
         </div>`;
-
       document.getElementById('btnGoogleCal').href = cal.googleUrl;
       document.getElementById('btnOutlookCal').href = cal.outlookUrl;
-      const waText = `Hello ${s.companyName}, I just booked an appointment online:\nRef: ${apt.ref}\nService: ${apt.service}\nDate: ${apt.date} at ${apt.time} WAT\nBranch: ${apt.branch}\nName: ${apt.name}\nPhone: ${apt.phone}\nNotes: ${apt.notes || 'None'}`;
+      const waText = `Hello ${s.companyName}, I booked an appointment online:\nRef: ${apt.ref}\nService: ${apt.service}\nDate: ${apt.date} at ${apt.time} WAT\nBranch: ${apt.branch}\nName: ${apt.name}\nPhone: ${apt.phone}\nNotes: ${apt.notes || 'None'}`;
       document.getElementById('btnWaConfirm').href = `https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent(waText)}`;
     }
 
-    function runLookup() {
-      const q = document.getElementById('lookupQuery').value.trim().toLowerCase();
+    async function runLookup() {
+      const q = document.getElementById('lookupQuery').value.trim();
       const box = document.getElementById('lookupResults');
-      const all = UEC.loadData().appointments;
-      const matches = q
-        ? all.filter((a) => a.ref.toLowerCase().includes(q) || a.phone.replace(/\s+/g, '').includes(q.replace(/\s+/g, '')) || a.email.toLowerCase().includes(q))
-        : all.slice(0, 4);
-
-      if (!matches.length) {
-        box.innerHTML = `<div class="receipt-box">No appointment found matching "<strong>${q}</strong>". Check your reference code or call ${UEC.loadData().site.primaryPhone}.</div>`;
+      if (!q && !UEC.getUser()) {
+        box.innerHTML = `<div class="receipt-box">Enter your Booking Reference (e.g. <code>UEC-APT-54821</code>) or <button type="button" class="btn btn-outline btn-sm" onclick="UEC.openLoginDrawer('login')">Sign In</button> to view your scheduled appointments.</div>`;
         return;
       }
+      box.innerHTML = `<div class="receipt-box">⏳ Checking live MySQL clinic queue...</div>`;
+      try {
+        const res = await UEC.api(q ? 'appointments?ref=' + encodeURIComponent(q) : 'appointments');
+        const matches = res.appointments || [];
+        if (!matches.length) {
+          box.innerHTML = `<div class="receipt-box">No appointment found matching <strong>${q || 'your account'}</strong>. Call Victoria Island Front Desk: 0805 619 9083.</div>`;
+          return;
+        }
+        box.innerHTML = matches.map((a) => {
+          const aptObj = { ref: a.booking_ref, service: a.service_name, branch: a.branch_name, date: a.visit_date, time: a.visit_time, name: a.full_name, phone: a.phone };
+          const cal = UEC.buildCalendarLinks(aptObj);
+          return `
+            <div class="receipt-box" style="background:#fff; border-color:var(--line-strong);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+                <strong style="font-family:var(--mono); color:var(--navy); font-size:0.95rem;">${a.booking_ref}</strong>
+                <span class="stock-pill">${a.status}</span>
+              </div>
+              <div style="font-weight:800; color:#000; font-size:1rem; margin-bottom:4px;">${a.service_name}</div>
+              <div style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">📅 ${a.visit_date} · 🕒 ${a.visit_time} WAT · 📍 ${a.branch_name} · 👤 ${a.full_name}</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-navy btn-sm" onclick='UEC.downloadIcs(${JSON.stringify(aptObj).replace(/'/g, "&#39;")})'>⬇ Download .ICS</button>
+                <a href="${cal.googleUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📆 Google Calendar</a>
+              </div>
+            </div>`;
+        }).join('');
+      } catch (err) {
+        box.innerHTML = `<div class="receipt-box" style="color:#991b1b;">${err.message}</div>`;
+      }
+    }
 
-      box.innerHTML = matches.map((a) => {
-        const cal = UEC.buildCalendarLinks(a);
-        return `
-          <div class="receipt-box" style="background:#fff; border-color:var(--line-strong);">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
-              <strong style="font-family:var(--mono); color:var(--navy); font-size:0.95rem;">${a.ref}</strong>
-              <span class="stock-pill ${a.status === 'Cancelled' ? 'out' : ''}">${a.status}</span>
-            </div>
-            <div style="font-weight:800; color:#000; font-size:1rem; margin-bottom:4px;">${a.service}</div>
-            <div style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">📅 ${a.date} · 🕒 ${a.time} WAT · 📍 ${a.branch} · 👤 ${a.name}</div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-navy btn-sm" data-dl-ref="${a.ref}">⬇ Download .ICS</button>
-              <a href="${cal.googleUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📆 Google Calendar</a>
-              ${a.status !== 'Cancelled' ? `<button type="button" class="btn btn-outline btn-sm" style="color:var(--crimson); border-color:rgba(212,30,40,0.35);" data-cancel-ref="${a.ref}">✕ Cancel Slot</button>` : ''}
-            </div>
-          </div>`;
-      }).join('');
-
-      box.querySelectorAll('[data-dl-ref]').forEach((b) => {
-        b.addEventListener('click', () => {
-          const found = UEC.loadData().appointments.find((x) => x.ref === b.dataset.dlRef);
-          if (found) UEC.downloadIcs(found);
-        });
-      });
-      box.querySelectorAll('[data-cancel-ref]').forEach((b) => {
-        b.addEventListener('click', () => {
-          const data = UEC.loadData();
-          const found = data.appointments.find((x) => x.ref === b.dataset.cancelRef);
-          if (found) {
-            found.status = 'Cancelled';
-            UEC.saveData(data);
-            UEC.logAudit('Online Patient Portal', `Cancelled appointment ${found.ref}`);
-            UEC.showToast(`Appointment ${found.ref} cancelled.`);
-            runLookup();
-            renderSlots();
-          }
-        });
-      });
+    function prefillUser() {
+      const u = UEC.getUser();
+      if (!u) return;
+      if (!document.getElementById('bName').value) document.getElementById('bName').value = u.full_name || '';
+      if (!document.getElementById('bPhone').value) document.getElementById('bPhone').value = u.phone || '';
+      if (!document.getElementById('bEmail').value) document.getElementById('bEmail').value = u.email || '';
+      if (!document.getElementById('bOrg').value) document.getElementById('bOrg').value = u.organization || '';
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      UEC.mountShell('book', { darkHeroTop: true, hideFab: true });
       renderBranchesSelect();
 
       const params = new URLSearchParams(window.location.search);
-      if (params.get('type') && APT_TYPES.some((t) => t.id === params.get('type'))) {
-        state.typeId = params.get('type');
-      }
+      if (params.get('type') && APT_TYPES.some((t) => t.id === params.get('type'))) state.typeId = params.get('type');
       if (params.get('branch')) {
-        const bObj = UEC.loadData().branches.find((b) => b.id === params.get('branch'));
+        const bObj = UEC.OFFICIAL_4_BRANCHES.find((b) => b.id === params.get('branch'));
         if (bObj) document.getElementById('aptBranch').value = bObj.name;
       }
-      if (params.get('notes')) {
-        document.getElementById('bNotes').value = params.get('notes');
-      }
-
+      if (params.get('notes')) document.getElementById('bNotes').value = params.get('notes');
       const initObj = APT_TYPES.find((x) => x.id === state.typeId);
       if (initObj) document.getElementById('aptMode').value = initObj.defaultMode;
 
@@ -463,6 +413,9 @@
       renderCalendar();
       renderSlots();
       updateLiveSummary();
+
+      UEC.ready.then(() => { renderBranchesSelect(); prefillUser(); updateLiveSummary(); });
+      UEC.onChange(prefillUser);
 
       document.getElementById('calPrevBtn').addEventListener('click', () => {
         state.viewMonth -= 1;
@@ -474,16 +427,19 @@
         if (state.viewMonth > 11) { state.viewMonth = 0; state.viewYear += 1; }
         renderCalendar();
       });
-      document.getElementById('aptBranch').addEventListener('change', () => { renderSlots(); updateLiveSummary(); });
+      document.getElementById('aptBranch').addEventListener('change', updateLiveSummary);
       document.getElementById('aptMode').addEventListener('change', updateLiveSummary);
 
-      document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      document.getElementById('bookingForm').addEventListener('submit', async (e) => {
         e.preventDefault();
+        const errBox = document.getElementById('bookErrorBox');
+        errBox.style.display = 'none';
+        const btn = document.getElementById('bookSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = '⏳ Saving Appointment to Clinic Queue...';
+
         const typeObj = APT_TYPES.find((x) => x.id === state.typeId) || APT_TYPES[0];
-        const ref = 'UEC-APT-' + Math.floor(1000 + Math.random() * 9000);
-        const apt = {
-          ref,
-          createdAt: new Date().toLocaleString('en-GB', { hour12: false }) + ' WAT',
+        const payload = {
           name: document.getElementById('bName').value.trim(),
           org: document.getElementById('bOrg').value.trim() || 'Individual Patient',
           phone: document.getElementById('bPhone').value.trim(),
@@ -494,17 +450,20 @@
           time: state.selectedSlot,
           mode: document.getElementById('aptMode').value,
           hmo: document.getElementById('bHmo').value,
-          guests: document.getElementById('bGuests').value,
-          status: 'Confirmed · Calendar Synced',
           notes: document.getElementById('bNotes').value.trim()
         };
-        const data = UEC.loadData();
-        data.appointments.unshift(apt);
-        UEC.saveData(data);
-        UEC.logAudit(apt.name, `Booked ${apt.service} (${apt.ref}) for ${apt.date} ${apt.time}`);
-        UEC.showToast(`✓ Appointment ${ref} reserved & synced!`);
-        renderSlots();
-        showSuccess(apt);
+
+        try {
+          const res = await UEC.api('appointments', { method: 'POST', body: payload });
+          UEC.showToast(`✓ Appointment ${res.booking_ref} confirmed!`);
+          showSuccess({ ...payload, ref: res.booking_ref, status: res.status || 'Confirmed' });
+        } catch (err) {
+          errBox.innerHTML = `⚠️ ${err.message}`;
+          errBox.style.display = 'block';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '✓ Confirm Appointment & Generate Calendar Sync';
+        }
       });
 
       document.getElementById('btnDlIcs').addEventListener('click', () => {
@@ -532,8 +491,6 @@
       document.getElementById('backToNewBtn').addEventListener('click', showNew);
       document.getElementById('tabLookupBtn').addEventListener('click', showLookup);
       document.getElementById('runLookupBtn').addEventListener('click', runLookup);
-
-      UEC.mountShell('book', { darkHeroTop: true, hideFab: true });
     });
   </script>
 </body>
