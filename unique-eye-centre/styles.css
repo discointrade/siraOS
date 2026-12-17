@@ -1949,36 +1949,143 @@ input[type="checkbox"]:not(.scm-switch input) {
 .rack-slot {
   position: relative;
   display: flex; flex-direction: column;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(15, 28, 64, 0.72) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 20px; padding: 14px;
+  background: linear-gradient(180deg, #0b193c 0%, #050d24 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px; padding: 0; overflow: hidden;
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
 }
 .rack-slot::before {
-  content: ""; position: absolute; top: 0; left: 18%; right: 18%; height: 3px;
-  background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.9), transparent);
+  content: ""; position: absolute; top: 0; left: 16%; right: 16%; height: 3px; z-index: 3;
+  background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.92), transparent);
   border-radius: 999px;
-}
-.rack-slot::after {
-  content: ""; position: absolute; left: 10px; right: 10px; bottom: -8px; height: 6px;
-  background: linear-gradient(90deg, rgba(255,255,255,0.05), rgba(148,184,255,0.34), rgba(255,255,255,0.05));
-  border-radius: 999px; filter: blur(1px);
 }
 .rack-slot:hover {
   transform: translateY(-6px);
-  border-color: rgba(253, 224, 71, 0.55);
-  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.45);
+  border-color: rgba(253, 224, 71, 0.62);
+  box-shadow: 0 26px 54px rgba(0, 0, 0, 0.52);
 }
+.rack-slot.selected-fit {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.38), 0 24px 52px rgba(0, 0, 0, 0.45);
+}
+/* Pure crisp WHITE studio gallery stage ONLY for the eyewear display area (NOT the dark detail panel below!) */
 .rack-frame-stage {
-  border-radius: 14px; overflow: hidden; margin-bottom: 12px;
-  background: #06122c; border: 1px solid rgba(255, 255, 255, 0.12);
-  aspect-ratio: 10 / 7; position: relative;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(11, 31, 77, 0.12);
+  aspect-ratio: 4 / 3;
+  padding: 14px 16px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
 }
-.rack-frame-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.rack-slot h3 { margin: 4px 0 6px; font-size: 0.92rem; color: #ffffff; line-height: 1.3; }
-.rack-slot p { margin: 0 0 12px; font-size: 0.76rem; color: rgba(226, 238, 255, 0.74); line-height: 1.45; flex: 1; }
-.rack-price-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-.rack-price { font-size: 1.04rem; font-weight: 900; color: #fde68a; }
+.rack-frame-stage img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+  transition: transform 0.36s var(--ease);
+}
+.rack-slot:hover .rack-frame-stage img { transform: scale(1.07); }
+.rack-stage-tag {
+  position: absolute; top: 10px; right: 10px;
+  padding: 3px 9px; border-radius: 999px;
+  background: rgba(4, 13, 36, 0.08); color: #0b1f4d;
+  font-family: var(--mono); font-size: 0.66rem; font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.rack-slot-details {
+  padding: 16px 16px 18px;
+  display: flex; flex-direction: column; flex: 1;
+  background: linear-gradient(180deg, rgba(10, 23, 56, 0.96) 0%, rgba(5, 12, 32, 1) 100%);
+  color: #ffffff;
+}
+.rack-slot h3 { margin: 2px 0 6px; font-size: 0.94rem; color: #ffffff; line-height: 1.32; }
+.rack-slot p { margin: 0 0 12px; font-size: 0.77rem; color: rgba(226, 238, 255, 0.78); line-height: 1.48; flex: 1; }
+.rack-price-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.10); }
+.rack-price { font-family: var(--font-display); font-size: 1.12rem; font-weight: 900; color: #fde68a; }
+
+/* Pure white frame stage + dark detail panel for Optical Frames in Shop Grid too */
+.product-card.frame-card {
+  background: #06122e;
+  border-color: rgba(253, 224, 71, 0.30);
+}
+.product-card.frame-card .prod-img-wrap {
+  background: #ffffff;
+  padding: 14px;
+}
+.product-card.frame-card .prod-img-wrap img {
+  object-fit: contain;
+}
+.product-card.frame-card .prod-body {
+  background: linear-gradient(180deg, #0b1b42 0%, #050d24 100%);
+  color: #ffffff;
+}
+.product-card.frame-card .prod-title { color: #ffffff; }
+.product-card.frame-card .prod-desc { color: rgba(226, 238, 255, 0.80); }
+.product-card.frame-card .prod-cat { color: #7dd3fc; }
+.product-card.frame-card .prod-price-row { border-top-color: rgba(255, 255, 255, 0.12); }
+.product-card.frame-card .prod-price { color: #fde68a; }
+.product-card.frame-card .prod-unit { color: rgba(226, 238, 255, 0.72); }
+
+/* Executive 4-Tile Metrics Bar directly beneath Hero Marquee */
+.metrics-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.metric-tile {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #ffffff 0%, #f3f7ff 100%);
+  border: 1px solid rgba(11, 31, 77, 0.11);
+  border-radius: 22px;
+  padding: 24px 22px;
+  box-shadow: 0 14px 34px -18px rgba(4, 13, 36, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  transition: transform .24s var(--ease), box-shadow .24s ease, border-color .24s ease;
+}
+.metric-tile::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--navy-royal), var(--cyan));
+}
+.metric-tile.accent::before {
+  background: linear-gradient(90deg, var(--crimson), #f59e0b);
+}
+.metric-tile:hover {
+  transform: translateY(-5px);
+  border-color: rgba(212, 30, 40, 0.30);
+  box-shadow: var(--shadow-md);
+}
+.metric-num {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.65rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 8px;
+}
+.metric-tile.accent .metric-num { color: var(--crimson); }
+.metric-lbl {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #040d24;
+  margin-bottom: 3px;
+}
+.metric-sub {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.4;
+}
+@media (max-width: 960px) {
+  .metrics-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+@media (max-width: 520px) {
+  .metrics-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .metric-tile { padding: 18px 14px; border-radius: 18px; }
+}
 
 /* MD Leadership Portrait & Team Directory */
 .md-hero-card {

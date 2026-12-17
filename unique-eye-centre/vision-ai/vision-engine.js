@@ -863,6 +863,10 @@
     if (EDITION === 'clinic') {
       merged.role = 'clinic';
       merged.activeTenantId = 'uec-flagship';
+      if (!merged.clinicStaffRole || merged.clinicStaffRole.toLowerCase().includes('managing director')) {
+        merged.clinicStaffRole = 'Clinical Desk (Sign In for MD Owner Suite)';
+        merged.clinicStaffName = 'Unique Eye Staff';
+      }
     } else if (EDITION === 'partner') {
       merged.role = 'partner';
       const pValid = merged.tenants.some((t) => t.id === merged.activePartnerTenantId && !t.isFlagship);

@@ -10,17 +10,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5.0">
+  <link rel="stylesheet" href="styles.css?v=5.1">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
 
   <main>
     <!-- FULL-BLEED CINEMATIC LIVE HERO SLIDER -->
-    <section class="hero-slider" id="heroSlider" aria-label="Unique Eye Centre Flagship Showcase">
-      <div id="heroSlidesHost"></div>
-      <div class="slider-controls-wrap">
-        <div class="slider-controls-inner">
+    <section class="hero-slider-wrap" id="heroSlider" aria-label="Unique Eye Centre Flagship Showcase">
+      <div class="hero-ambient-flash" aria-hidden="true"></div>
+      <div class="hero-slides" id="heroSlidesHost"></div>
+      <div class="hero-slider-controls">
+        <div class="slider-dock">
           <div class="slider-pills" id="heroPillsHost"></div>
           <div class="slider-arrows">
             <button type="button" class="slider-arrow" onclick="stepHeroSlide(-1)" aria-label="Previous slide">‹</button>
@@ -31,12 +32,12 @@
     </section>
 
     <!-- LIVE CONTINUOUS ANIMATED TICKER MARQUEE -->
-    <div class="uec-marquee-bar" aria-label="Company Highlights">
+    <div class="uec-marquee" aria-label="Company Highlights">
       <div class="uec-marquee-track" id="marqueeHost"></div>
     </div>
 
     <!-- EXECUTIVE STATS RIBBON -->
-    <section class="sec" style="padding:48px 0;">
+    <section class="sec sec-mist" style="padding:36px 0;">
       <div class="wrap">
         <div class="metrics-bar">
           <div class="metric-tile" data-reveal="up" data-delay="1">
@@ -44,7 +45,7 @@
             <div class="metric-lbl">Years of Excellence</div>
             <div class="metric-sub">Serving Nigeria Since 1987</div>
           </div>
-          <div class="metric-tile" data-reveal="up" data-delay="2">
+          <div class="metric-tile accent" data-reveal="up" data-delay="2">
             <div class="metric-num"><span data-count-to="74" data-suffix="+">74+</span></div>
             <div class="metric-lbl">Live Ophthalmic SKUs</div>
             <div class="metric-sub">Real-Time Stock &amp; Backorder Ready</div>
@@ -301,20 +302,23 @@
           <article class="rack-slot">
             <div class="rack-frame-stage">
               <img src="${f.image_url}" alt="${f.description}" loading="lazy">
+              <span class="rack-stage-tag">${f.sku}</span>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-              <span style="font-size:0.68rem;font-weight:800;color:#7dd3fc;text-transform:uppercase;letter-spacing:0.06em;">${f.brand}</span>
-              ${badge}
+            <div class="rack-slot-details">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+                <span style="font-size:0.68rem;font-weight:800;color:#7dd3fc;text-transform:uppercase;letter-spacing:0.06em;">${f.brand}</span>
+                ${badge}
+              </div>
+              <h3>${f.description}</h3>
+              <p>${f.short_desc}</p>
+              <div class="rack-price-row">
+                <span class="rack-price">${UEC.formatMoney(f.unit_price)}</span>
+                <a href="book.html?type=optical&frame=${encodeURIComponent(f.sku)}" style="font-size:0.74rem;font-weight:800;color:#fde68a;text-decoration:underline;">👓 Try in Clinic</a>
+              </div>
+              <button type="button" class="btn ${isBo ? 'btn-glass-light' : 'btn-primary'} btn-sm btn-block" onclick="UEC.addToCart(${f.id})">
+                ${isBo ? `⏳ Backorder (${f.backorder_lead_time})` : '+ Add Frame to Cart'}
+              </button>
             </div>
-            <h3>${f.description}</h3>
-            <p>${f.short_desc}</p>
-            <div class="rack-price-row">
-              <span class="rack-price">${UEC.formatMoney(f.unit_price)}</span>
-              <span style="font-size:0.7rem;color:rgba(226,238,255,0.62);font-family:monospace;">${f.sku}</span>
-            </div>
-            <button type="button" class="btn ${isBo ? 'btn-glass-light' : 'btn-primary'} btn-sm btn-block" onclick="UEC.addToCart(${f.id})">
-              ${isBo ? `⏳ Backorder (${f.backorder_lead_time})` : '+ Add Frame to Cart'}
-            </button>
           </article>`;
       }).join('');
     }

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5.0">
+  <link rel="stylesheet" href="styles.css?v=5.1">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -129,14 +129,15 @@
 
       grid.innerHTML = list.map((p) => {
         const isBo = p.quantity <= 0;
+        const isFrame = p.category === 'optical_frames';
         const stCls = isBo ? 'backorder' : (p.quantity <= 2 ? 'low' : '');
         const stTxt = isBo ? `⏳ Backorder · ${p.backorder_lead_time}` : `In Stock: ${p.quantity}`;
         return `
-          <article class="product-card" data-specular>
+          <article class="product-card ${isFrame ? 'frame-card' : ''}" data-specular>
             <div class="prod-img-wrap">
               <img src="${p.image_url}" alt="${p.description}" loading="lazy" onerror="this.src=UEC.generateProductImageDataUri('${p.description.replace(/'/g, '')}','${p.brand.replace(/'/g, '')}','${p.category}','${p.sku}')">
               <span class="prod-badge">${p.brand}</span>
-              <span class="prod-brand-pill">S/N #${p.sn}</span>
+              <span class="prod-brand-pill">${isFrame ? p.sku : 'S/N #' + p.sn}</span>
             </div>
             <div class="prod-body">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
@@ -147,10 +148,10 @@
               <p class="prod-desc">${p.short_desc}</p>
               <div class="prod-price-row">
                 <span class="prod-price">${p.unit_price > 0 ? UEC.formatMoney(p.unit_price) : 'Quote / Call'}</span>
-                <span class="prod-unit">Backorder Est: <strong>${p.backorder_lead_time}</strong></span>
+                <span class="prod-unit">${isFrame ? `<a href="book.html?type=optical&frame=${encodeURIComponent(p.sku)}" style="color:#fde68a;font-weight:800;text-decoration:underline;">👓 Free Clinic Fitting</a>` : `Backorder Est: <strong>${p.backorder_lead_time}</strong>`}</span>
               </div>
               <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
-                <input type="number" min="1" max="500" value="1" id="qty-${p.id}" aria-label="Order quantity for ${p.description}" style="width:68px;padding:8px 8px;border-radius:10px;border:1.5px solid var(--line);font-weight:800;text-align:center;">
+                <input type="number" min="1" max="500" value="1" id="qty-${p.id}" aria-label="Order quantity for ${p.description}" style="width:68px;padding:8px 8px;border-radius:10px;border:1.5px solid var(--line);font-weight:800;text-align:center;color:#040d24;background:#fff;">
                 <button type="button" class="btn ${isBo ? 'btn-navy' : 'btn-primary'} btn-sm" style="flex:1;" onclick="UEC.addToCart(${p.id}, Number(document.getElementById('qty-${p.id}').value || 1))">
                   ${isBo ? '⏳ Order on Backorder' : '+ Add to Cart'}
                 </button>

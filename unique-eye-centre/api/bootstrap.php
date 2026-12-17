@@ -324,19 +324,38 @@ class UecDb
                     $stmtI->execute();
                 }
 
-                // Append Luxury Optical Frames Rack items (S/N 75..82)
+                // Append Luxury Optical Frames Rack items (S/N 75..82) with real studio photography
                 $nextSn = 75;
                 foreach ($seed['optical_frames'] as $fr) {
-                    [$sku, $desc, $qty, $price, $brand, $lead, $shortDesc] = $fr;
+                    $sku = $fr[0];
+                    $desc = $fr[1];
+                    $qty = $fr[2];
+                    $price = $fr[3];
+                    $brand = $fr[4];
+                    $lead = $fr[5];
+                    $shortDesc = $fr[6];
+                    $imgUrl = $fr[7] ?? ('api/product-image.php?name=' . rawurlencode($desc) . '&brand=' . rawurlencode($brand) . '&cat=optical_frames&sku=' . rawurlencode($sku));
                     $cat = 'optical_frames';
                     $lineTotal = (float)$qty * (float)$price;
-                    $imgUrl = 'api/product-image.php?name=' . rawurlencode($desc) . '&brand=' . rawurlencode($brand) . '&cat=optical_frames&sku=' . rawurlencode($sku);
                     $feat = 1;
                     $stmtI->bind_param('issiddsssssi', $nextSn, $sku, $desc, $qty, $price, $lineTotal, $cat, $brand, $imgUrl, $shortDesc, $lead, $feat);
                     $stmtI->execute();
                     $nextSn++;
                 }
                 $stmtI->close();
+            }
+        } else {
+            // Upgrade any previously seeded SVG optical frame images to real studio photography
+            $seed = require __DIR__ . '/seed_inventory.php';
+            $stmtUp = $db->prepare("UPDATE uec_inventory SET image_url = ? WHERE sku = ? AND (image_url LIKE 'api/product-image.php%' OR image_url LIKE 'media/inventory/%')");
+            if ($stmtUp) {
+                foreach ($seed['optical_frames'] as $fr) {
+                    if (!empty($fr[7])) {
+                        $stmtUp->bind_param('ss', $fr[7], $fr[0]);
+                        $stmtUp->execute();
+                    }
+                }
+                $stmtUp->close();
             }
         }
 

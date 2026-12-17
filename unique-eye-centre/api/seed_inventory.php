@@ -85,15 +85,15 @@ return [
         [73, 'ICARE TONOMETER PROBE', 5, 150000, '7–10 Days'],
         [74, 'DIAGNOSTIC SET (CHINA)', 0, 180000, '10–14 Days']
     ],
-    // Exclusive Optical Boutique Frames & Designer Glasses for Landing Page Frames Rack
+    // Exclusive Optical Boutique Frames & Designer Glasses for Landing Page Frames Rack & Free Fitting Gallery
     'optical_frames' => [
-        ['FRM-TIT-01', 'Sovereign Pure Titanium Rimless Frame + 1.67 Blue-Shield', 18, 125000, 'Unique Eye Optical', '5–7 Days', 'Featherweight Japanese beta-titanium rimless architectural frame with blue-light anti-glare prescription lenses.'],
-        ['FRM-ACE-02', 'Victoria Island Heritage Tortoise Acetate Frame', 24, 95000, 'Unique Eye Optical', '5–7 Days', 'Hand-polished Italian Mazzucchelli cellulose acetate with five-barrel spring hinges & UV400 lenses.'],
-        ['FRM-PRO-03', 'Executive Progressive Varifocal Photochromic Frame', 14, 165000, 'Unique Eye Optical', '7–10 Days', 'Seamless distance-to-reading progressive lens package in gunmetal titanium that darkens automatically outdoors.'],
-        ['FRM-AVI-04', 'Gilded Matte-Gold Clinical Aviator + Polarized UV400', 11, 110000, 'Unique Eye Optical', '5–7 Days', 'Precision brushed gold double-bridge eyewear engineered for prescription sun or clear anti-reflective wear.'],
-        ['FRM-KID-05', 'Pediatric Myopia-Control Flexible Polycarbonate Frame', 22, 68000, 'Unique Eye Kids', '5–7 Days', 'Impact-resistant ultra-bendable kids frame with soft silicone bridge for school-age vision protection.'],
-        ['FRM-MIN-06', 'Obsidian Matte Carbon Fiber Slim Rectangular Frame', 9, 138000, 'Unique Eye Optical', '7–10 Days', 'Aerospace carbon temples with matte obsidian finish — built for 12-hour digital executive comfort.'],
-        ['FRM-GLD-07', 'Rose-Gold Cat-Eye Couture Optical Frame + Anti-Glare', 15, 108000, 'Unique Eye Optical', '5–7 Days', 'Refined ultra-thin stainless rose-gold silhouette tailored for single-vision or bifocal prescription lenses.'],
-        ['FRM-SEN-08', 'Senior Low-Vision Contrast-Boost Magnifying Frame', 0, 88000, 'Unique Eye Care', '10–14 Days', 'High-contrast amber-filter comfort frame designed for post-cataract glare defense & effortless reading (Backorder Ready).']
+        ['FRM-TIT-01', 'Sovereign Pure Titanium Rimless Frame + 1.67 Blue-Shield', 18, 125000, 'Unique Eye Optical', '5–7 Days', 'Featherweight Japanese beta-titanium rimless architectural frame with blue-light anti-glare prescription lenses.', 'media/frames/frame-01-titanium-rimless.jpg'],
+        ['FRM-ACE-02', 'Victoria Island Heritage Tortoise Acetate Frame', 24, 95000, 'Unique Eye Optical', '5–7 Days', 'Hand-polished Italian Mazzucchelli cellulose acetate with five-barrel spring hinges & UV400 lenses.', 'media/frames/frame-02-tortoise-acetate.jpg'],
+        ['FRM-PRO-03', 'Executive Progressive Varifocal Photochromic Frame', 14, 165000, 'Unique Eye Optical', '7–10 Days', 'Seamless distance-to-reading progressive lens package in gunmetal titanium that darkens automatically outdoors.', 'media/frames/frame-03-progressive-gunmetal.jpg'],
+        ['FRM-AVI-04', 'Gilded Matte-Gold Clinical Aviator + Polarized UV400', 11, 110000, 'Unique Eye Optical', '5–7 Days', 'Precision brushed gold double-bridge eyewear engineered for prescription sun or clear anti-reflective wear.', 'media/frames/frame-04-gold-aviator.jpg'],
+        ['FRM-KID-05', 'Pediatric Myopia-Control Flexible Polycarbonate Frame', 22, 68000, 'Unique Eye Kids', '5–7 Days', 'Impact-resistant ultra-bendable kids frame with soft silicone bridge for school-age vision protection.', 'media/frames/frame-05-kids-flex-blue.jpg'],
+        ['FRM-MIN-06', 'Obsidian Matte Carbon Fiber Slim Rectangular Frame', 9, 138000, 'Unique Eye Optical', '7–10 Days', 'Aerospace carbon temples with matte obsidian finish — built for 12-hour digital executive comfort.', 'media/frames/frame-06-obsidian-carbon.jpg'],
+        ['FRM-GLD-07', 'Rose-Gold Cat-Eye Couture Optical Frame + Anti-Glare', 15, 108000, 'Unique Eye Optical', '5–7 Days', 'Refined ultra-thin stainless rose-gold silhouette tailored for single-vision or bifocal prescription lenses.', 'media/frames/frame-07-rosegold-cateye.jpg'],
+        ['FRM-SEN-08', 'Senior Low-Vision Contrast-Boost Magnifying Frame', 0, 88000, 'Unique Eye Care', '10–14 Days', 'High-contrast amber-filter comfort frame designed for post-cataract glare defense & effortless reading (Backorder Ready).', 'media/frames/frame-08-senior-amber-reader.jpg']
     ]
 ];

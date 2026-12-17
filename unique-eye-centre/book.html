@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5.0">
+  <link rel="stylesheet" href="styles.css?v=5.1">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -32,6 +32,27 @@
       <div class="wrap">
         <!-- NEW APPOINTMENT WORKSPACE -->
         <div id="bookingNewWorkspace">
+          <!-- REAL CLASSIC OPTICAL FRAMES & EYEWEAR GALLERY FOR FREE CLINIC FITTING -->
+          <div id="opticalFittingShowcase" class="frames-boutique-sec" style="border-radius:28px; padding:clamp(22px,3vw,34px); margin-bottom:32px; display:none;">
+            <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:22px;">
+              <div>
+                <span class="bento-pill" style="background:rgba(253,224,71,0.16); color:#fde68a; border:1px solid rgba(253,224,71,0.34);">👓 UNIQUE EYE OPTICAL BOUTIQUE · REAL CLINIC EYEWEAR COLLECTION</span>
+                <h2 style="color:#ffffff; font-size:clamp(1.5rem,2.8vw,2.2rem); margin:10px 0 6px;">Select Classic Quality Frames to Try On at Your Fitting.</h2>
+                <p style="color:rgba(226,238,255,0.82); font-size:0.9rem; margin:0; max-width:740px;">Every frame below is genuinely stocked &amp; custom-dispensed with precision prescription lenses (1.67 Blue-Shield, Photochromic, Progressive, Polarized UV400, or Pediatric) at Victoria Island HQ, Fola Agoro, Shomolu &amp; Ajah. Select up to <strong>3 frames</strong> for our opticians to prepare ahead of your visit, or order directly.</p>
+              </div>
+              <div id="selectedTrayBadge" style="padding:10px 16px; border-radius:999px; background:rgba(16,185,129,0.18); border:1px solid rgba(52,211,153,0.42); color:#a7f3d0; font-size:0.82rem; font-weight:800; white-space:nowrap;">
+                ✓ 0 / 3 Frames Selected for Try-On
+              </div>
+            </div>
+
+            <div class="rack-shelf-grid" id="bookFramesGrid"></div>
+
+            <div id="selectedFramesSummaryBar" style="display:none; margin-top:18px; padding:14px 18px; border-radius:16px; background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.38); color:#ecfdf5; display:none; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+              <div id="selectedFramesText" style="font-size:0.86rem; font-weight:700;"></div>
+              <a href="#bookingForm" class="btn btn-white-glow btn-sm">Confirm Fitting Slot Below ↓</a>
+            </div>
+          </div>
+
           <div class="apt-layout">
             <div class="apt-panel" data-reveal="left">
               <div style="margin-bottom:14px;">
@@ -242,8 +263,114 @@
       viewMonth: defaultDateObj.getMonth(),
       selectedDate: toIsoDate(defaultDateObj),
       selectedSlot: '10:30 AM',
+      selectedFrames: [],
       lastBooked: null
     };
+
+    const CLINIC_CLASSIC_FRAMES = [
+      { id: 75, sku: 'FRM-TIT-01', description: 'Sovereign Pure Titanium Rimless Frame + 1.67 Blue-Shield', brand: 'Unique Eye Optical', unit_price: 125000, quantity: 18, backorder_lead_time: '5–7 Days', image_url: 'media/frames/frame-01-titanium-rimless.jpg', short_desc: 'Featherweight Japanese beta-titanium rimless architectural frame with blue-light anti-glare prescription lenses.' },
+      { id: 76, sku: 'FRM-ACE-02', description: 'Victoria Island Heritage Tortoise Acetate Frame', brand: 'Unique Eye Optical', unit_price: 95000, quantity: 24, backorder_lead_time: '5–7 Days', image_url: 'media/frames/frame-02-tortoise-acetate.jpg', short_desc: 'Hand-polished Italian Mazzucchelli cellulose acetate with five-barrel spring hinges & UV400 lenses.' },
+      { id: 77, sku: 'FRM-PRO-03', description: 'Executive Progressive Varifocal Photochromic Frame', brand: 'Unique Eye Optical', unit_price: 165000, quantity: 14, backorder_lead_time: '7–10 Days', image_url: 'media/frames/frame-03-progressive-gunmetal.jpg', short_desc: 'Seamless distance-to-reading progressive lens package in gunmetal titanium that darkens automatically outdoors.' },
+      { id: 78, sku: 'FRM-AVI-04', description: 'Gilded Matte-Gold Clinical Aviator + Polarized UV400', brand: 'Unique Eye Optical', unit_price: 110000, quantity: 11, backorder_lead_time: '5–7 Days', image_url: 'media/frames/frame-04-gold-aviator.jpg', short_desc: 'Precision brushed gold double-bridge eyewear engineered for prescription sun or clear anti-reflective wear.' },
+      { id: 79, sku: 'FRM-KID-05', description: 'Pediatric Myopia-Control Flexible Polycarbonate Frame', brand: 'Unique Eye Kids', unit_price: 68000, quantity: 22, backorder_lead_time: '5–7 Days', image_url: 'media/frames/frame-05-kids-flex-blue.jpg', short_desc: 'Impact-resistant ultra-bendable kids frame with soft silicone bridge for school-age vision protection.' },
+      { id: 80, sku: 'FRM-MIN-06', description: 'Obsidian Matte Carbon Fiber Slim Rectangular Frame', brand: 'Unique Eye Optical', unit_price: 138000, quantity: 9, backorder_lead_time: '7–10 Days', image_url: 'media/frames/frame-06-obsidian-carbon.jpg', short_desc: 'Aerospace carbon temples with matte obsidian finish — built for 12-hour digital executive comfort.' },
+      { id: 81, sku: 'FRM-GLD-07', description: 'Rose-Gold Cat-Eye Couture Optical Frame + Anti-Glare', brand: 'Unique Eye Optical', unit_price: 108000, quantity: 15, backorder_lead_time: '5–7 Days', image_url: 'media/frames/frame-07-rosegold-cateye.jpg', short_desc: 'Refined ultra-thin stainless rose-gold silhouette tailored for single-vision or bifocal prescription lenses.' },
+      { id: 82, sku: 'FRM-SEN-08', description: 'Senior Low-Vision Contrast-Boost Magnifying Frame', brand: 'Unique Eye Care', unit_price: 88000, quantity: 0, backorder_lead_time: '10–14 Days', image_url: 'media/frames/frame-08-senior-amber-reader.jpg', short_desc: 'High-contrast amber-filter comfort frame designed for post-cataract glare defense & effortless reading.' }
+    ];
+
+    function getClinicFrames() {
+      const live = (UEC.loadData().inventory || []).filter((p) => p.category === 'optical_frames');
+      return live.length >= 4 ? live.slice(0, 8) : CLINIC_CLASSIC_FRAMES;
+    }
+
+    function syncSelectedFramesToNotes() {
+      const badge = document.getElementById('selectedTrayBadge');
+      const bar = document.getElementById('selectedFramesSummaryBar');
+      const txt = document.getElementById('selectedFramesText');
+      if (badge) badge.textContent = `✓ ${state.selectedFrames.length} / 3 Frames Selected for Try-On`;
+      const frames = getClinicFrames();
+      const chosen = state.selectedFrames.map((sku) => frames.find((f) => f.sku === sku)).filter(Boolean);
+      if (bar && txt) {
+        if (chosen.length) {
+          bar.style.display = 'flex';
+          txt.innerHTML = `👓 <strong>Prepared for your clinic fitting:</strong> ${chosen.map((f) => `${f.description} (<code>${f.sku}</code>)`).join(' · ')}`;
+        } else {
+          bar.style.display = 'none';
+        }
+      }
+      const notesEl = document.getElementById('bNotes');
+      if (notesEl) {
+        const cleanPrev = notesEl.value.replace(/\[Selected Frames for Fitting:[^\]]*\]\s*/g, '').trim();
+        if (chosen.length) {
+          const prefix = `[Selected Frames for Fitting: ${chosen.map((f) => `${f.description} (${f.sku})`).join(', ')}]`;
+          notesEl.value = cleanPrev ? `${prefix} ${cleanPrev}` : prefix;
+        } else {
+          notesEl.value = cleanPrev;
+        }
+      }
+    }
+
+    window.toggleFitFrame = function (sku) {
+      const idx = state.selectedFrames.indexOf(sku);
+      if (idx >= 0) {
+        state.selectedFrames.splice(idx, 1);
+      } else {
+        if (state.selectedFrames.length >= 3) {
+          UEC.showToast('You can reserve up to 3 frames for a single clinic try-on session.');
+          return;
+        }
+        state.selectedFrames.push(sku);
+        UEC.showToast('✓ Frame added to your clinic fitting tray!');
+      }
+      renderOpticalFittingShowcase();
+      syncSelectedFramesToNotes();
+    };
+
+    function renderOpticalFittingShowcase() {
+      const wrap = document.getElementById('opticalFittingShowcase');
+      const grid = document.getElementById('bookFramesGrid');
+      if (!wrap || !grid) return;
+      const shouldShow = state.typeId === 'optical' || state.typeId === 'eye-exam' || state.selectedFrames.length > 0;
+      wrap.style.display = shouldShow ? 'block' : 'none';
+      if (!shouldShow) return;
+
+      const frames = getClinicFrames();
+      grid.innerHTML = frames.map((f) => {
+        const isSel = state.selectedFrames.includes(f.sku);
+        const isBo = f.quantity <= 0;
+        const badge = isBo
+          ? `<span class="stock-pill backorder" style="font-size:0.68rem;">⏳ Backorder · ${f.backorder_lead_time}</span>`
+          : `<span class="stock-pill" style="font-size:0.68rem;background:rgba(16,185,129,0.2);color:#a7f3d0;">✓ ${f.quantity} in Clinic</span>`;
+        return `
+          <article class="rack-slot ${isSel ? 'selected-fit' : ''}">
+            <div class="rack-frame-stage">
+              <img src="${f.image_url}" alt="${f.description}" loading="lazy">
+              <span class="rack-stage-tag">${f.sku}</span>
+            </div>
+            <div class="rack-slot-details">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+                <span style="font-size:0.68rem;font-weight:800;color:#7dd3fc;text-transform:uppercase;letter-spacing:0.06em;">${f.brand}</span>
+                ${badge}
+              </div>
+              <h3>${f.description}</h3>
+              <p>${f.short_desc}</p>
+              <div class="rack-price-row">
+                <span class="rack-price">${UEC.formatMoney(f.unit_price)}</span>
+                <span style="font-size:0.7rem;color:rgba(226,238,255,0.68);">Rx Fitting Free</span>
+              </div>
+              <div style="display:grid;gap:7px;">
+                <button type="button" class="btn ${isSel ? 'btn-whatsapp' : 'btn-white-glow'} btn-sm btn-block" onclick="toggleFitFrame('${f.sku}')">
+                  ${isSel ? '✓ Selected for Clinic Try-On' : '👓 Select for Free Fitting'}
+                </button>
+                <button type="button" class="btn ${isBo ? 'btn-glass-light' : 'btn-primary'} btn-sm btn-block" onclick="UEC.addToCart(${f.id})">
+                  ${isBo ? `⏳ Backorder (${f.backorder_lead_time})` : '+ Order / Reserve Frame'}
+                </button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+      syncSelectedFramesToNotes();
+    }
 
     function renderTypes() {
       document.getElementById('aptTypeGrid').innerHTML = APT_TYPES.map((t) => `
@@ -258,6 +385,7 @@
           const obj = APT_TYPES.find((x) => x.id === state.typeId);
           if (obj) document.getElementById('aptMode').value = obj.defaultMode;
           renderTypes();
+          renderOpticalFittingShowcase();
           updateLiveSummary();
         });
       });
@@ -401,6 +529,10 @@
 
       const params = new URLSearchParams(window.location.search);
       if (params.get('type') && APT_TYPES.some((t) => t.id === params.get('type'))) state.typeId = params.get('type');
+      if (params.get('frame')) {
+        state.typeId = 'optical';
+        state.selectedFrames = [params.get('frame')];
+      }
       if (params.get('branch')) {
         const bObj = UEC.OFFICIAL_4_BRANCHES.find((b) => b.id === params.get('branch'));
         if (bObj) document.getElementById('aptBranch').value = bObj.name;
@@ -410,12 +542,14 @@
       if (initObj) document.getElementById('aptMode').value = initObj.defaultMode;
 
       renderTypes();
+      renderOpticalFittingShowcase();
       renderCalendar();
       renderSlots();
       updateLiveSummary();
 
-      UEC.ready.then(() => { renderBranchesSelect(); prefillUser(); updateLiveSummary(); });
-      UEC.onChange(prefillUser);
+      UEC.ready.then(() => { renderBranchesSelect(); renderOpticalFittingShowcase(); prefillUser(); updateLiveSummary(); });
+      UEC.onChange(() => { renderOpticalFittingShowcase(); prefillUser(); });
+      window.addEventListener('uec:currency-change', renderOpticalFittingShowcase);
 
       document.getElementById('calPrevBtn').addEventListener('click', () => {
         state.viewMonth -= 1;
