@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6.1">
+  <link rel="stylesheet" href="styles.css?v=6.2">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -74,7 +74,7 @@
           </div>
 
           <div class="apt-layout" id="appointmentFormSection" style="order:1; scroll-margin-top:92px;">
-            <div class="apt-panel" data-reveal="left">
+            <div class="apt-panel">
               <div style="margin-bottom:14px;">
                 <span class="bento-pill">STEP 1 · CHOOSE APPOINTMENT TYPE</span>
                 <h2 style="font-size:1.45rem; margin:8px 0 0;">What Would You Like to Schedule?</h2>
@@ -127,7 +127,7 @@
               <div class="slot-grid" id="timeSlotsGrid"></div>
             </div>
 
-            <div class="apt-panel" data-reveal="right">
+            <div class="apt-panel" id="aptFormPanel">
               <div id="aptFormView">
                 <span class="bento-pill">STEP 3 · PATIENT OR INSTITUTION DETAILS</span>
                 <h2 style="font-size:1.45rem; margin:8px 0 6px;">Confirm Your Reservation</h2>
@@ -418,7 +418,14 @@
       const branches = UEC.loadData().branches || UEC.OFFICIAL_4_BRANCHES;
       const sel = document.getElementById('aptBranch');
       const prev = sel.value;
-      sel.innerHTML = branches.map((b) => `<option value="${b.name}">${b.name} — ${b.address}</option>`).join('') +
+      const shortAddr = (b) => {
+        if (b.id === 'vi-hq') return 'Edo House, Victoria Island';
+        if (b.id === 'fola-agoro') return '1 Fola Agoro St, Shomolu';
+        if (b.id === 'shomolu') return '33 Shipeolu St, Palm Grove';
+        if (b.id === 'ajah-lagos') return 'Addo Rd, Eti-Osa, Lekki';
+        return b.state || 'Lagos';
+      };
+      sel.innerHTML = branches.map((b) => `<option value="${b.name}">${b.name} (${shortAddr(b)})</option>`).join('') +
         `<option value="Virtual Video Consultation (Nationwide)">Virtual Video Consultation (Nationwide)</option>` +
         `<option value="On-Site Hospital / Clinic Visit (36 States)">On-Site Hospital / Clinic Visit (36 States)</option>`;
       if (prev && [...sel.options].some((o) => o.value === prev)) sel.value = prev;
@@ -507,7 +514,11 @@
       const prettyDate = dt.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       document.getElementById('sumService').textContent = `${obj.title} (${obj.meta})`;
       document.getElementById('sumWhen').textContent = `📅 ${prettyDate} · 🕒 ${state.selectedSlot} WAT`;
-      document.getElementById('sumBranch').textContent = `📍 ${document.getElementById('aptBranch').value} · ${document.getElementById('aptMode').value}`;
+      const brName = document.getElementById('aptBranch').value;
+      const brObj = (UEC.loadData().branches || UEC.OFFICIAL_4_BRANCHES).find((b) => b.name === brName);
+      document.getElementById('sumBranch').textContent = brObj
+        ? `📍 ${brObj.name} · ${brObj.address} (${document.getElementById('aptMode').value})`
+        : `📍 ${brName} · ${document.getElementById('aptMode').value}`;
     }
 
     function showSuccess(apt) {

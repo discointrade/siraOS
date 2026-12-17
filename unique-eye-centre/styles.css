@@ -2328,3 +2328,28 @@ input[type="checkbox"]:not(.scm-switch input) {
     padding: 7px 10px 7px 7px;
   }
 }
+
+
+/* v6.1.2 — Zero Horizontal Overflow on Mobile Booking / Checkout Selects & Grid Panels */
+.apt-layout,
+.apt-layout > *,
+.apt-panel,
+.form-grid,
+.form-grid > *,
+.field,
+.co-section-card {
+  min-width: 0;
+  max-width: 100%;
+}
+.field select,
+.field input,
+.field textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.field select {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
