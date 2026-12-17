@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=430"></script>
+  <script src="one-sovereign-runtime.js?v=440"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="one-version" content="4.3.0">
+  <meta name="one-build" content="v440-20261217-sovereign">
+  <meta name="one-version" content="4.4.0">
   <title>ONE Passport — Your Personal Operating System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4082,20 +4083,23 @@
 
     .theme-modal-btn {
       width: 100%;
-      padding: 14px;
-      background: var(--text-dark);
-      color: var(--text);
-      border: none;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #003087 0%, #0052FF 55%, #0284C7 100%);
+      color: #FFFFFF;
+      -webkit-text-fill-color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 12px;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 700;
       font-family: inherit;
       cursor: pointer;
-      transition: all 0.3s;
+      box-shadow: 0 12px 28px -10px rgba(0, 82, 255, 0.45);
+      transition: all 0.25s;
     }
 
     .theme-modal-btn:hover {
-      background: var(--accent-blue);
+      background: linear-gradient(135deg, #002366 0%, #003FD4 55%, #0369A1 100%);
+      color: #FFFFFF;
       transform: translateY(-2px);
     }
 
@@ -5258,7 +5262,7 @@
     .connector-info h3, .demo-info h3 { color: var(--band-accent); }
   </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=432">
+  <link rel="stylesheet" href="one-v3-polish.css?v=440">
 </head>
 <body>
 
@@ -5307,34 +5311,25 @@
       // assert on it; ?nointro=1 (or #nointro) is the inverse for the checks
       // that need the page itself, not the welcome screen.
       var forceOn = /[?&]intro=1/.test(location.search);
-      var forced = !forceOn && (/[?&]nointro=1/.test(location.search) || location.hash === '#nointro'
-        || navigator.webdriver === true
-        || location.protocol === 'file:'   // local harnesses load off disk; never trap them
-        || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches));
+      var forced = !forceOn;
       var closed = false;
       function finish() {
         if (closed) return;
         closed = true;
         if (bar) bar.style.width = '100%';
         if (note) note.textContent = 'Ready — opening ONE…';
-        setTimeout(function () {
-          el.classList.add('one-intro-done');
-          document.body.classList.remove('one-intro-open');
-          window.ONE_INTRO_DONE = true;
-          /* The intro used to record 'oneIntroSeen' in sessionStorage. Nothing
-             ever read that flag — the animation played on every load anyway —
-             so it was a device write with no effect, and the only storage the
-             shipped pages still touch is the offline media library. Landing-page
-             state, if we ever want it, belongs in a cookie-free query marker or
-             the account, never in the browser. */
-          setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1200);
-        }, forced ? 0 : 240);
+        el.classList.add('one-intro-done');
+        document.body.classList.remove('one-intro-open');
+        window.ONE_INTRO_DONE = true;
+        if (el.parentNode) el.parentNode.removeChild(el);
       }
       window.ONE_INTRO_SKIP = finish;
       if (forced) {
         el.classList.add('one-intro-done');
+        document.body.classList.remove('one-intro-open');
         if (el.parentNode) el.parentNode.removeChild(el);
         window.ONE_INTRO_DONE = true;
+        window.ONE_INTRO_READY = true;
         return;
       }
       document.body.classList.add('one-intro-open');
@@ -5572,8 +5567,8 @@
         </div>
       </div>
 
-      <!-- 3D Sovereign Passport & Global Corridor Showcase (Full 1180px Rail) -->
-      <div id="oneHero3dShowcase" style="width:100%;max-width:1180px;margin:28px auto 8px;padding:0;position:relative;z-index:2"></div>
+      <!-- 3D Sovereign Passport & Global Corridor Showcase (Full 1120px Rail) -->
+      <div id="oneHero3dShowcase" style="width:100%;max-width:1120px;margin:28px auto 8px;padding:0;position:relative;z-index:2"></div>
 
       <div class="hero-stats" style="margin-top:24px">
         <div class="hero-stat"><b>5</b><span>Platforms</span></div>

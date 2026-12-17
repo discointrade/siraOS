@@ -1,78 +1,189 @@
 /* ============================================================================
- * ONE Passport v4.1.0 ("Sovereign Flagship") — Unified Rail, Crystal-Clear
- * Top Capsules (0 Blur), WhatsApp-Exact Flush Bottom Dock on ALL Pages,
- * & Polished Masterclass Landing Page
+ * ONE Passport v4.4.0 ("Sovereign Flagship") — Exact PayPal & siraOS 1120px
+ * Margins (32px desktop / 20px mobile), Razor-Sharp iPhone Top Capsules (0 Top
+ * Blur), Instant Zero-Click Scroll & Response, Distinct High-Contrast Hero
+ * Banners on Every Page, & Premium Standardized Elevated Panels
  * ============================================================================ */
 
 :root {
-  --one-rail: 1180px;
+  --one-rail: 1120px;
   --one-app-rail: 1120px;
-  --one-edge: 14px;
-  --one-gutter: max(20px, calc((100% - 1180px) / 2));
+  --one-edge: 16px;
+  --one-gutter: max(32px, calc((100% - 1120px) / 2));
+}
+
+@media (max-width: 640px) {
+  :root {
+    --one-gutter: 20px;
+  }
 }
 
 @media (min-width: 821px) {
   :root {
-    --one-edge: clamp(20px, 3vw, 40px);
+    --one-edge: clamp(24px, 3vw, 40px);
   }
 }
 
-/* ── 1. Eliminate blocking intro splash on landing load ── */
+/* ── 1. Eliminate blocking intro splash & scroll lock on landing load ── */
 #oneIntro:not(.force-show) {
   display: none !important;
+  visibility: hidden !important;
   pointer-events: none !important;
+}
+body.one-intro-open {
+  overflow-y: auto !important;
+  overflow-x: clip !important;
+}
+
+/* ── 1b. Theme Picker Modal — Always-Visible Crisp "Continue with Selected Theme" CTA ── */
+.theme-modal {
+  background: #FFFFFF !important;
+  color: #0B152B !important;
+  border: 1px solid rgba(0, 20, 53, 0.12) !important;
+  box-shadow: 0 32px 84px -22px rgba(0, 20, 53, 0.38) !important;
+}
+body.dark .theme-modal {
+  background: #0F172A !important;
+  color: #F8FAFC !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+}
+.theme-modal h2 {
+  color: #001435 !important;
+}
+body.dark .theme-modal h2 {
+  color: #FFFFFF !important;
+}
+.theme-modal p {
+  color: #475569 !important;
+}
+body.dark .theme-modal p {
+  color: #CBD5E1 !important;
+}
+.theme-modal-btn,
+button.theme-modal-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 50px !important;
+  padding: 14px 24px !important;
+  background: linear-gradient(135deg, #003087 0%, #0052FF 55%, #0284C7 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 14px !important;
+  font-size: 15.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  box-shadow: 0 14px 30px -10px rgba(0, 82, 255, 0.48) !important;
+  cursor: pointer !important;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+.theme-modal-btn:hover,
+button.theme-modal-btn:hover,
+.theme-modal-btn:focus-visible {
+  background: linear-gradient(135deg, #002366 0%, #003FD4 55%, #0369A1 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 18px 36px -10px rgba(0, 82, 255, 0.58) !important;
+}
+.theme-modal-skip {
+  color: #475569 !important;
+  font-weight: 600 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+body.dark .theme-modal-skip {
+  color: #CBD5E1 !important;
+}
+.theme-modal-skip:hover {
+  color: #0052FF !important;
 }
 
 /* ============================================================================
- * PART A: MAIN LANDING PAGE (index.html) — UNIFIED 1180px RAIL & ZERO BLUR NAV
+ * PART A: MAIN LANDING PAGE & ALL SUB-PAGES — EXACT PAYPAL / siraOS 1120px RAIL
+ * (max-width: 1120px, 32px desktop side gutters, 20px mobile side gutters)
  * ============================================================================ */
 
-/* Solid, crystal-clear top navigation bar — ZERO muddy translucent smear over dark cards,
-   aligned edge-for-edge with every 1180px section below! */
+/* Solid, crystal-clear top navigation bar — aligned edge-for-edge with 1120px rail */
 body:not(.one-dash-body) .nav,
 body:not(.one-dash-body) nav.nav,
 body:not(.one-dash-body) header.navbar {
-  background: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.96) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
-  box-shadow: 0 2px 14px -8px rgba(15, 23, 42, 0.14) !important;
-  padding-left: max(20px, calc((100% - 1180px) / 2)) !important;
-  padding-right: max(20px, calc((100% - 1180px) / 2)) !important;
-  height: 66px !important;
+  border-bottom: 1px solid rgba(0, 20, 53, 0.08) !important;
+  box-shadow: 0 4px 18px -12px rgba(0, 20, 53, 0.16) !important;
+  padding-left: var(--one-gutter) !important;
+  padding-right: var(--one-gutter) !important;
+  height: 68px !important;
 }
 
 body.dark:not(.one-dash-body) .nav,
 body.dark:not(.one-dash-body) nav.nav {
-  background: #090F1E !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+  background: rgba(7, 13, 28, 0.96) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
   box-shadow: 0 4px 20px -10px rgba(0, 0, 0, 0.65) !important;
 }
 
-/* Lock EVERY landing page section & footer strictly onto the identical 1180px rail */
+/* Lock EVERY landing page section, social proof strip & footer onto exact 1120px PayPal/siraOS rail */
 body:not(.one-dash-body) section,
+body:not(.one-dash-body) .social-proof,
 body:not(.one-dash-body) footer.footer {
-  padding-left: max(20px, calc((100% - 1180px) / 2)) !important;
-  padding-right: max(20px, calc((100% - 1180px) / 2)) !important;
+  padding-left: var(--one-gutter) !important;
+  padding-right: var(--one-gutter) !important;
   box-sizing: border-box !important;
 }
 
 body:not(.one-dash-body) section {
-  padding-top: clamp(48px, 5vw, 76px) !important;
-  padding-bottom: clamp(48px, 5vw, 76px) !important;
+  padding-top: clamp(56px, 5.5vw, 84px) !important;
+  padding-bottom: clamp(56px, 5.5vw, 84px) !important;
 }
 
-/* Rich, unmistakably darker Sovereign Deep Navy / Royal Indigo Hero Panel */
-body:not(.one-dash-body) section.hero {
-  padding-top: 100px !important;
-  padding-bottom: 60px !important;
+/* Rich, unmistakably Sovereign Deep Navy Hero Panel (PayPal / siraOS Flagship Contrast) */
+body:not(.one-dash-body) section.hero,
+body:not(.one-dash-body) div.hero {
+  padding-top: 108px !important;
+  padding-bottom: 68px !important;
+  padding-left: var(--one-gutter) !important;
+  padding-right: var(--one-gutter) !important;
   min-height: auto !important;
-  background: radial-gradient(1100px 580px at 14% -8%, rgba(56, 189, 248, 0.26), transparent 60%),
-              radial-gradient(960px 540px at 88% 8%, rgba(124, 58, 237, 0.28), transparent 62%),
-              linear-gradient(155deg, #071029 0%, #0E2255 48%, #0B2D58 100%) !important;
+  background: radial-gradient(1100px 580px at 14% -8%, rgba(0, 112, 224, 0.34), transparent 60%),
+              radial-gradient(960px 540px at 88% 8%, rgba(79, 70, 229, 0.32), transparent 62%),
+              linear-gradient(155deg, #030C22 0%, #071E4D 48%, #0A2E66 100%) !important;
   color: #F8FAFC !important;
-  border-bottom: 1px solid rgba(125, 211, 252, 0.20) !important;
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.24) !important;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.10), 0 24px 56px -28px rgba(0, 20, 53, 0.45) !important;
+}
+body:not(.one-dash-body) div.hero h1,
+body:not(.one-dash-body) div.hero p {
+  color: #F8FAFC !important;
+}
+body:not(.one-dash-body) div.hero p {
+  color: #DCE8FF !important;
+}
+body:not(.one-dash-body) div.hero h1 span {
+  background: linear-gradient(125deg, #93C5FD 0%, #38BDF8 50%, #34D399 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+body:not(.one-dash-body) div.hero .hero-badge {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(148, 194, 255, 0.34) !important;
+  color: #F8FAFC !important;
+}
+body:not(.one-dash-body) div.hero .search-input {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #0B152B !important;
+  border: 2px solid rgba(147, 197, 253, 0.45) !important;
+  box-shadow: 0 16px 38px -16px rgba(0, 0, 0, 0.45) !important;
+}
+body:not(.one-dash-body) div.hero .search-count {
+  color: #CBD5E1 !important;
 }
 body:not(.one-dash-body) section.hero .one-hero-rail {
   position: relative !important;
@@ -158,21 +269,163 @@ body:not(.one-dash-body) .nav-inner,
 body:not(.one-dash-body) .section-inner,
 body:not(.one-dash-body) .section-container,
 body:not(.one-dash-body) .pin-content,
+body:not(.one-dash-body) .ai-content,
 body:not(.one-dash-body) .showcase-inner,
 body:not(.one-dash-body) .features-grid,
 body:not(.one-dash-body) .platforms-grid,
+body:not(.one-dash-body) .versions-grid,
+body:not(.one-dash-body) .use-cases-grid,
+body:not(.one-dash-body) .desktop-content,
+body:not(.one-dash-body) .one-band-in,
 body:not(.one-dash-body) .footer-grid,
 body:not(.one-dash-body) .footer-bottom,
 body:not(.one-dash-body) .footer-inner,
 body:not(.one-dash-body) #oneHero3dShowcase,
 body:not(.one-dash-body) .one3d-wrap:not(.one3d-dash) {
-  max-width: 1180px !important;
+  max-width: 1120px !important;
   width: 100% !important;
   margin-left: auto !important;
   margin-right: auto !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
   box-sizing: border-box !important;
+}
+
+/* ── PayPal / siraOS Alternating Surface Rhythm & Standardized Elevated Body Panels ── */
+body:not(.one-dash-body) .social-proof {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid rgba(0, 20, 53, 0.08) !important;
+  padding-top: 38px !important;
+  padding-bottom: 38px !important;
+}
+body.dark:not(.one-dash-body) .social-proof {
+  background: #0A1122 !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
+}
+body:not(.one-dash-body) .pin-section,
+body:not(.one-dash-body) .features-section,
+body:not(.one-dash-body) .platforms-section,
+body:not(.one-dash-body) .one-band-alt {
+  background: #F4F7FC !important;
+  border-top: 1px solid rgba(0, 20, 53, 0.06) !important;
+  border-bottom: 1px solid rgba(0, 20, 53, 0.06) !important;
+}
+body:not(.one-dash-body) .ai-section,
+body:not(.one-dash-body) .showcase-section,
+body:not(.one-dash-body) .use-cases,
+body:not(.one-dash-body) .versions-section,
+body:not(.one-dash-body) .desktop-section,
+body:not(.one-dash-body) .one-band:not(.one-band-alt) {
+  background: #FFFFFF !important;
+}
+body.dark:not(.one-dash-body) .pin-section,
+body.dark:not(.one-dash-body) .features-section,
+body.dark:not(.one-dash-body) .platforms-section,
+body.dark:not(.one-dash-body) .one-band-alt {
+  background: #0D1629 !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.10) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.10) !important;
+}
+body.dark:not(.one-dash-body) .ai-section,
+body.dark:not(.one-dash-body) .showcase-section,
+body.dark:not(.one-dash-body) .use-cases,
+body.dark:not(.one-dash-body) .versions-section,
+body.dark:not(.one-dash-body) .desktop-section,
+body.dark:not(.one-dash-body) .one-band:not(.one-band-alt) {
+  background: #070D1B !important;
+}
+
+/* Standardized Premium Elevated Cards & Panels across Landing & Blog */
+body:not(.one-dash-body) .feature-card,
+body:not(.one-dash-body) .platform-card,
+body:not(.one-dash-body) .use-case-card,
+body:not(.one-dash-body) .version-card,
+body:not(.one-dash-body) .pin-card,
+body:not(.one-dash-body) .ai-card,
+body:not(.one-dash-body) .featured-card,
+body:not(.one-dash-body) .article-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(0, 20, 53, 0.09) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 12px 32px -18px rgba(0, 20, 53, 0.14), 0 1px 3px rgba(0, 20, 53, 0.04) !important;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease !important;
+}
+body:not(.one-dash-body) .feature-card:hover,
+body:not(.one-dash-body) .platform-card:hover,
+body:not(.one-dash-body) .use-case-card:hover,
+body:not(.one-dash-body) .version-card:hover,
+body:not(.one-dash-body) .featured-card:hover,
+body:not(.one-dash-body) .article-card:hover {
+  transform: translateY(-4px) !important;
+  border-color: rgba(0, 82, 255, 0.28) !important;
+  box-shadow: 0 24px 50px -22px rgba(0, 20, 53, 0.22), 0 2px 8px rgba(0, 82, 255, 0.08) !important;
+}
+body.dark:not(.one-dash-body) .feature-card,
+body.dark:not(.one-dash-body) .platform-card,
+body.dark:not(.one-dash-body) .use-case-card,
+body.dark:not(.one-dash-body) .version-card,
+body.dark:not(.one-dash-body) .pin-card,
+body.dark:not(.one-dash-body) .ai-card {
+  background: #111C33 !important;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  box-shadow: 0 16px 38px -20px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Blog & Legal Sub-Page Exact 1120px / 32px Rail Alignment + Distinct Hero Headers */
+body:not(.one-dash-body) .main#blogContent,
+body:not(.one-dash-body) .wrap,
+body:not(.one-dash-body) .nav-in,
+body:not(.one-dash-body) .rail {
+  max-width: 1120px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 32px !important;
+  padding-right: 32px !important;
+}
+@media (max-width: 640px) {
+  body:not(.one-dash-body) .main#blogContent,
+  body:not(.one-dash-body) .wrap,
+  body:not(.one-dash-body) .nav-in,
+  body:not(.one-dash-body) .rail {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+body:not(.one-dash-body) .categories {
+  padding-left: var(--one-gutter) !important;
+  padding-right: var(--one-gutter) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 1px solid rgba(0, 20, 53, 0.08) !important;
+}
+body.one-legal-page header.wrap {
+  max-width: none !important;
+  width: 100% !important;
+  padding: calc(74px + env(safe-area-inset-top, 0px)) var(--one-gutter) 52px !important;
+  background: radial-gradient(960px 440px at 18% -10%, rgba(0, 112, 224, 0.34), transparent 62%),
+              radial-gradient(820px 420px at 86% 12%, rgba(99, 102, 241, 0.30), transparent 64%),
+              linear-gradient(155deg, #040D24 0%, #092154 55%, #0A3066 100%) !important;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.24) !important;
+  box-shadow: 0 22px 54px -26px rgba(0, 0, 0, 0.72) !important;
+  margin-bottom: 34px !important;
+}
+body.one-legal-page section.doc {
+  background: #101A31 !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  box-shadow: 0 18px 44px -24px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+body.one-downloads-page {
+  background: #060B16 !important;
+}
+body.one-downloads-page .hero-card {
+  background: radial-gradient(920px 420px at 88% -12%, rgba(37, 211, 102, 0.22), transparent 58%),
+              linear-gradient(138deg, #04122B 0%, #0A2B66 55%, #0A4168 100%) !important;
+  border: 1px solid rgba(125, 211, 252, 0.34) !important;
+  box-shadow: 0 28px 66px -26px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+body.one-downloads-page .card {
+  background: #0F192E !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  box-shadow: 0 18px 42px -24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
 }
 
 /* Crisp Hero Typography */
@@ -205,14 +458,14 @@ body:not(.one-dash-body) .one3d-wrap:not(.one3d-dash) {
 }
 .hero-slide-word.is-swapping { opacity: 0 !important; transform: translateY(8px) !important; }
 
-/* Balanced Command Bar — spans full 1180px rail cleanly */
+/* Balanced Command Bar — spans full 1120px rail cleanly */
 html body #heroApkBar,
 html body .one-v3-command-card {
   position: relative !important;
   z-index: 4 !important;
   isolation: isolate !important;
   width: 100% !important;
-  max-width: 1180px !important;
+  max-width: 1120px !important;
   margin: 18px auto 18px !important;
   padding: 20px 24px !important;
   border-radius: 22px !important;
@@ -244,7 +497,7 @@ html body .one-v3-command-card {
   justify-content: center !important;
   align-items: center !important;
   gap: 8px !important;
-  max-width: 1180px !important;
+  max-width: 1120px !important;
   width: 100% !important;
   margin: 0 auto 28px !important;
   padding: 0 !important;
@@ -259,7 +512,7 @@ html body .one-v3-command-card {
   gap: 28px !important;
   align-items: center !important;
   width: 100% !important;
-  max-width: 1180px !important;
+  max-width: 1120px !important;
   margin: 10px auto 24px !important;
   text-align: left !important;
 }
@@ -330,24 +583,25 @@ body.one-dash-body #typingIndicator.is-active { display: flex !important; }
   pointer-events: none !important;
 }
 
-/* 1. TRUE EDGE-TO-EDGE FULL-VIEWPORT SHELL (iPhone 12 Pro Safari + PWA + WhatsApp exact —
-      NO position:fixed on html/body (prevents iOS Safari short-viewport lock!),
-      .app fixed inset:0 extends 100% from top:0 to bottom:0 physical glass edge!) */
+/* 1. TRUE EDGE-TO-EDGE FULL-VIEWPORT SHELL — INSTANT ZERO-CLICK SCROLL ON ALL DEVICES
+      Eliminates min-height: 100lvh iOS first-swipe trap + enables instant touch/wheel/key scroll! */
 html {
   width: 100% !important;
   height: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
   background: var(--bg) !important;
+  overscroll-behavior: none !important;
 }
 html body.one-dash-body {
   width: 100% !important;
   height: 100% !important;
-  min-height: 100% !important;
-  min-height: 100lvh !important;
+  max-height: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
   overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: pan-y !important;
   position: relative !important;
   background: var(--bg) !important;
 }
@@ -369,6 +623,7 @@ html body.one-dash-body .app {
   padding: 0 !important;
   display: flex !important;
   overflow: hidden !important;
+  touch-action: pan-y !important;
   background: var(--bg) !important;
 }
 html body.one-dash-body .main {
@@ -380,23 +635,24 @@ html body.one-dash-body .main {
   margin: 0 !important;
   padding: 0 !important;
   overflow: hidden !important;
+  touch-action: pan-y !important;
   position: relative !important;
   background: var(--bg) !important;
 }
 
-/* Floating Transparent Top Panel — Capsules sit 100% crisp & fully visible ABOVE the subtle scroll fade */
+/* Floating Transparent Top Panel — ZERO overlapping top veil so iPhone capsules NEVER blur at the top! */
 html body.one-dash-body:not(.chat-open):not(.chatlist-open) header.top {
   position: absolute !important;
   top: 0 !important;
   left: 0 !important;
   right: 0 !important;
   z-index: 950 !important;
-  isolation: isolate !important;
+  isolation: auto !important;
   overflow: visible !important;
   width: 100% !important;
   height: auto !important;
-  min-height: calc(64px + env(safe-area-inset-top, 0px)) !important;
-  padding-top: calc(12px + env(safe-area-inset-top, 0px)) !important;
+  min-height: calc(68px + env(safe-area-inset-top, 0px)) !important;
+  padding-top: calc(14px + env(safe-area-inset-top, 0px)) !important;
   padding-bottom: 10px !important;
   padding-left: var(--one-edge) !important;
   padding-right: var(--one-edge) !important;
@@ -413,40 +669,30 @@ html body.one-dash-body:not(.chat-open):not(.chatlist-open) header.top {
   box-sizing: border-box !important;
 }
 
-/* Soft edge fade STRICTLY behind the capsules (z-index: 0 vs capsules z-index: 6) so top of capsules NEVER blurs or clips */
-html body.one-dash-body:not(.chat-open):not(.chatlist-open) header.top::before {
-  content: '' !important;
-  display: block !important;
-  position: absolute !important;
-  left: 0 !important;
-  right: 0 !important;
-  top: 0 !important;
-  height: calc(64px + env(safe-area-inset-top, 0px)) !important;
-  z-index: 0 !important;
-  pointer-events: none !important;
-  background: linear-gradient(
-    to bottom,
-    var(--bg, #E9EBEF) 0%,
-    color-mix(in srgb, var(--bg, #E9EBEF) 64%, transparent) 55%,
-    color-mix(in srgb, var(--bg, #E9EBEF) 0%, transparent) 100%
-  ) !important;
+/* Permanently eliminate header.top::before gradient haze that caused top-edge capsule blur on iPhone */
+html body.one-dash-body:not(.chat-open):not(.chatlist-open) header.top::before,
+html body.one-dash-body:not(.chat-open):not(.chatlist-open) header.top::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-/* iOS 26 TRANSPARENT LIQUID GLASS TOP CAPSULES — Floating cleanly at z-index: 6, full crisp rim top-to-bottom! */
+/* Razor-Sharp Floating Top Capsules — Crisp rim top-to-bottom on Web, Android & iPhone */
 html body.one-dash-body header.top .top-grp,
 html body.one-dash-body header.top #topGrpL,
 html body.one-dash-body header.top #topGrpR {
   position: relative !important;
   z-index: 6 !important;
-  overflow: visible !important;
   pointer-events: auto !important;
-  background: rgba(255, 255, 255, 0.72) !important;
-  backdrop-filter: blur(20px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
   border: 1px solid rgba(15, 23, 42, 0.12) !important;
   box-shadow:
-    0 6px 20px -8px rgba(15, 23, 42, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+    0 8px 24px -10px rgba(15, 23, 42, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
   border-radius: 999px !important;
   height: 44px !important;
   min-height: 44px !important;
@@ -454,9 +700,19 @@ html body.one-dash-body header.top #topGrpR {
   align-items: center !important;
   color: #0B1220 !important;
   opacity: 1 !important;
+  -webkit-transform: translate3d(0, 0, 0) !important;
+  transform: translate3d(0, 0, 0) !important;
+  -webkit-backface-visibility: hidden !important;
+  backface-visibility: hidden !important;
+}
+html body.one-dash-body header.top #topGrpL {
+  overflow: hidden !important;
+}
+html body.one-dash-body header.top #topGrpR {
+  overflow: visible !important;
 }
 
-/* Refined Sovereign Midnight Slate Dark Liquid Glass + razor-sharp #FFFFFF ink */
+/* Refined Sovereign Midnight Slate Dark Top Capsules + razor-sharp #FFFFFF ink */
 html[data-sun="0"] body.one-dash-body header.top .top-grp,
 html[data-sun="0"] body.one-dash-body header.top #topGrpL,
 html[data-sun="0"] body.one-dash-body header.top #topGrpR,
@@ -466,15 +722,65 @@ html[data-theme="midnight"] body.one-dash-body header.top #topGrpR,
 body.one-dash-body.dark header.top .top-grp,
 body.one-dash-body.dark header.top #topGrpL,
 body.one-dash-body.dark header.top #topGrpR {
-  background: rgba(38, 52, 80, 0.56) !important;
-  backdrop-filter: blur(22px) saturate(200%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(200%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  background: rgba(24, 35, 58, 0.86) !important;
+  backdrop-filter: blur(18px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(185%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
   box-shadow:
-    0 8px 26px -10px rgba(6, 12, 24, 0.52),
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 10px 28px -10px rgba(4, 10, 24, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
     inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
   color: #FFFFFF !important;
+}
+
+/* iPhone / iOS WebKit Specific Fix: Eliminate CoreAnimation CABackdropLayer top-arc feather/blur!
+   iOS Safari & Standalone PWAs feather -webkit-backdrop-filter near the status-bar safe-area &
+   overflow:visible rounded pills. Switching iOS top capsules to crisp high-opacity satin glass
+   with extra Dynamic-Island clearance makes them 100% razor-sharp like Android & Desktop Web! */
+@supports (-webkit-touch-callout: none) {
+  html body.one-dash-body:not(.chat-open):not(.chatlist-open) header.top {
+    padding-top: calc(16px + env(safe-area-inset-top, 0px)) !important;
+    min-height: calc(72px + env(safe-area-inset-top, 0px)) !important;
+  }
+  html body.one-dash-body header.top .top-grp,
+  html body.one-dash-body header.top #topGrpL,
+  html body.one-dash-body header.top #topGrpR {
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(15, 23, 42, 0.14) !important;
+    box-shadow:
+      0 8px 24px -10px rgba(15, 23, 42, 0.22),
+      0 1px 2px rgba(15, 23, 42, 0.08) !important;
+  }
+  html[data-sun="0"] body.one-dash-body header.top .top-grp,
+  html[data-sun="0"] body.one-dash-body header.top #topGrpL,
+  html[data-sun="0"] body.one-dash-body header.top #topGrpR,
+  html[data-theme="midnight"] body.one-dash-body header.top .top-grp,
+  html[data-theme="midnight"] body.one-dash-body header.top #topGrpL,
+  html[data-theme="midnight"] body.one-dash-body header.top #topGrpR,
+  body.one-dash-body.dark header.top .top-grp,
+  body.one-dash-body.dark header.top #topGrpL,
+  body.one-dash-body.dark header.top #topGrpR {
+    background: rgba(22, 33, 56, 0.95) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(148, 163, 184, 0.28) !important;
+    box-shadow:
+      0 10px 28px -10px rgba(2, 6, 18, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  }
+  html body.one-dash-body:not(.chat-open):not(.chatlist-open) #C,
+  html body.one-dash-body:not(.chat-open):not(.chatlist-open) .content {
+    padding-top: calc(78px + env(safe-area-inset-top, 0px)) !important;
+    scroll-padding-top: calc(82px + env(safe-area-inset-top, 0px)) !important;
+  }
+}
+html.one-ios-device body.one-dash-body header.top .top-grp,
+html.one-ios-device body.one-dash-body header.top #topGrpL,
+html.one-ios-device body.one-dash-body header.top #topGrpR {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 /* Everything INSIDE top capsules stays 100% razor-sharp — zero blur, zero faintness */
@@ -554,12 +860,16 @@ html body.one-dash-body.pwa-banner-open:not(.chat-open):not(.chatlist-open) .con
   overflow-y: auto !important;
   overflow-x: hidden !important;
   -webkit-overflow-scrolling: touch !important;
-  padding-top: calc(62px + env(safe-area-inset-top, 0px)) !important;
+  touch-action: pan-y !important;
+  overscroll-behavior-y: contain !important;
+  outline: none !important;
+  pointer-events: auto !important;
+  padding-top: calc(74px + env(safe-area-inset-top, 0px)) !important;
   padding-left: var(--one-edge) !important;
   padding-right: var(--one-edge) !important;
-  padding-bottom: 70px !important;
-  scroll-padding-top: calc(66px + env(safe-area-inset-top, 0px)) !important;
-  scroll-padding-bottom: 74px !important;
+  padding-bottom: 76px !important;
+  scroll-padding-top: calc(78px + env(safe-area-inset-top, 0px)) !important;
+  scroll-padding-bottom: 80px !important;
   box-sizing: border-box !important;
 }
 
@@ -944,82 +1254,114 @@ body.one-dash-body.dark #C .bento-link {
   color: #7DD3FC !important;
 }
 
-/* 4. COMPACT EDITORIAL HEADER FOR SUB-PAGES (Replaces Cluttered Giant Heroes) */
+/* 4. DISTINCT EXECUTIVE HERO HEADER FOR ALL APP SUB-PAGES (Clear Hero vs Body Panel Separation!) */
 .onex-slim-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 12px 16px;
-  margin-bottom: 14px;
-  border-radius: 16px;
-  background: var(--card, #111827);
-  border: 1px solid var(--line-1, rgba(255, 255, 255, 0.10));
-}
-.onex-slim-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.onex-slim-ic { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; }
-.onex-slim-title { font-family: 'Sora', Inter, sans-serif; font-size: 16px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; line-height: 1.2; }
-.onex-slim-sub { font-size: 11.5px; color: var(--text3); margin-top: 1px; }
-.onex-slim-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.onex-slim-btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line-2, rgba(255, 255, 255, 0.16)); background: var(--raise-2, rgba(255, 255, 255, 0.06)); color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
-.onex-slim-btn.primary { background: linear-gradient(135deg, #0A50B4, #0284C7); border-color: transparent; color: #FFFFFF; }
-
-/* 5. NEW MASTERCLASS BENTO HOME DASHBOARD */
-.bento-wrap { display: flex; flex-direction: column; gap: 16px; width: 100%; }
-.bento-top-strip {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  padding: 18px 20px;
-  border-radius: 22px;
-  background: var(--card, #212E44);
-  border: 1px solid var(--line-1, rgba(255, 255, 255, 0.12));
+  padding: 18px 22px !important;
+  margin-bottom: 18px !important;
+  border-radius: 22px !important;
+  background: radial-gradient(560px 260px at 92% -12%, rgba(56, 189, 248, 0.28), transparent 60%),
+              linear-gradient(132deg, #05142E 0%, #0A2E6C 56%, #0B4A78 100%) !important;
+  border: 1px solid rgba(125, 211, 252, 0.28) !important;
+  box-shadow: 0 18px 40px -22px rgba(4, 18, 43, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  color: #FFFFFF !important;
 }
-.bento-greet h2 { font-family: 'Sora', Inter, sans-serif; font-size: clamp(20px, 2.8vw, 28px); font-weight: 800; letter-spacing: -0.03em; color: var(--text); margin: 0 0 4px; }
-.bento-greet p { font-size: 12.5px; color: var(--text3); margin: 0; }
+.onex-slim-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.onex-slim-ic { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.45); }
+.onex-slim-title { font-family: 'Sora', Inter, sans-serif; font-size: 18px !important; font-weight: 800; color: #FFFFFF !important; letter-spacing: -0.025em; line-height: 1.2; }
+.onex-slim-sub { font-size: 12px !important; color: rgba(219, 234, 254, 0.88) !important; margin-top: 2px; }
+.onex-slim-acts { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.onex-slim-btn { display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.24) !important; background: rgba(255, 255, 255, 0.12) !important; color: #FFFFFF !important; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; transition: background 0.18s ease, transform 0.15s ease; }
+.onex-slim-btn:hover { background: rgba(255, 255, 255, 0.22) !important; transform: translateY(-1px); }
+.onex-slim-btn.primary { background: linear-gradient(135deg, #10B981, #059669) !important; border-color: rgba(167, 243, 208, 0.45) !important; color: #FFFFFF !important; }
+
+/* 5. MASTERCLASS BENTO HOME DASHBOARD — DISTINCT SOVEREIGN NAVY HERO + ELEVATED STANDARD PANELS */
+.bento-wrap { display: flex; flex-direction: column; gap: 18px; width: 100%; }
+.bento-top-strip {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 24px 26px !important;
+  border-radius: 24px !important;
+  background: radial-gradient(640px 300px at 94% -10%, rgba(56, 189, 248, 0.34), transparent 58%),
+              radial-gradient(520px 260px at 8% 110%, rgba(16, 185, 129, 0.22), transparent 60%),
+              linear-gradient(132deg, #04122B 0%, #0A2E6E 54%, #0B4D7A 100%) !important;
+  border: 1px solid rgba(125, 211, 252, 0.30) !important;
+  box-shadow: 0 22px 48px -22px rgba(4, 18, 43, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+}
+.bento-greet > div:first-child { color: #7DD3FC !important; }
+.bento-greet h2 { font-family: 'Sora', Inter, sans-serif; font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.03em; color: #FFFFFF !important; margin: 0 0 5px; }
+.bento-greet p { font-size: 13px; color: rgba(219, 234, 254, 0.88) !important; margin: 0; }
 .bento-pin-cluster { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .bento-pin-pill {
-  display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px;
-  background: linear-gradient(135deg, #0B2A63, #0C4A6E); color: #FFFFFF; border: 1px solid rgba(125, 211, 252, 0.35);
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16) !important; color: #FFFFFF !important; border: 1px solid rgba(147, 197, 253, 0.45) !important;
   font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.4);
 }
-.bento-pin-pill .mono { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.06em; color: #7DD3FC; }
+.bento-pin-pill .mono { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.06em; color: #7DD3FC !important; }
 .bento-ghost-btn {
-  display: inline-flex; align-items: center; gap: 6px; padding: 9px 13px; border-radius: 999px;
-  background: var(--raise-2, rgba(255, 255, 255, 0.06)); border: 1px solid var(--line-2, rgba(255, 255, 255, 0.14));
-  color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12) !important; border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #FFFFFF !important; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  transition: background 0.18s ease, transform 0.15s ease;
 }
+.bento-ghost-btn:hover { background: rgba(255, 255, 255, 0.22) !important; transform: translateY(-1px); }
 
-.bento-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.bento-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 960px) { .bento-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .bento-kpi {
-  padding: 16px; border-radius: 20px; background: var(--card, #212E44);
-  border: 1px solid var(--line-1, rgba(255, 255, 255, 0.12)); cursor: pointer;
+  padding: 18px; border-radius: 20px; background: var(--card, #FFFFFF);
+  border: 1px solid var(--line-2, rgba(15, 23, 42, 0.10)); cursor: pointer;
   display: flex; flex-direction: column; gap: 8px; text-align: left; font-family: inherit; color: var(--text);
-  transition: transform 0.16s ease, border-color 0.16s ease;
+  box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.20), 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
-.bento-kpi:hover { transform: translateY(-2px); border-color: var(--accent, #0EA5E9); }
+.bento-kpi:hover { transform: translateY(-3px); border-color: var(--accent, #0052FF); box-shadow: 0 18px 36px -18px rgba(0, 82, 255, 0.24); }
 .bento-kpi-head { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; }
-.bento-kpi-val { font-family: 'Sora', Inter, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; color: var(--text); font-variant-numeric: tabular-nums; }
+.bento-kpi-val { font-family: 'Sora', Inter, sans-serif; font-size: 23px; font-weight: 800; letter-spacing: -0.03em; color: var(--text); font-variant-numeric: tabular-nums; }
 .bento-kpi-sub { font-size: 11.5px; color: var(--text2); line-height: 1.35; }
 
 .bento-ai-bar {
-  display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 16px; border-radius: 18px;
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.10), rgba(99, 102, 241, 0.10));
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  display: flex; align-items: center; gap: 10px; padding: 11px 14px 11px 18px; border-radius: 18px;
+  background: var(--card, #FFFFFF);
+  border: 1.5px solid rgba(0, 82, 255, 0.24);
+  box-shadow: 0 10px 26px -18px rgba(0, 82, 255, 0.22);
 }
 .bento-ai-bar input { flex: 1; min-width: 0; border: none; background: transparent; color: var(--text); font-size: 13.5px; outline: none; font-family: inherit; }
-.bento-ai-badge { font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: rgba(16, 185, 129, 0.16); color: #10B981; white-space: nowrap; }
+.bento-ai-badge { font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(16, 185, 129, 0.15); color: #059669; white-space: nowrap; }
+html[data-sun="0"] .bento-ai-badge, body.dark .bento-ai-badge { color: #34D399; }
 
-.bento-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; min-width: 0; width: 100%; }
+.bento-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; min-width: 0; width: 100%; }
 @media (max-width: 820px) { .bento-split { grid-template-columns: minmax(0, 1fr) !important; } }
 .bento-card {
-  padding: 18px; border-radius: 22px; background: var(--card, #212E44);
-  border: 1px solid var(--line-1, rgba(255, 255, 255, 0.12));
+  padding: 20px; border-radius: 22px; background: var(--card, #FFFFFF);
+  border: 1px solid var(--line-2, rgba(15, 23, 42, 0.10));
+  box-shadow: 0 12px 30px -20px rgba(15, 23, 42, 0.18), 0 1px 2px rgba(15, 23, 42, 0.04);
   min-width: 0 !important; max-width: 100% !important; overflow: hidden !important;
+}
+html body.one-dash-body .card {
+  border-radius: 20px;
+  border: 1px solid var(--line-2, rgba(15, 23, 42, 0.10));
+  box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.16), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+html[data-sun="0"] body.one-dash-body .bento-kpi,
+html[data-sun="0"] body.one-dash-body .bento-card,
+html[data-sun="0"] body.one-dash-body .card,
+body.one-dash-body.dark .bento-kpi,
+body.one-dash-body.dark .bento-card,
+body.one-dash-body.dark .card {
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 14px 32px -20px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 .bento-card > *,
 .bento-card > * > * {
@@ -1030,11 +1372,14 @@ body.one-dash-body.dark #C .bento-link {
 .bento-card-h h3 { font-family: 'Sora', Inter, sans-serif; font-size: 15px; font-weight: 800; margin: 0; color: var(--text); display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bento-link { border: none; background: transparent; color: var(--accent, #38BDF8); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; padding: 0; flex-shrink: 0; white-space: nowrap; }
 
-/* Mobile Safety Guard */
+/* Mobile Safety Guard (Matches siraOS 20px mobile gutter 1:1) */
 @media (max-width: 640px) {
   html, body { overflow-x: clip !important; }
-  body:not(.one-dash-body) .nav { height: 60px !important; padding-left: 16px !important; padding-right: 16px !important; }
-  body:not(.one-dash-body) section, body:not(.one-dash-body) footer.footer { padding-left: 16px !important; padding-right: 16px !important; }
+  body:not(.one-dash-body) .nav { height: 60px !important; padding-left: 20px !important; padding-right: 20px !important; }
+  body:not(.one-dash-body) section,
+  body:not(.one-dash-body) .social-proof,
+  body:not(.one-dash-body) div.hero,
+  body:not(.one-dash-body) footer.footer { padding-left: 20px !important; padding-right: 20px !important; }
   .hero h1, .hero-title { font-size: clamp(32px, 8.6vw, 44px) !important; line-height: 1.12 !important; }
   #heroApkBar, .one-v3-command-card { padding: 16px !important; }
   .one-v3-cmd-actions { width: 100%; }

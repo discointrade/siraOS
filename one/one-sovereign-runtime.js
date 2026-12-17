@@ -9,14 +9,16 @@
 (function () {
   'use strict';
   if (window.__ONE_SOVEREIGN_RUNTIME__) return;
-  window.__ONE_SOVEREIGN_RUNTIME__ = '4.3.0';
-  window.ONE_APP_VERSION = '4.3.0';
+  window.__ONE_SOVEREIGN_RUNTIME__ = '4.4.0';
+  window.ONE_APP_VERSION = '4.4.0';
 
-  // Tag installed native app environments immediately (suppresses any web install banner)
+  // Tag installed native app & iOS environments immediately
   (function tagNativeEnv() {
     try {
       const ua = navigator.userAgent || '';
       const q = location.search || '';
+      const isIosDevice = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isIosDevice) document.documentElement.classList.add('one-ios-device');
       const isAndroidNative = !!(window.OneAndroid || /OnePassportAndroid|; wv\)/i.test(ua) || /[?&]platform=android/i.test(q));
       const isIosApp = !!(window.navigator.standalone === true || /[?&](platform=ios|source=pwa|app=1)/i.test(q));
       const isStand = !!(window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches));
@@ -148,6 +150,172 @@
       headers: { 'Content-Type': 'application/json; charset=utf-8' }
     });
   }
+
+  // ── Instant-Response Scroll, Focus & Anti-Lock Engine (All Devices: iOS, Android, Web, siraOS) ──
+  // Guarantees scrolling, tapping, wheel, and keyboard respond on frame 1 WITHOUT requiring
+  // a click inside the page first, and clears any stale intro/modal overflow locks automatically.
+  (function initInstantScrollAndResponsiveness() {
+    function isOverlayOpen() {
+      try {
+        const mBg = document.getElementById('mBg');
+        if (mBg && mBg.classList.contains('on')) return true;
+        if (document.getElementById('onePageHost')) return true;
+        const side = document.getElementById('side');
+        if (side && side.classList.contains('open')) return true;
+        const dl = document.getElementById('downloadModal');
+        if (dl && dl.classList.contains('active')) return true;
+        const bs = document.getElementById('bottomSheet');
+        if (bs && bs.classList.contains('active')) return true;
+        const tm = document.getElementById('themeModal');
+        if (tm && tm.style.display === 'flex') return true;
+      } catch (e) {}
+      return false;
+    }
+
+    function unlockStaleScrollLocks() {
+      try {
+        if (document.body) {
+          document.body.classList.remove('one-intro-open');
+          const intro = document.getElementById('oneIntro');
+          if (intro && !intro.classList.contains('force-show')) {
+            intro.classList.add('one-intro-done');
+            intro.style.display = 'none';
+            intro.style.pointerEvents = 'none';
+          }
+          if (!isOverlayOpen()) {
+            if (document.documentElement.style.overflow === 'hidden') {
+              document.documentElement.style.overflow = '';
+            }
+            if (!document.body.classList.contains('one-dash-body') && document.body.style.overflow === 'hidden') {
+              document.body.style.overflow = '';
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    function getPrimaryScroller() {
+      try {
+        if (document.body && document.body.classList.contains('one-dash-body')) {
+          if (document.body.classList.contains('chat-open')) {
+            const cm = document.getElementById('chatMsgs');
+            if (cm) return cm;
+          }
+          const c = document.getElementById('C');
+          if (c) return c;
+        }
+      } catch (e) {}
+      return document.scrollingElement || document.documentElement;
+    }
+
+    function focusPrimaryScroller() {
+      try {
+        if (isOverlayOpen()) return;
+        const active = document.activeElement;
+        const isEditable = active && (
+          active.tagName === 'INPUT' ||
+          active.tagName === 'TEXTAREA' ||
+          active.tagName === 'SELECT' ||
+          active.isContentEditable
+        );
+        if (isEditable) return;
+        const scroller = getPrimaryScroller();
+        if (scroller && scroller !== document.documentElement && scroller !== document.body) {
+          if (!scroller.hasAttribute('tabindex')) scroller.setAttribute('tabindex', '-1');
+          if (!active || active === document.body || active === document.documentElement) {
+            scroller.focus({ preventScroll: true });
+          }
+        }
+      } catch (e) {}
+    }
+
+    function findScrollableAncestor(startEl) {
+      let el = startEl;
+      while (el && el !== document.body && el !== document.documentElement) {
+        if (el.nodeType === 1) {
+          const st = window.getComputedStyle(el);
+          const oy = st.overflowY;
+          if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && el.scrollHeight > el.clientHeight + 2) {
+            return el;
+          }
+        }
+        el = el.parentElement;
+      }
+      return null;
+    }
+
+    // Immediate wheel forwarding when cursor rests over header, dock, edges, or unfocused shell
+    window.addEventListener('wheel', function (e) {
+      try {
+        if (!document.body || !document.body.classList.contains('one-dash-body')) return;
+        if (isOverlayOpen() || e.ctrlKey || Math.abs(e.deltaY) < 0.5) return;
+        const scrollable = findScrollableAncestor(e.target);
+        const primary = getPrimaryScroller();
+        if (!scrollable || scrollable === document.body || scrollable === document.documentElement) {
+          if (primary && primary.scrollHeight > primary.clientHeight + 2) {
+            primary.scrollTop += e.deltaY;
+          }
+        }
+      } catch (err) {}
+    }, { passive: true, capture: true });
+
+    // Immediate keyboard scrolling on load without requiring a click inside #C first
+    window.addEventListener('keydown', function (e) {
+      try {
+        if (!document.body || !document.body.classList.contains('one-dash-body')) return;
+        if (isOverlayOpen() || e.metaKey || e.ctrlKey || e.altKey) return;
+        const t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+        const primary = getPrimaryScroller();
+        if (!primary || primary === document.documentElement || primary === document.body) return;
+        if (document.activeElement && primary.contains(document.activeElement) && document.activeElement !== document.body) return;
+        const step = e.key === 'ArrowDown' ? 96 : e.key === 'ArrowUp' ? -96 :
+          e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey) ? Math.round(primary.clientHeight * 0.85) :
+          e.key === 'PageUp' || (e.key === ' ' && e.shiftKey) ? -Math.round(primary.clientHeight * 0.85) : 0;
+        if (step !== 0) {
+          primary.scrollBy({ top: step, behavior: 'auto' });
+          e.preventDefault();
+        } else if (e.key === 'Home') {
+          primary.scrollTop = 0;
+        } else if (e.key === 'End') {
+          primary.scrollTop = primary.scrollHeight;
+        }
+      } catch (err) {}
+    }, { passive: false });
+
+    // Touch start unlock: ensure first swipe on iPhone/Android scrolls immediately
+    window.addEventListener('touchstart', function () {
+      unlockStaleScrollLocks();
+    }, { passive: true, capture: true });
+
+    function bootScrollReady() {
+      unlockStaleScrollLocks();
+      focusPrimaryScroller();
+      const c = document.getElementById('C');
+      if (c && !c.__oneScrollObserver) {
+        c.__oneScrollObserver = true;
+        try {
+          const mo = new MutationObserver(() => {
+            unlockStaleScrollLocks();
+            requestAnimationFrame(focusPrimaryScroller);
+          });
+          mo.observe(c, { childList: true });
+        } catch (e) {}
+      }
+    }
+
+    unlockStaleScrollLocks();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootScrollReady, { once: true });
+    } else {
+      bootScrollReady();
+    }
+    window.addEventListener('load', () => {
+      bootScrollReady();
+      setTimeout(bootScrollReady, 350);
+    }, { once: true });
+    window.addEventListener('pageshow', bootScrollReady);
+  })();
 
   // ── Pre-Unlock WebAudio on First Tap (Critical for iOS Safari/PWA Ringtone & Dialer Tone) ──
   function armAudioOnce() {
