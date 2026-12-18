@@ -1094,12 +1094,10 @@
       }
     }
 
-    // 6. Viewport-Gated Zero-Control Silent Auto-Play (Scroll-Priority: Holds Frame During Fast Scroll, Resumes Smoothly!)
+    // 6. Viewport-Gated Continuous Zero-Jerk Silent Auto-Play (Never Pauses Visible Video During Scroll!)
     const bgVideos = Array.from(document.querySelectorAll('video.live-bg-video'));
     if (bgVideos.length) {
       const visibleVideos = new Set();
-      let bgScrollYield = false;
-      let bgScrollTimer = 0;
       bgVideos.forEach(v => {
         v.muted = true;
         v.defaultMuted = true;
@@ -1108,45 +1106,36 @@
         v.controls = false;
         v.removeAttribute('controls');
       });
-      const onBgScroll = () => {
-        if (!bgScrollYield) {
-          bgScrollYield = true;
-          visibleVideos.forEach(v => { if (!v.paused) { try { v.pause(); } catch (_) {} } });
+      const safePlay = (v) => {
+        if (!v || document.hidden) return;
+        v.muted = true;
+        if (v.paused) {
+          const p = v.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
         }
-        clearTimeout(bgScrollTimer);
-        bgScrollTimer = setTimeout(() => {
-          bgScrollYield = false;
-          if (!document.hidden) {
-            visibleVideos.forEach(v => { v.muted = true; v.play().catch(() => {}); });
-          }
-        }, 150);
       };
-      window.addEventListener('scroll', onBgScroll, { passive: true });
       if ('IntersectionObserver' in window) {
         const vio = new IntersectionObserver((entries) => {
           entries.forEach(en => {
             const v = en.target;
             if (en.isIntersecting && !document.hidden) {
               visibleVideos.add(v);
-              if (!bgScrollYield) {
-                v.muted = true;
-                v.play().catch(() => {});
-              }
+              safePlay(v);
             } else {
               visibleVideos.delete(v);
-              try { v.pause(); } catch (_) {}
+              if (!v.paused) { try { v.pause(); } catch (_) {} }
             }
           });
-        }, { rootMargin: '120px 0px', threshold: 0.01 });
+        }, { rootMargin: '260px 0px', threshold: 0.01 });
         bgVideos.forEach(v => vio.observe(v));
       } else {
-        bgVideos[0].play().catch(() => {});
+        safePlay(bgVideos[0]);
       }
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           bgVideos.forEach(v => { try { v.pause(); } catch (_) {} });
-        } else if (!bgScrollYield) {
-          visibleVideos.forEach(v => { v.muted = true; v.play().catch(() => {}); });
+        } else {
+          visibleVideos.forEach(v => safePlay(v));
         }
       });
     }
