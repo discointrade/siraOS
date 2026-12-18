@@ -10,7 +10,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6.4">
+  <link rel="stylesheet" href="styles.css?v=6.5">
+  <style>
+    .bank-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
+    @media (max-width: 560px) { .bank-detail-grid { grid-template-columns: 1fr; } }
+    .bank-detail-cell { background: #ffffff; border: 1px solid #dbe4f0; border-radius: 12px; padding: 9px 12px; }
+    .bank-detail-cell small { display: block; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 2px; }
+    .bank-detail-cell strong { font-size: 0.88rem; color: #0b1f4d; word-break: break-word; }
+  </style>
   <style>
     .acct-hero-banner {
       background: linear-gradient(135deg, #040d24 0%, #0d255b 60%, #1c1033 100%);
@@ -477,10 +484,30 @@
       const pid = `${prefix}_${String(o.order_ref).replace(/[^A-Za-z0-9]/g, '')}`;
       let html = `<div style="margin:12px 0; padding:13px 15px; border-radius:14px; background:#f8fbff; border:1.5px solid #cfe0fa;">`;
       html += `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;"><strong style="font-size:0.82rem; color:var(--navy);">🏦 Offline / Manual Payment (${off.preferred_currency || 'NGN'})</strong><span style="padding:3px 10px; border-radius:999px; font-size:0.73rem; font-weight:800; background:${bg}; color:${col};">${lbl}</span></div>`;
-      if (off.account_instructions) {
+      const isDefaultFidelity = !off.account_instructions || /4011143531/.test(off.account_instructions);
+      if (isDefaultFidelity && (off.preferred_currency === 'NGN' || !off.preferred_currency || /4011143531/.test(off.account_instructions || ''))) {
+        html += `<div class="bank-detail-grid">
+          <div class="bank-detail-cell"><small>Bank / Instant NIBSS Rail</small><strong>Fidelity Bank</strong></div>
+          <div class="bank-detail-cell">
+            <small>Official Account Number</small>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <strong style="font-family:var(--mono); font-size:1rem; color:#059669;">4011143531</strong>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:0.7rem;" onclick="navigator.clipboard?.writeText('4011143531'); UEC.showToast('Fidelity Bank Account 4011143531 copied!')">Copy</button>
+            </div>
+          </div>
+          <div class="bank-detail-cell"><small>Beneficiary Account Name</small><strong>Unique Eye Centre Ltd</strong></div>
+          <div class="bank-detail-cell">
+            <small>Transfer Narration / Reference</small>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <strong style="font-family:var(--mono);">${o.order_ref}</strong>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:0.7rem;" onclick="navigator.clipboard?.writeText('${o.order_ref}'); UEC.showToast('Reference ${o.order_ref} copied!')">Copy</button>
+            </div>
+          </div>
+        </div>`;
+      } else if (off.account_instructions) {
         html += `<div style="margin-top:8px; padding:10px 12px; border-radius:10px; background:#eff6ff; border:1px solid #bfdbfe; font-size:0.8rem; color:#0b1f4d; white-space:pre-wrap; line-height:1.5;"><strong>Official Receiving Account Details:</strong>\n${off.account_instructions.replace(/</g,'&lt;')}</div>`;
       } else if (off.offline_status === 'awaiting_account_details') {
-        html += `<div style="font-size:0.79rem; color:var(--muted);">Unique Eye Centre Accounts Desk has received your account request and will publish official receiving bank/transfer details here shortly. Need it faster? Tap <strong>Ask Dispatch</strong> on WhatsApp (0803 346 6876).</div>`;
+        html += `<div style="font-size:0.79rem; color:var(--muted);">Unique Eye Centre Accounts Desk has received your international account request (${off.preferred_currency}) and will publish official wire details here shortly. Need NGN instant transfer? Pay <strong>Fidelity Bank · 4011143531 · Unique Eye Centre Ltd</strong> or tap <strong>Ask Dispatch</strong> (0803 346 6876).</div>`;
       }
       if (off.proof && off.proof.transfer_reference) {
         html += `<div style="margin-top:8px; font-size:0.79rem; color:#1e3a8a;"><strong>Submitted Proof:</strong> ${off.proof.bank_or_provider || 'Bank Transfer'} · Ref <code>${off.proof.transfer_reference.replace(/</g,'&lt;')}</code>${off.proof.amount_sent ? ' · ' + off.proof.amount_sent.replace(/</g,'&lt;') : ''}</div>`;

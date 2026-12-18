@@ -1094,7 +1094,9 @@
           : '<tr><td colspan="7" style="text-align:center; padding:20px; color:var(--muted);">No online orders recorded yet.</td></tr>';
 
         window.adminSendOfflineAccount = async function (orderRef, curr) {
-          const tpl = `Unique Eye Centre Limited — Official Receiving Account (${curr})\nBank Name: [Enter Bank Name]\nAccount Name: Unique Eye Centre Limited\nAccount Number: [Enter Account Number]\nPayment Reference: ${orderRef}\n\nAfter transfer, submit your transfer reference on Track Orders (${orderRef}) for immediate dispatch.`;
+          const tpl = curr === 'NGN'
+            ? `Unique Eye Centre Ltd — Official Corporate Bank Account (NGN)\nBank Name: Fidelity Bank\nAccount Name: Unique Eye Centre Ltd\nAccount Number: 4011143531\nPayment Reference: ${orderRef}\n\nAfter transfer, submit your transfer reference on Track Orders (${orderRef}) for immediate dispatch.`
+            : `Unique Eye Centre Ltd — Official Receiving Account (${curr})\nBank Name: Fidelity Bank\nAccount Name: Unique Eye Centre Ltd\nAccount Number (NGN): 4011143531\nInternational ${curr} Account / IBAN: [Enter ${curr} Account]\nPayment Reference: ${orderRef}\n\nAfter transfer, submit your transfer reference on Track Orders (${orderRef}) for immediate dispatch.`;
           const txt = window.prompt(`Enter official receiving bank/payment account details to publish to customer for Order ${orderRef}:`, tpl);
           if (!txt || !txt.trim()) return;
           try {

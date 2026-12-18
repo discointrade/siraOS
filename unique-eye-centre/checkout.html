@@ -10,7 +10,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6.4">
+  <link rel="stylesheet" href="styles.css?v=6.5">
+  <style>
+    .bank-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+    @media (max-width: 560px) { .bank-detail-grid { grid-template-columns: 1fr; } }
+    .bank-detail-cell { background: #ffffff; border: 1px solid #dbe4f0; border-radius: 13px; padding: 11px 13px; }
+    .bank-detail-cell small { display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 3px; }
+    .bank-detail-cell strong { font-size: 0.92rem; color: #0b1f4d; word-break: break-word; }
+  </style>
 </head>
 <body class="co-page-bg">
   <div id="uecHeaderHost"></div>
@@ -124,52 +131,84 @@
 
                 <div class="gw-accordion" id="gatewayAccordion"></div>
 
-                <!-- OFFLINE / MANUAL PAYMENT PANEL (REQUEST RECEIVING ACCOUNT -> PAY -> SUBMIT PROOF) -->
-                <div id="coOfflinePanel" style="display:none; padding:16px 18px; border-radius:16px; background:linear-gradient(155deg,#f4f8ff 0%,#ffffff 100%); border:1.5px solid rgba(11,31,77,0.22); margin-bottom:16px;">
-                  <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+                <!-- OFFLINE / MANUAL PAYMENT PANEL (FIDELITY BANK 4011143531 + REQUEST ACCOUNT -> PAY -> SUBMIT PROOF) -->
+                <div id="coOfflinePanel" style="display:none; padding:16px 18px; border-radius:16px; background:linear-gradient(155deg,#f5fbf8 0%,#ffffff 100%); border:1.5px solid rgba(5,150,105,0.28); margin-bottom:16px;">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
                     <div>
-                      <div style="font-size:0.75rem; font-weight:900; color:var(--navy); text-transform:uppercase; letter-spacing:0.06em;">🏦 Offline &amp; Manual Payment — Request Official Receiving Account</div>
-                      <div style="font-size:0.79rem; color:var(--muted); margin-top:2px;">Reserve your warehouse stock &amp; order now, receive official Unique Eye Centre bank/transfer account details, pay manually, and submit your transfer reference for immediate dispatch.</div>
+                      <div style="font-size:0.75rem; font-weight:900; color:#065f46; text-transform:uppercase; letter-spacing:0.06em;">🏦 Official Corporate Bank &amp; Offline Payment — Instant NIBSS Transfer</div>
+                      <div style="font-size:0.79rem; color:var(--muted); margin-top:2px;">Pay directly into Unique Eye Centre Ltd’s official Fidelity Bank corporate account below (0% surcharge), or request USD/GBP/EUR wire details, then place your order &amp; submit your transfer reference.</div>
                     </div>
                   </div>
-                  <div style="font-size:0.78rem; font-weight:800; color:#0b1f4d; margin-bottom:8px;">1. Select Preferred Manual Settlement Option</div>
+
+                  <!-- OFFICIAL FIDELITY BANK CORPORATE ACCOUNT CARD (MATCHING SIRAOS MONIEPOINT RAIL) -->
+                  <div id="coFidelityBankCard">
+                    <div class="bank-detail-grid">
+                      <div class="bank-detail-cell">
+                        <small>Bank / Instant NIBSS Rail</small>
+                        <strong>Fidelity Bank</strong>
+                      </div>
+                      <div class="bank-detail-cell">
+                        <small>Official Account Number</small>
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                          <strong style="font-family:var(--mono); font-size:1.08rem; color:#059669;">4011143531</strong>
+                          <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.72rem;" onclick="navigator.clipboard?.writeText('4011143531'); UEC.showToast('Fidelity Bank Account 4011143531 copied!')">Copy</button>
+                        </div>
+                      </div>
+                      <div class="bank-detail-cell">
+                        <small>Beneficiary Account Name</small>
+                        <strong>Unique Eye Centre Ltd</strong>
+                      </div>
+                      <div class="bank-detail-cell">
+                        <small>Transfer Narration / Reference</small>
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                          <strong id="coPreNarration" style="font-family:var(--mono); font-size:0.86rem;">UEC-PAY</strong>
+                          <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.72rem;" onclick="const r=document.getElementById('coPreNarration')?.textContent||'UEC-PAY'; navigator.clipboard?.writeText(r); UEC.showToast('Reference ' + r + ' copied!')">Copy</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div style="font-size:0.78rem; color:#334155; margin-bottom:13px;">
+                      <strong>Supported Instant Apps:</strong> Fidelity Mobile · GTBank · Zenith · Access · UBA · FirstBank · OPay · PalmPay · Kuda · Moniepoint · All Nigerian Banks (0% surcharge — confirms within seconds).
+                    </div>
+                  </div>
+
+                  <div style="font-size:0.78rem; font-weight:800; color:#0b1f4d; margin-bottom:8px;">1. Select Preferred Offline / Manual Settlement Option</div>
                   <div id="coOfflineChannelGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:9px; margin-bottom:13px;">
                     <button type="button" class="gw-item active" data-uec-off="bank_transfer" onclick="selectUecOfflineChannel('bank_transfer')" style="text-align:left; padding:11px 13px; cursor:pointer; margin:0;">
-                      <strong style="display:block; font-size:0.84rem; color:#000;">🏦 Corporate Bank Transfer</strong>
-                      <span style="display:block; font-size:0.73rem; color:var(--muted); margin-top:2px;">Request official NGN NIBSS, USD/GBP/EUR Domiciliary, or SWIFT account details</span>
+                      <strong style="display:block; font-size:0.84rem; color:#000;">🏦 Fidelity Bank Direct Transfer</strong>
+                      <span style="display:block; font-size:0.73rem; color:var(--muted); margin-top:2px;">Instant NIBSS transfer to Fidelity Bank · 4011143531 · Unique Eye Centre Ltd</span>
                     </button>
                     <button type="button" class="gw-item" data-uec-off="zelle_wise" onclick="selectUecOfflineChannel('zelle_wise')" style="text-align:left; padding:11px 13px; cursor:pointer; margin:0;">
                       <strong style="display:block; font-size:0.84rem; color:#000;">💸 OPay · Wise · Zelle · Diaspora</strong>
-                      <span style="display:block; font-size:0.73rem; color:var(--muted); margin-top:2px;">Instant local wallet or international diaspora remittance transfer instructions</span>
+                      <span style="display:block; font-size:0.73rem; color:var(--muted); margin-top:2px;">Transfer to Fidelity Bank 4011143531 or request USD/GBP/EUR diaspora transfer instructions</span>
                     </button>
                     <button type="button" class="gw-item" data-uec-off="hospital_lpo_proforma" onclick="selectUecOfflineChannel('hospital_lpo_proforma')" style="text-align:left; padding:11px 13px; cursor:pointer; margin:0;">
                       <strong style="display:block; font-size:0.84rem; color:#000;">🧾 Hospital LPO / Pro-Forma Wire</strong>
-                      <span style="display:block; font-size:0.73rem; color:var(--muted); margin-top:2px;">Official stamped Pro-Forma Invoice + corporate bank account for bursary sign-off</span>
+                      <span style="display:block; font-size:0.73rem; color:var(--muted); margin-top:2px;">Stamped Pro-Forma Invoice displaying Fidelity Bank (4011143531) for bursary sign-off</span>
                     </button>
                     <button type="button" class="gw-item" data-uec-off="whatsapp_assisted" onclick="selectUecOfflineChannel('whatsapp_assisted')" style="text-align:left; padding:11px 13px; cursor:pointer; margin:0;">
                       <strong style="display:block; font-size:0.84rem; color:#000;">💬 Direct WhatsApp / VI HQ Desk</strong>
-                      <span style="display:block; font-size:0.73rem; color:var(--muted); margin-top:2px;">Fast manual account dispatch via Victoria Island HQ (0803 346 6876 / 0805 619 9083)</span>
+                      <span style="display:block; font-size:0.73rem; color:var(--muted); margin-top:2px;">Confirm Fidelity Bank transfer or request international account via 0803 346 6876</span>
                     </button>
                   </div>
                   <div class="form-grid" style="margin-bottom:12px;">
                     <div class="field">
-                      <label for="coOfflineCurrency">2. Preferred Receiving Account Currency</label>
+                      <label for="coOfflineCurrency">2. Preferred Settlement Currency</label>
                       <select id="coOfflineCurrency">
-                        <option value="NGN">🇳🇬 NGN — Nigerian Corporate Bank (Instant NIBSS)</option>
-                        <option value="USD">🇺🇸 USD — Domiciliary / US Wire / ACH</option>
-                        <option value="GBP">🇬🇧 GBP — UK Faster Payments / Domiciliary</option>
-                        <option value="EUR">🇪🇺 EUR — Eurozone SEPA / IBAN Wire</option>
+                        <option value="NGN">🇳🇬 NGN — Fidelity Bank Corporate (4011143531 · Instant NIBSS)</option>
+                        <option value="USD">🇺🇸 USD — Request Domiciliary / US Wire Account</option>
+                        <option value="GBP">🇬🇧 GBP — Request UK Transfer / Domiciliary Account</option>
+                        <option value="EUR">🇪🇺 EUR — Request Eurozone SEPA / IBAN Wire</option>
                         <option value="INTL">🌍 Other Local Currency / International Wire</option>
                       </select>
                     </div>
                     <div class="field">
-                      <label for="coOfflineNote">Account Request / Billing Note (Optional)</label>
-                      <input id="coOfflineNote" type="text" placeholder="e.g. Send GTBank/Zenith NGN or USD bank details to email">
+                      <label for="coOfflineNote">Transfer Reference or Account Note (Optional)</label>
+                      <input id="coOfflineNote" type="text" placeholder="e.g. Paid via Fidelity Bank / request USD wire details">
                     </div>
                   </div>
-                  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; padding-top:10px; border-top:1px solid #dbe6f7; font-size:0.75rem; color:#1e293b;">
+                  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; padding-top:10px; border-top:1px solid #d1fae5; font-size:0.75rem; color:#1e293b;">
                     <div style="background:#fff; padding:9px 10px; border-radius:10px; border:1px solid #e2e8f0;"><strong style="display:block; color:var(--navy);">1. Reserve Order</strong>Stock &amp; Order Ref (<code>UEC-…</code>) locked in D1 immediately.</div>
-                    <div style="background:#fff; padding:9px 10px; border-radius:10px; border:1px solid #e2e8f0;"><strong style="display:block; color:var(--navy);">2. Receive Account</strong>Official bank/transfer account sent via email, WhatsApp &amp; Dashboard.</div>
+                    <div style="background:#fff; padding:9px 10px; border-radius:10px; border:1px solid #e2e8f0;"><strong style="display:block; color:var(--navy);">2. Transfer to Fidelity</strong>Pay <strong>4011143531</strong> (Unique Eye Centre Ltd) or request USD/GBP/EUR wire.</div>
                     <div style="background:#fff; padding:9px 10px; border-radius:10px; border:1px solid #e2e8f0;"><strong style="display:block; color:var(--navy);">3. Submit Proof</strong>Enter transfer ref for verified receipt &amp; immediate dispatch.</div>
                   </div>
                 </div>
@@ -317,11 +356,18 @@
 
   <script src="core.js?v=6.2"></script>
   <script>
+    const UEC_FIDELITY_BANK = {
+      bankName: 'Fidelity Bank',
+      accountName: 'Unique Eye Centre Ltd',
+      accountNumber: '4011143531',
+      channels: 'Fidelity Mobile · GTBank · Zenith · Access · UBA · FirstBank · OPay · PalmPay · Kuda · Moniepoint · All Nigerian Banks'
+    };
+
     const GATEWAYS = [
-      { id: 'Offline / Manual Payment (Request Account · Bank Transfer · Wire · Invoice)', title: '🏦 Offline / Manual Payment (Request Account)', badge: 'Bank · Wire · Manual', badgeClass: 'lpo', desc: 'Complete your order now and request official Unique Eye Centre receiving bank/transfer account details (NGN, USD, GBP, EUR) — pay manually and submit your transfer reference for immediate dispatch.' },
+      { id: 'Offline / Manual Payment (Fidelity Bank 4011143531 · Bank Transfer · Wire · Invoice)', title: '🏦 Offline / Bank Transfer (Fidelity Bank · 4011143531)', badge: '0% Fee · Instant NIBSS', badgeClass: 'ng', desc: 'Transfer directly to Unique Eye Centre Ltd — Fidelity Bank (4011143531) with 0% surcharge, or request USD/GBP/EUR wire details and submit your transfer reference for immediate dispatch.' },
       { id: 'Paystack Nigeria (Cards · Bank Transfer · USSD)', title: 'Paystack Nigeria', badge: 'NGN · Instant', badgeClass: 'ng', desc: 'Pay instantly with Nigerian Verve, Visa, Mastercard, GTBank/Zenith/Access Instant Transfer, or USSD.' },
       { id: 'Flutterwave Africa & Global (NGN/USD/GBP/EUR)', title: 'Flutterwave Multi-Currency', badge: 'NGN / USD / GBP', badgeClass: 'ng', desc: 'Supports Naira cards, USD/GBP/EUR international hospital cards, and mobile wallets across Africa.' },
-      { id: 'OPay / Direct NIBSS Corporate Transfer', title: 'OPay & Direct NIBSS Transfer', badge: 'Zero Fee · Instant', badgeClass: 'ng', desc: 'Direct corporate bank settlement to Unique Eye Centre Limited — instant invoice clearance via Victoria Island HQ.' },
+      { id: 'OPay / Direct NIBSS Corporate Transfer (Fidelity Bank 4011143531)', title: 'OPay & Direct NIBSS Transfer (Fidelity Bank)', badge: 'Zero Fee · Instant', badgeClass: 'ng', desc: 'Direct corporate bank settlement to Unique Eye Centre Ltd — Fidelity Bank (4011143531) — instant invoice clearance via Victoria Island HQ.' },
       { id: 'PayPal Global Checkout (Diaspora & USD)', title: 'PayPal International', badge: 'USD / GBP / EUR', badgeClass: 'gl', desc: 'Ideal for diaspora family eye-care sponsors and international NGOs equipping Nigerian eye clinics.' },
       { id: 'Stripe 3DS Global Card Rail', title: 'Stripe Global Cards & Apple Pay', badge: '3D-Secure Global', badgeClass: 'gl', desc: 'International corporate Visa, Mastercard, and Amex processing with 256-bit 3D-Secure verification.' },
       { id: 'Hospital LPO / Institutional Pro-Forma Invoice', title: 'Hospital LPO / Pro-Forma Request', badge: 'Teaching Hospitals & NGOs', badgeClass: 'lpo', desc: 'Reserve live stock & backorder queue immediately and generate a stamped Pro-Forma Invoice for Bursary / Procurement sign-off.' },
@@ -347,7 +393,7 @@
     window.selectUecOfflineChannel = selectUecOfflineChannel;
 
     function isOfflineSelected() {
-      return selectedGateway.includes('Offline / Manual Payment');
+      return selectedGateway.includes('Offline / Manual Payment') || selectedGateway.includes('Direct NIBSS Corporate Transfer');
     }
 
     function populateCheckoutHmos() {
@@ -377,10 +423,16 @@
       if (hmoPanel) hmoPanel.style.display = selectedGateway.includes('Accredited HMO') ? 'block' : 'none';
       const offPanel = document.getElementById('coOfflinePanel');
       if (offPanel) offPanel.style.display = isOfflineSelected() ? 'block' : 'none';
+      const preNar = document.getElementById('coPreNarration');
+      if (preNar && !window.__uecPreNar) {
+        window.__uecPreNar = 'UEC-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.random().toString(36).toUpperCase().slice(2,6);
+        preNar.textContent = window.__uecPreNar;
+      }
       const submitBtn = document.getElementById('placeOrderBtn');
       if (submitBtn && !submitBtn.disabled) {
+        const curSel = document.getElementById('coOfflineCurrency')?.value || 'NGN';
         submitBtn.innerHTML = isOfflineSelected()
-          ? '🏦 Complete Order &amp; Request Payment Account →'
+          ? (curSel === 'NGN' ? '🏦 Complete Order &amp; Lock Fidelity Bank Transfer (4011143531) →' : '🏦 Complete Order &amp; Request International Account →')
           : '🔒 Confirm &amp; Place Order →';
       }
       const offCurrSel = document.getElementById('coOfflineCurrency');
@@ -498,9 +550,10 @@
 
       const ref = orderResult.order_ref;
       const isOff = Boolean(orderResult.is_offline || formPayload.offline_payment);
+      const isNgnOff = isOff && ((formPayload.offline_currency || formPayload.currency || 'NGN') === 'NGN');
       document.getElementById('invRef').textContent = ref;
       document.getElementById('invStamp').textContent = isOff
-        ? 'OFFLINE ORDER RESERVED · ACCOUNT REQUESTED'
+        ? (isNgnOff ? 'OFFLINE ORDER RESERVED · FIDELITY BANK (4011143531)' : 'OFFLINE ORDER RESERVED · ACCOUNT REQUESTED')
         : (orderResult.has_backorder ? 'CONFIRMED · BACKORDER INCLUDED' : 'VERIFIED ORDER RECEIPT');
       document.getElementById('invDate').textContent = new Date().toLocaleString('en-GB', { hour12: false }) + ' WAT';
 
@@ -546,7 +599,9 @@
 
       document.getElementById('invTrackLiveBtn').href = `orders?ref=${encodeURIComponent(ref)}`;
       const waMsg = isOff
-        ? `Hello Unique Eye Centre Limited,\nI just placed an OFFLINE / MANUAL PAYMENT Order: ${ref}\nCustomer: ${formPayload.customer}${formPayload.org ? ' (' + formPayload.org + ')' : ''}\nPhone: ${formPayload.phone} · Email: ${formPayload.email}\nDelivery: ${formPayload.state}\nRequested Method: ${UEC_OFFLINE_LABELS[formPayload.offline_channel] || formPayload.gateway} (${formPayload.offline_currency || formPayload.currency})\nTotal Due: ${UEC.formatMoney(totals.grandNgn)}\nItems:\n${lines.map((l) => `- ${l.qty_ordered}x ${l.description}`).join('\n')}\n\nKindly send Unique Eye Centre Limited's official receiving bank/payment account details so I can complete payment and receive my order.`
+        ? (isNgnOff
+            ? `Hello Unique Eye Centre Ltd,\nI just placed an OFFLINE BANK TRANSFER Order: ${ref}\nCustomer: ${formPayload.customer}${formPayload.org ? ' (' + formPayload.org + ')' : ''}\nPhone: ${formPayload.phone} · Email: ${formPayload.email}\nDelivery: ${formPayload.state}\nOfficial Account: Fidelity Bank · 4011143531 · Unique Eye Centre Ltd\nNarration: ${ref}\nTotal Due: ${UEC.formatMoney(totals.grandNgn)}\nItems:\n${lines.map((l) => `- ${l.qty_ordered}x ${l.description}`).join('\n')}\n\nPlease confirm receipt once my Fidelity Bank transfer clears so my order can be dispatched.`
+            : `Hello Unique Eye Centre Ltd,\nI just placed an INTERNATIONAL OFFLINE Order: ${ref}\nCustomer: ${formPayload.customer}${formPayload.org ? ' (' + formPayload.org + ')' : ''}\nPhone: ${formPayload.phone} · Email: ${formPayload.email}\nDelivery: ${formPayload.state}\nRequested Method: ${UEC_OFFLINE_LABELS[formPayload.offline_channel] || formPayload.gateway} (${formPayload.offline_currency || formPayload.currency})\nTotal Due: ${UEC.formatMoney(totals.grandNgn)}\nItems:\n${lines.map((l) => `- ${l.qty_ordered}x ${l.description}`).join('\n')}\n\nKindly send Unique Eye Centre Ltd's official ${formPayload.offline_currency || formPayload.currency} receiving account details so I can complete payment and receive my order.`)
         : `Hello Unique Eye Centre Limited,\nOfficial Order Reference: ${ref}\nCustomer: ${formPayload.customer}${formPayload.org ? ' (' + formPayload.org + ')' : ''}\nPhone: ${formPayload.phone}\nDelivery: ${formPayload.state}\nGateway: ${formPayload.gateway}\nTotal: ${UEC.formatMoney(totals.grandNgn)}\n${orderResult.has_backorder ? 'Backorder Schedule: ' + orderResult.backorder_summary + '\n' : ''}Items:\n${lines.map((l) => `- ${l.qty_ordered}x ${l.description} (${l.qty_backorder > 0 ? l.qty_backorder + ' Backorder · ' + l.backorder_lead_time : 'In Stock'})`).join('\n')}`;
       document.getElementById('invWaDispatch').href = `https://wa.me/${UEC.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
       document.getElementById('invEmailCopy').href = `mailto:${UEC.SITE_CONFIG.email}?subject=${encodeURIComponent((isOff ? 'Payment Account Request — Order ' : 'Order Confirmation ') + ref)}&body=${encodeURIComponent(waMsg)}`;
@@ -573,14 +628,35 @@
 
           offBox.style.display = 'block';
           offBox.innerHTML = `
-            <div style="background:#ecfdf5; border:1.5px solid #a7f3d0; border-radius:18px; padding:18px 20px; margin-bottom:16px;">
-              <div style="font-weight:900; font-size:0.95rem; color:#065f46; margin-bottom:6px;">🏦 Receiving Account Request Logged — Get Account Details Instantly</div>
-              <p style="margin:0 0 12px; font-size:0.84rem; color:#047857; line-height:1.5;">
-                Your order <code>${ref}</code> is reserved in our warehouse ERP. Unique Eye Centre Accounts Desk will publish official receiving account details directly to your <a href="orders?ref=${encodeURIComponent(ref)}" style="color:#065f46; font-weight:800; text-decoration:underline;">Live Order Tracker</a> and email <strong>${formPayload.email}</strong>. Want your receiving account immediately? Tap below:
+            <div style="background:linear-gradient(180deg,#ffffff 0%,#f5fbf8 100%); border:1.5px solid rgba(5,150,105,0.32); border-radius:18px; padding:18px 20px; margin-bottom:16px;">
+              <div style="font-weight:900; font-size:0.96rem; color:#065f46; margin-bottom:4px;">🏦 Official Corporate Bank Account — Pay Now via Instant NIBSS Transfer</div>
+              <p style="margin:0 0 10px; font-size:0.83rem; color:#047857; line-height:1.5;">
+                Your order <code>${ref}</code> is reserved in our warehouse ERP. Complete your transfer to <strong>Unique Eye Centre Ltd</strong> using the official Fidelity Bank corporate details below (include <code>${ref}</code> as narration), then submit your transfer reference beneath:
               </p>
+              <div class="bank-detail-grid">
+                <div class="bank-detail-cell"><small>Bank / Instant NIBSS Rail</small><strong>Fidelity Bank</strong></div>
+                <div class="bank-detail-cell">
+                  <small>Official Account Number</small>
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                    <strong style="font-family:var(--mono); font-size:1.08rem; color:#059669;">4011143531</strong>
+                    <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.72rem;" onclick="navigator.clipboard?.writeText('4011143531'); UEC.showToast('Fidelity Bank Account 4011143531 copied!')">Copy</button>
+                  </div>
+                </div>
+                <div class="bank-detail-cell"><small>Beneficiary Account Name</small><strong>Unique Eye Centre Ltd</strong></div>
+                <div class="bank-detail-cell">
+                  <small>Transfer Narration / Reference</small>
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                    <strong style="font-family:var(--mono);">${ref}</strong>
+                    <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.72rem;" onclick="navigator.clipboard?.writeText('${ref}'); UEC.showToast('Reference ${ref} copied!')">Copy</button>
+                  </div>
+                </div>
+              </div>
+              <div style="font-size:0.78rem; color:#334155; margin-bottom:12px;">
+                <strong>Paying in USD / GBP / EUR?</strong> Tap below to receive Unique Eye Centre Ltd’s international domiciliary / SWIFT wire details directly on WhatsApp or email.
+              </div>
               <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <a href="https://wa.me/${UEC.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">💬 Request Account on WhatsApp (0803 346 6876) →</a>
-                <a href="mailto:${UEC.SITE_CONFIG.email}?subject=${encodeURIComponent('Payment Account Request — ' + ref)}&body=${encodeURIComponent(waMsg)}" class="btn btn-navy btn-sm">✉ Email Accounts Desk (${UEC.SITE_CONFIG.email})</a>
+                <a href="https://wa.me/${UEC.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">💬 Confirm Transfer / Request Wire on WhatsApp (0803 346 6876) →</a>
+                <a href="mailto:${UEC.SITE_CONFIG.email}?subject=${encodeURIComponent('Payment Confirmation / Account Request — ' + ref)}&body=${encodeURIComponent(waMsg)}" class="btn btn-navy btn-sm">✉ Email Accounts Desk (${UEC.SITE_CONFIG.email})</a>
               </div>
             </div>
             <div style="background:#f5f9ff; border:1.5px solid rgba(11,31,77,0.18); border-radius:18px; padding:18px 20px;">
@@ -643,7 +719,10 @@
       if (coParams.get('offline') === '1' || coParams.get('pay') === 'offline') {
         selectedGateway = GATEWAYS[0].id;
       }
-      document.getElementById('coOfflineCurrency')?.addEventListener('change', (e) => { e.target.dataset.userChanged = '1'; });
+      document.getElementById('coOfflineCurrency')?.addEventListener('change', (e) => {
+        e.target.dataset.userChanged = '1';
+        renderGateways();
+      });
       renderGateways();
       renderCheckoutSummary();
 
