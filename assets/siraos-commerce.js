@@ -1451,8 +1451,13 @@
       { ic: '💬', title: 'Direct Contact & Live WhatsApp Support (Sir A)', sub: 'Email nosa.telecom@msn.com or open WhatsApp +234 803 448 4045', tag: 'Support', action: 'whatsapp' }
     ];
 
-    // Add sleek ⌘K trigger into header-actions
-    const actions = document.querySelector('.header-actions');
+    // Add sleek ⌘K trigger into header-actions (or checkout/secondary topbar fallback)
+    const actions =
+      document.querySelector('.header-actions') ||
+      document.querySelector('.co-topbar-inner > div:last-child') ||
+      document.querySelector('.co-topbar-inner') ||
+      document.querySelector('header .nav-right') ||
+      document.querySelector('header .nav-links');
     if (actions && !document.getElementById('siraCmdkTrigger')) {
       const btn = document.createElement('button');
       btn.id = 'siraCmdkTrigger';

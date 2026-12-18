@@ -2279,18 +2279,18 @@ img[src*="sira-os-logo"] {
   box-shadow: 0 22px 44px -20px rgba(0, 82, 255, 0.24) !important;
 }
 
-/* Compact Liquid-Glass ⌘K Trigger Inside Top Header */
+/* Compact Liquid-Glass ⌘K Trigger Inside Top Header (Crisp Dark-on-Light Default for ALL Inner Pages) */
 .sira-cmdk-trigger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
   height: 36px;
-  padding: 0 11px;
+  padding: 0 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.12);
-  color: #FFFFFF;
+  border: 1px solid rgba(0, 20, 53, 0.16);
+  background: rgba(0, 20, 53, 0.06);
+  color: #001435;
   font-family: inherit;
   font-size: 0.78rem;
   font-weight: 700;
@@ -2298,24 +2298,13 @@ img[src*="sira-os-logo"] {
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
 }
 .sira-cmdk-trigger:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(125, 211, 252, 0.56);
-  transform: translateY(-1px);
-}
-.site-header.scrolled .sira-cmdk-trigger,
-body.page-light-header .sira-cmdk-trigger {
-  background: rgba(0, 20, 53, 0.06);
-  border-color: rgba(0, 20, 53, 0.14);
-  color: #001435;
-}
-.site-header.scrolled .sira-cmdk-trigger:hover,
-body.page-light-header .sira-cmdk-trigger:hover {
   background: rgba(0, 82, 255, 0.10);
-  border-color: rgba(0, 82, 255, 0.34);
+  border-color: rgba(0, 82, 255, 0.36);
   color: #0052FF;
+  transform: translateY(-1px);
 }
 .sira-cmdk-kbd {
   font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', monospace;
@@ -2323,17 +2312,50 @@ body.page-light-header .sira-cmdk-trigger:hover {
   font-weight: 800;
   padding: 2px 5px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 20, 53, 0.08);
+  border: 1px solid rgba(0, 20, 53, 0.14);
+  color: inherit;
+}
+/* Luminous White-on-Dark Glass Variant ONLY on Home Unscrolled Hero Header or Dark Topbars */
+body.home-float-header .site-header:not(.scrolled) .sira-cmdk-trigger,
+.sira-cmdk-trigger.sira-cmdk-on-dark {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.30);
+  color: #FFFFFF;
+}
+body.home-float-header .site-header:not(.scrolled) .sira-cmdk-trigger:hover,
+.sira-cmdk-trigger.sira-cmdk-on-dark:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(125, 211, 252, 0.62);
+  color: #FFFFFF;
+}
+body.home-float-header .site-header:not(.scrolled) .sira-cmdk-kbd,
+.sira-cmdk-trigger.sira-cmdk-on-dark .sira-cmdk-kbd {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
+.site-header.scrolled .sira-cmdk-trigger,
+body.page-light-header .sira-cmdk-trigger {
+  background: rgba(0, 20, 53, 0.06);
+  border-color: rgba(0, 20, 53, 0.16);
+  color: #001435;
+}
+.site-header.scrolled .sira-cmdk-trigger:hover,
+body.page-light-header .sira-cmdk-trigger:hover {
+  background: rgba(0, 82, 255, 0.10);
+  border-color: rgba(0, 82, 255, 0.36);
+  color: #0052FF;
 }
 .site-header.scrolled .sira-cmdk-kbd,
 body.page-light-header .sira-cmdk-kbd {
   background: rgba(0, 20, 53, 0.08);
-  border-color: rgba(0, 20, 53, 0.12);
+  border-color: rgba(0, 20, 53, 0.14);
+  color: inherit;
 }
 @media (max-width: 960px) {
   .sira-cmdk-trigger .sira-cmdk-lbl { display: none; }
-  .sira-cmdk-trigger { padding: 0 9px; }
+  .sira-cmdk-trigger { padding: 0 9px; height: 34px; }
 }
 
 /* SiraQuantum Web Command Palette Modal (Matches Native siraOS 10.0 Obsidian Glass 1:1) */
