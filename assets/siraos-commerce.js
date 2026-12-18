@@ -742,13 +742,20 @@
       const list = JSON.parse(localStorage.getItem('siraos_order_history_v1') || '[]');
       const entry = {
         orderCode: order.orderCode || ('SIRA-' + Date.now().toString(36).toUpperCase().slice(-6)),
+        orderId: order.orderCode || ('SIRA-' + Date.now().toString(36).toUpperCase().slice(-6)),
         captureId: order.captureId || 'LIVE-CAPTURED',
         date: new Date().toISOString(),
         amountUsd: Number(order.paidAmount || 0),
+        totalUsd: Number(order.paidAmount || 0),
         provider: order.provider || 'Square Live',
+        method: order.provider || 'Square Live',
         status: order.status || 'COMPLETED',
+        offline: Boolean(order.offline),
+        paymentChannel: order.paymentChannel || '',
+        preferredCurrency: order.preferredCurrency || 'USD',
         payerName: order.payerName || '',
         payerEmail: order.payerEmail || '',
+        email: order.payerEmail || order.email || '',
         country: order.country || 'United States',
         items: Array.isArray(order.items) ? order.items : []
       };

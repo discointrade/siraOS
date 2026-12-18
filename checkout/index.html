@@ -107,10 +107,10 @@
       box-shadow: 0 0 0 4px rgba(5,150,105,0.18);
     }
 
-    .method-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
-    @media (max-width: 560px) { .method-tabs { grid-template-columns: 1fr; } }
+    .method-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 760px) { .method-tabs { grid-template-columns: 1fr; } }
     .method-tab {
-      text-align: left; padding: 15px 17px; border-radius: 18px;
+      text-align: left; padding: 14px 15px; border-radius: 18px;
       background: #f8faff; border: 1.5px solid var(--line-strong);
       cursor: pointer; transition: border-color .18s ease, background .18s ease, box-shadow .18s ease, transform .18s ease;
     }
@@ -119,8 +119,40 @@
       border-color: var(--blue); background: #ffffff;
       box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.10), 0 12px 26px -14px rgba(0, 82, 255, 0.25);
     }
-    .method-tab strong { display: block; font-size: 0.93rem; color: var(--ink); margin-bottom: 3px; }
-    .method-tab span { display: block; font-size: 0.78rem; color: var(--muted); }
+    .method-tab strong { display: block; font-size: 0.89rem; color: var(--ink); margin-bottom: 3px; line-height: 1.25; }
+    .method-tab span { display: block; font-size: 0.75rem; color: var(--muted); line-height: 1.35; }
+    .offline-ch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 14px; }
+    @media (max-width: 560px) { .offline-ch-grid { grid-template-columns: 1fr; } }
+    .offline-ch-card {
+      text-align: left; padding: 12px 13px; border-radius: 14px;
+      border: 1.5px solid var(--line-strong); background: #fafcff; cursor: pointer;
+      transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .offline-ch-card:hover { border-color: var(--blue); background: #ffffff; }
+    .offline-ch-card.selected {
+      border-color: var(--blue); background: #f0f6ff;
+      box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.10);
+    }
+    .offline-ch-card strong { display: block; font-size: 0.85rem; color: var(--ink); margin-bottom: 2px; }
+    .offline-ch-card small { display: block; font-size: 0.73rem; color: var(--muted); line-height: 1.35; }
+    .offline-steps {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid #edf1f7;
+    }
+    @media (max-width: 600px) { .offline-steps { grid-template-columns: 1fr; } }
+    .offline-step {
+      background: #f6f9ff; border: 1px solid rgba(0, 48, 135, 0.10);
+      border-radius: 12px; padding: 10px 11px; font-size: 0.76rem; color: var(--ink-2); line-height: 1.4;
+    }
+    .offline-step b { display: block; color: var(--paypal-navy); margin-bottom: 2px; font-size: 0.78rem; }
+    .offline-lookup-box {
+      margin-top: 14px; padding: 14px 16px; border-radius: 14px;
+      background: #f8fafc; border: 1px dashed var(--line-strong);
+    }
+    .proof-box {
+      margin-top: 20px; padding: 18px 20px; border-radius: 18px;
+      background: #f5f9ff; border: 1.5px solid rgba(0, 82, 255, 0.18);
+    }
 
     /* Luxury Sculpted Compact Payment Terminal (Zero Dead Whitespace) */
     .sovereign-pay-box {
@@ -411,12 +443,16 @@
 
           <div class="method-tabs" role="tablist">
             <button type="button" class="method-tab active" id="tabSquareCrypto" onclick="selectPayTab('square')">
-              <strong>Square Live Card · Apple/Google Pay · Crypto</strong>
-              <span>Instant inline Visa/MC/Amex/Discover, Apple Pay &amp; USDT/USDC/BTC/SOL</span>
+              <strong>Card · Apple/Google Pay · Crypto</strong>
+              <span>Instant inline Visa/MC/Amex, Apple Pay &amp; USDT/BTC/SOL</span>
             </button>
             <button type="button" class="method-tab" id="tabPaypalStack" onclick="selectPayTab('paypal')">
-              <strong>PayPal Express &amp; PayPal Card Checkout</strong>
+              <strong>PayPal Express &amp; Card</strong>
               <span>Official PayPal Minimal SDK · Instant Live Capture</span>
+            </button>
+            <button type="button" class="method-tab" id="tabOfflineManual" onclick="selectPayTab('offline')">
+              <strong>🏦 Offline / Manual Payment</strong>
+              <span>Request Bank Account · Wire · Local Transfer · Invoice</span>
             </button>
           </div>
 
@@ -543,6 +579,106 @@
             </div>
           </div>
 
+          <!-- PANEL C: OFFLINE / MANUAL PAYMENT (REQUEST RECEIVING ACCOUNT & PAY MANUALLY -> DIGITAL DELIVERY) -->
+          <div id="panelOfflineManual" class="sovereign-pay-box" style="display:none;">
+            <div class="card-brand-row">
+              <div>
+                <div style="font-size:0.95rem; font-weight:800; color:var(--ink);">Offline &amp; Manual Payment — Request Receiving Account</div>
+                <div style="font-size:0.78rem; color:var(--muted);">Complete your order now, receive official receiving bank / transfer account details, pay manually, and receive your digital product &amp; license key.</div>
+              </div>
+              <span style="display:inline-flex; align-items:center; gap:6px; background:#eff6ff; color:#003087; border:1px solid rgba(0,48,135,0.16); padding:5px 11px; border-radius:999px; font-size:0.74rem; font-weight:800; white-space:nowrap;">🏦 Manual Settlement</span>
+            </div>
+
+            <div class="locked-amount-ribbon">
+              <span class="lar-left">
+                <img src="../media/brand/sira-os-mark-white.svg?v=10.16" alt="siraOS" width="22" height="22">
+                <span>Reserved Order Total (USD + Local Equivalent)</span>
+              </span>
+              <div style="text-align:right;">
+                <span class="lar-amt" id="offExactAmount">$0.00 USD</span>
+                <div id="offLocalSub" style="font-size:0.73rem; color:rgba(186,230,253,0.92); font-weight:700;"></div>
+              </div>
+            </div>
+
+            <div style="font-size:0.81rem; font-weight:800; color:var(--ink-2); margin-bottom:8px;">1. Select Your Preferred Offline / Manual Payment Method</div>
+            <div class="offline-ch-grid" id="offlineChannelGrid" role="radiogroup" aria-label="Offline payment channel">
+              <button type="button" class="offline-ch-card selected" data-off-ch="bank_transfer" onclick="selectOfflineChannel('bank_transfer')">
+                <strong>🏦 Bank Transfer / Account Request</strong>
+                <small>Request official receiving bank account (Local Bank · US ACH · UK FPS · EU SEPA · SWIFT)</small>
+              </button>
+              <button type="button" class="offline-ch-card" data-off-ch="zelle_wise" onclick="selectOfflineChannel('zelle_wise')">
+                <strong>💸 Zelle · Wise · Remitly · Instant</strong>
+                <small>Request direct Zelle, Wise, or international instant money transfer details</small>
+              </button>
+              <button type="button" class="offline-ch-card" data-off-ch="corporate_invoice" onclick="selectOfflineChannel('corporate_invoice')">
+                <strong>🧾 Corporate Invoice / Purchase Order</strong>
+                <small>Formal proforma invoice &amp; bank wire details for companies, schools &amp; institutions</small>
+              </button>
+              <button type="button" class="offline-ch-card" data-off-ch="whatsapp_assisted" onclick="selectOfflineChannel('whatsapp_assisted')">
+                <strong>💬 Direct WhatsApp / Support Desk</strong>
+                <small>Immediate manual account dispatch &amp; digital delivery via Sir A Desk (+234 803 448 4045)</small>
+              </button>
+            </div>
+
+            <div class="form-grid" style="margin-bottom:14px;">
+              <div class="field">
+                <label for="offPrefCurrency">2. Preferred Receiving Account Currency</label>
+                <select id="offPrefCurrency">
+                  <option value="USD">🇺🇸 USD — United States Bank / ACH / SWIFT Wire</option>
+                  <option value="NGN">🇳🇬 NGN — Local Nigerian Bank Transfer (Instant NIBSS)</option>
+                  <option value="GBP">🇬🇧 GBP — United Kingdom Faster Payments / Sort Code</option>
+                  <option value="EUR">🇪🇺 EUR — Eurozone SEPA / IBAN Transfer</option>
+                  <option value="CAD">🇨🇦 CAD — Canadian Interac e-Transfer / Wire</option>
+                  <option value="INTL">🌍 Other Local Currency / International Wire</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="offCustomNote">Account Request or Delivery Note (Optional)</label>
+                <input id="offCustomNote" type="text" placeholder="e.g. Send NGN/USD bank account &amp; proforma invoice to email">
+              </div>
+            </div>
+
+            <button type="button" id="offOrderBtn" class="btn btn-primary btn-block btn-lg" onclick="submitOfflineManualOrder()">
+              🏦 Complete Order &amp; Request Payment Account (<span id="offBtnAmt">$0.00 USD</span>) →
+            </button>
+            <div id="offlineOrderAlert" class="co-alert"></div>
+
+            <div class="offline-steps">
+              <div class="offline-step">
+                <b>Step 1 · Order Reserved</b>
+                Instant Order ID (<code>SIRA-OFF-…</code>) saved to your account &amp; sent to Sir A Studios.
+              </div>
+              <div class="offline-step">
+                <b>Step 2 · Receive Account &amp; Pay</b>
+                Official receiving bank / transfer account details sent to your email or WhatsApp immediately.
+              </div>
+              <div class="offline-step">
+                <b>Step 3 · Proof → Digital Delivery</b>
+                Submit your transfer reference to unlock your digital product license key &amp; direct download.
+              </div>
+            </div>
+
+            <div class="offline-lookup-box">
+              <details id="offLookupDetails">
+                <summary style="cursor:pointer; font-size:0.83rem; font-weight:800; color:var(--paypal-navy);">
+                  🔎 Already have an Offline Order? Track Status, View Account Details or Submit Payment Proof
+                </summary>
+                <div class="form-grid" style="margin-top:12px;">
+                  <div class="field">
+                    <label for="offLookupCode">Order Reference</label>
+                    <input id="offLookupCode" type="text" placeholder="SIRA-OFF-XXXXXX">
+                  </div>
+                  <div class="field">
+                    <label for="offLookupEmail">Order Email Address</label>
+                    <input id="offLookupEmail" type="email" placeholder="you@example.com">
+                  </div>
+                </div>
+                <button type="button" class="btn btn-navy btn-sm" style="margin-top:10px;" onclick="lookupOfflineOrderStatus()">Check Live Order Status →</button>
+                <div id="offLookupResult" style="margin-top:12px;"></div>
+              </details>
+            </div>
+          </div>
+
           <div class="return-footer-bar">
             <a href="../" style="color:var(--muted); font-weight:700; display:inline-flex; align-items:center; gap:6px;">
               ← Don't want to complete payment right now? Return to siraOS Main Website
@@ -600,7 +736,7 @@
     <div id="receiptWorkspace" style="display:none;"></div>
   </main>
 
-  <script src="../assets/siraos-commerce.js?v=10.19"></script>
+  <script src="../assets/siraos-commerce.js?v=10.20"></script>
   <script>
     let paypalSdkLoaded = false, paypalSdkLoading = false, lastRenderedTotal = '';
     let squareSdkPromise = null, squarePayments = null, squareCard = null, squareMounted = false, squareMountPromise = null;
@@ -624,16 +760,27 @@
       el.innerHTML = html;
     }
 
+    let selectedOfflineChannel = 'bank_transfer';
+
     function selectPayTab(tab) {
       document.getElementById('tabSquareCrypto').classList.toggle('active', tab === 'square');
       document.getElementById('tabPaypalStack').classList.toggle('active', tab === 'paypal');
+      document.getElementById('tabOfflineManual').classList.toggle('active', tab === 'offline');
       document.getElementById('panelSquareCrypto').style.display = tab === 'square' ? 'block' : 'none';
       document.getElementById('panelPaypalStack').style.display = tab === 'paypal' ? 'block' : 'none';
+      document.getElementById('panelOfflineManual').style.display = tab === 'offline' ? 'block' : 'none';
       if (tab === 'square') {
         mountSquareInlineCard();
       } else if (tab === 'paypal') {
         loadLivePayPalSdk();
       }
+    }
+
+    function selectOfflineChannel(ch) {
+      selectedOfflineChannel = ch;
+      document.querySelectorAll('#offlineChannelGrid .offline-ch-card').forEach((btn) => {
+        btn.classList.toggle('selected', btn.getAttribute('data-off-ch') === ch);
+      });
     }
 
     function selectSquareSubRail(rail) {
@@ -667,6 +814,20 @@
       }
       document.getElementById('sqExactAmount').textContent = `${SiraCommerce.formatUsdExact(totalUsd)} USD`;
       document.getElementById('ppExactAmount').textContent = `${SiraCommerce.formatUsdExact(totalUsd)} USD`;
+      const offAmtEl = document.getElementById('offExactAmount');
+      const offBtnAmt = document.getElementById('offBtnAmt');
+      const offLocalSub = document.getElementById('offLocalSub');
+      if (offAmtEl) offAmtEl.textContent = `${SiraCommerce.formatUsdExact(totalUsd)} USD`;
+      if (offBtnAmt) offBtnAmt.textContent = `${SiraCommerce.formatUsdExact(totalUsd)} USD`;
+      if (offLocalSub) {
+        offLocalSub.textContent = (totalUsd > 0 && localMeta.code && localMeta.code !== 'USD')
+          ? `≈ ${SiraCommerce.formatMoney(totalUsd, localMeta.code)} ${localMeta.code} · ${localMeta.flag} Est. ${localMeta.countryName}`
+          : '';
+      }
+      const offPrefSel = document.getElementById('offPrefCurrency');
+      if (offPrefSel && !offPrefSel.dataset.userChanged && localMeta.code && ['USD','NGN','GBP','EUR','CAD'].includes(localMeta.code)) {
+        offPrefSel.value = localMeta.code;
+      }
       document.getElementById('sqBtnAmt').textContent = SiraCommerce.formatUsdExact(totalUsd);
       document.querySelectorAll('.sqWalletAmt').forEach(el => { el.textContent = SiraCommerce.formatUsdExact(totalUsd); });
 
@@ -1244,14 +1405,313 @@
           setAlert(
             'paypalAlert',
             isRestricted
-              ? `<strong>PayPal is temporarily restricted on this merchant account</strong> (PayPal Resolution Center verification pending). <strong>Nothing was charged.</strong> Complete your order immediately using our inline <strong>Square Live Card</strong> or <strong>Live Crypto</strong> rails right here on this page, or email <a href="mailto:nosa.telecom@msn.com">nosa.telecom@msn.com</a>.` +
-                `<div style="margin-top:10px;"><button type="button" class="btn btn-primary btn-sm" onclick="selectPayTab('square')">Switch to Inline Card / Crypto →</button></div>`
+              ? `<strong>PayPal is temporarily restricted on this merchant account</strong> (PayPal Resolution Center verification pending). <strong>Nothing was charged.</strong> Complete your order immediately using our inline <strong>Square Live Card</strong>, <strong>Live Crypto</strong>, or <strong>Offline / Bank Account Request</strong> rails right here on this page, or email <a href="mailto:nosa.telecom@msn.com">nosa.telecom@msn.com</a>.` +
+                `<div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;"><button type="button" class="btn btn-primary btn-sm" onclick="selectPayTab('square')">Switch to Inline Card / Crypto →</button><button type="button" class="btn btn-outline btn-sm" onclick="selectPayTab('offline')">🏦 Offline / Request Account</button></div>`
               : `PayPal could not complete that session (${detail.slice(0, 160) || 'popup closed or account check'}). Nothing was charged. ` +
-                `<div style="margin-top:8px;"><button type="button" class="btn btn-primary btn-sm" onclick="selectPayTab('square')">Pay Inline with Square Live Card →</button></div>`,
+                `<div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;"><button type="button" class="btn btn-primary btn-sm" onclick="selectPayTab('square')">Pay Inline with Square Live Card →</button><button type="button" class="btn btn-outline btn-sm" onclick="selectPayTab('offline')">🏦 Offline / Request Account</button></div>`,
             'err'
           );
         }
       }).render('#paypal-button-container');
+    }
+
+    /* =========================================================================
+       RAIL 3: OFFLINE / MANUAL PAYMENT (REQUEST ACCOUNT -> SUBMIT PROOF -> DIGITAL DELIVERY)
+       ========================================================================= */
+    const OFFLINE_CHANNEL_LABELS = {
+      bank_transfer: 'Bank Transfer / Receiving Account Request',
+      local_bank_account: 'Local Bank Account Transfer',
+      wire_swift: 'International SWIFT / Wire Transfer',
+      zelle_wise: 'Zelle · Wise · Remitly Instant Transfer',
+      corporate_invoice: 'Corporate Proforma Invoice / Purchase Order',
+      whatsapp_assisted: 'Direct WhatsApp / Support-Assisted Payment'
+    };
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    async function submitOfflineManualOrder() {
+      const b = getBuyerDetails();
+      const cart = SiraCommerce.getCart();
+      const totalUsd = SiraCommerce.cartSubtotalUsd();
+      if (!cart.length || totalUsd <= 0) {
+        setAlert('offlineOrderAlert', 'Add at least one product to your order before requesting payment account details.', 'err');
+        return;
+      }
+      if (!b.name || b.name.length < 2) {
+        setAlert('offlineOrderAlert', 'Please enter your full name in Billing & Contact Details above.', 'err');
+        document.getElementById('buyerName')?.focus();
+        return;
+      }
+      if (!b.email || !b.email.includes('@')) {
+        setAlert('offlineOrderAlert', 'Please enter a valid email address so we can send receiving payment account details and your digital product license.', 'err');
+        document.getElementById('buyerEmail')?.focus();
+        return;
+      }
+      const btn = document.getElementById('offOrderBtn');
+      const prefCurr = document.getElementById('offPrefCurrency')?.value || 'USD';
+      const customNote = (document.getElementById('offCustomNote')?.value || '').trim();
+      const localMeta = SiraCommerce.getDetectedLocalCurrencyMeta ? SiraCommerce.getDetectedLocalCurrencyMeta() : { code: 'USD' };
+      const localDisplay = (localMeta.code && localMeta.code !== 'USD')
+        ? `≈ ${SiraCommerce.formatMoney(totalUsd, localMeta.code)} ${localMeta.code} (${localMeta.countryName})`
+        : '';
+      const itemsPayload = cart.map((i) => {
+        const p = SiraCommerce.CATALOG[i.id] || { name: i.id, priceUsd: 0, unit: '' };
+        return { id: i.id, name: p.name, qty: i.qty, priceUsd: p.priceUsd, unit: p.unit || '' };
+      });
+
+      btn.disabled = true;
+      btn.textContent = 'Reserving order & dispatching payment account request…';
+      setAlert('offlineOrderAlert', '', 'info');
+      try {
+        localStorage.setItem('siraos_buyer_name', b.name);
+        localStorage.setItem('siraos_buyer_email', b.email);
+        const res = await fetch(`${getWorkerApiBase()}/api/orders/offline`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customerName: b.name,
+            customerEmail: b.email,
+            phone: b.phone,
+            company: b.company,
+            country: b.countryCode,
+            city: b.city,
+            address: b.address,
+            items: itemsPayload,
+            amountUsd: Number(totalUsd.toFixed(2)),
+            localCurrency: localMeta.code || 'USD',
+            localAmountDisplay: localDisplay,
+            paymentChannel: selectedOfflineChannel,
+            preferredCurrency: prefCurr,
+            note: [b.note, customNote].filter(Boolean).join(' · ')
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok || !data.order) {
+          throw new Error(data.error || `Order gateway returned HTTP ${res.status}`);
+        }
+        finalizeOfflineOrderSuccess(data.order, b);
+      } catch (err) {
+        setAlert('offlineOrderAlert', `Could not reserve offline order: ${escapeHtml(err.message)}. Please try again or contact <a href="mailto:nosa.telecom@msn.com">nosa.telecom@msn.com</a>.`, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `🏦 Complete Order &amp; Request Payment Account (<span id="offBtnAmt">${SiraCommerce.formatUsdExact(totalUsd)} USD</span>) →`;
+      }
+    }
+
+    function finalizeOfflineOrderSuccess(order, buyer) {
+      const chLabel = OFFLINE_CHANNEL_LABELS[order.paymentChannel] || order.paymentChannel;
+      const itemsLines = (order.items || []).map((i) => `${i.qty} × ${i.name} ($${Number(i.priceUsd).toFixed(2)})`);
+      if (typeof SiraCommerce.recordOrderToHistory === 'function') {
+        SiraCommerce.recordOrderToHistory({
+          orderCode: order.orderCode,
+          captureId: 'OFFLINE-PENDING',
+          paidAmount: Number(order.amountUsd || 0).toFixed(2),
+          payerName: order.customerName,
+          payerEmail: order.customerEmail,
+          country: buyer?.countryName || order.country,
+          provider: `Offline · ${chLabel}`,
+          status: 'AWAITING_ACCOUNT_DETAILS',
+          offline: true,
+          paymentChannel: order.paymentChannel,
+          preferredCurrency: order.preferredCurrency,
+          items: order.items || []
+        });
+      }
+      try {
+        fetch('https://formsubmit.co/ajax/nosa.telecom@msn.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            _subject: `[OFFLINE ACCOUNT REQUEST] ${order.orderCode} — $${Number(order.amountUsd).toFixed(2)} USD (${order.preferredCurrency} · ${chLabel})`,
+            _template: 'table',
+            orderCode: order.orderCode,
+            orderStatus: 'AWAITING RECEIVING ACCOUNT DETAILS',
+            paymentMethodRequested: chLabel,
+            preferredReceivingCurrency: order.preferredCurrency,
+            amountUsd: `$${Number(order.amountUsd).toFixed(2)} USD`,
+            localEquivalent: order.localAmountDisplay || 'USD',
+            customerName: order.customerName,
+            customerEmail: order.customerEmail,
+            phone: order.phone || buyer?.phone || 'Not provided',
+            billingAddress: order.address || buyer?.address || order.country,
+            digitalProductsOrdered: itemsLines.join(' | '),
+            customerNote: order.customerNote || 'Requesting manual payment account details for digital product delivery.'
+          })
+        }).catch(() => {});
+      } catch (_) {}
+
+      const waMsg = encodeURIComponent(
+        `Hello Sir A Studios, I just completed an Offline/Manual Order (${order.orderCode}) for $${Number(order.amountUsd).toFixed(2)} USD${order.localAmountDisplay ? ' (' + order.localAmountDisplay + ')' : ''}.\n` +
+        `Products: ${itemsLines.join(', ')}\n` +
+        `Method: ${chLabel} (${order.preferredCurrency})\n` +
+        `Email: ${order.customerEmail}\n` +
+        `Kindly send the official receiving payment account details so I can complete payment and receive my digital product.`
+      );
+      const mailSubj = encodeURIComponent(`Payment Account Request — Order ${order.orderCode} ($${Number(order.amountUsd).toFixed(2)} USD)`);
+      const mailBody = encodeURIComponent(
+        `Hello Sir A Studios Billing Desk,\n\nI have completed Offline/Manual Order ${order.orderCode}.\n` +
+        `Amount: $${Number(order.amountUsd).toFixed(2)} USD ${order.localAmountDisplay ? '(' + order.localAmountDisplay + ')' : ''}\n` +
+        `Preferred Method / Currency: ${chLabel} (${order.preferredCurrency})\n` +
+        `Products: ${itemsLines.join(', ')}\n` +
+        `Email for Digital Delivery: ${order.customerEmail}\n\n` +
+        `Please reply with the official receiving bank/transfer account details so I can complete payment.\n`
+      );
+
+      document.getElementById('checkoutWorkspace').style.display = 'none';
+      const rw = document.getElementById('receiptWorkspace');
+      rw.style.display = 'block';
+      rw.innerHTML = `
+        <div class="receipt-shell">
+          <div id="offReceiptBadge" style="display:inline-flex; align-items:center; gap:8px; background:#fef3c7; color:#92400e; padding:6px 14px; border-radius:999px; font-size:0.8rem; font-weight:800; margin-bottom:14px;">⏳ ORDER RESERVED · RECEIVING ACCOUNT REQUESTED</div>
+          <h1 style="font-size:1.95rem; margin-bottom:8px;">Order Confirmed, ${escapeHtml(order.customerName)}!</h1>
+          <p style="color:var(--muted); margin:0 0 18px; line-height:1.55;">
+            Your digital order <strong><code>${escapeHtml(order.orderCode)}</code></strong> is saved in our database and your manual payment account request (<strong>${escapeHtml(chLabel)} · ${escapeHtml(order.preferredCurrency)}</strong>) has been dispatched to Sir A Studios. Once your payment is verified, your digital license key &amp; downloads unlock immediately in <strong>My Account</strong> and via email.
+          </p>
+          <table class="receipt-table">
+            <tr><td>Order Reference</td><td><code>${escapeHtml(order.orderCode)}</code></td></tr>
+            <tr><td>Payment Option</td><td>${escapeHtml(chLabel)} (${escapeHtml(order.preferredCurrency)})</td></tr>
+            <tr><td>Delivery Email</td><td>${escapeHtml(order.customerEmail)}</td></tr>
+            <tr><td>Digital Product(s)</td><td>${itemsLines.map(escapeHtml).join('<br>')}</td></tr>
+            <tr><td>Total Amount</td><td style="font-size:1.2rem; color:var(--paypal-navy);">$${Number(order.amountUsd).toFixed(2)} USD${order.localAmountDisplay ? `<div style="font-size:0.82rem; color:var(--muted); font-weight:600;">${escapeHtml(order.localAmountDisplay)}</div>` : ''}</td></tr>
+          </table>
+
+          <div style="margin-top:18px; padding:15px 17px; border-radius:14px; background:#ecfdf5; border:1px solid #a7f3d0;">
+            <div style="font-weight:800; font-size:0.9rem; color:#065f46; margin-bottom:6px;">⚡ Need Your Receiving Account Details Instantly?</div>
+            <p style="margin:0 0 12px; font-size:0.83rem; color:#047857;">Our billing desk emails official receiving account details to <strong>${escapeHtml(order.customerEmail)}</strong>. For instant 2-minute dispatch on WhatsApp or email, tap below with your Order ID pre-filled:</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btn-emerald btn-sm" href="https://wa.me/2348034484045?text=${waMsg}" target="_blank" rel="noopener">💬 Request Account on WhatsApp (+234 803 448 4045) →</a>
+              <a class="btn btn-navy btn-sm" href="mailto:nosa.telecom@msn.com?subject=${mailSubj}&amp;body=${mailBody}">✉ Email Account Request (nosa.telecom@msn.com)</a>
+            </div>
+          </div>
+
+          <div class="proof-box" id="offProofCard">
+            <div style="font-weight:800; font-size:0.98rem; color:var(--paypal-navy); margin-bottom:4px;">Already Completed Your Manual Transfer? Submit Payment Proof</div>
+            <p style="margin:0 0 14px; font-size:0.82rem; color:var(--muted);">Once you send your bank/manual payment, enter your transfer reference below (or anytime later inside <strong>My Account → Order History</strong>) so we can verify settlement and deliver your digital product immediately.</p>
+            <div class="form-grid">
+              <div class="field"><label for="proofSender">Sender / Account Holder Name</label><input id="proofSender" type="text" value="${escapeHtml(order.customerName)}"></div>
+              <div class="field"><label for="proofBank">Bank / Payment Service Used</label><input id="proofBank" type="text" placeholder="e.g. Chase, GTBank, Wise, Zelle, Revolut"></div>
+              <div class="field"><label for="proofRef">Transfer Reference / Transaction ID *</label><input id="proofRef" type="text" placeholder="Paste bank session ID / wire ref"></div>
+              <div class="field"><label for="proofAmount">Amount Sent</label><input id="proofAmount" type="text" value="$${Number(order.amountUsd).toFixed(2)} USD"></div>
+              <div class="field full"><label for="proofNote">Additional Payment Note (Optional)</label><input id="proofNote" type="text" placeholder="Date/time sent or receipt note"></div>
+            </div>
+            <button type="button" id="proofSubmitBtn" class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="submitOfflineProof('${escapeHtml(order.orderCode)}', '${escapeHtml(order.customerEmail)}')">✓ Submit Payment Proof for Digital Delivery →</button>
+            <div id="proofAlert" class="co-alert"></div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:22px;">
+            <a class="btn btn-primary" href="../account/#orders">Track Order &amp; Downloads in My Account →</a>
+            <button type="button" class="btn btn-outline" onclick="window.print()">Print / Save Proforma Invoice PDF</button>
+            <a class="btn btn-soft" href="../">← Return to siraOS Main Website</a>
+          </div>
+        </div>`;
+      SiraCommerce.clearCart();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function submitOfflineProof(orderCode, email) {
+      const refVal = (document.getElementById('proofRef')?.value || '').trim();
+      const sender = (document.getElementById('proofSender')?.value || '').trim();
+      const bank = (document.getElementById('proofBank')?.value || '').trim();
+      const amt = (document.getElementById('proofAmount')?.value || '').trim();
+      const note = (document.getElementById('proofNote')?.value || '').trim();
+      if (refVal.length < 3) {
+        setAlert('proofAlert', 'Please enter your bank transfer reference or transaction ID.', 'err');
+        return;
+      }
+      const btn = document.getElementById('proofSubmitBtn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Submitting payment proof…'; }
+      try {
+        const res = await fetch(`${getWorkerApiBase()}/api/orders/offline/proof`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderCode, customerEmail: email, senderName: sender, bankOrProvider: bank, transferReference: refVal, amountSent: amt, proofNote: note })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        try {
+          fetch('https://formsubmit.co/ajax/nosa.telecom@msn.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              _subject: `[OFFLINE PAYMENT PROOF SUBMITTED] ${orderCode} — Ref: ${refVal}`,
+              _template: 'table',
+              orderCode, customerEmail: email, senderName: sender, bankOrProvider: bank,
+              transferReference: refVal, amountSent: amt, note: note || 'Verify & release digital product license.'
+            })
+          }).catch(() => {});
+        } catch (_) {}
+        const badge = document.getElementById('offReceiptBadge');
+        if (badge) {
+          badge.style.background = '#e0e7ff';
+          badge.style.color = '#3730a3';
+          badge.textContent = '✓ PAYMENT PROOF SUBMITTED · VERIFYING FOR DIGITAL DELIVERY';
+        }
+        setAlert('proofAlert', `✓ Transfer reference <code>${escapeHtml(refVal)}</code> recorded for <strong>${escapeHtml(orderCode)}</strong>! Sir A Studios has been notified and will release your digital license key &amp; downloads to <strong>${escapeHtml(email)}</strong> and <strong>My Account</strong> once settled.`, 'ok');
+        if (btn) btn.textContent = '✓ Proof Submitted';
+      } catch (err) {
+        setAlert('proofAlert', `Could not submit proof: ${escapeHtml(err.message)}`, 'err');
+        if (btn) { btn.disabled = false; btn.textContent = '✓ Submit Payment Proof for Digital Delivery →'; }
+      }
+    }
+
+    async function lookupOfflineOrderStatus() {
+      const code = (document.getElementById('offLookupCode')?.value || '').trim().toUpperCase();
+      const email = (document.getElementById('offLookupEmail')?.value || '').trim().toLowerCase();
+      const out = document.getElementById('offLookupResult');
+      if (!code || !email || !email.includes('@')) {
+        out.innerHTML = `<div class="co-alert err" style="display:block;">Enter both your Offline Order Reference (e.g. <code>SIRA-OFF-XXXXXX</code>) and the email address used on the order.</div>`;
+        return;
+      }
+      out.innerHTML = `<div style="font-size:0.83rem; color:var(--muted);">Checking live order status…</div>`;
+      try {
+        const res = await fetch(`${getWorkerApiBase()}/api/orders/offline/status?code=${encodeURIComponent(code)}&email=${encodeURIComponent(email)}`);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok || !data.order) {
+          out.innerHTML = `<div class="co-alert err" style="display:block;">${escapeHtml(data.error || 'Order not found.')}</div>`;
+          return;
+        }
+        const o = data.order;
+        const statusMap = {
+          awaiting_account_details: ['⏳ Awaiting Receiving Account Details', '#fef3c7', '#92400e'],
+          account_sent: ['🏦 Receiving Account Sent — Ready to Pay', '#dbeafe', '#1e40af'],
+          payment_proof_submitted: ['🔎 Payment Proof Submitted — Verifying', '#e0e7ff', '#3730a3'],
+          paid_delivered: ['✓ Paid — Digital Product & License Delivered', '#d1fae5', '#065f46'],
+          cancelled: ['✕ Cancelled', '#fee2e2', '#991b1b']
+        };
+        const [stLbl, stBg, stCol] = statusMap[o.status] || [o.status, '#f1f5f9', '#334155'];
+        let extra = '';
+        if (o.accountInstructions) {
+          extra += `<div style="margin-top:10px; padding:12px; border-radius:10px; background:#eff6ff; border:1px solid #bfdbfe; font-size:0.82rem; white-space:pre-wrap;"><strong>Official Receiving Account Details:</strong>\n${escapeHtml(o.accountInstructions)}</div>`;
+        }
+        if (o.status === 'paid_delivered' && (o.licenseKeys || []).length) {
+          extra += `<div style="margin-top:10px; padding:12px; border-radius:10px; background:#ecfdf5; border:1px solid #a7f3d0; font-size:0.82rem;"><strong>Unlocked Digital License Keys:</strong><ul style="margin:6px 0 8px 18px; padding:0;">${o.licenseKeys.map(k => `<li>${escapeHtml(k.productName)}: <code>${escapeHtml(k.licenseKey)}</code></li>`).join('')}</ul>${(o.downloadLinks || []).map(d => `<a class="btn btn-emerald btn-sm" style="margin:4px 6px 0 0;" href="${escapeHtml(d.url)}">⬇ ${escapeHtml(d.label)}</a>`).join('')}</div>`;
+        } else if (o.status !== 'paid_delivered' && o.status !== 'cancelled') {
+          extra += `<div style="margin-top:10px;"><div style="font-size:0.8rem; font-weight:800; margin-bottom:6px;">Submit Transfer Reference / Payment Proof:</div><div style="display:flex; gap:8px; flex-wrap:wrap;"><input id="lkBank" type="text" placeholder="Bank / App (e.g. Wise, GTBank)" style="flex:1; min-width:140px; padding:8px 10px; border:1px solid #cbd5e1; border-radius:9px; font-size:0.82rem;"><input id="lkRef" type="text" placeholder="Transfer Reference ID *" style="flex:1; min-width:160px; padding:8px 10px; border:1px solid #cbd5e1; border-radius:9px; font-size:0.82rem;"><button type="button" class="btn btn-primary btn-sm" onclick="submitLookupProof('${escapeHtml(o.orderCode)}', '${escapeHtml(o.customerEmail)}')">Submit Proof →</button></div><div id="lkProofMsg" style="margin-top:8px;"></div></div>`;
+        }
+        out.innerHTML = `<div style="padding:14px; border-radius:12px; background:#ffffff; border:1px solid var(--line-strong);"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;"><strong><code>${escapeHtml(o.orderCode)}</code> · $${Number(o.amountUsd).toFixed(2)} USD</strong><span style="padding:4px 10px; border-radius:999px; font-size:0.75rem; font-weight:800; background:${stBg}; color:${stCol};">${stLbl}</span></div><div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">${(o.items || []).map(i => `${i.qty} × ${escapeHtml(i.name)}`).join(' · ')}</div>${extra}</div>`;
+      } catch (err) {
+        out.innerHTML = `<div class="co-alert err" style="display:block;">Lookup error: ${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    async function submitLookupProof(orderCode, email) {
+      const bank = (document.getElementById('lkBank')?.value || '').trim();
+      const refVal = (document.getElementById('lkRef')?.value || '').trim();
+      const msg = document.getElementById('lkProofMsg');
+      if (refVal.length < 3) { msg.innerHTML = `<span style="color:#991b1b; font-size:0.8rem; font-weight:700;">Enter a valid transfer reference ID.</span>`; return; }
+      const res = await fetch(`${getWorkerApiBase()}/api/orders/offline/proof`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderCode, customerEmail: email, bankOrProvider: bank, transferReference: refVal })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        msg.innerHTML = `<span style="color:#065f46; font-size:0.8rem; font-weight:700;">✓ Proof submitted (${escapeHtml(refVal)})! Refreshing status…</span>`;
+        setTimeout(lookupOfflineOrderStatus, 600);
+      } else {
+        msg.innerHTML = `<span style="color:#991b1b; font-size:0.8rem; font-weight:700;">${escapeHtml(data.error || 'Submission failed.')}</span>`;
+      }
     }
 
     function finalizeOrderSuccess({ orderCode, captureId, paidAmount, payerName, payerEmail, country, provider, status }) {
@@ -1337,7 +1797,19 @@
 
       window.onSiraCartChange = syncCheckoutUI;
       window.addEventListener('sira-geo-ready', syncCheckoutUI);
+      document.getElementById('offPrefCurrency')?.addEventListener('change', (e) => { e.target.dataset.userChanged = '1'; });
       syncCheckoutUI();
+
+      const params = new URLSearchParams(location.search);
+      if (params.get('offline') === '1' || params.get('pay') === 'offline' || params.get('track')) {
+        selectPayTab('offline');
+        if (params.get('track')) {
+          const det = document.getElementById('offLookupDetails');
+          if (det) det.open = true;
+          const inp = document.getElementById('offLookupCode');
+          if (inp) inp.value = params.get('track');
+        }
+      }
 
       // Mount inline Square Live Card IMMEDIATELY & preload PayPal SDK in parallel so switching tabs is instantaneous!
       mountSquareInlineCard();

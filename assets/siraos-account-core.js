@@ -361,9 +361,53 @@
     try {
       const all = JSON.parse(localStorage.getItem('siraos_order_history_v1') || '[]');
       if (!Array.isArray(all)) return [];
-      return all.filter((o) => !o.demo && String(o.email || '').toLowerCase() === String(email || '').toLowerCase());
+      const target = String(email || '').toLowerCase();
+      return all.filter((o) => !o.demo && String(o.email || o.payerEmail || '').toLowerCase() === target);
     } catch (_) { return []; }
   }
+
+  let liveOfflineOrdersCache = { email: '', list: [], loaded: false };
+  async function fetchLiveOfflineOrders(email) {
+    if (!email || !email.includes('@')) return [];
+    try {
+      const r = await fetch(`${API_BASE}/api/orders/offline/status?email=${encodeURIComponent(email)}`);
+      if (!r.ok) return [];
+      const d = await r.json();
+      if (d && d.ok && Array.isArray(d.orders)) {
+        liveOfflineOrdersCache = { email: email.toLowerCase(), list: d.orders, loaded: true };
+        return d.orders;
+      }
+    } catch (_) {}
+    return [];
+  }
+
+  window.siraSubmitAccountOfflineProof = async function (orderCode, email) {
+    const bankEl = document.getElementById(`accProofBank_${orderCode}`);
+    const refEl = document.getElementById(`accProofRef_${orderCode}`);
+    const msgEl = document.getElementById(`accProofMsg_${orderCode}`);
+    const refVal = (refEl?.value || '').trim();
+    const bankVal = (bankEl?.value || '').trim();
+    if (refVal.length < 3) {
+      if (msgEl) msgEl.innerHTML = '<span style="color:#991b1b;font-weight:700;">Please enter your transfer reference ID.</span>';
+      return;
+    }
+    if (msgEl) msgEl.innerHTML = '<span style="color:#1e40af;font-weight:700;">Submitting payment proof…</span>';
+    try {
+      const res = await fetch(`${API_BASE}/api/orders/offline/proof`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderCode, customerEmail: email, bankOrProvider: bankVal, transferReference: refVal })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      toast(`Payment proof recorded for ${orderCode}`);
+      await fetchLiveOfflineOrders(email);
+      const sess = getSession();
+      if (sess) renderMemberWorkspace(sess);
+    } catch (err) {
+      if (msgEl) msgEl.innerHTML = `<span style="color:#991b1b;font-weight:700;">${esc(err.message)}</span>`;
+    }
+  };
 
   function renderPage() {
     const sess = getSession();
@@ -392,8 +436,21 @@
 
   /* ---------- Standard Customer Portal (Zero Mock/Demo Data!) ---------- */
   function renderMemberWorkspace(sess) {
-    const orders = [...(sess.orders || []), ...getUserScopedOrders(sess.email)];
-    const apps = sess.unlockedApps || [];
+    const localOrders = getUserScopedOrders(sess.email);
+    const liveOff = liveOfflineOrdersCache.email === String(sess.email || '').toLowerCase() ? liveOfflineOrdersCache.list : [];
+    if (!liveOfflineOrdersCache.loaded || liveOfflineOrdersCache.email !== String(sess.email || '').toLowerCase()) {
+      fetchLiveOfflineOrders(sess.email).then((list) => {
+        if (list.length) renderMemberWorkspace(sess);
+      });
+    }
+    const seenCodes = new Set(liveOff.map((o) => o.orderCode));
+    const mergedOrders = [
+      ...liveOff.map((o) => ({ ...o, _liveOffline: true })),
+      ...(sess.orders || []).filter((o) => !seenCodes.has(o.ref || o.orderCode)),
+      ...localOrders.filter((o) => !seenCodes.has(o.orderCode || o.orderId))
+    ];
+    const unlockedFromOffline = liveOff.filter((o) => o.status === 'paid_delivered').flatMap((o) => o.licenseKeys || []);
+    const apps = [...(sess.unlockedApps || []), ...unlockedFromOffline.map((k) => ({ name: `${k.productName} — Key: ${k.licenseKey}` }))];
     const initials = (sess.name || sess.email).trim().split(/[\s@._-]+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || 'U';
     document.getElementById('mAvatar').textContent = initials;
     document.getElementById('mName').textContent = sess.name || 'Sir A Member';
@@ -401,7 +458,7 @@
     document.getElementById('mWelcome').textContent = `Welcome, ${sess.name || sess.email}`;
 
     document.getElementById('mStatLicenses').textContent = String(apps.length);
-    document.getElementById('mStatOrders').textContent = String(orders.length);
+    document.getElementById('mStatOrders').textContent = String(mergedOrders.length);
 
     document.querySelectorAll('[data-mtab]').forEach((b) => {
       b.classList.toggle('active', b.dataset.mtab === activeMemberTab);
@@ -416,9 +473,33 @@
       : `<div class="acc-empty-box"><strong>No active commercial licenses yet</strong><p>Start a Free 15-Day Trial or activate siraOS Pro, siraCloud Sovereign Vault, or Sir A. Studio Suite in our Store.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;"><a class="btn btn-primary btn-sm" href="../pricing/">Explore Software &amp; Suites →</a><a class="btn btn-outline btn-sm" href="../checkout/?sku=siraos-pro&amp;trial=1">Start 15-Day Free Trial</a></div></div>`;
 
     const ordBox = document.getElementById('mOrdersList');
-    ordBox.innerHTML = orders.length
-      ? orders.map((o) => `<div class="acc-row-card"><div><strong>${esc(o.orderId || o.ref || 'Order')}</strong><div style="font-size:0.8rem;color:var(--muted);">${esc(o.date || o.createdAt || '')} · ${esc(o.method || 'Online Checkout')}</div></div><strong>${esc(o.totalDisplay || ('$' + Number(o.totalUsd || 0).toFixed(2)))}</strong></div>`).join('')
-      : `<div class="acc-empty-box"><strong>No orders recorded for ${esc(sess.email)}</strong><p>Orders placed using this email address automatically appear here with instant download links and receipts.</p><a class="btn btn-navy btn-sm" href="../pricing/">Visit Official Store →</a></div>`;
+    const offBadgeMap = {
+      awaiting_account_details: ['⏳ Awaiting Account Details', '#fef3c7', '#92400e'],
+      account_sent: ['🏦 Account Details Ready', '#dbeafe', '#1e40af'],
+      payment_proof_submitted: ['🔎 Proof Submitted · Verifying', '#e0e7ff', '#3730a3'],
+      paid_delivered: ['✓ Paid · Digital Product Delivered', '#d1fae5', '#065f46'],
+      cancelled: ['✕ Cancelled', '#fee2e2', '#991b1b']
+    };
+    ordBox.innerHTML = mergedOrders.length
+      ? mergedOrders.map((o) => {
+          if (o._liveOffline) {
+            const [lbl, bg, col] = offBadgeMap[o.status] || [o.status, '#f1f5f9', '#334155'];
+            const dt = o.createdAt ? new Date(o.createdAt).toLocaleString() : '';
+            const itemsTxt = (o.items || []).map((i) => `${i.qty} × ${esc(i.name)}`).join(' · ');
+            let extraHtml = '';
+            if (o.accountInstructions) {
+              extraHtml += `<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;font-size:0.8rem;white-space:pre-wrap;"><strong>Receiving Account Details:</strong>\n${esc(o.accountInstructions)}</div>`;
+            }
+            if (o.status === 'paid_delivered') {
+              extraHtml += `<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;font-size:0.8rem;"><strong>Digital License Keys:</strong><ul style="margin:4px 0 6px 18px;padding:0;">${(o.licenseKeys || []).map((k) => `<li>${esc(k.productName)}: <code>${esc(k.licenseKey)}</code></li>`).join('')}</ul>${(o.downloadLinks || []).map((d) => `<a class="btn btn-emerald btn-sm" style="margin:4px 6px 0 0;" href="${esc(d.url)}">⬇ ${esc(d.label)}</a>`).join('')}</div>`;
+            } else if (o.status !== 'cancelled') {
+              extraHtml += `<div style="margin-top:9px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><input id="accProofBank_${esc(o.orderCode)}" type="text" placeholder="Bank / App (e.g. Wise, GTBank)" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.78rem;min-width:140px;flex:1;"><input id="accProofRef_${esc(o.orderCode)}" type="text" placeholder="Transfer Reference ID *" value="${esc(o.proof?.transferReference || '')}" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.78rem;min-width:160px;flex:1;"><button type="button" class="btn btn-primary btn-sm" onclick="siraSubmitAccountOfflineProof('${esc(o.orderCode)}','${esc(o.customerEmail)}')">Submit Proof →</button></div><div id="accProofMsg_${esc(o.orderCode)}" style="font-size:0.77rem;margin-top:5px;"></div>`;
+            }
+            return `<div class="acc-row-card" style="flex-direction:column;align-items:stretch;gap:6px;"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;"><div><strong><code>${esc(o.orderCode)}</code> · ${esc(itemsTxt || 'Digital Order')}</strong><div style="font-size:0.79rem;color:var(--muted);">${esc(dt)} · Offline / Manual (${esc(o.preferredCurrency)})</div></div><div style="text-align:right;"><strong>$${Number(o.amountUsd || 0).toFixed(2)} USD</strong><div><span style="display:inline-block;margin-top:3px;padding:3px 9px;border-radius:999px;font-size:0.72rem;font-weight:800;background:${bg};color:${col};">${lbl}</span></div></div></div>${extraHtml}</div>`;
+          }
+          return `<div class="acc-row-card"><div><strong>${esc(o.orderCode || o.orderId || o.ref || 'Order')}</strong><div style="font-size:0.8rem;color:var(--muted);">${esc(o.date || o.createdAt || '')} · ${esc(o.provider || o.method || 'Online Checkout')}</div></div><strong>${esc(o.totalDisplay || ('$' + Number(o.amountUsd || o.totalUsd || o.amount || 0).toFixed(2)))}</strong></div>`;
+        }).join('')
+      : `<div class="acc-empty-box"><strong>No orders recorded for ${esc(sess.email)}</strong><p>Orders placed using this email address — including Offline / Manual Bank Transfer requests — automatically appear here with live status, account details, and digital license delivery.</p><a class="btn btn-navy btn-sm" href="../pricing/">Visit Official Store →</a></div>`;
 
     const pfName = document.getElementById('mProfName');
     const pfComp = document.getElementById('mProfCompany');
