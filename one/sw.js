@@ -1,7 +1,7 @@
-// ONE Passport Service Worker v4.8.5 — Zero Cross-Origin Stream Interception + Media Hub Masterclass
+// ONE Passport Service Worker v4.8.6 — Zero Cross-Origin Stream Interception + Media Hub Masterclass
 const BUILD = (function () {
-  try { return new URL(self.location.href).searchParams.get('v') || 'v485_20261218'; }
-  catch (e) { return 'v485_20261218'; }
+  try { return new URL(self.location.href).searchParams.get('v') || 'v486_20261218'; }
+  catch (e) { return 'v486_20261218'; }
 })();
 const CACHE_NAME = 'one-' + BUILD;
 const STATIC_CACHE = 'one-static-' + BUILD;
@@ -13,10 +13,10 @@ const STATIC_ASSETS = [
   './login.html',
   './dashboard.html',
   './call.html',
-  './one-sovereign-runtime.js?v=485',
-  './one-v3-polish.css?v=485',
-  './one-polish.js?v=485',
-  './hls.min.js?v=485',
+  './one-sovereign-runtime.js?v=486',
+  './one-v3-polish.css?v=486',
+  './one-polish.js?v=486',
+  './hls.min.js?v=486',
   './qr.min.js?v=e259e455fb',
   './downloads.html',
   './blog.html',
