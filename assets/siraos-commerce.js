@@ -1332,6 +1332,7 @@
     smartResolvePostal,
     detectVisitorGeo,
     getVisitorGeo: () => visitorGeo,
+    getDetectedLocalCurrencyMeta,
     formatMoney,
     formatUsdExact,
     cartSubtotalUsd,

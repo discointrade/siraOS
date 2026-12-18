@@ -600,7 +600,7 @@
     <div id="receiptWorkspace" style="display:none;"></div>
   </main>
 
-  <script src="../assets/siraos-commerce.js?v=10.17"></script>
+  <script src="../assets/siraos-commerce.js?v=10.18"></script>
   <script>
     let paypalSdkLoaded = false, paypalSdkLoading = false, lastRenderedTotal = '';
     let squareSdkPromise = null, squarePayments = null, squareCard = null, squareMounted = false, squareMountPromise = null;
@@ -654,8 +654,17 @@
       const count = cart.reduce((s, i) => s + i.qty, 0);
       document.getElementById('summaryItemCount').textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
       document.getElementById('summaryTotalDisplay').textContent = SiraCommerce.formatMoney(totalUsd);
-      document.getElementById('summaryUsdNote').textContent =
-        SiraCommerce.getCurrency() === 'USD' ? 'Live settlement in USD' : `Settled live in USD: ${SiraCommerce.formatUsdExact(totalUsd)}`;
+      const localMeta = SiraCommerce.getDetectedLocalCurrencyMeta ? SiraCommerce.getDetectedLocalCurrencyMeta() : { code: 'USD' };
+      const usdNoteEl = document.getElementById('summaryUsdNote');
+      if (SiraCommerce.getCurrency() === 'USD') {
+        if (totalUsd > 0 && localMeta.code && localMeta.code !== 'USD') {
+          usdNoteEl.innerHTML = `<span style="font-weight:700;color:#0F172A;">≈ ${SiraCommerce.formatMoney(totalUsd, localMeta.code)} ${localMeta.code}</span> · ${localMeta.flag} Est. ${localMeta.countryName} · Live settlement in USD`;
+        } else {
+          usdNoteEl.textContent = 'Live settlement in USD';
+        }
+      } else {
+        usdNoteEl.textContent = `Settled live in USD: ${SiraCommerce.formatUsdExact(totalUsd)}`;
+      }
       document.getElementById('sqExactAmount').textContent = `${SiraCommerce.formatUsdExact(totalUsd)} USD`;
       document.getElementById('ppExactAmount').textContent = `${SiraCommerce.formatUsdExact(totalUsd)} USD`;
       document.getElementById('sqBtnAmt').textContent = SiraCommerce.formatUsdExact(totalUsd);
@@ -1327,6 +1336,7 @@
       if (!SiraCommerce.getCart().length) SiraCommerce.addToCart('siraos-pro', false);
 
       window.onSiraCartChange = syncCheckoutUI;
+      window.addEventListener('sira-geo-ready', syncCheckoutUI);
       syncCheckoutUI();
 
       // Mount inline Square Live Card IMMEDIATELY & preload PayPal SDK in parallel so switching tabs is instantaneous!
