@@ -194,16 +194,16 @@
                     <div class="field">
                       <label for="coOfflineCurrency">2. Preferred Settlement Currency</label>
                       <select id="coOfflineCurrency">
-                        <option value="NGN">🇳🇬 NGN — Fidelity Bank Corporate (4011143531 · Instant NIBSS)</option>
-                        <option value="USD">🇺🇸 USD — Request Domiciliary / US Wire Account</option>
-                        <option value="GBP">🇬🇧 GBP — Request UK Transfer / Domiciliary Account</option>
-                        <option value="EUR">🇪🇺 EUR — Request Eurozone SEPA / IBAN Wire</option>
-                        <option value="INTL">🌍 Other Local Currency / International Wire</option>
+                        <option value="NGN">🇳🇬 NGN — Fidelity Bank (4011143531)</option>
+                        <option value="USD">🇺🇸 USD — Request Domiciliary / Wire</option>
+                        <option value="GBP">🇬🇧 GBP — Request UK / GBP Account</option>
+                        <option value="EUR">🇪🇺 EUR — Request SEPA / EUR Wire</option>
+                        <option value="INTL">🌍 Other Currency / Intl Wire</option>
                       </select>
                     </div>
                     <div class="field">
-                      <label for="coOfflineNote">Transfer Reference or Account Note (Optional)</label>
-                      <input id="coOfflineNote" type="text" placeholder="e.g. Paid via Fidelity Bank / request USD wire details">
+                      <label for="coOfflineNote">Transfer Reference or Note (Optional)</label>
+                      <input id="coOfflineNote" type="text" placeholder="e.g. Fidelity ref or USD wire note">
                     </div>
                   </div>
                   <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; padding-top:10px; border-top:1px solid #d1fae5; font-size:0.75rem; color:#1e293b;">
@@ -439,6 +439,18 @@
       if (offCurrSel && !offCurrSel.dataset.userChanged) {
         const cur = UEC.getCurrency();
         if (['NGN','USD','GBP','EUR'].includes(cur)) offCurrSel.value = cur;
+      }
+      if (offCurrSel && !offCurrSel.dataset.boundChange) {
+        offCurrSel.dataset.boundChange = '1';
+        offCurrSel.addEventListener('change', () => {
+          offCurrSel.dataset.userChanged = '1';
+          const btn = document.getElementById('placeOrderBtn');
+          if (btn && !btn.disabled && isOfflineSelected()) {
+            btn.innerHTML = offCurrSel.value === 'NGN'
+              ? '🏦 Complete Order &amp; Lock Fidelity Bank Transfer (4011143531) →'
+              : '🏦 Complete Order &amp; Request International Account →';
+          }
+        });
       }
 
       host.querySelectorAll('input[name="gateway"]').forEach((r) => {
