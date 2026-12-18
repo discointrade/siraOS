@@ -1,26 +1,61 @@
 {
-  "schemaVersion": "10.1.0",
-  "publishedAt": "2026-12-15T15:00:00Z",
+  "schemaVersion": "10.2.0",
+  "publishedAt": "2026-12-18T12:00:00Z",
+  "globalImmunityUrl": "https://sir-a-studio-payments.discointrade-378.workers.dev/api/telemetry/immunity-rules",
   "channels": {
     "stable": {
-      "latestVersion": "10.0.1 LTS",
-      "codename": "Sovereign Living Quartz (Zero-Lag + ONE Passport)",
-      "releaseDate": "2026-12-15",
+      "latestVersion": "10.0.2 LTS",
+      "codename": "Sovereign Living Quartz (HyperBoost v10.3 + Living Sentinel Immunity)",
+      "releaseDate": "2026-12-18",
       "isoUrl": "https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso",
+      "isoSha256": "54ed1365819f29364d7f3cce6a09f067ef2b6bfabe15e3ae543c069d66bcc601",
+      "isoSizeMB": 233.6,
+      "patchBundles": {
+        "arm64": {
+          "url": "https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraos-ota-patch-10.0.2-arm64.tar.gz",
+          "sha256": "3437beb6bd1c77ee0f80b72d675736e8ac428f8b06e2d1b8ec358fa6ccc8ac5e"
+        },
+        "amd64": {
+          "url": "https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraos-ota-patch-10.0.2-all.tar.gz",
+          "sha256": "ba735fc213c1633412fafd3c99c54efbdba818c90f75fc2122410560cfee3898"
+        },
+        "all": {
+          "url": "https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraos-ota-patch-10.0.2-all.tar.gz",
+          "sha256": "ba735fc213c1633412fafd3c99c54efbdba818c90f75fc2122410560cfee3898"
+        }
+      },
       "highlights": [
-        "95% idle CPU reduction in siraos-shell & zero-flicker VSync compositing",
-        "Multi-professional all-printers compatibility (HP, Canon, Epson, Brother, Xerox, Ricoh, Lexmark, Kyocera, Samsung, AirPrint/IPP)",
-        "ONE Passport (1Passport) flagship Ping PIN messenger & HD VoIP support integration",
-        "Parallel background update detection inside SelfHeal",
-        "Zero-knowledge auto-programmable onboarding & 15-day network-time trial activation"
+        "Permanent fix for siraos-hyperengine CPU scheduling contention: CEF renderers/utility clamped to nice 0 while Xorg (-12), siraos-wm (-11), GPU (-9) & shell (-8) retain real-time priority",
+        "Fixed Linux 15-character comm truncation in Living Sentinel so WebKit & CEF workers are accurately tracked and managed",
+        "Fixed /run/siraos/heal-requests sticky IPC permissions (01777) & null-safe GTK4 siraos-heal-dialog so Apply Instant AI Self-Heal always locks permanent zero-repeat immunity",
+        "Sustained multi-core saturation threshold (>=12s at >=68% PSI + >=65% core load) eliminates transient false-positive hang popups",
+        "Automatic fleet-wide sync with Sir A Studios Global AI Immunity Database (/api/telemetry/immunity-rules)",
+        "Refined enlarged OmniDesk launcher showing full bottom app row + Chrome 158 full-parity Sir A Browser"
       ],
-      "promptRestart": true
+      "promptRestart": false
     },
     "enterprise-lts": {
-      "latestVersion": "10.0.1 LTS",
+      "latestVersion": "10.0.2 LTS",
       "codename": "Sovereign Living Quartz Enterprise",
-      "releaseDate": "2026-12-15",
-      "promptRestart": true
+      "releaseDate": "2026-12-18",
+      "isoUrl": "https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso",
+      "isoSha256": "54ed1365819f29364d7f3cce6a09f067ef2b6bfabe15e3ae543c069d66bcc601",
+      "isoSizeMB": 233.6,
+      "patchBundles": {
+        "arm64": {
+          "url": "https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraos-ota-patch-10.0.2-arm64.tar.gz",
+          "sha256": "3437beb6bd1c77ee0f80b72d675736e8ac428f8b06e2d1b8ec358fa6ccc8ac5e"
+        },
+        "amd64": {
+          "url": "https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraos-ota-patch-10.0.2-all.tar.gz",
+          "sha256": "ba735fc213c1633412fafd3c99c54efbdba818c90f75fc2122410560cfee3898"
+        },
+        "all": {
+          "url": "https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraos-ota-patch-10.0.2-all.tar.gz",
+          "sha256": "ba735fc213c1633412fafd3c99c54efbdba818c90f75fc2122410560cfee3898"
+        }
+      },
+      "promptRestart": false
     }
   }
 }
