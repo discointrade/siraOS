@@ -10,17 +10,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7.1">
+  <link rel="stylesheet" href="styles.css?v=8.0">
   <style>
     .pd-shell { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: start; }
-    .pd-gallery-card { background: #ffffff; border: 1px solid var(--line); border-radius: 26px; padding: 26px; box-shadow: 0 20px 54px -26px rgba(4,13,36,0.16); position: sticky; top: 96px; }
-    .pd-stage { aspect-ratio: 4 / 3; background: #ffffff; border-radius: 18px; border: 1px solid rgba(4,13,36,0.07); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 18px; position: relative; cursor: zoom-in; }
+    .pd-gallery-card { background: linear-gradient(180deg, #ffffff 0%, #eff8ff 100%); border: 1.5px solid #bce2fb; border-radius: 26px; padding: 26px; box-shadow: 0 26px 60px -24px rgba(18, 111, 172, 0.30), 0 10px 24px -12px rgba(0, 162, 124, 0.16); position: sticky; top: 96px; }
+    .pd-stage { aspect-ratio: 4 / 3; background: linear-gradient(180deg, #ffffff 0%, #e7f6ff 100%); border-radius: 18px; border: 1.5px solid #c4e4f9; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 18px; position: relative; cursor: zoom-in; }
     .pd-stage img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .35s ease; }
     .pd-stage.zoomed img { transform: scale(1.48); cursor: zoom-out; }
     .pd-trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
-    .pd-trust-pill { background: #f6f9fe; border: 1px solid #dce6f5; border-radius: 14px; padding: 11px 12px; font-size: 0.76rem; font-weight: 700; color: #0a1b44; line-height: 1.35; }
+    .pd-trust-pill { background: linear-gradient(180deg, #ffffff 0%, #e7f6ff 100%); border: 1px solid #b5e0fc; box-shadow: 0 10px 22px -14px rgba(18, 111, 172, 0.22); border-radius: 14px; padding: 11px 12px; font-size: 0.76rem; font-weight: 700; color: #0a1b44; line-height: 1.35; }
     .pd-info-card { background: #ffffff; border: 1px solid var(--line); border-radius: 26px; padding: 28px; box-shadow: 0 16px 44px -24px rgba(4,13,36,0.12); }
-    .pd-price-box { background: linear-gradient(135deg, #040d24 0%, #0e245c 100%); color: #ffffff; border-radius: 20px; padding: 20px 22px; margin: 18px 0; }
+    .pd-price-box { background: linear-gradient(135deg, #0848a0 0%, #126fac 56%, #00a27c 100%); color: #ffffff; box-shadow: 0 22px 48px -20px rgba(8, 72, 160, 0.48); border-radius: 20px; padding: 20px 22px; margin: 18px 0; }
     .pd-qty-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 18px 0 12px; }
     .pd-qty-box { display: inline-flex; align-items: center; border: 1.5px solid var(--line-strong); border-radius: 999px; overflow: hidden; background: #fff; }
     .pd-qty-box button { width: 38px; height: 42px; border: 0; background: #f3f6fc; font-size: 1.1rem; font-weight: 900; color: #040d24; cursor: pointer; }
@@ -29,7 +29,7 @@
     .pd-spec-cell { background: #f8fafd; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
     .pd-spec-cell span { display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
     .pd-spec-cell strong { display: block; font-size: 0.88rem; color: #040d24; margin-top: 3px; }
-    .pd-ai-card { margin-top: 26px; background: linear-gradient(155deg, #06132f 0%, #0d255b 100%); color: #ffffff; border-radius: 24px; padding: 24px; border: 1px solid rgba(125,211,252,0.28); }
+    .pd-ai-card { margin-top: 26px; background: linear-gradient(145deg, #0848a0 0%, #126fac 56%, #0e7c7b 100%); color: #ffffff; box-shadow: 0 28px 64px -24px rgba(8, 72, 160, 0.45); border-radius: 24px; padding: 24px; border: 1px solid rgba(125,211,252,0.28); }
     .pd-ai-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 14px; }
     .pd-ai-chip { background: rgba(255,255,255,0.10); border: 1px solid rgba(148,194,255,0.32); color: #e2eeff; border-radius: 999px; padding: 7px 13px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all .18s; }
     .pd-ai-chip:hover { background: rgba(56,189,248,0.24); border-color: #7dd3fc; color: #fff; }
@@ -99,6 +99,15 @@
               </div>
 
               <div id="pdSplitNotice" style="display:none; padding:11px 14px; border-radius:14px; background:#fffbeb; border:1px solid #fde68a; color:#92400e; font-size:0.82rem; font-weight:700; margin-bottom:14px;"></div>
+
+                            <!-- INTERACTIVE OPTICAL LENS / BIOMEDICAL CARE PACKAGE CUSTOMIZER -->
+              <div class="uec-config-box" id="pdConfigBox">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:0.84rem;color:#0848a0;" id="pdConfigTitle">✦ Customize Your Clinical / Lens Package</strong>
+                  <span style="font-size:0.74rem;font-weight:800;color:#358345;" id="pdConfigSub">Optional Add-On</span>
+                </div>
+                <div class="uec-config-grid" id="pdConfigGrid"></div>
+              </div>
 
               <div class="pd-qty-row">
                 <div class="pd-qty-box">
@@ -218,6 +227,44 @@
       document.getElementById('pdDemoLink').href = isFrame ? `book?type=optical&frame=${encodeURIComponent(prod.sku)}` : `book?type=demo&item=${encodeURIComponent(prod.description)}`;
       document.getElementById('pdDemoLink').textContent = isFrame ? '👓 Book Free Clinic Frame Fitting' : '📅 Book Live Showroom Demo';
       document.getElementById('pdWaLink').href = `https://wa.me/${UEC.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hello Unique Eye Centre, I am viewing ${prod.description} (SKU: ${prod.sku}, Price: ${UEC.formatMoney(prod.unit_price)}) and would like a formal quote / availability confirmation.`)}`;
+
+            /* ── Interactive Lens & Biomedical Care Customizer ── */
+      const cfgOpts = isFrame
+        ? [
+            { id: 'frame', label: 'Frame Only (Demo Lenses)', deltaNgn: 0, note: 'Included · Free VI/Lagos Fitting' },
+            { id: 'blue167', label: '1.67 Blue-Shield Anti-Glare Rx', deltaNgn: 38000, note: '+$25 / +₦38,000 · Screen & UV400' },
+            { id: 'photo', label: 'Photochromic Transition UV400', deltaNgn: 68000, note: '+$44 / +₦68,000 · Auto-Darkening' },
+            { id: 'prog', label: 'HD Varifocal Progressive Lenses', deltaNgn: 125000, note: '+$81 / +₦125,000 · Distance + Reading' }
+          ]
+        : [
+            { id: 'std', label: 'Standard 1-Yr Official OEM Warranty', deltaNgn: 0, note: 'Included · Keeler/OEM Factory Seal' },
+            { id: 'calib', label: '+ Biomedical On-Site Installation', deltaNgn: 75000, note: '+$49 / +₦75,000 · Engineer Setup' },
+            { id: 'care3', label: '+ 3-Yr Extended Biomedical Care', deltaNgn: 185000, note: '+$120 / +₦185,000 · Priority Spares' },
+            { id: 'lpo', label: 'Hospital LPO / Bulk Tier (3+ Units)', deltaNgn: 0, note: 'Up to 15% Institutional Rebate' }
+          ];
+      window.__uecActiveAddon = cfgOpts[0];
+      const cfgTitle = document.getElementById('pdConfigTitle');
+      const cfgGrid = document.getElementById('pdConfigGrid');
+      if (cfgTitle) cfgTitle.textContent = isFrame ? '👓 Custom Prescription Lens Package (Optional)' : '🛠️ Biomedical Commissioning & OEM Care Tier';
+      function renderConfigGrid() {
+        if (!cfgGrid) return;
+        cfgGrid.innerHTML = cfgOpts.map((o) => `
+          <button type="button" class="uec-config-opt ${window.__uecActiveAddon.id === o.id ? 'active' : ''}" onclick="selectPdConfig('${o.id}')">
+            <strong>${o.label}</strong>
+            <span>${o.note}</span>
+          </button>`).join('');
+        const base = Number(prod.unit_price || 0);
+        const total = base > 0 ? base + Number(window.__uecActiveAddon.deltaNgn || 0) : 0;
+        const pEl = document.getElementById('pdPriceDisplay');
+        if (pEl && total > 0) pEl.textContent = UEC.formatMoney(total);
+        const subEl = document.getElementById('pdConfigSub');
+        if (subEl) subEl.textContent = window.__uecActiveAddon.deltaNgn > 0 ? `Selected: +${UEC.formatMoney(window.__uecActiveAddon.deltaNgn)}` : window.__uecActiveAddon.label;
+      }
+      window.selectPdConfig = function (id) {
+        window.__uecActiveAddon = cfgOpts.find((x) => x.id === id) || cfgOpts[0];
+        renderConfigGrid();
+      };
+      renderConfigGrid();
 
       document.getElementById('pdSpecsGrid').innerHTML = (specs || []).map((s) => `
         <div class="pd-spec-cell">

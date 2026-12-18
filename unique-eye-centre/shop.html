@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7.1">
+  <link rel="stylesheet" href="styles.css?v=8.0">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -81,15 +81,131 @@
         </div>
 
         <div class="products-grid" id="productsGrid"></div>
+
+        <!-- INTERACTIVE HOSPITAL LPO VOLUME SAVINGS & CLINIC ROI ESTIMATOR -->
+        <div class="uec-master-tool-card" id="lpoRoiCalculator" style="margin-top:34px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px;">
+            <div>
+              <span class="bento-pill">🏥 HOSPITAL PROCUREMENT &amp; CLINIC ROI ENGINE</span>
+              <h3 style="margin:8px 0 4px;font-size:1.38rem;color:#0848a0;">Institutional LPO Volume Discount &amp; Payback Estimator</h3>
+              <p style="margin:0;font-size:0.86rem;color:#365978;">Estimate tiered institutional savings (5%–15%) and projected monthly diagnostic return across Keeler, iCare, Zeiss &amp; Labomed deployments.</p>
+            </div>
+            <a href="checkout?mode=lpo" class="btn btn-primary btn-sm">🧾 Generate Stamped Hospital LPO →</a>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:end;">
+            <div class="field">
+              <label for="roiTierSel" style="font-size:0.78rem;font-weight:800;color:#0848a0;">Facility Profile</label>
+              <select id="roiTierSel" onchange="calcLpoRoi()" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid #b5e0fc;background:#fff;font-weight:700;">
+                <option value="private">Private Eye Clinic / Optometry Practice</option>
+                <option value="hospital">Multi-Chair Eye Hospital / NGO Mission</option>
+                <option value="teaching">Federal Teaching Hospital / State Ministry</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="roiQtyRange" style="font-size:0.78rem;font-weight:800;color:#0848a0;">Equipment / Suite Quantity: <strong id="roiQtyVal" style="color:#126fac;">4 Units</strong></label>
+              <input id="roiQtyRange" type="range" min="1" max="20" value="4" oninput="calcLpoRoi()" style="width:100%;accent-color:#126fac;">
+            </div>
+            <div class="field">
+              <label for="roiPatientsRange" style="font-size:0.78rem;font-weight:800;color:#0848a0;">Daily Diagnostic Patients: <strong id="roiPatVal" style="color:#358345;">25 / day</strong></label>
+              <input id="roiPatientsRange" type="range" min="5" max="120" step="5" value="25" oninput="calcLpoRoi()" style="width:100%;accent-color:#358345;">
+            </div>
+          </div>
+          <div id="roiOutputGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-top:18px;"></div>
+        </div>
       </div>
     </section>
+
+    <!-- FLOATING SIDE-BY-SIDE COMPARE DOCK & MODAL -->
+    <div class="uec-compare-dock" id="uecCompareDock" aria-live="polite">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span style="padding:4px 10px;border-radius:999px;background:rgba(26,210,208,0.22);color:#7ef9f6;font-size:0.72rem;font-weight:900;">⚖️ CLINICAL COMPARE</span>
+        <span id="compareDockNames" style="font-size:0.82rem;font-weight:700;">0 / 3 items selected</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="btn btn-white-glow btn-sm" onclick="openUecCompareModal()">Compare Side-by-Side →</button>
+        <button type="button" class="btn btn-glass-light btn-sm" onclick="clearUecCompare()">Clear</button>
+      </div>
+    </div>
+    <div class="uec-compare-modal-bg" id="uecCompareModal" role="dialog" aria-modal="true" aria-label="Side-by-Side Equipment Comparison">
+      <div class="uec-compare-modal">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+          <div>
+            <span class="bento-pill">⚖️ SIDE-BY-SIDE SPECIFICATION MATRIX</span>
+            <h3 style="margin:6px 0 0;font-size:1.35rem;color:#0848a0;">Clinical Equipment &amp; Eyewear Comparison</h3>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeUecCompareModal()">✕ Close</button>
+        </div>
+        <div id="compareModalBody" style="overflow-x:auto;"></div>
+      </div>
+    </div>
   </main>
 
   <div id="uecFooterHost"></div>
 
   <script src="core.js?v=7.0"></script>
   <script>
-    const shopState = { cat: 'ALL', brand: 'ALL', avail: 'ALL', search: '', sort: 'sn-asc' };
+        const shopState = { cat: 'ALL', brand: 'ALL', avail: 'ALL', search: '', sort: 'sn-asc' };
+    let compareIds = [];
+
+    window.toggleUecCompare = function (id) {
+      if (compareIds.includes(id)) compareIds = compareIds.filter((x) => x !== id);
+      else {
+        if (compareIds.length >= 3) { UEC.showToast('You can compare up to 3 items side-by-side.', true); return; }
+        compareIds.push(id);
+      }
+      syncCompareDock();
+      renderShop();
+    };
+    window.clearUecCompare = function () { compareIds = []; syncCompareDock(); renderShop(); };
+    function syncCompareDock() {
+      const dock = document.getElementById('uecCompareDock');
+      const lbl = document.getElementById('compareDockNames');
+      if (!dock || !lbl) return;
+      dock.classList.toggle('open', compareIds.length > 0);
+      const inv = UEC.loadData().inventory || [];
+      const names = compareIds.map((id) => inv.find((x) => x.id === id)?.description).filter(Boolean);
+      lbl.textContent = names.length ? `${names.length} / 3: ${names.map((n) => n.slice(0, 26)).join(' · ')}` : '0 / 3 items selected';
+    }
+    window.openUecCompareModal = function () {
+      const inv = UEC.loadData().inventory || [];
+      const items = compareIds.map((id) => inv.find((x) => x.id === id)).filter(Boolean);
+      if (!items.length) return;
+      const body = document.getElementById('compareModalBody');
+      body.innerHTML = `<table class="admin-table" style="width:100%;min-width:540px;">
+        <thead><tr><th style="width:150px;">Specification</th>${items.map((p) => `<th><strong style="color:#0848a0;">${p.description}</strong></th>`).join('')}</tr></thead>
+        <tbody>
+          <tr><td><strong>Studio Photo</strong></td>${items.map((p) => `<td><img src="${p.image_url}" alt="${p.description}" style="height:82px;width:auto;object-fit:contain;background:#f2f9ff;padding:6px;border-radius:10px;"></td>`).join('')}</tr>
+          <tr><td><strong>Brand / OEM</strong></td>${items.map((p) => `<td><span class="bento-pill">${p.brand}</span></td>`).join('')}</tr>
+          <tr><td><strong>Category</strong></td>${items.map((p) => `<td>${p.catLabel || p.category}</td>`).join('')}</tr>
+          <tr><td><strong>SKU / Serial</strong></td>${items.map((p) => `<td><code>${p.sku}</code></td>`).join('')}</tr>
+          <tr><td><strong>Live Stock</strong></td>${items.map((p) => `<td>${p.quantity > 0 ? `<strong style="color:#358345;">✓ ${p.quantity} In Stock</strong>` : `<strong style="color:#b45309;">⏳ Backorder (${p.backorder_lead_time})</strong>`}</td>`).join('')}</tr>
+          <tr><td><strong>Unit Price</strong></td>${items.map((p) => `<td><strong style="font-size:1.05rem;color:#0848a0;">${p.unit_price > 0 ? UEC.formatMoney(p.unit_price) : 'Quote / Call'}</strong></td>`).join('')}</tr>
+          <tr><td><strong>Action</strong></td>${items.map((p) => `<td><button type="button" class="btn btn-primary btn-sm" onclick="UEC.addToCart(${p.id}, 1); closeUecCompareModal();">+ Add to Cart</button></td>`).join('')}</tr>
+        </tbody></table>`;
+      document.getElementById('uecCompareModal').classList.add('open');
+    };
+    window.closeUecCompareModal = function () { document.getElementById('uecCompareModal')?.classList.remove('open'); };
+
+    window.calcLpoRoi = function () {
+      const tier = document.getElementById('roiTierSel')?.value || 'private';
+      const qty = Number(document.getElementById('roiQtyRange')?.value || 4);
+      const pats = Number(document.getElementById('roiPatientsRange')?.value || 25);
+      document.getElementById('roiQtyVal').textContent = `${qty} Unit${qty > 1 ? 's' : ''}`;
+      document.getElementById('roiPatVal').textContent = `${pats} / day`;
+      const discPct = qty >= 10 || tier === 'teaching' ? 15 : qty >= 5 || tier === 'hospital' ? 10 : qty >= 3 ? 5 : 0;
+      const avgUnitNgn = 1850000;
+      const grossNgn = qty * avgUnitNgn;
+      const saveNgn = Math.round(grossNgn * (discPct / 100));
+      const monthlyRevNgn = pats * 24 * 18500;
+      const paybackMo = Math.max(1, Math.round((grossNgn - saveNgn) / Math.max(1, monthlyRevNgn)));
+      const host = document.getElementById('roiOutputGrid');
+      if (host) {
+        host.innerHTML = `
+          <div style="padding:14px 16px;border-radius:16px;background:#ffffff;border:1.5px solid #b5e0fc;"><small style="color:#47627d;font-weight:800;display:block;">LPO VOLUME REBATE</small><strong style="font-family:var(--font-display);font-size:1.35rem;color:#358345;">${discPct}% OFF</strong><span style="font-size:0.74rem;color:#47627d;display:block;">Saves ${UEC.formatMoney(saveNgn)}</span></div>
+          <div style="padding:14px 16px;border-radius:16px;background:#ffffff;border:1.5px solid #b5e0fc;"><small style="color:#47627d;font-weight:800;display:block;">EST. MONTHLY DIAGNOSTIC REV.</small><strong style="font-family:var(--font-display);font-size:1.35rem;color:#0848a0;">${UEC.formatMoney(monthlyRevNgn)}</strong><span style="font-size:0.74rem;color:#47627d;display:block;">Based on ${pats} exams/day</span></div>
+          <div style="padding:14px 16px;border-radius:16px;background:#ffffff;border:1.5px solid #b5e0fc;"><small style="color:#47627d;font-weight:800;display:block;">PROJECTED PAYBACK</small><strong style="font-family:var(--font-display);font-size:1.35rem;color:#126fac;">~${paybackMo} Months</strong><span style="font-size:0.74rem;color:#47627d;display:block;">+ Engineer Commissioning</span></div>`;
+      }
+    };
 
     function renderShop() {
       const data = UEC.loadData();
@@ -142,15 +258,18 @@
               <span class="prod-brand-pill">${isFrame ? p.sku : 'S/N #' + p.sn}</span>
             </a>
             <div class="prod-body">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
                 <span class="prod-cat" style="margin:0;">${p.catLabel}</span>
-                <span class="stock-pill ${stCls}">${stTxt}</span>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <button type="button" class="uec-compare-btn ${compareIds.includes(p.id) ? 'active' : ''}" onclick="toggleUecCompare(${p.id})">⚖️ ${compareIds.includes(p.id) ? 'Added' : 'Compare'}</button>
+                  <span class="stock-pill ${stCls}">${stTxt}</span>
+                </div>
               </div>
               <h3 class="prod-title"><a href="${prodHref}" style="color:inherit;text-decoration:none;">${p.description}</a></h3>
               <p class="prod-desc">${p.short_desc}</p>
               <div class="prod-price-row">
                 <span class="prod-price">${p.unit_price > 0 ? UEC.formatMoney(p.unit_price) : 'Quote / Call'}</span>
-                <span class="prod-unit">${isFrame ? `<a href="book?type=optical&frame=${encodeURIComponent(p.sku)}" style="color:#fde68a;font-weight:800;text-decoration:underline;">👓 Free Clinic Fitting</a>` : `Backorder Est: <strong>${p.backorder_lead_time}</strong>`}</span>
+                <span class="prod-unit">${isFrame ? `<a href="book?type=optical&frame=${encodeURIComponent(p.sku)}" style="color:#126fac;font-weight:800;text-decoration:underline;">👓 Free Clinic Fitting</a>` : `Backorder Est: <strong>${p.backorder_lead_time}</strong>`}</span>
               </div>
               <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
                 <a href="${prodHref}" class="btn btn-outline btn-sm" style="white-space:nowrap;">View Details</a>
@@ -176,6 +295,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       UEC.mountShell('shop', { darkHeroTop: true });
+      calcLpoRoi();
       const params = new URLSearchParams(window.location.search);
       if (params.get('cat')) {
         shopState.cat = params.get('cat');

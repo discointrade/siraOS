@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7.1">
+  <link rel="stylesheet" href="styles.css?v=8.0">
   <link rel="stylesheet" href="foundation.css?v=2.0">
 </head>
 <body>
@@ -202,7 +202,7 @@
         </div>
 
         <div class="bento-grid">
-          <article class="bento-card bento-wide" data-specular data-reveal="up" data-delay="1" style="background:linear-gradient(135deg,#071430 0%,#0f2957 55%,#210a16 100%);color:#f8fbff;border-color:rgba(56,189,248,0.34);">
+          <article class="bento-card bento-wide" data-specular data-reveal="up" data-delay="1" style="background:linear-gradient(135deg,#0848a0 0%,#126fac 54%,#00a27c 100%);color:#f8fbff;border-color:rgba(56,189,248,0.34);">
             <div class="bento-top">
               <span class="bento-pill" style="background:rgba(14,165,233,0.22);color:#7dd3fc;">3 ISOLATED APPS · ANDROID APK &amp; iOS</span>
               <span class="bento-origin" style="color:#cbd5e1;">📱 Patient AI · Clinic OS · Partner Pro</span>
@@ -265,6 +265,54 @@
         <div class="products-grid" id="homeFeaturedGrid"></div>
         <div style="text-align:center; margin-top:34px;" data-reveal="up">
           <a href="shop" class="btn btn-navy btn-lg">Explore Complete Live Inventory (All 82 Products &amp; Frames) →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 20/20 DIGITAL VISUAL ACUITY & CONTRAST QUICK-SCREENER (MASTERCLASS FLAGSHIP TOOL) -->
+    <section class="sec sec-mist" id="digitalVisionScreener" style="padding:52px 0;">
+      <div class="wrap">
+        <div class="uec-master-tool-card" data-reveal="up">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px;">
+            <div>
+              <div class="eyebrow" style="margin-bottom:8px;"><span class="eyebrow-dot"></span><span>Interactive Clinical Screening · Unique Eye Centre Flagship</span></div>
+              <h2 style="margin:0 0 6px;font-size:clamp(1.45rem,2.8vw,2.05rem);color:#0848a0;">60-Second <span class="grad-text">20/20 Visual Acuity &amp; Contrast</span> Quick-Check.</h2>
+              <p style="margin:0;font-size:0.88rem;color:#365978;max-width:680px;">Hold your screen at normal reading distance, cover one eye at a time, and slide from <strong>20/100</strong> down to <strong>20/20</strong> to preview acuity &amp; contrast readiness before booking a clinical Keeler/iCare exam.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="book?type=eye-exam" class="btn btn-primary btn-sm">📅 Book Full Clinical Exam →</a>
+              <a href="vision-ai/patient" class="btn btn-outline btn-sm">📱 Open Vision AI 3D Scan</a>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,0.9fr);gap:22px;align-items:center;">
+            <div class="snellen-stage">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;font-weight:800;color:#126fac;">
+                <span id="snellenLineTag">Line 3 · 20/40 Standard Print</span>
+                <span id="snellenContrastTag">Contrast: 100%</span>
+              </div>
+              <div class="snellen-letters" id="snellenLetters" style="font-size:2.4rem;">F P T O Z</div>
+              <div style="font-size:0.74rem;color:#47627d;">Educational pre-screening only — not a substitute for comprehensive clinical optometry.</div>
+            </div>
+
+            <div style="display:grid;gap:14px;">
+              <div>
+                <label for="snellenSlider" style="font-size:0.8rem;font-weight:800;color:#0848a0;display:flex;justify-content:space-between;">
+                  <span>Acuity Step (20/100 → 20/20)</span><strong id="snellenValLbl" style="color:#126fac;">20/40</strong>
+                </label>
+                <input id="snellenSlider" type="range" min="1" max="5" value="3" oninput="updateSnellenTest()" style="width:100%;accent-color:#126fac;margin-top:6px;">
+              </div>
+              <div>
+                <label for="contrastSlider" style="font-size:0.8rem;font-weight:800;color:#0848a0;display:flex;justify-content:space-between;">
+                  <span>Contrast Sensitivity Level</span><strong id="contrastValLbl" style="color:#358345;">100%</strong>
+                </label>
+                <input id="contrastSlider" type="range" min="15" max="100" step="5" value="100" oninput="updateSnellenTest()" style="width:100%;accent-color:#358345;margin-top:6px;">
+              </div>
+              <div id="snellenAdviceBox" style="padding:12px 14px;border-radius:14px;background:#e7f6ff;border:1px solid #9fd4f8;font-size:0.8rem;color:#0848a0;font-weight:700;line-height:1.5;">
+                ✓ Can you read all 5 letters clearly with each eye separately? Slide right to test <strong>20/25</strong> &amp; <strong>20/20</strong> sharpness, or lower contrast to check early cataract/glare sensitivity.
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -517,6 +565,29 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+            /* ── Interactive 20/20 Snellen Acuity & Contrast Screener ── */
+      const SNELLEN_STEPS = {
+        1: { label: '20/100', desc: 'Line 1 · 20/100 Large Print', size: '3.6rem', letters: 'E  F  P', advice: 'If 20/100 letters look blurry, schedule a priority refractive &amp; cataract evaluation at Victoria Island HQ or your nearest Lagos branch.' },
+        2: { label: '20/70', desc: 'Line 2 · 20/70 Headline', size: '2.9rem', letters: 'T O Z L', advice: 'Struggling at 20/70 suggests uncorrected myopia, astigmatism, or presbyopia — book a quick digital refraction &amp; free optical frame fitting.' },
+        3: { label: '20/40', desc: 'Line 3 · 20/40 Driving Standard', size: '2.2rem', letters: 'L P E D F', advice: '20/40 is the common driving clarity baseline. Slide right to test sharper 20/25 and 20/20 clinical reading acuity.' },
+        4: { label: '20/25', desc: 'Line 4 · 20/25 Near-Sharp', size: '1.55rem', letters: 'P E C F D T', advice: 'Strong clarity! Test lowering the contrast slider to 25% — difficulty at low contrast can be an early cue for an annual iCare IOP &amp; OCT check.' },
+        5: { label: '20/20', desc: 'Line 5 · 20/20 Optimal Acuity', size: '1.12rem', letters: 'E D F C Z P', advice: 'Excellent 20/20 acuity! Keep your vision sharp with yearly painless iCare glaucoma screening &amp; 1.67 Blue-Shield digital protection.' }
+      };
+      window.updateSnellenTest = function () {
+        const step = Number(document.getElementById('snellenSlider')?.value || 3);
+        const cont = Number(document.getElementById('contrastSlider')?.value || 100);
+        const cfg = SNELLEN_STEPS[step] || SNELLEN_STEPS[3];
+        const el = document.getElementById('snellenLetters');
+        if (el) { el.textContent = cfg.letters; el.style.fontSize = cfg.size; el.style.opacity = String(Math.max(0.15, cont / 100)); }
+        const lt = document.getElementById('snellenLineTag'); if (lt) lt.textContent = cfg.desc;
+        const ct = document.getElementById('snellenContrastTag'); if (ct) ct.textContent = `Contrast: ${cont}%`;
+        const vl = document.getElementById('snellenValLbl'); if (vl) vl.textContent = cfg.label;
+        const cl = document.getElementById('contrastValLbl'); if (cl) cl.textContent = `${cont}%`;
+        const adv = document.getElementById('snellenAdviceBox');
+        if (adv) adv.innerHTML = cont <= 30 ? '💡 <strong>Low-Contrast Test Active:</strong> If letters fade completely below 30% contrast, book an annual painless iCare IOP &amp; Keeler slit-lamp check.' : `✓ ${cfg.advice}`;
+      };
+      updateSnellenTest();
+
       UEC.mountShell('home', { darkHeroTop: true });
       renderHomeDynamic();
       renderHomeHmos();
