@@ -361,6 +361,17 @@
     if (saved && activeLocale.lang !== 'en') {
       applyLocale(activeLocale, { persist: false });
     }
+    // Keep dropdown geo badge informative while primary site display stays USD by default
+    window.addEventListener('sira-geo-ready', (ev) => {
+      const det = ev && ev.detail;
+      if (!det || !det.meta) return;
+      const badge = picker.querySelector('[data-sv-geo-badge]');
+      if (badge) {
+        badge.textContent = det.meta.currency && det.meta.currency !== 'USD'
+          ? `${det.meta.flag} ${det.meta.name} · USD + ${det.meta.currency} est.`
+          : `${det.meta.flag} ${det.meta.name} · USD Primary`;
+      }
+    });
   }
 
   /* ---------- 2. GLOBAL BRAND POLISH (FRAMELESS LOGOS + YOUTUBE RED + MAIL + WEB) ---------- */

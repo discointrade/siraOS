@@ -35,32 +35,32 @@
     { code: 'NL', name: 'Netherlands', flag: '🇳🇱', dial: '+31', phoneEx: '20 794 0100', stateLabel: 'Province', postalLabel: 'Postcode', postalEx: '1012 AB', currency: 'EUR', zipApi: true, zipRe: /^\d{4}\s*[A-Z]{0,2}$/i },
     { code: 'ES', name: 'Spain', flag: '🇪🇸', dial: '+34', phoneEx: '91 123 45 67', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '28001', currency: 'EUR', zipApi: true, zipRe: /^\d{5}$/ },
     { code: 'IT', name: 'Italy', flag: '🇮🇹', dial: '+39', phoneEx: '06 5550 1234', stateLabel: 'Province', postalLabel: 'CAP', postalEx: '00118', currency: 'EUR', zipApi: true, zipRe: /^\d{5}$/ },
-    { code: 'CH', name: 'Switzerland', flag: '🇨🇭', dial: '+41', phoneEx: '44 555 01 99', stateLabel: 'Canton', postalLabel: 'Postal Code', postalEx: '8001', currency: 'EUR', zipApi: true, zipRe: /^\d{4}$/ },
-    { code: 'SE', name: 'Sweden', flag: '🇸🇪', dial: '+46', phoneEx: '8 555 01 23', stateLabel: 'County', postalLabel: 'Postal Code', postalEx: '111 22', currency: 'EUR', zipApi: true, zipRe: /^\d{3}\s*\d{2}$/ },
+    { code: 'CH', name: 'Switzerland', flag: '🇨🇭', dial: '+41', phoneEx: '44 555 01 99', stateLabel: 'Canton', postalLabel: 'Postal Code', postalEx: '8001', currency: 'CHF', zipApi: true, zipRe: /^\d{4}$/ },
+    { code: 'SE', name: 'Sweden', flag: '🇸🇪', dial: '+46', phoneEx: '8 555 01 23', stateLabel: 'County', postalLabel: 'Postal Code', postalEx: '111 22', currency: 'SEK', zipApi: true, zipRe: /^\d{3}\s*\d{2}$/ },
     { code: 'IE', name: 'Ireland', flag: '🇮🇪', dial: '+353', phoneEx: '1 555 0199', stateLabel: 'County', postalLabel: 'Eircode', postalEx: 'D02 X285', currency: 'EUR', zipApi: false, zipRe: /^[AC-FHKNPRTV-Y]\d{2}\s*[0-9AC-FHKNPRTV-Y]{4}$/i },
-    { code: 'AU', name: 'Australia', flag: '🇦🇺', dial: '+61', phoneEx: '2 9374 4000', stateLabel: 'State / Territory', postalLabel: 'Postcode', postalEx: '2000', currency: 'USD', zipApi: true, zipRe: /^\d{4}$/ },
-    { code: 'NZ', name: 'New Zealand', flag: '🇳🇿', dial: '+64', phoneEx: '9 555 0199', stateLabel: 'Region', postalLabel: 'Postcode', postalEx: '1010', currency: 'USD', zipApi: true, zipRe: /^\d{4}$/ },
-    { code: 'JP', name: 'Japan', flag: '🇯🇵', dial: '+81', phoneEx: '3-5550-1920', stateLabel: 'Prefecture', postalLabel: 'Postal Code', postalEx: '100-0001', currency: 'USD', zipApi: true, zipRe: /^\d{3}-\d{4}$/ },
-    { code: 'SG', name: 'Singapore', flag: '🇸🇬', dial: '+65', phoneEx: '6555 0192', stateLabel: 'District', postalLabel: 'Postal Code', postalEx: '018956', currency: 'USD', zipApi: false, zipRe: /^\d{6}$/ },
-    { code: 'KR', name: 'South Korea', flag: '🇰🇷', dial: '+82', phoneEx: '2-555-0192', stateLabel: 'Province / City', postalLabel: 'Postal Code', postalEx: '04524', currency: 'USD', zipApi: false, zipRe: /^\d{5}$/ },
+    { code: 'AU', name: 'Australia', flag: '🇦🇺', dial: '+61', phoneEx: '2 9374 4000', stateLabel: 'State / Territory', postalLabel: 'Postcode', postalEx: '2000', currency: 'AUD', zipApi: true, zipRe: /^\d{4}$/ },
+    { code: 'NZ', name: 'New Zealand', flag: '🇳🇿', dial: '+64', phoneEx: '9 555 0199', stateLabel: 'Region', postalLabel: 'Postcode', postalEx: '1010', currency: 'NZD', zipApi: true, zipRe: /^\d{4}$/ },
+    { code: 'JP', name: 'Japan', flag: '🇯🇵', dial: '+81', phoneEx: '3-5550-1920', stateLabel: 'Prefecture', postalLabel: 'Postal Code', postalEx: '100-0001', currency: 'JPY', zipApi: true, zipRe: /^\d{3}-\d{4}$/ },
+    { code: 'SG', name: 'Singapore', flag: '🇸🇬', dial: '+65', phoneEx: '6555 0192', stateLabel: 'District', postalLabel: 'Postal Code', postalEx: '018956', currency: 'SGD', zipApi: false, zipRe: /^\d{6}$/ },
+    { code: 'KR', name: 'South Korea', flag: '🇰🇷', dial: '+82', phoneEx: '2-555-0192', stateLabel: 'Province / City', postalLabel: 'Postal Code', postalEx: '04524', currency: 'KRW', zipApi: false, zipRe: /^\d{5}$/ },
     { code: 'AE', name: 'United Arab Emirates', flag: '🇦🇪', dial: '+971', phoneEx: '4 555 0192', stateLabel: 'Emirate', postalLabel: 'PO Box / Postal', postalEx: '00000', currency: 'AED', zipApi: false },
-    { code: 'SA', name: 'Saudi Arabia', flag: '🇸🇦', dial: '+966', phoneEx: '11 555 0192', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '11564', currency: 'USD', zipApi: false },
-    { code: 'IN', name: 'India', flag: '🇮🇳', dial: '+91', phoneEx: '22 5550 1920', stateLabel: 'State', postalLabel: 'PIN Code', postalEx: '400001', currency: 'USD', zipApi: true, zipRe: /^\d{6}$/ },
-    { code: 'BR', name: 'Brazil', flag: '🇧🇷', dial: '+55', phoneEx: '11 5555-0192', stateLabel: 'State', postalLabel: 'CEP', postalEx: '01001-000', currency: 'USD', zipApi: true, zipRe: /^\d{5}-\d{3}$/ },
-    { code: 'MX', name: 'Mexico', flag: '🇲🇽', dial: '+52', phoneEx: '55 5555 0192', stateLabel: 'State', postalLabel: 'Código Postal', postalEx: '06600', currency: 'USD', zipApi: true, zipRe: /^\d{5}$/ },
-    { code: 'ZA', name: 'South Africa', flag: '🇿🇦', dial: '+27', phoneEx: '11 555 0192', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '2001', currency: 'USD', zipApi: true, zipRe: /^\d{4}$/ },
+    { code: 'SA', name: 'Saudi Arabia', flag: '🇸🇦', dial: '+966', phoneEx: '11 555 0192', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '11564', currency: 'SAR', zipApi: false },
+    { code: 'IN', name: 'India', flag: '🇮🇳', dial: '+91', phoneEx: '22 5550 1920', stateLabel: 'State', postalLabel: 'PIN Code', postalEx: '400001', currency: 'INR', zipApi: true, zipRe: /^\d{6}$/ },
+    { code: 'BR', name: 'Brazil', flag: '🇧🇷', dial: '+55', phoneEx: '11 5555-0192', stateLabel: 'State', postalLabel: 'CEP', postalEx: '01001-000', currency: 'BRL', zipApi: true, zipRe: /^\d{5}-\d{3}$/ },
+    { code: 'MX', name: 'Mexico', flag: '🇲🇽', dial: '+52', phoneEx: '55 5555 0192', stateLabel: 'State', postalLabel: 'Código Postal', postalEx: '06600', currency: 'MXN', zipApi: true, zipRe: /^\d{5}$/ },
+    { code: 'ZA', name: 'South Africa', flag: '🇿🇦', dial: '+27', phoneEx: '11 555 0192', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '2001', currency: 'ZAR', zipApi: true, zipRe: /^\d{4}$/ },
     { code: 'NG', name: 'Nigeria', flag: '🇳🇬', dial: '+234', phoneEx: '800 555 0192', stateLabel: 'State / FCT', postalLabel: 'Postal Code', postalEx: '900001', currency: 'NGN', zipApi: false, zipRe: /^\d{6}$/ },
-    { code: 'KE', name: 'Kenya', flag: '🇰🇪', dial: '+254', phoneEx: '20 555 0192', stateLabel: 'County', postalLabel: 'Postal Code', postalEx: '00100', currency: 'USD', zipApi: false },
-    { code: 'GH', name: 'Ghana', flag: '🇬🇭', dial: '+233', phoneEx: '30 555 0192', stateLabel: 'Region', postalLabel: 'Digital Address', postalEx: 'GA-183', currency: 'USD', zipApi: false },
+    { code: 'KE', name: 'Kenya', flag: '🇰🇪', dial: '+254', phoneEx: '20 555 0192', stateLabel: 'County', postalLabel: 'Postal Code', postalEx: '00100', currency: 'KES', zipApi: false },
+    { code: 'GH', name: 'Ghana', flag: '🇬🇭', dial: '+233', phoneEx: '30 555 0192', stateLabel: 'Region', postalLabel: 'Digital Address', postalEx: 'GA-183', currency: 'GHS', zipApi: false },
     { code: 'PT', name: 'Portugal', flag: '🇵🇹', dial: '+351', phoneEx: '21 555 0192', stateLabel: 'District', postalLabel: 'Código Postal', postalEx: '1100-148', currency: 'EUR', zipApi: true, zipRe: /^\d{4}-\d{3}$/ },
-    { code: 'PL', name: 'Poland', flag: '🇵🇱', dial: '+48', phoneEx: '22 555 01 92', stateLabel: 'Voivodeship', postalLabel: 'Postal Code', postalEx: '00-001', currency: 'EUR', zipApi: true, zipRe: /^\d{2}-\d{3}$/ },
-    { code: 'NO', name: 'Norway', flag: '🇳🇴', dial: '+47', phoneEx: '21 55 01 92', stateLabel: 'County', postalLabel: 'Postnummer', postalEx: '0150', currency: 'EUR', zipApi: true, zipRe: /^\d{4}$/ },
-    { code: 'DK', name: 'Denmark', flag: '🇩🇰', dial: '+45', phoneEx: '32 55 01 92', stateLabel: 'Region', postalLabel: 'Postnummer', postalEx: '1050', currency: 'EUR', zipApi: true, zipRe: /^\d{4}$/ },
+    { code: 'PL', name: 'Poland', flag: '🇵🇱', dial: '+48', phoneEx: '22 555 01 92', stateLabel: 'Voivodeship', postalLabel: 'Postal Code', postalEx: '00-001', currency: 'PLN', zipApi: true, zipRe: /^\d{2}-\d{3}$/ },
+    { code: 'NO', name: 'Norway', flag: '🇳🇴', dial: '+47', phoneEx: '21 55 01 92', stateLabel: 'County', postalLabel: 'Postnummer', postalEx: '0150', currency: 'NOK', zipApi: true, zipRe: /^\d{4}$/ },
+    { code: 'DK', name: 'Denmark', flag: '🇩🇰', dial: '+45', phoneEx: '32 55 01 92', stateLabel: 'Region', postalLabel: 'Postnummer', postalEx: '1050', currency: 'DKK', zipApi: true, zipRe: /^\d{4}$/ },
     { code: 'BE', name: 'Belgium', flag: '🇧🇪', dial: '+32', phoneEx: '2 555 01 92', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '1000', currency: 'EUR', zipApi: true, zipRe: /^\d{4}$/ },
     { code: 'AT', name: 'Austria', flag: '🇦🇹', dial: '+43', phoneEx: '1 555 0192', stateLabel: 'State', postalLabel: 'PLZ', postalEx: '1010', currency: 'EUR', zipApi: true, zipRe: /^\d{4}$/ },
-    { code: 'TW', name: 'Taiwan', flag: '🇹🇼', dial: '+886', phoneEx: '2 2555 0192', stateLabel: 'City / County', postalLabel: 'Postal Code', postalEx: '100', currency: 'USD', zipApi: false },
-    { code: 'IL', name: 'Israel', flag: '🇮🇱', dial: '+972', phoneEx: '3-555-0192', stateLabel: 'District', postalLabel: 'Postal Code', postalEx: '61000', currency: 'USD', zipApi: false },
-    { code: 'TR', name: 'Turkey', flag: '🇹🇷', dial: '+90', phoneEx: '212 555 0192', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '34000', currency: 'USD', zipApi: true, zipRe: /^\d{5}$/ }
+    { code: 'TW', name: 'Taiwan', flag: '🇹🇼', dial: '+886', phoneEx: '2 2555 0192', stateLabel: 'City / County', postalLabel: 'Postal Code', postalEx: '100', currency: 'TWD', zipApi: false },
+    { code: 'IL', name: 'Israel', flag: '🇮🇱', dial: '+972', phoneEx: '3-555-0192', stateLabel: 'District', postalLabel: 'Postal Code', postalEx: '61000', currency: 'ILS', zipApi: false },
+    { code: 'TR', name: 'Turkey', flag: '🇹🇷', dial: '+90', phoneEx: '212 555 0192', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '34000', currency: 'TRY', zipApi: true, zipRe: /^\d{5}$/ }
   ];
   const COUNTRY_MAP = Object.fromEntries(COUNTRIES.map(c => [c.code, c]));
 
@@ -105,10 +105,8 @@
             detected: true
           };
           try { sessionStorage.setItem('siraos_geo_v2', JSON.stringify(visitorGeo)); } catch (_) {}
-          if (!localStorage.getItem('siraos_currency_manual')) {
-            const c = COUNTRY_MAP[matched].currency;
-            if (CURRENCIES[c]) { currency = c; refreshAllPrices(); }
-          }
+          // Always keep USD as default primary display currency; render auto-detected local currency as smaller sub-text!
+          refreshAllPrices();
           broadcastGeoUpdate();
           return visitorGeo;
         }
@@ -587,14 +585,41 @@
     EUR: { symbol: '€', rate: 0.93, decimals: 0 },
     GBP: { symbol: '£', rate: 0.79, decimals: 0 },
     CAD: { symbol: 'CA$', rate: 1.40, decimals: 0 },
+    AUD: { symbol: 'A$', rate: 1.54, decimals: 0 },
+    NZD: { symbol: 'NZ$', rate: 1.69, decimals: 0 },
     AED: { symbol: 'AED ', rate: 3.67, decimals: 0 },
-    NGN: { symbol: '₦', rate: 1580, decimals: 0 }
+    SAR: { symbol: 'SAR ', rate: 3.75, decimals: 0 },
+    NGN: { symbol: '₦', rate: 1580, decimals: 0 },
+    ZAR: { symbol: 'R', rate: 18.2, decimals: 0 },
+    KES: { symbol: 'KSh ', rate: 129, decimals: 0 },
+    GHS: { symbol: 'GH₵', rate: 15.6, decimals: 0 },
+    INR: { symbol: '₹', rate: 84.5, decimals: 0 },
+    JPY: { symbol: '¥', rate: 154, decimals: 0 },
+    KRW: { symbol: '₩', rate: 1410, decimals: 0 },
+    CNY: { symbol: '¥', rate: 7.25, decimals: 0 },
+    SGD: { symbol: 'S$', rate: 1.34, decimals: 0 },
+    BRL: { symbol: 'R$', rate: 5.85, decimals: 0 },
+    MXN: { symbol: 'MX$', rate: 20.1, decimals: 0 },
+    CHF: { symbol: 'CHF ', rate: 0.89, decimals: 0 },
+    SEK: { symbol: 'kr ', rate: 10.8, decimals: 0 },
+    NOK: { symbol: 'kr ', rate: 11.0, decimals: 0 },
+    DKK: { symbol: 'kr ', rate: 6.95, decimals: 0 },
+    PLN: { symbol: 'zł', rate: 4.02, decimals: 0 },
+    TWD: { symbol: 'NT$', rate: 32.5, decimals: 0 },
+    ILS: { symbol: '₪', rate: 3.72, decimals: 0 },
+    TRY: { symbol: '₺', rate: 34.8, decimals: 0 }
   };
 
+  // USD is ALWAYS the default primary display currency unless the visitor explicitly switches via the top dropdown
   let currency = 'USD';
   try {
+    const manualFlag = localStorage.getItem('siraos_currency_manual') === '1';
     const savedC = localStorage.getItem('siraos_currency');
-    if (savedC && CURRENCIES[savedC]) currency = savedC;
+    if (manualFlag && savedC && CURRENCIES[savedC]) {
+      currency = savedC;
+    } else {
+      localStorage.setItem('siraos_currency', 'USD');
+    }
   } catch (_) {}
 
   let cart = [];
@@ -626,10 +651,42 @@
     document.querySelectorAll('[data-cart-count]').forEach(el => { el.textContent = String(count); });
   }
 
+  function getDetectedLocalCurrencyMeta() {
+    const ctry = COUNTRY_MAP[visitorGeo.code] || COUNTRY_MAP.US;
+    const code = (ctry && ctry.currency && CURRENCIES[ctry.currency]) ? ctry.currency : 'USD';
+    return { code, countryName: ctry ? ctry.name : 'United States', flag: ctry ? ctry.flag : '🇺🇸' };
+  }
+
   function refreshAllPrices() {
+    const localMeta = getDetectedLocalCurrencyMeta();
     document.querySelectorAll('[data-price-usd]').forEach(el => {
       const usd = Number(el.getAttribute('data-price-usd'));
-      if (Number.isFinite(usd)) el.textContent = usd === 0 ? 'Free' : formatMoney(usd);
+      if (!Number.isFinite(usd)) return;
+      el.textContent = usd === 0 ? 'Free' : formatMoney(usd, currency);
+
+      // Show equivalent in auto-detected visitor country currency as clean smaller sub-text right below USD price
+      const priceRow = el.closest('.p-price-row');
+      if (priceRow && priceRow.parentElement) {
+        let sub = priceRow.nextElementSibling;
+        if (!sub || !sub.classList.contains('p-price-local-sub')) sub = null;
+        if (usd > 0 && currency === 'USD' && localMeta.code !== 'USD') {
+          if (!sub) {
+            sub = document.createElement('div');
+            sub.className = 'p-price-local-sub';
+            priceRow.insertAdjacentElement('afterend', sub);
+          }
+          sub.innerHTML = `<span class="p-local-approx">≈ ${formatMoney(usd, localMeta.code)} ${localMeta.code}</span><span class="p-local-ctry">· ${localMeta.flag} Est. ${localMeta.countryName}</span>`;
+        } else if (usd > 0 && currency !== 'USD') {
+          if (!sub) {
+            sub = document.createElement('div');
+            sub.className = 'p-price-local-sub';
+            priceRow.insertAdjacentElement('afterend', sub);
+          }
+          sub.innerHTML = `<span class="p-local-approx">${formatMoney(usd, 'USD')} USD</span><span class="p-local-ctry">· Official USD base</span>`;
+        } else if (sub) {
+          sub.remove();
+        }
+      }
     });
     document.querySelectorAll('.curr-select').forEach(sel => { sel.value = currency; });
     renderMiniCart();
@@ -816,11 +873,16 @@
         <button type="button" onclick="SiraCommerce.clearCart()" style="margin-left:auto; border:none; background:none; color:var(--danger); font-weight:800; font-size:0.76rem; cursor:pointer;">Clear bag</button>
       </div>`;
 
+    const localMeta = getDetectedLocalCurrencyMeta();
+    const localCartSub = (currency === 'USD' && localMeta.code !== 'USD' && totalUsd > 0)
+      ? `<div style="font-size:0.74rem; color:#475569; font-weight:600; margin-top:2px;">≈ ${formatMoney(totalUsd, localMeta.code)} ${localMeta.code} (${localMeta.flag} Est. ${localMeta.countryName})</div>`
+      : '';
     foot.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px;">
         <div>
           <span style="font-size:0.82rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Total Due</span>
           ${currency !== 'USD' ? `<div style="font-size:0.75rem; color:var(--muted);">Settled live in USD: <strong>${formatUsdExact(totalUsd)}</strong></div>` : '<div style="font-size:0.75rem; color:var(--emerald); font-weight:700;">Instant license &amp; receipt delivery</div>'}
+          ${localCartSub}
         </div>
         <strong style="font-family:var(--font-display); font-size:1.68rem; font-weight:900; color:#000000; letter-spacing:-0.03em;">${formatMoney(totalUsd)}</strong>
       </div>
@@ -1213,7 +1275,7 @@
     if (!window.__siraPlatformUiLoaded && !document.querySelector('script[src*="siraos-platform-ui.js"]')) {
       window.__siraPlatformUiLoaded = true;
       const uiScript = document.createElement('script');
-      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=10.16`;
+      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=10.17`;
       uiScript.async = true;
       document.body.appendChild(uiScript);
     }
@@ -1511,18 +1573,18 @@
           ]
         },
         compositor: {
-          note: 'Lower is better · 0.09 ms Liquid Retina frame pacing delivers effortless 120–144 Hz glass fluidity without GPU choke.',
+          note: 'Lower is better · siraOSQuartzWM + HyperBoost™ v10.3 delivers 0.16 ms WM avg and sustained 58–60 FPS Retina glass fluidity.',
           rows: [
-            { name: 'siraOS 10.0 LTS (siraos-wm)', val: '0.09 ms', pct: 7, sira: true },
+            { name: 'siraOS 10.0 LTS (HyperBoost™ v10.3 · Mesa 26.2)', val: '0.16 ms', pct: 7, sira: true },
             { name: 'macOS 15 WindowServer', val: '1.80 ms', pct: 38 },
             { name: 'Ubuntu 25 Mutter', val: '2.95 ms', pct: 62 },
             { name: 'Windows 11 DWM + WebView2', val: '4.60 ms', pct: 100 }
           ]
         },
         ai: {
-          note: 'Higher is better · Native llama.cpp + ONNX Runtime 1.23 runs 100% offline on standard CPUs — zero 40-TOPS NPU tax.',
+          note: 'Higher is better · Native llama.cpp (55.63 tok/s CPU) + ONNX 1.23 + 0.088 ms JIT UI + Living Sentinel offline AI Self-Heal (zero NPU tax).',
           rows: [
-            { name: 'siraOS 10.0 LTS (Local CPU llama.cpp)', val: '55.63 tok/s · 0 Cloud', pct: 100, sira: true },
+            { name: 'siraOS 10.0 LTS (llama.cpp + 0.088 ms JIT + Self-Heal)', val: '55.63 tok/s · 0 Cloud', pct: 100, sira: true },
             { name: 'macOS 15 Apple Intelligence', val: 'Cloud-Hybrid / M-Series Only', pct: 68 },
             { name: 'Windows 11 Copilot+ PC', val: 'Requires 40-TOPS NPU + Cloud', pct: 54 },
             { name: 'Ubuntu 25 (Out-of-Box)', val: 'No Built-In Local OS AI', pct: 14 }
