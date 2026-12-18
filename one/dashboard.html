@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=480"></script>
+  <script src="one-sovereign-runtime.js?v=482"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="one-build" content="v480-20261218-teams-voip-vault">
-  <meta name="one-version" content="4.8.1">
+  <meta name="one-version" content="4.8.2">
   <title>ONE Passport — Sovereign Teams Communication &amp; Personal OS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@
   <script src="one-updater.js?v=49e75f1085" defer></script>
   <script src="one-upgrade.js?v=420" defer></script>
   <script src="qr.min.js?v=e259e455fb" defer></script>
-  <script src="one-polish.js?v=480" defer></script>
+  <script src="one-polish.js?v=482" defer></script>
   <script src="one-academy-content.js?v=b93d6caf96" defer></script>
   <script src="one-academy.js?v=064085f240" defer></script>
   <script src="one-ai-core.js?v=f0a70dd31e" defer></script>
@@ -460,7 +460,7 @@
     /* One pill language for the hero: glass, hairline, 100px radius. */
     .one-hero-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:13px;position:relative;z-index:1}
     .one-hero-meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px;position:relative;z-index:1}
-    .one-pill{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:100px;font-size:12.5px;font-weight:700;letter-spacing:.1px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.16);color:#fff;cursor:pointer;font-family:inherit;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .2s,transform .18s,box-shadow .2s;text-decoration:none}
+    .one-pill{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:100px;font-size:12.5px;font-weight:700;letter-spacing:.1px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.18);color:#fff;cursor:pointer;font-family:inherit;backdrop-filter:none;-webkit-backdrop-filter:none;transition:background .2s,transform .18s,box-shadow .2s;text-decoration:none}
     .one-pill:hover{background:rgba(255,255,255,0.19)}
     .one-pill:active{transform:scale(.975)}
     .one-pill-solid{background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.26);box-shadow:0 10px 26px -16px rgba(0,0,0,0.7)}
@@ -469,7 +469,7 @@
     .one-pill-key{font-size:10.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;opacity:.72}
     .one-pill .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;letter-spacing:.6px}
     /* Legacy chip class kept alive for markup/copy that still asks for it. */
-    .pin-badge{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 16px;background:var(--raise-4);border-radius:100px;font-size:13px;font-weight:700;font-family:'JetBrains Mono',monospace;backdrop-filter:blur(10px);position:relative;z-index:1;border:1px solid var(--line-2)}
+    .pin-badge{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 16px;background:var(--raise-4);border-radius:100px;font-size:13px;font-weight:700;font-family:'JetBrains Mono',monospace;backdrop-filter:none;-webkit-backdrop-filter:none;position:relative;z-index:1;border:1px solid var(--line-2)}
     /* BUTTONS */
     .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:100px;background:var(--accent);color:#fff;font-size:12px;font-weight:600;border:none;cursor:pointer;transition:all .2s;font-family:inherit}
     .btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(10,80,180,0.3)}
@@ -1009,8 +1009,8 @@
         backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
         border-bottom:0 !important;box-shadow:none !important;pointer-events:none !important}
       header.top .top-grp{display:flex;align-items:center;gap:2px;min-width:0;
-        background:var(--one-glass-cap,var(--one-glass-hdr,transparent)) !important;
-        backdrop-filter:blur(18px) saturate(180%) !important;-webkit-backdrop-filter:blur(18px) saturate(180%) !important;
+        background:var(--card,#1F1F22) !important;
+        backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
         box-shadow:none !important;pointer-events:auto !important;
         position:relative !important;z-index:3 !important;isolation:isolate !important;
         border:1px solid var(--one-glass-edge,rgba(255,255,255,0.16)) !important;
@@ -1321,7 +1321,7 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
 }
 </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=480">
+  <link rel="stylesheet" href="one-v3-polish.css?v=482">
 </head>
 <body class="one-dash-body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -18614,15 +18614,15 @@ async function resendVerification(){
     try { if (window.OneAndroid && typeof window.OneAndroid.setCallAudioMode === 'function') window.OneAndroid.setCallAudioMode(true, spkOn); } catch (e) {}
     startRingback();
 
-    // Render live VoIP bridge tools IMMEDIATELY (never wait behind getMedia!)
+    // Render clean live VoIP call options IMMEDIATELY (ZERO admin/PBX technical jargon!)
     const joinUrl = (meta && meta.joinUrl) || ('https://discointrade.github.io/siraOS/one/call.html?room=' + encodeURIComponent(S.callId));
     const dt = $('callDirectTools');
     if (dt && !hasSipHost) {
       dt.style.display = 'flex';
       dt.innerHTML =
-        '<button type="button" onclick="voipWhatsAppDialGo(\'' + esc(waDigits) + '\',false)" style="padding:8px 13px;border-radius:10px;border:1px solid rgba(37,211,102,0.55);background:rgba(37,211,102,0.20);color:#86EFAC;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit">🟢 Ring WhatsApp</button>' +
-        '<button type="button" onclick="navigator.share?navigator.share({title:\'Answer ONE VoIP Call\',text:\'Join my live voice call on ONE VoIP (no app needed):\',url:\'' + esc(joinUrl) + '\'}).catch(()=>{}):(navigator.clipboard&&navigator.clipboard.writeText(\'' + esc(joinUrl) + '\').then(()=>toast(\'🔗 Live VoIP call link copied! Send to ' + esc(cleanNum) + ' to answer in browser\',\'ok\')))" style="padding:8px 13px;border-radius:10px;border:1px solid rgba(123,131,235,0.55);background:rgba(91,95,199,0.28);color:#E0E7FF;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit">🔗 Send Guest Call Link</button>' +
-        '<a href="tel:' + esc(cleanNum) + '" style="padding:8px 13px;border-radius:10px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.10);color:#FFFFFF;font-size:11.5px;font-weight:700;text-decoration:none;font-family:inherit">📱 SIM Line</a>';
+        '<button type="button" onclick="navigator.share?navigator.share({title:\'Answer ONE VoIP Call\',text:\'Tap to join my live ONE VoIP call (no app needed):\',url:\'' + esc(joinUrl) + '\'}).catch(()=>{}):(navigator.clipboard&&navigator.clipboard.writeText(\'' + esc(joinUrl) + '\').then(()=>toast(\'🔗 Live voice call link copied for ' + esc(cleanNum) + '\',\'ok\')))" style="padding:9px 14px;border-radius:10px;border:1px solid rgba(123,131,235,0.6);background:rgba(91,95,199,0.32);color:#FFFFFF;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">🔗 Share Voice Link</button>' +
+        '<a href="tel:' + esc(cleanNum) + '" style="padding:9px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.26);background:rgba(255,255,255,0.12);color:#FFFFFF;font-size:12px;font-weight:700;text-decoration:none;font-family:inherit">📱 Cellular Line</a>' +
+        '<button type="button" onclick="voipWhatsAppDialGo(\'' + esc(waDigits) + '\',false)" style="padding:9px 14px;border-radius:10px;border:1px solid rgba(37,211,102,0.55);background:rgba(37,211,102,0.20);color:#86EFAC;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">🟢 WhatsApp</button>';
     }
 
     try { S.local = await getMedia(); } catch (e) { S.local = null; }
@@ -18712,7 +18712,7 @@ async function resendVerification(){
 
     setTimeout(() => {
       if (S.state === 'outgoing' && S.peerPin === cleanNum) {
-        $('callStatus').textContent = 'ONE VoIP Line Live · Send Guest Link, Ring WhatsApp, or connect SIP PBX in Admin';
+        $('callStatus').textContent = 'HD Voice Room Ready · Tap Share Voice Link or Cellular Line';
       }
     }, 2800);
   }
@@ -23422,7 +23422,7 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
       '  background:radial-gradient(circle,rgba(255,255,255,.20),transparent 68%);animation:onexBreathe 4.2s ease-in-out infinite}',
       '#C > .onex-hero .onex-row{position:relative;display:flex;align-items:center;gap:13px;flex-wrap:wrap}',
       '#C > .onex-hero .onex-badge{width:50px;height:50px;flex-shrink:0;border-radius:16px;display:flex;align-items:center;justify-content:center;',
-      '  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}',
+      '  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);backdrop-filter:none;-webkit-backdrop-filter:none}',
       '#C > .onex-hero .onex-badge svg{width:26px;height:26px;stroke:#fff;stroke-width:2.15}',
       '#C > .onex-hero h2{margin:0;font-family:"Sora",Inter,sans-serif;font-size:clamp(19px,4vw,24px);font-weight:800;letter-spacing:-.5px;color:#F8FAFC;line-height:1.15}',
       '#C > .onex-hero .onex-sub{margin-top:3px;font-size:12px;line-height:1.45;color:rgba(241,245,249,.80);max-width:58ch}',
@@ -23490,7 +23490,7 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
       'body.onex-social .os-act{min-height:44px;min-width:44px}.os-media img{cursor:zoom-in}',
       'body.onex-profile .op-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}',
       'body.onex-profile .op-tile{border-radius:14px}body.onex-profile .op-tabs{gap:4px}body.onex-profile .op-tab{min-height:48px}',
-      '@supports(backdrop-filter:blur(20px)){body.onex-social .os-composer,body.onex-social .os-card,body.onex-profile .op-idcard,body.onex-family .one-family-stats,.ch-card{background:color-mix(in srgb,var(--card) 88%,transparent)!important;backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%)}}',
+      'body.onex-social .os-composer,body.onex-social .os-card,body.onex-profile .op-idcard,body.onex-family .one-family-stats,.ch-card{background:var(--card)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}',
       '@media(prefers-reduced-motion:reduce){.one-calls-hero *,.ol-livePanel *,.ch-card{animation:none!important;transition:none!important}}',
       '@media(prefers-reduced-transparency:reduce){.ch-card,.os-card,.os-composer,.op-idcard{background:var(--card)!important;backdrop-filter:none!important}}',
       /* ── THE PAGE ENDS WHERE THE DOCK BEGINS ──────────────────────────────
@@ -23587,7 +23587,7 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
       '.onex-progress i{display:block;height:100%;border-radius:100px;background:linear-gradient(90deg,#22D3EE,#7C6CF6)}',
       /* ── CHAT POLISH ────────────────────────────────────────────────────── */
       '#chatMsgs .onex-bub{border-radius:20px!important}',
-      '#chatMsgs .onex-out .onex-bub{background:linear-gradient(135deg,#0A7D5F,#12A67A)!important;color:#fff}',
+      '#chatMsgs .onex-out .onex-bub{background:#3D3E78!important;color:#fff}',
       '#chatMsgs .onex-in .onex-bub{background:var(--card)!important}',
       '#chatMsgs .onex-day > div{font-size:10.5px!important;font-weight:800!important;letter-spacing:.7px!important;text-transform:uppercase;padding:6px 15px!important}',
       '#chatComposer button svg{width:23px;height:23px;stroke-width:2.15}',
@@ -23600,8 +23600,8 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
       '.onex-chat-fab.on{display:flex}',
       /* ── TV: sticky bar, stage chrome, now-strip ─────────────────────────── */
       '.onex-tv-bar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;',
-      '  padding:9px 12px;margin:0 -4px 14px;border-radius:18px;background:color-mix(in srgb,var(--bg) 82%,transparent);',
-      '  backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);border:1px solid var(--line-2,var(--bg4))}',
+      '  padding:9px 12px;margin:0 -4px 14px;border-radius:14px;background:var(--card,#1F1F22);',
+      '  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid var(--line-2,var(--bg4))}',
       '.onex-stage{border-radius:20px!important;box-shadow:0 26px 60px -30px rgba(0,0,0,.85);border:1px solid var(--line-2,var(--bg4))}',
       '.onex-nowstrip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg3);border:1px solid var(--line-2,var(--bg4));border-radius:16px;',
       '  padding:11px 14px;margin:-6px 0 16px}',
@@ -23611,8 +23611,8 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
       '.ch-arrow{width:30px!important;height:30px!important;border-radius:50%!important}',
       /* ── MUSIC: sorting rail + sticky mini player above the dock ─────────── */
       '.onex-mu-sort{position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;',
-      '  padding:9px 12px;margin:0 -4px 14px;border-radius:18px;background:color-mix(in srgb,var(--bg) 82%,transparent);',
-      '  backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);border:1px solid var(--line-2,var(--bg4))}',
+      '  padding:9px 12px;margin:0 -4px 14px;border-radius:14px;background:var(--card,#1F1F22);',
+      '  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid var(--line-2,var(--bg4))}',
       '.onex-mu-sort::-webkit-scrollbar{display:none}',
       '.onex-mu-sortlabel{flex-shrink:0;font-size:10.5px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:var(--text3)}',
       /* Shelf titles are vector-first everywhere the elite layer tags a rail:

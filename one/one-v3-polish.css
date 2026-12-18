@@ -2338,39 +2338,76 @@ html body.one-dash-body header.top {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-html body.one-dash-body header.top::before {
-  content: '' !important;
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: calc(68px + env(safe-area-inset-top, 0px)) !important;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--bg, #1F1F1F) 72%, transparent) 0%, color-mix(in srgb, var(--bg, #1F1F1F) 28%, transparent) 58%, transparent 100%) !important;
-  pointer-events: none !important;
-  z-index: -1 !important;
-}
-@media (min-width: 821px) {
-  html body.one-dash-body header.top::before {
-    left: 240px !important;
-  }
+html body.one-dash-body header.top::before,
+html body.one-dash-body header.top::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 html body.one-dash-body header.top .top-grp,
 html body.one-dash-body header.top #topGrpL,
 html body.one-dash-body header.top #topGrpR {
-  background: color-mix(in srgb, var(--card, #FFFFFF) 86%, transparent) !important;
-  border: 1px solid var(--line-2, rgba(15, 23, 42, 0.12)) !important;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 4px 16px -8px rgba(15, 23, 42, 0.18) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  color: #141418 !important;
 }
 html[data-sun="0"] body.one-dash-body header.top .top-grp,
 html[data-sun="0"] body.one-dash-body header.top #topGrpL,
 html[data-sun="0"] body.one-dash-body header.top #topGrpR,
+html[data-theme="teams_dark"] body.one-dash-body header.top .top-grp,
+html[data-theme="teams_dark"] body.one-dash-body header.top #topGrpL,
+html[data-theme="teams_dark"] body.one-dash-body header.top #topGrpR,
 body.one-dash-body.dark header.top .top-grp,
 body.one-dash-body.dark header.top #topGrpL,
 body.one-dash-body.dark header.top #topGrpR {
-  background: color-mix(in srgb, var(--card, #29292B) 84%, transparent) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: #1F1F24 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.55) !important;
   color: #FFFFFF !important;
+}
+/* Global Site-Wide Zero-Blur Crisp Top Panels across EVERY ONE page & route */
+.waTop,
+#oneChatHead,
+.onex-tv-bar,
+.onex-mu-sort,
+.onex-slim-bar,
+.onex-hero .onex-badge,
+.one-pill,
+.pin-badge,
+header.topbar,
+.topbar,
+nav,
+.nav,
+.categories {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+.waTop *,
+#oneChatHead *,
+.onex-tv-bar *,
+.onex-mu-sort *,
+.onex-slim-bar *,
+header.topbar *,
+.topbar *,
+nav *,
+.nav * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  text-shadow: none !important;
 }
 
 /* 2. Exact Native Device Active Call Screen (iPhone Phone / Android Dialer 3×2 Grid) */

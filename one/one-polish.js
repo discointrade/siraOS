@@ -228,17 +228,20 @@
     s.textContent = [
       '.oneBleed{margin:-24px;width:auto;max-width:none}',
       '@media(max-width:560px){.oneBleed{margin:-16px}}',
-      '.waTop{position:sticky;top:0;z-index:6;background:var(--bg2);border-bottom:1px solid var(--bg4);padding:12px 16px 10px}',
-      '.waTitleRow{display:flex;align-items:center;gap:10px}',
-      '.waTitle{font-size:27px;font-weight:800;letter-spacing:-.8px;color:var(--text);flex:1;line-height:1.1}',
-      '.waIconBtn{width:40px;height:40px;border-radius:50%;border:none;background:transparent;color:var(--accent);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s}',
+      '.waTop{position:sticky;top:0;z-index:6;background:var(--bg,#141414);border-bottom:1px solid var(--line-2,var(--bg4));padding:calc(12px + env(safe-area-inset-top,0px)) 16px 11px;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}',
+      '.waTitleRow{display:flex;align-items:center;gap:10px;min-height:40px}',
+      '.waTitle{font-size:19px;font-weight:800;letter-spacing:-.35px;color:var(--text);line-height:1.15}',
+      '.waIconBtn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line-2,rgba(255,255,255,0.10));background:var(--card,var(--bg2));color:var(--accent-t,#7B83EB);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s}',
       '.waIconBtn:hover{background:var(--bg3)}',
-      '.waAvatarBtn{width:40px;height:40px;border-radius:50%;border:none;padding:0;overflow:hidden;cursor:pointer;flex-shrink:0;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800}',
-      '.waSub{font-size:11.5px;color:var(--text3);margin-top:3px;display:flex;align-items:center;gap:6px}',
-      '.waSearch{display:flex;align-items:center;gap:10px;margin-top:11px;background:var(--bg3);border:1px solid transparent;border-radius:100px;padding:9px 14px}',
-      '.waSearch:focus-within{border-color:var(--accent)}',
-      '.waSearch input{flex:1;min-width:0;border:none;background:transparent;outline:none;font-size:16px;color:var(--text);font-family:inherit}',
-      '.waSearchClear{border:0;background:var(--bg4);color:var(--text);border-radius:50%;width:32px;height:32px;cursor:pointer}',
+      '.waIconGroup{display:flex;align-items:center;gap:6px;flex-shrink:0}',
+      '.waAvatarBtn{position:relative;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(123,131,235,0.45);padding:0;overflow:visible;cursor:pointer;flex-shrink:0;background:linear-gradient(135deg,#5B5FC7,#7B83EB);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:800}',
+      '.waAvatarDot{position:absolute;bottom:-1px;right:-1px;width:11px;height:11px;border-radius:50%;background:#6BB700;border:2px solid var(--bg,#141414)}',
+      '.waSub{font-size:11px;color:var(--text3);margin-top:2px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.waSearch{display:flex;align-items:center;gap:9px;margin-top:10px;background:var(--card,var(--bg3));border:1px solid var(--line-2,rgba(255,255,255,0.10));border-radius:12px;padding:7px 12px;min-height:38px}',
+      '.waSearch:focus-within{border-color:#5B5FC7}',
+      '.waSearch input{flex:1;min-width:0;border:none;background:transparent;outline:none;font-size:14px;color:var(--text);font-family:inherit}',
+      '.waSearchClear{border:0;background:var(--bg4);color:var(--text);border-radius:50%;width:24px;height:24px;cursor:pointer;display:none;align-items:center;justify-content:center;flex-shrink:0}',
+      '.waSearch.has-q .waSearchClear{display:flex}',
       '.waResultCount{font-size:12px;color:var(--text3);padding:10px 16px;min-height:32px}',
       '.waRow:focus-visible,.waPa:focus-visible,.ochip:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}',
       '.waDraft{color:var(--accent-t);font-weight:800}',
@@ -270,17 +273,19 @@
       '.waPa{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;border:1px solid var(--line-2,var(--bg4));background:var(--card,var(--bg3));color:var(--text);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:inherit;letter-spacing:-.1px}',
       '.waPa:active{transform:scale(.96)}',
       '.waPa b{font-size:15px;line-height:1}',
-      '.waOnline{display:flex;gap:11px;margin-top:12px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}',
+      '.waOnline{display:flex;gap:12px;margin-top:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}',
       '.waOnline::-webkit-scrollbar{display:none}',
-      '.waOnlineAv{position:relative;background:none;border:none;padding:0;cursor:pointer;flex-shrink:0}',
-      '.waOnlineAv i{position:absolute;bottom:1px;right:1px;width:13px;height:13px;border-radius:50%;background:#6BB700;border:2.5px solid var(--bg2)}',
-      '.waChips{display:flex;gap:7px;margin-top:11px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}',
+      '.waOnlineAv{position:relative;background:none;border:none;padding:0;cursor:pointer;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px;width:50px}',
+      '.waOnlineAv .waOnWrap{position:relative;display:inline-flex}',
+      '.waOnlineAv i{position:absolute;bottom:0;right:0;width:11px;height:11px;border-radius:50%;background:#6BB700;border:2px solid var(--bg,#141414)}',
+      '.waOnlineAv small{font-size:10px;font-weight:600;color:var(--text2);max-width:50px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.waChips{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}',
       '.waChips::-webkit-scrollbar{display:none}',
-      '.ochip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--line-2,var(--bg4));background:var(--card,transparent);color:var(--text2);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:inherit}',
+      '.ochip{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;border:1px solid var(--line-2,var(--bg4));background:var(--card,transparent);color:var(--text2);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:inherit}',
       '.ochip.on{background:#5B5FC7;border-color:#5B5FC7;color:#fff}',
-      '.waRowCall{width:38px;height:38px;border-radius:10px;border:1px solid var(--line-2,var(--bg4));background:var(--card,var(--bg3));color:var(--accent-t,#7B83EB);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:2px}',
+      '.waRowCall{width:36px;height:36px;border-radius:10px;border:1px solid var(--line-2,var(--bg4));background:var(--card,var(--bg3));color:var(--accent-t,#7B83EB);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:2px}',
       '.waRowCall:active{transform:scale(.92)}',
-      '.waTop{padding-bottom:13px}',
+      '.waTop{padding-bottom:11px}',
 
       /* ---- Fill the viewport: a 2-chat list must not leave a bare void ----
          The panel stretches to the bottom of the screen and the slack space
@@ -380,36 +385,35 @@
       return '<button type="button" aria-pressed="'+((window.pinFilter||'all')===k)+'" class="ochip' + ((window.pinFilter || 'all') === k ? ' on' : '') + '" onclick="ONE_PING_LIST.filter(' + jsq(k) + ')">' +
         (glyph ? '<span>' + glyph + '</span>' : '') + esc(label) + '</button>';
     };
+    const curQ = (typeof pinSearchQ === 'string' ? pinSearchQ : '').trim();
     return '<div class="waTop">' +
       '<div class="waTitleRow">' +
         '<button class="waAvatarBtn" onclick="show(\'profile\')" title="My profile" aria-label="My profile">' +
           (myPhoto ? '<img src="' + esc(myPhoto) + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block" onerror="this.style.display=\'none\'">' : '<span>' + initials + '</span>') +
           '<span class="waAvatarDot" aria-hidden="true"></span>' +
         '</button>' +
-        '<div class="waTitleCol" style="flex:1;min-width:0"><div class="waTitle">PINg</div>' +
-          '<div class="waSub">' + (total ? '<b style="color:#16C79A;font-weight:900">' + total + ' unread</b> · ' : '') +
+        '<div class="waTitleCol" style="flex:1;min-width:0">' +
+          '<div class="waTitle">PINg</div>' +
+          '<div class="waSub">' + (total ? '<b style="color:var(--accent-t,#7B83EB);font-weight:800">' + total + ' unread</b> · ' : '') +
             (online ? online + ' online · ' : '') + convs.length + ' chat' + (convs.length === 1 ? '' : 's') + '</div>' +
         '</div>' +
-        '<button class="waIconBtn" onclick="openCallPicker(\'audio\')" title="Voice call" aria-label="Voice call">' + ic('phone', 20, 'currentColor', 2) + '</button>' +
-        '<button class="waIconBtn" onclick="openCallPicker(\'video\')" title="Video call" aria-label="Video call">' + ic('video', 21, 'currentColor', 2) + '</button>' +
-        '<button class="waIconBtn waIconSolid" onclick="openNewPinChat()" title="New chat" aria-label="New chat">' + ic('chatNew', 21, '#fff', 2.1) + '</button>' +
+        '<div class="waIconGroup">' +
+          '<button class="waIconBtn" onclick="openCallPicker(\'audio\')" title="Voice / VoIP call" aria-label="Voice call">' + ic('phone', 17, 'currentColor', 2) + '</button>' +
+          '<button class="waIconBtn" onclick="openCallPicker(\'video\')" title="Video call" aria-label="Video call">' + ic('video', 18, 'currentColor', 2) + '</button>' +
+          '<button class="waIconBtn" onclick="pinShareMyLink()" title="My ONE link" aria-label="Share ONE link">' + ic('share', 17, 'currentColor', 2) + '</button>' +
+          '<button class="waIconBtn waIconSolid" onclick="openNewPinChat()" title="New chat" aria-label="New chat">' + ic('chatNew', 18, '#fff', 2.1) + '</button>' +
+        '</div>' +
       '</div>' +
-      '<div class="waPanel">' +
-        '<button class="waPa" onclick="openCallPicker(\'audio\')">'+ic('phone',20,'currentColor',2.2)+'Call</button>' +
-        '<button class="waPa" onclick="openCallPicker(\'video\')">'+ic('video',20,'currentColor',2.2)+'Video</button>' +
-        '<button class="waPa" onclick="openNewPinChat()">'+ic('chatNew',20,'currentColor',2.2)+'New chat</button>' +
-        '<button class="waPa" onclick="show(\'calls\')">'+ic('clock',20,'currentColor',2.2)+'Call log</button>' +
-        '<button class="waPa" onclick="pinShareMyLink()">'+ic('share',20,'currentColor',2.2)+'My ONE link</button>' +
-      '</div>' +
-      (olist.length ? '<div class="waOnline">' + olist.map(function (c) {
-        return '<button class="waOnlineAv" onclick="selectedConv=' + jsq(String(c.id)) + ';show(\'pinping\')" title="' + esc(c.name || '') + ' · online">' +
-          chatAvatar(c, 46, false) + '<i></i></button>';
-      }).join('') + '</div>' : '') +
-      '<div class="waSearch">' + ic('search', 17, 'var(--text3)', 2) +
-        '<input id="pinSearchBox" aria-label="Search chats, messages or ONE PINs" placeholder="Search chats, messages or ONE PINs" value="' + esc(typeof pinSearchQ === 'string' ? pinSearchQ : '') + '" oninput="pinSearchDebounce(this)">' +
-        '<button class="waSearchClear" aria-label="Clear chat search" onclick="ONE_PING_LIST.clear()">'+ic('close',16,'currentColor',2.2)+'</button>' +
+      '<div class="waSearch' + (curQ ? ' has-q' : '') + '">' + ic('search', 16, 'var(--text3)', 2) +
+        '<input id="pinSearchBox" aria-label="Search chats, messages or ONE PINs" placeholder="Search chats or ONE PINs" value="' + esc(curQ) + '" oninput="this.parentElement.classList.toggle(\'has-q\',!!this.value.trim());pinSearchDebounce(this)">' +
+        '<button class="waSearchClear" aria-label="Clear chat search" onclick="ONE_PING_LIST.clear()">'+ic('close',13,'currentColor',2.2)+'</button>' +
       '</div>' +
       '<div class="waChips" aria-label="Filter conversations">' + chip('all', 'All') + chip('unread', 'Unread') + chip('online', 'Online') + chip('key', 'Key contacts') + chip('starred', 'Starred') + chip('media','Media') + '</div>' +
+      (olist.length ? '<div class="waOnline">' + olist.map(function (c) {
+        const firstN = String(c.name || '').split(/\s+/)[0] || 'User';
+        return '<button class="waOnlineAv" onclick="selectedConv=' + jsq(String(c.id)) + ';show(\'pinping\')" title="' + esc(c.name || '') + ' · online">' +
+          '<span class="waOnWrap">' + chatAvatar(c, 40, false) + '<i></i></span><small>' + esc(firstN) + '</small></button>';
+      }).join('') + '</div>' : '') +
     '</div>';
   }
 

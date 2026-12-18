@@ -198,9 +198,12 @@
       if (TAB === 'voipapi') {
         const v = DATA.voipApi || {};
         host.innerHTML = `<div class="card">
-          <h3 style="font-size:16px;margin-bottom:6px">📞 ONE Sovereign Self-Hosted VoIP Engine (Zero 3rd-Party API)</h3>
+          <h3 style="font-size:16px;margin-bottom:6px">📞 ONE Sovereign Self-Hosted VoIP Engine <span class="badge b-ok" style="margin-left:6px">● Pre-Configured &amp; Active</span></h3>
           <div class="note-box">
-            <strong>Your Own Hosted VoIP Switchboard:</strong> ONE-to-ONE HD voice &amp; video calls run 100% free over your Cloudflare Edge + WebRTC relay. To break out directly to external landlines &amp; cellular phones straight from ONE's Active Call Screen with <strong>zero Twilio/Telnyx 3rd-party API lock-in</strong>, connect your own self-hosted <strong>Asterisk / FreeSWITCH / Kamailio</strong> SIP-over-WebSocket (<code>RFC 7118 wss://</code>) server hosted on your VPS or siraOS server below.
+            <strong>Built-In Sovereign WebRTC VoIP Host (Live Out of the Box):</strong><br>
+            • <strong>Signaling Relay:</strong> <code>wss://one-passport-realtime.discointrade-378.workers.dev/api/one/ws</code> (Cloudflare Durable Objects)<br>
+            • <strong>Guest Voice Bridge:</strong> <code>https://discointrade.github.io/siraOS/one/call.html</code> (Zero-install HD browser calling)<br>
+            • <strong>Optional External Cellular / Landline PSTN Breakout:</strong> To make random non-ONE cellular/landline towers ring directly over PSTN without any 3rd-party API, attach your dedicated Linux VPS running Asterisk/FreeSWITCH (with a SIP trunk or GSM SIM gateway) below.
           </div>
           <form onsubmit="saveVoipApi(event)">
             <input type="hidden" id="vProv" value="one_self_hosted_sip">
