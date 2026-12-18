@@ -13413,19 +13413,22 @@ function setCallsTab(tab){
   const host = document.getElementById('C');
   if(cur==='calls' && host) _paintCallsView(host);
 }
+function voipFormatStr(v){
+  return String(v||'').replace(/(\d{3})(?=\d)/g,'$1 ');
+}
 function voipInlinePress(ch){
   if(window._voipInlineEntry.length >= 20) return;
   window._voipInlineEntry += ch;
   try{ oneDtmf(ch); }catch(e){}
   const d = document.getElementById('voipInlineDisplay');
-  if(d) d.textContent = formatPhone(window._voipInlineEntry);
+  if(d) d.textContent = voipFormatStr(window._voipInlineEntry);
   const h = document.getElementById('voipInlineHint');
   if(h) h.textContent = window._voipInlineEntry.startsWith('+') ? 'International ONE VoIP route' : window._voipInlineEntry.length>=6 ? 'ONE Directory & Self-Hosted VoIP ready' : 'Enter phone number or ONE PIN';
 }
 function voipInlineBack(){
   window._voipInlineEntry = (window._voipInlineEntry||'').slice(0,-1);
   const d = document.getElementById('voipInlineDisplay');
-  if(d) d.textContent = formatPhone(window._voipInlineEntry);
+  if(d) d.textContent = voipFormatStr(window._voipInlineEntry);
 }
 function voipInlineCall(){
   const raw = String(window._voipInlineEntry||'').trim();
@@ -13475,7 +13478,7 @@ function _paintCallsView(el){
   const padKeys = [['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['+','INTL'],['0',''],['#','']];
   const inlineKeypadHtml = '<section class="card teams-inline-pad" aria-label="Direct VoIP Keypad">'
     +'<div class="teams-pad-display-wrap">'
-    +  '<div id="voipInlineDisplay" class="teams-pad-display">'+(window._voipInlineEntry?esc(formatPhone(window._voipInlineEntry)):'')+'</div>'
+    +  '<div id="voipInlineDisplay" class="teams-pad-display">'+(window._voipInlineEntry?esc(voipFormatStr(window._voipInlineEntry)):'')+'</div>'
     +  '<button type="button" class="teams-pad-bk" onclick="voipInlineBack()" aria-label="Delete digit" title="Delete">⌫</button>'
     +'</div>'
     +'<div id="voipInlineHint" class="teams-pad-hint">Dial any local/international number or ONE PIN via ONE VoIP</div>'

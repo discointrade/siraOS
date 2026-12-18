@@ -8322,11 +8322,22 @@ async function unequipFrame(){
   try{ await apiFetch('/frames/equip',{method:'POST',body:JSON.stringify({id:null})}); frameStoreCache=null; await loadData(); toast('Frame removed'); show('profile'); }
   catch(e){ toast(e.message||'Could not remove frame','err'); }
 }
-/* ============ FRAME CELEBRATION — full-screen reveal when a new frame lands ============ */
+/* ============ FRAME CELEBRATION — strict 48-hour cooldown ============ */
 function celebrateFrame(id,name,badge,css,glow,purchased){
-  const key='one_frame_celebrated_'+id;
-  // Auto-earned milestones celebrate once (buy is always a deliberate moment)
-  if(!purchased){ try{ if(ONE_STORE.getItem(key))return; ONE_STORE.setItem(key,'1'); }catch(e){} }
+  const COOLDOWN_MS = 48 * 3600 * 1000;
+  const tsKey = 'one_milestone_last_shown_ts';
+  if(!purchased){
+    try{
+      const lastLocal = Number(localStorage.getItem(tsKey) || '0');
+      const lastCloud = Number(ONE_STORE.getItem(tsKey) || '0');
+      const lastShown = Math.max(lastLocal, lastCloud);
+      if(lastShown && (Date.now() - lastShown) < COOLDOWN_MS) return;
+      const nowStr = String(Date.now());
+      localStorage.setItem(tsKey, nowStr);
+      ONE_STORE.setItem(tsKey, nowStr);
+      ONE_STORE.setItem('one_frame_celebrated_' + id, '1');
+    }catch(e){}
+  }
   try{ if(navigator.vibrate) navigator.vibrate([30,40,30,40,80]); }catch(e){}
   const ov=document.createElement('div');
   ov.id='frameCelebrate';
