@@ -1069,7 +1069,7 @@
                 <option value="NGN" ${cur === 'NGN' ? 'selected' : ''}>₦ NGN</option>
               </select>
               <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Open Cart">
-                <span>🛒</span>
+                <span class="cart-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
                 <span class="cart-badge" id="headerCartCount">0</span>
               </button>
               <button type="button" class="login-trigger-pill" id="openLoginBtn" aria-label="Sign In or Account">
@@ -1385,13 +1385,16 @@
   function initMotionAndReveals(isHeroDark) {
     const header = document.getElementById('siteHeader');
     const progress = document.getElementById('scrollProgress');
-    const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
     const revealNow = () => {
       const vh = window.innerHeight || 900;
-      revealEls.forEach((el) => {
-        if (!el.classList.contains('in') && el.getBoundingClientRect().top < vh * 1.15) el.classList.add('in');
+      document.querySelectorAll('[data-reveal]:not(.in)').forEach((el) => {
+        if (el.getBoundingClientRect().top < vh * 1.35) el.classList.add('in');
       });
     };
+    const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+    setTimeout(revealNow, 300);
+    setTimeout(revealNow, 1000);
+    setTimeout(() => document.querySelectorAll('[data-reveal]:not(.in)').forEach((el) => { if (el.getBoundingClientRect().top < (window.innerHeight || 900) * 1.8) el.classList.add('in'); }), 1800);
     if ('IntersectionObserver' in window && revealEls.length) {
       document.documentElement.classList.add('js-reveal-ready');
       const obs = new IntersectionObserver((entries) => {

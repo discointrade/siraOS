@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#040D24">
+  <meta name="theme-color" content="#126FAC">
   <title>Live Ophthalmic Shop &amp; Backorder Store (82+ Items) — Unique Eye Centre Limited</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8.1">
+  <link rel="stylesheet" href="styles.css?v=8.2">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -138,11 +138,20 @@
         <div id="compareModalBody" style="overflow-x:auto;"></div>
       </div>
     </div>
+    <div class="uec-compare-modal-bg" id="uecQuickViewModal" role="dialog" aria-modal="true" aria-label="Product Quick View">
+      <div class="uec-compare-modal" style="max-width:740px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+          <span class="bento-pill" id="qvBrandPill">QUICK VIEW</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeUecQuickView()">✕ Close</button>
+        </div>
+        <div id="qvBody"></div>
+      </div>
+    </div>
   </main>
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=7.0"></script>
+  <script src="core.js?v=8.2"></script>
   <script>
         const shopState = { cat: 'ALL', brand: 'ALL', avail: 'ALL', search: '', sort: 'sn-asc' };
     let compareIds = [];
@@ -184,6 +193,35 @@
         </tbody></table>`;
       document.getElementById('uecCompareModal').classList.add('open');
     };
+        window.openUecQuickView = function (id) {
+      const p = (UEC.loadData().inventory || []).find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById('qvBrandPill').textContent = `${p.brand} · ${p.sku}`;
+      const isBo = p.quantity <= 0;
+      const niceCat = (UEC.CAT_LABELS && UEC.CAT_LABELS[p.category]) || p.catLabel || p.category;
+      document.getElementById('qvBody').innerHTML = `
+        <div style="display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.15fr);gap:22px;align-items:center;">
+          <div style="background:linear-gradient(180deg,#ffffff,#e7f6ff);border:1.5px solid #bce2fb;border-radius:18px;padding:18px;text-align:center;">
+            <img src="${p.image_url}" alt="${p.description}" style="max-height:220px;max-width:100%;object-fit:contain;">
+          </div>
+          <div>
+            <div style="font-size:0.74rem;font-weight:800;color:#126fac;text-transform:uppercase;letter-spacing:0.05em;">${niceCat}</div>
+            <h3 style="margin:6px 0 8px;font-size:1.3rem;color:#0848a0;">${p.description}</h3>
+            <p style="margin:0 0 12px;font-size:0.86rem;color:#365978;line-height:1.55;">${p.short_desc}</p>
+            <div style="padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#0848a0,#126fac,#00a27c);color:#fff;margin-bottom:14px;">
+              <strong style="font-family:var(--font-display);font-size:1.45rem;display:block;">${p.unit_price > 0 ? UEC.formatMoney(p.unit_price) : 'Quote / Call HQ'}</strong>
+              <span style="font-size:0.74rem;color:#d1fae5;">${isBo ? '⏳ Backorder Est: ' + p.backorder_lead_time : '✓ ' + p.quantity + ' Unit(s) Ready at VI HQ'}</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="UEC.addToCart(${p.id}, 1); closeUecQuickView();">+ Add to Cart</button>
+              <a href="product?id=${p.id}&sku=${encodeURIComponent(p.sku)}" class="btn btn-navy btn-sm">Full Details &amp; AI Advisor →</a>
+            </div>
+          </div>
+        </div>`;
+      document.getElementById('uecQuickViewModal').classList.add('open');
+    };
+    window.closeUecQuickView = function () { document.getElementById('uecQuickViewModal')?.classList.remove('open'); };
+
     window.closeUecCompareModal = function () { document.getElementById('uecCompareModal')?.classList.remove('open'); };
 
     window.calcLpoRoi = function () {
@@ -203,7 +241,7 @@
         host.innerHTML = `
           <div style="padding:14px 16px;border-radius:16px;background:#ffffff;border:1.5px solid #b5e0fc;"><small style="color:#47627d;font-weight:800;display:block;">LPO VOLUME REBATE</small><strong style="font-family:var(--font-display);font-size:1.35rem;color:#358345;">${discPct}% OFF</strong><span style="font-size:0.74rem;color:#47627d;display:block;">Saves ${UEC.formatMoney(saveNgn)}</span></div>
           <div style="padding:14px 16px;border-radius:16px;background:#ffffff;border:1.5px solid #b5e0fc;"><small style="color:#47627d;font-weight:800;display:block;">EST. MONTHLY DIAGNOSTIC REV.</small><strong style="font-family:var(--font-display);font-size:1.35rem;color:#0848a0;">${UEC.formatMoney(monthlyRevNgn)}</strong><span style="font-size:0.74rem;color:#47627d;display:block;">Based on ${pats} exams/day</span></div>
-          <div style="padding:14px 16px;border-radius:16px;background:#ffffff;border:1.5px solid #b5e0fc;"><small style="color:#47627d;font-weight:800;display:block;">PROJECTED PAYBACK</small><strong style="font-family:var(--font-display);font-size:1.35rem;color:#126fac;">~${paybackMo} Months</strong><span style="font-size:0.74rem;color:#47627d;display:block;">+ Engineer Commissioning</span></div>`;
+          <div style="padding:14px 16px;border-radius:16px;background:#ffffff;border:1.5px solid #b5e0fc;"><small style="color:#47627d;font-weight:800;display:block;">PROJECTED PAYBACK</small><strong style="font-family:var(--font-display);font-size:1.35rem;color:#126fac;">~${paybackMo} ${paybackMo === 1 ? 'Month' : 'Months'}</strong><span style="font-size:0.74rem;color:#47627d;display:block;">+ Engineer Commissioning</span></div>`;
       }
     };
 
@@ -272,7 +310,7 @@
                 <span class="prod-unit">${isFrame ? `<a href="book?type=optical&frame=${encodeURIComponent(p.sku)}" style="color:#126fac;font-weight:800;text-decoration:underline;">👓 Free Clinic Fitting</a>` : `Backorder Est: <strong>${p.backorder_lead_time}</strong>`}</span>
               </div>
               <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
-                <a href="${prodHref}" class="btn btn-outline btn-sm" style="white-space:nowrap;">View Details</a>
+                <button type="button" class="btn btn-outline btn-sm" style="white-space:nowrap;" onclick="openUecQuickView(${p.id})">👁 Quick View</button><a href="${prodHref}" class="btn btn-outline btn-sm" style="white-space:nowrap;">Details</a>
                 <input type="number" min="1" max="500" value="1" id="qty-${p.id}" aria-label="Order quantity for ${p.description}" style="width:58px;padding:8px 6px;border-radius:10px;border:1.5px solid var(--line);font-weight:800;text-align:center;color:#040d24;background:#fff;">
                 <button type="button" class="btn ${isBo ? 'btn-navy' : 'btn-primary'} btn-sm" style="flex:1;" onclick="UEC.addToCart(${p.id}, Number(document.getElementById('qty-${p.id}').value || 1))">
                   ${isBo ? '⏳ Backorder' : '+ Add to Cart'}

@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#040D24">
+  <meta name="theme-color" content="#126FAC">
   <title>Product Specifications &amp; Clinical Details — Unique Eye Centre Limited</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8.1">
+  <link rel="stylesheet" href="styles.css?v=8.2">
   <style>
     .pd-shell { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: start; }
     .pd-gallery-card { background: linear-gradient(180deg, #ffffff 0%, #eff8ff 100%); border: 1.5px solid #bce2fb; border-radius: 26px; padding: 26px; box-shadow: 0 26px 60px -24px rgba(18, 111, 172, 0.30), 0 10px 24px -12px rgba(0, 162, 124, 0.16); position: sticky; top: 96px; }
@@ -90,6 +90,7 @@
                   <div>
                     <div style="font-size:0.72rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#7dd3fc;">OFFICIAL CATALOG PRICE</div>
                     <div id="pdPriceDisplay" style="font-family:var(--font-display); font-size:2rem; font-weight:900; color:#ffffff; margin-top:2px;">—</div>
+                    <div id="pdMultiCurrBar" style="font-size:0.74rem; color:#d1fae5; font-weight:700; margin-top:4px;"></div>
                   </div>
                   <div style="text-align:right; font-size:0.8rem; color:#cbd5e1;">
                     <div id="pdAvailLine" style="font-weight:800; color:#6ee7b7;">—</div>
@@ -123,6 +124,8 @@
                 <button type="button" id="pdWishBtn" class="btn btn-outline btn-sm">❤️ Save to Account Wishlist</button>
                 <a id="pdDemoLink" href="book?type=demo" class="btn btn-outline btn-sm">📅 Book Showroom Demo / Fitting</a>
                 <a id="pdWaLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">💬 WhatsApp Quote</a>
+                <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Print Spec Sheet</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="navigator.clipboard?.writeText(location.href); UEC.showToast('Product link copied!')">🔗 Copy Link</button>
               </div>
 
               <div style="border-top:1px solid var(--line); padding-top:18px;">
@@ -172,7 +175,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=7.0"></script>
+  <script src="core.js?v=8.2"></script>
   <script>
     let currentProduct = null;
 
@@ -196,7 +199,8 @@
       currentProduct = prod;
       document.title = `${prod.description} — Unique Eye Centre Limited`;
       document.getElementById('pdHeroTitle').textContent = prod.description;
-      document.getElementById('pdBreadcrumb').innerHTML = `<a href="./">Home</a> <span>/</span> <a href="shop">Shop</a> <span>/</span> <a href="shop?cat=${encodeURIComponent(prod.category)}">${prod.catLabel || prod.category}</a> <span>/</span> <span>${prod.description}</span>`;
+      const niceCat = (UEC.CAT_LABELS && UEC.CAT_LABELS[prod.category]) || (prod.catLabel && !prod.catLabel.includes('_') ? prod.catLabel : String(prod.category || '').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()));
+      document.getElementById('pdBreadcrumb').innerHTML = `<a href="./">Home</a> <span>/</span> <a href="shop">Shop</a> <span>/</span> <a href="shop?cat=${encodeURIComponent(prod.category)}">${niceCat}</a> <span>/</span> <span>${prod.description}</span>`;
 
       const imgEl = document.getElementById('pdMainImg');
       imgEl.src = UEC.resolveProductImage(prod.image_url, prod.description, prod.brand, prod.category, prod.sku);
@@ -215,7 +219,7 @@
       sb.className = 'stock-pill ' + (isBo ? 'backorder' : (prod.quantity <= 2 ? 'low' : ''));
       sb.textContent = isBo ? `⏳ Backorder Open · ${prod.backorder_lead_time}` : `✓ In Stock: ${prod.quantity} Available`;
 
-      document.getElementById('pdCatPill').textContent = (prod.catLabel || prod.category || '').toUpperCase();
+      document.getElementById('pdCatPill').textContent = niceCat.toUpperCase();
       document.getElementById('pdSerialLine').textContent = `S/N #${prod.sn} · ${prod.sku}`;
       document.getElementById('pdTitle').textContent = prod.description;
       document.getElementById('pdShortDesc').textContent = prod.short_desc || `Official Unique Eye Centre Limited authentic clinical supply (${prod.brand}).`;
@@ -257,6 +261,8 @@
         const total = base > 0 ? base + Number(window.__uecActiveAddon.deltaNgn || 0) : 0;
         const pEl = document.getElementById('pdPriceDisplay');
         if (pEl && total > 0) pEl.textContent = UEC.formatMoney(total);
+        const mcEl = document.getElementById('pdMultiCurrBar');
+        if (mcEl && total > 0) mcEl.textContent = `Global Equiv: ${UEC.formatMoney(total, 'USD')} USD · ${UEC.formatMoney(total, 'GBP')} GBP · ${UEC.formatMoney(total, 'EUR')} EUR · ${UEC.formatMoney(total, 'NGN')}`;
         const subEl = document.getElementById('pdConfigSub');
         if (subEl) subEl.textContent = window.__uecActiveAddon.deltaNgn > 0 ? `Selected: +${UEC.formatMoney(window.__uecActiveAddon.deltaNgn)}` : window.__uecActiveAddon.label;
       }
