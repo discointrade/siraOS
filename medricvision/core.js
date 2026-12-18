@@ -19,11 +19,18 @@
   const T = global.TENANT_CONFIG || {};
   const P = T.storagePrefix || 'mv_v1_';
 
+  const USD_TO_NGN = 1540;
   const CURRENCY_RATES = {
-    NGN: { symbol: '₦', rate: 1, label: 'NGN (₦)' },
-    USD: { symbol: '$', rate: 1 / 1540, label: 'USD ($)' },
-    GBP: { symbol: '£', rate: 1 / 1960, label: 'GBP (£)' },
-    EUR: { symbol: '€', rate: 1 / 1680, label: 'EUR (€)' }
+    USD: { symbol: '$', rate: 1 / USD_TO_NGN, usdRate: 1, label: 'USD ($)', name: 'US Dollar' },
+    GBP: { symbol: '£', rate: 1 / 1960, usdRate: 1540 / 1960, label: 'GBP (£)', name: 'British Pound' },
+    EUR: { symbol: '€', rate: 1 / 1680, usdRate: 1540 / 1680, label: 'EUR (€)', name: 'Euro' },
+    NGN: { symbol: '₦', rate: 1, usdRate: USD_TO_NGN, label: 'NGN (₦)', name: 'Nigerian Naira' }
+  };
+
+  const PAYPAL_LOGOS = {
+    full: 'media/brand/paypal-full.svg',
+    pill: 'media/brand/paypal-pill.svg',
+    mark: 'media/brand/paypal-mark.svg'
   };
 
   const CAT_LABELS = {
@@ -85,25 +92,36 @@
     try { localStorage.setItem(P + k, JSON.stringify(val)); } catch {}
   }
 
-  /* ── Currency & Money Formatting ───────────────────────────────────────── */
+  /* ── Currency & Money Formatting (USD Global Default) ──────────────────── */
   function getCurrency() {
-    const c = lsGet('currency', 'NGN');
-    return CURRENCY_RATES[c] ? c : 'NGN';
+    const def = (T.defaultCurrency && CURRENCY_RATES[T.defaultCurrency]) ? T.defaultCurrency : 'USD';
+    const c = lsGet('currency_v2', def);
+    return CURRENCY_RATES[c] ? c : def;
   }
   function setCurrency(code) {
     if (!CURRENCY_RATES[code]) return;
-    lsSet('currency', code);
+    lsSet('currency_v2', code);
     const sel = document.getElementById('headerCurrSelect');
     if (sel) sel.value = code;
     global.dispatchEvent(new CustomEvent('clinic:currency-change', { detail: code }));
     renderCartDrawer();
   }
+  function usdToNgn(amountUsd) { return Math.round(Number(amountUsd || 0) * USD_TO_NGN); }
+  function ngnToUsd(amountNgn) { return Number(amountNgn || 0) / USD_TO_NGN; }
   function formatMoney(amountNgn, currCode) {
     const code = currCode || getCurrency();
-    const cfg = CURRENCY_RATES[code] || CURRENCY_RATES.NGN;
+    const cfg = CURRENCY_RATES[code] || CURRENCY_RATES.USD;
     const val = Number(amountNgn || 0) * cfg.rate;
     const decimals = code === 'NGN' ? 0 : 2;
-    return cfg.symbol + val.toLocaleString('en-NG', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    return cfg.symbol + val.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  }
+  function formatUsd(amountUsd, currCode, cleanWhole = false) {
+    const code = currCode || getCurrency();
+    const cfg = CURRENCY_RATES[code] || CURRENCY_RATES.USD;
+    const val = Number(amountUsd || 0) * cfg.usdRate;
+    const isWhole = Math.abs(val - Math.round(val)) < 0.005;
+    const decimals = code === 'NGN' ? 0 : (cleanWhole && isWhole ? 0 : 2);
+    return cfg.symbol + val.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   }
 
   /* ── Catalog & Inventory Engine ────────────────────────────────────────── */
@@ -394,45 +412,71 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  /* ── Online Sight-Restoration & Free Eye Care Donation Engine ──────────── */
+  /* ── Global Online Sight-Restoration & Free Eye Care Donation Engine ───── */
   function getDonations() { return lsGet('donations', []); }
 
-  function computeImpactBreakdown(amountNgn) {
-    const amt = Math.max(0, Number(amountNgn || 0));
-    const surgeries = Math.floor(amt / 120000);
-    const glaucomaWorkups = Math.floor(amt / 45000);
-    const glasses = Math.floor(amt / 15000);
-    const screenings = Math.max(1, Math.floor(amt / 5000));
+  function computeImpactBreakdownUsd(amountUsd, matchMultiplier = 1, frequency = 'once') {
+    const baseUsd = Math.max(1, Number(amountUsd || 0));
+    const effectiveUsd = baseUsd * Math.max(1, Number(matchMultiplier || 1));
+    const annualUsd = frequency === 'monthly' ? effectiveUsd * 12 : effectiveUsd;
+    const surgeries = Math.floor(effectiveUsd / 150);
+    const glaucomaWorkups = Math.floor(effectiveUsd / 65);
+    const glasses = Math.floor(effectiveUsd / 25);
+    const screenings = Math.max(1, Math.floor(effectiveUsd / 5));
+    const annualLives = Math.max(1, Math.floor(annualUsd / 25));
     let headline = '';
-    if (amt >= 500000) {
-      headline = `Co-sponsors a full First-Friday Community Eye Camp (${screenings}+ patients screened) OR funds ${surgeries} complete sight-restoring cataract surgeries!`;
+    if (effectiveUsd >= 500) {
+      headline = `Co-sponsors a complete Community Sight Camp (${screenings}+ free eye screenings) OR funds ${surgeries} full sight-restoring cataract surgeries (SICS + IOL)!`;
     } else if (surgeries >= 1) {
-      headline = `Funds ${surgeries} complete Cataract Surgery (SICS + Foldable IOL) OR ${glasses} pairs of prescription glasses OR ${screenings} free community eye screenings!`;
+      headline = `Funds ${surgeries} complete Sight-Restoring Cataract Surger${surgeries > 1 ? 'ies' : 'y'} (SICS + Foldable IOL) OR ${glasses} pairs of custom glasses OR ${screenings} free screenings!`;
     } else if (glaucomaWorkups >= 1) {
-      headline = `Funds ${glaucomaWorkups} Glaucoma OCT + Drops Protection Package${glaucomaWorkups > 1 ? 's' : ''} OR ${glasses} pairs of prescription glasses OR ${screenings} free eye screenings!`;
+      headline = `Sponsors ${glaucomaWorkups} Glaucoma OCT + 3-Month Drops Shield${glaucomaWorkups > 1 ? 's' : ''} OR ${glasses} pairs of prescription eyeglasses OR ${screenings} free community screenings!`;
     } else if (glasses >= 1) {
-      headline = `Gifts ${glasses} pair${glasses > 1 ? 's' : ''} of custom prescription glasses & eye drops OR funds ${screenings} free First-Friday eye screenings!`;
+      headline = `Gifts ${glasses} pair${glasses > 1 ? 's' : ''} of custom prescription eyeglasses & UV protection OR funds ${screenings} free First-Friday eye screenings!`;
     } else {
-      headline = `Directly supports ${screenings} free community eye screening${screenings > 1 ? 's' : ''} & preventive blindness care in Lagos!`;
+      headline = `Directly funds ${screenings} free community eye screening${screenings > 1 ? 's' : ''} & preventive blindness care for underserved families!`;
     }
-    return { amountNgn: amt, surgeries, glaucomaWorkups, glasses, screenings, headline };
+    if (matchMultiplier > 1) {
+      headline = `🔥 2× EMPLOYER MATCH ACTIVE ($${effectiveUsd.toLocaleString('en-US', { maximumFractionDigits: 0 })} Total Impact): ` + headline;
+    }
+    return {
+      amountUsd: baseUsd,
+      effectiveUsd,
+      annualUsd,
+      amountNgn: usdToNgn(baseUsd),
+      surgeries,
+      glaucomaWorkups,
+      glasses,
+      screenings,
+      annualLives,
+      headline
+    };
+  }
+
+  function computeImpactBreakdown(amountNgn) {
+    return computeImpactBreakdownUsd(ngnToUsd(amountNgn), 1, 'once');
   }
 
   function getDonationStats() {
     const cfg = T.donationConfig || {};
     const list = getDonations();
-    const sessionRaised = list.reduce((s, d) => s + Number(d.amount_ngn || 0), 0);
-    const raisedNgn = Number(cfg.baselineRaisedNgn || 2180000) + sessionRaised;
-    const goalNgn = Number(cfg.monthlyGoalNgn || 3500000);
-    const pct = Math.min(100, Math.round((raisedNgn / Math.max(1, goalNgn)) * 100));
-    const extraScreenings = list.reduce((s, d) => s + Math.floor(Number(d.amount_ngn || 0) / 5000), 0);
-    const extraGlasses = list.reduce((s, d) => s + Math.floor(Number(d.amount_ngn || 0) / 15000), 0);
-    const extraSurgeries = list.reduce((s, d) => s + Math.floor(Number(d.amount_ngn || 0) / 120000), 0);
+    const sessionUsd = list.reduce((s, d) => {
+      const u = Number(d.effective_usd || d.amount_usd || ngnToUsd(d.amount_ngn || 0));
+      return s + u;
+    }, 0);
+    const raisedUsd = Number(cfg.baselineRaisedUsd || 14850) + sessionUsd;
+    const goalUsd = Number(cfg.monthlyGoalUsd || 25000);
+    const pct = Math.min(100, Math.round((raisedUsd / Math.max(1, goalUsd)) * 100));
+    const extraScreenings = list.reduce((s, d) => s + Math.floor(Number(d.effective_usd || d.amount_usd || ngnToUsd(d.amount_ngn || 0)) / 5), 0);
+    const extraGlasses = list.reduce((s, d) => s + Math.floor(Number(d.effective_usd || d.amount_usd || ngnToUsd(d.amount_ngn || 0)) / 25), 0);
+    const extraSurgeries = list.reduce((s, d) => s + Math.floor(Number(d.effective_usd || d.amount_usd || ngnToUsd(d.amount_ngn || 0)) / 150), 0);
     return {
-      raisedNgn,
-      goalNgn,
+      raisedUsd,
+      goalUsd,
+      raisedNgn: usdToNgn(raisedUsd),
+      goalNgn: usdToNgn(goalUsd),
       pct,
-      donorCount: 184 + list.length,
+      donorCount: Number(cfg.baselineDonorCount || 218) + list.length,
       patientsScreened: Number(cfg.baselinePatientsScreened || 1420) + extraScreenings,
       glassesDispensed: Number(cfg.baselineGlassesDispensed || 486) + extraGlasses,
       surgeriesFunded: Number(cfg.baselineSurgeriesFunded || 64) + extraSurgeries,
@@ -452,28 +496,38 @@
 
   async function recordDonation(payload) {
     const ref = `${T.donationRefPrefix || 'MV-GIFT'}-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${1000 + Math.floor(Math.random() * 9000)}`;
-    const amtNgn = Math.max(1000, Number(payload.amount_ngn || 15000));
-    const impact = computeImpactBreakdown(amtNgn);
-    const verifyHash = await computeSha256Short(`${ref}|${amtNgn}|${payload.email || ''}|${SITE_CONFIG.tenantId}`);
+    const amtUsd = Math.max(1, Number(payload.amount_usd != null ? payload.amount_usd : ngnToUsd(payload.amount_ngn || 38500)));
+    const matchMult = payload.employer_match ? 2 : 1;
+    const effectiveUsd = amtUsd * matchMult;
+    const amtNgn = usdToNgn(amtUsd);
+    const impact = computeImpactBreakdownUsd(amtUsd, matchMult, payload.frequency || 'once');
+    const verifyHash = await computeSha256Short(`${ref}|${amtUsd}|${payload.email || ''}|${SITE_CONFIG.tenantId}`);
     const rec = {
       donation_ref: ref,
       verify_hash: verifyHash,
       created_at: new Date().toISOString(),
-      donor_name: payload.anonymous ? 'Anonymous Sight Guardian' : (payload.donor_name || 'Compassionate Supporter'),
+      donor_name: payload.anonymous ? 'Anonymous Sight Guardian' : (payload.donor_name || 'Global Sight Guardian'),
       donor_legal_name: payload.donor_name || 'Supporter',
+      country: payload.country || 'United States',
+      flag: payload.flag || '🌍',
       organization: payload.organization || '',
+      employer_match: Boolean(payload.employer_match),
+      employer_name: payload.employer_name || '',
       email: payload.email || '',
       phone: payload.phone || '',
+      amount_usd: amtUsd,
+      effective_usd: effectiveUsd,
       amount_ngn: amtNgn,
       currency: payload.currency || getCurrency(),
       frequency: payload.frequency || 'once',
-      tier_label: payload.tier_label || 'Sight-Restoration Sponsorship',
+      tier_label: payload.tier_label || 'Global Sight-Restoration Sponsorship',
       dedication: payload.dedication || '',
+      honoree_name: payload.honoree_name || '',
       anonymous: Boolean(payload.anonymous),
       csr_certificate: Boolean(payload.csr_certificate),
-      payment_rail: payload.payment_rail || 'Paystack NG (Cards / Transfer / USSD)',
+      payment_rail: payload.payment_rail || 'PayPal Global Express (USD · 200+ Countries)',
       transfer_ref: payload.transfer_ref || '',
-      status: payload.payment_rail && payload.payment_rail.includes('Bank Transfer') ? 'Pledged · Awaiting Transfer Verification' : 'Verified · Allocated to Free Eye Care Fund',
+      status: payload.payment_rail && payload.payment_rail.includes('Wire / Bank') ? 'Pledged · Awaiting Wire Confirmation' : 'Verified · Allocated 100% to Global Sight Fund',
       impact_summary: impact.headline
     };
     const all = getDonations();
@@ -484,28 +538,31 @@
     return rec;
   }
 
-  /* ── Smart Clinical AI Advisor (MedricVision Lekki Tuned) ──────────────── */
+  /* ── Smart Clinical AI Advisor (MedricVision Global & Lekki Tuned) ─────── */
   function askAiConcierge(query) {
     const q = String(query || '').toLowerCase();
-    if (/donat|charit|sponsor|free eye|less privileg|first friday|outreach|poor|blind/.test(q)) {
-      return `MedricVision hosts FREE Community Eye Screenings on the FIRST FRIDAY of every month and operates the MedricVision Sight-Restoration Fund. You can sponsor 1 free screening (₦5,000), custom prescription glasses (₦15,000), a glaucoma OCT + drops kit (₦45,000), or a full cataract surgery (₦120,000) online on our Outreach & Donation page!`;
+    if (/paypal|usd|dollar|pay|card|stripe|global|diaspora|abroad|uk|usa|canada/.test(q)) {
+      return `MedricVision displays all prices in USD ($) by default with PayPal Global Express (200+ countries) as our #1 payment method—alongside Visa, Mastercard, Amex, Apple Pay, Google Pay (Stripe 3DS), plus Nigeria local rails (Paystack, Flutterwave, OPay, Bank Transfer) and 32+ HMOs. You can also sponsor a loved one’s care or donate to our Sight-Restoration Fund from anywhere in the world!`;
+    }
+    if (/donat|charit|sponsor|free eye|less privileg|first friday|outreach|poor|blind|match/.test(q)) {
+      return `Our Global Sight-Restoration Fund accepts PayPal Global (USD), cards, and employer 2× gift matching! Sponsor 2 free screenings ($10), custom prescription eyeglasses ($25), a Glaucoma OCT + 3-month drops shield ($65), or a complete sight-restoring cataract surgery ($150) — and receive an instant SHA-256 verified impact certificate.`;
     }
     if (/glaucoma|oct|cvf|visual field|pachymetry|gonioscopy|pressure|iop|optic nerve/.test(q)) {
-      return `Our Lekki Diagnostic Unit performs complete computerized glaucoma workups—Optical Coherence Tomography (OCT), Central Visual Field Analysis (CVF), Corneal Pachymetry, and Gonioscopy—plus medical & surgical glaucoma care (Trabeculectomy). Book the Complete Glaucoma Workup (₦68,000) or call 0706 831 1670.`;
+      return `Our Lekki Diagnostic Unit performs complete computerized glaucoma workups—Optical Coherence Tomography (OCT), Central Visual Field Analysis (CVF), Corneal Pachymetry, and Gonioscopy—plus medical & surgical glaucoma care (Trabeculectomy). Book online in USD via PayPal or call +234 706 831 1670.`;
     }
     if (/cataract|sics|iol|surgery|vitreo|retina|pterygium|eyelid|plastic|emergenc|trauma|chemical/.test(q)) {
-      return `Under Consultant Ophthalmologist & Medical Director Dr. Loretta O. Ekechukwu, MedricVision delivers Small Incision Cataract Surgery (SICS + IOL), Trabeculectomy, Vitreoretinal care, Pterygium excision with conjunctival autograft, Ophthalmic Plastic Surgery, and emergency trauma/chemical eye care. Call our clinical line: 0803 474 9972.`;
+      return `Under Consultant Ophthalmologist & Medical Director Dr. Loretta O. Ekechukwu, MedricVision delivers Small Incision Cataract Surgery (SICS + IOL), Trabeculectomy, Vitreoretinal care, Pterygium excision with conjunctival autograft, Ophthalmic Plastic Surgery, and emergency trauma/chemical eye care. Call +234 803 474 9972.`;
     }
     if (/frame|glass|optical|contact lens|sunglass|lens|optometr|kids|child|amblyopia/.test(q)) {
-      return `MedricVision’s Lekki Optical Boutique dispenses titanium rimless frames, acetate couture frames, polarized UV400 sunglasses, Blue-Shield digital lenses, progressive varifocals, and clinical contact lens fittings—plus Paediatric Eye Care & Amblyopia management. Browse our Illuminated Optical Frames Rack or book a free fitting!`;
+      return `MedricVision’s Lekki Optical Boutique dispenses titanium rimless frames, acetate couture frames, polarized UV400 sunglasses, Blue-Shield digital lenses, progressive varifocals, and clinical contact lens fittings—with DHL international delivery or Lekki pickup!`;
     }
     if (/hmo|insurance|hygeia|bastion|axa|reliance|leadway|tht|clearline/.test(q)) {
-      return `MedricVision accepts over 32 accredited HMOs (including Hygeia HMO, Bastion Health, AXA Mansard, Reliance, Leadway, THT, Avon, Clearline & more). Please confirm your specific HMO plan tier before booking by calling 0705 565 9622 or clicking your HMO on our homepage.`;
+      return `MedricVision accepts over 32 accredited HMOs (including Hygeia HMO, Bastion Health, AXA Mansard, Reliance, Leadway, THT, Avon, Clearline & more). Confirm your specific plan tier on +234 705 565 9622 or click your HMO on our homepage.`;
     }
     if (/hour|open|time|saturday|sunday|where|location|address|lekki|osapa|agungi|circle mall|triangle/.test(q)) {
-      return `Visit MedricVision at ${SITE_CONFIG.address}. Opening Hours: Monday–Friday 9:00 AM – 5:00 PM · Saturday 10:00 AM – 3:00 PM · Sunday Closed. Direct lines: 0705 565 9622 · 0706 831 1670 · 0803 474 9972.`;
+      return `Visit MedricVision at ${SITE_CONFIG.address}. Opening Hours: Monday–Friday 9:00 AM – 5:00 PM · Saturday 10:00 AM – 3:00 PM · Sunday Closed. Hotlines: 0705 565 9622 · 0706 831 1670 · 0803 474 9972.`;
     }
-    return `Welcome to ${SITE_CONFIG.companyName} (${SITE_CONFIG.tagline}) at G06–08 Triangle Business Place (Beside Circle Mall), 58 Lekki-Epe Expressway, Lekki, Lagos. Ask me about OCT/CVF/Pachymetry glaucoma workups, cataract/vitreoretinal surgery, 32+ HMOs, optical frames, First-Friday free screenings, or sponsoring free eye care for the less privileged!`;
+    return `Welcome to ${SITE_CONFIG.companyName} (${SITE_CONFIG.tagline}). All services and our Global Sight-Restoration Fund support USD ($) pricing & PayPal Global Express (200+ countries) plus 32+ HMOs. Ask me about OCT glaucoma workups, cataract surgery, PayPal checkout, frames, or sponsoring free eye care!`;
   }
 
   /* ── Reactive Bus & Toast ──────────────────────────────────────────────── */
@@ -718,10 +775,10 @@
 
             <div class="header-actions">
               <select class="curr-select" id="headerCurrSelect" aria-label="Currency">
-                <option value="NGN" ${cur === 'NGN' ? 'selected' : ''}>₦ NGN</option>
                 <option value="USD" ${cur === 'USD' ? 'selected' : ''}>$ USD</option>
                 <option value="GBP" ${cur === 'GBP' ? 'selected' : ''}>£ GBP</option>
                 <option value="EUR" ${cur === 'EUR' ? 'selected' : ''}>€ EUR</option>
+                <option value="NGN" ${cur === 'NGN' ? 'selected' : ''}>₦ NGN</option>
               </select>
               <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Open Cart">
                 <span>🛒</span>
@@ -821,16 +878,15 @@
             </div>
 
             <div class="footer-trust-ribbon">
-              <span class="trust-label">Verified Payments, Insurance &amp; Care</span>
-              <div class="trust-pills">
-                <span class="trust-pill ng">Paystack NG</span>
-                <span class="trust-pill ng">Flutterwave</span>
-                <span class="trust-pill ng">OPay / NIBSS</span>
-                <span class="trust-pill">PayPal Global</span>
-                <span class="trust-pill">Stripe 3DS</span>
+              <span class="trust-label">Global USD Payments, Insurance &amp; Care</span>
+              <div class="trust-pills" style="align-items:center;">
+                <a href="checkout" class="trust-paypal-badge" title="PayPal Global Express — Default Payment Option (USD · 200+ Countries)"><img src="${PAYPAL_LOGOS.pill}" alt="PayPal Official Logo" style="height:26px;width:auto;display:block;"></a>
+                <span class="trust-pill">Visa · Mastercard · Amex</span>
+                <span class="trust-pill">Stripe 3DS · Apple Pay</span>
+                <span class="trust-pill ng">Paystack · Flutterwave · OPay</span>
                 <span class="trust-pill ng">32+ Accredited HMOs</span>
                 <span class="trust-pill oem">✦ First-Friday Free Screening</span>
-                <span class="trust-pill oem">💝 Sight-Restoration Fund</span>
+                <span class="trust-pill oem">💝 Global Sight Fund</span>
               </div>
             </div>
 
@@ -902,11 +958,15 @@
           </div>
           <div class="drawer-items" id="cartItemsList"></div>
           <div class="drawer-foot">
-            <div class="summary-row"><span>Items Subtotal</span><strong id="cartSubtotal">₦0</strong></div>
-            <div class="summary-row total"><span>Estimated Total</span><span id="cartTotal">₦0</span></div>
+            <div class="summary-row"><span>Items Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+            <div class="summary-row total"><span>Estimated Total</span><span id="cartTotal">$0.00</span></div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 10px;border-radius:11px;background:#f0f7ff;border:1px solid #cfe3f8;margin-bottom:10px;">
+              <img src="${PAYPAL_LOGOS.full}" alt="PayPal" style="height:17px;width:auto;">
+              <span style="font-size:0.71rem;font-weight:800;color:#003087;">Global USD Express Default · 200+ Countries</span>
+            </div>
             <div style="display:grid;gap:8px;">
-              <a href="cart" class="btn btn-primary btn-flash btn-block">🔍 Review Cart Overview →</a>
-              <a href="checkout" class="btn btn-navy btn-sm btn-block">🔒 Geo-Smart Checkout →</a>
+              <a href="checkout" class="btn btn-paypal btn-flash btn-block" style="display:inline-flex;align-items:center;justify-content:center;gap:7px;"><span>🔒 Express Checkout with</span><img src="${PAYPAL_LOGOS.full}" alt="PayPal" style="height:18px;width:auto;"></a>
+              <a href="cart" class="btn btn-navy btn-sm btn-block">🔍 Full Cart &amp; Multi-Gateway Overview →</a>
               <a href="orders" class="btn btn-outline btn-sm btn-block">📦 Orders, Appointments &amp; Donations</a>
             </div>
           </div>
@@ -1045,16 +1105,17 @@
     SITE_CONFIG,
     ICONS,
     CURRENCY_RATES,
+    PAYPAL_LOGOS,
     CAT_LABELS,
     ACCREDITED_HMOS: T.hmos || [],
     FACILITIES: T.facilities || [],
-    getCurrency, setCurrency, formatMoney,
+    getCurrency, setCurrency, formatMoney, formatUsd, usdToNgn, ngnToUsd,
     getCatalog, saveCatalogItem, deleteCatalogItem, resetCatalogToDefaults,
     getCart, addToCart, updateCartQty, clearCart, getCartDetails,
     getUser, setUser, logoutUser, signInLocal,
     getOrders, placeOrder, lookupOrder, submitOfflineProof, approveOfflineOrder,
     getAppointments, bookAppointment, buildCalendarLinks, downloadIcs,
-    getDonations, recordDonation, getDonationStats, computeImpactBreakdown,
+    getDonations, recordDonation, getDonationStats, computeImpactBreakdown, computeImpactBreakdownUsd,
     askAiConcierge, onChange, showToast,
     openCartDrawer, closeCartDrawer, openLoginDrawer, closeLoginDrawer, closeDrawers, mountShell
   };

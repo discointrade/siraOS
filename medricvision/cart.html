@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.1">
+  <link rel="stylesheet" href="styles.css?v=2.0">
 </head>
 <body>
   <div id="clinicHeaderHost"></div>
@@ -18,14 +18,14 @@
     <section class="sec" style="padding:110px 0 74px;">
       <div class="wrap" style="max-width:960px;">
         <h1 style="margin:0 0 8px;">Care &amp; Optical Cart Preview</h1>
-        <p style="color:#475569; margin:0 0 24px;">Review selected diagnostic bundles and optical frames, switch currency (NGN / USD / GBP / EUR), and proceed to Geo-Smart Checkout.</p>
+        <p style="color:#475569; margin:0 0 24px;">Review selected diagnostic bundles and optical frames in USD ($), GBP, EUR, or NGN and check out globally with PayPal Express or international cards.</p>
         <div id="cartPageHost" style="background:#fff; border:1px solid #d4e6f0; border-radius:24px; padding:26px; box-shadow:0 20px 48px -24px rgba(4,22,40,0.14);"></div>
       </div>
     </section>
   </main>
   <div id="clinicFooterHost"></div>
-  <script src="tenant-config.js?v=1.0"></script>
-  <script src="core.js?v=1.1"></script>
+  <script src="tenant-config.js?v=2.0"></script>
+  <script src="core.js?v=2.0"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       CLINIC.mountShell('shop', { darkHeroTop: false });
@@ -48,10 +48,24 @@
             </div>
           </div>`).join('') + `
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding-top:18px;">
-            <div><span style="color:#64748b; font-size:0.85rem;">Subtotal (${det.count} item${det.count>1?'s':''})</span><strong style="display:block; font-size:1.65rem; color:#008299;">${CLINIC.formatMoney(det.subNgn)}</strong></div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <div>
+              <span style="color:#64748b; font-size:0.85rem;">Subtotal (${det.count} item${det.count>1?'s':''})</span>
+              <strong style="display:block; font-size:1.72rem; color:#003087;">${CLINIC.formatMoney(det.subNgn)}</strong>
+              <span style="font-size:0.75rem; color:#64748b; font-weight:700;">≈ ${CLINIC.formatMoney(det.subNgn, 'USD')} USD · ${CLINIC.formatMoney(det.subNgn, 'NGN')} NGN</span>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
               <a href="shop" class="btn btn-outline">← Continue Browsing</a>
-              <a href="checkout" class="btn btn-primary btn-flash btn-lg">Proceed to Geo-Smart Checkout →</a>
+              <a href="checkout" class="btn btn-paypal btn-flash btn-lg" style="display:inline-flex;align-items:center;gap:8px;"><span>Checkout with</span><img src="media/brand/paypal-full.svg" alt="PayPal" style="height:20px;width:auto;"><span>→</span></a>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px dashed #d4e6f0;">
+            <span style="font-size:0.76rem; color:#475569; font-weight:700;">🛡️ Global USD Checkout Default · 200+ Countries Supported</span>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <img src="media/brand/paypal-pill.svg" alt="PayPal" style="height:22px;width:auto;">
+              <img src="media/brand/visa.svg" alt="Visa" style="height:18px;width:auto;">
+              <img src="media/brand/mastercard.svg" alt="Mastercard" style="height:18px;width:auto;">
+              <img src="media/brand/apple_pay.svg" alt="Apple Pay" style="height:18px;width:auto;">
+              <img src="media/brand/paystack.svg" alt="Paystack" style="height:18px;width:auto;">
             </div>
           </div>`;
       }

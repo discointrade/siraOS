@@ -18,6 +18,7 @@
     /* ── 1. CORE IDENTITY & STORAGE ISOLATION ─────────────────────────────── */
     tenantId: 'medricvision',
     storagePrefix: 'mv_v1_',
+    defaultCurrency: 'USD',
     orderRefPrefix: 'MV',
     apptRefPrefix: 'MV-APT',
     donationRefPrefix: 'MV-GIFT',
@@ -109,7 +110,7 @@
       bankName: 'MedricVision Corporate Clinic Account (Confirm on Pro-Forma)',
       accountName: 'MedricVision Ophthalmic Practice & Diagnostic Medical Centre',
       accountNumber: 'Issued Instantly on Invoice · Desk: 0705 565 9622',
-      deskNote: 'Paystack NG, Flutterwave, OPay/NIBSS Bank Transfer, PayPal Global, Stripe 3DS Card, In-Clinic POS/NFC & 32+ Accredited HMOs accepted.'
+      deskNote: 'PayPal Global (USD Default · 200+ Countries), Visa/Mastercard/Amex/Apple Pay/Google Pay (Stripe 3DS), plus Nigeria Local Rails (Paystack NG, Flutterwave, OPay/NIBSS Bank Transfer, POS/NFC) & 32+ Accredited HMOs accepted.'
     },
 
     /* ── 6. MISSION, VISION & CORE VALUES (Official MedricVision Copy) ────── */
@@ -134,14 +135,14 @@
 
     /* ── 7. CINEMATIC HERO SLIDER & LIVE TICKER MARQUEE ───────────────────── */
     announcementMarquee: [
-      'MEDRICVISION · REDEFINING EYE CARE DELIVERY IN LEKKI, LAGOS',
-      'G06–08 TRIANGLE BUSINESS PLACE (BESIDE CIRCLE MALL) · 58 LEKKI-EPE EXPRESSWAY, OSAPA LONDON',
+      'MEDRICVISION · REDEFINING EYE CARE DELIVERY — GLOBAL USD PRICING & PAYPAL EXPRESS (200+ COUNTRIES)',
+      'GLOBAL SIGHT-RESTORATION FUND · SPONSOR FREE EYE CARE & CATARACT SURGERIES VIA PAYPAL FROM ANYWHERE',
+      'G06–08 TRIANGLE BUSINESS PLACE (BESIDE CIRCLE MALL) · 58 LEKKI-EPE EXPRESSWAY, OSAPA LONDON, LEKKI',
       'COMPUTERIZED DIAGNOSTICS: OCT · CENTRAL VISUAL FIELD (CVF) · CORNEAL PACHYMETRY · GONIOSCOPY',
       'MEDICAL & SURGICAL OPHTHALMOLOGY: CATARACT (SICS + IOL) · GLAUCOMA TRABECULECTOMY · VITREORETINAL CARE',
-      'FREE COMMUNITY EYE SCREENING · HELD ON THE FIRST FRIDAY OF EVERY MONTH',
-      'OVER 32 ACCREDITED HMOs ACCEPTED · CONFIRM YOUR PLAN COVERAGE ON 0705 565 9622',
-      'MON–FRI: 9:00 AM – 5:00 PM · SAT: 10:00 AM – 3:00 PM · HOTLINES: 0705 565 9622 · 0706 831 1670 · 0803 474 9972',
-      'SPONSOR FREE EYE CARE FOR THE LESS PRIVILEGED · MEDRICVISION SIGHT-RESTORATION FUND'
+      'FREE COMMUNITY EYE SCREENING · HELD ON THE FIRST FRIDAY OF EVERY MONTH · 100% CLINICAL IMPACT',
+      'OVER 32 ACCREDITED HMOs ACCEPTED · PAYPAL · VISA · MASTERCARD · APPLE PAY · PAYSTACK · FLUTTERWAVE',
+      'MON–FRI: 9:00 AM – 5:00 PM · SAT: 10:00 AM – 3:00 PM · HOTLINES: +234 705 565 9622 · +234 706 831 1670'
     ],
 
     heroSlides: [
@@ -599,51 +600,77 @@
       }
     ],
 
-    /* ── 13. ONLINE SIGHT-RESTORATION DONATION PLATFORM CONFIG ────────────── */
+    /* ── 13. GLOBAL ONLINE SIGHT-RESTORATION DONATION PLATFORM CONFIG ─────── */
     donationConfig: {
-      fundName: 'MedricVision Sight-Restoration & Free Eye Care Fund',
-      headline: 'Give the Gift of Sight to Underserved Communities Across Lagos.',
-      subtitle: '100% of every sponsorship directly funds MedricVision’s First-Friday Free Community Eye Screenings, prescription eyeglasses for children & seniors, glaucoma medication, and sight-restoring SICS cataract surgeries for underprivileged patients.',
-      monthlyGoalNgn: 3500000,
-      baselineRaisedNgn: 2180000,
+      fundName: 'MedricVision Global Sight-Restoration & Free Eye Care Fund',
+      headline: 'Restore Sight Worldwide. Sponsor Free Eye Care & Surgeries Today.',
+      subtitle: 'Give securely in USD via PayPal Global, international cards, or local rails from 200+ countries. 100% of every gift directly funds First-Friday Free Community Eye Screenings, custom prescription eyeglasses for children & seniors, glaucoma protection, and sight-restoring SICS cataract surgeries.',
+      monthlyGoalUsd: 25000,
+      baselineRaisedUsd: 14850,
+      monthlyGoalNgn: 38500000,
+      baselineRaisedNgn: 22869000,
       baselinePatientsScreened: 1420,
       baselineGlassesDispensed: 486,
       baselineSurgeriesFunded: 64,
+      baselineDonorCount: 218,
+      employerMatches: [
+        'Google (2× Benevity Match)',
+        'Microsoft Global Giving (2× Match)',
+        'Shell & Energy Foundation (2× Match)',
+        'Chevron Humankind (2× Match)',
+        'Meta / Apple Employee Giving (2× Match)',
+        'Goldman Sachs / JPMorgan CSR (2× Match)',
+        'United Nations / NGO Co-Grant (2× Match)',
+        'Custom Employer / Diaspora Foundation Match'
+      ],
+      globalGuardians: [
+        { name: 'Dr. & Mrs. O. Adebayo', city: 'London, UK', flag: '🇬🇧', amountUsd: 500, freq: 'once', matched: true, rail: 'PayPal Global', note: 'Co-sponsored First-Friday Community Eye Camp (2× Matched)' },
+        { name: 'Chukwuma & Adaora N.', city: 'Houston, USA', flag: '🇺🇸', amountUsd: 150, freq: 'once', matched: false, rail: 'PayPal Global', note: 'Sponsored 1 Complete Cataract Surgery (SICS + Foldable IOL)' },
+        { name: 'Lekki Peninsula Sight Circle', city: 'Lagos, NG', flag: '🇳🇬', amountUsd: 300, freq: 'once', matched: false, rail: 'Paystack NG', note: '2 Sight-Restoring Cataract Surgeries for Elderly Residents' },
+        { name: 'Anonymous Sight Guardian', city: 'Toronto, CA', flag: '🇨🇦', amountUsd: 65, freq: 'monthly', matched: true, rail: 'PayPal Global', note: 'Monthly Glaucoma OCT & Drops Guardian (2× Employer Matched)' },
+        { name: 'Folake B. (In Honor of Mum)', city: 'New York, USA', flag: '🇺🇸', amountUsd: 150, freq: 'once', matched: false, rail: 'PayPal Global', note: '“In loving honor of Mummy — may her light shine in someone’s eyes.”' },
+        { name: 'Dr. Chinelo M. & Alumni CSR', city: 'Dubai, UAE', flag: '🇦🇪', amountUsd: 50, freq: 'monthly', matched: false, rail: 'Stripe Global', note: '2 Pairs of Schoolchildren Prescription Eyeglasses Every Month' }
+      ],
       tiers: [
         {
           id: 'screening',
-          amountNgn: 5000,
+          amountUsd: 10,
+          amountNgn: 15400,
           badge: 'First-Friday Impact',
-          title: 'Sponsor 1 Free Eye Screening',
-          impact: 'Funds 1 underprivileged patient’s visual acuity, IOP glaucoma pressure check & consultation at our First-Friday outreach.'
+          title: 'Sponsor 2 Free Eye Screenings',
+          impact: 'Funds visual acuity testing, IOP glaucoma pressure checks & protective drops for 2 underserved patients.'
         },
         {
           id: 'glasses',
-          amountNgn: 15000,
+          amountUsd: 25,
+          amountNgn: 38500,
           badge: 'Most Popular',
-          title: 'Gift Prescription Eyeglasses',
-          impact: 'Provides custom-fitted prescription glasses & protective eye drops for 1 schoolchild or elderly community member.'
+          title: 'Gift Custom Prescription Eyeglasses',
+          impact: 'Provides durable prescription spectacles & UV protection for 1 schoolchild or elderly community member.'
         },
         {
           id: 'glaucoma',
-          amountNgn: 45000,
-          badge: 'Sight Saver',
-          title: 'Sponsor Glaucoma OCT & Drops',
-          impact: 'Covers computerized OCT/CVF glaucoma screening plus 3 months of pressure-lowering eye drops to prevent silent blindness.'
+          amountUsd: 65,
+          amountNgn: 100100,
+          badge: 'Silent Blindness Shield',
+          title: 'Sponsor Glaucoma OCT & 3-Mo Drops',
+          impact: 'Covers computerized OCT/CVF glaucoma imaging plus 3 months of pressure-lowering eye drops.'
         },
         {
           id: 'cataract',
-          amountNgn: 120000,
+          amountUsd: 150,
+          amountNgn: 231000,
           badge: 'Life-Changing Gift',
           title: 'Fund 1 Complete Cataract Surgery',
-          impact: 'Fully sponsors 1 sight-restoring Small Incision Cataract Surgery with foldable IOL implantation (SICS + IOL) and post-op care.'
+          impact: 'Fully sponsors 1 sight-restoring Small Incision Cataract Surgery (SICS + Foldable IOL) & post-op care.'
         },
         {
           id: 'camp',
-          amountNgn: 500000,
-          badge: 'Corporate CSR Sponsor',
-          title: 'Co-Sponsor a First-Friday Camp',
-          impact: 'Co-sponsors an entire monthly community eye camp serving 100+ Lekki & Lagos residents with CSR Impact Recognition.'
+          amountUsd: 500,
+          amountNgn: 770000,
+          badge: 'Global CSR / Diaspora',
+          title: 'Co-Sponsor a Community Sight Camp',
+          impact: 'Co-sponsors an entire First-Friday community outreach serving 100+ patients with Corporate CSR Recognition.'
         }
       ]
     },

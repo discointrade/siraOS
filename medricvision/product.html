@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.1">
+  <link rel="stylesheet" href="styles.css?v=2.0">
 </head>
 <body>
   <div id="clinicHeaderHost"></div>
@@ -23,8 +23,8 @@
     </section>
   </main>
   <div id="clinicFooterHost"></div>
-  <script src="tenant-config.js?v=1.0"></script>
-  <script src="core.js?v=1.1"></script>
+  <script src="tenant-config.js?v=2.0"></script>
+  <script src="core.js?v=2.0"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       CLINIC.mountShell('shop', { darkHeroTop: false });
@@ -48,12 +48,19 @@
               <div style="padding:14px 16px; border-radius:14px; background:#f4fafc; border:1px solid #d4e6f0; font-size:0.84rem; margin-bottom:20px; line-height:1.7;">
                 <div>✓ <strong>Clinic:</strong> MedricVision — G06–08 Triangle Business Place (Beside Circle Mall), Osapa London, Lekki</div>
                 <div>✓ <strong>Availability:</strong> ${item.backorder_lead_time || 'Same-Day / Ready at Clinic'}</div>
-                <div>✓ <strong>Payments &amp; HMOs:</strong> Paystack, Flutterwave, OPay/Transfer, PayPal, Stripe &amp; 32+ Accredited HMOs</div>
+                <div>✓ <strong>Global Payments &amp; HMOs:</strong> PayPal Global (USD Default · 200+ Countries), Visa/Mastercard/Apple Pay, Paystack, Flutterwave &amp; 32+ Accredited HMOs</div>
               </div>
-              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
                 <button type="button" class="btn btn-primary btn-lg" onclick="CLINIC.addToCart(${item.id}, 1)">+ Add to Cart</button>
-                <a href="checkout" class="btn btn-navy btn-lg" onclick="CLINIC.addToCart(${item.id}, 1, true)">Express Checkout →</a>
+                <a href="checkout" class="btn btn-paypal btn-lg" style="display:inline-flex;align-items:center;gap:7px;" onclick="CLINIC.addToCart(${item.id}, 1, true)"><span>Pay with</span><img src="media/brand/paypal-full.svg" alt="PayPal" style="height:19px;width:auto;"><span>→</span></a>
                 ${isFrame ? `<a href="book?type=optical&frame=${encodeURIComponent(item.sku)}" class="btn btn-outline btn-lg">👓 Try in Clinic</a>` : ''}
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:14px;">
+                <img src="media/brand/paypal-pill.svg" alt="PayPal" style="height:22px;width:auto;">
+                <img src="media/brand/visa.svg" alt="Visa" style="height:18px;width:auto;">
+                <img src="media/brand/mastercard.svg" alt="Mastercard" style="height:18px;width:auto;">
+                <img src="media/brand/apple_pay.svg" alt="Apple Pay" style="height:18px;width:auto;">
+                <img src="media/brand/paystack.svg" alt="Paystack" style="height:18px;width:auto;">
               </div>
             </div>
           </div>`;

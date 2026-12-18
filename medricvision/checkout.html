@@ -5,75 +5,93 @@
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f4fafc">
-  <title>Geo-Smart Clinic Checkout — MedricVision, Lekki, Lagos</title>
+  <title>Global USD &amp; PayPal Checkout — MedricVision</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.1">
+  <link rel="stylesheet" href="styles.css?v=2.0">
   <style>
     body.co-stage-body {
       background:
-        radial-gradient(960px 480px at 8% 0%, rgba(0, 180, 204, 0.12), transparent 58%),
-        radial-gradient(880px 440px at 94% 4%, rgba(30, 120, 232, 0.11), transparent 56%),
-        #f4fafc;
+        radial-gradient(980px 520px at 6% 0%, rgba(0, 180, 204, 0.13), transparent 58%),
+        radial-gradient(900px 460px at 94% 4%, rgba(0, 48, 135, 0.12), transparent 58%),
+        linear-gradient(180deg, #f3f9fc 0%, #f8fbfe 100%);
       color: #041628;
       min-height: 100vh;
     }
-    .co-stage { width: min(1180px, calc(100% - clamp(28px, 8vw, 120px))); max-width: 1180px; margin: 0 auto; padding: 96px 0 84px; }
-    .commerce-stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; padding: 11px 14px; border-radius: 18px; background: #fff; border: 1px solid rgba(0, 163, 186, 0.14); box-shadow: 0 12px 30px -20px rgba(4, 22, 40, 0.16); }
+    .co-stage { width: min(1180px, calc(100% - clamp(28px, 7vw, 108px))); max-width: 1180px; margin: 0 auto; padding: 98px 0 88px; }
+    .commerce-stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; padding: 11px 14px; border-radius: 18px; background: rgba(255,255,255,0.94); border: 1px solid rgba(0, 163, 186, 0.16); box-shadow: 0 12px 30px -20px rgba(4, 22, 40, 0.16); backdrop-filter: blur(12px); }
     @media (max-width: 720px) { .commerce-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; } }
     .cs-step { display: flex; align-items: center; gap: 9px; padding: 8px 11px; border-radius: 12px; text-decoration: none !important; color: #475569; font-size: 0.8rem; font-weight: 700; min-width: 0; }
     .cs-step span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .cs-step-num { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 0.74rem; font-weight: 900; background: #e8f3f8; color: #475569; flex-shrink: 0; }
     .cs-step.done { color: #00768a; background: #e6f9fc; }
     .cs-step.done .cs-step-num { background: #00a3ba; color: #fff; }
-    .cs-step.active { color: #0f4fa8; background: #eaf3ff; box-shadow: inset 0 0 0 1px rgba(30, 120, 232, 0.20); }
-    .cs-step.active .cs-step-num { background: #1e78e8; color: #fff; }
+    .cs-step.active { color: #003087; background: #eaf3ff; box-shadow: inset 0 0 0 1px rgba(0, 48, 135, 0.22); }
+    .cs-step.active .cs-step-num { background: #003087; color: #fff; }
     .co-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
-    .co-head-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: #fff; border: 1px solid rgba(0, 163, 186, 0.18); font-size: 0.74rem; font-weight: 800; color: #00768a; margin-bottom: 8px; }
-    .co-head h1 { font-family: var(--font-display); font-size: clamp(1.65rem, 2.9vw, 2.3rem); font-weight: 900; letter-spacing: -0.03em; color: #041628; margin: 0; line-height: 1.12; }
+    .co-head-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px; background: #fff; border: 1px solid rgba(0, 163, 186, 0.20); font-size: 0.74rem; font-weight: 800; color: #00768a; margin-bottom: 8px; }
+    .co-head h1 { font-family: var(--font-display); font-size: clamp(1.68rem, 3vw, 2.38rem); font-weight: 900; letter-spacing: -0.035em; color: #041628; margin: 0; line-height: 1.1; }
     .return-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1.5px solid #cbd5e1; color: #0f4fa8; font-size: 0.81rem; font-weight: 800; text-decoration: none !important; }
-    .secure-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; background: #e6f9fc; border: 1px solid rgba(0, 163, 186, 0.30); color: #00768a; font-size: 0.76rem; font-weight: 800; }
-    .geo-telemetry-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 14px 18px; border-radius: 18px; background: linear-gradient(135deg, #041628 0%, #0f4fa8 56%, #008299 100%); color: #fff; margin-bottom: 20px; box-shadow: 0 18px 42px -20px rgba(4, 22, 40, 0.48); }
-    .fx-lock-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; background: rgba(56, 232, 245, 0.18); border: 1px solid rgba(103, 232, 249, 0.44); color: #cffafe; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
-    .co-layout { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.82fr); gap: 24px; align-items: start; }
+    .secure-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px; background: #fff; border: 1.5px solid rgba(0, 48, 135, 0.22); color: #003087; font-size: 0.76rem; font-weight: 800; box-shadow: 0 6px 18px -10px rgba(0, 48, 135, 0.25); }
+    .geo-telemetry-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 15px 20px; border-radius: 20px; background: linear-gradient(135deg, #041628 0%, #003087 52%, #007b8f 100%); color: #fff; margin-bottom: 22px; box-shadow: 0 20px 46px -20px rgba(4, 22, 40, 0.52); border: 1px solid rgba(103, 232, 249, 0.26); }
+    .fx-lock-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; background: rgba(56, 232, 245, 0.16); border: 1px solid rgba(103, 232, 249, 0.44); color: #cffafe; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
+    .co-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr); gap: 24px; align-items: start; }
     @media (max-width: 960px) { .co-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
-    .co-panel { background: #fff; border: 1px solid rgba(0, 163, 186, 0.14); border-radius: 26px; padding: 26px; box-shadow: 0 24px 64px -26px rgba(4, 22, 40, 0.14); min-width: 0; }
-    .co-summary-pin { position: sticky; top: 86px; }
+    .co-panel { background: #fff; border: 1px solid rgba(0, 163, 186, 0.16); border-radius: 26px; padding: 28px; box-shadow: 0 24px 64px -26px rgba(4, 22, 40, 0.14); min-width: 0; }
+    .co-summary-pin { position: sticky; top: 88px; }
     .co-step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-    .co-step-badge { width: 31px; height: 31px; border-radius: 10px; background: linear-gradient(135deg, #00a3ba 0%, #1e78e8 100%); color: #fff; display: grid; place-items: center; font-size: 0.84rem; font-weight: 900; flex-shrink: 0; }
-    .co-step-head h2 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; color: #041628; margin: 0; }
+    .co-step-badge { width: 32px; height: 32px; border-radius: 11px; background: linear-gradient(135deg, #003087 0%, #00a3ba 100%); color: #fff; display: grid; place-items: center; font-size: 0.84rem; font-weight: 900; flex-shrink: 0; box-shadow: 0 8px 20px -8px rgba(0, 48, 135, 0.55); }
+    .co-step-head h2 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 800; color: #041628; margin: 0; }
     .co-step-head p { font-size: 0.81rem; color: #64748b; margin: 2px 0 0; }
     .co-divider { height: 1px; background: #e4f0f5; margin: 24px 0; }
-    .live-pill-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: linear-gradient(135deg, #eaf3ff 0%, #e6f9fc 100%); border: 1px solid rgba(0, 163, 186, 0.20); border-radius: 14px; padding: 10px 15px; margin-bottom: 15px; }
+    .live-pill-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: linear-gradient(135deg, #eef6ff 0%, #e6f9fc 100%); border: 1px solid rgba(0, 48, 135, 0.18); border-radius: 15px; padding: 10px 15px; margin-bottom: 16px; }
     .geo-rail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-bottom: 18px; }
     @media (max-width: 580px) { .geo-rail-grid { grid-template-columns: 1fr; } }
-    .geo-rail-card { text-align: left; padding: 14px 15px; border-radius: 16px; background: #f8fcfd; border: 1.5px solid #cbdce6; cursor: pointer; display: flex; flex-direction: column; gap: 7px; transition: all 0.18s ease; font-family: inherit; min-width: 0; overflow: hidden; }
+    .geo-rail-card { text-align: left; padding: 15px 16px; border-radius: 18px; background: #f8fcfd; border: 1.5px solid #cbdce6; cursor: pointer; display: flex; flex-direction: column; gap: 7px; transition: all 0.2s var(--ease); font-family: inherit; min-width: 0; overflow: hidden; }
     .geo-rail-card:first-child { grid-column: 1 / -1; }
-    .geo-rail-card:hover { border-color: #00a3ba; background: #fff; transform: translateY(-2px); }
-    .geo-rail-card.recommended { background: linear-gradient(180deg, #effbfd 0%, #fff 100%); border-color: rgba(0, 163, 186, 0.45); }
-    .geo-rail-card.active { border-color: #1e78e8; background: #fff; box-shadow: 0 0 0 3px rgba(30, 120, 232, 0.14), 0 14px 28px -14px rgba(0, 163, 186, 0.28); }
+    .geo-rail-card:hover { border-color: #0079c1; background: #fff; transform: translateY(-2px); box-shadow: 0 12px 26px -16px rgba(0, 48, 135, 0.28); }
+    .geo-rail-card.recommended { background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 55%, #effbfd 100%); border-color: rgba(0, 48, 135, 0.42); }
+    .geo-rail-card.active { border-color: #003087; background: #fff; box-shadow: 0 0 0 3px rgba(0, 121, 193, 0.16), 0 16px 32px -14px rgba(0, 48, 135, 0.30); }
     .geo-rail-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .geo-rail-icons { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-    .geo-rail-icons img { height: 19px; width: auto; max-width: 58px; object-fit: contain; }
-    .geo-rail-badge { font-size: 0.65rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: #eaf3ff; color: #0f4fa8; white-space: nowrap; }
-    .geo-rail-card.recommended .geo-rail-badge { background: #cffafe; color: #00768a; }
-    .geo-rail-name { font-weight: 800; font-size: 0.89rem; color: #041628; }
-    .geo-rail-sub { font-size: 0.74rem; color: #475569; line-height: 1.4; }
-    .sovereign-pay-box { border-radius: 20px; border: 1.5px solid rgba(0, 163, 186, 0.20); background: #fff; padding: 20px; box-shadow: 0 18px 44px -26px rgba(4, 22, 40, 0.18); }
-    .sovereign-pay-box.aqua-rail { border-color: rgba(0, 163, 186, 0.38); background: linear-gradient(180deg, #fff 0%, #f0fafc 100%); }
-    .card-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 13px; padding-bottom: 11px; border-bottom: 1px solid #e6f2f7; }
+    .geo-rail-icons { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .geo-rail-icons img { height: 21px; width: auto; max-width: 96px; object-fit: contain; display: block; }
+    .geo-rail-icons img.pp-hero-logo { height: 25px; max-width: 114px; }
+    .geo-rail-badge { font-size: 0.66rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #eaf3ff; color: #003087; white-space: nowrap; }
+    .geo-rail-card.recommended .geo-rail-badge { background: linear-gradient(135deg, #003087, #0079c1); color: #ffffff; }
+    .geo-rail-name { font-weight: 850; font-size: 0.92rem; color: #041628; }
+    .geo-rail-sub { font-size: 0.75rem; color: #475569; line-height: 1.44; }
+    .sovereign-pay-box { border-radius: 22px; border: 1.5px solid rgba(0, 163, 186, 0.22); background: #fff; padding: 22px; box-shadow: 0 18px 44px -26px rgba(4, 22, 40, 0.18); }
+    .sovereign-pay-box.paypal-rail { border-color: rgba(0, 48, 135, 0.36); background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%); }
+    .card-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #e6f0f8; }
     .card-brand-icons { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .card-brand-icons img { height: 20px; width: auto; }
-    .locked-amount-ribbon { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 11px 15px; border-radius: 13px; background: linear-gradient(135deg, #041628 0%, #0f4fa8 100%); color: #fff; margin-bottom: 14px; }
-    .sub-rail-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: #eaf4f8; padding: 4px; border-radius: 13px; margin-bottom: 14px; }
+    .card-brand-icons img { height: 22px; width: auto; display: block; }
+    .locked-amount-ribbon { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 16px; border-radius: 14px; background: linear-gradient(135deg, #041628 0%, #003087 56%, #006f85 100%); color: #fff; margin-bottom: 16px; }
+    .sub-rail-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: #eaf3fb; padding: 4px; border-radius: 13px; margin-bottom: 14px; }
     .sub-rail-tabs.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     @media (max-width: 560px) { .sub-rail-tabs, .sub-rail-tabs.two-col { grid-template-columns: 1fr; } }
-    .sub-rail-btn { border: 0; background: transparent; padding: 9px 10px; border-radius: 10px; font-size: 0.79rem; font-weight: 800; color: #475569; cursor: pointer; font-family: inherit; }
-    .sub-rail-btn.active { background: #fff; color: #041628; box-shadow: 0 3px 10px -4px rgba(4, 22, 40, 0.20); }
-    .co-cta-primary { width: 100%; padding: 15px 20px; border-radius: 14px; border: 0; background: linear-gradient(135deg, #00a3ba 0%, #1e78e8 100%); color: #fff; font-family: inherit; font-size: 0.95rem; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 14px 30px -12px rgba(0, 163, 186, 0.55); }
-    @media (max-width: 640px) { .co-stage { width: 100%; padding: 84px 12px 80px; } .co-panel { padding: 18px 14px; border-radius: 20px; } }
+    .sub-rail-btn { border: 0; background: transparent; padding: 9px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 800; color: #475569; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .sub-rail-btn.active { background: #fff; color: #003087; box-shadow: 0 3px 10px -4px rgba(0, 48, 135, 0.24); }
+    .paypal-info-card {
+      background: #ffffff; border: 1.5px solid #cfe3f8; border-radius: 16px; padding: 15px 16px; margin-bottom: 14px;
+      display: grid; gap: 11px;
+    }
+    .paypal-perks-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 580px) { .paypal-perks-row { grid-template-columns: 1fr; } }
+    .paypal-perk { background: #f4f9ff; border: 1px solid #d9eafc; border-radius: 11px; padding: 9px 10px; font-size: 0.73rem; color: #1e3a5f; font-weight: 700; line-height: 1.38; }
+    .paypal-perk strong { display: block; color: #003087; font-size: 0.76rem; margin-bottom: 2px; }
+    .co-cta-primary { width: 100%; padding: 15px 20px; border-radius: 15px; border: 0; background: linear-gradient(135deg, #00a3ba 0%, #1e78e8 100%); color: #fff; font-family: inherit; font-size: 0.95rem; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px; box-shadow: 0 14px 30px -12px rgba(0, 163, 186, 0.55); transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
+    .co-cta-primary:hover { transform: translateY(-2px); filter: brightness(1.03); }
+    .co-cta-primary.is-paypal {
+      background: linear-gradient(180deg, #ffd140 0%, #ffc439 100%);
+      color: #001c64;
+      border: 1.5px solid #e7ad16;
+      box-shadow: 0 14px 30px -12px rgba(245, 180, 0, 0.55);
+    }
+    .co-cta-primary.is-paypal:hover { background: linear-gradient(180deg, #ffda57 0%, #f5b924 100%); }
+    .co-cta-primary img.btn-pp-logo { height: 22px; width: auto; display: inline-block; vertical-align: middle; }
+    @media (max-width: 640px) { .co-stage { width: 100%; padding: 84px 12px 84px; } .co-panel { padding: 18px 14px; border-radius: 20px; } }
   </style>
 </head>
 <body class="co-stage-body">
@@ -83,36 +101,44 @@
     <nav class="commerce-stepper" id="coStepsBar" aria-label="Order journey">
       <a href="shop" class="cs-step done"><span class="cs-step-num">✓</span><span>Optical &amp; Care</span></a>
       <a href="cart" class="cs-step done"><span class="cs-step-num">✓</span><span>Cart Preview</span></a>
-      <span class="cs-step active" id="st3"><span class="cs-step-num">3</span><span>Geo-Smart Checkout</span></span>
+      <span class="cs-step active" id="st3"><span class="cs-step-num">3</span><span>Global USD Checkout</span></span>
       <span class="cs-step" id="st4"><span class="cs-step-num">4</span><span>Official Clinic Receipt</span></span>
     </nav>
 
     <div id="checkoutMainView">
       <div class="co-head">
         <div>
-          <div class="co-head-eyebrow"><i class="live-pulse-dot"></i><span>MedricVision · G06–08 Triangle Business Place, Lekki, Lagos</span></div>
-          <h1>Complete Your Optical &amp; Diagnostic Order</h1>
+          <div class="co-head-eyebrow"><i class="live-pulse-dot"></i><span>MedricVision · Global USD ($) Pricing · 200+ Countries Supported</span></div>
+          <h1>Global Express Optical &amp; Clinical Checkout</h1>
         </div>
-        <div style="display:flex; gap:9px; flex-wrap:wrap;">
+        <div style="display:flex; gap:9px; flex-wrap:wrap; align-items:center;">
           <a href="cart" class="return-pill">← Edit Cart</a>
-          <span class="secure-pill">🔒 Paystack · Bank Transfer · 32+ HMOs</span>
+          <span class="secure-pill">
+            <img src="media/brand/paypal-full.svg" alt="PayPal Official Logo" style="height:18px; width:auto; display:block;">
+            <span>Default Global Checkout</span>
+          </span>
         </div>
       </div>
 
       <div class="geo-telemetry-bar">
-        <div>
-          <div style="font-size:0.91rem; font-weight:800;">📍 Lekki, Lagos Clinic Checkout Active — Paystack, Flutterwave, Bank Transfer, POS/NFC &amp; 32+ HMOs Ready</div>
-          <div style="font-size:0.77rem; color:rgba(226,245,255,0.88); margin-top:3px;">Collect free at G06–08 Triangle Business Place (Beside Circle Mall), Osapa London, Lekki or schedule insured Lagos / nationwide dispatch.</div>
+        <div style="display:flex; align-items:center; gap:13px; flex-wrap:wrap;">
+          <span style="background:#ffffff; border-radius:10px; padding:5px 10px; display:inline-flex; align-items:center; box-shadow:0 6px 18px rgba(0,0,0,0.22);">
+            <img src="media/brand/paypal-full.svg" alt="PayPal" style="height:21px; width:auto; display:block;">
+          </span>
+          <div>
+            <div style="font-size:0.93rem; font-weight:850;">🌍 Global USD ($) Default Checkout — PayPal Express, International Cards, Apple Pay &amp; Local Rails Ready</div>
+            <div style="font-size:0.77rem; color:rgba(226,245,255,0.90); margin-top:3px;">Book &amp; pay from anywhere worldwide (US, UK, Canada, EU, UAE, Africa) for yourself or family in Lagos · Switch USD / GBP / EUR / NGN anytime.</div>
+          </div>
         </div>
-        <span class="fx-lock-pill" id="coFxLockPill">🔒 Quote Locked · 15:00</span>
+        <span class="fx-lock-pill" id="coFxLockPill">🔒 USD Rate Locked · 15:00</span>
       </div>
 
       <div class="co-layout">
         <div class="co-panel">
-          <div id="emptyCartCard" style="display:none; padding:16px 18px; border-radius:16px; border:1.5px solid rgba(0,163,186,0.32); background:#f0fafe; margin-bottom:20px;">
+          <div id="emptyCartCard" style="display:none; padding:16px 18px; border-radius:18px; border:1.5px solid rgba(0,163,186,0.32); background:#f0fafe; margin-bottom:20px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-              <strong style="color:#041628;">Your Care &amp; Optical Cart Is Empty</strong>
-              <a href="shop" class="btn btn-primary btn-sm">Browse Optical &amp; Care →</a>
+              <strong style="color:#041628;">Your Care &amp; Optical Cart Is Empty — Quick-Add Featured Packages:</strong>
+              <a href="shop" class="btn btn-primary btn-sm">Browse All Care →</a>
             </div>
             <div id="quickAddRow" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
           </div>
@@ -121,29 +147,22 @@
             <div class="co-step-head">
               <span class="co-step-badge">1</span>
               <div>
-                <h2>Patient Identity &amp; Collection / Delivery</h2>
-                <p>Free in-clinic collection at Triangle Business Place, Osapa London, Lekki or insured Lagos &amp; nationwide delivery.</p>
+                <h2>Patient / Sponsor Details &amp; Fulfillment</h2>
+                <p>Free in-clinic collection at Triangle Business Place, Lekki, insured nationwide delivery, or international DHL optical dispatch.</p>
               </div>
             </div>
 
             <div class="form-grid">
-              <div class="field"><label for="coName">Patient / Full Name *</label><input id="coName" type="text" required placeholder="e.g. Chidinma Okafor"></div>
-              <div class="field"><label for="coOrg">Organization / HMO Employer (Optional)</label><input id="coOrg" type="text" placeholder="Individual Patient or Organization"></div>
-              <div class="field"><label for="coEmail">Email for Official Receipt *</label><input id="coEmail" type="email" required placeholder="patient@email.com"></div>
-              <div class="field"><label for="coPhone">Phone / WhatsApp *</label><input id="coPhone" type="tel" required placeholder="e.g. 0705 565 9622"></div>
+              <div class="field"><label for="coName">Patient / Sponsor Full Name *</label><input id="coName" type="text" required placeholder="e.g. Chidinma Okafor"></div>
+              <div class="field"><label for="coOrg">Organization / Diaspora Sponsor Note (Optional)</label><input id="coOrg" type="text" placeholder="Self, Family Member, or Corporate Organization"></div>
+              <div class="field"><label for="coEmail">Email for Official Global Receipt *</label><input id="coEmail" type="email" required placeholder="name@email.com"></div>
+              <div class="field"><label for="coPhone">Phone / WhatsApp (Include Country Code) *</label><input id="coPhone" type="tel" required placeholder="e.g. +1 404 555 0192 or +234 705 565 9622"></div>
               <div class="field full">
-                <label for="coState">Collection Point / Delivery Zone *</label>
-                <select id="coState">
-                  <option value="In-Clinic Service / Pickup — Triangle Business Place, Osapa London, Lekki" data-fee="0" selected>In-Clinic Service / Pickup — G06–08 Triangle Business Place, Lekki · FREE</option>
-                  <option value="Lekki / Osapa / Agungi / Chevron / Ajah Same-Day Rider" data-fee="3500">Lekki / Osapa / Agungi / Chevron / Ajah Express Rider · ₦3,500</option>
-                  <option value="Victoria Island / Ikoyi / Oniru Express Courier" data-fee="4500">Victoria Island / Ikoyi / Oniru Express Courier · ₦4,500</option>
-                  <option value="Lagos Mainland Insured Dispatch (Ikeja / Surulere / Yaba / Gbagada)" data-fee="6500">Lagos Mainland Insured Dispatch · ₦6,500</option>
-                  <option value="Nationwide 36-State Insured Air Courier (Abuja / PH / Enugu / Benin)" data-fee="14000">Nationwide Insured Air Courier · ₦14,000</option>
-                  <option value="International Diaspora DHL Optical Dispatch (UK / US / EU)" data-fee="85000">International DHL Optical Dispatch · ₦85,000</option>
-                </select>
+                <label for="coState">Clinic Collection / Worldwide Delivery Zone *</label>
+                <select id="coState"></select>
               </div>
-              <div class="field full"><label for="coAddress">Street Address / Preferred Visit Date *</label><input id="coAddress" type="text" required placeholder="e.g. Osapa London, Lekki or preferred clinic visit date"></div>
-              <div class="field full"><label for="coNotes">Optical Prescription (Rx) / Clinical Note (Optional)</label><input id="coNotes" type="text" placeholder="Eyeglass Rx, OCT/glaucoma appointment note, or HMO tier"></div>
+              <div class="field full"><label for="coAddress">Delivery Address / Preferred Lekki Visit Date *</label><input id="coAddress" type="text" required placeholder="Street address (worldwide/Lagos) or preferred Lekki clinic visit date"></div>
+              <div class="field full"><label for="coNotes">Optical Prescription (Rx) / Beneficiary Name / HMO Note (Optional)</label><input id="coNotes" type="text" placeholder="Eyeglass Rx, family beneficiary name in Lagos, or OCT exam note"></div>
             </div>
 
             <div class="co-divider"></div>
@@ -151,91 +170,138 @@
             <div class="co-step-head">
               <span class="co-step-badge">2</span>
               <div>
-                <h2>Choose Active Payment Gateway</h2>
-                <p>Select your preferred settlement rail below — supports cashless clinic POS/NFC, Paystack, Flutterwave, PayPal, Stripe &amp; 32+ HMOs.</p>
+                <h2>Choose Payment Method — PayPal Global Default</h2>
+                <p>Pay effortlessly in USD worldwide with PayPal Express or International 3DS Cards, or select Nigeria/Africa local &amp; HMO options.</p>
               </div>
             </div>
 
             <div class="live-pill-bar">
-              <span style="font-size:0.74rem; font-weight:800; color:#00768a; text-transform:uppercase; letter-spacing:0.05em;">● Lekki Clinic &amp; Cashless Rails Active</span>
-              <span style="font-size:0.76rem; font-weight:800; color:#0f4fa8;">Paystack · Flutterwave · Transfer · POS/NFC · 32+ HMOs</span>
+              <span style="display:inline-flex; align-items:center; gap:8px; font-size:0.75rem; font-weight:800; color:#003087; text-transform:uppercase; letter-spacing:0.04em;">
+                <img src="media/brand/paypal-pill.svg" alt="PayPal" style="height:22px; width:auto; display:block;">
+                <span>Global USD Gateway Active · 200+ Countries</span>
+              </span>
+              <span style="font-size:0.74rem; font-weight:800; color:#00768a;">PayPal · Visa · Mastercard · Apple Pay · Paystack · 32+ HMOs</span>
             </div>
 
             <div class="geo-rail-grid" id="mvRailGrid" role="tablist"></div>
 
-            <div id="mvActiveTerminal" class="sovereign-pay-box aqua-rail">
+            <div id="mvActiveTerminal" class="sovereign-pay-box paypal-rail">
               <div class="card-brand-row">
                 <div>
-                  <div id="termTitle" style="font-size:0.95rem; font-weight:900; color:#041628;">Corporate Bank Transfer &amp; Lekki Clinic POS / NFC</div>
-                  <div id="termSub" style="font-size:0.78rem; color:#475569;">Lock your diagnostic slot or optical frame now and settle via transfer or contactless POS at Triangle Business Place.</div>
+                  <div id="termTitle" style="font-size:0.98rem; font-weight:900; color:#041628;">PayPal Global Express Checkout</div>
+                  <div id="termSub" style="font-size:0.78rem; color:#475569;">Instant USD settlement across 200+ countries with PayPal Buyer Protection, Pay-in-4 &amp; Zero FX friction.</div>
                 </div>
                 <div class="card-brand-icons" id="termIcons"></div>
               </div>
 
               <div class="locked-amount-ribbon">
-                <span style="display:flex; align-items:center; gap:9px; font-size:0.79rem; font-weight:700;">
-                  <span style="background:#fff; border-radius:7px; padding:3px 7px; display:inline-flex;"><img src="media/real/logo-color.png" alt="MedricVision" style="height:17px; width:auto;"></span>
+                <span style="display:flex; align-items:center; gap:9px; font-size:0.8rem; font-weight:700;">
+                  <span style="background:#fff; border-radius:8px; padding:4px 8px; display:inline-flex;"><img src="media/real/logo-color.png" alt="MedricVision" style="height:18px; width:auto;"></span>
                   <span>Locked Order Total</span>
                 </span>
                 <span style="text-align:right;">
-                  <strong id="larMainAmt" style="font-family:var(--font-display); font-size:1.18rem; display:block;">₦0</strong>
-                  <span id="larSubAmt" style="font-size:0.7rem; color:#a5f3fc;">≈ $0.00 USD</span>
+                  <strong id="larMainAmt" style="font-family:var(--font-display); font-size:1.25rem; display:block;">$0.00 USD</strong>
+                  <span id="larSubAmt" style="font-size:0.71rem; color:#a5f3fc;">≈ £0.00 GBP · €0.00 EUR · ₦0 NGN</span>
                 </span>
               </div>
 
-              <div id="railPanelBank">
+              <!-- #1 DEFAULT: PAYPAL GLOBAL EXPRESS PANEL -->
+              <div id="railPanelPaypal">
                 <div class="sub-rail-tabs">
-                  <button type="button" class="sub-rail-btn active" data-off-tab="bank_transfer" onclick="selectOffTab('bank_transfer')">🏦 Clinic Bank Transfer</button>
+                  <button type="button" class="sub-rail-btn active" data-pp-tab="paypal_express" onclick="selectPpTab('paypal_express')">
+                    <img src="media/brand/paypal-mark.svg" alt="" style="height:15px; width:auto;">
+                    <span>PayPal Express</span>
+                  </button>
+                  <button type="button" class="sub-rail-btn" data-pp-tab="paypal_payin4" onclick="selectPpTab('paypal_payin4')">
+                    <span>✨ PayPal Pay-in-4</span>
+                  </button>
+                  <button type="button" class="sub-rail-btn" data-pp-tab="paypal_card" onclick="selectPpTab('paypal_card')">
+                    <span>💳 Guest Debit/Credit</span>
+                  </button>
+                </div>
+
+                <div class="paypal-info-card">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                    <img src="media/brand/paypal-full.svg" alt="Official PayPal Logo" style="height:26px; width:auto; display:block;">
+                    <span style="font-size:0.71rem; font-weight:800; color:#003087; background:#eaf3ff; border:1px solid #bfdbfe; padding:4px 10px; border-radius:999px;">🛡️ PayPal Buyer Protection Included</span>
+                  </div>
+                  <div id="ppTabNote" style="font-size:0.8rem; color:#334155; line-height:1.55;">
+                    Pay globally in <strong>USD ($)</strong> from the USA, UK, Canada, Europe, UAE, or Africa using your PayPal balance, linked bank, Visa, Mastercard, or Amex — with instant MedricVision stamped receipt &amp; slot confirmation.
+                  </div>
+                  <div class="paypal-perks-row">
+                    <div class="paypal-perk"><strong>200+ Countries</strong>Instant USD, GBP &amp; EUR checkout anywhere.</div>
+                    <div class="paypal-perk"><strong>Family Sponsor Ready</strong>Pay abroad for loved ones’ exams or surgeries in Lagos.</div>
+                    <div class="paypal-perk"><strong>Zero Card Exposure</strong>256-bit TLS encryption &amp; PayPal instant receipt.</div>
+                  </div>
+                  <div class="field" style="margin:0;">
+                    <label for="coPaypalEmail">PayPal Account Email (Optional — auto-fills from your receipt email)</label>
+                    <input id="coPaypalEmail" type="email" placeholder="your-paypal@email.com (optional)">
+                  </div>
+                </div>
+              </div>
+
+              <!-- #2 INTERNATIONAL CARDS / STRIPE 3DS PANEL -->
+              <div id="railPanelCard" style="display:none; margin-bottom:13px;">
+                <div class="sub-rail-tabs two-col">
+                  <button type="button" class="sub-rail-btn active" data-crd-tab="stripe_card" onclick="selectCrdTab('stripe_card')">💳 Visa / Mastercard / Amex (3DS)</button>
+                  <button type="button" class="sub-rail-btn" data-crd-tab="apple_google" onclick="selectCrdTab('apple_google')">📱 Apple Pay / Google Pay</button>
+                </div>
+                <div style="padding:13px 15px; border-radius:14px; background:#f4f9ff; border:1px solid #d4e6f7; font-size:0.81rem; color:#1e293b; line-height:1.55;">
+                  <strong>Global Stripe 3D-Secure Terminal:</strong> Direct international card processing in USD, GBP, and EUR with instant biometric Apple Pay &amp; Google Pay wallet support.
+                </div>
+              </div>
+
+              <!-- #3 NIGERIA / AFRICA LOCAL RAILS -->
+              <div id="railPanelLocal" style="display:none; margin-bottom:13px;">
+                <div class="sub-rail-tabs two-col">
+                  <button type="button" class="sub-rail-btn active" data-loc-tab="paystack" onclick="selectLocTab('paystack')">⚡ Paystack Nigeria (Cards · USSD)</button>
+                  <button type="button" class="sub-rail-btn" data-loc-tab="flutterwave" onclick="selectLocTab('flutterwave')">🌍 Flutterwave Pan-African</button>
+                </div>
+                <div style="padding:13px 15px; border-radius:14px; background:#f0fafe; border:1px solid #cfe8f0; font-size:0.81rem; color:#1e293b; line-height:1.55;">
+                  Instant Nigerian Verve, Visa, Mastercard, OPay, USSD, and local Naira bank transfer settlement with automatic USD-to-NGN conversion at checkout.
+                </div>
+              </div>
+
+              <!-- #4 CLINIC BANK WIRE & LEKKI POS / NFC -->
+              <div id="railPanelBank" style="display:none; margin-bottom:13px;">
+                <div class="sub-rail-tabs">
+                  <button type="button" class="sub-rail-btn active" data-off-tab="bank_transfer" onclick="selectOffTab('bank_transfer')">🏦 International / Local Wire</button>
                   <button type="button" class="sub-rail-btn" data-off-tab="pos_nfc" onclick="selectOffTab('pos_nfc')">💳 Lekki POS / NFC Tap</button>
                   <button type="button" class="sub-rail-btn" data-off-tab="whatsapp_desk" onclick="selectOffTab('whatsapp_desk')">💬 WhatsApp Reception</button>
                 </div>
                 <div class="bank-detail-grid">
                   <div class="bank-detail-cell"><small>Clinic Settlement Rail</small><strong id="coBankName">MedricVision Corporate Clinic Account</strong></div>
-                  <div class="bank-detail-cell"><small>Reception / Billing Desk</small><strong id="coBankAcct" style="color:#008299; font-family:var(--mono);">Issued on Invoice · 0705 565 9622</strong></div>
+                  <div class="bank-detail-cell"><small>Reception / Billing Desk</small><strong id="coBankAcct" style="color:#008299; font-family:var(--mono);">Issued on Invoice · +234 705 565 9622</strong></div>
                   <div class="bank-detail-cell"><small>Beneficiary Name</small><strong id="coBankBenef">MedricVision Ophthalmic Practice &amp; Diagnostic Medical Centre</strong></div>
                   <div class="bank-detail-cell"><small>Order Narration Ref</small><strong id="coPreNarration" style="font-family:var(--mono);">MV-PENDING</strong></div>
                 </div>
-                <div id="offTabInfo" style="font-size:0.78rem; color:#334155; margin-bottom:13px; line-height:1.5;">
-                  Complete your order to lock your Lekki appointment or optical frame, receive official corporate transfer details from Reception (<strong>0705 565 9622</strong>), or tap Card/NFC on arrival.
+                <div id="offTabInfo" style="font-size:0.78rem; color:#334155; margin-bottom:10px; line-height:1.5;">
+                  Complete your order to lock your diagnostic slot or optical frame, receive official USD/NGN wire details from Reception (<strong>0705 565 9622</strong>), or tap Card/NFC on arrival.
                 </div>
               </div>
 
-              <div id="railPanelLocal" style="display:none; margin-bottom:13px;">
-                <div class="sub-rail-tabs two-col">
-                  <button type="button" class="sub-rail-btn active" data-loc-tab="paystack" onclick="selectLocTab('paystack')">⚡ Paystack Nigeria (Cards · USSD)</button>
-                  <button type="button" class="sub-rail-btn" data-loc-tab="flutterwave" onclick="selectLocTab('flutterwave')">🌍 Flutterwave Multi-Currency</button>
-                </div>
-                <div style="padding:12px 14px; border-radius:12px; background:#eaf3ff; font-size:0.81rem; color:#1e293b;">
-                  Instant Nigerian Verve, Visa, Mastercard, Apple Pay, USSD, and bank transfer checkout with immediate MedricVision Lekki receipt stamping.
-                </div>
-              </div>
-
-              <div id="railPanelGlobal" style="display:none; margin-bottom:13px;">
-                <div class="sub-rail-tabs two-col">
-                  <button type="button" class="sub-rail-btn active" data-glb-tab="paypal" onclick="selectGlbTab('paypal')">🅿️ PayPal Express (USD / GBP / EUR)</button>
-                  <button type="button" class="sub-rail-btn" data-glb-tab="stripe" onclick="selectGlbTab('stripe')">💳 International 3DS Card / Apple Pay</button>
-                </div>
-                <div style="padding:12px 14px; border-radius:12px; background:#eaf3ff; font-size:0.81rem; color:#1e293b;">
-                  Ideal for diaspora family members sponsoring cataract surgery, glaucoma OCT workups, or designer eyewear for loved ones in Lagos.
-                </div>
-              </div>
-
+              <!-- #5 ACCREDITED HMO & CORPORATE PRO-FORMA -->
               <div id="railPanelHmo" style="display:none; margin-bottom:13px;">
-                <div class="form-grid">
+                <div class="sub-rail-tabs two-col">
+                  <button type="button" class="sub-rail-btn active" data-hmo-tab="hmo_plan" onclick="selectHmoTab('hmo_plan')">🛡️ 32+ Accredited HMOs</button>
+                  <button type="button" class="sub-rail-btn" data-hmo-tab="corp_lpo" onclick="selectHmoTab('corp_lpo')">🧾 Corporate / NGO Pro-Forma</button>
+                </div>
+                <div id="hmoInnerFields" class="form-grid">
                   <div class="field full"><label for="coHmoProvider">Accredited HMO Partner (32+ Accepted) *</label><select id="coHmoProvider"></select></div>
                   <div class="field"><label for="coHmoEnrollee">Enrollee / Member ID Number</label><input id="coHmoEnrollee" type="text" placeholder="e.g. HYG/LAG/2026/1042"></div>
                   <div class="field"><label for="coHmoPa">Pre-Authorization / PA Code (Optional)</label><input id="coHmoPa" type="text" placeholder="Optional — desk confirms plan tier"></div>
                 </div>
-              </div>
-
-              <div id="railPanelLpo" style="display:none; margin-bottom:13px;">
-                <div class="form-grid">
-                  <div class="field"><label for="coLpoRef">Organization / Corporate Reference</label><input id="coLpoRef" type="text" placeholder="e.g. CORP/LEKKI/EYE/2026"></div>
-                  <div class="field"><label for="coLpoTerms">Institutional Settlement</label><select id="coLpoTerms"><option>Pro-Forma Corporate Transfer</option><option>14-Day Corporate Retainership</option><option>NGO / Outreach Co-Sponsorship Invoice</option></select></div>
+                <div id="lpoInnerFields" class="form-grid" style="display:none;">
+                  <div class="field"><label for="coLpoRef">Organization / Corporate Reference</label><input id="coLpoRef" type="text" placeholder="e.g. CORP/GLOBAL/EYE/2026"></div>
+                  <div class="field"><label for="coLpoTerms">Institutional Settlement</label><select id="coLpoTerms"><option>USD / NGN Pro-Forma Wire</option><option>14-Day Corporate Retainership</option><option>NGO / Outreach Co-Sponsorship Invoice</option></select></div>
                 </div>
               </div>
 
-              <button type="submit" class="co-cta-primary" id="placeOrderBtn">🏦 Confirm Order &amp; Generate Official Clinic Receipt →</button>
+              <button type="submit" class="co-cta-primary is-paypal" id="placeOrderBtn">
+                <span>🔒 Pay $0.00 USD with</span>
+                <img src="media/brand/paypal-full.svg" alt="PayPal" class="btn-pp-logo">
+                <span>→</span>
+              </button>
               <div id="coErrorBox" style="display:none; margin-top:11px; padding:11px 14px; border-radius:12px; background:#fef2f2; color:#991b1b; font-size:0.82rem; font-weight:700;"></div>
             </div>
           </form>
@@ -248,23 +314,26 @@
           </div>
           <div id="coCartList" style="display:grid; gap:10px; max-height:360px; overflow-y:auto; margin-bottom:14px;"></div>
           <div style="border-top:1px solid #e4f0f5; padding-top:14px; display:grid; gap:7px; font-size:0.86rem;">
-            <div class="summary-row" style="margin:0;"><span>Items Subtotal</span><strong id="coSub" style="font-family:system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;">₦0</strong></div>
-            <div class="summary-row" style="margin:0;"><span>Collection / Courier</span><strong id="coShip">FREE</strong></div>
+            <div class="summary-row" style="margin:0;"><span>Items Subtotal</span><strong id="coSub" style="font-family:system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;">$0.00</strong></div>
+            <div class="summary-row" style="margin:0;"><span>Collection / Worldwide Courier</span><strong id="coShip">FREE</strong></div>
             <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:8px; padding-top:12px; border-top:1.5px solid #cbd5e1;">
               <div><strong style="font-size:1.02rem; color:#041628;">Total Due</strong><div id="coApproxAlt" style="font-size:0.73rem; color:#64748b; font-weight:700;"></div></div>
-              <strong id="coGrand" style="font-family:var(--font-display); font-size:1.68rem; color:#008299;">₦0</strong>
+              <strong id="coGrand" style="font-family:var(--font-display); font-size:1.72rem; color:#003087;">$0.00</strong>
             </div>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px;">
             <a href="shop" class="btn btn-outline btn-sm">← Add More Care</a>
             <a href="orders" class="btn btn-outline btn-sm">📦 Track Orders</a>
           </div>
-          <div style="margin-top:16px; padding:14px 15px; border-radius:15px; background:#f0fafe; border:1px solid #d4e8f0; font-size:0.79rem; color:#1e293b; line-height:1.58;">
-            <strong style="display:block; color:#00768a; margin-bottom:5px;">MedricVision Patient Assurance</strong>
-            <div>✓ Official stamped clinic receipt &amp; instant slot lock</div>
-            <div>✓ G06–08 Triangle Business Place (Beside Circle Mall), Lekki</div>
-            <div>✓ Cashless POS/NFC &amp; Over 32 Accredited HMOs</div>
-            <div>✓ Hotlines: <strong>0705 565 9622 · 0706 831 1670</strong></div>
+          <div style="margin-top:16px; padding:14px 15px; border-radius:16px; background:#f4f9ff; border:1px solid #cfe3f8; font-size:0.78rem; color:#1e293b; line-height:1.58;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+              <strong style="color:#003087;">Global Payment Protection</strong>
+              <img src="media/brand/paypal-pill.svg" alt="PayPal" style="height:22px; width:auto; display:block;">
+            </div>
+            <div>✓ Default USD ($) Global Checkout via PayPal (200+ Countries)</div>
+            <div>✓ Visa, Mastercard, Amex, Apple Pay, Paystack &amp; 32+ HMOs</div>
+            <div>✓ Official stamped clinic receipt &amp; instant Lekki slot lock</div>
+            <div>✓ Hotlines: <strong>+234 705 565 9622 · +234 706 831 1670</strong></div>
           </div>
         </aside>
       </div>
@@ -283,42 +352,113 @@
             </div>
           </div>
           <div style="text-align:right;">
-            <span class="invoice-stamp" id="invStamp">VERIFIED CLINIC RECEIPT</span>
+            <span class="invoice-stamp" id="invStamp">VERIFIED GLOBAL RECEIPT</span>
             <div style="font-family:var(--mono); font-size:0.98rem; font-weight:900; margin-top:8px;" id="invRef">MV-XXXX</div>
             <div style="font-size:0.76rem; color:#64748b;" id="invDate"></div>
           </div>
         </div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:18px; font-size:0.86rem;">
-          <div style="background:#f4fafc; padding:14px 16px; border-radius:14px;"><div style="font-size:0.7rem; font-weight:900; color:#008299; text-transform:uppercase; margin-bottom:4px;">Patient / Client Details</div><div id="invBuyerBlock"></div></div>
-          <div style="background:#f4fafc; padding:14px 16px; border-radius:14px;"><div style="font-size:0.7rem; font-weight:900; color:#008299; text-transform:uppercase; margin-bottom:4px;">Settlement &amp; Status</div><div id="invPayBlock"></div></div>
+          <div style="background:#f4fafc; padding:14px 16px; border-radius:14px;"><div style="font-size:0.7rem; font-weight:900; color:#008299; text-transform:uppercase; margin-bottom:4px;">Patient / Sponsor Details</div><div id="invBuyerBlock"></div></div>
+          <div style="background:#f4f9ff; padding:14px 16px; border-radius:14px;"><div style="font-size:0.7rem; font-weight:900; color:#003087; text-transform:uppercase; margin-bottom:4px;">Global Settlement &amp; Status</div><div id="invPayBlock"></div></div>
         </div>
         <div class="admin-table-wrap" style="margin-bottom:18px;"><table class="admin-table"><thead><tr><th>SERVICE / ITEM</th><th>QTY</th><th>UNIT PRICE</th><th>LINE TOTAL</th></tr></thead><tbody id="invItemsBody"></tbody></table></div>
-        <div style="display:flex; justify-content:flex-end; margin-bottom:18px;"><div id="invTotalsBlock" style="width:min(320px,100%); display:grid; gap:6px; font-size:0.88rem;"></div></div>
-        <div style="padding:14px 16px; border-radius:14px; background:#e6f9fc; border:1px solid rgba(0,163,186,0.28); font-size:0.8rem; color:#041628; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-          <span>✓ MedricVision Lekki · Reception: <strong>0705 565 9622</strong> · Diagnostics: <strong>0706 831 1670</strong> · <strong>info@medricvision.com</strong></span>
-          <strong style="color:#00768a;">Redefining Eye Care Delivery</strong>
+        <div style="display:flex; justify-content:flex-end; margin-bottom:18px;"><div id="invTotalsBlock" style="width:min(340px,100%); display:grid; gap:6px; font-size:0.88rem;"></div></div>
+        <div style="padding:14px 16px; border-radius:14px; background:#e6f9fc; border:1px solid rgba(0,163,186,0.28); font-size:0.8rem; color:#041628; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
+          <span>✓ MedricVision Lekki · Reception: <strong>+234 705 565 9622</strong> · <strong>info@medricvision.com</strong></span>
+          <span style="display:inline-flex; align-items:center; gap:7px;"><img src="media/brand/paypal-pill.svg" alt="PayPal" style="height:20px; width:auto;"><strong style="color:#00768a;">Redefining Eye Care Delivery</strong></span>
         </div>
       </div>
       <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:20px;">
         <button type="button" class="btn btn-navy" onclick="window.print()">🖨️ Print / Save Official PDF Receipt</button>
         <a id="invWaDispatch" href="#" target="_blank" rel="noopener" class="btn btn-primary">💬 Confirm via MedricVision WhatsApp →</a>
-        <a href="orders" class="btn btn-outline">📦 Track Order / Submit Proof →</a>
+        <a href="orders" class="btn btn-outline">📦 Track Order / Receipts →</a>
       </div>
     </div>
   </main>
 
   <div id="clinicFooterHost"></div>
-  <script src="tenant-config.js?v=1.0"></script>
-  <script src="core.js?v=1.1"></script>
+  <script src="tenant-config.js?v=2.0"></script>
+  <script src="core.js?v=2.0"></script>
   <script>
-    const RAILS = [
-      { key: 'bank', name: 'Corporate Bank Transfer & Lekki POS / NFC', badge: '0% Fee · Recommended', rec: true, sub: 'Pay via clinic bank transfer, contactless Card/NFC POS at Triangle Business Place, or request official invoice.', icons: ['../media/brand/bank_wire.svg', '../media/brand/opay.svg'] },
-      { key: 'local', name: 'Paystack & Flutterwave', badge: 'NGN · Instant', rec: false, sub: 'Verve, Visa, Mastercard, Apple Pay, USSD & instant Nigerian bank settlement.', icons: ['../media/brand/paystack.svg', '../media/brand/flutterwave.svg', '../media/brand/visa.svg', '../media/brand/mastercard.svg'] },
-      { key: 'global', name: 'PayPal & Global Cards', badge: 'USD / GBP / EUR', rec: false, sub: 'Diaspora sponsors & international patients paying via PayPal Express or 3DS cards.', icons: ['../media/brand/paypal.svg', '../media/brand/visa.svg', '../media/brand/mastercard.svg', '../media/brand/apple_pay.svg'] },
-      { key: 'hmo', name: 'Accredited HMO Billing', badge: '32+ HMOs Accepted', rec: false, sub: 'Hygeia, Bastion, AXA Mansard, Reliance, Leadway, THT, Avon, Clearline & 32+ HMOs (confirm tier).', chip: '🛡️' },
-      { key: 'lpo', name: 'Corporate / NGO Pro-Forma', badge: 'Institutional', rec: false, sub: 'Stamped Pro-Forma Invoice for corporate retainership, school screenings & outreach camps.', chip: '🧾' }
+    const DELIVERY_ZONES = [
+      { label: 'In-Clinic Service / Pickup — Triangle Business Place, Lekki', feeNgn: 0 },
+      { label: 'International DHL Optical Express (USA / UK / Canada / EU / UAE)', feeNgn: 85000 },
+      { label: 'Lekki / Osapa / Agungi / Chevron / Ajah Express Rider', feeNgn: 3500 },
+      { label: 'Victoria Island / Ikoyi / Oniru Express Courier', feeNgn: 4500 },
+      { label: 'Lagos Mainland Insured Dispatch (Ikeja / Surulere / Yaba)', feeNgn: 6500 },
+      { label: 'Nationwide 36-State Insured Air Courier (Abuja / PH / Enugu / Benin)', feeNgn: 14000 }
     ];
-    let activeRail = 'bank', offTab = 'bank_transfer', locTab = 'paystack', glbTab = 'paypal', fxSecs = 900;
+
+    const RAILS = [
+      {
+        key: 'paypal',
+        name: 'PayPal Global Express (USD Default · 200+ Countries)',
+        badge: '★ Global Default · Buyer Protection',
+        rec: true,
+        sub: 'Pay in USD ($), GBP, or EUR from anywhere worldwide via PayPal Express, PayPal Pay-in-4, Venmo, or linked Visa/Mastercard/Amex.',
+        icons: [
+          { src: 'media/brand/paypal-full.svg', cls: 'pp-hero-logo', alt: 'PayPal Official Logo' },
+          { src: 'media/brand/visa.svg', alt: 'Visa' },
+          { src: 'media/brand/mastercard.svg', alt: 'Mastercard' },
+          { src: 'media/brand/american_express.svg', alt: 'American Express' }
+        ]
+      },
+      {
+        key: 'card',
+        name: 'International Cards, Apple Pay & Google Pay',
+        badge: 'Stripe 3DS · Global',
+        rec: false,
+        sub: 'Direct Visa, Mastercard, Amex, Discover, Apple Pay & Google Pay in USD, GBP, and EUR.',
+        icons: [
+          { src: 'media/brand/stripe.svg', alt: 'Stripe' },
+          { src: 'media/brand/apple_pay.svg', alt: 'Apple Pay' },
+          { src: 'media/brand/google_pay.svg', alt: 'Google Pay' },
+          { src: 'media/brand/visa.svg', alt: 'Visa' }
+        ]
+      },
+      {
+        key: 'local',
+        name: 'Nigeria & Africa Local Rails',
+        badge: 'NGN · Instant',
+        rec: false,
+        sub: 'Paystack NG, Flutterwave, Verve, OPay & Nigerian USSD / instant local transfers.',
+        icons: [
+          { src: 'media/brand/paystack.svg', alt: 'Paystack' },
+          { src: 'media/brand/flutterwave.svg', alt: 'Flutterwave' },
+          { src: 'media/brand/opay.svg', alt: 'OPay' }
+        ]
+      },
+      {
+        key: 'bank',
+        name: 'Clinic Wire Transfer & Lekki POS / NFC',
+        badge: '0% Fee · Slot Lock',
+        rec: false,
+        sub: 'Lock your care slot now and settle via wire transfer or contactless Card/NFC POS on arrival.',
+        icons: [
+          { src: 'media/brand/bank_wire.svg', alt: 'Bank Wire' },
+          { src: 'media/brand/sepa.svg', alt: 'SEPA / SWIFT' }
+        ]
+      },
+      {
+        key: 'hmo',
+        name: 'Accredited HMO & Corporate Pro-Forma',
+        badge: '32+ HMOs · NGO',
+        rec: false,
+        sub: 'Hygeia, Bastion, AXA Mansard, Reliance, Leadway, THT & 32+ HMOs or Corporate LPO Invoice.',
+        chip: '🛡️'
+      }
+    ];
+
+    let activeRail = 'paypal', ppTab = 'paypal_express', crdTab = 'stripe_card', locTab = 'paystack', offTab = 'bank_transfer', hmoTab = 'hmo_plan', fxSecs = 900;
+
+    function populateDeliveryZones() {
+      const sel = document.getElementById('coState');
+      const prevIdx = sel.selectedIndex >= 0 ? sel.selectedIndex : 0;
+      sel.innerHTML = DELIVERY_ZONES.map((z, i) => `
+        <option value="${z.label}" data-fee="${z.feeNgn}" ${i === prevIdx ? 'selected' : ''}>
+          ${z.label} · ${z.feeNgn === 0 ? 'FREE' : CLINIC.formatMoney(z.feeNgn)}
+        </option>`).join('');
+    }
 
     function computeTotals() {
       const det = CLINIC.getCartDetails();
@@ -332,18 +472,20 @@
       document.getElementById('mvRailGrid').innerHTML = RAILS.map((r) => `
         <button type="button" class="geo-rail-card ${r.rec ? 'recommended' : ''} ${activeRail === r.key ? 'active' : ''}" onclick="selectRail('${r.key}')">
           <div class="geo-rail-top">
-            <div class="geo-rail-icons">${r.icons ? r.icons.map((src) => `<img src="${src}" alt="${r.name}">`).join('') : `<span style="font-size:1.1rem;">${r.chip}</span>`}</div>
+            <div class="geo-rail-icons">${r.icons ? r.icons.map((ic) => `<img src="${ic.src}" alt="${ic.alt}" class="${ic.cls || ''}">`).join('') : `<span style="font-size:1.15rem;">${r.chip}</span>`}</div>
             <span class="geo-rail-badge">${r.badge}</span>
           </div>
           <div class="geo-rail-name">${r.name}</div>
           <div class="geo-rail-sub">${r.sub}</div>
         </button>`).join('');
+
       const def = RAILS.find((x) => x.key === activeRail) || RAILS[0];
       document.getElementById('termTitle').textContent = def.name;
       document.getElementById('termSub').textContent = def.sub;
-      document.getElementById('termIcons').innerHTML = def.icons ? def.icons.map((src) => `<img src="${src}" alt="">`).join('') : `<span>${def.chip}</span>`;
-      document.getElementById('mvActiveTerminal').classList.toggle('aqua-rail', activeRail === 'bank');
-      ['Bank', 'Local', 'Global', 'Hmo', 'Lpo'].forEach((k) => {
+      document.getElementById('termIcons').innerHTML = def.icons ? def.icons.map((ic) => `<img src="${ic.src}" alt="${ic.alt}" style="height:${ic.cls ? '24px' : '20px'};">`).join('') : `<span>${def.chip}</span>`;
+      document.getElementById('mvActiveTerminal').classList.toggle('paypal-rail', activeRail === 'paypal');
+
+      ['Paypal', 'Card', 'Local', 'Bank', 'Hmo'].forEach((k) => {
         document.getElementById('railPanel' + k).style.display = activeRail === k.toLowerCase() ? 'block' : 'none';
       });
       if (T.settlementBank) {
@@ -357,18 +499,35 @@
       }
       updateSummaryAndCta();
     }
+
     window.selectRail = (k) => { activeRail = k; renderRails(); };
+    window.selectPpTab = (t) => {
+      ppTab = t;
+      document.querySelectorAll('[data-pp-tab]').forEach((b) => b.classList.toggle('active', b.dataset.ppTab === t));
+      const note = document.getElementById('ppTabNote');
+      if (t === 'paypal_payin4') note.innerHTML = '<strong>PayPal Pay-in-4 (Interest-Free Installments):</strong> Split qualifying USD/GBP/EUR surgical assessments or designer optical frames into 4 bi-weekly payments with instant clinic confirmation.';
+      else if (t === 'paypal_card') note.innerHTML = '<strong>PayPal Guest Card Checkout:</strong> No PayPal account required — pay securely in USD with any global Visa, Mastercard, Amex, or Discover card processed by PayPal.';
+      else note.innerHTML = 'Pay globally in <strong>USD ($)</strong> from the USA, UK, Canada, Europe, UAE, or Africa using your PayPal balance, linked bank, Visa, Mastercard, or Amex — with instant MedricVision stamped receipt &amp; slot confirmation.';
+      updateSummaryAndCta();
+    };
+    window.selectCrdTab = (t) => { crdTab = t; document.querySelectorAll('[data-crd-tab]').forEach((b) => b.classList.toggle('active', b.dataset.crdTab === t)); updateSummaryAndCta(); };
+    window.selectLocTab = (t) => { locTab = t; document.querySelectorAll('[data-loc-tab]').forEach((b) => b.classList.toggle('active', b.dataset.locTab === t)); updateSummaryAndCta(); };
     window.selectOffTab = (t) => {
       offTab = t;
       document.querySelectorAll('[data-off-tab]').forEach((b) => b.classList.toggle('active', b.dataset.offTab === t));
       const info = document.getElementById('offTabInfo');
       if (t === 'pos_nfc') info.innerHTML = '<strong>Lekki Clinic POS / NFC Contactless Tap:</strong> Settle seamlessly at reception (G06–08 Triangle Business Place) with Visa, Mastercard, Verve, or Apple/Google Pay NFC tap.';
-      else if (t === 'whatsapp_desk') info.innerHTML = '<strong>Direct Reception WhatsApp Confirmation:</strong> Lock your order now and confirm directly on <strong>0705 565 9622</strong> or <strong>0706 831 1670</strong>.';
-      else info.innerHTML = 'Complete your order to lock your Lekki diagnostic slot or optical frame and receive official corporate bank transfer coordinates from Reception (<strong>0705 565 9622</strong>).';
+      else if (t === 'whatsapp_desk') info.innerHTML = '<strong>Direct Reception WhatsApp Confirmation:</strong> Lock your order now and confirm directly on <strong>+234 705 565 9622</strong> or <strong>+234 706 831 1670</strong>.';
+      else info.innerHTML = 'Complete your order to lock your diagnostic slot or optical frame and receive official USD/NGN bank transfer coordinates from Reception (<strong>+234 705 565 9622</strong>).';
       updateSummaryAndCta();
     };
-    window.selectLocTab = (t) => { locTab = t; document.querySelectorAll('[data-loc-tab]').forEach((b) => b.classList.toggle('active', b.dataset.locTab === t)); updateSummaryAndCta(); };
-    window.selectGlbTab = (t) => { glbTab = t; document.querySelectorAll('[data-glb-tab]').forEach((b) => b.classList.toggle('active', b.dataset.glbTab === t)); updateSummaryAndCta(); };
+    window.selectHmoTab = (t) => {
+      hmoTab = t;
+      document.querySelectorAll('[data-hmo-tab]').forEach((b) => b.classList.toggle('active', b.dataset.hmoTab === t));
+      document.getElementById('hmoInnerFields').style.display = t === 'hmo_plan' ? 'grid' : 'none';
+      document.getElementById('lpoInnerFields').style.display = t === 'corp_lpo' ? 'grid' : 'none';
+      updateSummaryAndCta();
+    };
 
     function updateSummaryAndCta() {
       const { det, shipFee, grandNgn } = computeTotals();
@@ -380,7 +539,7 @@
           if (s.length <= 28) return s.replace(/[+&–-]+$/, '').trim();
           return s.slice(0, 28).replace(/\s+\S*$/, '').replace(/[+&–-]+$/, '').trim();
         };
-        document.getElementById('quickAddRow').innerHTML = CLINIC.getCatalog().filter((p) => p.featured).slice(0, 4).map((p) => `<button type="button" class="btn btn-outline btn-sm" onclick="CLINIC.addToCart(${p.id}, 1, true)">+ ${cleanShort(p.description)}</button>`).join('');
+        document.getElementById('quickAddRow').innerHTML = CLINIC.getCatalog().filter((p) => p.featured).slice(0, 4).map((p) => `<button type="button" class="btn btn-outline btn-sm" onclick="CLINIC.addToCart(${p.id}, 1, true)">+ ${cleanShort(p.description)} (${CLINIC.formatMoney(p.unit_price)})</button>`).join('');
       }
       document.getElementById('coCartList').innerHTML = det.lines.length
         ? det.lines.map((l) => `
@@ -397,27 +556,42 @@
               </div>
             </div>
           </div>`).join('')
-        : '<div style="text-align:center; padding:16px; color:#64748b; font-size:0.84rem;">No items in cart yet.</div>';
-      const fmt = CLINIC.formatMoney(grandNgn), usd = CLINIC.formatMoney(grandNgn, 'USD'), gbp = CLINIC.formatMoney(grandNgn, 'GBP');
+        : '<div style="text-align:center; padding:16px; color:#64748b; font-size:0.84rem;">No items in cart yet — quick-add a package on the left.</div>';
+
+      const cur = CLINIC.getCurrency();
+      const fmt = CLINIC.formatMoney(grandNgn);
+      const usd = CLINIC.formatMoney(grandNgn, 'USD');
+      const gbp = CLINIC.formatMoney(grandNgn, 'GBP');
+      const eur = CLINIC.formatMoney(grandNgn, 'EUR');
+      const ngn = CLINIC.formatMoney(grandNgn, 'NGN');
+
       document.getElementById('coSub').textContent = CLINIC.formatMoney(det.subNgn);
       document.getElementById('coShip').textContent = shipFee === 0 ? 'FREE' : CLINIC.formatMoney(shipFee);
       document.getElementById('coGrand').textContent = fmt;
-      document.getElementById('coApproxAlt').textContent = `≈ ${usd} USD / ${gbp} GBP`;
-      document.getElementById('larMainAmt').textContent = activeRail === 'global' ? `${usd} USD` : fmt;
-      document.getElementById('larSubAmt').textContent = activeRail === 'global' ? `Base: ${fmt} · ≈ ${gbp} GBP` : `≈ ${usd} USD · ${gbp} GBP`;
+      document.getElementById('coApproxAlt').textContent = cur === 'USD' ? `≈ ${gbp} GBP · ${eur} EUR · ${ngn} NGN` : `≈ ${usd} USD · ${gbp} GBP`;
+
+      document.getElementById('larMainAmt').textContent = activeRail === 'paypal' ? `${usd} USD` : `${fmt} ${cur}`;
+      document.getElementById('larSubAmt').textContent = activeRail === 'paypal' ? `≈ ${gbp} GBP · ${eur} EUR · ${ngn} NGN` : `≈ ${usd} USD · ${gbp} GBP`;
+
       const btn = document.getElementById('placeOrderBtn');
-      const labels = {
-        bank: `🏦 Confirm Order &amp; Lock Settlement — ${fmt} →`,
-        local: `🔒 Pay ${fmt} via ${locTab === 'paystack' ? 'Paystack Nigeria' : 'Flutterwave'} →`,
-        global: `🔒 Checkout ${usd} USD via ${glbTab === 'paypal' ? 'PayPal Express' : 'Stripe 3DS'} →`,
-        hmo: `🛡️ Submit Accredited HMO Authorization Order (${fmt}) →`,
-        lpo: `🧾 Generate Corporate Pro-Forma Invoice (${fmt}) →`
-      };
-      btn.innerHTML = labels[activeRail] || labels.bank;
+      btn.classList.toggle('is-paypal', activeRail === 'paypal');
+      if (activeRail === 'paypal') {
+        const ppLbl = ppTab === 'paypal_payin4' ? 'Pay in 4 with' : ppTab === 'paypal_card' ? 'Pay Guest Card via' : 'Pay Now with';
+        btn.innerHTML = `<span>🔒 ${ppLbl}</span><img src="media/brand/paypal-full.svg" alt="PayPal" class="btn-pp-logo"><span>— ${usd} USD →</span>`;
+      } else if (activeRail === 'card') {
+        btn.innerHTML = `💳 Pay ${fmt} via ${crdTab === 'apple_google' ? 'Apple Pay / Google Pay' : 'Stripe 3DS Global Card'} →`;
+      } else if (activeRail === 'local') {
+        btn.innerHTML = `⚡ Pay ${fmt} (${ngn}) via ${locTab === 'paystack' ? 'Paystack Nigeria' : 'Flutterwave'} →`;
+      } else if (activeRail === 'bank') {
+        btn.innerHTML = `🏦 Confirm Order &amp; Lock Settlement (${fmt}) →`;
+      } else {
+        btn.innerHTML = hmoTab === 'hmo_plan' ? `🛡️ Submit Accredited HMO Authorization (${fmt}) →` : `🧾 Generate Corporate Pro-Forma Invoice (${fmt}) →`;
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       CLINIC.mountShell('shop', { darkHeroTop: false });
+      populateDeliveryZones();
       const hmoSel = document.getElementById('coHmoProvider');
       hmoSel.innerHTML = '<option value="">-- Choose Accredited HMO (32+ Accepted) --</option>' +
         (CLINIC.ACCREDITED_HMOS || []).map((h) => `<option value="${h.name}">${h.no}. ${h.name}</option>`).join('');
@@ -425,12 +599,12 @@
       setInterval(() => {
         if (fxSecs > 0) fxSecs -= 1;
         const m = String(Math.floor(fxSecs / 60)).padStart(2, '0'), s = String(fxSecs % 60).padStart(2, '0');
-        document.getElementById('coFxLockPill').textContent = `🔒 Quote Locked · ${m}:${s}`;
+        document.getElementById('coFxLockPill').textContent = `🔒 USD Rate Locked · ${m}:${s}`;
       }, 1000);
 
       renderRails();
       window.addEventListener('clinic:cart-change', updateSummaryAndCta);
-      window.addEventListener('clinic:currency-change', updateSummaryAndCta);
+      window.addEventListener('clinic:currency-change', () => { populateDeliveryZones(); updateSummaryAndCta(); });
       document.getElementById('coState').addEventListener('change', updateSummaryAndCta);
 
       document.getElementById('checkoutForm').addEventListener('submit', (e) => {
@@ -443,17 +617,20 @@
           err.style.display = 'block';
           return;
         }
-        if (activeRail === 'hmo' && !document.getElementById('coHmoProvider').value) {
+        if (activeRail === 'hmo' && hmoTab === 'hmo_plan' && !document.getElementById('coHmoProvider').value) {
           err.textContent = 'Please select your HMO provider from the dropdown.';
           err.style.display = 'block';
           return;
         }
+        const ppSubMap = { paypal_express: 'PayPal Global Express (USD)', paypal_payin4: 'PayPal Pay-in-4 (USD)', paypal_card: 'PayPal Global Guest Card (USD)' };
         const gwMap = {
-          bank: `Clinic Bank Transfer / POS (${offTab})`,
-          local: locTab === 'paystack' ? 'Paystack Nigeria' : 'Flutterwave Africa',
-          global: glbTab === 'paypal' ? 'PayPal Global' : 'Stripe 3DS Card',
-          hmo: `HMO — ${document.getElementById('coHmoProvider').value} (${document.getElementById('coHmoEnrollee').value || 'Pending Plan Verification'})`,
-          lpo: `Corporate / NGO Pro-Forma — ${document.getElementById('coLpoTerms').value}`
+          paypal: ppSubMap[ppTab] || 'PayPal Global Express (USD)',
+          card: crdTab === 'apple_google' ? 'Apple Pay / Google Pay (Global)' : 'Stripe 3DS International Card',
+          local: locTab === 'paystack' ? 'Paystack Nigeria' : 'Flutterwave Pan-African',
+          bank: `Clinic Wire / POS (${offTab})`,
+          hmo: hmoTab === 'hmo_plan'
+            ? `HMO — ${document.getElementById('coHmoProvider').value} (${document.getElementById('coHmoEnrollee').value || 'Pending Plan Verification'})`
+            : `Corporate / NGO Pro-Forma — ${document.getElementById('coLpoTerms').value}`
         };
         const ord = CLINIC.placeOrder({
           customer: document.getElementById('coName').value.trim(),
@@ -463,8 +640,8 @@
           state: document.getElementById('coState').value,
           address: document.getElementById('coAddress').value.trim(),
           gateway: gwMap[activeRail],
-          currency: CLINIC.getCurrency(),
-          offline_payment: activeRail === 'bank' || activeRail === 'lpo',
+          currency: activeRail === 'paypal' ? 'USD' : CLINIC.getCurrency(),
+          offline_payment: activeRail === 'bank' || (activeRail === 'hmo' && hmoTab === 'corp_lpo'),
           offline_channel: offTab,
           shipping_ngn: totals.shipFee,
           notes: document.getElementById('coNotes').value.trim(),
@@ -476,12 +653,13 @@
         document.getElementById('st3').className = 'cs-step done';
         document.getElementById('st4').className = 'cs-step active done';
         document.getElementById('invRef').textContent = ord.order_ref;
-        document.getElementById('invDate').textContent = new Date().toLocaleString('en-GB', { hour12: false }) + ' WAT';
+        document.getElementById('invDate').textContent = new Date().toLocaleString('en-US', { hour12: false }) + ' UTC';
         document.getElementById('invBuyerBlock').innerHTML = `<strong>${ord.customer_name}</strong><br>${ord.address}<br>${ord.delivery_state}<br>☎ ${ord.phone} · ✉ ${ord.email}`;
-        document.getElementById('invPayBlock').innerHTML = `<strong>Gateway:</strong> ${ord.gateway}<br><strong>Status:</strong> <span style="color:#008299; font-weight:800;">${ord.status}</span>`;
+        const ppBadge = activeRail === 'paypal' ? `<div style="margin-bottom:6px;"><img src="media/brand/paypal-full.svg" alt="PayPal" style="height:20px; width:auto;"></div>` : '';
+        document.getElementById('invPayBlock').innerHTML = `${ppBadge}<strong>Gateway:</strong> ${ord.gateway}<br><strong>Status:</strong> <span style="color:#008299; font-weight:800;">${ord.status}</span>`;
         document.getElementById('invItemsBody').innerHTML = ord.lines.map((l) => `<tr><td><strong>${l.description}</strong><div style="font-size:0.74rem; color:#64748b;">${l.sku}</div></td><td>${l.qty_ordered}</td><td>${CLINIC.formatMoney(l.unit_price)}</td><td><strong>${CLINIC.formatMoney(l.line_total)}</strong></td></tr>`).join('');
-        document.getElementById('invTotalsBlock').innerHTML = `<div class="summary-row" style="margin:0;"><span>Subtotal</span><strong>${CLINIC.formatMoney(ord.subtotal_ngn)}</strong></div><div class="summary-row" style="margin:0;"><span>Courier</span><strong>${ord.shipping_ngn === 0 ? 'FREE' : CLINIC.formatMoney(ord.shipping_ngn)}</strong></div><div class="summary-row total" style="margin-top:6px; padding-top:8px; border-top:1.5px solid #cbd5e1;"><span>Total Due</span><span>${CLINIC.formatMoney(ord.total_ngn)}</span></div>`;
-        const waTxt = `Hello MedricVision Lekki,\nOrder Ref: ${ord.order_ref}\nPatient: ${ord.customer_name} (${ord.phone})\nPayment: ${ord.gateway}\nTotal: ${CLINIC.formatMoney(ord.total_ngn)}\nItems: ${ord.lines.map((l) => l.qty_ordered + 'x ' + l.description).join(', ')}`;
+        document.getElementById('invTotalsBlock').innerHTML = `<div class="summary-row" style="margin:0;"><span>Subtotal</span><strong>${CLINIC.formatMoney(ord.subtotal_ngn)}</strong></div><div class="summary-row" style="margin:0;"><span>Courier</span><strong>${ord.shipping_ngn === 0 ? 'FREE' : CLINIC.formatMoney(ord.shipping_ngn)}</strong></div><div class="summary-row total" style="margin-top:6px; padding-top:8px; border-top:1.5px solid #cbd5e1;"><span>Total Due</span><span>${CLINIC.formatMoney(ord.total_ngn)}</span></div><div style="font-size:0.74rem; color:#64748b; text-align:right;">USD Equivalent: ${CLINIC.formatMoney(ord.total_ngn, 'USD')} · NGN: ${CLINIC.formatMoney(ord.total_ngn, 'NGN')}</div>`;
+        const waTxt = `Hello MedricVision,\nOrder Ref: ${ord.order_ref}\nPatient/Sponsor: ${ord.customer_name} (${ord.phone})\nPayment: ${ord.gateway}\nTotal: ${CLINIC.formatMoney(ord.total_ngn, 'USD')} USD (${CLINIC.formatMoney(ord.total_ngn, 'NGN')})\nItems: ${ord.lines.map((l) => l.qty_ordered + 'x ' + l.description).join(', ')}`;
         document.getElementById('invWaDispatch').href = `https://wa.me/${CLINIC.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waTxt)}`;
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });

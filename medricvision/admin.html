@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.1">
+  <link rel="stylesheet" href="styles.css?v=2.0">
 </head>
 <body>
   <div id="clinicHeaderHost"></div>
@@ -34,11 +34,11 @@
     </section>
   </main>
   <div id="clinicFooterHost"></div>
-  <script src="tenant-config.js?v=1.0"></script>
-  <script src="core.js?v=1.1"></script>
+  <script src="tenant-config.js?v=2.0"></script>
+  <script src="core.js?v=2.0"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      CLINIC.mountShell('home', { darkHeroTop: false });
+      CLINIC.mountShell('admin', { darkHeroTop: false });
       function drawAdmin() {
         const cat = CLINIC.getCatalog(), ords = CLINIC.getOrders(), apts = CLINIC.getAppointments(), dst = CLINIC.getDonationStats();
         const rev = ords.reduce((s, o) => s + Number(o.total_ngn || 0), 0);
@@ -47,7 +47,7 @@
           ['Booked Appointments', apts.length],
           ['Session Orders', ords.length],
           ['Session Order Revenue', CLINIC.formatMoney(rev)],
-          ['Sight Fund Raised', CLINIC.formatMoney(dst.raisedNgn)]
+          ['Sight Fund Raised', CLINIC.formatUsd(dst.raisedUsd, null, true)]
         ].map(([k, v]) => `<div style="background:#fff; border:1px solid #d4e6f0; border-radius:18px; padding:18px;"><div style="font-size:0.72rem; font-weight:800; color:#64748b; text-transform:uppercase;">${k}</div><strong style="font-family:var(--font-display); font-size:1.6rem; color:#008299;">${v}</strong></div>`).join('');
 
         document.getElementById('admBody').innerHTML = `
@@ -65,7 +65,7 @@
             <h3 style="margin:0 0 10px;">Quick Catalog Addition (Live Instant CMS)</h3>
             <form id="admAddSkuForm" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; align-items:end;">
               <div class="field"><label>Item / Service Name *</label><input id="aDesc" required placeholder="e.g. OCT + Retina Bundle"></div>
-              <div class="field"><label>Price (NGN ₦) *</label><input id="aPrice" type="number" required value="35000"></div>
+              <div class="field"><label>Price (USD $) *</label><input id="aPrice" type="number" step="0.01" required value="35"></div>
               <div class="field"><label>Category</label><select id="aCat"><option value="diagnostics">Diagnostics</option><option value="optical_frames">Optical Frames</option><option value="surgical_care">Surgical Care</option><option value="eye_pharmacy">Eye Pharmacy</option></select></div>
               <button type="submit" class="btn btn-primary btn-sm">+ Add to Live Store</button>
             </form>
@@ -80,7 +80,7 @@
           e.preventDefault();
           CLINIC.saveCatalogItem({
             description: document.getElementById('aDesc').value.trim(),
-            unit_price: Number(document.getElementById('aPrice').value || 0),
+            unit_price: CLINIC.usdToNgn(Number(document.getElementById('aPrice').value || 0)),
             category: document.getElementById('aCat').value,
             quantity: 10,
             brand: window.TENANT_CONFIG.companyName,
