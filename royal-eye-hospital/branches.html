@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#04122B">
+  <title>Location, Facilities &amp; Wheelchair Access — Lifecamp / Jabi, Abuja — Royal Eye Hospital &amp; Medical Centre, Abuja</title>
+  <meta name="description" content="Directions, clinic hours, wheelchair accessibility, lift access, parking, and clinical wings at Royal Eye Hospital & Medical Centre, Plot 680 Jordan Close, Lifecamp/Jabi, Abuja.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.0">
+  
+</head>
+<body>
+  <div id="rehHeaderHost"></div>
+  <main>
+    <section class="page-hero" style="padding:118px 0 58px; background:radial-gradient(880px 440px at 14% 12%, rgba(30,126,62,0.30), transparent 60%), radial-gradient(860px 460px at 90% 10%, rgba(11,59,140,0.44), transparent 62%), #04122b;">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Location &amp; Facilities</span></div>
+        <div style="margin-bottom:10px;"><span class="royal-gold-pill">Lifecamp / Jabi · FCT Abuja 900108</span></div>
+        <h1 style="color:#fff;">Visit Our <span style='color:#6ee7b7;'>Lifecamp / Jabi</span> Flagship Medical Complex.</h1>
+        <p style="color:rgba(226,238,255,0.88); max-width:64ch;">Galeed Foundation Complex, Plot 680 Jordan Close (off Susan Adoba St.), Olu Awotesu St., Jabi / Lifecamp, Abuja 900108 — near Lifecamp Secondary School &amp; Kenoli Plaza.</p>
+      </div>
+    </section>
+    <section class="sec" style="padding:58px 0;">
+      <div class="wrap">
+        <div id="facGridHost" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:22px; margin-bottom:36px;"></div>
+        <div style="background:#fff; border:1px solid #dbe5f1; border-radius:24px; padding:26px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px;">
+          <div>
+            <h3 style="margin:0 0 10px;">Clinic &amp; Online Service Hours</h3>
+            <div style="font-size:0.88rem; color:#334155; line-height:1.8;">
+              <div><strong>Monday:</strong> 9:00 AM – 5:30 PM</div>
+              <div><strong>Tuesday – Friday:</strong> 9:00 AM – 5:00 PM</div>
+              <div><strong>Saturday:</strong> 10:00 AM – 4:00 PM</div>
+              <div><strong>Online Service Desk:</strong> Mon–Fri, 9:00 AM – 5:00 PM</div>
+            </div>
+          </div>
+          <div>
+            <h3 style="margin:0 0 10px;">Accessibility &amp; Payments</h3>
+            <div style="font-size:0.88rem; color:#334155; line-height:1.8;">
+              <div>♿ Wheelchair-accessible hospital entrance &amp; dedicated parking</div>
+              <div>🛗 Elevator lift &amp; wide staircase to surgical &amp; diagnostic wings</div>
+              <div>💳 Cashless Card / NFC Tap, Bank Transfer &amp; NHIS/HMO accepted</div>
+              <div><a href="https://www.google.com/maps/search/?api=1&query=Royal+Eye+Hospital+Plot+680+Jordan+Close+Lifecamp+Abuja" target="_blank" rel="noopener" style="color:#0b3b8c; font-weight:800;">📍 Open Turn-by-Turn Google Maps Directions →</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="rehFooterHost"></div>
+  <script src="tenant-config.js?v=1.0"></script>
+  <script src="core.js?v=1.0"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      REH.mountShell('branches', { darkHeroTop: true });
+      
+      const T = window.TENANT_CONFIG;
+      document.getElementById('facGridHost').innerHTML = (T.facilities || []).map((f) => `
+        <article style="background:#fff; border:1px solid #dbe5f1; border-radius:22px; overflow:hidden; box-shadow:0 16px 38px -24px rgba(4,18,43,0.16);">
+          <img src="${f.photo}" alt="${f.name}" style="width:100%; height:200px; object-fit:cover; display:block;">
+          <div style="padding:20px;">
+            <span class="royal-gold-pill on-light">${f.badge}</span>
+            <h3 style="margin:10px 0 6px; font-size:1.12rem;">${f.name}</h3>
+            <p style="font-size:0.83rem; color:#475569; margin:0 0 10px;">${f.address}<br><strong>${f.landmark}</strong></p>
+            <div style="font-size:0.8rem; color:#0b3b8c; font-weight:800; margin-bottom:10px;">☎ ${f.phone} · 🕒 ${f.hours}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">${f.services.map((s) => `<span style="font-size:0.72rem; font-weight:700; padding:4px 9px; border-radius:999px; background:#edf4ff; color:#0b3b8c;">${s}</span>`).join('')}</div>
+          </div>
+        </article>`).join('');
+    
+    });
+  </script>
+</body>
+</html>

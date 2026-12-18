@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#04122B">
+  <title>Care Bag Preview — Royal Eye Hospital &amp; Medical Centre, Abuja</title>
+  <meta name="description" content="Review your Royal Eye Hospital diagnostic packages, wellness bundles, and optical frames before checkout.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.0">
+  
+</head>
+<body>
+  <div id="rehHeaderHost"></div>
+  <main>
+    <section class="sec" style="padding:110px 0 74px;">
+      <div class="wrap" style="max-width:960px;">
+        <h1 style="margin:0 0 8px;">Care &amp; Optical Bag Preview</h1>
+        <p style="color:#475569; margin:0 0 24px;">Review quantities, switch display currency (NGN / USD / GBP / EUR), and proceed to Geo-Smart Hospital Checkout.</p>
+        <div id="cartPageHost" style="background:#fff; border:1px solid #dbe5f1; border-radius:24px; padding:26px; box-shadow:0 20px 48px -24px rgba(4,18,43,0.14);"></div>
+      </div>
+    </section>
+  </main>
+  <div id="rehFooterHost"></div>
+  <script src="tenant-config.js?v=1.0"></script>
+  <script src="core.js?v=1.0"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      REH.mountShell('shop', { darkHeroTop: false });
+      
+      function drawCart() {
+        const det = REH.getCartDetails();
+        const host = document.getElementById('cartPageHost');
+        if (!det.lines.length) {
+          host.innerHTML = '<div style="text-align:center; padding:34px 12px;"><h3>Your Bag Is Empty</h3><p style="color:#64748b;">Add Canon OCT screenings, executive wellness checks, or prescription frames from our store.</p><a href="shop" class="btn btn-primary">Explore Care &amp; Optical Store →</a></div>';
+          return;
+        }
+        host.innerHTML = det.lines.map((l) => `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding:14px 0; border-bottom:1px solid #e6ecf5;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img src="${l.image_url}" alt="${l.description}" style="width:66px; height:66px; object-fit:cover; border-radius:12px;">
+              <div><strong style="display:block; color:#04122b;">${l.description}</strong><span style="font-size:0.8rem; color:#64748b;">${l.sku} · ${REH.formatMoney(l.unit_price)} each</span></div>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div class="qty-bar"><button class="qty-btn" onclick="REH.updateCartQty(${l.id},-1)">−</button><span style="min-width:24px;text-align:center;font-weight:800;">${l.qty}</span><button class="qty-btn" onclick="REH.updateCartQty(${l.id},1)">+</button></div>
+              <strong style="min-width:96px; text-align:right;">${REH.formatMoney(l.lineNgn)}</strong>
+            </div>
+          </div>`).join('') + `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding-top:18px;">
+            <div><span style="color:#64748b; font-size:0.85rem;">Subtotal (${det.count} items)</span><strong style="display:block; font-size:1.6rem; color:#0b3b8c;">${REH.formatMoney(det.subNgn)}</strong></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="shop" class="btn btn-outline">← Continue Browsing</a>
+              <a href="checkout" class="btn btn-primary btn-lg">Proceed to Geo-Smart Checkout →</a>
+            </div>
+          </div>`;
+      }
+      drawCart();
+      window.addEventListener('reh:cart-change', drawCart);
+      window.addEventListener('reh:currency-change', drawCart);
+    
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#04122B">
+  <title>Hospital Admin &amp; White-Label Operations Console — Royal Eye Hospital &amp; Medical Centre, Abuja</title>
+  <meta name="description" content="Executive dashboard for Royal Eye Hospital & Medical Centre appointments, orders, offline payment verification, and catalog management.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.0">
+  
+</head>
+<body>
+  <div id="rehHeaderHost"></div>
+  <main>
+    <section class="sec" style="padding:108px 0 74px;">
+      <div class="wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:24px;">
+          <div>
+            <span class="royal-gold-pill on-light">Hospital Executive Console · Tenant: royal-eye-hospital</span>
+            <h1 style="margin:8px 0 4px;">Royal Eye Hospital Operations Dashboard</h1>
+            <p style="margin:0; color:#475569;">Manage appointments, optical &amp; diagnostic packages, offline transfer verifications, and tenant configuration.</p>
+          </div>
+          <a href="vision-ai/clinic" class="btn btn-primary">🏥 Launch Clinic OS AI →</a>
+        </div>
+        <div id="admKpis" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:24px;"></div>
+        <div id="admBody" style="display:grid; gap:20px;"></div>
+      </div>
+    </section>
+  </main>
+  <div id="rehFooterHost"></div>
+  <script src="tenant-config.js?v=1.0"></script>
+  <script src="core.js?v=1.0"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      REH.mountShell('home', { darkHeroTop: false });
+      
+      function drawAdmin() {
+        const cat = REH.getCatalog(), ords = REH.getOrders(), apts = REH.getAppointments();
+        const rev = ords.reduce((s, o) => s + Number(o.total_ngn || 0), 0);
+        document.getElementById('admKpis').innerHTML = [
+          ['Care Packages & Frames', cat.length],
+          ['Booked Appointments', apts.length],
+          ['Logged Orders', ords.length],
+          ['Session Order Value', REH.formatMoney(rev)]
+        ].map(([k, v]) => `<div style="background:#fff; border:1px solid #dbe5f1; border-radius:18px; padding:18px;"><div style="font-size:0.75rem; font-weight:800; color:#64748b; text-transform:uppercase;">${k}</div><strong style="font-family:var(--font-display); font-size:1.7rem; color:#0b3b8c;">${v}</strong></div>`).join('');
+        document.getElementById('admBody').innerHTML = `
+          <div style="background:#fff; border:1px solid #dbe5f1; border-radius:22px; padding:22px;">
+            <h3 style="margin:0 0 12px;">Live Orders &amp; Offline Payment Approvals</h3>
+            ${ords.length ? ords.map((o) => `<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 0; border-bottom:1px solid #edf1f7;"><div><strong>${o.order_ref}</strong> · ${o.customer_name} · ${REH.formatMoney(o.total_ngn)}<div style="font-size:0.78rem; color:#64748b;">${o.gateway} · ${o.status}</div></div>${o.offline_payment && o.offline_payment.offline_status !== 'paid_verified' ? `<button class="btn btn-primary btn-sm" onclick="REH.approveOfflineOrder('${o.order_ref}'); drawAdmin();">✓ Approve Settlement</button>` : '<span class="stock-ok-pill">✓ Verified</span>'}</div>`).join('') : '<p style="color:#64748b; margin:0;">No session orders yet — place a test order on Checkout to preview live approval.</p>'}
+          </div>
+          <div style="background:#fff; border:1px solid #dbe5f1; border-radius:22px; padding:22px;">
+            <h3 style="margin:0 0 8px;">Multi-Client White-Label Swap Engine</h3>
+            <p style="margin:0; font-size:0.86rem; color:#475569;">This portal is 100% driven by <code>tenant-config.js</code> (isolated storage prefix <code>${window.TENANT_CONFIG.storagePrefix}</code>). Duplicate this folder and edit <code>tenant-config.js</code> to generate a branded proposal site for any future hospital client in under 60 seconds.</p>
+          </div>`;
+      }
+      window.drawAdmin = drawAdmin;
+      drawAdmin();
+    
+    });
+  </script>
+</body>
+</html>

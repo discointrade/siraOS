@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#04122B">
+  <title>Care Packages, Diagnostics &amp; Optical Boutique — Royal Eye Hospital &amp; Medical Centre, Abuja</title>
+  <meta name="description" content="Book Canon OCT scans, glaucoma/diabetic screening bundles, Phaco cataract assessments, executive wellness packages, and prescription eyewear at Royal Eye Hospital Abuja.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.0">
+  
+</head>
+<body>
+  <div id="rehHeaderHost"></div>
+  <main>
+    <section class="page-hero" style="padding:118px 0 58px; background:radial-gradient(880px 440px at 14% 12%, rgba(30,126,62,0.30), transparent 60%), radial-gradient(860px 460px at 90% 10%, rgba(11,59,140,0.44), transparent 62%), #04122b;">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Care &amp; Optical Store</span></div>
+        <div style="margin-bottom:10px;"><span class="royal-gold-pill">Lifecamp Optical Boutique &amp; Clinical Packages</span></div>
+        <h1 style="color:#fff;">Diagnostic Packages, Wellness &amp; <span style='color:#6ee7b7;'>Optical Boutique.</span></h1>
+        <p style="color:rgba(226,238,255,0.88); max-width:64ch;">Transparent NGN / USD / GBP / EUR pricing on Canon OCT scans, comprehensive eye checkups, designer prescription frames, and ophthalmologist-approved eye care kits.</p>
+      </div>
+    </section>
+    <section class="sec" style="padding:46px 0 74px;">
+      <div class="wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:22px;">
+          <div id="shopFilterPills" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+          <input id="shopSearchInput" type="search" placeholder="Search OCT, cataract, frames, dental…" style="padding:10px 16px; border-radius:999px; border:1.5px solid #cbd5e1; min-width:250px; background:#fff; font-size:0.86rem;">
+        </div>
+        <div class="products-grid" id="shopProductsGrid"></div>
+
+        <!-- Inline AI Care Concierge -->
+        <div style="margin-top:38px; padding:24px; border-radius:22px; background:linear-gradient(135deg,#04122b,#0b3b8c); color:#fff;">
+          <div style="font-size:0.74rem; font-weight:900; color:#6ee7b7; text-transform:uppercase; letter-spacing:0.06em;">✦ Royal Eye Clinical AI Advisor</div>
+          <h3 style="color:#fff; margin:6px 0 10px;">Not sure which diagnostic scan, surgery check, or lens fits your needs?</h3>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <input id="shopAiInput" type="text" placeholder="Ask e.g. 'Which package checks glaucoma and diabetic retina?' or 'Do you accept Hygeia HMO?'" style="flex:1 1 260px; padding:11px 14px; border-radius:12px; border:0; font-size:0.88rem;">
+            <button type="button" id="shopAiBtn" class="btn btn-primary btn-sm">Ask Royal Eye AI →</button>
+          </div>
+          <div id="shopAiOut" style="margin-top:12px; font-size:0.88rem; color:#d1fae5; line-height:1.55;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="rehFooterHost"></div>
+  <script src="tenant-config.js?v=1.0"></script>
+  <script src="core.js?v=1.0"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      REH.mountShell('shop', { darkHeroTop: true });
+      
+      let curCat = 'all', curQ = '';
+      const cats = [
+        ['all', 'All Services & Frames'],
+        ['diagnostics', 'Canon OCT & Diagnostics'],
+        ['surgical_care', 'Cataract & Laser Surgery'],
+        ['general_medical', 'Multi-Specialty Wellness'],
+        ['optical_frames', 'Optical Boutique Frames'],
+        ['eye_pharmacy', 'Eye Pharmacy & Contact Lenses']
+      ];
+      function renderPills() {
+        document.getElementById('shopFilterPills').innerHTML = cats.map(([k, lbl]) => `
+          <button type="button" class="btn btn-sm ${curCat === k ? 'btn-primary' : 'btn-outline'}" onclick="setShopCat('${k}')">${lbl}</button>`).join('');
+      }
+      function renderShop() {
+        const list = REH.getCatalog().filter((p) => (curCat === 'all' || p.category === curCat) && ((p.description + ' ' + p.brand + ' ' + p.short_desc).toLowerCase().includes(curQ.toLowerCase())));
+        document.getElementById('shopProductsGrid').innerHTML = list.length ? list.map((p) => `
+          <article class="product-card">
+            <a href="product?id=${p.id}" class="product-img-wrap">
+              <img src="${p.image_url}" alt="${p.description}" loading="lazy">
+              <span class="stock-pill in">${p.backorder_lead_time || 'Available'}</span>
+            </a>
+            <div class="product-body">
+              <div class="product-brand">${p.brand} · <code>${p.sku}</code></div>
+              <h3><a href="product?id=${p.id}">${p.description}</a></h3>
+              <p class="product-desc">${p.short_desc}</p>
+              <div class="product-foot">
+                <strong class="product-price">${REH.formatMoney(p.unit_price)}</strong>
+                <button type="button" class="btn btn-primary btn-sm" onclick="REH.addToCart(${p.id}, 1)">+ Add to Bag</button>
+              </div>
+            </div>
+          </article>`).join('') : '<div style="grid-column:1/-1; padding:32px; text-align:center; color:#64748b;">No matching care packages or frames found.</div>';
+      }
+      window.setShopCat = (c) => { curCat = c; renderPills(); renderShop(); };
+      renderPills(); renderShop();
+      document.getElementById('shopSearchInput').addEventListener('input', (e) => { curQ = e.target.value; renderShop(); });
+      window.addEventListener('reh:currency-change', renderShop);
+      document.getElementById('shopAiBtn').addEventListener('click', () => {
+        document.getElementById('shopAiOut').textContent = REH.askAiConcierge(document.getElementById('shopAiInput').value);
+      });
+    
+    });
+  </script>
+</body>
+</html>

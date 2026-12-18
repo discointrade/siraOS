@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#04122B">
+  <title>Doctors, Specialists &amp; Hospital Leadership — Royal Eye Hospital &amp; Medical Centre, Abuja</title>
+  <meta name="description" content="Meet Dr. Omale Charles (MD), Dr. Fink Andrew (FRCOphth), Dr. Abuh Sunday, Board Chairman A. M. Achimugu, and the clinical & management team at Royal Eye Hospital Abuja.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.0">
+  
+</head>
+<body>
+  <div id="rehHeaderHost"></div>
+  <main>
+    <section class="page-hero" style="padding:118px 0 58px; background:radial-gradient(880px 440px at 14% 12%, rgba(30,126,62,0.30), transparent 60%), radial-gradient(860px 460px at 90% 10%, rgba(11,59,140,0.44), transparent 62%), #04122b;">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Doctors &amp; Team</span></div>
+        <div style="margin-bottom:10px;"><span class="royal-gold-pill">MDCN-Licensed Ophthalmologists &amp; Hospital Leadership</span></div>
+        <h1 style="color:#fff;">Meet Our <span style='color:#6ee7b7;'>Clinical Specialists</span> &amp; Governance Team.</h1>
+        <p style="color:rgba(226,238,255,0.88); max-width:64ch;">Led by Managing Director Dr. Omale Charles (MBBS, DOWACS, MOSN, FICO), our specialists combine microsurgical precision with warm Abuja hospitality.</p>
+      </div>
+    </section>
+    <section class="sec" style="padding:58px 0;">
+      <div class="wrap">
+        <div id="teamGridHost" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px;"></div>
+      </div>
+    </section>
+  </main>
+  <div id="rehFooterHost"></div>
+  <script src="tenant-config.js?v=1.0"></script>
+  <script src="core.js?v=1.0"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      REH.mountShell('team', { darkHeroTop: true });
+      
+      const T = window.TENANT_CONFIG;
+      document.getElementById('teamGridHost').innerHTML = (T.clinicians || []).map((c) => `
+        <article style="background:#fff; border:1px solid #dbe5f1; border-radius:22px; overflow:hidden; box-shadow:0 16px 38px -24px rgba(4,18,43,0.18); display:flex; flex-direction:column;">
+          <div style="height:230px; background:linear-gradient(135deg,#04122b,#0b3b8c); overflow:hidden; display:flex; align-items:center; justify-content:center;">
+            <img src="${c.avatar_url}" alt="${c.name}" style="width:100%; height:100%; object-fit:${c.avatar_url.includes('dr-omale')?'contain':'cover'}; object-position:top center;">
+          </div>
+          <div style="padding:20px; display:flex; flex-direction:column; gap:8px; flex:1;">
+            <span style="font-size:0.71rem; font-weight:900; text-transform:uppercase; letter-spacing:0.06em; color:#1e7e3e;">${c.credentials || c.entry_type}</span>
+            <h3 style="margin:0; font-size:1.15rem; color:#04122b;">${c.name}</h3>
+            <div style="font-size:0.83rem; font-weight:800; color:#0b3b8c;">${c.title_or_role}</div>
+            <p style="margin:0; font-size:0.83rem; color:#475569; line-height:1.55;">${c.specialty}</p>
+            <div style="margin-top:auto; padding-top:12px; border-top:1px solid #edf1f7; font-size:0.78rem; color:#334155;">
+              ☎ <strong>${c.phone}</strong> · ✉ ${c.email}
+            </div>
+          </div>
+        </article>`).join('');
+    
+    });
+  </script>
+</body>
+</html>

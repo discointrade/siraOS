@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f8fb">
+  <title>Geo-Smart Hospital Checkout — Royal Eye Hospital &amp; Medical Centre, Abuja</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.0">
+  <style>
+    body.co-stage-body {
+      background:
+        radial-gradient(960px 480px at 8% 0%, rgba(30, 126, 62, 0.10), transparent 58%),
+        radial-gradient(880px 440px at 94% 4%, rgba(11, 59, 140, 0.10), transparent 56%),
+        #f4f8fb;
+      color: #04122b;
+      min-height: 100vh;
+    }
+    .co-stage { width: min(1180px, calc(100% - clamp(28px, 8vw, 120px))); max-width: 1180px; margin: 0 auto; padding: 96px 0 84px; }
+    .commerce-stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; padding: 11px 14px; border-radius: 18px; background: #fff; border: 1px solid rgba(11, 59, 140, 0.10); box-shadow: 0 12px 30px -20px rgba(4, 18, 43, 0.16); }
+    @media (max-width: 720px) { .commerce-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; } }
+    .cs-step { display: flex; align-items: center; gap: 9px; padding: 8px 11px; border-radius: 12px; text-decoration: none !important; color: #475569; font-size: 0.8rem; font-weight: 700; min-width: 0; }
+    .cs-step span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cs-step-num { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 0.74rem; font-weight: 900; background: #eef2f7; color: #475569; flex-shrink: 0; }
+    .cs-step.done { color: #145c2c; background: #eaf7ee; }
+    .cs-step.done .cs-step-num { background: #1e7e3e; color: #fff; }
+    .cs-step.active { color: #0b3b8c; background: #edf4ff; box-shadow: inset 0 0 0 1px rgba(11, 59, 140, 0.16); }
+    .cs-step.active .cs-step-num { background: #0b3b8c; color: #fff; }
+    .co-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .co-head-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: #fff; border: 1px solid rgba(11, 59, 140, 0.12); font-size: 0.74rem; font-weight: 800; color: #0b3b8c; margin-bottom: 8px; }
+    .co-head h1 { font-family: var(--font-display); font-size: clamp(1.65rem, 2.9vw, 2.3rem); font-weight: 900; letter-spacing: -0.03em; color: #04122b; margin: 0; line-height: 1.12; }
+    .return-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1.5px solid #cbd5e1; color: #0b3b8c; font-size: 0.81rem; font-weight: 800; text-decoration: none !important; }
+    .secure-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; background: #eaf7ee; border: 1px solid rgba(30, 126, 62, 0.25); color: #145c2c; font-size: 0.76rem; font-weight: 800; }
+    .geo-telemetry-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 14px 18px; border-radius: 18px; background: linear-gradient(135deg, #04122b 0%, #0b3b8c 58%, #145c2c 100%); color: #fff; margin-bottom: 20px; box-shadow: 0 18px 42px -20px rgba(4, 18, 43, 0.45); }
+    .fx-lock-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; background: rgba(52, 211, 153, 0.18); border: 1px solid rgba(110, 231, 183, 0.44); color: #d1fae5; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
+    .co-layout { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.82fr); gap: 24px; align-items: start; }
+    @media (max-width: 960px) { .co-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+    .co-panel { background: #fff; border: 1px solid rgba(11, 59, 140, 0.10); border-radius: 26px; padding: 26px; box-shadow: 0 24px 64px -26px rgba(4, 18, 43, 0.14); min-width: 0; }
+    .co-summary-pin { position: sticky; top: 86px; }
+    .co-step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .co-step-badge { width: 31px; height: 31px; border-radius: 10px; background: linear-gradient(135deg, #0b3b8c 0%, #1e7e3e 100%); color: #fff; display: grid; place-items: center; font-size: 0.84rem; font-weight: 900; flex-shrink: 0; }
+    .co-step-head h2 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; color: #04122b; margin: 0; }
+    .co-step-head p { font-size: 0.81rem; color: #64748b; margin: 2px 0 0; }
+    .co-divider { height: 1px; background: #e6ecf5; margin: 24px 0; }
+    .live-pill-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: linear-gradient(135deg, #edf4ff 0%, #eaf7ee 100%); border: 1px solid rgba(11, 59, 140, 0.14); border-radius: 14px; padding: 10px 15px; margin-bottom: 15px; }
+    .geo-rail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-bottom: 18px; }
+    @media (max-width: 580px) { .geo-rail-grid { grid-template-columns: 1fr; } }
+    .geo-rail-card { text-align: left; padding: 14px 15px; border-radius: 16px; background: #f8faff; border: 1.5px solid #cbd5e1; cursor: pointer; display: flex; flex-direction: column; gap: 7px; transition: all 0.18s ease; font-family: inherit; min-width: 0; overflow: hidden; }
+    .geo-rail-card:first-child { grid-column: 1 / -1; }
+    .geo-rail-card:hover { border-color: #0b3b8c; background: #fff; transform: translateY(-2px); }
+    .geo-rail-card.recommended { background: linear-gradient(180deg, #f1faf4 0%, #fff 100%); border-color: rgba(30, 126, 62, 0.42); }
+    .geo-rail-card.active { border-color: #0b3b8c; background: #fff; box-shadow: 0 0 0 3px rgba(11, 59, 140, 0.12), 0 14px 28px -14px rgba(11, 59, 140, 0.25); }
+    .geo-rail-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .geo-rail-icons { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .geo-rail-icons img { height: 19px; width: auto; max-width: 58px; object-fit: contain; }
+    .geo-rail-badge { font-size: 0.65rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: #edf4ff; color: #0b3b8c; white-space: nowrap; }
+    .geo-rail-card.recommended .geo-rail-badge { background: #dcfce7; color: #145c2c; }
+    .geo-rail-name { font-weight: 800; font-size: 0.89rem; color: #04122b; }
+    .geo-rail-sub { font-size: 0.74rem; color: #475569; line-height: 1.4; }
+    .sovereign-pay-box { border-radius: 20px; border: 1.5px solid rgba(11, 59, 140, 0.16); background: #fff; padding: 20px; box-shadow: 0 18px 44px -26px rgba(4, 18, 43, 0.18); }
+    .sovereign-pay-box.emerald-rail { border-color: rgba(30, 126, 62, 0.32); background: linear-gradient(180deg, #fff 0%, #f3fbf6 100%); }
+    .card-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 13px; padding-bottom: 11px; border-bottom: 1px solid #edf1f7; }
+    .card-brand-icons { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .card-brand-icons img { height: 20px; width: auto; }
+    .locked-amount-ribbon { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 11px 15px; border-radius: 13px; background: linear-gradient(135deg, #04122b 0%, #0b3b8c 100%); color: #fff; margin-bottom: 14px; }
+    .sub-rail-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: #edf2f8; padding: 4px; border-radius: 13px; margin-bottom: 14px; }
+    .sub-rail-tabs.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 560px) { .sub-rail-tabs, .sub-rail-tabs.two-col { grid-template-columns: 1fr; } }
+    .sub-rail-btn { border: 0; background: transparent; padding: 9px 10px; border-radius: 10px; font-size: 0.79rem; font-weight: 800; color: #475569; cursor: pointer; font-family: inherit; }
+    .sub-rail-btn.active { background: #fff; color: #04122b; box-shadow: 0 3px 10px -4px rgba(4, 18, 43, 0.20); }
+    .bank-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+    @media (max-width: 560px) { .bank-detail-grid { grid-template-columns: 1fr; } }
+    .bank-detail-cell { background: #fff; border: 1px solid #dbe5f1; border-radius: 13px; padding: 11px 13px; }
+    .bank-detail-cell small { display: block; font-size: 0.69rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 4px; }
+    .bank-detail-cell strong { font-size: 0.9rem; color: #04122b; word-break: break-word; }
+    .co-cta-primary { width: 100%; padding: 15px 20px; border-radius: 14px; border: 0; background: linear-gradient(135deg, #0b3b8c 0%, #1e7e3e 100%); color: #fff; font-family: inherit; font-size: 0.95rem; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 14px 30px -12px rgba(11, 59, 140, 0.50); }
+    @media (max-width: 640px) { .co-stage { width: 100%; padding: 84px 12px 80px; } .co-panel { padding: 18px 14px; border-radius: 20px; } }
+  </style>
+</head>
+<body class="co-stage-body">
+  <div id="rehHeaderHost"></div>
+
+  <main class="co-stage">
+    <nav class="commerce-stepper" id="coStepsBar" aria-label="Order journey">
+      <a href="shop" class="cs-step done"><span class="cs-step-num">✓</span><span>Care &amp; Optical</span></a>
+      <a href="cart" class="cs-step done"><span class="cs-step-num">✓</span><span>Bag Preview</span></a>
+      <span class="cs-step active" id="st3"><span class="cs-step-num">3</span><span>Geo-Smart Checkout</span></span>
+      <span class="cs-step" id="st4"><span class="cs-step-num">4</span><span>Official Hospital Receipt</span></span>
+    </nav>
+
+    <div id="checkoutMainView">
+      <div class="co-head">
+        <div>
+          <div class="co-head-eyebrow"><i class="live-pulse-dot"></i><span>Royal Eye Hospital &amp; Medical Centre · Lifecamp / Jabi, Abuja</span></div>
+          <h1>Complete Your Clinical &amp; Optical Order</h1>
+        </div>
+        <div style="display:flex; gap:9px; flex-wrap:wrap;">
+          <a href="cart" class="return-pill">← Edit Bag</a>
+          <span class="secure-pill">🔒 Cashless · NFC · NHIS/HMO</span>
+        </div>
+      </div>
+
+      <div class="geo-telemetry-bar">
+        <div>
+          <div style="font-size:0.91rem; font-weight:800;">📍 Abuja FCT Hospital Checkout Active — Cashless Card/NFC, Bank Transfer, Paystack &amp; 24+ HMOs Ready</div>
+          <div style="font-size:0.77rem; color:rgba(226,240,255,0.88); margin-top:3px;">Collect at Plot 680 Jordan Close, Lifecamp/Jabi (Wheelchair &amp; Lift Access) or schedule insured Abuja / nationwide courier.</div>
+        </div>
+        <span class="fx-lock-pill" id="coFxLockPill">🔒 Quote Locked · 15:00</span>
+      </div>
+
+      <div class="co-layout">
+        <div class="co-panel">
+          <div id="emptyCartCard" style="display:none; padding:16px 18px; border-radius:16px; border:1.5px solid rgba(30,126,62,0.28); background:#f1faf4; margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+              <strong style="color:#04122b;">Your Care &amp; Optical Bag Is Empty</strong>
+              <a href="shop" class="btn btn-primary btn-sm">Browse Care &amp; Optical →</a>
+            </div>
+            <div id="quickAddRow" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+          </div>
+
+          <form id="checkoutForm">
+            <div class="co-step-head">
+              <span class="co-step-badge">1</span>
+              <div>
+                <h2>Patient Identity &amp; Collection / Delivery</h2>
+                <p>Free in-hospital collection at Lifecamp/Jabi or insured delivery across Abuja FCT &amp; Nigeria.</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field"><label for="coName">Patient / Full Name *</label><input id="coName" type="text" required placeholder="e.g. Amina Mohammed"></div>
+              <div class="field"><label for="coOrg">Organization / HMO Employer (Optional)</label><input id="coOrg" type="text" placeholder="Individual Patient or Organization"></div>
+              <div class="field"><label for="coEmail">Email for Official Receipt *</label><input id="coEmail" type="email" required placeholder="patient@email.com"></div>
+              <div class="field"><label for="coPhone">Phone / WhatsApp *</label><input id="coPhone" type="tel" required placeholder="e.g. +234 813 883 2696"></div>
+              <div class="field full">
+                <label for="coState">Collection Wing / Delivery Zone *</label>
+                <select id="coState">
+                  <option value="In-Hospital Service / Collection — Lifecamp / Jabi Flagship HQ" data-fee="0" selected>In-Hospital Service / Pickup — Plot 680 Jordan Close, Lifecamp / Jabi, Abuja · FREE</option>
+                  <option value="Abuja FCT Express Courier (Jabi / Wuse / Maitama / Gwarinpa / Asokoro)" data-fee="4500">Abuja FCT Express Courier (Jabi / Wuse / Maitama / Gwarinpa) · ₦4,500</option>
+                  <option value="Abuja Satellite & Airport Road Courier (Lugbe / Kubwa / Karu)" data-fee="6500">Abuja Satellite Courier (Lugbe / Kubwa / Nyanya) · ₦6,500</option>
+                  <option value="North-Central / Northern States Insured Courier (Kaduna / Jos / Kano)" data-fee="12000">Northern &amp; North-Central Insured Courier · ₦12,000</option>
+                  <option value="Lagos / South-West / South-South Air Courier" data-fee="15000">Lagos / PH / Enugu / Benin Air Courier · ₦15,000</option>
+                  <option value="International Diaspora DHL Optical Dispatch (UK / US / EU)" data-fee="85000">International DHL Optical Dispatch · ₦85,000</option>
+                </select>
+              </div>
+              <div class="field full"><label for="coAddress">Street Address / Preferred Visit Date *</label><input id="coAddress" type="text" required placeholder="e.g. Lifecamp / Gwarinpa, Abuja or preferred appointment date"></div>
+              <div class="field full"><label for="coNotes">Prescription (Rx) / Clinical Note (Optional)</label><input id="coNotes" type="text" placeholder="Eyeglass Rx, cataract/OCT preference, or HMO note"></div>
+            </div>
+
+            <div class="co-divider"></div>
+
+            <div class="co-step-head">
+              <span class="co-step-badge">2</span>
+              <div>
+                <h2>Choose Active Payment Gateway</h2>
+                <p>Select your preferred settlement rail below — supports cashless hospital POS/NFC, bank transfer, cards &amp; NHIS/HMO.</p>
+              </div>
+            </div>
+
+            <div class="live-pill-bar">
+              <span style="font-size:0.74rem; font-weight:800; color:#145c2c; text-transform:uppercase; letter-spacing:0.05em;">● Hospital &amp; Cashless Rails Active</span>
+              <span style="font-size:0.76rem; font-weight:800; color:#0b3b8c;">Abuja FCT · Cashless POS / NFC · Transfer · NHIS / 24+ HMOs</span>
+            </div>
+
+            <div class="geo-rail-grid" id="rehRailGrid" role="tablist"></div>
+
+            <div id="rehActiveTerminal" class="sovereign-pay-box emerald-rail">
+              <div class="card-brand-row">
+                <div>
+                  <div id="termTitle" style="font-size:0.95rem; font-weight:900; color:#04122b;">Hospital Transfer, Cashless POS / NFC &amp; Offline Settlement</div>
+                  <div id="termSub" style="font-size:0.78rem; color:#475569;">Reserve your diagnostic slot or eyewear order now and settle via corporate transfer or Lifecamp Card/NFC POS.</div>
+                </div>
+                <div class="card-brand-icons" id="termIcons"></div>
+              </div>
+
+              <div class="locked-amount-ribbon">
+                <span style="display:flex; align-items:center; gap:9px; font-size:0.79rem; font-weight:700;">
+                  <span style="background:#fff; border-radius:7px; padding:3px 7px; display:inline-flex;"><img src="media/real/logo-color.png" alt="Royal Eye Hospital" style="height:17px; width:auto;"></span>
+                  <span>Locked Order Total</span>
+                </span>
+                <span style="text-align:right;">
+                  <strong id="larMainAmt" style="font-family:var(--font-display); font-size:1.18rem; display:block;">₦0</strong>
+                  <span id="larSubAmt" style="font-size:0.7rem; color:#a7f3d0;">≈ $0.00 USD</span>
+                </span>
+              </div>
+
+              <div id="railPanelBank">
+                <div class="sub-rail-tabs">
+                  <button type="button" class="sub-rail-btn active" data-off-tab="bank_transfer" onclick="selectOffTab('bank_transfer')">🏦 Corporate Bank Transfer</button>
+                  <button type="button" class="sub-rail-btn" data-off-tab="pos_nfc" onclick="selectOffTab('pos_nfc')">💳 Lifecamp POS / NFC Tap</button>
+                  <button type="button" class="sub-rail-btn" data-off-tab="whatsapp_desk" onclick="selectOffTab('whatsapp_desk')">💬 WhatsApp Accounts Desk</button>
+                </div>
+                <div class="bank-detail-grid" id="rehBankGrid">
+                  <div class="bank-detail-cell"><small>Hospital Accounts Rail</small><strong id="coBankName">Hospital Corporate Account</strong></div>
+                  <div class="bank-detail-cell"><small>Account / Billing Desk</small><strong id="coBankAcct" style="color:#1e7e3e; font-family:var(--mono);">Issued on Invoice · 0807 710 6192</strong></div>
+                  <div class="bank-detail-cell"><small>Beneficiary Name</small><strong id="coBankBenef">Royal Eye Hospital &amp; Medical Centre</strong></div>
+                  <div class="bank-detail-cell"><small>Order Narration Ref</small><strong id="coPreNarration" style="font-family:var(--mono);">REH-PENDING</strong></div>
+                </div>
+                <div id="offTabInfo" style="font-size:0.78rem; color:#334155; margin-bottom:13px; line-height:1.5;">
+                  Complete your order to lock your Lifecamp appointment or optical frame, receive official corporate transfer details from Accounts Desk (<strong>0807 710 6192</strong>), or tap Card/NFC on arrival.
+                </div>
+              </div>
+
+              <div id="railPanelLocal" style="display:none; margin-bottom:13px;">
+                <div class="sub-rail-tabs two-col">
+                  <button type="button" class="sub-rail-btn active" data-loc-tab="paystack" onclick="selectLocTab('paystack')">⚡ Paystack Nigeria (Cards · USSD)</button>
+                  <button type="button" class="sub-rail-btn" data-loc-tab="flutterwave" onclick="selectLocTab('flutterwave')">🌍 Flutterwave Multi-Currency</button>
+                </div>
+                <div style="padding:12px 14px; border-radius:12px; background:#edf4ff; font-size:0.81rem; color:#1e293b;">
+                  Instant Nigerian Verve, Visa, Mastercard, Apple Pay, USSD, and bank transfer checkout with immediate Royal Eye Hospital receipt stamping.
+                </div>
+              </div>
+
+              <div id="railPanelGlobal" style="display:none; margin-bottom:13px;">
+                <div class="sub-rail-tabs two-col">
+                  <button type="button" class="sub-rail-btn active" data-glb-tab="paypal" onclick="selectGlbTab('paypal')">🅿️ PayPal Express (USD / GBP / EUR)</button>
+                  <button type="button" class="sub-rail-btn" data-glb-tab="stripe" onclick="selectGlbTab('stripe')">💳 International 3DS Card / Apple Pay</button>
+                </div>
+                <div style="padding:12px 14px; border-radius:12px; background:#edf4ff; font-size:0.81rem; color:#1e293b;">
+                  Ideal for diaspora family members sponsoring eye surgery, Canon OCT screening, or optical care for loved ones in Abuja.
+                </div>
+              </div>
+
+              <div id="railPanelHmo" style="display:none; margin-bottom:13px;">
+                <div class="form-grid">
+                  <div class="field full"><label for="coHmoProvider">NHIS / Accredited HMO Partner *</label><select id="coHmoProvider"></select></div>
+                  <div class="field"><label for="coHmoEnrollee">Enrollee / NHIS ID Number</label><input id="coHmoEnrollee" type="text" placeholder="e.g. HYG/ABJ/2026/1042"></div>
+                  <div class="field"><label for="coHmoPa">Pre-Authorization / PA Code (Optional)</label><input id="coHmoPa" type="text" placeholder="Optional — desk can verify"></div>
+                </div>
+              </div>
+
+              <div id="railPanelLpo" style="display:none; margin-bottom:13px;">
+                <div class="form-grid">
+                  <div class="field"><label for="coLpoRef">Organization / NGO LPO Reference</label><input id="coLpoRef" type="text" placeholder="e.g. NGO/ABJ/EYE/2026"></div>
+                  <div class="field"><label for="coLpoTerms">Institutional Settlement</label><select id="coLpoTerms"><option>Pro-Forma Corporate Transfer</option><option>14-Day Approved Corporate Credit</option><option>30-Day Ministry / NGO LPO</option></select></div>
+                </div>
+              </div>
+
+              <button type="submit" class="co-cta-primary" id="placeOrderBtn">🏦 Confirm Order &amp; Generate Official Hospital Receipt →</button>
+              <div id="coErrorBox" style="display:none; margin-top:11px; padding:11px 14px; border-radius:12px; background:#fef2f2; color:#991b1b; font-size:0.82rem; font-weight:700;"></div>
+            </div>
+          </form>
+        </div>
+
+        <aside class="co-panel co-summary-pin">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h2 style="font-size:1.15rem; margin:0;">Order Summary</h2>
+            <span style="font-size:0.76rem; font-weight:800; color:#0b3b8c; background:#edf4ff; padding:4px 10px; border-radius:999px;"><span id="coItemCount">0</span> items</span>
+          </div>
+          <div id="coCartList" style="display:grid; gap:10px; max-height:360px; overflow-y:auto; margin-bottom:14px;"></div>
+          <div style="border-top:1px solid #e6ecf5; padding-top:14px; display:grid; gap:7px; font-size:0.86rem;">
+            <div class="summary-row" style="margin:0;"><span>Items Subtotal</span><strong id="coSub">₦0</strong></div>
+            <div class="summary-row" style="margin:0;"><span>Collection / Courier</span><strong id="coShip">FREE</strong></div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:8px; padding-top:12px; border-top:1.5px solid #cbd5e1;">
+              <div><strong style="font-size:1.02rem; color:#04122b;">Total Due</strong><div id="coApproxAlt" style="font-size:0.73rem; color:#64748b; font-weight:700;"></div></div>
+              <strong id="coGrand" style="font-family:var(--font-display); font-size:1.68rem; color:#0b3b8c;">₦0</strong>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px;">
+            <a href="shop" class="btn btn-outline btn-sm">← Add More Care</a>
+            <a href="orders" class="btn btn-outline btn-sm">📦 Track Orders</a>
+          </div>
+          <div style="margin-top:16px; padding:14px 15px; border-radius:15px; background:#f3f8fc; border:1px solid #d5e2f2; font-size:0.79rem; color:#1e293b; line-height:1.58;">
+            <strong style="display:block; color:#0b3b8c; margin-bottom:5px;">Royal Eye Hospital Patient Assurance</strong>
+            <div>✓ Official stamped hospital receipt &amp; slot lock</div>
+            <div>✓ Wheelchair-accessible Lifecamp/Jabi campus &amp; lift</div>
+            <div>✓ Cashless Card/NFC POS &amp; 24+ HMOs accepted</div>
+            <div>✓ Emergency / Desk: <strong>+234 813 883 2696</strong></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- OFFICIAL STAMPED HOSPITAL RECEIPT / INVOICE VIEW -->
+    <div id="checkoutSuccessView" style="display:none; max-width:900px; margin:0 auto;">
+      <div class="invoice-paper" id="printableInvoice" style="border-radius:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; padding-bottom:18px; border-bottom:2px solid #0b3b8c; margin-bottom:20px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <img src="media/real/logo-color.png" alt="Royal Eye Hospital Logo" style="height:44px; width:auto;">
+            <div>
+              <strong style="font-family:var(--font-display); font-size:1.3rem; color:#04122b; display:block;">ROYAL EYE HOSPITAL &amp; MEDICAL CENTRE</strong>
+              <span style="font-size:0.78rem; color:#475569; display:block;">Vision is Life! · FCTA Accredited Specialist Eye &amp; Medical Centre</span>
+              <span style="font-size:0.75rem; color:#64748b; display:block;">Galeed Foundation Complex, Plot 680 Jordan Close, Lifecamp / Jabi, Abuja 900108</span>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <span class="invoice-stamp" id="invStamp">VERIFIED HOSPITAL RECEIPT</span>
+            <div style="font-family:var(--mono); font-size:0.98rem; font-weight:900; margin-top:8px;" id="invRef">REH-XXXX</div>
+            <div style="font-size:0.76rem; color:#64748b;" id="invDate"></div>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:18px; font-size:0.86rem;">
+          <div style="background:#f4f8fb; padding:14px 16px; border-radius:14px;"><div style="font-size:0.7rem; font-weight:900; color:#1e7e3e; text-transform:uppercase; margin-bottom:4px;">Patient / Client Details</div><div id="invBuyerBlock"></div></div>
+          <div style="background:#f4f8fb; padding:14px 16px; border-radius:14px;"><div style="font-size:0.7rem; font-weight:900; color:#1e7e3e; text-transform:uppercase; margin-bottom:4px;">Settlement &amp; Status</div><div id="invPayBlock"></div></div>
+        </div>
+        <div class="admin-table-wrap" style="margin-bottom:18px;"><table class="admin-table"><thead><tr><th>SERVICE / ITEM</th><th>QTY</th><th>UNIT PRICE</th><th>LINE TOTAL</th></tr></thead><tbody id="invItemsBody"></tbody></table></div>
+        <div style="display:flex; justify-content:flex-end; margin-bottom:18px;"><div id="invTotalsBlock" style="width:min(320px,100%); display:grid; gap:6px; font-size:0.88rem;"></div></div>
+        <div style="padding:14px 16px; border-radius:14px; background:#edf4ff; border:1px solid #cce0ff; font-size:0.8rem; color:#0b3b8c; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <span>✓ Royal Eye Hospital &amp; Medical Centre · Emergency/Desk: <strong>+234 813 883 2696</strong> · Accounts: <strong>0807 710 6192</strong></span>
+          <strong style="color:#1e7e3e;">Vision is Life!</strong>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:20px;">
+        <button type="button" class="btn btn-navy" onclick="window.print()">🖨️ Print / Save Official PDF Receipt</button>
+        <a id="invWaDispatch" href="#" target="_blank" rel="noopener" class="btn btn-primary">💬 Confirm via Hospital WhatsApp →</a>
+        <a href="orders" class="btn btn-outline">📦 Track Order / Submit Proof →</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="rehFooterHost"></div>
+  <script src="tenant-config.js?v=1.0"></script>
+  <script src="core.js?v=1.0"></script>
+  <script>
+    const RAILS = [
+      { key: 'bank', name: 'Corporate Bank Transfer & Cashless POS / NFC', badge: '0% Fee · Recommended', rec: true, sub: 'Pay via hospital bank transfer, Lifecamp contactless Card/NFC POS, or request official invoice details.', icons: ['../media/brand/bank_wire.svg', '../media/brand/opay.svg'] },
+      { key: 'local', name: 'Paystack & Flutterwave', badge: 'NGN · Instant', rec: false, sub: 'Verve, Visa, Mastercard, Apple Pay, USSD & instant Nigerian bank settlement.', icons: ['../media/brand/paystack.svg', '../media/brand/flutterwave.svg', '../media/brand/visa.svg', '../media/brand/mastercard.svg'] },
+      { key: 'global', name: 'PayPal & Global Cards', badge: 'USD / GBP / EUR', rec: false, sub: 'Diaspora sponsors & international patients paying via PayPal Express or 3DS cards.', icons: ['../media/brand/paypal.svg', '../media/brand/visa.svg', '../media/brand/mastercard.svg', '../media/brand/apple_pay.svg'] },
+      { key: 'hmo', name: 'NHIS / Accredited HMO Billing', badge: '24+ HMOs Accepted', rec: false, sub: 'NHIA/NHIS, Hygeia, Zenith, IHMS, DHML, Songhai, FBN, Fidelity, AXA Mansard & more.', chip: '🛡️' },
+      { key: 'lpo', name: 'Corporate / NGO Pro-Forma LPO', badge: 'Institutional', rec: false, sub: 'Stamped Pro-Forma Invoice for embassy, NGO, corporate eye-care camps & retainership.', chip: '🧾' }
+    ];
+    let activeRail = 'bank', offTab = 'bank_transfer', locTab = 'paystack', glbTab = 'paypal', fxSecs = 900;
+
+    function computeTotals() {
+      const det = REH.getCartDetails();
+      const sel = document.getElementById('coState');
+      const shipFee = Number(sel.options[sel.selectedIndex]?.dataset.fee || 0);
+      return { det, shipFee, grandNgn: det.subNgn + shipFee };
+    }
+
+    function renderRails() {
+      const T = window.TENANT_CONFIG;
+      document.getElementById('rehRailGrid').innerHTML = RAILS.map((r) => `
+        <button type="button" class="geo-rail-card ${r.rec ? 'recommended' : ''} ${activeRail === r.key ? 'active' : ''}" onclick="selectRail('${r.key}')">
+          <div class="geo-rail-top">
+            <div class="geo-rail-icons">${r.icons ? r.icons.map((src) => `<img src="${src}" alt="${r.name}">`).join('') : `<span style="font-size:1.1rem;">${r.chip}</span>`}</div>
+            <span class="geo-rail-badge">${r.badge}</span>
+          </div>
+          <div class="geo-rail-name">${r.name}</div>
+          <div class="geo-rail-sub">${r.sub}</div>
+        </button>`).join('');
+      const def = RAILS.find((x) => x.key === activeRail) || RAILS[0];
+      document.getElementById('termTitle').textContent = def.name;
+      document.getElementById('termSub').textContent = def.sub;
+      document.getElementById('termIcons').innerHTML = def.icons ? def.icons.map((src) => `<img src="${src}" alt="">`).join('') : `<span>${def.chip}</span>`;
+      document.getElementById('rehActiveTerminal').classList.toggle('emerald-rail', activeRail === 'bank');
+      ['Bank', 'Local', 'Global', 'Hmo', 'Lpo'].forEach((k) => {
+        document.getElementById('railPanel' + k).style.display = activeRail === k.toLowerCase() ? 'block' : 'none';
+      });
+      if (T.settlementBank) {
+        document.getElementById('coBankName').textContent = T.settlementBank.bankName;
+        document.getElementById('coBankAcct').textContent = T.settlementBank.accountNumber;
+        document.getElementById('coBankBenef').textContent = T.settlementBank.accountName;
+      }
+      if (!window.__rehPreNar) {
+        window.__rehPreNar = 'REH-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.random().toString(36).toUpperCase().slice(2, 6);
+        document.getElementById('coPreNarration').textContent = window.__rehPreNar;
+      }
+      updateSummaryAndCta();
+    }
+    window.selectRail = (k) => { activeRail = k; renderRails(); };
+    window.selectOffTab = (t) => {
+      offTab = t;
+      document.querySelectorAll('[data-off-tab]').forEach((b) => b.classList.toggle('active', b.dataset.offTab === t));
+      const info = document.getElementById('offTabInfo');
+      if (t === 'pos_nfc') info.innerHTML = '<strong>Lifecamp Hospital POS / NFC Contactless Tap:</strong> Pay smoothly at reception with Visa, Mastercard, Verve, or Apple/Google Pay NFC tap upon arrival.';
+      else if (t === 'whatsapp_desk') info.innerHTML = '<strong>Direct Accounts Desk Assistance:</strong> Lock your order now and confirm directly on WhatsApp <strong>+234 813 883 2696</strong> or Accounts <strong>0807 710 6192</strong>.';
+      else info.innerHTML = 'Complete your order to lock your Lifecamp appointment or optical frame and receive official corporate bank transfer coordinates from Accounts Desk (<strong>0807 710 6192</strong>).';
+      updateSummaryAndCta();
+    };
+    window.selectLocTab = (t) => { locTab = t; document.querySelectorAll('[data-loc-tab]').forEach((b) => b.classList.toggle('active', b.dataset.locTab === t)); updateSummaryAndCta(); };
+    window.selectGlbTab = (t) => { glbTab = t; document.querySelectorAll('[data-glb-tab]').forEach((b) => b.classList.toggle('active', b.dataset.glbTab === t)); updateSummaryAndCta(); };
+
+    function updateSummaryAndCta() {
+      const { det, shipFee, grandNgn } = computeTotals();
+      document.getElementById('coItemCount').textContent = String(det.count);
+      document.getElementById('emptyCartCard').style.display = det.lines.length ? 'none' : 'block';
+      if (!det.lines.length) {
+        document.getElementById('quickAddRow').innerHTML = REH.getCatalog().slice(0, 4).map((p) => `<button type="button" class="btn btn-outline btn-sm" onclick="REH.addToCart(${p.id}, 1)">+ ${p.description.slice(0, 32)}</button>`).join('');
+      }
+      document.getElementById('coCartList').innerHTML = det.lines.length
+        ? det.lines.map((l) => `
+          <div class="cart-row" style="padding:10px; border-radius:14px; background:#f8fafd; border:1px solid #e2e8f0;">
+            <img src="${l.image_url}" alt="${l.description}" style="width:54px; height:54px; object-fit:cover; border-radius:10px;">
+            <div style="flex:1; min-width:0;">
+              <h4 style="font-size:0.83rem; margin:0 0 3px;">${l.description}</h4>
+              <div class="cart-meta">${l.sku} · <strong>${REH.formatMoney(l.lineNgn)}</strong></div>
+              <div class="qty-bar" style="margin-top:6px;">
+                <button type="button" class="qty-btn" onclick="REH.updateCartQty(${l.id}, -1)">−</button>
+                <span style="min-width:20px; text-align:center; font-weight:800;">${l.qty}</span>
+                <button type="button" class="qty-btn" onclick="REH.updateCartQty(${l.id}, 1)">+</button>
+                <button type="button" class="qty-btn" style="margin-left:auto; color:#b91c1c;" onclick="REH.updateCartQty(${l.id}, -9999)">✕</button>
+              </div>
+            </div>
+          </div>`).join('')
+        : '<div style="text-align:center; padding:16px; color:#64748b; font-size:0.84rem;">No items in bag yet.</div>';
+      const fmt = REH.formatMoney(grandNgn), usd = REH.formatMoney(grandNgn, 'USD'), gbp = REH.formatMoney(grandNgn, 'GBP');
+      document.getElementById('coSub').textContent = REH.formatMoney(det.subNgn);
+      document.getElementById('coShip').textContent = shipFee === 0 ? 'FREE' : REH.formatMoney(shipFee);
+      document.getElementById('coGrand').textContent = fmt;
+      document.getElementById('coApproxAlt').textContent = `≈ ${usd} USD / ${gbp} GBP`;
+      document.getElementById('larMainAmt').textContent = activeRail === 'global' ? `${usd} USD` : fmt;
+      document.getElementById('larSubAmt').textContent = activeRail === 'global' ? `Base: ${fmt} · ≈ ${gbp} GBP` : `≈ ${usd} USD · ${gbp} GBP`;
+      const btn = document.getElementById('placeOrderBtn');
+      const labels = {
+        bank: `🏦 Confirm Order &amp; Lock Settlement — ${fmt} →`,
+        local: `🔒 Pay ${fmt} via ${locTab === 'paystack' ? 'Paystack Nigeria' : 'Flutterwave'} →`,
+        global: `🔒 Checkout ${usd} USD via ${glbTab === 'paypal' ? 'PayPal Express' : 'Stripe 3DS'} →`,
+        hmo: `🛡️ Submit NHIS / HMO Authorization Order (${fmt}) →`,
+        lpo: `🧾 Generate Corporate Pro-Forma Invoice (${fmt}) →`
+      };
+      btn.innerHTML = labels[activeRail] || labels.bank;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      REH.mountShell('shop', { darkHeroTop: false });
+      const hmoSel = document.getElementById('coHmoProvider');
+      hmoSel.innerHTML = '<option value="">-- Choose NHIS / Accredited HMO --</option>' +
+        (REH.ACCREDITED_HMOS || []).map((h) => `<option value="${h.name}">${h.no}. ${h.name}</option>`).join('');
+
+      setInterval(() => {
+        if (fxSecs > 0) fxSecs -= 1;
+        const m = String(Math.floor(fxSecs / 60)).padStart(2, '0'), s = String(fxSecs % 60).padStart(2, '0');
+        document.getElementById('coFxLockPill').textContent = `🔒 Quote Locked · ${m}:${s}`;
+      }, 1000);
+
+      renderRails();
+      window.addEventListener('reh:cart-change', updateSummaryAndCta);
+      window.addEventListener('reh:currency-change', updateSummaryAndCta);
+      document.getElementById('coState').addEventListener('change', updateSummaryAndCta);
+
+      document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const err = document.getElementById('coErrorBox');
+        err.style.display = 'none';
+        const totals = computeTotals();
+        if (!totals.det.lines.length) {
+          err.textContent = 'Please add at least one care package or optical frame to your bag first.';
+          err.style.display = 'block';
+          return;
+        }
+        if (activeRail === 'hmo' && !document.getElementById('coHmoProvider').value) {
+          err.textContent = 'Please select your NHIS / HMO partner from the dropdown.';
+          err.style.display = 'block';
+          return;
+        }
+        const gwMap = {
+          bank: `Hospital Bank Transfer / POS (${offTab})`,
+          local: locTab === 'paystack' ? 'Paystack Nigeria' : 'Flutterwave Africa',
+          global: glbTab === 'paypal' ? 'PayPal Global' : 'Stripe 3DS Card',
+          hmo: `NHIS / HMO — ${document.getElementById('coHmoProvider').value} (${document.getElementById('coHmoEnrollee').value || 'Pending Verification'})`,
+          lpo: `Corporate / NGO LPO — ${document.getElementById('coLpoTerms').value}`
+        };
+        const ord = REH.placeOrder({
+          customer: document.getElementById('coName').value.trim(),
+          org: document.getElementById('coOrg').value.trim(),
+          email: document.getElementById('coEmail').value.trim(),
+          phone: document.getElementById('coPhone').value.trim(),
+          state: document.getElementById('coState').value,
+          address: document.getElementById('coAddress').value.trim(),
+          gateway: gwMap[activeRail],
+          currency: REH.getCurrency(),
+          offline_payment: activeRail === 'bank' || activeRail === 'lpo',
+          offline_channel: offTab,
+          shipping_ngn: totals.shipFee,
+          notes: document.getElementById('coNotes').value.trim(),
+          items: totals.det.lines
+        });
+        REH.clearCart();
+        document.getElementById('checkoutMainView').style.display = 'none';
+        document.getElementById('checkoutSuccessView').style.display = 'block';
+        document.getElementById('st3').className = 'cs-step done';
+        document.getElementById('st4').className = 'cs-step active done';
+        document.getElementById('invRef').textContent = ord.order_ref;
+        document.getElementById('invDate').textContent = new Date().toLocaleString('en-GB', { hour12: false }) + ' WAT';
+        document.getElementById('invBuyerBlock').innerHTML = `<strong>${ord.customer_name}</strong><br>${ord.address}<br>${ord.delivery_state}<br>☎ ${ord.phone} · ✉ ${ord.email}`;
+        document.getElementById('invPayBlock').innerHTML = `<strong>Gateway:</strong> ${ord.gateway}<br><strong>Status:</strong> <span style="color:#1e7e3e; font-weight:800;">${ord.status}</span>`;
+        document.getElementById('invItemsBody').innerHTML = ord.lines.map((l) => `<tr><td><strong>${l.description}</strong><div style="font-size:0.74rem; color:#64748b;">${l.sku}</div></td><td>${l.qty_ordered}</td><td>${REH.formatMoney(l.unit_price)}</td><td><strong>${REH.formatMoney(l.line_total)}</strong></td></tr>`).join('');
+        document.getElementById('invTotalsBlock').innerHTML = `<div class="summary-row" style="margin:0;"><span>Subtotal</span><strong>${REH.formatMoney(ord.subtotal_ngn)}</strong></div><div class="summary-row" style="margin:0;"><span>Courier</span><strong>${ord.shipping_ngn === 0 ? 'FREE' : REH.formatMoney(ord.shipping_ngn)}</strong></div><div class="summary-row total" style="margin-top:6px; padding-top:8px; border-top:1.5px solid #cbd5e1;"><span>Total Due</span><span>${REH.formatMoney(ord.total_ngn)}</span></div>`;
+        const waTxt = `Hello Royal Eye Hospital & Medical Centre,\nOrder Ref: ${ord.order_ref}\nPatient: ${ord.customer_name} (${ord.phone})\nPayment: ${ord.gateway}\nTotal: ${REH.formatMoney(ord.total_ngn)}\nItems: ${ord.lines.map((l) => l.qty_ordered + 'x ' + l.description).join(', ')}`;
+        document.getElementById('invWaDispatch').href = `https://wa.me/${REH.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waTxt)}`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>

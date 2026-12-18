@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#04122B">
+  <title>Royal Eye Hospital &amp; Medical Centre — Vision is Life! · Lifecamp / Jabi, Abuja</title>
+  <meta name="description" content="Royal Eye Hospital &amp; Medical Centre in Lifecamp/Jabi, Abuja, Nigeria — Specialist Ophthalmology, Canon Spectral-Domain OCT, Phaco-Laser Cataract &amp; HFDS-Laser Glaucoma Surgery, Optical Boutique, plus 12+ General &amp; Specialty Medical Clinics under one roof.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.0">
+  <style>
+    .reh-hero {
+      position: relative;
+      min-height: min(86vh, 760px);
+      display: flex;
+      align-items: center;
+      padding: 112px 0 64px;
+      background:
+        radial-gradient(900px 460px at 14% 12%, rgba(30, 126, 62, 0.34), transparent 62%),
+        radial-gradient(880px 480px at 88% 16%, rgba(11, 59, 140, 0.45), transparent 64%),
+        #04122b;
+      color: #ffffff;
+      overflow: hidden;
+    }
+    .reh-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 36px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    @media (max-width: 960px) {
+      .reh-hero { padding: 98px 0 54px; min-height: auto; }
+      .reh-hero-grid { grid-template-columns: 1fr; gap: 26px; }
+    }
+    .reh-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.3vw, 3.55rem);
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      color: #ffffff;
+      margin: 14px 0 16px;
+    }
+    .reh-hero p.lead {
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: rgba(226, 238, 255, 0.88);
+      margin: 0 0 24px;
+      max-width: 58ch;
+    }
+    .reh-hero-showcase {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.20);
+      background: rgba(8, 24, 56, 0.65);
+      box-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.65);
+    }
+    .reh-hero-stage {
+      position: relative;
+      aspect-ratio: 16 / 11;
+      overflow: hidden;
+    }
+    .reh-hero-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0.65s ease, transform 5s ease;
+    }
+    .reh-hero-stage img.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .reh-hero-cap {
+      padding: 15px 18px;
+      background: linear-gradient(135deg, rgba(4, 18, 43, 0.94), rgba(11, 59, 140, 0.88));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .reh-slide-dots { display: flex; gap: 7px; }
+    .reh-slide-dot {
+      width: 24px; height: 6px; border-radius: 999px; border: 0;
+      background: rgba(255, 255, 255, 0.28); cursor: pointer; padding: 0;
+      transition: all 0.2s ease;
+    }
+    .reh-slide-dot.active { background: #34d399; width: 36px; }
+    .reh-metric-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 26px;
+    }
+    @media (max-width: 680px) { .reh-metric-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .reh-metric-box {
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+    }
+    .reh-metric-box strong { display: block; font-family: var(--font-display); font-size: 1.32rem; color: #ffffff; }
+    .reh-metric-box span { font-size: 0.74rem; color: rgba(226, 238, 255, 0.80); }
+    .reh-pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 960px) { .reh-pillar-grid { grid-template-columns: 1fr; } }
+    .reh-pillar-card {
+      background: #ffffff;
+      border: 1px solid #dbe5f1;
+      border-top: 4px solid #0b3b8c;
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 18px 42px -26px rgba(4, 18, 43, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .reh-pillar-card.emerald { border-top-color: #1e7e3e; }
+    .reh-pillar-card.gold { border-top-color: #c89b3c; }
+    .reh-pillar-list { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 7px; font-size: 0.85rem; color: #334155; }
+    .reh-pillar-list li::before { content: "✓ "; color: #1e7e3e; font-weight: 900; }
+    .hmo-chip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .hmo-chip {
+      display: flex; align-items: center; gap: 9px;
+      padding: 11px 13px; border-radius: 13px;
+      background: #ffffff; border: 1px solid #dbe5f1;
+      font-size: 0.82rem; font-weight: 700; color: #04122b;
+    }
+    .hmo-chip span { font-family: var(--mono); font-size: 0.72rem; color: #1e7e3e; font-weight: 900; }
+    .ai-suite-banner {
+      border-radius: 28px;
+      padding: 34px;
+      background: linear-gradient(135deg, #04122b 0%, #0b3b8c 55%, #145c2c 100%);
+      color: #ffffff;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 28px 68px -24px rgba(4, 18, 43, 0.55);
+    }
+    @media (max-width: 860px) { .ai-suite-banner { grid-template-columns: 1fr; padding: 24px; } }
+  </style>
+</head>
+<body>
+  <div id="rehHeaderHost"></div>
+
+  <main>
+    <!-- ── FLAGSHIP CINEMATIC HERO ─────────────────────────────────────────── -->
+    <section class="reh-hero">
+      <div class="wrap">
+        <div class="reh-hero-grid">
+          <div>
+            <span class="royal-gold-pill">★ 4.6 / 5 Patient Rated · Lifecamp / Jabi, Abuja · FCTA Accredited</span>
+            <h1>Vision Is Life.<br><span style="color:#6ee7b7;">Specialist Eye Surgery</span> &amp; Multi-Specialty Care.</h1>
+            <p class="lead">
+              Welcome to <strong>Royal Eye Hospital &amp; Medical Centre</strong> at Plot 680 Jordan Close, Galeed Foundation Complex, Lifecamp/Jabi, Abuja. Combining <strong>Canon Spectral-Domain OCT</strong> diagnostics, phaco-laser cataract &amp; HFDS-laser glaucoma surgery, luxury optical dispensing, and 12+ general &amp; specialty medical clinics under one step-free roof.
+            </p>
+            <div style="display:flex; gap:11px; flex-wrap:wrap;">
+              <a href="book" class="btn btn-primary btn-lg">📅 Book Department Visit →</a>
+              <a href="shop" class="btn btn-glass-light btn-lg">👓 Care Packages &amp; Optical</a>
+              <a href="vision-ai/download" class="btn btn-glass-light btn-lg">📱 Vision AI Suite</a>
+            </div>
+            <div class="reh-metric-strip">
+              <div class="reh-metric-box"><strong>4.6 ★</strong><span>Verified Google Rating (30+)</span></div>
+              <div class="reh-metric-box"><strong>Canon OCT</strong><span>Spectral-Domain Imaging</span></div>
+              <div class="reh-metric-box"><strong>12+ Clinics</strong><span>Eye + Multi-Specialty Care</span></div>
+              <div class="reh-metric-box"><strong>Step-Free</strong><span>Lift, Ramp &amp; Card/NFC</span></div>
+            </div>
+          </div>
+
+          <div class="reh-hero-showcase">
+            <div class="reh-hero-stage" id="rehHeroStage">
+              <img src="media/real/hospital-outside.jpg" alt="Royal Eye Hospital & Medical Centre Flagship Building, Lifecamp Abuja" class="active" data-cap="Lifecamp / Jabi Flagship Medical Complex · Wheelchair Ramp &amp; Covered Parking">
+              <img src="media/reh-oct-suite.jpg" alt="Royal Eye Canon Spectral-Domain OCT & Laser Surgery Suite" data-cap="Canon Spectral-Domain OCT &amp; Phaco-Laser Ophthalmic Diagnostic Suite">
+              <img src="media/real/staff-team.jpg" alt="Royal Eye Hospital Clinical & Surgical Team in Abuja" data-cap="Multidisciplinary Ophthalmic Surgeons, Optometrists &amp; Specialist Nurses">
+              <img src="media/reh-optical-gallery.jpg" alt="Royal Eye Hospital Optical Boutique & Designer Eyewear Gallery" data-cap="Royal Optical Boutique · Precision Digital Refraction &amp; Designer Frames">
+            </div>
+            <div class="reh-hero-cap">
+              <div>
+                <div style="font-size:0.7rem; font-weight:800; color:#6ee7b7; text-transform:uppercase; letter-spacing:0.06em;">Lifecamp / Jabi, Abuja · +234 813 883 2696</div>
+                <div id="rehHeroCapTxt" style="font-size:0.84rem; font-weight:700; color:#ffffff; margin-top:2px;">Lifecamp / Jabi Flagship Medical Complex · Wheelchair Ramp &amp; Covered Parking</div>
+              </div>
+              <div class="reh-slide-dots" id="rehHeroDots">
+                <button type="button" class="reh-slide-dot active" aria-label="Slide 1"></button>
+                <button type="button" class="reh-slide-dot" aria-label="Slide 2"></button>
+                <button type="button" class="reh-slide-dot" aria-label="Slide 3"></button>
+                <button type="button" class="reh-slide-dot" aria-label="Slide 4"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── HOURS, ACCESSIBILITY & EMERGENCY RIBBON ─────────────────────────── -->
+    <section class="sec" style="padding:32px 0 0;">
+      <div class="wrap">
+        <div class="rating-trust-bar">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span class="rating-stars">★★★★★</span>
+              <strong style="font-size:0.95rem;">4.6 / 5 Patient Rating</strong>
+              <span style="font-size:0.82rem; color:rgba(226,238,255,0.85);">· Mon 9:00 AM–5:30 PM · Tue–Fri 9:00 AM–5:00 PM · Sat 10:00 AM–4:00 PM</span>
+            </div>
+            <div style="font-size:0.79rem; color:#d1fae5; margin-top:4px;">
+              ♿ Wheelchair-accessible entrance &amp; parking · Elevator lift &amp; stairs · Card, NFC &amp; NHIS/HMO accepted · Near Lifecamp Secondary School &amp; Kenoli Plaza
+            </div>
+          </div>
+          <a href="tel:+2348138832696" class="btn btn-white-glow btn-sm">☎ Emergency: +234 813 883 2696</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 3 CLINICAL PILLARS (DIAGNOSTICS · SURGERY · MULTI-SPECIALTY) ────── -->
+    <section class="sec" style="padding:64px 0;">
+      <div class="wrap">
+        <div class="sec-head" style="text-align:center; max-width:740px; margin:0 auto 38px;">
+          <span class="royal-gold-pill on-light">Core Clinical Excellence · Abuja FCT</span>
+          <h2 style="margin-top:10px;">Specialist Eye Care Meets Complete Hospital Medicine.</h2>
+          <p>From automated Canon Spectral-Domain OCT scans and sutureless phaco-laser cataract surgery to dental, pediatric, cardiac, OB/GYN, X-ray, and laboratory services—all coordinated seamlessly in Lifecamp.</p>
+        </div>
+
+        <div class="reh-pillar-grid" id="homePillarsGrid"></div>
+
+        <div style="text-align:center; margin-top:26px;">
+          <a href="services" class="btn btn-navy">Explore All 12+ Departments &amp; Surgical Procedures →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FEATURED CARE PACKAGES & OPTICAL BOUTIQUE ───────────────────────── -->
+    <section class="sec" style="padding:64px 0; background:#edf3f9;">
+      <div class="wrap">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:28px;">
+          <div>
+            <span class="royal-gold-pill on-light">Optical Boutique &amp; Diagnostic Packages</span>
+            <h2 style="margin-top:8px;">Book Screening Packages &amp; Prescription Eyewear Online.</h2>
+          </div>
+          <a href="shop" class="btn btn-primary btn-sm">View All 20 Packages &amp; Frames →</a>
+        </div>
+        <div class="products-grid" id="homeFeaturedGrid"></div>
+      </div>
+    </section>
+
+    <!-- ── DR. OMALE CHARLES (MD) & CLINICAL LEADERSHIP SPOTLIGHT ──────────── -->
+    <section class="sec" style="padding:68px 0;">
+      <div class="wrap">
+        <div class="md-spotlight-royal">
+          <div class="md-portrait-box">
+            <img src="media/real/dr-omale-charles.png" alt="Dr. Omale Charles, MD — Managing Director, Royal Eye Hospital & Medical Centre">
+          </div>
+          <div>
+            <span class="royal-gold-pill on-light">Managing Director &amp; Lead Eye Surgeon</span>
+            <h2 style="margin:10px 0 6px; font-size:clamp(1.6rem,2.6vw,2.25rem);">Dr. Omale Charles, MD</h2>
+            <div style="font-size:0.86rem; font-weight:800; color:#1e7e3e; margin-bottom:14px;">
+              MBBS, DOWACS, MOSN, FICO · MDCN Licensed Specialist · Former Visiting Ophthalmologist, State House Medical Centre (The Presidency, Asokoro)
+            </div>
+            <p style="font-size:0.95rem; color:#334155; line-height:1.68; margin:0 0 14px;">
+              “<em>Delivering Services at People’s Point of Need.</em>” Dr. Omale Charles leads Royal Eye Hospital &amp; Medical Centre alongside Laser Eye Specialist <strong>Dr. Fink Andrew (MD, FRCOphth London)</strong> and Paediatric Eye Specialist <strong>Dr. Abuh Sunday</strong>—providing compassionate, evidence-based cataract, glaucoma, pterygium, dry-eye, allergic-eye, and computer vision care for children and adults across Abuja.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+              <a href="book" class="btn btn-primary">📅 Book Consultation with Dr. Omale →</a>
+              <a href="team" class="btn btn-outline">Meet Full Medical &amp; Leadership Team</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ROYAL EYE VISION AI 3-APP SUITE BANNER ──────────────────────────── -->
+    <section class="sec" style="padding:10px 0 68px;">
+      <div class="wrap">
+        <div class="ai-suite-banner">
+          <div>
+            <span class="royal-gold-pill">✦ Next-Generation Ophthalmic AI · 3 Dedicated Apps</span>
+            <h2 style="color:#ffffff; margin:12px 0 10px; font-size:clamp(1.65rem,2.8vw,2.35rem);">Royal Eye Vision AI Suite — Patient AI, Clinic OS &amp; Partner Pro.</h2>
+            <p style="color:rgba(226,238,255,0.88); font-size:0.95rem; line-height:1.62; margin:0 0 20px;">
+              Empower Royal Eye Hospital patients with guided home visual acuity screening, dry-eye &amp; cataract triage, instant Lifecamp appointment booking, and live clinical EMR workflows across Android, iOS, and Web.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="vision-ai/download" class="btn btn-white-glow">📱 Open Vision AI Suite Hub →</a>
+              <a href="vision-ai/patient" class="btn btn-glass-light">👁️ Launch Patient AI App</a>
+              <a href="vision-ai/clinic" class="btn btn-glass-light">🏥 Launch Clinic OS</a>
+            </div>
+          </div>
+          <div style="display:grid; gap:10px;">
+            <div style="padding:14px 16px; border-radius:16px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.18);">
+              <strong style="display:block; color:#6ee7b7; font-size:0.88rem;">1. Royal Eye Care — Patient AI</strong>
+              <span style="font-size:0.79rem; color:rgba(255,255,255,0.84);">Digital Snellen &amp; Amsler grid checks, glaucoma risk guide &amp; 1-tap Lifecamp booking.</span>
+            </div>
+            <div style="padding:14px 16px; border-radius:16px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.18);">
+              <strong style="display:block; color:#93c5fd; font-size:0.88rem;">2. Royal Eye Hospital — Clinic OS</strong>
+              <span style="font-size:0.79rem; color:rgba(255,255,255,0.84);">Canon OCT worklist, theatre surgical schedule, optical dispensing &amp; HMO claims.</span>
+            </div>
+            <div style="padding:14px 16px; border-radius:16px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.18);">
+              <strong style="display:block; color:#fde68a; font-size:0.88rem;">3. Royal Eye AI — Partner Clinic Pro</strong>
+              <span style="font-size:0.79rem; color:rgba(255,255,255,0.84);">Referral network portal for Abuja family doctors, optometrists &amp; NGO eye camps.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── NHIS & ACCREDITED HMO SEARCHABLE DIRECTORY ──────────────────────── -->
+    <section class="sec" id="hmoPartnersSection" style="padding:64px 0; background:#edf3f9;">
+      <div class="wrap">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:22px;">
+          <div>
+            <span class="royal-gold-pill on-light">NHIA / NHIS &amp; 24+ HMO Partners</span>
+            <h2 style="margin-top:8px;">Health Insurance &amp; Corporate Retainership Accepted.</h2>
+          </div>
+          <input id="hmoSearchInput" type="search" placeholder="Search NHIS, Hygeia, Zenith, IHMS, AXA…" style="padding:10px 16px; border-radius:999px; border:1.5px solid #cbd5e1; min-width:270px; font-size:0.86rem; background:#fff;">
+        </div>
+        <div class="hmo-chip-grid" id="homeHmoGrid"></div>
+      </div>
+    </section>
+
+    <!-- ── PATIENT TESTIMONIALS & COMMUNITY OUTREACH ───────────────────────── -->
+    <section class="sec" style="padding:68px 0;">
+      <div class="wrap">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:26px;">
+          <div>
+            <span class="royal-gold-pill on-light">Verified Patient Stories · 4.6 ★</span>
+            <h2 style="margin-top:8px;">Trusted by Families &amp; Patients Across Abuja.</h2>
+          </div>
+          <a href="outreach" class="btn btn-outline btn-sm">View Community Eye Outreaches →</a>
+        </div>
+        <div class="testimonial-grid" id="homeTestimonialsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="rehFooterHost"></div>
+  <script src="tenant-config.js?v=1.0"></script>
+  <script src="core.js?v=1.0"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      REH.mountShell('home', { darkHeroTop: true });
+      const T = window.TENANT_CONFIG;
+
+      /* Hero Crossfade Slider */
+      const imgs = [...document.querySelectorAll('#rehHeroStage img')];
+      const dots = [...document.querySelectorAll('#rehHeroDots button')];
+      const cap = document.getElementById('rehHeroCapTxt');
+      let curSlide = 0;
+      function setSlide(i) {
+        curSlide = (i + imgs.length) % imgs.length;
+        imgs.forEach((im, idx) => im.classList.toggle('active', idx === curSlide));
+        dots.forEach((d, idx) => d.classList.toggle('active', idx === curSlide));
+        if (cap && imgs[curSlide]) cap.textContent = imgs[curSlide].dataset.cap || '';
+      }
+      dots.forEach((d, idx) => d.addEventListener('click', () => setSlide(idx)));
+      setInterval(() => setSlide(curSlide + 1), 5200);
+
+      /* 3 Service Pillars */
+      const pHost = document.getElementById('homePillarsGrid');
+      const themes = ['', 'emerald', 'gold'];
+      pHost.innerHTML = (T.servicePillars || []).map((p, idx) => `
+        <article class="reh-pillar-card ${themes[idx] || ''}">
+          <span style="font-size:0.72rem; font-weight:900; text-transform:uppercase; letter-spacing:0.06em; color:#1e7e3e;">${p.kicker}</span>
+          <h3 style="font-size:1.22rem; margin:0; color:#04122b;">${p.title}</h3>
+          <p style="font-size:0.87rem; color:#475569; margin:0; line-height:1.55;">${p.summary}</p>
+          <ul class="reh-pillar-list">${p.items.slice(0, 6).map((it) => `<li>${it}</li>`).join('')}</ul>
+          <a href="book?dept=${encodeURIComponent(p.title)}" style="margin-top:auto; padding-top:10px; font-weight:800; font-size:0.84rem; color:#0b3b8c; text-decoration:none;">Book ${p.title.split(' ')[0]} Consultation →</a>
+        </article>`).join('');
+
+      /* Featured Care Packages & Frames */
+      function renderFeatured() {
+        const host = document.getElementById('homeFeaturedGrid');
+        const items = REH.getCatalog().filter((x) => x.featured).slice(0, 6);
+        host.innerHTML = items.map((p) => `
+          <article class="product-card">
+            <a href="product?id=${p.id}" class="product-img-wrap">
+              <img src="${p.image_url}" alt="${p.description}" loading="lazy">
+              <span class="stock-pill in">${p.category.replace('_', ' ').toUpperCase()}</span>
+            </a>
+            <div class="product-body">
+              <div class="product-brand">${p.brand} · <code>${p.sku}</code></div>
+              <h3><a href="product?id=${p.id}">${p.description}</a></h3>
+              <p class="product-desc">${p.short_desc}</p>
+              <div class="product-foot">
+                <strong class="product-price">${REH.formatMoney(p.unit_price)}</strong>
+                <button type="button" class="btn btn-primary btn-sm" onclick="REH.addToCart(${p.id}, 1)">+ Add</button>
+              </div>
+            </div>
+          </article>`).join('');
+      }
+      renderFeatured();
+      window.addEventListener('reh:currency-change', renderFeatured);
+
+      /* HMO Live Search */
+      const hmoHost = document.getElementById('homeHmoGrid');
+      const hmoInp = document.getElementById('hmoSearchInput');
+      function renderHmos(q = '') {
+        const flt = (T.hmos || []).filter((h) => h.name.toLowerCase().includes(q.toLowerCase()));
+        hmoHost.innerHTML = flt.length
+          ? flt.map((h) => `<div class="hmo-chip"><span>${h.no}</span>${h.name}</div>`).join('')
+          : `<div style="grid-column:1/-1; padding:18px; text-align:center; color:#64748b; font-weight:700;">No matching HMO for “${q.replace(/</g,'&lt;')}”. Call our HMO desk on ${T.primaryPhone}.</div>`;
+      }
+      renderHmos();
+      hmoInp?.addEventListener('input', (e) => renderHmos(e.target.value));
+
+      /* Patient Testimonials */
+      document.getElementById('homeTestimonialsGrid').innerHTML = (T.testimonials || []).map((t) => `
+        <article class="testimonial-card">
+          <div>
+            <div style="color:#f59e0b; letter-spacing:2px; font-size:0.9rem; margin-bottom:10px;">★★★★★</div>
+            <p>“${t.quote}”</p>
+          </div>
+          <div style="border-top:1px solid #e6ecf5; padding-top:11px;">
+            <strong style="display:block; color:#04122b; font-size:0.88rem;">${t.author}</strong>
+            <span style="font-size:0.75rem; color:#64748b;">${t.role}</span>
+          </div>
+        </article>`).join('');
+    });
+  </script>
+</body>
+</html>
