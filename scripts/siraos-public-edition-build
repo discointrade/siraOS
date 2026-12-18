@@ -46,7 +46,7 @@ checks = []
 def add(name, ok, detail):
     checks.append({"check": name, "ok": bool(ok), "detail": detail})
 
-# 1. All core native binaries present (identical between Owner & Public)
+# 1. All core native binaries & HyperBoost™ v10.2 present (identical between Owner & Public)
 bins = [
     "/usr/bin/siraos-wm",
     "/usr/bin/siraos-shell",
@@ -56,7 +56,11 @@ bins = [
     "/usr/bin/siraos-wallpaperd",
     "/usr/bin/siraos-terminal",
     "/usr/bin/siraos-whatsapp",
+    "/usr/bin/siraos-mac-mouse-sync",
     "/usr/local/sbin/siraos-os-migrate",
+    "/usr/local/sbin/siraos-speedboost",
+    "/etc/systemd/system/siraos-speedboost.service",
+    "/etc/X11/xorg.conf.d/50-siraos-mouse-smooth.conf",
 ]
 missing_bins = [b for b in bins if not os.path.exists(b)]
 add("native_binaries_parity", len(missing_bins) == 0, f"{len(bins)-len(missing_bins)}/{len(bins)} core binaries present")
@@ -84,8 +88,9 @@ add("apphost_dynamic_edition_gate", has_dyn_gate, "siraos-apphost dynamically ga
 
 # 4. Shell dynamic edition gate (no forced Owner Admin menu on Public Edition)
 shell_bin = pathlib.Path("/usr/bin/siraos-shell")
-shell_dyn = shell_bin.exists() and b"About siraOS 9.9.1 LTS" in shell_bin.read_bytes()
-add("shell_dynamic_edition_gate", shell_dyn, "siraos-shell hides Owner Admin menu & personal logout name when owner_edition.json is absent")
+shell_raw = shell_bin.read_bytes() if shell_bin.exists() else b""
+shell_dyn = shell_bin.exists() and (b"About siraOS" in shell_raw)
+add("shell_dynamic_edition_gate", shell_dyn, "siraos-shell dynamically gates Owner Admin menu & personal identity when owner_edition.json is absent")
 
 # 5. System config API enforces runtime owner check
 syscfg = pathlib.Path("/usr/lib/siraos/web-suite/apps/web/src/app/api/v1/os/system-config/route.ts")
@@ -198,11 +203,17 @@ PY
   [[ -f "$ENT_DIR/siraos_user_settings_v1.json" ]] && cp -f "$ENT_DIR/siraos_user_settings_v1.json" "$REAL_TARGET/etc/skel/.sira_os_enterprise/siraos_user_settings_v1.json"
 fi
 
-# 5. Update Public Edition release identity metadata (no "Owner's Version" label)
+# 5. Ensure HyperBoost™ v10.2 & Public Edition release identity metadata (no "Owner's Version" label)
+mkdir -p "$REAL_TARGET/etc/systemd/system/multi-user.target.wants"
+if [[ -f "$REAL_TARGET/etc/systemd/system/siraos-speedboost.service" ]]; then
+  ln -sf /etc/systemd/system/siraos-speedboost.service "$REAL_TARGET/etc/systemd/system/multi-user.target.wants/siraos-speedboost.service"
+fi
 cat > "$REAL_TARGET/etc/siraos/edition.json" <<'JSON'
 {
   "edition": "siraOS Public Edition",
-  "version": "9.9.1 LTS",
+  "version": "10.0.0 LTS",
+  "codename": "Sovereign Living Quartz",
+  "hyperBoostEngine": "siraOS HyperBoost v10.2",
   "ownerEditionActive": false,
   "featureParityWithOwner": true,
   "defaultTheme": "sovereign-graphite"

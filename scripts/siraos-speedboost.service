@@ -1,0 +1,15 @@
+[Unit]
+Description=siraOS HyperBoost™ Native OS, GPU, Network & Browser Speed Booster Engine
+After=network-online.target siraos-display.service
+Wants=siraos-display.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/sbin/siraos-speedboost
+Restart=always
+RestartSec=3
+Nice=-2
+OOMScoreAdjust=-400
+
+[Install]
+WantedBy=multi-user.target

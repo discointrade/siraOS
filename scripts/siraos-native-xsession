@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+set -u
+export HOME=/home/sira
+export USER=sira
+export DISPLAY=:0
+export XDG_SESSION_TYPE=x11
+export XDG_VTNR=1
+export XDG_RUNTIME_DIR="/run/user/1000"
+export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/1000/bus"
+export XCURSOR_THEME="macOS"
+export XCURSOR_SIZE="48"
+export GDK_BACKEND=x11
+export GSK_RENDERER=cairo
+export WEBKIT_DISABLE_DMABUF_RENDERER=0
+unset WEBKIT_DISABLE_COMPOSITING_MODE
+export GDK_SCALE=2
+export GDK_DPI_SCALE=1
+export QT_AUTO_SCREEN_SCALE_FACTOR=0
+export QT_ENABLE_HIGHDPI_SCALING=1
+export QT_SCALE_FACTOR=2
+export QT_FONT_DPI=96
+export ELM_SCALE=2
+export MOZ_ENABLE_WAYLAND=0
+export MOZ_X11_EGL=1
+export _JAVA_OPTIONS="-Dsun.java2d.uiScale=2"
+# export vblank_mode=0 (VSync enabled to prevent flicker)
+# export __GL_SYNC_TO_VBLANK=0 (VSync enabled to prevent flicker)
+export GTK_USE_PORTAL=0
+export ADW_DISABLE_PORTAL=1
+unset MESA_EXTENSION_OVERRIDE
+
+# Run Parallels Clipboard (prlcp) & Drag-and-Drop (prldnd) WITHOUT prlcc so prlcc never hijacks Virtual-1 to 1280x960!
+killall -9 prlcc prlcp prldnd 2>/dev/null || true
+if [ -x /usr/bin/prlcp ]; then
+  XDG_SESSION_TYPE=x11 DISPLAY=:0 /usr/bin/prlcp >/dev/null 2>&1 &
+fi
+if [ -x /usr/bin/prldnd ]; then
+  XDG_SESSION_TYPE=x11 DISPLAY=:0 /usr/bin/prldnd >/dev/null 2>&1 &
+fi
+
+xset s off -dpms s noblank 2>/dev/null || true
+xsetroot -cursor_name left_ptr -solid "#0B0E14" 2>/dev/null || true
+
+# Match Host Mac Full-Screen Safe-Notch Viewport 1:1 Edge-to-Edge (3024x1898 physical = 1512x949 logical @ GDK_SCALE=2, Xft.dpi=96, 0px black bars!)
+OUT_NAME="$(xrandr --current 2>/dev/null | awk '/ connected/{print $1; exit}')"
+if [ -n "$OUT_NAME" ]; then
+  for MODE_PAIR in "3024 1898" "3024 1964"; do
+    MW="${MODE_PAIR% *}"
+    MH="${MODE_PAIR#* }"
+    MNAME="${MW}x${MH}"
+    if ! xrandr --current 2>/dev/null | grep -q "$MNAME"; then
+      ML="$(cvt "$MW" "$MH" 60 2>/dev/null | awk '/Modeline/{sub(/^Modeline \"[^\"]+\"[[:space:]]+/, ""); print}')"
+      if [ -n "$ML" ]; then
+        xrandr --newmode "$MNAME" $ML 2>/dev/null || true
+        xrandr --addmode "$OUT_NAME" "$MNAME" 2>/dev/null || true
+      fi
+    fi
+  done
+  xrandr --output "$OUT_NAME" --mode "3024x1898" --dpi 96 2>/dev/null || xrandr --output "$OUT_NAME" --mode "3024x1964" --dpi 96 2>/dev/null || true
+fi
+
+xrdb -merge <<'XRES' 2>/dev/null || true
+Xft.dpi: 96
+Xft.antialias: 1
+Xft.hinting: 0
+Xft.hintstyle: hintnone
+Xft.rgba: none
+Xcursor.theme: macOS
+Xcursor.size: 48
+XRES
+xsetroot -xcf /usr/share/icons/macOS/cursors/left_ptr 48 2>/dev/null || true
+xset m 2/1 0 2>/dev/null || true
+# Exact macOS snappy keyboard repeat (225ms initial delay, 40 repeats/sec vs sluggish 660ms X11 default)
+xset r rate 225 40 2>/dev/null || true
+[ -x /usr/bin/siraos-mac-mouse-sync ] && /usr/bin/siraos-mac-mouse-sync >/dev/null 2>&1 || true
+
+systemctl --user start pipewire pipewire-pulse wireplumber 2>/dev/null || true
+
+# Clear session unlock flags on fresh X11 bootup so siraOS ALWAYS requires login password on boot when set!
+if [ -f /run/user/1000/siraos_hot_reload_keep_session.flag ]; then
+  rm -f /run/user/1000/siraos_hot_reload_keep_session.flag 2>/dev/null || true
+else
+  rm -f /run/user/1000/siraos_unlocked.flag /run/user/1000/siraos_boot_password_verified.flag 2>/dev/null || true
+fi
+
+setsid -f /usr/bin/siraos-wm >/tmp/siraos-wm.log 2>&1 </dev/null
+sleep 0.15
+[ -x /usr/bin/siraos-wallpaperd ] && setsid -f /usr/bin/siraos-wallpaperd >/tmp/siraos-wallpaperd.log 2>&1 </dev/null
+[ -x /usr/local/bin/siraos-propellerd ] && setsid -f /usr/local/bin/siraos-propellerd >/tmp/siraos-propellerd.log 2>&1 </dev/null
+setsid -f /usr/bin/siraos-hyperengine >/tmp/siraos-hyperengine.log 2>&1 </dev/null
+setsid -f /usr/bin/siraos-apphost --daemon >/tmp/siraos-apphost-daemon.log 2>&1 </dev/null
+# On-demand launch (prevents 55% idle QtWebEngine CPU burn): setsid -f /usr/bin/siraos-whatsapp --daemon >/dev/null 2>&1 </dev/null
+exec /usr/bin/siraos-shell
