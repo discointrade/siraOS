@@ -148,17 +148,37 @@
     .locked-amount-ribbon .lar-left { font-size: 0.79rem; font-weight: 700; color: rgba(255,255,255,0.88); display: flex; align-items: center; gap: 8px; }
     .locked-amount-ribbon .lar-amt { font-family: var(--font-display); font-size: 1.18rem; font-weight: 900; color: #ffffff; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 
+    /* Seamless Zero-Gap Inline Square Live Card Container (Single Clean Border, Zero Dead Bottom Space) */
     .sq-card-stage {
-      background: #f8fafd; border: 1.5px solid #d5dfed; border-radius: 13px;
-      padding: 8px 10px 6px; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
-      margin-bottom: 11px; min-height: 0;
+      background: transparent; border: 0; border-radius: 13px;
+      padding: 0; margin: 0 0 10px; min-height: 0;
     }
-    .sq-card-stage:focus-within { background: #ffffff; border-color: #000000; box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.12); }
-    #square-card-container { min-height: 0; line-height: 1; }
-    #square-card-container .sq-card-wrapper { min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
-    #square-card-container .sq-card-iframe-container { margin-bottom: 0 !important; min-height: 46px !important; }
-    #square-card-container .sq-card-message { min-height: 0 !important; margin: 2px 0 0 !important; padding: 0 !important; font-size: 0.76rem !important; }
-    #square-card-container .sq-card-message:empty { display: none !important; height: 0 !important; margin: 0 !important; }
+    #sqSubCard #square-card-container { min-height: 0 !important; margin: 0 !important; padding: 0 !important; line-height: 1; }
+    #sqSubCard #square-card-container .sq-card-wrapper {
+      min-height: 0 !important; height: auto !important; margin: 0 !important; padding: 0 !important;
+    }
+    #sqSubCard #square-card-container .sq-card-iframe-container {
+      margin: 0 !important; padding: 0 !important; min-height: 48px !important; height: auto !important;
+      border: 1.5px solid #cbd5e1 !important; border-radius: 13px !important;
+      background: #ffffff !important; overflow: hidden !important;
+      box-shadow: 0 2px 6px rgba(0, 20, 53, 0.04) !important;
+      transition: border-color .18s ease, box-shadow .18s ease !important;
+    }
+    #sqSubCard #square-card-container .sq-card-iframe-container.sq-focus {
+      border-color: #0052ff !important;
+      box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.14) !important;
+    }
+    #sqSubCard #square-card-container iframe.sq-card-component {
+      display: block !important; width: 100% !important; margin: 0 !important; vertical-align: top !important;
+    }
+    #sqSubCard #square-card-container .sq-card-message {
+      min-height: 0 !important; margin: 6px 0 0 !important; padding: 0 !important;
+      font-size: 0.78rem !important; line-height: 1.35 !important;
+    }
+    #sqSubCard #square-card-container .sq-card-message:empty,
+    #sqSubCard #square-card-container .sq-card-message.sq-msg-empty {
+      display: none !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important;
+    }
     .co-alert:empty { display: none !important; margin: 0 !important; padding: 0 !important; }
 
     .crypto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
@@ -452,9 +472,9 @@
 
             <!-- SUB-RAIL 1: REAL INLINE SQUARE LIVE CARD FORM -->
             <div id="sqSubCard">
-              <div style="font-size:0.8rem; font-weight:700; color:var(--ink-2); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+              <div style="font-size:0.8rem; font-weight:700; color:var(--ink-2); margin-bottom:7px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span>Card Number, Expiration, CVV &amp; Postal</span>
-                <span id="sqMountBadge" style="font-size:0.73rem; color:var(--blue); font-weight:800;">Initializing Square Live…</span>
+                <span id="sqMountBadge" style="font-size:0.73rem; color:var(--blue); font-weight:800;">Ready to Mount…</span>
               </div>
               <div class="sq-card-stage">
                 <div id="square-card-container">
@@ -464,8 +484,8 @@
                   </div>
                 </div>
               </div>
-              <button type="button" id="sqCardPayBtn" class="btn btn-black btn-block btn-lg" onclick="submitInlineSquareCard()">
-                🔒 Pay <span id="sqBtnAmt">$0.00</span> Securely Now
+              <button type="button" id="sqCardPayBtn" class="btn btn-black btn-block btn-lg" onclick="submitInlineSquareCard()" style="margin-top:2px;">
+                <span>🔒 Pay <strong id="sqBtnAmt" style="font-weight:900;">$0.00</strong> Securely</span>
               </button>
               <div id="squareCardAlert" class="co-alert"></div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px; padding-top:9px; border-top:1px solid #edf1f7; font-size:0.75rem; font-weight:600; color:var(--muted);">
@@ -481,7 +501,7 @@
               </p>
               <div id="sqApplePayWrap" style="margin-bottom:10px; display:none;">
                 <button type="button" id="sqApplePayBtn" class="btn btn-block btn-lg" style="background:#000; color:#fff; border-radius:14px;" onclick="submitSquareWallet('apple')">
-                   Pay <span class="sqWalletAmt">$0.00</span> with Apple Pay
+                  <span> Pay <strong class="sqWalletAmt" style="font-weight:900;">$0.00</strong> with Apple Pay</span>
                 </button>
               </div>
               <div id="sqGooglePayContainer" style="margin-bottom:10px;"></div>
@@ -962,7 +982,9 @@
       document.getElementById('sqSubCard').style.display = rail === 'card' ? 'block' : 'none';
       document.getElementById('sqSubWallets').style.display = rail === 'wallets' ? 'block' : 'none';
       document.getElementById('sqSubCrypto').style.display = rail === 'crypto' ? 'block' : 'none';
-      if (rail === 'card') mountSquareInlineCard();
+      if (rail === 'card') {
+        requestAnimationFrame(() => mountSquareInlineCard());
+      }
       if (rail === 'wallets') mountSquareWallets();
       if (rail === 'crypto') { renderInlineCryptoGrid(); fetchLiveCryptoRates(); }
     }
@@ -1204,19 +1226,75 @@
       return squarePayments;
     }
 
+    let squareMountedWidth = 0, squareMsgObserver = null, squareResizeObserver = null;
+
+    function syncSquareMessageCollapse(host) {
+      if (!host) return;
+      const msg = host.querySelector('.sq-card-message');
+      if (!msg) return;
+      const toggle = () => {
+        const isEmpty = !(msg.textContent || '').trim();
+        msg.classList.toggle('sq-msg-empty', isEmpty);
+      };
+      toggle();
+      if (squareMsgObserver) { try { squareMsgObserver.disconnect(); } catch (_) {} }
+      if ('MutationObserver' in window) {
+        squareMsgObserver = new MutationObserver(toggle);
+        squareMsgObserver.observe(msg, { childList: true, characterData: true, subtree: true });
+      }
+    }
+
     async function mountSquareInlineCard() {
-      if (squareMounted) return;
-      if (squareMountPromise) return squareMountPromise;
       const badge = document.getElementById('sqMountBadge');
       const host = document.getElementById('square-card-container');
+      const panel = document.getElementById('panelSquareCrypto');
+      const subCard = document.getElementById('sqSubCard');
       if (!host) return;
+      // CRITICAL: Never attach Square card iframe while container is display:none (width = 0px) —
+      // attaching at 0px locks Square into broken mobile height & excess bottom whitespace!
+      const isVisible = panel && panel.style.display !== 'none' && subCard && subCard.style.display !== 'none' && host.offsetWidth >= 60;
+      if (!isVisible) return;
+
+      if (squareMounted && squareCard) {
+        // Recalculate cleanly if container resized after becoming visible
+        try {
+          if (Math.abs(host.offsetWidth - squareMountedWidth) > 24 && typeof squareCard.recalculateSize === 'function') {
+            squareCard.recalculateSize();
+            squareMountedWidth = host.offsetWidth;
+          }
+          syncSquareMessageCollapse(host);
+        } catch (_) {}
+        return;
+      }
+      if (squareMountPromise) return squareMountPromise;
       squareMountPromise = (async () => {
         try {
+          if (badge) { badge.textContent = 'Initializing Square Live…'; badge.style.color = 'var(--blue)'; }
           const payments = await getSquarePaymentsInstance();
           host.innerHTML = '';
           squareCard = await payments.card();
           await squareCard.attach('#square-card-container');
           squareMounted = true;
+          squareMountedWidth = host.offsetWidth;
+          syncSquareMessageCollapse(host);
+          requestAnimationFrame(() => {
+            try { if (squareCard && typeof squareCard.recalculateSize === 'function') squareCard.recalculateSize(); } catch (_) {}
+            syncSquareMessageCollapse(host);
+          });
+          if ('ResizeObserver' in window && !squareResizeObserver) {
+            let rTimer = null;
+            squareResizeObserver = new ResizeObserver(() => {
+              clearTimeout(rTimer);
+              rTimer = setTimeout(() => {
+                if (!squareCard || host.offsetWidth < 60) return;
+                if (Math.abs(host.offsetWidth - squareMountedWidth) > 20) {
+                  squareMountedWidth = host.offsetWidth;
+                  try { if (typeof squareCard.recalculateSize === 'function') squareCard.recalculateSize(); } catch (_) {}
+                }
+              }, 120);
+            });
+            squareResizeObserver.observe(host);
+          }
           setAlert('squareCardAlert', '');
           if (badge) { badge.textContent = '● Live Square Card Ready'; badge.style.color = 'var(--emerald)'; }
         } catch (err) {
@@ -1977,8 +2055,9 @@
         }
       }
 
-      // Preload live payment SDKs & spot crypto rates in parallel
-      mountSquareInlineCard();
+      // Pre-download Square SDK silently in background; mount card iframe ONLY when panel is visible!
+      loadSquareSdk().catch(() => {});
+      requestAnimationFrame(() => mountSquareInlineCard());
       loadLivePayPalSdk();
       fetchLiveCryptoRates();
 
