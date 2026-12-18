@@ -371,17 +371,22 @@
       box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.18);
     }
 
-    /* 5-Card Visual Payment Rail Matrix (siraOS Geo-Smart Style) */
+    /* 5-Card Visual Payment Rail Matrix (1 Featured Full-Width + 2x2 Balanced Grid — Zero Orphan Slot) */
     .geo-rail-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
       margin-bottom: 18px;
+    }
+    @media (max-width: 580px) {
+      .geo-rail-grid {
+        grid-template-columns: 1fr;
+      }
     }
     .geo-rail-card {
       position: relative;
       text-align: left;
-      padding: 13px 14px;
+      padding: 14px 15px;
       border-radius: 16px;
       background: #f8faff;
       border: 1.5px solid #cbd5e1;
@@ -392,6 +397,10 @@
       transition: all 0.18s ease;
       font-family: inherit;
       min-width: 0;
+      overflow: hidden;
+    }
+    .geo-rail-card:first-child {
+      grid-column: 1 / -1;
     }
     .geo-rail-card:hover {
       border-color: #1d4ed8;
@@ -411,7 +420,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .geo-rail-icons {
       display: flex;
@@ -771,6 +781,9 @@
     }
 
     @media (max-width: 640px) {
+      .site-header { padding: 0 8px !important; }
+      .header-inner { padding: 0 8px 0 10px !important; gap: 6px !important; }
+      .brand-est { display: none !important; }
       .co-stage {
         width: 100%;
         padding: 86px 12px 84px;
@@ -969,7 +982,7 @@
               <!-- PANEL 1: FIDELITY BANK & OFFLINE SETTLEMENT -->
               <div id="railPanelFidelity">
                 <div class="sub-rail-tabs" role="tablist" aria-label="Offline settlement channel">
-                  <button type="button" class="sub-rail-btn active" data-off-tab="bank_transfer" onclick="selectOfflineSubTab('bank_transfer')">🏦 Fidelity Bank (4011143531)</button>
+                  <button type="button" class="sub-rail-btn active" data-off-tab="bank_transfer" onclick="selectOfflineSubTab('bank_transfer')">🏦 Fidelity Bank · NIBSS</button>
                   <button type="button" class="sub-rail-btn" data-off-tab="zelle_wise" onclick="selectOfflineSubTab('zelle_wise')">🌍 USD / GBP / EUR Wire</button>
                   <button type="button" class="sub-rail-btn" data-off-tab="whatsapp_assisted" onclick="selectOfflineSubTab('whatsapp_assisted')">💬 WhatsApp / VI HQ Desk</button>
                 </div>
