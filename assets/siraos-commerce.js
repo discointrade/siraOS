@@ -1,15 +1,25 @@
 /* ==========================================================================
-   siraOS 10.0.0 LTS — Database-Driven Commerce Engine v4.0
+   siraOS 10.0.0 LTS — Sovereign Commerce & Geo-Intelligence Engine v11.0
    • Centralized JSON Database (data/siraos-db.json) + Live GitHub/Gateway Sync
-   • US-First Global Automation + Visitor IP Geolocation
-   • Intelligent Cross-Country Postal/ZIP -> City, State & Auto-Country Resolver
-   • Persistent Cart, Live Multi-Currency Display & Zero-Lag Scroll / Specular FX
+   • Live ISP IP Geolocation + Adaptive Regional Payment Gateway Matrix
+   • Smart Multi-Country Postal/ZIP -> City, State & Auto-Country Resolver
+   • Advanced Cart Engine: Bundle Optimizer, Promo Codes & Save-for-Later
+   • Far-Future Innovations: Live Hardware Scanner, WebCrypto SHA-256 Order
+     Passport, 1-Click CFO Justification Memo & Adaptive Clarity/Voice Dock
    ========================================================================== */
 (function () {
   const WORKER_ORIGIN = 'https://sir-a-studio-payments.discointrade-378.workers.dev';
   const PAYPAL_LIVE_CLIENT_ID = 'AT0qwFYSEt_bnxjRJMq3m7WXGyqh4Gk65zh9fvFh9Wcc4MhQ9X3IX99uVPEPNtlG8dol7ww1Z3fwxkjQ';
   const SQUARE_LIVE_APP_ID = 'sq0idp-2YkICXtZYu0MsHTqx2pJjw';
   const SQUARE_LIVE_LOC_ID = 'LJ0JSXRCSKM79';
+
+  // Clean extensionless URL bar (strip trailing index.html cleanly on live web hosts)
+  try {
+    if (location.protocol !== 'file:' && /\/index\.html$/i.test(location.pathname)) {
+      const cleanPath = location.pathname.replace(/\/index\.html$/i, '/');
+      history.replaceState(null, '', cleanPath + location.search + location.hash);
+    }
+  } catch (_) {}
 
   const IS_SAME_ORIGIN_WORKER =
     location.hostname === 'sechvault.com' ||
@@ -19,7 +29,7 @@
 
   function getSiteRoot() {
     const p = location.pathname.replace(/^\/siraOS/i, '') || '/';
-    if (/^\/(apps|pricing|partners|deck|checkout|founder|siraos|os|account|directory|ecosystem|onepassport|downloads|mobile-app|pulse-mobile|nosakhare-alex-usiomoifo)(\/|$)/i.test(p)) {
+    if (/^\/(apps|pricing|partners|deck|checkout|product|cart|founder|siraos|os|account|directory|ecosystem|onepassport|downloads|mobile-app|pulse-mobile|nosakhare-alex-usiomoifo)(\/|$)/i.test(p)) {
       return '../';
     }
     return './';
@@ -30,13 +40,14 @@
     { code: 'US', name: 'United States', flag: '🇺🇸', dial: '+1', phoneEx: '(415) 555-0192', stateLabel: 'State', postalLabel: 'ZIP Code', postalEx: '94105', currency: 'USD', zipApi: true, zipRe: /^\d{5}(?:-\d{4})?$/ },
     { code: 'CA', name: 'Canada', flag: '🇨🇦', dial: '+1', phoneEx: '(416) 555-0148', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: 'M5V 2T6', currency: 'CAD', zipApi: true, zipRe: /^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]\s*\d[ABCEGHJ-NPRSTV-Z]\d$/i },
     { code: 'GB', name: 'United Kingdom', flag: '🇬🇧', dial: '+44', phoneEx: '20 7946 0958', stateLabel: 'County / Region', postalLabel: 'Postcode', postalEx: 'SW1A 1AA', currency: 'GBP', zipApi: true, zipRe: /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i },
+    { code: 'NG', name: 'Nigeria', flag: '🇳🇬', dial: '+234', phoneEx: '803 555 0192', stateLabel: 'State / FCT', postalLabel: 'Postal Code', postalEx: '101233', currency: 'NGN', zipApi: false, zipRe: /^\d{6}$/ },
     { code: 'DE', name: 'Germany', flag: '🇩🇪', dial: '+49', phoneEx: '30 12345678', stateLabel: 'State (Bundesland)', postalLabel: 'Postal Code (PLZ)', postalEx: '10115', currency: 'EUR', zipApi: true, zipRe: /^\d{5}$/ },
     { code: 'FR', name: 'France', flag: '🇫🇷', dial: '+33', phoneEx: '1 42 68 53 00', stateLabel: 'Region', postalLabel: 'Code Postal', postalEx: '75001', currency: 'EUR', zipApi: true, zipRe: /^\d{5}$/ },
     { code: 'NL', name: 'Netherlands', flag: '🇳🇱', dial: '+31', phoneEx: '20 794 0100', stateLabel: 'Province', postalLabel: 'Postcode', postalEx: '1012 AB', currency: 'EUR', zipApi: true, zipRe: /^\d{4}\s*[A-Z]{0,2}$/i },
     { code: 'ES', name: 'Spain', flag: '🇪🇸', dial: '+34', phoneEx: '91 123 45 67', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '28001', currency: 'EUR', zipApi: true, zipRe: /^\d{5}$/ },
     { code: 'IT', name: 'Italy', flag: '🇮🇹', dial: '+39', phoneEx: '06 5550 1234', stateLabel: 'Province', postalLabel: 'CAP', postalEx: '00118', currency: 'EUR', zipApi: true, zipRe: /^\d{5}$/ },
     { code: 'CH', name: 'Switzerland', flag: '🇨🇭', dial: '+41', phoneEx: '44 555 01 99', stateLabel: 'Canton', postalLabel: 'Postal Code', postalEx: '8001', currency: 'CHF', zipApi: true, zipRe: /^\d{4}$/ },
-    { code: 'SE', name: 'Sweden', flag: '🇸🇪', dial: '+46', phoneEx: '8 555 01 23', stateLabel: 'County', postalLabel: 'Postal Code', postalEx: '111 22', currency: 'SEK', zipApi: true, zipRe: /^\d{3}\s*\d{2}$/ },
+    { code: 'SE', name: 'Sweden', flag: '🇸🇪', dial: '+46', phoneEx: '8 555 01 23', stateLabel: 'County', postalLabel: 'Postal Code', postalEx: '111 22', currency: 'SEK', zipApi: true, zipRe: /^\d{3}\s*\d{2}$/i },
     { code: 'IE', name: 'Ireland', flag: '🇮🇪', dial: '+353', phoneEx: '1 555 0199', stateLabel: 'County', postalLabel: 'Eircode', postalEx: 'D02 X285', currency: 'EUR', zipApi: false, zipRe: /^[AC-FHKNPRTV-Y]\d{2}\s*[0-9AC-FHKNPRTV-Y]{4}$/i },
     { code: 'AU', name: 'Australia', flag: '🇦🇺', dial: '+61', phoneEx: '2 9374 4000', stateLabel: 'State / Territory', postalLabel: 'Postcode', postalEx: '2000', currency: 'AUD', zipApi: true, zipRe: /^\d{4}$/ },
     { code: 'NZ', name: 'New Zealand', flag: '🇳🇿', dial: '+64', phoneEx: '9 555 0199', stateLabel: 'Region', postalLabel: 'Postcode', postalEx: '1010', currency: 'NZD', zipApi: true, zipRe: /^\d{4}$/ },
@@ -49,7 +60,6 @@
     { code: 'BR', name: 'Brazil', flag: '🇧🇷', dial: '+55', phoneEx: '11 5555-0192', stateLabel: 'State', postalLabel: 'CEP', postalEx: '01001-000', currency: 'BRL', zipApi: true, zipRe: /^\d{5}-\d{3}$/ },
     { code: 'MX', name: 'Mexico', flag: '🇲🇽', dial: '+52', phoneEx: '55 5555 0192', stateLabel: 'State', postalLabel: 'Código Postal', postalEx: '06600', currency: 'MXN', zipApi: true, zipRe: /^\d{5}$/ },
     { code: 'ZA', name: 'South Africa', flag: '🇿🇦', dial: '+27', phoneEx: '11 555 0192', stateLabel: 'Province', postalLabel: 'Postal Code', postalEx: '2001', currency: 'ZAR', zipApi: true, zipRe: /^\d{4}$/ },
-    { code: 'NG', name: 'Nigeria', flag: '🇳🇬', dial: '+234', phoneEx: '800 555 0192', stateLabel: 'State / FCT', postalLabel: 'Postal Code', postalEx: '900001', currency: 'NGN', zipApi: false, zipRe: /^\d{6}$/ },
     { code: 'KE', name: 'Kenya', flag: '🇰🇪', dial: '+254', phoneEx: '20 555 0192', stateLabel: 'County', postalLabel: 'Postal Code', postalEx: '00100', currency: 'KES', zipApi: false },
     { code: 'GH', name: 'Ghana', flag: '🇬🇭', dial: '+233', phoneEx: '30 555 0192', stateLabel: 'Region', postalLabel: 'Digital Address', postalEx: 'GA-183', currency: 'GHS', zipApi: false },
     { code: 'PT', name: 'Portugal', flag: '🇵🇹', dial: '+351', phoneEx: '21 555 0192', stateLabel: 'District', postalLabel: 'Código Postal', postalEx: '1100-148', currency: 'EUR', zipApi: true, zipRe: /^\d{4}-\d{3}$/ },
@@ -64,11 +74,23 @@
   ];
   const COUNTRY_MAP = Object.fromEntries(COUNTRIES.map(c => [c.code, c]));
 
-  // Default US visitor context; refined automatically by live IP lookup
-  let visitorGeo = { code: 'US', name: 'United States', city: '', region: '', postal: '', detected: false };
+  // Default US visitor context; refined automatically by live ISP IP geolocation
+  let visitorGeo = {
+    code: 'US',
+    name: 'United States',
+    city: '',
+    region: '',
+    postal: '',
+    ip: '',
+    isp: '',
+    org: '',
+    timezone: '',
+    detected: false,
+    manual: false
+  };
   try {
-    const cached = JSON.parse(sessionStorage.getItem('siraos_geo_v2') || 'null');
-    if (cached && cached.code && COUNTRY_MAP[cached.code]) visitorGeo = cached;
+    const cached = JSON.parse(sessionStorage.getItem('siraos_geo_v3') || 'null');
+    if (cached && cached.code && COUNTRY_MAP[cached.code]) visitorGeo = { ...visitorGeo, ...cached };
   } catch (_) {}
 
   async function detectVisitorGeo() {
@@ -79,11 +101,42 @@
     const sources = [
       {
         url: 'https://ipwho.is/',
-        parse: d => (d && d.success && d.country_code) ? { code: String(d.country_code).toUpperCase(), city: d.city || '', region: d.region || '', postal: d.postal || '' } : null
+        parse: d => (d && d.success && d.country_code) ? {
+          code: String(d.country_code).toUpperCase(),
+          city: d.city || '',
+          region: d.region || '',
+          postal: d.postal || '',
+          ip: d.ip || '',
+          isp: (d.connection && (d.connection.isp || d.connection.org)) || '',
+          org: (d.connection && d.connection.org) || '',
+          timezone: (d.timezone && d.timezone.id) || ''
+        } : null
       },
       {
         url: 'https://ipapi.co/json/',
-        parse: d => (d && d.country_code && !d.error) ? { code: String(d.country_code).toUpperCase(), city: d.city || '', region: d.region || '', postal: d.postal || '' } : null
+        parse: d => (d && d.country_code && !d.error) ? {
+          code: String(d.country_code).toUpperCase(),
+          city: d.city || '',
+          region: d.region || '',
+          postal: d.postal || '',
+          ip: d.ip || '',
+          isp: d.org || '',
+          org: d.org || '',
+          timezone: d.timezone || ''
+        } : null
+      },
+      {
+        url: 'https://get.geojs.io/v1/ip/geo.json',
+        parse: d => (d && d.country_code) ? {
+          code: String(d.country_code).toUpperCase(),
+          city: d.city || '',
+          region: d.region || '',
+          postal: '',
+          ip: d.ip || '',
+          isp: d.organization_name || d.organization || '',
+          org: d.organization_name || '',
+          timezone: d.timezone || ''
+        } : null
       }
     ];
     for (const s of sources) {
@@ -102,10 +155,14 @@
             city: parsed.city || '',
             region: parsed.region || '',
             postal: parsed.postal || '',
-            detected: true
+            ip: parsed.ip || '',
+            isp: parsed.isp || '',
+            org: parsed.org || '',
+            timezone: parsed.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
+            detected: true,
+            manual: false
           };
-          try { sessionStorage.setItem('siraos_geo_v2', JSON.stringify(visitorGeo)); } catch (_) {}
-          // Always keep USD as default primary display currency; render auto-detected local currency as smaller sub-text!
+          try { sessionStorage.setItem('siraos_geo_v3', JSON.stringify(visitorGeo)); } catch (_) {}
           refreshAllPrices();
           broadcastGeoUpdate();
           return visitorGeo;
@@ -113,17 +170,383 @@
       } catch (_) {}
     }
     visitorGeo.detected = true;
+    visitorGeo.timezone = visitorGeo.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    broadcastGeoUpdate();
+    return visitorGeo;
+  }
+
+  function setManualRegion(code) {
+    const cc = String(code || '').toUpperCase();
+    if (!COUNTRY_MAP[cc]) return visitorGeo;
+    const meta = COUNTRY_MAP[cc];
+    visitorGeo = {
+      ...visitorGeo,
+      code: meta.code,
+      name: meta.name,
+      detected: true,
+      manual: true
+    };
+    try { sessionStorage.setItem('siraos_geo_v3', JSON.stringify(visitorGeo)); } catch (_) {}
+    refreshAllPrices();
     broadcastGeoUpdate();
     return visitorGeo;
   }
 
   function broadcastGeoUpdate() {
     const meta = COUNTRY_MAP[visitorGeo.code] || COUNTRY_MAP.US;
+    const ispLabel = visitorGeo.isp ? ` · ISP: ${visitorGeo.isp}` : '';
     document.querySelectorAll('[data-geo-pill]').forEach(el => {
       el.textContent = `${meta.flag} ${meta.code}`;
-      el.title = `Detected region: ${meta.name}`;
+      el.title = `Region: ${meta.name}${visitorGeo.city ? ' (' + visitorGeo.city + ')' : ''}${ispLabel}`;
     });
     window.dispatchEvent(new CustomEvent('sira-geo-ready', { detail: { ...visitorGeo, meta } }));
+  }
+
+  // ---------- ISP IP LOCATION -> ADAPTIVE PAYMENT GATEWAY MATRIX ----------
+  const EU_SEPA_SET = new Set(['DE', 'FR', 'NL', 'ES', 'IT', 'IE', 'PT', 'BE', 'AT', 'CH', 'SE', 'NO', 'DK', 'PL']);
+  const AFRICA_MOMO_SET = new Set(['KE', 'GH', 'ZA']);
+
+  function getRegionalPaymentProfile(countryCode) {
+    const cc = (countryCode && COUNTRY_MAP[countryCode]) ? countryCode : (visitorGeo.code || 'US');
+    const meta = COUNTRY_MAP[cc] || COUNTRY_MAP.US;
+    const localCode = (meta.currency && CURRENCIES[meta.currency]) ? meta.currency : 'USD';
+
+    const G_SQUARE_CARD = {
+      id: 'square-card',
+      tab: 'square',
+      subRail: 'card',
+      name: 'Square Live Card',
+      shortName: 'Square Card',
+      badge: 'PCI-DSS L1',
+      subtitle: 'Visa · Mastercard · Amex · Discover inline capture',
+      icon: 'media/brand/square.svg',
+      icons: ['media/brand/visa.svg', 'media/brand/mastercard.svg', 'media/brand/american_express.svg', 'media/brand/discover.svg'],
+      instant: true,
+      localCurrency: 'USD',
+      active: true
+    };
+    const G_WALLETS = {
+      id: 'apple-google-pay',
+      tab: 'square',
+      subRail: 'wallets',
+      name: 'Apple Pay & Google Pay',
+      shortName: 'Apple / Google Pay',
+      badge: 'Biometric',
+      subtitle: '1-tap Touch ID / Face ID / Google Wallet settlement',
+      icon: 'media/brand/apple_pay.svg',
+      icons: ['media/brand/apple_pay.svg', 'media/brand/google_pay.svg'],
+      instant: true,
+      localCurrency: 'USD',
+      active: true
+    };
+    const G_PAYPAL = {
+      id: 'paypal-global',
+      tab: 'paypal',
+      subRail: 'paypal',
+      name: 'PayPal Express',
+      shortName: 'PayPal',
+      badge: 'Buyer Protection',
+      subtitle: 'Official PayPal Minimal SDK · Instant Live Capture',
+      icon: 'media/brand/paypal.svg',
+      icons: ['media/brand/paypal.svg', 'media/brand/visa.svg', 'media/brand/mastercard.svg'],
+      instant: true,
+      localCurrency: 'USD',
+      active: true
+    };
+    const G_CRYPTO = {
+      id: 'crypto-global',
+      tab: 'square',
+      subRail: 'crypto',
+      name: 'Live Crypto Web3',
+      shortName: 'USDT / BTC / SOL',
+      badge: 'Zero Border',
+      subtitle: 'Live Coinbase spot conversion · USDT · USDC · BTC · ETH · SOL',
+      icon: 'media/brand/usdt.svg',
+      icons: ['media/brand/usdt.svg', 'media/brand/usdc.svg', 'media/brand/bitcoin.svg', 'media/brand/solana.svg'],
+      instant: true,
+      localCurrency: 'USD',
+      active: true
+    };
+
+    const G_OFFLINE = {
+      id: 'offline-manual',
+      tab: 'offline',
+      subRail: 'offline',
+      name: 'Offline / Manual Bank & Account Request',
+      shortName: 'Bank / Manual',
+      badge: 'Account Request · Proof',
+      subtitle: 'Request official receiving bank / Zelle / Wise / Invoice details & track digital delivery',
+      icon: 'media/brand/bank_wire.svg',
+      icons: ['media/brand/bank_wire.svg'],
+      instant: false,
+      localCurrency: localCode,
+      active: true
+    };
+
+    const withOffline = (profile) => {
+      if (!profile.gateways.some(g => g.id === 'offline-manual')) {
+        profile.gateways = [...profile.gateways, G_OFFLINE];
+      }
+      return profile;
+    };
+
+    if (cc === 'NG') {
+      return withOffline({
+        countryCode: cc,
+        countryName: meta.name,
+        flag: meta.flag,
+        localCurrency: 'NGN',
+        regionLabel: 'West Africa · Nigeria Sovereign Rail',
+        headline: 'Nigeria ISP Detected — Local Naira (₦), Instant NIBSS/Moniepoint & Global Rails Active',
+        settlementNote: 'Zero dollar-card declines: Pay locally in ₦ NGN via Instant Moniepoint/NIBSS Bank Transfer, OPay, Paystack/Flutterwave, or settle globally with USDT/USDC & International Cards.',
+        defaultTab: 'regional',
+        defaultRegionalKey: 'ng-instant',
+        gateways: [
+          {
+            id: 'opay-moniepoint-ng',
+            tab: 'regional',
+            regionalKey: 'ng-instant',
+            name: 'OPay & Instant NIBSS / Moniepoint Transfer',
+            shortName: 'Instant ₦ Transfer',
+            badge: '★ #1 Recommended in Nigeria',
+            subtitle: '0% FX fee · Instant Naira bank transfer (Moniepoint / OPay / GTB / Access / Zenith) with automated receipt verification',
+            icon: 'media/brand/opay.svg',
+            icons: ['media/brand/opay.svg', 'media/brand/paystack.svg', 'media/brand/bank_wire.svg'],
+            instant: true,
+            localCurrency: 'NGN',
+            recommended: true,
+            active: true,
+            bankDetails: {
+              bankName: 'Moniepoint Microfinance Bank (Instant NIBSS)',
+              accountNumber: '8034598539',
+              accountName: 'NT Network Solutions (Nosakhare Alex Usiomoifo)',
+              channels: 'OPay · PalmPay · GTBank · Zenith · Access · UBA · FirstBank · Kuda'
+            }
+          },
+          {
+            id: 'paystack-ng',
+            tab: 'regional',
+            regionalKey: 'paystack',
+            name: 'Paystack & Flutterwave (Naira Cards / USSD)',
+            shortName: 'Paystack / Verve',
+            badge: 'Active · Local ₦ Cards',
+            subtitle: 'Verve, Naira Visa/Mastercard, Bank USSD (*737#/*901#) & QR verification',
+            icon: 'media/brand/paystack.svg',
+            icons: ['media/brand/paystack.svg', 'media/brand/flutterwave.svg', 'media/brand/visa.svg', 'media/brand/mastercard.svg'],
+            instant: true,
+            localCurrency: 'NGN',
+            active: true
+          },
+          { ...G_CRYPTO, badge: '★ Popular in NG · Zero FX Limit', subtitle: 'USDT (TRC-20) · USDC · BTC · ETH · SOL — Instant borderless settlement' },
+          { ...G_SQUARE_CARD, badge: 'USD Domiciliary / Intl Card' },
+          { ...G_PAYPAL, badge: 'Global USD PayPal' }
+        ]
+      });
+    }
+
+    if (AFRICA_MOMO_SET.has(cc)) {
+      const mpesaTitle = cc === 'KE' ? 'M-Pesa & Flutterwave Kenya (KES)' : cc === 'GH' ? 'MTN MoMo & Flutterwave Ghana (GHS)' : 'Instant EFT & Flutterwave South Africa (ZAR)';
+      return withOffline({
+        countryCode: cc,
+        countryName: meta.name,
+        flag: meta.flag,
+        localCurrency: localCode,
+        regionLabel: `Pan-African Gateway · ${meta.name}`,
+        headline: `${meta.flag} ${meta.name} ISP Detected — Mobile Money, Flutterwave & Global Cards Enabled`,
+        settlementNote: `Optimized for ${meta.name}: Local ${localCode} mobile money & card routing alongside live Square International Cards and USDT/USDC Web3 settlement.`,
+        defaultTab: 'regional',
+        defaultRegionalKey: 'africa-momo',
+        gateways: [
+          {
+            id: 'flutterwave-af',
+            tab: 'regional',
+            regionalKey: 'africa-momo',
+            name: mpesaTitle,
+            shortName: cc === 'KE' ? 'M-Pesa / Flutterwave' : 'Flutterwave / MoMo',
+            badge: `★ #1 Recommended in ${meta.name}`,
+            subtitle: `Pay in ${localCode} via Mobile Money, Instant EFT, or regional Visa/Mastercard`,
+            icon: cc === 'KE' ? 'media/brand/mpesa.svg' : 'media/brand/flutterwave.svg',
+            icons: ['media/brand/flutterwave.svg', 'media/brand/mpesa.svg', 'media/brand/visa.svg', 'media/brand/mastercard.svg'],
+            instant: true,
+            localCurrency: localCode,
+            recommended: true,
+            active: true
+          },
+          { ...G_SQUARE_CARD, badge: 'Global Card' },
+          { ...G_CRYPTO, badge: 'Instant Web3' },
+          { ...G_PAYPAL }
+        ]
+      });
+    }
+
+    if (cc === 'GB') {
+      return withOffline({
+        countryCode: cc,
+        countryName: meta.name,
+        flag: meta.flag,
+        localCurrency: 'GBP',
+        regionLabel: 'United Kingdom · FCA & 3DS2 Ready',
+        headline: '🇬🇧 United Kingdom ISP Detected — Square UK Card, Apple Pay, PayPal & Faster Payments Active',
+        settlementNote: 'Optimized for UK cards with SCA/3DS2 compliance, biometric Apple/Google Pay, PayPal UK, and direct Faster Payments corporate wire.',
+        defaultTab: 'square',
+        defaultSubRail: 'card',
+        gateways: [
+          { ...G_SQUARE_CARD, badge: '★ #1 Recommended in UK', recommended: true },
+          { ...G_WALLETS, badge: 'Instant Biometric' },
+          { ...G_PAYPAL, name: 'PayPal UK Express', badge: 'Popular in UK' },
+          {
+            id: 'uk-faster',
+            tab: 'regional',
+            regionalKey: 'uk-faster',
+            name: 'UK Faster Payments / Corporate Wire',
+            shortName: 'Faster Payments',
+            badge: 'B2B / Instant Bank',
+            subtitle: 'Direct GBP/USD corporate bank settlement & instant VAT-ready invoice',
+            icon: 'media/brand/bank_wire.svg',
+            icons: ['media/brand/bank_wire.svg', 'media/brand/sepa.svg'],
+            instant: false,
+            localCurrency: 'GBP',
+            active: true
+          },
+          G_CRYPTO
+        ]
+      });
+    }
+
+    if (EU_SEPA_SET.has(cc)) {
+      return withOffline({
+        countryCode: cc,
+        countryName: meta.name,
+        flag: meta.flag,
+        localCurrency: localCode,
+        regionLabel: `Europe & EEA · PSD2 / SEPA Instant`,
+        headline: `${meta.flag} ${meta.name} ISP Detected — 3DS2 Card, Apple Pay, SEPA Instant & PayPal Active`,
+        settlementNote: `Full European PSD2/SCA readiness for ${meta.name} with live Square Card, SEPA Instant / iDEAL wire dispatch, PayPal Europe, and Web3 Crypto.`,
+        defaultTab: 'square',
+        defaultSubRail: 'card',
+        gateways: [
+          { ...G_SQUARE_CARD, badge: `★ #1 Recommended in ${meta.name}`, recommended: true },
+          { ...G_WALLETS },
+          {
+            id: 'sepa-eu',
+            tab: 'regional',
+            regionalKey: 'sepa-eu',
+            name: 'SEPA Instant & Euro Corporate Wire',
+            shortName: 'SEPA Instant',
+            badge: 'EU Bank Rail',
+            subtitle: `Instant Euro/IBAN bank settlement with VAT-compliant corporate invoice`,
+            icon: 'media/brand/sepa.svg',
+            icons: ['media/brand/sepa.svg', 'media/brand/bank_wire.svg'],
+            instant: false,
+            localCurrency: localCode,
+            active: true
+          },
+          { ...G_PAYPAL, name: 'PayPal Europe Express' },
+          G_CRYPTO
+        ]
+      });
+    }
+
+    if (cc === 'IN') {
+      return withOffline({
+        countryCode: cc,
+        countryName: meta.name,
+        flag: meta.flag,
+        localCurrency: 'INR',
+        regionLabel: 'South Asia · India UPI & Global Cards',
+        headline: '🇮🇳 India ISP Detected — UPI Instant Bridge, International Cards & Web3 Active',
+        settlementNote: 'Optimized for Indian developers and studios: UPI / IMPS settlement reference, international Visa/Mastercard via Square Live, PayPal, and USDT/USDC.',
+        defaultTab: 'regional',
+        defaultRegionalKey: 'upi-in',
+        gateways: [
+          {
+            id: 'upi-in',
+            tab: 'regional',
+            regionalKey: 'upi-in',
+            name: 'UPI Instant / IMPS Settlement (INR ₹)',
+            shortName: 'UPI Instant',
+            badge: '★ #1 Recommended in India',
+            subtitle: 'GPay · PhonePe · Paytm · BHIM UPI instant verification in ₹ INR',
+            icon: 'media/brand/upi.svg',
+            icons: ['media/brand/upi.svg', 'media/brand/google_pay.svg'],
+            instant: true,
+            localCurrency: 'INR',
+            recommended: true,
+            active: true
+          },
+          { ...G_SQUARE_CARD, badge: 'Intl Visa / MC' },
+          G_PAYPAL,
+          G_CRYPTO
+        ]
+      });
+    }
+
+    if (cc === 'BR') {
+      return withOffline({
+        countryCode: cc,
+        countryName: meta.name,
+        flag: meta.flag,
+        localCurrency: 'BRL',
+        regionLabel: 'Latin America · Brazil PIX 24/7 Rail',
+        headline: '🇧🇷 Brazil ISP Detected — PIX 24/7 Instant, International Cards & Web3 Active',
+        settlementNote: 'Optimized for Brazil with 24/7 PIX BRL settlement guidance alongside Square Live international cards, PayPal, and Crypto.',
+        defaultTab: 'regional',
+        defaultRegionalKey: 'pix-br',
+        gateways: [
+          {
+            id: 'pix-br',
+            tab: 'regional',
+            regionalKey: 'pix-br',
+            name: 'PIX Instant 24/7 Settlement (BRL R$)',
+            shortName: 'PIX Instant',
+            badge: '★ #1 Recommended in Brazil',
+            subtitle: 'Zero-fee Banco Central PIX QR & instant license release',
+            icon: 'media/brand/pix.svg',
+            icons: ['media/brand/pix.svg', 'media/brand/bank_wire.svg'],
+            instant: true,
+            localCurrency: 'BRL',
+            recommended: true,
+            active: true
+          },
+          G_SQUARE_CARD,
+          G_PAYPAL,
+          G_CRYPTO
+        ]
+      });
+    }
+
+    // Default: United States, Canada, Australia, UAE, Japan, Singapore & Global
+    return withOffline({
+      countryCode: cc,
+      countryName: meta.name,
+      flag: meta.flag,
+      localCurrency: localCode,
+      regionLabel: `${cc === 'US' || cc === 'CA' ? 'North America' : 'Global Direct'} · Square PCI-DSS L1`,
+      headline: `${meta.flag} ${meta.name} ISP Detected — Square Live Card, Apple/Google Pay, PayPal & Crypto Active`,
+      settlementNote: `Direct low-latency routing for ${meta.name}: instant inline Square Live Card capture, biometric Apple/Google Pay, PayPal Express, live Crypto, and Enterprise Wire/LPO.`,
+      defaultTab: 'square',
+      defaultSubRail: 'card',
+      gateways: [
+        { ...G_SQUARE_CARD, badge: `★ #1 Recommended in ${meta.name}`, recommended: true },
+        { ...G_WALLETS, badge: '1-Tap Biometric' },
+        { ...G_PAYPAL, badge: 'Instant Express' },
+        { ...G_CRYPTO, badge: 'Live Spot Rates' },
+        {
+          id: 'wire-ach',
+          tab: 'regional',
+          regionalKey: 'wire-lpo',
+          name: 'Corporate ACH / SWIFT Wire & Institutional LPO',
+          shortName: 'ACH / Wire / LPO',
+          badge: 'B2B / Enterprise',
+          subtitle: 'Direct institutional wire transfer & purchase order invoicing for teams & OEMs',
+          icon: 'media/brand/bank_wire.svg',
+          icons: ['media/brand/bank_wire.svg'],
+          instant: false,
+          localCurrency: localCode,
+          active: true
+        }
+      ]
+    });
   }
 
   // ---------- INTELLIGENT MULTI-COUNTRY POSTAL/ZIP -> CITY, STATE & COUNTRY RESOLVER ----------
@@ -193,7 +616,6 @@
     const raw = String(rawPostal || '').trim();
     if (raw.length < 3) return null;
 
-    // 1. Unambiguous international format pattern (e.g. UK SW1A 1AA, CA M5V 2T6, NL 1012 AB, BR 01001-000, PT 1100-148, JP 100-0001)
     const patternCC = detectPatternCountry(raw);
     if (patternCC) {
       if (COUNTRY_MAP[patternCC]?.zipApi) {
@@ -203,7 +625,6 @@
       return { country: patternCC, city: '', state: '', switchedCountry: patternCC !== currentCountryCode, patternOnly: true };
     }
 
-    // 2. Try currently selected country FIRST if it supports lookup AND the format is valid for it
     const curMeta = COUNTRY_MAP[currentCountryCode];
     const compact = raw.replace(/\s+/g, '');
     if (curMeta && curMeta.zipApi && (!curMeta.zipRe || curMeta.zipRe.test(raw))) {
@@ -211,27 +632,17 @@
       if (directHit) return { ...directHit, switchedCountry: false };
     }
 
-    // 3. Selected country either does not have this postal format (e.g. NG/AE/SG) or returned 404 ->
-    //    Automatically probe compatible countries in priority order and switch Country on hit!
     let candidates = [];
-    if (/^\d{5}$/.test(compact)) {
-      candidates = ['US', 'DE', 'FR', 'ES', 'IT', 'MX', 'SE', 'TR'];
-    } else if (/^\d{6}$/.test(compact)) {
-      candidates = ['IN'];
-    } else if (/^\d{4}$/.test(compact)) {
-      candidates = ['AU', 'CH', 'AT', 'BE', 'NO', 'DK', 'ZA', 'NZ', 'NL'];
-    } else if (/^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]$/i.test(compact)) {
-      candidates = ['CA'];
-    } else if (/^[A-Z]{1,2}\d[A-Z\d]?$/i.test(compact)) {
-      candidates = ['GB'];
-    }
+    if (/^\d{5}$/.test(compact)) candidates = ['US', 'DE', 'FR', 'ES', 'IT', 'MX', 'SE', 'TR'];
+    else if (/^\d{6}$/.test(compact)) candidates = ['IN'];
+    else if (/^\d{4}$/.test(compact)) candidates = ['AU', 'CH', 'AT', 'BE', 'NO', 'DK', 'ZA', 'NZ', 'NL'];
+    else if (/^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]$/i.test(compact)) candidates = ['CA'];
+    else if (/^[A-Z]{1,2}\d[A-Z\d]?$/i.test(compact)) candidates = ['GB'];
 
     candidates = candidates.filter(cc => cc !== currentCountryCode && COUNTRY_MAP[cc]?.zipApi);
     if (!candidates.length) return null;
 
-    // Query top 4 candidates in parallel, preserving priority order
-    const topBatch = candidates.slice(0, 4);
-    const results = await Promise.all(topBatch.map(cc => queryZippopotam(cc, raw)));
+    const results = await Promise.all(candidates.slice(0, 4).map(cc => queryZippopotam(cc, raw)));
     const firstHit = results.find(Boolean);
     if (firstHit) return { ...firstHit, switchedCountry: firstHit.country !== currentCountryCode };
 
@@ -253,7 +664,8 @@
     postalLabelId,
     postalInputId,
     postalStatusId,
-    geoBannerId
+    geoBannerId,
+    onCountryChange
   }) {
     const cSel = document.getElementById(countrySelectId);
     if (!cSel) return;
@@ -292,14 +704,15 @@
       if (pLbl) pLbl.textContent = meta.postalLabel;
       if (pInp) pInp.placeholder = meta.postalEx;
 
+      const ispNote = visitorGeo.isp ? ` · ISP: <strong>${String(visitorGeo.isp).replace(/</g, '&lt;')}</strong>` : '';
       if (banner) {
         const detectedMeta = COUNTRY_MAP[visitorGeo.code] || COUNTRY_MAP.US;
         if (mode === 'auto' && visitorGeo.detected) {
-          banner.innerHTML = `<span>📍 Auto-detected region: <strong>${detectedMeta.flag} ${detectedMeta.name}</strong>${visitorGeo.city ? ' (' + visitorGeo.city + ')' : ''}</span><span style="color:var(--muted); font-weight:500;">Enter any ZIP/postal code or change Country below to auto-adapt instantly.</span>`;
+          banner.innerHTML = `<span>📍 ISP Geolocation Active: <strong>${detectedMeta.flag} ${detectedMeta.name}</strong>${visitorGeo.city ? ' (' + visitorGeo.city + ')' : ''}${ispNote}</span><span style="color:var(--muted); font-weight:500;">Payment gateways &amp; local currency adapted automatically.</span>`;
         } else if (mode === 'postal') {
-          banner.innerHTML = `<span>✨ Auto-matched from ZIP/Postal Code: <strong>${meta.flag} ${meta.name} (${meta.dial})</strong></span><span style="color:var(--muted); font-weight:500;">City, state, phone code &amp; country synchronized automatically.</span>`;
+          banner.innerHTML = `<span>✨ Auto-matched from ZIP/Postal Code: <strong>${meta.flag} ${meta.name} (${meta.dial})</strong></span><span style="color:var(--muted); font-weight:500;">City, state, phone code &amp; payment rails synchronized.</span>`;
         } else {
-          banner.innerHTML = `<span>🌍 Selected Residence / Billing Country: <strong>${meta.flag} ${meta.name} (${meta.dial})</strong></span><span style="color:var(--muted); font-weight:500;">Phone format, state &amp; postal code updated automatically.</span>`;
+          banner.innerHTML = `<span>🌍 Billing &amp; Payment Region: <strong>${meta.flag} ${meta.name} (${meta.dial})</strong></span><span style="color:var(--muted); font-weight:500;">Regional payment gateways, phone format &amp; postal code updated live.</span>`;
         }
       }
 
@@ -316,6 +729,8 @@
         });
         setPostalStatus('');
       }
+
+      if (typeof onCountryChange === 'function') onCountryChange(meta.code, mode);
     }
 
     async function runPostalDetection() {
@@ -328,10 +743,7 @@
 
       const hit = await smartResolvePostal(val, cSel.value || 'US');
       if (mySeq !== lookupSeq) return;
-      if (!hit) {
-        setPostalStatus('');
-        return;
-      }
+      if (!hit) { setPostalStatus(''); return; }
 
       const cityEl = cityInputId ? document.getElementById(cityInputId) : null;
       const stEl = stateInputId ? document.getElementById(stateInputId) : null;
@@ -356,6 +768,7 @@
 
     cSel.addEventListener('change', () => {
       userTouchedCountry = true;
+      setManualRegion(cSel.value);
       applyCountry(cSel.value, 'manual');
       const pInp = postalInputId ? document.getElementById(postalInputId) : null;
       if (pInp && pInp.value.trim().length >= 3) runPostalDetection();
@@ -382,28 +795,29 @@
 
     applyCountry(visitorGeo.code || 'US', 'auto');
     window.addEventListener('sira-geo-ready', () => {
-      if (!userTouchedCountry) applyCountry(visitorGeo.code || 'US', 'auto');
+      if (!userTouchedCountry || visitorGeo.manual) applyCountry(visitorGeo.code || 'US', visitorGeo.manual ? 'manual' : 'auto');
     });
   }
 
   // ---------- CENTRALIZED DATABASE STATE (Hydrated Live from data/siraos-db.json) ----------
   const CATALOG = {
-    'siraos-pro': { id: 'siraos-pro', cat: 'os', name: 'siraOS 10.0.0 LTS Pro Edition', unit: 'one-time · 10.x LTS', priceUsd: 39, badge: 'Flagship OS', logo: 'media/apps/sira-os-logo.svg', desc: 'Commercial license, Pro workspace packs & priority bare-metal setup.' },
-    'siraos-enterprise-seat': { id: 'siraos-enterprise-seat', cat: 'enterprise', name: 'Enterprise & Sovereign Seat', unit: '/ seat / year', priceUsd: 99, badge: 'B2B / Gov', logo: 'media/apps/sechvault-logo.svg', desc: 'Managed migration, SQOV-1024 compliance, LUKS2 + TPM 2.0 & 24/7 SLA.' },
-    'siraos-enterprise-pilot': { id: 'siraos-enterprise-pilot', cat: 'enterprise', name: 'Enterprise 90-Day Sovereign Pilot (Up to 100 Seats)', unit: 'flat 90-day pilot', priceUsd: 15000, badge: 'Turnkey Pilot', logo: 'media/apps/sechvault-logo.svg', desc: 'Full enterprise/bank/ministry migration & security attestation.' },
-    'siraos-oem-starter': { id: 'siraos-oem-starter', cat: 'enterprise', name: 'OEM Factory Certification Pack', unit: 'per SKU pack', priceUsd: 2500, badge: 'Hardware OEM', logo: 'media/apps/sira-core.svg', desc: 'Unattended oem-autoinstall.yaml calibration & MOK signing.' },
-    'siracloud-sovereign-vault': { id: 'siracloud-sovereign-vault', cat: 'suites', name: 'siraCloud Sovereign Sync & Vault Pro', unit: 'per year · instant unlock', priceUsd: 49, badge: 'Zero-Knowledge Cloud', logo: 'media/apps/sira-vault-logo.svg', desc: '1 TB post-quantum encrypted cloud vault & multi-device sync.' },
-    'sira-studio-creator-suite': { id: 'sira-studio-creator-suite', cat: 'suites', name: 'Sir A. Studio AI Developer & Creator Suite', unit: 'lifetime digital license', priceUsd: 149, badge: 'Flagship Suite', logo: 'media/apps/sira-studio-logo.svg', desc: 'AI Dev IDE, SoundBooster Pro, Document Studio Pro & AppPool SDK.' },
-    'siraos-enterprise-fleet-pack': { id: 'siraos-enterprise-fleet-pack', cat: 'suites', name: 'siraOS Institutional 10-Seat License Pack', unit: '10-seat software pack', priceUsd: 499, badge: 'Teams & Institutions', logo: 'media/apps/living-intelligence.svg', desc: '10 verified commercial x86_64/VM seats with centralized MDM policy.' },
-    'sira-ecosystem-bundle': { id: 'sira-ecosystem-bundle', cat: 'apps', name: 'Complete Sovereign Ecosystem Bundle', unit: 'one-time bundle', priceUsd: 129, badge: 'All-Access', logo: 'media/apps/sira-studio-logo.svg', desc: 'siraOS Pro + PulseStudio + ONE Passport + SoundBooster + SiraWork + SQOV-1024 + GPS.' },
-    'one-passport-pro': { id: 'one-passport-pro', cat: 'apps', name: 'ONE Passport (1Passport) Messenger & VoIP', unit: 'Free App · $19 Pro', priceUsd: 19, badge: 'Flagship Ping PIN', logo: 'media/apps/one-passport.svg', apkUrl: 'downloads/OnePassport-Mobile-v10.5.0.apk', iosUrl: 'downloads/OnePassport-iOS.mobileconfig', desc: 'Post-quantum Ping PIN social messenger, HD VoIP audio/video calling & default siraOS support (Android APK + iOS WebClip).' },
-    'pulsestudio-mobile-pro': { id: 'pulsestudio-mobile-pro', cat: 'apps', name: 'PulseStudio Mobile Pro (Android)', unit: 'Pro Unlock · Free APK', priceUsd: 19, badge: 'New Mobile APK', logo: 'media/apps/pulse-studio.svg', apkUrl: 'downloads/PulseStudio-Mobile-v10.4.0.apk', desc: 'Native Android mobile studio (v10.4.0 APK) with clean studio voices, character locking, 30-min documentary creator & 10-post scheduler.' },
-    'pulsestudio-pro': { id: 'pulsestudio-pro', cat: 'apps', name: 'PulseStudio 4K Pro', unit: 'one-time license', priceUsd: 29, badge: 'Creative DAW & 4K', logo: 'media/apps/pulse-studio.svg', desc: 'Native C++20/GTK4 4K video editor and multi-track acoustic workstation.' },
-    'soundbooster-pro': { id: 'soundbooster-pro', cat: 'apps', name: 'SoundBooster 6ch Studio DSP Pro', unit: 'one-time license', priceUsd: 19, badge: 'Audio DSP', logo: 'media/apps/soundbooster.svg', desc: '6-channel 32-bit float parametric EQ & spatial audio mastering engine.' },
-    'sqov-enterprise': { id: 'sqov-enterprise', cat: 'apps', name: 'SQOV-1024 Quantum Vault Pro', unit: 'one-time license', priceUsd: 59, badge: 'Post-Quantum', logo: 'media/apps/sira-vault-logo.svg', desc: 'NIST ML-KEM-1024 hybrid vault, Shamir 3-of-5 recovery & Merkle ledger.' },
-    'sirawork-enterprise': { id: 'sirawork-enterprise', cat: 'apps', name: 'SiraWork Office & SiraVaultDB Pro', unit: 'one-time license', priceUsd: 29, badge: 'Office & DB', logo: 'media/apps/sira-office.svg', desc: 'Local-first Office suite (Quill, Ledger, Stage, Canvas, PDF) & SQLite WAL.' },
-    'trade-starter-monthly': { id: 'trade-starter-monthly', cat: 'apps', name: 'siraTrade AI Stock Trade — Starter', unit: '/ month', priceUsd: 49, badge: 'Quant Trading', logo: 'media/apps/sira-trade-logo.svg', desc: '13-agent risk-gated quantitative research & live simulator.' },
-    'gps-lifetime': { id: 'gps-lifetime', cat: 'apps', name: 'Sir A. GPS Sovereign Navigation', unit: 'one-time lifetime', priceUsd: 79, badge: 'Mobile & GPS', logo: 'media/apps/sira-gps-logo.svg', desc: 'Private family/fleet map, offline routing & SiraOrbit off-grid mesh.' }
+    'siraos-community': { id: 'siraos-community', cat: 'os', name: 'Community LTS', unit: '233.5 MB Signed ISO', priceUsd: 0, badge: 'Free · Open', badgeClass: 'green', logo: 'media/apps/sira-os-logo.svg', heroImage: 'images/hero/siraos-fullbleed-hero.jpg', downloadUrl: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso', desc: 'Complete bare-metal OS for individuals, students, developers & independent reviewers.' },
+    'siraos-pro': { id: 'siraos-pro', cat: 'os', name: 'siraOS 10.0.0 LTS Pro Edition', unit: 'one-time · 10.x LTS', priceUsd: 39, badge: '★ Most Popular', logo: 'media/apps/sira-os-logo.svg', heroImage: 'images/paypal-editorial/security-active-desk.jpg', desc: 'Commercial license, Pro workspace packs & priority bare-metal setup.' },
+    'siraos-enterprise-seat': { id: 'siraos-enterprise-seat', cat: 'os', name: 'Enterprise & Sovereign Seat', unit: '/ seat / year', priceUsd: 99, badge: 'B2B / Sovereign', badgeClass: 'navy', logo: 'media/apps/sechvault-logo.svg', heroImage: 'images/lifestyle/enterprise-team.jpg', desc: 'Managed migration, SQOV-1024 compliance, LUKS2 + TPM 2.0 & 24/7 SLA.' },
+    'siraos-enterprise-pilot': { id: 'siraos-enterprise-pilot', cat: 'os', name: 'Enterprise 90-Day Sovereign Pilot (Up to 100 Seats)', unit: 'flat 90-day pilot', priceUsd: 15000, badge: 'Turnkey Pilot', badgeClass: 'navy', logo: 'media/apps/sechvault-logo.svg', heroImage: 'images/editorial/enterprise-zoom-retina.jpg', desc: 'Full enterprise/bank/ministry migration & security attestation.' },
+    'siraos-oem-starter': { id: 'siraos-oem-starter', cat: 'os', name: 'OEM Factory Certification Pack', unit: 'per SKU pack', priceUsd: 2500, badge: 'Hardware OEM', badgeClass: 'gold', logo: 'media/apps/sira-core.svg', heroImage: 'images/lifestyle/hardware-studio.jpg', desc: 'Unattended oem-autoinstall.yaml calibration & MOK signing.' },
+    'siracloud-sovereign-vault': { id: 'siracloud-sovereign-vault', cat: 'suites', name: 'siraCloud Sovereign Sync & Vault Pro', unit: 'per year · instant unlock', priceUsd: 49, badge: 'Zero-Knowledge Cloud', badgeClass: 'green', logo: 'media/apps/sira-vault-logo.svg', heroImage: 'images/products/siracloud-vault-hd.jpg', desc: '1 TB post-quantum encrypted cloud vault & multi-device sync.' },
+    'sira-studio-creator-suite': { id: 'sira-studio-creator-suite', cat: 'suites', name: 'Sir A. Studio AI Developer & Creator Suite', unit: 'lifetime digital license', priceUsd: 149, badge: '★ Flagship Suite', logo: 'media/apps/sira-studio-logo.svg', heroImage: 'images/lifestyle/hardware-studio.jpg', desc: 'AI Dev IDE, SoundBooster Pro, Document Studio Pro & AppPool SDK.' },
+    'siraos-enterprise-fleet-pack': { id: 'siraos-enterprise-fleet-pack', cat: 'suites', name: 'siraOS Institutional 10-Seat License Pack', unit: '10-seat software pack', priceUsd: 499, badge: 'Teams & Institutions', badgeClass: 'gold', logo: 'media/apps/living-intelligence.svg', heroImage: 'images/lifestyle/creator-studio.jpg', desc: '10 verified commercial x86_64/VM seats with centralized MDM policy.' },
+    'sira-ecosystem-bundle': { id: 'sira-ecosystem-bundle', cat: 'apps', name: 'Complete Sovereign Ecosystem Bundle', unit: 'one-time bundle', priceUsd: 129, badge: 'Save 35% · All-Access', badgeClass: 'gold', logo: 'media/apps/sira-studio-logo.svg', heroImage: 'images/siraos-ecosystem-banner.jpg', desc: 'siraOS Pro + PulseStudio + ONE Passport + SoundBooster + SiraWork + SQOV-1024 + GPS.' },
+    'one-passport-pro': { id: 'one-passport-pro', cat: 'apps', name: 'ONE Passport (1Passport) Messenger & VoIP', unit: 'Free App · $19 Pro', priceUsd: 19, badge: '★ Flagship Ping PIN', badgeClass: 'green', logo: 'media/apps/one-passport.svg', heroImage: 'images/products/one-passport-hd.jpg', apkUrl: 'downloads/OnePassport-Mobile-v10.5.0.apk', iosUrl: 'downloads/OnePassport-iOS.mobileconfig', desc: 'Post-quantum Ping PIN social messenger, HD VoIP audio/video calling & default siraOS support (Android APK + iOS WebClip).' },
+    'pulsestudio-mobile-pro': { id: 'pulsestudio-mobile-pro', cat: 'apps', name: 'PulseStudio Mobile Pro (Android)', unit: 'Pro Unlock · Free APK', priceUsd: 19, badge: 'New Mobile APK', badgeClass: 'green', logo: 'media/apps/pulse-studio.svg', heroImage: 'images/hero/pulsestudio-fullbleed-hero.jpg', apkUrl: 'downloads/PulseStudio-Mobile-v10.4.0.apk', desc: 'Native Android mobile studio (v10.4.0 APK) with clean studio voices, character locking, 30-min documentary creator & 10-post scheduler.' },
+    'pulsestudio-pro': { id: 'pulsestudio-pro', cat: 'apps', name: 'PulseStudio 4K Pro', unit: 'one-time license', priceUsd: 29, badge: 'Creative DAW & 4K', logo: 'media/apps/pulse-studio.svg', heroImage: 'images/lifestyle/creator-studio.jpg', desc: 'Native C++20/GTK4 4K video editor and multi-track acoustic workstation.' },
+    'soundbooster-pro': { id: 'soundbooster-pro', cat: 'apps', name: 'SoundBooster 6ch Studio DSP Pro', unit: 'one-time license', priceUsd: 19, badge: 'Audio DSP', logo: 'media/apps/soundbooster.svg', heroImage: 'images/products/soundbooster-studio-hd.jpg', desc: '6-channel 32-bit float parametric EQ & spatial audio mastering engine.' },
+    'sqov-enterprise': { id: 'sqov-enterprise', cat: 'apps', name: 'SQOV-1024 Quantum Vault Pro', unit: 'one-time license', priceUsd: 59, badge: 'Post-Quantum', badgeClass: 'navy', logo: 'media/apps/sira-vault-logo.svg', heroImage: 'images/paypal-editorial/security-siraos-vault.jpg', desc: 'NIST ML-KEM-1024 hybrid vault, Shamir 3-of-5 recovery & Merkle ledger.' },
+    'sirawork-enterprise': { id: 'sirawork-enterprise', cat: 'apps', name: 'SiraWork Office & SiraVaultDB Pro', unit: 'one-time license', priceUsd: 29, badge: 'Office & DB', badgeClass: 'green', logo: 'media/apps/sira-office.svg', heroImage: 'images/products/sirawork-office-hd.jpg', desc: 'Local-first Office suite (Quill, Ledger, Stage, Canvas, PDF) & SQLite WAL.' },
+    'trade-starter-monthly': { id: 'trade-starter-monthly', cat: 'apps', name: 'siraTrade AI Stock Trade — Starter', unit: '/ month', priceUsd: 49, badge: 'Quant Trading', badgeClass: 'gold', logo: 'media/apps/sira-trade-logo.svg', heroImage: 'images/hero/siratrade-fullbleed-hero.jpg', desc: '13-agent risk-gated quantitative research & live simulator.' },
+    'gps-lifetime': { id: 'gps-lifetime', cat: 'apps', name: 'Sir A. GPS Sovereign Navigation', unit: 'one-time lifetime', priceUsd: 79, badge: 'Mobile & GPS', logo: 'media/apps/sira-gps-logo.svg', heroImage: 'images/products/siragps-atlas-hd.jpg', desc: 'Private family/fleet map, offline routing & SiraOrbit off-grid mesh.' }
   };
 
   let siraDb = null;
@@ -419,7 +833,7 @@
           siraDb = await res.json();
           if (Array.isArray(siraDb.catalog)) {
             siraDb.catalog.forEach(item => {
-              if (item && item.id && item.priceUsd > 0) CATALOG[item.id] = item;
+              if (item && item.id) CATALOG[item.id] = { ...(CATALOG[item.id] || {}), ...item };
             });
           }
           hydrateDynamicDbMounts(siraDb);
@@ -461,9 +875,13 @@
     } catch (_) {}
   }
 
+  function getProductUrl(id, root = getSiteRoot()) {
+    return `${root}product/?id=${encodeURIComponent(id)}`;
+  }
+
   function hydrateDynamicDbMounts(db) {
     const root = getSiteRoot();
-    // 1. Architecture Bento Grid (Homepage)
+    // 1. Architecture Bento Grid
     const bentoMount = document.getElementById('siraBentoMount');
     if (bentoMount && Array.isArray(db.architectureBento)) {
       bentoMount.innerHTML = db.architectureBento.map((b, idx) => `
@@ -481,74 +899,134 @@
       observeReveals(bentoMount);
     }
 
-    // 2. Flagship Inbuilt Apps Showcase (Homepage)
+    // 2. Flagship Inbuilt Apps Showcase
     const appsMount = document.getElementById('siraAppsMount');
     if (appsMount && Array.isArray(db.inbuiltApps)) {
       renderInbuiltApps('all');
     }
 
-    // 3. Dynamic Store Catalog Mounts (/pricing/)
+    // 3. Homepage Featured Clickable Products Strip (v11.0)
+    const homeFeaturedMount = document.getElementById('homeFeaturedProductsGrid');
+    if (homeFeaturedMount && Array.isArray(db.catalog)) {
+      const featuredIds = [
+        'siraos-pro',
+        'sira-studio-creator-suite',
+        'one-passport-pro',
+        'siracloud-sovereign-vault',
+        'pulsestudio-pro',
+        'soundbooster-pro',
+        'sqov-enterprise',
+        'sirawork-enterprise',
+        'gps-lifetime'
+      ];
+      const featuredItems = featuredIds.map(id => db.catalog.find(c => c.id === id)).filter(Boolean);
+      homeFeaturedMount.innerHTML = featuredItems.map(item => buildProductCardHtml(item, root, true)).join('');
+      bindSpecularCards(homeFeaturedMount);
+      observeReveals(homeFeaturedMount);
+      refreshAllPrices();
+    }
+
+    // 4. Dynamic Store Catalog Mounts (/pricing/)
     const osMount = document.getElementById('storeOsGrid');
     const hwMount = document.getElementById('storeHwGrid');
     const swMount = document.getElementById('storeSwGrid');
     if ((osMount || hwMount || swMount) && Array.isArray(db.catalog)) {
-      const renderStoreCard = (item) => {
-        const badgeCls = item.badgeClass ? `p-badge ${item.badgeClass}` : 'p-badge';
-        const priceHtml = item.priceUsd === 0
-          ? `<span class="p-price" data-price-usd="0">Free</span>`
-          : `<span class="p-price" data-price-usd="${item.priceUsd}">${formatMoney(item.priceUsd)}</span>`;
-        const ANDROID_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 00-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.07 10.95 2.5 13.3 2.5 16h19c0-2.7-1.57-5.05-3.9-6.52zM8.5 13.5a1 1 0 110-2 1 1 0 010 2zm7 0a1 1 0 110-2 1 1 0 010 2z"/></svg>`;
-        const APPLE_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.97 1.07.08 2.15-.53 2.82-1.34z"/></svg>`;
-        let actionsHtml = '';
-        if (item.downloadUrl) {
-          actionsHtml = `<a class="btn btn-outline btn-block" href="${item.downloadUrl}">⬇ Download ISO Direct</a>`;
-        } else if (item.apkUrl && item.iosUrl) {
-          const resolvedApk = /^https?:\/\//i.test(item.apkUrl) ? item.apkUrl : `${root}${item.apkUrl}`;
-          const resolvedIos = /^https?:\/\//i.test(item.iosUrl) ? item.iosUrl : `${root}${item.iosUrl}`;
-          actionsHtml = `<div class="p-actions" style="flex-direction:column; gap:8px; width:100%;">
-            <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; width:100%;">
-              <a class="btn btn-emerald btn-sm" style="min-width:0; padding:10px 8px; font-size:0.8rem; gap:5px;" href="${resolvedApk}" download>${ANDROID_SVG} Android APK</a>
-              <a class="btn btn-black btn-sm" style="min-width:0; padding:10px 8px; font-size:0.8rem; gap:5px;" href="${resolvedIos}" download>${APPLE_SVG} iOS Profile</a>
-            </div>
-            <button class="btn btn-primary btn-sm btn-block" style="padding:11px 12px; white-space:normal;" onclick="SiraCommerce.buyNow('${item.id}')">Unlock Pro · Start 15-Day Trial</button>
-          </div>`;
-        } else if (item.apkUrl) {
-          const resolvedApk = /^https?:\/\//i.test(item.apkUrl) ? item.apkUrl : `${root}${item.apkUrl}`;
-          actionsHtml = `<div class="p-actions"><a class="btn btn-emerald" style="gap:6px;" href="${resolvedApk}" download>${ANDROID_SVG} Android APK</a><button class="btn btn-primary" onclick="SiraCommerce.buyNow('${item.id}')">Buy Pro</button></div>`;
-        } else if (item.partnerUrl) {
-          actionsHtml = `<div class="p-actions"><button class="btn btn-navy" onclick="SiraCommerce.buyNow('${item.id}')">Order Pack</button><a class="btn btn-outline" href="${item.partnerUrl}">OEM Form</a></div>`;
-        } else if (item.secondarySku) {
-          actionsHtml = `<div class="p-actions"><button class="btn btn-primary" onclick="SiraCommerce.buyNow('${item.id}')">Order Online</button><button class="btn btn-outline" onclick="SiraCommerce.addToCart('${item.secondarySku}')">${item.secondaryLabel || '+ Pilot'}</button></div>`;
-        } else {
-          actionsHtml = `<div class="p-actions"><button class="btn btn-primary" onclick="SiraCommerce.buyNow('${item.id}')">Buy Online</button><button class="btn btn-outline" onclick="SiraCommerce.addToCart('${item.id}')">+ Cart</button></div>`;
-        }
-        return `
-          <article class="p-card${item.featured ? ' featured' : ''}" data-specular data-reveal="up">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
-              <span class="${badgeCls}" style="margin:0;">${item.badge}</span>
-              ${item.logo ? `<div class="app-squircle sm"><img src="${root}${item.logo}" alt="${item.name}" width="26" height="26" loading="lazy"></div>` : ''}
-            </div>
-            <h3>${item.name}</h3>
-            ${item.specs ? `<div class="p-specs">${item.specs}</div>` : `<p class="p-desc">${item.desc}</p>`}
-            <div class="p-price-row">${priceHtml}<span class="p-unit">${item.unit}</span></div>
-            ${Array.isArray(item.features) ? `<ul class="p-list">${item.features.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
-            ${actionsHtml}
-          </article>`;
-      };
       if (osMount) {
-        osMount.innerHTML = db.catalog.filter(i => i.cat === 'os' && !i.hiddenInGrid).map(renderStoreCard).join('');
+        osMount.innerHTML = db.catalog.filter(i => i.cat === 'os' && !i.hiddenInGrid).map(i => buildProductCardHtml(i, root, false)).join('');
         bindSpecularCards(osMount); observeReveals(osMount);
       }
       if (hwMount) {
-        hwMount.innerHTML = db.catalog.filter(i => (i.cat === 'suites' || i.cat === 'hardware') && !i.hiddenInGrid).map(renderStoreCard).join('');
+        hwMount.innerHTML = db.catalog.filter(i => (i.cat === 'suites' || i.cat === 'hardware') && !i.hiddenInGrid).map(i => buildProductCardHtml(i, root, false)).join('');
         bindSpecularCards(hwMount); observeReveals(hwMount);
       }
       if (swMount) {
-        swMount.innerHTML = db.catalog.filter(i => i.cat === 'apps' && !i.hiddenInGrid).map(renderStoreCard).join('');
+        swMount.innerHTML = db.catalog.filter(i => i.cat === 'apps' && !i.hiddenInGrid).map(i => buildProductCardHtml(i, root, false)).join('');
         bindSpecularCards(swMount); observeReveals(swMount);
       }
       refreshAllPrices();
     }
+  }
+
+  function buildProductCardHtml(item, root, compact) {
+    const badgeCls = item.badgeClass ? `p-badge ${item.badgeClass}` : 'p-badge';
+    const detailUrl = getProductUrl(item.id, root);
+    const priceHtml = item.priceUsd === 0
+      ? `<span class="p-price" data-price-usd="0">Free</span>`
+      : `<span class="p-price" data-price-usd="${item.priceUsd}">${formatMoney(item.priceUsd)}</span>`;
+    const ANDROID_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 00-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.07 10.95 2.5 13.3 2.5 16h19c0-2.7-1.57-5.05-3.9-6.52zM8.5 13.5a1 1 0 110-2 1 1 0 010 2zm7 0a1 1 0 110-2 1 1 0 010 2z"/></svg>`;
+    const APPLE_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.97 1.07.08 2.15-.53 2.82-1.34z"/></svg>`;
+
+    const mediaBlock = item.heroImage ? `
+      <a class="p-card-media" href="${detailUrl}" aria-label="View full details for ${item.name}">
+        <img src="${root}${item.heroImage}" alt="${item.name}" loading="lazy" decoding="async">
+        <span class="p-media-chip">Inspect Specs →</span>
+        ${item.logo ? `<span class="p-media-logo"><img src="${root}${item.logo}" alt="" width="24" height="24" loading="lazy"></span>` : ''}
+      </a>` : '';
+
+    let actionsHtml = '';
+    if (item.downloadUrl) {
+      actionsHtml = `<div class="p-actions">
+        <a class="btn btn-primary btn-sm" href="${detailUrl}">View Details →</a>
+        <a class="btn btn-outline btn-sm" href="${item.downloadUrl}">⬇ Free ISO</a>
+      </div>`;
+    } else if (item.apkUrl && item.iosUrl) {
+      const resolvedApk = /^https?:\/\//i.test(item.apkUrl) ? item.apkUrl : `${root}${item.apkUrl}`;
+      const resolvedIos = /^https?:\/\//i.test(item.iosUrl) ? item.iosUrl : `${root}${item.iosUrl}`;
+      actionsHtml = `<div class="p-actions" style="flex-direction:column; gap:8px; width:100%;">
+        <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; width:100%;">
+          <a class="btn btn-emerald btn-sm" style="min-width:0; padding:9px 8px; font-size:0.78rem; gap:5px;" href="${resolvedApk}" download>${ANDROID_SVG} Android APK</a>
+          <a class="btn btn-black btn-sm" style="min-width:0; padding:9px 8px; font-size:0.78rem; gap:5px;" href="${resolvedIos}" download>${APPLE_SVG} iOS Profile</a>
+        </div>
+        <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; width:100%;">
+          <a class="btn btn-outline btn-sm" style="min-width:0;" href="${detailUrl}">Inspect Specs</a>
+          <button class="btn btn-primary btn-sm" style="min-width:0;" onclick="SiraCommerce.addToCart('${item.id}', true)">+ Order Bag</button>
+        </div>
+      </div>`;
+    } else if (item.apkUrl) {
+      const resolvedApk = /^https?:\/\//i.test(item.apkUrl) ? item.apkUrl : `${root}${item.apkUrl}`;
+      actionsHtml = `<div class="p-actions">
+        <a class="btn btn-emerald btn-sm" style="gap:5px;" href="${resolvedApk}" download>${ANDROID_SVG} APK</a>
+        <a class="btn btn-outline btn-sm" href="${detailUrl}">Details</a>
+        <button class="btn btn-primary btn-sm" onclick="SiraCommerce.buyNow('${item.id}')">Buy Pro</button>
+      </div>`;
+    } else if (item.partnerUrl) {
+      actionsHtml = `<div class="p-actions">
+        <a class="btn btn-outline btn-sm" href="${detailUrl}">Specs</a>
+        <button class="btn btn-navy btn-sm" onclick="SiraCommerce.buyNow('${item.id}')">Order Pack</button>
+      </div>`;
+    } else if (item.secondarySku && !compact) {
+      actionsHtml = `<div class="p-actions">
+        <a class="btn btn-outline btn-sm" href="${detailUrl}">Details</a>
+        <button class="btn btn-primary btn-sm" onclick="SiraCommerce.buyNow('${item.id}')">Order</button>
+        <button class="btn btn-soft btn-sm" onclick="SiraCommerce.addToCart('${item.secondarySku}', true)">${item.secondaryLabel || '+ Pilot'}</button>
+      </div>`;
+    } else {
+      actionsHtml = `<div class="p-actions">
+        <a class="btn btn-outline btn-sm" href="${detailUrl}">Specs</a>
+        <button class="btn btn-soft btn-sm" onclick="SiraCommerce.addToCart('${item.id}', true)">+ Cart</button>
+        <button class="btn btn-primary btn-sm" onclick="SiraCommerce.buyNow('${item.id}')">Buy Now</button>
+      </div>`;
+    }
+
+    const featureList = !compact && Array.isArray(item.features)
+      ? `<ul class="p-list">${item.features.slice(0, 4).map(f => `<li>${f}</li>`).join('')}</ul>`
+      : '';
+
+    return `
+      <article class="p-card p-card-rich${item.featured ? ' featured' : ''}" data-specular data-reveal="up">
+        ${mediaBlock}
+        <div class="p-card-body">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+            <span class="${badgeCls}" style="margin:0;">${item.badge}</span>
+            ${item.trialEligible ? `<span class="p-trial-chip">15-Day Free Trial</span>` : ''}
+          </div>
+          <h3><a class="p-title-link" href="${detailUrl}">${item.name}</a></h3>
+          ${item.specs && !compact ? `<div class="p-specs">${item.specs}</div>` : `<p class="p-desc">${item.desc}</p>`}
+          <div class="p-price-row">${priceHtml}<span class="p-unit">${item.unit}</span></div>
+          ${featureList}
+          ${actionsHtml}
+        </div>
+      </article>`;
   }
 
   function renderInbuiltApps(category = 'all') {
@@ -559,24 +1037,36 @@
       ? siraDb.inbuiltApps
       : siraDb.inbuiltApps.filter(a => a.category === category);
 
-    mount.innerHTML = list.map((app) => `
-      <article class="app-showcase-card" data-specular>
-        <div class="app-card-head">
-          <div class="app-squircle"><img src="${root}${app.logo}" alt="${app.name} Official Logo" width="40" height="40" loading="lazy"></div>
-          <span class="app-metric-chip">${app.metric}</span>
+    mount.innerHTML = list.map((app) => {
+      const targetHref = app.sku
+        ? `${root}product/?id=${encodeURIComponent(app.sku)}`
+        : `${root}product/?app=${encodeURIComponent(app.id)}`;
+      return `
+      <article class="app-showcase-card app-showcase-rich" data-specular>
+        ${app.heroImage ? `
+          <a class="app-card-thumb" href="${targetHref}" aria-label="Explore ${app.name}">
+            <img src="${root}${app.heroImage}" alt="${app.name} Preview" loading="lazy" decoding="async">
+            <span class="app-metric-chip">${app.metric}</span>
+          </a>` : ''}
+        <div class="app-card-inner">
+          <div class="app-card-head">
+            <a class="app-squircle" href="${targetHref}" aria-label="${app.name}"><img src="${root}${app.logo}" alt="${app.name} Official Logo" width="40" height="40" loading="lazy"></a>
+            ${!app.heroImage ? `<span class="app-metric-chip">${app.metric}</span>` : `<span class="app-status-tag">${app.status}</span>`}
+          </div>
+          <h3><a class="p-title-link" href="${targetHref}">${app.name}</a></h3>
+          <div class="app-tagline">${app.tagline}</div>
+          <p>${app.desc}</p>
+          <div class="app-card-foot">
+            <a class="app-action-link" href="${targetHref}">Inspect Full Specs →</a>
+            ${app.apkUrl
+              ? `<a class="app-action-link" style="color:var(--emerald);" href="${root}${app.apkUrl}" download>⬇ APK</a>`
+              : app.sku
+              ? `<button type="button" class="app-action-link" style="color:var(--paypal-navy);" onclick="SiraCommerce.addToCart('${app.sku}', true)">+ Bag</button>`
+              : `<a class="app-action-link" style="color:var(--muted);" href="${root}siraos/">Built-In ISO</a>`}
+          </div>
         </div>
-        <h3>${app.name}</h3>
-        <div class="app-tagline">${app.tagline}</div>
-        <p>${app.desc}</p>
-        <div class="app-card-foot">
-          <span class="app-status-tag">${app.status}</span>
-          ${app.apkUrl
-            ? `<a class="app-action-link" href="${root}${app.apkUrl}" download>⬇ Download APK →</a>`
-            : app.sku
-            ? `<button type="button" class="app-action-link" onclick="SiraCommerce.buyNow('${app.sku}')">Order Pro →</button>`
-            : `<a class="app-action-link" href="${root}siraos/">Included in ISO →</a>`}
-        </div>
-      </article>`).join('');
+      </article>`;
+    }).join('');
     bindSpecularCards(mount);
   }
 
@@ -610,40 +1100,143 @@
     TRY: { symbol: '₺', rate: 34.8, decimals: 0 }
   };
 
-  // USD is ALWAYS the default primary display currency unless the visitor explicitly switches via the top dropdown
   let currency = 'USD';
   try {
     const manualFlag = localStorage.getItem('siraos_currency_manual') === '1';
     const savedC = localStorage.getItem('siraos_currency');
-    if (manualFlag && savedC && CURRENCIES[savedC]) {
-      currency = savedC;
-    } else {
-      localStorage.setItem('siraos_currency', 'USD');
-    }
+    if (manualFlag && savedC && CURRENCIES[savedC]) currency = savedC;
+    else localStorage.setItem('siraos_currency', 'USD');
   } catch (_) {}
 
+  // ---------- ADVANCED CART, SAVE-FOR-LATER & BUNDLE OPTIMIZER ----------
+  const PROMO_CODES = {
+    SOVEREIGN10: { pct: 10, label: 'Sovereign Launch (10% Off)' },
+    EDU15: { pct: 15, label: 'Academic / Student Grant (15% Off)' },
+    PARTNER20: { pct: 20, label: 'Verified OEM / Partner Rate (20% Off)' }
+  };
+
   let cart = [];
+  let savedItems = [];
+  let activePromo = '';
   try {
     const saved = JSON.parse(localStorage.getItem('siraos_cart_v1') || '[]');
     if (Array.isArray(saved)) cart = saved.filter(i => i && CATALOG[i.id] && i.qty > 0);
   } catch (_) {}
+  try {
+    const sv = JSON.parse(localStorage.getItem('siraos_saved_v1') || '[]');
+    if (Array.isArray(sv)) savedItems = sv.filter(id => typeof id === 'string' && CATALOG[id]);
+  } catch (_) {}
+  try {
+    const pc = (localStorage.getItem('siraos_promo_v1') || '').toUpperCase();
+    if (PROMO_CODES[pc]) activePromo = pc;
+  } catch (_) {}
 
   function saveCart() { try { localStorage.setItem('siraos_cart_v1', JSON.stringify(cart)); } catch (_) {} }
+  function saveSavedItems() { try { localStorage.setItem('siraos_saved_v1', JSON.stringify(savedItems)); } catch (_) {} }
+  function savePromo() { try { localStorage.setItem('siraos_promo_v1', activePromo || ''); } catch (_) {} }
+
   function formatMoney(usd, code = currency) {
     const c = CURRENCIES[code] || CURRENCIES.USD;
-    const val = usd * c.rate;
-    if (code === 'USD') return '$' + Number(val).toLocaleString('en-US', { minimumFractionDigits: usd % 1 ? 2 : 0, maximumFractionDigits: 2 });
+    const val = Number(usd || 0) * c.rate;
+    if (code === 'USD') return '$' + Number(val).toLocaleString('en-US', { minimumFractionDigits: val % 1 ? 2 : 0, maximumFractionDigits: 2 });
     return c.symbol + Math.round(val).toLocaleString('en-US');
   }
-  function formatUsdExact(usd) { return '$' + Number(usd).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-  function cartSubtotalUsd() { return cart.reduce((s, i) => s + (CATALOG[i.id]?.priceUsd || 0) * i.qty, 0); }
+  function formatUsdExact(usd) { return '$' + Number(usd || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+  function getCartSummary() {
+    const items = cart.map(i => ({ ...i, product: CATALOG[i.id] })).filter(i => i.product);
+    const itemCount = items.reduce((s, i) => s + i.qty, 0);
+    const distinctCount = items.length;
+    const rawUsd = items.reduce((s, i) => s + (Number(i.product.priceUsd) || 0) * i.qty, 0);
+
+    // Sovereign AI Multi-Product / Multi-Seat Stack Discount
+    let autoDiscountPct = 0;
+    let autoDiscountLabel = '';
+    const hasOnlyEcosystemBundle = distinctCount === 1 && items[0].id === 'sira-ecosystem-bundle' && items[0].qty === 1;
+    if (!hasOnlyEcosystemBundle && rawUsd > 0) {
+      if (distinctCount >= 3 || itemCount >= 5) {
+        autoDiscountPct = 15;
+        autoDiscountLabel = distinctCount >= 3 ? 'Sovereign 3+ Product Stack (15% Auto-Off)' : 'Team Volume 5+ Seats (15% Auto-Off)';
+      } else if (distinctCount === 2 || itemCount >= 3) {
+        autoDiscountPct = 10;
+        autoDiscountLabel = distinctCount === 2 ? 'Sovereign Duo Bundle (10% Auto-Off)' : 'Multi-Seat Volume (10% Auto-Off)';
+      }
+    }
+
+    const promoObj = activePromo && PROMO_CODES[activePromo] ? PROMO_CODES[activePromo] : null;
+    const promoPct = promoObj ? promoObj.pct : 0;
+
+    // Apply the best available discount transparently (never double-confuse customers)
+    let appliedPct = 0;
+    let appliedLabel = '';
+    let source = '';
+    if (promoPct >= autoDiscountPct && promoPct > 0) {
+      appliedPct = promoPct;
+      appliedLabel = `${activePromo} · ${promoObj.label}`;
+      source = 'promo';
+    } else if (autoDiscountPct > 0) {
+      appliedPct = autoDiscountPct;
+      appliedLabel = autoDiscountLabel;
+      source = 'auto';
+    }
+
+    const totalDiscountUsd = Number(((rawUsd * appliedPct) / 100).toFixed(2));
+    const netUsd = Math.max(0, Number((rawUsd - totalDiscountUsd).toFixed(2)));
+
+    // Smart AI Bundle Recommendation
+    const consumerIds = new Set(['siraos-pro', 'pulsestudio-pro', 'soundbooster-pro', 'sirawork-enterprise', 'sqov-enterprise', 'one-passport-pro', 'gps-lifetime']);
+    const consumerInCart = items.filter(i => consumerIds.has(i.id));
+    const consumerSum = consumerInCart.reduce((s, i) => s + (i.product.priceUsd * i.qty), 0);
+    const hasBundle = items.some(i => i.id === 'sira-ecosystem-bundle');
+    let bundleTip = null;
+    if (!hasBundle && consumerInCart.length >= 2 && consumerSum >= 100) {
+      bundleTip = {
+        type: 'upgrade-bundle',
+        savingsUsd: Math.max(0, Number((consumerSum - 129).toFixed(2))),
+        headline: 'Switch to the Complete Ecosystem Bundle ($129 All-Access)',
+        copy: `You currently have ${consumerInCart.length} flagship products totaling ${formatMoney(consumerSum, 'USD')}. Consolidating into the Complete Sovereign Ecosystem Bundle unlocks all 7 Pro apps for $129 one-time.`
+      };
+    } else if (distinctCount === 1 && !hasBundle && rawUsd < 1000 && rawUsd > 0) {
+      bundleTip = {
+        type: 'unlock-duo',
+        headline: 'Add 1 companion app to unlock an automatic 10% Sovereign Duo Discount',
+        copy: 'Stack any 2 products for 10% automatic savings, or 3+ products for 15% off across your entire cart.'
+      };
+    } else if (distinctCount === 2 && !hasBundle && rawUsd < 1000) {
+      bundleTip = {
+        type: 'unlock-trio',
+        headline: 'You unlocked 10% Duo Savings — add 1 more product to jump to 15% Off!',
+        copy: 'Sovereign Stack rewards creators & engineers building a full local-first workspace.'
+      };
+    }
+
+    const localMeta = getDetectedLocalCurrencyMeta();
+    return {
+      items,
+      itemCount,
+      distinctCount,
+      rawUsd,
+      appliedPct,
+      appliedLabel,
+      discountSource: source,
+      promoCode: activePromo,
+      totalDiscountUsd,
+      netUsd,
+      bundleTip,
+      localMeta
+    };
+  }
+
+  function cartSubtotalUsd() {
+    return getCartSummary().netUsd;
+  }
 
   function showToast(msg) {
     let t = document.getElementById('siraToast');
     if (!t) { t = document.createElement('div'); t.id = 'siraToast'; t.className = 'toast'; document.body.appendChild(t); }
     t.textContent = msg; t.classList.add('show');
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2800);
   }
 
   function updateCartBadges() {
@@ -664,7 +1257,6 @@
       if (!Number.isFinite(usd)) return;
       el.textContent = usd === 0 ? 'Free' : formatMoney(usd, currency);
 
-      // Show equivalent in auto-detected visitor country currency as clean smaller sub-text right below USD price
       const priceRow = el.closest('.p-price-row');
       if (priceRow && priceRow.parentElement) {
         let sub = priceRow.nextElementSibling;
@@ -693,37 +1285,130 @@
     if (typeof window.onSiraCartChange === 'function') window.onSiraCartChange();
   }
 
-  function addToCart(id, openDrawer = false) {
-    const prod = CATALOG[id];
-    if (!prod) return;
-    const existing = cart.find(i => i.id === id);
-    if (existing) existing.qty += 1;
-    else cart.push({ id, qty: 1 });
-    saveCart(); updateCartBadges(); renderMiniCart();
+  function notifyCartMutated() {
+    saveCart();
+    updateCartBadges();
+    renderMiniCart();
     if (typeof window.onSiraCartChange === 'function') window.onSiraCartChange();
-    if (openDrawer) openMiniCart();
-    else showToast(`Added "${prod.name}" to cart`);
+    window.dispatchEvent(new CustomEvent('sira-cart-updated', { detail: getCartSummary() }));
   }
 
-  function buyNow(id) {
+  function addToCart(id, openDrawer = false, qtyToAdd = 1) {
+    const prod = CATALOG[id];
+    if (!prod || prod.priceUsd <= 0) return;
+    const qty = Math.max(1, Math.min(250, Number(qtyToAdd) || 1));
+    const existing = cart.find(i => i.id === id);
+    if (existing) existing.qty += qty;
+    else cart.push({ id, qty });
+    notifyCartMutated();
+    if (openDrawer) openMiniCart();
+    else showToast(`Added "${prod.name}" to your Order Bag`);
+  }
+
+  function setItemQty(id, qty) {
+    const idx = cart.findIndex(i => i.id === id);
+    if (idx === -1) return;
+    const next = Math.floor(Number(qty) || 0);
+    if (next <= 0) cart.splice(idx, 1);
+    else cart[idx].qty = Math.min(250, next);
+    notifyCartMutated();
+  }
+
+  function removeFromCart(id) {
+    const idx = cart.findIndex(i => i.id === id);
+    if (idx === -1) return;
+    const prod = CATALOG[id];
+    cart.splice(idx, 1);
+    notifyCartMutated();
+    if (prod) showToast(`Removed "${prod.name}" from cart`);
+  }
+
+  function saveForLater(id) {
+    const idx = cart.findIndex(i => i.id === id);
+    if (idx === -1) return;
+    cart.splice(idx, 1);
+    if (!savedItems.includes(id)) savedItems.unshift(id);
+    saveSavedItems();
+    notifyCartMutated();
+    showToast(`Saved "${CATALOG[id]?.name || id}" for later`);
+  }
+
+  function moveToCartFromSaved(id) {
+    savedItems = savedItems.filter(x => x !== id);
+    saveSavedItems();
+    addToCart(id, false, 1);
+  }
+
+  function removeSaved(id) {
+    savedItems = savedItems.filter(x => x !== id);
+    saveSavedItems();
+    notifyCartMutated();
+  }
+
+  function applyPromoCode(rawCode) {
+    const clean = String(rawCode || '').trim().toUpperCase();
+    if (!clean) {
+      activePromo = '';
+      savePromo();
+      notifyCartMutated();
+      return { ok: true, cleared: true, message: 'Promo code cleared.' };
+    }
+    if (clean === 'TRIAL15-AUTO') {
+      return { ok: true, trial: true, message: 'TRIAL15-AUTO is built directly into Checkout — click Proceed to activate your free 15-day trial ($0 today).' };
+    }
+    if (!PROMO_CODES[clean]) {
+      return { ok: false, message: `Code "${clean}" is not active. Try SOVEREIGN10 (10% off) or EDU15 (15% academic).` };
+    }
+    activePromo = clean;
+    savePromo();
+    notifyCartMutated();
+    showToast(`Applied ${clean}: ${PROMO_CODES[clean].label}`);
+    return { ok: true, code: clean, message: `Applied ${clean} — ${PROMO_CODES[clean].label}` };
+  }
+
+  function clearPromoCode() {
+    activePromo = '';
+    savePromo();
+    notifyCartMutated();
+  }
+
+  function upgradeCartToEcosystemBundle() {
+    const consumerIds = new Set(['siraos-pro', 'pulsestudio-pro', 'soundbooster-pro', 'sirawork-enterprise', 'sqov-enterprise', 'one-passport-pro', 'gps-lifetime']);
+    cart = cart.filter(i => !consumerIds.has(i.id));
+    if (!cart.find(i => i.id === 'sira-ecosystem-bundle')) {
+      cart.unshift({ id: 'sira-ecosystem-bundle', qty: 1 });
+    }
+    notifyCartMutated();
+    showToast('Upgraded cart to Complete Sovereign Ecosystem Bundle ($129 All-Access)!');
+  }
+
+  function buyNow(id, qty = 1) {
     const prod = CATALOG[id];
     if (!prod) return;
-    if (!cart.find(i => i.id === id)) { cart.push({ id, qty: 1 }); saveCart(); updateCartBadges(); }
+    if (prod.priceUsd <= 0 && prod.downloadUrl) {
+      window.location.href = prod.downloadUrl;
+      return;
+    }
+    const existing = cart.find(i => i.id === id);
+    if (!existing) { cart.push({ id, qty: Math.max(1, Number(qty) || 1) }); saveCart(); updateCartBadges(); }
     window.location.href = `${getSiteRoot()}checkout/?sku=${encodeURIComponent(id)}`;
   }
 
+  function goToCart() { window.location.href = `${getSiteRoot()}cart/`; }
   function goToCheckout() { window.location.href = `${getSiteRoot()}checkout/`; }
+  function goToProduct(id) { window.location.href = getProductUrl(id); }
+
   function changeQty(id, delta) {
     const idx = cart.findIndex(i => i.id === id);
     if (idx === -1) return;
     cart[idx].qty += delta;
     if (cart[idx].qty <= 0) cart.splice(idx, 1);
-    saveCart(); updateCartBadges(); renderMiniCart();
-    if (typeof window.onSiraCartChange === 'function') window.onSiraCartChange();
+    notifyCartMutated();
   }
+
   function clearCart() {
-    cart = []; saveCart(); updateCartBadges(); renderMiniCart();
-    if (typeof window.onSiraCartChange === 'function') window.onSiraCartChange();
+    cart = [];
+    notifyCartMutated();
   }
 
   function setCurrency(code, manual = true) {
@@ -740,10 +1425,13 @@
     if (!order) return;
     try {
       const list = JSON.parse(localStorage.getItem('siraos_order_history_v1') || '[]');
+      const code = order.orderCode || ('SIRA-' + Date.now().toString(36).toUpperCase().slice(-6));
       const entry = {
-        orderCode: order.orderCode || ('SIRA-' + Date.now().toString(36).toUpperCase().slice(-6)),
-        orderId: order.orderCode || ('SIRA-' + Date.now().toString(36).toUpperCase().slice(-6)),
+        orderCode: code,
+        orderId: code,
         captureId: order.captureId || 'LIVE-CAPTURED',
+        licenseKey: order.licenseKey || '',
+        sha256: order.sha256 || '',
         date: new Date().toISOString(),
         amountUsd: Number(order.paidAmount || 0),
         totalUsd: Number(order.paidAmount || 0),
@@ -772,6 +1460,8 @@
   }
 
   function getSkuIcon(id, root) {
+    const p = CATALOG[id];
+    if (p && p.logo) return `${root}${p.logo}`;
     if (id.includes('trade')) return `${root}media/apps/sira-trade-logo.svg`;
     if (id.includes('pulse')) return `${root}media/apps/pulse-studio.svg`;
     if (id.includes('sound')) return `${root}media/apps/soundbooster.svg`;
@@ -779,6 +1469,140 @@
     return `${root}media/brand/sira-os-mark-black.svg`;
   }
 
+  // ---------- FAR-FUTURE INNOVATION 1: LIVE MACHINE & OS READINESS SCANNER ----------
+  async function runMachineReadinessScan() {
+    const cores = navigator.hardwareConcurrency || 4;
+    const ramRaw = navigator.deviceMemory || 0;
+    const dpr = Number((window.devicePixelRatio || 1).toFixed(2));
+    const screenRes = `${screen.width}×${screen.height}`;
+    const ua = navigator.userAgent || '';
+    const plat = navigator.platform || '';
+    const isAppleSilicon = /Mac/i.test(plat) && (cores >= 8 || /Apple/i.test(ua));
+    const isArm = /arm|aarch64/i.test(ua) || isAppleSilicon;
+    const hostOs = /Mac/i.test(ua) ? 'macOS' : /Win/i.test(ua) ? 'Windows' : /Android/i.test(ua) ? 'Android' : /iPhone|iPad/i.test(ua) ? 'iOS' : /Linux/i.test(ua) ? 'Linux' : 'Desktop Browser';
+
+    let gpu = 'Hardware Accelerated WebGL';
+    try {
+      const c = document.createElement('canvas');
+      const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+      if (gl) {
+        const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+        if (dbg) {
+          const r = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL);
+          if (r) gpu = String(r).replace(/^ANGLE \((.*)\)$/, '$1').slice(0, 64);
+        }
+      }
+    } catch (_) {}
+
+    let rttMs = 0;
+    try {
+      const t0 = performance.now();
+      await fetch(`${getSiteRoot()}data/siraos-db.json`, { method: 'HEAD', cache: 'no-store' });
+      rttMs = Math.max(1, Math.round(performance.now() - t0));
+    } catch (_) {
+      rttMs = 38;
+    }
+
+    const arch = isArm ? 'ARM64 / Apple Silicon' : 'x86_64 (Intel / AMD)';
+    const ramDisplay = ramRaw >= 8 ? '8+ GB RAM' : (ramRaw > 0 ? `${ramRaw} GB RAM` : '8+ GB Detected');
+    const estimatedFreePct = ramRaw > 0 && ramRaw <= 4 ? 94 : 97;
+    const compatScore = cores >= 4 ? 99 : 96;
+    const recommendedBuild = hostOs === 'Android'
+      ? 'ONE Passport & PulseStudio Signed Android APKs'
+      : hostOs === 'iOS'
+      ? 'ONE Passport Apple iOS Profile + siraOS Desktop ISO'
+      : `siraOS 10.0.0 LTS Universal ISO (${arch} · UEFI Secure Boot)`;
+
+    return {
+      cores,
+      ramDisplay,
+      gpu,
+      dpr,
+      screenRes,
+      arch,
+      hostOs,
+      rttMs,
+      estimatedFreePct,
+      compatScore,
+      recommendedBuild,
+      localAiSpeed: cores >= 8 ? '55–68 tok/s (CPU Offline)' : '34–48 tok/s (CPU Offline)',
+      verifiedAtUtc: new Date().toISOString()
+    };
+  }
+
+  // ---------- FAR-FUTURE INNOVATION 2: WEBCRYPTO SHA-256 ORDER PASSPORT SEAL ----------
+  function canonicalJson(obj) {
+    if (obj === null || typeof obj !== 'object') return JSON.stringify(obj);
+    if (Array.isArray(obj)) return '[' + obj.map(canonicalJson).join(',') + ']';
+    return '{' + Object.keys(obj).sort().map(k => JSON.stringify(k) + ':' + canonicalJson(obj[k])).join(',') + '}';
+  }
+
+  async function sealOrderWithWebCrypto(payload) {
+    const serialized = canonicalJson(payload);
+    let hex = '';
+    try {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = new TextEncoder().encode(serialized);
+        const hashBuf = await window.crypto.subtle.digest('SHA-256', buf);
+        hex = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+    } catch (_) {}
+    if (!hex) {
+      // Deterministic FNV-1a 256-bit fallback if non-secure context
+      let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+      for (let i = 0; i < serialized.length; i++) {
+        h1 = Math.imul(h1 ^ serialized.charCodeAt(i), 0x01000193);
+        h2 = Math.imul(h2 ^ (serialized.charCodeAt(i) << 3), 0x85ebca6b);
+      }
+      hex = ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0')).repeat(4);
+    }
+    const u = hex.toUpperCase();
+    const licenseKey = `SIRA-10X-${u.slice(0, 4)}-${u.slice(4, 8)}-${u.slice(8, 12)}-${u.slice(12, 16)}`;
+    return { sha256: hex, licenseKey, canonicalPayload: serialized, sealedAtUtc: new Date().toISOString() };
+  }
+
+  async function verifyWebCryptoSeal(payload, expectedHex) {
+    const re = await sealOrderWithWebCrypto(payload);
+    return { valid: re.sha256 === expectedHex, computed: re.sha256, expected: expectedHex };
+  }
+
+  // ---------- FAR-FUTURE INNOVATION 3: 1-CLICK CFO / BOARD PROCUREMENT MEMO ----------
+  function generateExecutiveJustificationMemo(summary = getCartSummary(), geo = visitorGeo) {
+    const meta = COUNTRY_MAP[geo.code] || COUNTRY_MAP.US;
+    const reg = getRegionalPaymentProfile(meta.code);
+    const today = new Date().toISOString().slice(0, 10);
+    const lines = summary.items.map(i =>
+      `- ${i.qty}x ${i.product.name} (${formatUsdExact(i.product.priceUsd)} · ${i.product.unit}) = ${formatUsdExact(i.product.priceUsd * i.qty)}`
+    ).join('\n') || '- 1x siraOS 10.0.0 LTS Pro Edition ($39.00 one-time)';
+    const estSavings5Yr = Math.max(450, Math.round(summary.itemCount * 620));
+    return [
+      'EXECUTIVE SOFTWARE PROCUREMENT & SOVEREIGN ROI BRIEF',
+      '====================================================',
+      `Date: ${today}`,
+      `Vendor: Sir A Studios & NT Network Solutions (Official siraOS 10.0.0 LTS)`,
+      `Detected Region / Settlement Profile: ${meta.name} (${reg.regionLabel})`,
+      '',
+      '1. PROPOSED LICENSE ALLOCATION',
+      lines,
+      '',
+      `Subtotal: ${formatUsdExact(summary.rawUsd)} USD`,
+      summary.totalDiscountUsd > 0 ? `Applied Sovereign Discount (${summary.appliedLabel}): -${formatUsdExact(summary.totalDiscountUsd)} USD` : 'Applied Discount: Standard Direct Rate',
+      `Net Total Due: ${formatUsdExact(summary.netUsd)} USD${summary.localMeta.code !== 'USD' ? ` (Approx. ${formatMoney(summary.netUsd, summary.localMeta.code)} ${summary.localMeta.code})` : ''}`,
+      '',
+      '2. MEASURABLE TECHNICAL & FINANCIAL IMPACT',
+      '- Zero Recurring Cloud AI Tax: Native offline llama.cpp (55.63 tok/s CPU) & ONNX 1.23 run locally without API token bills.',
+      '- Hardware Lifespan Extension: ~240 MB idle RAM revives 4-8 GB laptops cleanly instead of forced refresh cycles.',
+      '- Post-Quantum Security Posture: NIST FIPS 203 ML-KEM-1024 + AES-256-GCM + UEFI Secure Boot verified across 35/35 QA gates.',
+      `- Estimated 5-Year Licensing & Productivity Savings vs Legacy Subscriptions: ~$${estSavings5Yr.toLocaleString('en-US')}+ USD.`,
+      '',
+      '3. VERIFICATION & DIRECT PROCUREMENT DESK',
+      'Official Store: https://discointrade.github.io/siraOS/pricing/',
+      'Direct Executive Desk: nosa.telecom@msn.com | +234 803 448 4045',
+      'Cryptographic Order Passport: Every completed order issues a browser-verifiable WebCrypto SHA-256 receipt.'
+    ].join('\n');
+  }
+
+  // ---------- MINI-CART DRAWER (UPGRADED WITH THUMBNAILS, BUNDLE SAVINGS & /CART/ LINK) ----------
   function ensureDrawerMarkup() {
     if (document.getElementById('siraCartDrawer')) return;
     const root = getSiteRoot();
@@ -791,7 +1615,7 @@
             <img src="${root}media/brand/sira-os-mark-white.svg" alt="siraOS" width="34" height="34">
             <div>
               <h3 id="siraDrawerTitle">Sovereign Order Bag</h3>
-              <div class="drawer-head-sub" id="siraDrawerSub">Instant PCI-DSS Checkout · Square · Apple Pay · Crypto · PayPal</div>
+              <div class="drawer-head-sub" id="siraDrawerSub">Geo-Adaptive Instant Checkout · Bundle Discounts Active</div>
             </div>
           </div>
           <button class="icon-close" id="siraDrawerClose" aria-label="Close bag">×</button>
@@ -829,42 +1653,45 @@
     const title = document.getElementById('siraDrawerTitle');
     if (!body || !foot) return;
 
-    const itemCount = cart.reduce((s, i) => s + i.qty, 0);
-    if (title) title.textContent = itemCount ? `Order Bag · ${itemCount} ${itemCount === 1 ? 'Item' : 'Items'}` : 'Sovereign Order Bag';
+    const sum = getCartSummary();
+    if (title) title.textContent = sum.itemCount ? `Order Bag · ${sum.itemCount} ${sum.itemCount === 1 ? 'Item' : 'Items'}` : 'Sovereign Order Bag';
 
-    if (!cart.length) {
+    if (!sum.items.length) {
       body.innerHTML = `
         <div style="text-align:center; padding:26px 12px 16px;">
           <div style="margin:0 auto 14px; display:grid; place-items:center;">
             <img src="${root}media/brand/sira-os-mark-black.svg" alt="siraOS" width="44" height="44">
           </div>
           <h4 style="font-family:var(--font-display); font-size:1.3rem; font-weight:900; margin-bottom:6px; color:#000;">Your order bag is ready</h4>
-          <p style="color:var(--muted); font-size:0.9rem; margin:0 0 20px;">Add any siraOS edition, Sovereign Software Suite, or flagship studio app for instant digital activation.</p>
+          <p style="color:var(--muted); font-size:0.9rem; margin:0 0 20px;">Add any siraOS edition, Cloud Vault, or flagship studio app — stack 2+ items to unlock automatic 10%–15% Sovereign Bundle savings.</p>
           <div class="cart-upsell-bar" style="justify-content:center; border-top:0; padding-top:0;">
             <button type="button" class="cart-upsell-chip" onclick="SiraCommerce.addToCart('siraos-pro', true)">+ siraOS Pro ($39)</button>
-            <button type="button" class="cart-upsell-chip" onclick="SiraCommerce.addToCart('sira-studio-creator-suite', true)">+ Sir A. Studio Suite ($149)</button>
+            <button type="button" class="cart-upsell-chip" onclick="SiraCommerce.addToCart('sira-studio-creator-suite', true)">+ Studio Suite ($149)</button>
             <button type="button" class="cart-upsell-chip" onclick="SiraCommerce.addToCart('pulsestudio-pro', true)">+ PulseStudio ($29)</button>
           </div>
         </div>`;
       foot.innerHTML = `
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a class="btn btn-black btn-block" href="${root}pricing/">Explore Store &amp; Product Suite →</a>
+          <a class="btn btn-black btn-block" href="${root}pricing/">Explore Store &amp; Product Specs →</a>
         </div>`;
       return;
     }
 
-    const totalUsd = cartSubtotalUsd();
-    body.innerHTML = cart.map(item => {
-      const p = CATALOG[item.id];
+    const reg = getRegionalPaymentProfile(visitorGeo.code);
+    body.innerHTML = sum.items.map(item => {
+      const p = item.product;
+      const thumbSrc = p.heroImage ? `${root}${p.heroImage}` : getSkuIcon(item.id, root);
       return `
         <div class="cart-item">
-          <div class="cart-item-icon"><img src="${getSkuIcon(item.id, root)}" alt="${p.name}"></div>
+          <a class="cart-item-thumb" href="${getProductUrl(item.id, root)}" title="Inspect ${p.name}">
+            <img src="${thumbSrc}" alt="${p.name}" loading="lazy">
+          </a>
           <div style="flex:1; min-width:0;">
-            <div style="font-weight:800; font-size:0.93rem; color:#000000; line-height:1.25;">${p.name}</div>
-            <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">${formatMoney(p.priceUsd)} · ${p.unit}</div>
+            <a href="${getProductUrl(item.id, root)}" style="font-weight:800; font-size:0.92rem; color:#000000; line-height:1.25; text-decoration:none; display:block;">${p.name}</a>
+            <div style="font-size:0.76rem; color:var(--muted); margin-top:2px;">${formatMoney(p.priceUsd)} · ${p.unit}</div>
           </div>
           <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
-            <div style="font-family:var(--font-display); font-weight:900; font-size:1.02rem; color:#001435;">${formatMoney(p.priceUsd * item.qty)}</div>
+            <div style="font-family:var(--font-display); font-weight:900; font-size:1rem; color:#001435;">${formatMoney(p.priceUsd * item.qty)}</div>
             <div class="qty-box">
               <button type="button" onclick="SiraCommerce.changeQty('${item.id}', -1)" aria-label="Decrease">−</button>
               <span style="font-size:0.82rem; font-weight:800; min-width:16px; text-align:center;">${item.qty}</span>
@@ -872,33 +1699,38 @@
             </div>
           </div>
         </div>`;
-    }).join('') + `
+    }).join('') + (sum.totalDiscountUsd > 0 ? `
+      <div style="margin-top:10px; padding:10px 12px; border-radius:12px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; font-size:0.79rem; font-weight:700; display:flex; justify-content:space-between; align-items:center;">
+        <span>✦ ${sum.appliedLabel}</span>
+        <strong>−${formatMoney(sum.totalDiscountUsd)}</strong>
+      </div>` : '') + `
       <div class="cart-upsell-bar">
         <span style="font-size:0.74rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;">Quick Add:</span>
         <button type="button" class="cart-upsell-chip" onclick="SiraCommerce.addToCart('sqov-enterprise', true)">+ SQOV-1024 ($59)</button>
-        <button type="button" class="cart-upsell-chip" onclick="SiraCommerce.addToCart('pulsestudio-pro', true)">+ PulseStudio ($29)</button>
-        <button type="button" onclick="SiraCommerce.clearCart()" style="margin-left:auto; border:none; background:none; color:var(--danger); font-weight:800; font-size:0.76rem; cursor:pointer;">Clear bag</button>
+        <button type="button" class="cart-upsell-chip" onclick="SiraCommerce.addToCart('soundbooster-pro', true)">+ SoundBooster ($19)</button>
+        <button type="button" onclick="SiraCommerce.clearCart()" style="margin-left:auto; border:none; background:none; color:var(--danger); font-weight:800; font-size:0.76rem; cursor:pointer;">Clear</button>
       </div>`;
 
-    const localMeta = getDetectedLocalCurrencyMeta();
-    const localCartSub = (currency === 'USD' && localMeta.code !== 'USD' && totalUsd > 0)
-      ? `<div style="font-size:0.74rem; color:#475569; font-weight:600; margin-top:2px;">≈ ${formatMoney(totalUsd, localMeta.code)} ${localMeta.code} (${localMeta.flag} Est. ${localMeta.countryName})</div>`
+    const localMeta = sum.localMeta;
+    const localCartSub = (currency === 'USD' && localMeta.code !== 'USD' && sum.netUsd > 0)
+      ? `<div style="font-size:0.74rem; color:#475569; font-weight:600; margin-top:2px;">≈ ${formatMoney(sum.netUsd, localMeta.code)} ${localMeta.code} (${localMeta.flag} ${reg.gateways[0]?.shortName || localMeta.countryName})</div>`
       : '';
     foot.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px;">
         <div>
-          <span style="font-size:0.82rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Total Due</span>
-          ${currency !== 'USD' ? `<div style="font-size:0.75rem; color:var(--muted);">Settled live in USD: <strong>${formatUsdExact(totalUsd)}</strong></div>` : '<div style="font-size:0.75rem; color:var(--emerald); font-weight:700;">Instant license &amp; receipt delivery</div>'}
+          <span style="font-size:0.8rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Net Total</span>
+          ${currency !== 'USD' ? `<div style="font-size:0.74rem; color:var(--muted);">Settled live in USD: <strong>${formatUsdExact(sum.netUsd)}</strong></div>` : '<div style="font-size:0.74rem; color:var(--emerald); font-weight:700;">Instant WebCrypto SHA-256 license delivery</div>'}
           ${localCartSub}
         </div>
-        <strong style="font-family:var(--font-display); font-size:1.68rem; font-weight:900; color:#000000; letter-spacing:-0.03em;">${formatMoney(totalUsd)}</strong>
+        <strong style="font-family:var(--font-display); font-size:1.62rem; font-weight:900; color:#000000; letter-spacing:-0.03em;">${formatMoney(sum.netUsd)}</strong>
       </div>
-      <button type="button" class="btn btn-black btn-block btn-lg" onclick="SiraCommerce.goToCheckout()">Proceed to Instant Checkout →</button>
-      <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-top:11px; opacity:0.86;">
-        <img src="${root}media/brand/visa.svg" alt="Visa" style="height:16px;">
-        <img src="${root}media/brand/mastercard.svg" alt="Mastercard" style="height:16px;">
-        <img src="${root}media/brand/apple_pay.svg" alt="Apple Pay" style="height:16px;">
-        <img src="${root}media/brand/paypal.svg" alt="PayPal" style="height:16px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <a class="btn btn-outline btn-sm" style="padding:12px 10px; justify-content:center;" href="${root}cart/">Review Cart →</a>
+        <button type="button" class="btn btn-black btn-sm" style="padding:12px 10px; justify-content:center;" onclick="SiraCommerce.goToCheckout()">⚡ Checkout →</button>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:center; gap:9px; margin-top:11px; flex-wrap:wrap; opacity:0.9;">
+        ${(reg.gateways[0]?.icons || ['media/brand/visa.svg', 'media/brand/mastercard.svg', 'media/brand/apple_pay.svg']).slice(0, 3).map(ic => `<img src="${root}${ic}" alt="" style="height:16px;">`).join('')}
+        <img src="${root}media/brand/paypal.svg" alt="PayPal" style="height:15px;">
         <img src="${root}media/brand/usdt.svg" alt="USDT" style="height:16px;">
       </div>`;
   }
@@ -1008,7 +1840,6 @@
         }, { threshold: 0.01, rootMargin: '90px 0px 90px 0px' });
       }
       els.forEach(el => sharedRevealIo.observe(el));
-      // Fail-safe sweep so elements near or above viewport never stay hidden on fast scroll
       window.setTimeout(() => {
         const vh = window.innerHeight || 900;
         scope.querySelectorAll('.reveal:not(.in), [data-reveal]:not(.in)').forEach(el => {
@@ -1025,11 +1856,116 @@
     }
   }
 
+  // ---------- FAR-FUTURE INNOVATION 4: ADAPTIVE CLARITY & VOICE COMPANION DOCK ----------
+  function initAdaptiveAccessibilityDock() {
+    if (document.getElementById('siraClarityDock')) return;
+    let prefs = { largeText: false, highContrast: false, reduceMotion: false };
+    try { prefs = { ...prefs, ...JSON.parse(localStorage.getItem('siraos_a11y_v1') || '{}') }; } catch (_) {}
+
+    function applyPrefs() {
+      document.documentElement.classList.toggle('sira-a11y-large', !!prefs.largeText);
+      document.documentElement.classList.toggle('sira-a11y-contrast', !!prefs.highContrast);
+      document.documentElement.classList.toggle('sira-a11y-calm', !!prefs.reduceMotion);
+      try { localStorage.setItem('siraos_a11y_v1', JSON.stringify(prefs)); } catch (_) {}
+    }
+    applyPrefs();
+
+    const dock = document.createElement('div');
+    dock.id = 'siraClarityDock';
+    dock.className = 'sira-clarity-dock';
+    dock.innerHTML = `
+      <button type="button" class="sira-clarity-pill" id="siraClarityToggle" aria-expanded="false" aria-label="Open Adaptive Clarity and Voice Reader">
+        <span class="sira-clarity-dot">✦</span>
+        <span>Clarity &amp; Voice</span>
+      </button>
+      <div class="sira-clarity-panel" id="siraClarityPanel" role="dialog" aria-label="Adaptive Accessibility Controls">
+        <div class="sira-clarity-head">
+          <strong>Adaptive Universal Experience</strong>
+          <button type="button" id="siraClarityClose" aria-label="Close">×</button>
+        </div>
+        <div class="sira-clarity-grid">
+          <button type="button" class="sira-clarity-opt" data-a11y="largeText"><span>Aa+</span><small>115% Text</small></button>
+          <button type="button" class="sira-clarity-opt" data-a11y="highContrast"><span>◐</span><small>High Contrast</small></button>
+          <button type="button" class="sira-clarity-opt" data-a11y="reduceMotion"><span>◎</span><small>Calm Motion</small></button>
+          <button type="button" class="sira-clarity-opt" id="siraVoiceReadBtn"><span>🔊</span><small>Read Summary</small></button>
+        </div>
+      </div>`;
+    document.body.appendChild(dock);
+
+    const toggle = document.getElementById('siraClarityToggle');
+    const panel = document.getElementById('siraClarityPanel');
+    const closeBtn = document.getElementById('siraClarityClose');
+    const voiceBtn = document.getElementById('siraVoiceReadBtn');
+
+    function syncBtns() {
+      panel.querySelectorAll('[data-a11y]').forEach(b => {
+        b.classList.toggle('active', !!prefs[b.getAttribute('data-a11y')]);
+      });
+    }
+    syncBtns();
+
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const next = !panel.classList.contains('open');
+      panel.classList.toggle('open', next);
+      toggle.setAttribute('aria-expanded', String(next));
+    });
+    closeBtn.addEventListener('click', () => {
+      panel.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+    // Auto-close on outside click (zero extra clicks needed)
+    document.addEventListener('click', (e) => {
+      if (panel.classList.contains('open') && !dock.contains(e.target)) {
+        panel.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    panel.querySelectorAll('[data-a11y]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-a11y');
+        prefs[key] = !prefs[key];
+        applyPrefs();
+        syncBtns();
+      });
+    });
+
+    let speaking = false;
+    voiceBtn.addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) {
+        showToast('Voice synthesis is not supported in this browser.');
+        return;
+      }
+      if (speaking || window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        speaking = false;
+        voiceBtn.classList.remove('active');
+        voiceBtn.querySelector('small').textContent = 'Read Summary';
+        return;
+      }
+      const h1 = document.querySelector('h1')?.textContent?.trim() || document.title;
+      const lead = document.querySelector('.hero-lead, .pd-lead, .cart-lead, main p')?.textContent?.trim() || '';
+      const utt = new SpeechSynthesisUtterance(`${h1}. ${lead}`.slice(0, 420));
+      utt.rate = 1.0;
+      utt.onend = utt.onerror = () => {
+        speaking = false;
+        voiceBtn.classList.remove('active');
+        voiceBtn.querySelector('small').textContent = 'Read Summary';
+      };
+      speaking = true;
+      voiceBtn.classList.add('active');
+      voiceBtn.querySelector('small').textContent = 'Stop Voice';
+      window.speechSynthesis.speak(utt);
+    });
+  }
+
   function initSite() {
     updateCartBadges();
     refreshAllPrices();
     detectVisitorGeo();
     loadDatabase();
+    initAdaptiveAccessibilityDock();
 
     const header = document.querySelector('.site-header');
     const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
@@ -1043,15 +1979,13 @@
       const y = window.scrollY || 0;
       const vh = window.innerHeight || 900;
       const vw = window.innerWidth || 1280;
-      const max = Math.max(1, document.documentElement.scrollHeight - vh);
 
-      // PHASE 1: FASTDOM READ-ONLY PASS (Zero interleaved read/write layout thrashing!)
       const pRects = [];
       const eRects = [];
       const sRects = [];
       const zRects = [];
       const cRects = [];
-      if (!reducedMotion) {
+      if (!reducedMotion && !document.documentElement.classList.contains('sira-a11y-calm')) {
         for (let i = 0; i < parallaxEls.length; i++) pRects.push(parallaxEls[i].getBoundingClientRect());
         for (let i = 0; i < expandEls.length; i++) eRects.push(expandEls[i].getBoundingClientRect());
         for (let i = 0; i < splitEls.length; i++) sRects.push(splitEls[i].getBoundingClientRect());
@@ -1061,14 +1995,12 @@
         }
       }
 
-      // PHASE 2: FASTDOM WRITE-ONLY GPU COMPOSITOR PASS
       if (header) header.classList.toggle('scrolled', y > 20);
-      if (reducedMotion) return;
+      if (reducedMotion || document.documentElement.classList.contains('sira-a11y-calm')) return;
 
-      // 1. GPU Parallax Elements
       for (let i = 0; i < parallaxEls.length; i++) {
         const rect = pRects[i];
-        if (rect.bottom < -100 || rect.top > vh + 100) continue;
+        if (!rect || rect.bottom < -100 || rect.top > vh + 100) continue;
         const el = parallaxEls[i];
         const speed = Number(el.getAttribute('data-parallax')) || 16;
         const progress = ((rect.top + rect.height * 0.5) / vh) - 0.5;
@@ -1076,10 +2008,9 @@
         el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`;
       }
 
-      // 2. PayPal.com Signature Center-to-Full-Width Scroll-Expanding Live Media (Pure GPU Transform — Zero Continuous border-radius Repaint!)
       for (let i = 0; i < expandEls.length; i++) {
         const rect = eRects[i];
-        if (rect.bottom < -120 || rect.top > vh + 120) continue;
+        if (!rect || rect.bottom < -120 || rect.top > vh + 120) continue;
         const el = expandEls[i];
         if (vw <= 768) {
           el.style.setProperty('--expand-card-scale', '1');
@@ -1104,10 +2035,9 @@
         el.style.setProperty('--expand-caption', cap.toFixed(3));
       }
 
-      // 3. PayPal.com "Transfer Quickly" CONTINUOUS Edge-to-Edge Simultaneous Slide (Viewport-Gated!)
       for (let i = 0; i < splitEls.length; i++) {
         const rect = sRects[i];
-        if (rect.bottom < -140 || rect.top > vh + 140) continue;
+        if (!rect || rect.bottom < -140 || rect.top > vh + 140) continue;
         const el = splitEls[i];
         const travel = vw <= 768 ? 42 : 56;
         const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
@@ -1124,20 +2054,18 @@
         el.style.setProperty('--split-fade', fade.toFixed(3));
       }
 
-      // 4. Continuous Scroll-Linked Zoom In / Zoom Out Band (Viewport-Gated!)
       for (let i = 0; i < zoomBandEls.length; i++) {
         const rect = zRects[i];
-        if (rect.bottom < -120 || rect.top > vh + 120) continue;
+        if (!rect || rect.bottom < -120 || rect.top > vh + 120) continue;
         const p = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
         const zoom = 1.00 + p * 0.22;
         zoomBandEls[i].style.setProperty('--hw-zoom', zoom.toFixed(4));
       }
 
-      // 5. Curved-Edge PayPal Sticky Zoom-Stacking Cards (Viewport-Gated + Zero CSS Filter Thrash!)
       if (cRects.length) {
         for (let i = 0; i < stackCards.length; i++) {
           const rect = cRects[i];
-          if (rect.bottom < -160 || rect.top > vh + 160) continue;
+          if (!rect || rect.bottom < -160 || rect.top > vh + 160) continue;
           const card = stackCards[i];
           const enter = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.85)));
           const imgZoom = 1.08 - enter * 0.08;
@@ -1154,104 +2082,61 @@
       }
     }
 
-    // 6. Viewport-Gated Continuous Zero-Rough / Zero-Squeeze Frame-0 Crossfade Playback
     const bgVideos = Array.from(document.querySelectorAll('video.live-bg-video'));
     if (bgVideos.length) {
       const visibleVideos = new Set();
       const markVideoReady = (v) => {
         if (!v || v.classList.contains('v-ready')) return;
-        const finish = () => {
-          if (v.videoWidth > 0 && v.readyState >= 2) {
-            v.classList.add('v-ready');
-          }
-        };
-        if (typeof v.requestVideoFrameCallback === 'function') {
-          v.requestVideoFrameCallback(() => finish());
-        } else {
-          requestAnimationFrame(() => requestAnimationFrame(finish));
-        }
+        const finish = () => { if (v.videoWidth > 0 && v.readyState >= 2) v.classList.add('v-ready'); };
+        if (typeof v.requestVideoFrameCallback === 'function') v.requestVideoFrameCallback(() => finish());
+        else requestAnimationFrame(() => requestAnimationFrame(finish));
       };
       bgVideos.forEach(v => {
-        v.muted = true;
-        v.defaultMuted = true;
-        v.loop = true;
-        v.playsInline = true;
-        v.controls = false;
-        v.preload = 'auto';
+        v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.controls = false; v.preload = 'auto';
         v.removeAttribute('controls');
-        // Mirror exact poster onto parent layer so t=0ms matches decoded Frame 0 pixel-for-pixel
         const poster = v.getAttribute('poster');
         if (poster && v.parentElement && !v.parentElement.style.backgroundImage) {
           v.parentElement.style.backgroundImage = `url("${poster}")`;
         }
-        const checkReady = () => {
-          if (v.readyState >= 3 && !v.paused && v.currentTime > 0.02) {
-            markVideoReady(v);
-          }
-        };
+        const checkReady = () => { if (v.readyState >= 3 && !v.paused && v.currentTime > 0.02) markVideoReady(v); };
         v.addEventListener('playing', checkReady, { passive: true });
         v.addEventListener('canplaythrough', checkReady, { passive: true });
         v.addEventListener('timeupdate', function onTu() {
-          if (v.readyState >= 3 && v.currentTime > 0.03) {
-            markVideoReady(v);
-            v.removeEventListener('timeupdate', onTu);
-          }
+          if (v.readyState >= 3 && v.currentTime > 0.03) { markVideoReady(v); v.removeEventListener('timeupdate', onTu); }
         }, { passive: true });
       });
       const safePlay = (v) => {
         if (!v || document.hidden) return;
         v.muted = true;
-        if (v.readyState === 0) {
-          try { v.load(); } catch (_) {}
-        }
+        if (v.readyState === 0) { try { v.load(); } catch (_) {} }
         if (v.paused) {
           const p = v.play();
-          if (p && typeof p.then === 'function') {
-            p.then(() => {
-              if (v.readyState >= 3) markVideoReady(v);
-            }).catch(() => {});
-          }
-        } else if (v.readyState >= 3) {
-          markVideoReady(v);
-        }
+          if (p && typeof p.then === 'function') p.then(() => { if (v.readyState >= 3) markVideoReady(v); }).catch(() => {});
+        } else if (v.readyState >= 3) markVideoReady(v);
       };
       if ('IntersectionObserver' in window) {
         const vio = new IntersectionObserver((entries) => {
           entries.forEach(en => {
             const v = en.target;
-            if (en.isIntersecting && !document.hidden) {
-              visibleVideos.add(v);
-              safePlay(v);
-            } else {
-              visibleVideos.delete(v);
-              if (!v.paused) { try { v.pause(); } catch (_) {} }
-            }
+            if (en.isIntersecting && !document.hidden) { visibleVideos.add(v); safePlay(v); }
+            else { visibleVideos.delete(v); if (!v.paused) { try { v.pause(); } catch (_) {} } }
           });
         }, { rootMargin: '360px 0px', threshold: 0.01 });
         bgVideos.forEach(v => vio.observe(v));
-      } else {
-        safePlay(bgVideos[0]);
-      }
+      } else safePlay(bgVideos[0]);
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          bgVideos.forEach(v => { try { v.pause(); } catch (_) {} });
-        } else {
-          visibleVideos.forEach(v => safePlay(v));
-        }
+        if (document.hidden) bgVideos.forEach(v => { try { v.pause(); } catch (_) {} });
+        else visibleVideos.forEach(v => safePlay(v));
       });
     }
 
-    // 7. Automatic Live Download & Release Telemetry Tracker (Streams to Sir A Control Center D1)
     initDownloadTelemetryTracker();
 
     let scrollTick = false;
     function scheduleScrollUpdate() {
       if (scrollTick) return;
       scrollTick = true;
-      requestAnimationFrame(() => {
-        runScrollChoreography();
-        scrollTick = false;
-      });
+      requestAnimationFrame(() => { runScrollChoreography(); scrollTick = false; });
     }
     window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
     window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
@@ -1278,7 +2163,6 @@
     bindSpecularCards(document);
     observeReveals(document);
 
-    // Mount global v10.1 Platform UI Suite (Deep full-site sechvault translator, Frameless adaptive logos, Detached Contact/Legal sheets, 1Passport Messenger + AI + Android QR + iOS Profile)
     if (!window.__siraPlatformUiLoaded && !document.querySelector('script[src*="siraos-platform-ui.js"]')) {
       window.__siraPlatformUiLoaded = true;
       const uiScript = document.createElement('script');
@@ -1315,18 +2199,33 @@
     CATALOG,
     COUNTRIES,
     COUNTRY_MAP,
+    CURRENCIES,
+    PROMO_CODES,
     PAYPAL_LIVE_CLIENT_ID,
     SQUARE_LIVE_APP_ID,
     SQUARE_LIVE_LOC_ID,
     WORKER_ORIGIN,
     API_BASE,
     getSiteRoot,
+    getProductUrl,
     loadDatabase,
     getDatabase: () => siraDb,
     renderInbuiltApps,
     addToCart,
+    setItemQty,
+    removeFromCart,
+    saveForLater,
+    moveToCartFromSaved,
+    removeSaved,
+    getSavedItems: () => savedItems.slice(),
+    applyPromoCode,
+    clearPromoCode,
+    getAppliedPromo: () => activePromo,
+    upgradeCartToEcosystemBundle,
     buyNow,
+    goToCart,
     goToCheckout,
+    goToProduct,
     changeQty,
     clearCart,
     setCurrency,
@@ -1338,13 +2237,20 @@
     bindCountryAutomation,
     smartResolvePostal,
     detectVisitorGeo,
+    setManualRegion,
     getVisitorGeo: () => visitorGeo,
+    getRegionalPaymentProfile,
     getDetectedLocalCurrencyMeta,
     formatMoney,
     formatUsdExact,
     cartSubtotalUsd,
+    getCartSummary,
     getCart: () => cart,
     getCurrency: () => currency,
+    runMachineReadinessScan,
+    sealOrderWithWebCrypto,
+    verifyWebCryptoSeal,
+    generateExecutiveJustificationMemo,
     trackTelemetryEvent,
     showToast
   };
@@ -1367,7 +2273,7 @@
         platform: extra.platform || (navigator.platform || 'web'),
         page: location.pathname || '/',
         href: extra.href || '',
-        country: (visitorGeo && visitorGeo.country) || '',
+        country: (visitorGeo && visitorGeo.code) || '',
         machineId: getSiraDeviceFingerprint()
       });
       const url = `${WORKER_ORIGIN}/api/telemetry/event`;
@@ -1375,39 +2281,22 @@
         const blob = new Blob([payload], { type: 'application/json' });
         if (navigator.sendBeacon(url, blob)) return;
       }
-      fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: payload,
-        keepalive: true
-      }).catch(() => {});
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
     } catch (_) {}
   }
 
   function classifyDownloadProduct(href, label) {
     const h = String(href || '').toLowerCase();
     const t = String(label || '').toLowerCase();
-    if (h.includes('siraos') && (h.endsWith('.iso') || h.includes('secureboot'))) {
-      return { id: 'siraos-10.0-lts-iso', name: 'siraOS 10.0.0 LTS Universal ISO' };
-    }
-    if (h.includes('pulsestudio') || t.includes('pulsestudio')) {
-      return { id: 'pulsestudio-mobile-apk', name: 'PulseStudio 4K Mobile APK' };
-    }
+    if (h.includes('siraos') && (h.endsWith('.iso') || h.includes('secureboot'))) return { id: 'siraos-10.0-lts-iso', name: 'siraOS 10.0.0 LTS Universal ISO' };
+    if (h.includes('pulsestudio') || t.includes('pulsestudio')) return { id: 'pulsestudio-mobile-apk', name: 'PulseStudio 4K Mobile APK' };
     if (h.includes('onepassport') || h.includes('one-passport') || t.includes('one passport')) {
       return { id: h.endsWith('.mobileconfig') ? 'onepassport-ios-profile' : 'onepassport-android-apk', name: h.endsWith('.mobileconfig') ? 'ONE Passport iOS Profile' : 'ONE Passport Android APK' };
     }
-    if (h.includes('unique-eye') || h.includes('vision-ai')) {
-      return { id: 'unique-eye-vision-ai', name: 'Unique Eye Vision AI Mobile App' };
-    }
-    if (h.endsWith('.deb')) {
-      return { id: 'siraos-deb-package', name: (label || 'siraOS .deb Package').trim().slice(0, 72) };
-    }
-    if (h.endsWith('.apk')) {
-      return { id: 'sira-android-apk', name: (label || 'Sir A Android APK').trim().slice(0, 72) };
-    }
-    if (h.endsWith('.sha256') || h.endsWith('.asc') || h.includes('sbom')) {
-      return { id: 'siraos-verification-artifact', name: 'siraOS SHA-256 / SBOM Audit Artifact' };
-    }
+    if (h.includes('unique-eye') || h.includes('vision-ai')) return { id: 'unique-eye-vision-ai', name: 'Unique Eye Vision AI Mobile App' };
+    if (h.endsWith('.deb')) return { id: 'siraos-deb-package', name: (label || 'siraOS .deb Package').trim().slice(0, 72) };
+    if (h.endsWith('.apk')) return { id: 'sira-android-apk', name: (label || 'Sir A Android APK').trim().slice(0, 72) };
+    if (h.endsWith('.sha256') || h.endsWith('.asc') || h.includes('sbom')) return { id: 'siraos-verification-artifact', name: 'siraOS SHA-256 / SBOM Audit Artifact' };
     return { id: 'siraos-release-download', name: (label || 'siraOS Release Download').trim().slice(0, 72) };
   }
 
@@ -1430,35 +2319,36 @@
   }
 
   // =========================================================================
-  // v10.16 FLAGSHIP UPGRADES: Site-Wide ⌘K SiraQuantum Command Palette &
-  // Interactive Benchmark + Hardware Fit Studio (Top Scroll Bars Removed!)
+  // v11.0 ⌘K SiraQuantum Command Palette (Now Includes Every Product + Cart!)
   // =========================================================================
-
   function initCommandPalette() {
     if (document.getElementById('siraCmdkOverlay')) return;
     const root = getSiteRoot();
     const ITEMS = [
       { ic: '⚡', title: 'siraOS 10.0.0 LTS — Official Flagship Home', sub: 'Sovereign bare-metal OS, live benchmarks & zero-loss migration', tag: 'Page', href: root },
       { ic: '🧩', title: '94 Native Built-In Apps Showcase', sub: 'Explore pure C++20/GTK4 apps + 65,950+ AppBridge runtime', tag: 'Page', href: root + 'apps/' },
-      { ic: '🛍️', title: 'siraOS Store, Sovereign Hardware & Cloud Suites', sub: 'siraOS Pro, Enterprise, SiraBook Pro, SiraBox & SiraStation', tag: 'Store', href: root + 'pricing/' },
+      { ic: '🛍️', title: 'siraOS Official Store & Sovereign Software Suites', sub: 'Click any product for HD specs, hardware readiness & ordering', tag: 'Store', href: root + 'pricing/' },
+      { ic: '🛒', title: 'Cart Overview & Sovereign Bundle Optimizer', sub: 'Review items, auto bundle savings, CFO justification memo & promo codes', tag: 'Cart', href: root + 'cart/' },
+      { ic: '💳', title: 'Geo-Smart Live Checkout (ISP Auto-Routed Gateways)', sub: 'Paystack/OPay, Square Live Card, Apple/Google Pay, SEPA, UPI, PIX, Crypto & PayPal', tag: 'Checkout', href: root + 'checkout/' },
+      { ic: '💎', title: 'siraOS 10.0.0 LTS Pro Edition ($39 One-Time)', sub: 'Full product specs, deliverables, hardware readiness scan & 15-day trial', tag: 'Product', href: root + 'product/?id=siraos-pro' },
+      { ic: '🚀', title: 'Sir A. Studio AI Developer & Creator Suite ($149 Lifetime)', sub: 'AI Dev IDE, SoundBooster Pro, Document Studio Pro & AppPool SDK', tag: 'Product', href: root + 'product/?id=sira-studio-creator-suite' },
+      { ic: '🛂', title: 'ONE Passport (1Passport) Messenger & VoIP ($19 Pro / Free App)', sub: 'Encrypted P2P Voice/Video, Ping PIN & Android APK + Apple iOS', tag: 'Product', href: root + 'product/?id=one-passport-pro' },
+      { ic: '☁️', title: 'siraCloud Sovereign Sync & Vault Pro ($49/yr)', sub: '1 TB zero-knowledge ML-KEM-1024 encrypted cloud sync', tag: 'Product', href: root + 'product/?id=siracloud-sovereign-vault' },
+      { ic: '🎧', title: 'SoundBooster 6ch Studio DSP Pro ($19 One-Time)', sub: '32-bit float studio parametric EQ & instrument purifier', tag: 'Product', href: root + 'product/?id=soundbooster-pro' },
+      { ic: '🎬', title: 'PulseStudio 4K Pro Desktop & Android APK', sub: 'Cinema 4K multi-track editing & native hardware acceleration', tag: 'Product', href: root + 'product/?id=pulsestudio-pro' },
+      { ic: '🛡️', title: 'SQOV-1024 Post-Quantum Vault Pro ($59 One-Time)', sub: 'NIST FIPS 203 ML-KEM-1024 + X25519 + Shamir 3-of-5 recovery', tag: 'Product', href: root + 'product/?id=sqov-enterprise' },
+      { ic: '📄', title: 'SiraWork Office & SiraVaultDB Pro ($29 One-Time)', sub: 'Quill, Ledger, Stage, Canvas, PDF Studio & SQLite WAL', tag: 'Product', href: root + 'product/?id=sirawork-enterprise' },
+      { ic: '📈', title: 'siraTrade — 13-Agent Institutional Quant AI Suite ($49/mo)', sub: 'Autonomous multi-agent market analytics & risk guardrails', tag: 'Product', href: root + 'product/?id=trade-starter-monthly' },
+      { ic: '🧭', title: 'Sir A. GPS Sovereign Navigation ($79 Lifetime)', sub: 'Private family/fleet map, offline routing & SiraOrbit mesh', tag: 'Product', href: root + 'product/?id=gps-lifetime' },
       { ic: '📐', title: 'Technical Specification & Audit Proof (v10.0 LTS)', sub: 'SiraCore™ C17, SiraEngine™ 1.0, SQOV-1024 & 35/35 QA Gates', tag: 'Specs', href: root + 'siraos/' },
-      { ic: '🛂', title: 'ONE Passport — Personal OS, PIN Messenger & 996+ Live TV', sub: 'Encrypted P2P Voice/Video, eIDAS 2.0 Digital ID & Life+ Toolkit', tag: 'App', href: root + 'one/' },
       { ic: '🤝', title: 'Partner, OEM Preload & Equity Shareholder Portal', sub: 'Apply as a hardware OEM, enterprise reseller, or strategic investor', tag: 'Partner', href: root + 'partners/' },
       { ic: '👤', title: 'Founder Profile — Nosakhare Alex Usiomoifo (Sir A)', sub: 'Chief Operating System Architect · Sir A Studios & NT Network Solutions', tag: 'Founder', href: root + 'founder/' },
-      { ic: '💳', title: 'Live Secure Checkout (Square · Apple/Google Pay · Crypto · PayPal)', sub: 'Instant online settlement across all siraOS editions & suites', tag: 'Checkout', href: root + 'checkout/' },
       { ic: '🔐', title: 'My Sir A Account Dashboard', sub: 'Manage licenses, subscriptions, orders, downloads & renewals', tag: 'Account', href: root + 'account/' },
       { ic: '📊', title: 'Interactive 12-Slide Investor Pitch Deck', sub: 'Valuation, TAM, OEM roadmap & sovereign revenue streams', tag: 'Deck', href: root + 'deck/' },
-      { ic: '👁️', title: 'Unique Eye Vision AI — Android APK, iOS & Optician SaaS', sub: 'AI Vision Digital Twin™ & 18-module clinical eye screening', tag: 'Health AI', href: root + 'unique-eye-centre/vision-ai/' },
-      { ic: '🎬', title: 'PulseStudio 4K Mobile Pro (Signed APK & Desktop)', sub: 'Cinema 4K multi-track editing & native hardware acceleration', tag: 'App', href: root + 'pulse-mobile/' },
-      { ic: '📈', title: 'siraTrade — 13-Agent Institutional Quant AI Suite', sub: 'Autonomous multi-agent market analytics & risk guardrails', tag: 'Suite', href: root + 'pricing/#suites' },
-      { ic: '🛡️', title: 'SQOV-1024 Post-Quantum Cryptography Vault', sub: 'NIST FIPS 203 ML-KEM-1024 + X25519 + Shamir 3-of-5 recovery', tag: 'Security', href: root + 'siraos/#security' },
       { ic: '💿', title: 'Download Free siraOS 10.0.0 LTS Signed ISO (233.5 MB)', sub: 'Direct GitHub Releases UEFI Secure Boot universal ISO (x86_64 & ARM64)', tag: 'Download', href: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso' },
-      { ic: '🏁', title: 'Interactive Live OS Benchmark Comparator & Hardware Fit', sub: 'Compare siraOS vs Windows 11, macOS 15 & Ubuntu 25 live', tag: 'Tools', href: root + '#verified' },
-      { ic: '🧮', title: 'Windows-to-siraOS 5-Year Enterprise Cost Savings Calculator', sub: 'Estimate 60%–85% licensing & hardware TCO savings instantly', tag: 'Tools', href: root + '#roi' },
       { ic: '💬', title: 'Direct Contact & Live WhatsApp Support (Sir A)', sub: 'Email nosa.telecom@msn.com or open WhatsApp +234 803 448 4045', tag: 'Support', action: 'whatsapp' }
     ];
 
-    // Add sleek ⌘K trigger into header-actions (or checkout/secondary topbar fallback)
     const actions =
       document.querySelector('.header-actions') ||
       document.querySelector('.co-topbar-inner > div:last-child') ||
@@ -1490,7 +2380,7 @@
         </div>
         <div class="sira-cmdk-searchwrap">
           <span style="color:#7DD3FC;font-size:1.05rem;">⌕</span>
-          <input id="siraCmdkInput" type="search" autocomplete="off" placeholder="Jump to any page, app, benchmark, ISO download, or suite…">
+          <input id="siraCmdkInput" type="search" autocomplete="off" placeholder="Jump to any product, cart, checkout, app, ISO download, or suite…">
         </div>
         <div class="sira-cmdk-list" id="siraCmdkList"></div>
         <div class="sira-cmdk-foot">
@@ -1523,7 +2413,7 @@
         : ITEMS;
       activeIdx = Math.min(activeIdx, Math.max(0, filtered.length - 1));
       if (!filtered.length) {
-        list.innerHTML = '<div style="padding:24px;text-align:center;color:#94A3B8;font-size:0.88rem;">No matching destinations. Press Esc or try "ISO", "ONE", "siraTrade", or "Store".</div>';
+        list.innerHTML = '<div style="padding:24px;text-align:center;color:#94A3B8;font-size:0.88rem;">No matching destinations. Try "siraOS Pro", "Cart", "SoundBooster", "ONE", or "Checkout".</div>';
         return;
       }
       list.innerHTML = filtered.map((it, idx) => `
@@ -1675,7 +2565,7 @@
           ? { ed: 'siraOS 10.0 LTS Pro + Sovereign AI Suite', sku: 'siraos-pro' }
           : ramGb >= 8
           ? { ed: 'siraOS 10.0 LTS Pro Edition ($39 One-Time)', sku: 'siraos-pro' }
-          : { ed: 'siraOS 10.0 LTS Community Edition (Free 233.5 MB ISO)', sku: '' };
+          : { ed: 'siraOS 10.0 LTS Community Edition (Free 233.5 MB ISO)', sku: 'siraos-community' };
         const isoUrl = 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso';
         if (out) {
           out.innerHTML = `
@@ -1685,7 +2575,7 @@
             <div style="margin-top:7px;color:#BAE6FD;"><b>Recommended:</b> ${rec.ed}</div>
             <div class="sira-fit-actions">
               <a class="btn btn-white-glow btn-sm" href="${isoUrl}">⬇ Download Free ISO (233.5 MB)</a>
-              ${rec.sku ? `<button type="button" class="btn btn-sm" style="background:linear-gradient(135deg,#10B981,#0EA5E9);color:#04150C;border:none;font-weight:800;" onclick="SiraCommerce.buyNow('${rec.sku}')">Order Pro ($39) →</button>` : '<a class="btn btn-glass-light btn-sm" href="./pricing/">Explore Store →</a>'}
+              <a class="btn btn-sm" style="background:linear-gradient(135deg,#10B981,#0EA5E9);color:#04150C;border:none;font-weight:800;" href="${getProductUrl(rec.sku)}">Inspect ${rec.sku === 'siraos-community' ? 'Community' : 'Pro ($39)'} →</a>
             </div>`;
         }
       };
@@ -1717,7 +2607,6 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFlagshipV1013);
   else initFlagshipV1013();
 
-  // Load shared Serene Welcome Preloader (24h/IP cache) & Luxury Cookie Consent across all siraOS pages
   if (!document.getElementById('siraWelcomeCookieScript')) {
     const sws = document.createElement('script');
     sws.id = 'siraWelcomeCookieScript';

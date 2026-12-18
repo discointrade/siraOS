@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fc">
+  <title>Product Specifications &amp; Sovereign Ordering — siraOS 10.0.0 LTS</title>
+  <meta name="description" content="Explore detailed architecture specifications, Retina imagery, deliverables, live machine readiness diagnostics, and geo-smart instant checkout for siraOS 10.0.0 LTS and Sir A Studios products.">
+  <meta name="author" content="Nosakhare Alex Usiomoifo (Sir A)">
+  <link rel="canonical" href="https://discointrade.github.io/siraOS/product/">
+  <link rel="icon" href="../favicon.svg?v=10.16" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/siraos-bright.css?v=11.0">
+  <style>
+    body {
+      background:
+        radial-gradient(960px 460px at 8% 0%, rgba(0, 156, 222, 0.10), transparent 58%),
+        radial-gradient(880px 440px at 94% 4%, rgba(0, 82, 255, 0.08), transparent 56%),
+        #f5f8fd;
+    }
+    .pd-quick-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 520px) { .pd-quick-specs { grid-template-columns: 1fr; } }
+    .pd-qspec-cell {
+      background: #ffffff;
+      border: 1px solid rgba(10, 22, 51, 0.08);
+      border-radius: 15px;
+      padding: 12px 14px;
+    }
+    .pd-qspec-cell small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin-bottom: 3px;
+    }
+    .pd-qspec-cell strong {
+      font-size: 0.86rem;
+      color: #001435;
+      line-height: 1.3;
+    }
+    .pd-price-panel {
+      background: linear-gradient(135deg, #f8fbff 0%, #f1f7fe 100%);
+      border: 1px solid rgba(0, 82, 255, 0.14);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+    .pd-qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(10, 22, 51, 0.08);
+    }
+    .pd-geo-preview {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #f8faff;
+      border: 1px solid rgba(0, 82, 255, 0.14);
+    }
+    .pd-faq-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 0;
+    }
+    .pd-faq-item:last-child { border-bottom: 0; }
+    .pd-faq-item h4 {
+      font-size: 0.98rem;
+      color: #001435;
+      margin: 0 0 6px;
+    }
+    .pd-faq-item p {
+      font-size: 0.9rem;
+      color: #475569;
+      margin: 0;
+      line-height: 1.6;
+    }
+    .pd-deliverable-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .pd-deliv-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: #f8fbff;
+      border: 1px solid rgba(0, 82, 255, 0.12);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .pd-deliv-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #059669;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-logo-wrap">
+          <img class="logo-black" src="../media/brand/sira-os-mark-black.svg?v=10.16" alt="siraOS Official Logo" width="40" height="40">
+          <img class="logo-white" src="../media/brand/sira-os-mark-white.svg?v=10.16" alt="siraOS Official Logo" width="40" height="40">
+        </span>
+        <span>siraOS</span>
+        <span class="brand-sub">10.0.0 LTS</span>
+      </a>
+      <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+        <a href="../">siraOS</a>
+        <a href="../apps/">Apps</a>
+        <a href="../pricing/" class="active">Store</a>
+        <a href="../cart/">Cart</a>
+        <a href="../siraos/">Specs</a>
+        <a href="../partners/">Partners</a>
+      </nav>
+      <div class="header-actions">
+        <span class="geo-chip" data-geo-pill title="Auto-detected visitor region">🇺🇸 US</span>
+        <select class="curr-select" aria-label="Display currency">
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="GBP">£ GBP</option>
+          <option value="CAD">CA$ CAD</option>
+          <option value="AED">AED</option>
+          <option value="NGN">₦ NGN</option>
+          <option value="INR">₹ INR</option>
+          <option value="KES">KSh KES</option>
+          <option value="BRL">R$ BRL</option>
+        </select>
+        <a class="cart-trigger" href="../cart/" aria-label="Open full cart overview" style="text-decoration:none;">
+          <span>🛒</span>
+          <span class="cart-badge" data-cart-count>0</span>
+        </a>
+        <a class="btn btn-primary btn-sm" href="../checkout/">Checkout</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pd-stage">
+    <!-- 4-Step Commerce Progress Stepper -->
+    <nav class="commerce-stepper" aria-label="Order journey">
+      <a class="cs-step active" href="./"><span class="cs-step-num">1</span><span>Product Specs</span></a>
+      <a class="cs-step" href="../cart/"><span class="cs-step-num">2</span><span>Cart Overview</span></a>
+      <a class="cs-step" href="../checkout/"><span class="cs-step-num">3</span><span>Geo-Smart Checkout</span></a>
+      <span class="cs-step"><span class="cs-step-num">4</span><span>SHA-256 Passport</span></span>
+    </nav>
+
+    <div class="pd-breadcrumb" id="pdBreadcrumb">
+      <a href="../">siraOS Home</a>
+      <span>/</span>
+      <a href="../pricing/">Official Store</a>
+      <span>/</span>
+      <span id="pdCrumbTitle">Loading product…</span>
+    </div>
+
+    <!-- Main Hero Split -->
+    <section class="pd-hero-grid" id="pdHeroSection">
+      <!-- Left: Retina HD Gallery & Quick Spec Highlights -->
+      <div>
+        <div class="pd-gallery-main" id="pdGalleryMain">
+          <img id="pdMainImg" src="../images/paypal-editorial/security-active-desk.jpg" alt="siraOS Product Preview" decoding="async">
+          <span class="p-media-logo" id="pdMainLogoWrap" style="width:48px; height:48px; border-radius:14px;">
+            <img id="pdMainLogo" src="../media/apps/sira-os-logo.svg" alt="" width="34" height="34">
+          </span>
+        </div>
+        <div class="pd-gallery-thumbs" id="pdGalleryThumbs"></div>
+        <div class="pd-quick-specs" id="pdQuickSpecs"></div>
+      </div>
+
+      <!-- Right: Buying & Configuration Panel -->
+      <div class="pd-buy-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <span class="p-badge" id="pdBadge" style="margin:0;">Flagship Product</span>
+          <span class="p-trial-chip" id="pdTrialChip" style="display:none;">✦ 15-Day Free Trial Eligible</span>
+        </div>
+        <h1 id="pdTitle" style="font-size:clamp(1.65rem, 2.8vw, 2.35rem); line-height:1.15; margin:0 0 8px; letter-spacing:-0.03em;">Loading Product…</h1>
+        <p class="pd-lead" id="pdTagline" style="font-size:0.98rem; color:var(--muted); margin:0 0 12px; line-height:1.55;"></p>
+
+        <div class="pd-price-panel">
+          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div>
+              <div class="p-price-row" style="margin:0;">
+                <span class="p-price" id="pdPriceValue" data-price-usd="39" style="font-size:2.1rem;">$39</span>
+                <span class="p-unit" id="pdPriceUnit">one-time · 10.x LTS</span>
+              </div>
+              <div id="pdLocalPriceLine" style="font-size:0.8rem; font-weight:700; color:#475569; margin-top:4px;"></div>
+            </div>
+            <button type="button" id="pdListenBtn" class="btn btn-soft btn-sm" onclick="speakProductSummary()" style="gap:6px;">
+              <span>🔊</span><span>Listen</span>
+            </button>
+          </div>
+
+          <div class="pd-qty-row" id="pdQtyWrap">
+            <div>
+              <strong style="font-size:0.84rem; color:#001435;">Seats / Quantity</strong>
+              <div id="pdVolumeHint" style="font-size:0.74rem; color:#059669; font-weight:700;">3+ seats save 10% · 5+ seats save 15% automatically</div>
+            </div>
+            <div class="qty-box" style="padding:4px 8px;">
+              <button type="button" onclick="adjustPdQty(-1)" aria-label="Decrease quantity">−</button>
+              <span id="pdQtyNum" style="font-size:0.95rem; font-weight:900; min-width:26px; text-align:center;">1</span>
+              <button type="button" onclick="adjustPdQty(1)" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div id="pdActionsWrap" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+        <!-- ISP Geo-Smart Active Gateways Preview -->
+        <div class="pd-geo-preview" id="pdGeoPreview">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <strong id="pdGeoHeadline" style="font-size:0.82rem; color:#001435;">📍 Active Payment Gateways for Your Location</strong>
+            <select id="pdRegionSwitch" aria-label="Preview payment gateways by country" style="font-size:0.76rem; font-weight:700; padding:4px 8px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#001435;"></select>
+          </div>
+          <div id="pdGeoIcons" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;"></div>
+          <div id="pdGeoNote" style="font-size:0.76rem; color:#475569; line-height:1.45;"></div>
+        </div>
+
+        <!-- Trust Micro-Guarantees -->
+        <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:14px; font-size:0.76rem; font-weight:700; color:#334155;">
+          <div>🔐 WebCrypto SHA-256 Receipt</div>
+          <div>⚡ Instant License Activation</div>
+          <div>🛡️ NIST ML-KEM-1024 Ready</div>
+          <div>🌍 Direct Global Sir A Support</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Interactive Detail Tabs -->
+    <div class="pd-tabs-bar" role="tablist" aria-label="Product detail sections">
+      <button type="button" class="pd-tab-btn active" data-pd-tab="overview" onclick="switchPdTab('overview')">Overview &amp; Highlights</button>
+      <button type="button" class="pd-tab-btn" data-pd-tab="specs" onclick="switchPdTab('specs')">Technical Specifications</button>
+      <button type="button" class="pd-tab-btn" data-pd-tab="deliverables" onclick="switchPdTab('deliverables')">What's Included</button>
+      <button type="button" class="pd-tab-btn" data-pd-tab="scanner" onclick="switchPdTab('scanner')">⚡ Live Machine Readiness Scan</button>
+      <button type="button" class="pd-tab-btn" data-pd-tab="faqs" onclick="switchPdTab('faqs')">FAQs &amp; Licensing</button>
+    </div>
+
+    <section class="pd-tab-panel" id="pdTabOverview"></section>
+    <section class="pd-tab-panel" id="pdTabSpecs" style="display:none;"></section>
+    <section class="pd-tab-panel" id="pdTabDeliverables" style="display:none;"></section>
+    <section class="pd-tab-panel" id="pdTabScanner" style="display:none;">
+      <div class="scanner-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:#7dd3fc;">✦ siraOS Far-Future Pre-Flight Telemetry · Zero Server Tracking</div>
+            <h2 style="color:#ffffff; font-size:1.45rem; margin:6px 0 4px;">Live Hardware &amp; OS Compatibility Scanner</h2>
+            <p style="color:rgba(226,240,255,0.88); font-size:0.88rem; margin:0;">Probes your browser's local hardware threads, WebGL GPU pipeline, display density, and real network RTT to certify compatibility before you order.</p>
+          </div>
+          <button type="button" class="btn btn-white-glow btn-sm" id="pdRunScanBtn" onclick="executeLiveHardwareScan()">⚡ Re-Scan My Device</button>
+        </div>
+        <div id="pdScannerOutput" style="margin-top:16px;"></div>
+      </div>
+    </section>
+    <section class="pd-tab-panel" id="pdTabFaqs" style="display:none;"></section>
+
+    <!-- Related Companion Products -->
+    <section style="margin-top:52px;">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:20px;">
+        <div>
+          <span class="p-badge green" style="margin-bottom:8px;">✦ Stack &amp; Save 10%–15%</span>
+          <h2 style="font-size:clamp(1.45rem, 2.5vw, 2rem); margin:0;">Companion Sovereign Products</h2>
+        </div>
+        <a class="btn btn-outline btn-sm" href="../pricing/">Browse All 17 Store Editions →</a>
+      </div>
+      <div class="grid-3" id="pdRelatedGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer footer-paypal-dark">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../" style="margin-bottom:10px;">
+            <span class="brand-logo-wrap">
+              <img class="logo-black" src="../media/brand/sira-os-mark-black.svg?v=10.16" alt="siraOS Logo" width="40" height="40">
+              <img class="logo-white" src="../media/brand/sira-os-mark-white.svg?v=10.16" alt="siraOS Logo" width="40" height="40">
+            </span>
+            <span>siraOS 10.0.0 LTS</span>
+          </a>
+          <p style="margin:8px 0 12px; max-width:340px;">
+            Sovereign bare-metal operating system, offline local AI, post-quantum cryptography, and native software engineered by <strong>Sir A Studios &amp; NT Network Solutions</strong>.
+          </p>
+        </div>
+        <div>
+          <h4>Commerce Journey</h4>
+          <ul>
+            <li><a href="../pricing/">Official siraOS Store</a></li>
+            <li><a href="../cart/">Cart Overview &amp; Bundle Optimizer</a></li>
+            <li><a href="../checkout/">Geo-Smart Live Checkout</a></li>
+            <li><a href="../account/">My Sir A Account &amp; Orders</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Flagship Software</h4>
+          <ul>
+            <li><a href="./?id=siraos-pro">siraOS 10.0.0 LTS Pro</a></li>
+            <li><a href="./?id=sira-studio-creator-suite">Sir A. Studio Creator Suite</a></li>
+            <li><a href="./?id=one-passport-pro">ONE Passport Messenger</a></li>
+            <li><a href="./?id=soundbooster-pro">SoundBooster 6ch DSP</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Direct Desk</h4>
+          <ul>
+            <li><a href="mailto:nosa.telecom@msn.com">nosa.telecom@msn.com</a></li>
+            <li><a href="../partners/">OEM &amp; Enterprise Partners</a></li>
+            <li><a href="../founder/">Founder Profile (Sir A)</a></li>
+            <li><a href="https://github.com/discointrade/siraOS" target="_blank" rel="noopener">GitHub Repository</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Sir A Studios &amp; NT Network Solutions. All rights reserved.</span>
+        <span>Geo-Adaptive Live Payments · WebCrypto SHA-256 Order Passports</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/siraos-commerce.js?v=11.0"></script>
+  <script>
+    let currentProduct = null;
+    let pdQty = 1;
+    let scannerRan = false;
+
+    const ANDROID_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 00-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.07 10.95 2.5 13.3 2.5 16h19c0-2.7-1.57-5.05-3.9-6.52zM8.5 13.5a1 1 0 110-2 1 1 0 010 2zm7 0a1 1 0 110-2 1 1 0 010 2z"/></svg>';
+    const APPLE_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.97 1.07.08 2.15-.53 2.82-1.34z"/></svg>';
+
+    function switchPdTab(name) {
+      document.querySelectorAll('.pd-tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-pd-tab') === name));
+      ['overview', 'specs', 'deliverables', 'scanner', 'faqs'].forEach(k => {
+        const el = document.getElementById('pdTab' + k.charAt(0).toUpperCase() + k.slice(1));
+        if (el) el.style.display = k === name ? 'block' : 'none';
+      });
+      if (name === 'scanner' && !scannerRan) executeLiveHardwareScan();
+    }
+
+    function adjustPdQty(delta) {
+      pdQty = Math.max(1, Math.min(100, pdQty + delta));
+      document.getElementById('pdQtyNum').textContent = String(pdQty);
+      updatePdDynamicPricing();
+    }
+
+    function updatePdDynamicPricing() {
+      if (!currentProduct) return;
+      const base = Number(currentProduct.priceUsd || 0);
+      const priceEl = document.getElementById('pdPriceValue');
+      const localLine = document.getElementById('pdLocalPriceLine');
+      const hint = document.getElementById('pdVolumeHint');
+      if (base <= 0) {
+        priceEl.textContent = 'Free';
+        priceEl.setAttribute('data-price-usd', '0');
+        localLine.textContent = '100% Free Direct Download · Zero subscription';
+        return;
+      }
+      const raw = base * pdQty;
+      const pct = pdQty >= 5 ? 15 : pdQty >= 3 ? 10 : 0;
+      const net = Number((raw * (1 - pct / 100)).toFixed(2));
+      const cur = SiraCommerce.getCurrency();
+      priceEl.textContent = SiraCommerce.formatMoney(net, cur);
+      priceEl.setAttribute('data-price-usd', String(net));
+
+      const localMeta = SiraCommerce.getDetectedLocalCurrencyMeta();
+      const parts = [];
+      if (pct > 0) parts.push(`✓ Includes ${pct}% Volume Discount (saved ${SiraCommerce.formatMoney(raw - net, cur)})`);
+      if (cur === 'USD' && localMeta.code !== 'USD') {
+        parts.push(`≈ ${SiraCommerce.formatMoney(net, localMeta.code)} ${localMeta.code} (${localMeta.flag} Est. ${localMeta.countryName})`);
+      } else if (cur !== 'USD') {
+        parts.push(`Official USD Settlement: ${SiraCommerce.formatUsdExact(net)}`);
+      } else {
+        parts.push('Instant digital license & WebCrypto SHA-256 receipt');
+      }
+      localLine.innerHTML = parts.join(' · ');
+      if (hint) {
+        hint.textContent = pct > 0
+          ? `✦ ${pct}% Volume Savings Applied (${pdQty} × ${SiraCommerce.formatMoney(base, cur)})`
+          : '3+ seats save 10% · 5+ seats save 15% automatically';
+      }
+    }
+
+    function renderPdGeoPreview() {
+      const geo = SiraCommerce.getVisitorGeo();
+      const reg = SiraCommerce.getRegionalPaymentProfile(geo.code);
+      const sel = document.getElementById('pdRegionSwitch');
+      if (sel && !sel.options.length) {
+        sel.innerHTML = SiraCommerce.COUNTRIES.map(c => `<option value="${c.code}">${c.flag} ${c.name}</option>`).join('');
+        sel.addEventListener('change', () => {
+          SiraCommerce.setManualRegion(sel.value);
+          renderPdGeoPreview();
+          updatePdDynamicPricing();
+        });
+      }
+      if (sel) sel.value = reg.countryCode;
+
+      const ispText = geo.isp ? ` · ISP: ${geo.isp}` : '';
+      document.getElementById('pdGeoHeadline').innerHTML = `${reg.flag} ${reg.countryName} Active Payment Gateways${ispText ? `<span style="font-weight:600; color:#64748b;">${ispText}</span>` : ''}`;
+
+      const seen = new Set();
+      const icons = [];
+      reg.gateways.forEach(g => (g.icons || [g.icon]).forEach(ic => {
+        if (ic && !seen.has(ic)) { seen.add(ic); icons.push(ic); }
+      }));
+      document.getElementById('pdGeoIcons').innerHTML = icons.slice(0, 8).map(ic =>
+        `<span style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:4px 8px; display:inline-flex; align-items:center;"><img src="../${ic}" alt="" style="height:18px; width:auto; max-width:60px; object-fit:contain;"></span>`
+      ).join('');
+      document.getElementById('pdGeoNote').innerHTML = `<strong>Primary Rail:</strong> ${reg.gateways[0]?.name} · ${reg.settlementNote}`;
+    }
+
+    function addCurrentToCartAndGo(target) {
+      if (!currentProduct) return;
+      if (currentProduct.priceUsd <= 0) {
+        window.location.href = currentProduct.downloadUrl || '../pricing/';
+        return;
+      }
+      SiraCommerce.addToCart(currentProduct.id, false, pdQty);
+      if (target === 'cart') window.location.href = '../cart/';
+      else if (target === 'checkout') window.location.href = '../checkout/?sku=' + encodeURIComponent(currentProduct.id);
+      else SiraCommerce.showToast(`Added ${pdQty}× ${currentProduct.name} to your Order Bag!`);
+    }
+
+    function speakProductSummary() {
+      if (!('speechSynthesis' in window) || !currentProduct) return;
+      if (window.speechSynthesis.speaking) { window.speechSynthesis.cancel(); return; }
+      const text = `${currentProduct.name}. ${currentProduct.tagline || ''}. ${currentProduct.longDesc || currentProduct.desc || ''}`.slice(0, 500);
+      const utt = new SpeechSynthesisUtterance(text);
+      window.speechSynthesis.speak(utt);
+    }
+
+    async function executeLiveHardwareScan() {
+      scannerRan = true;
+      const out = document.getElementById('pdScannerOutput');
+      if (!out) return;
+      out.innerHTML = '<div class="sdk-loading" style="background:rgba(255,255,255,0.08); color:#e2e8f0;"><span class="spinner"></span><span>Running real-time hardware &amp; latency telemetry scan…</span></div>';
+      const scan = await SiraCommerce.runMachineReadinessScan();
+      const geo = SiraCommerce.getVisitorGeo();
+      out.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 16px; border-radius:14px; background:rgba(16,185,129,0.16); border:1px solid rgba(52,211,153,0.4);">
+          <strong style="color:#6ee7b7; font-size:0.96rem;">✓ ${scan.compatScore}% Sovereign Readiness Certified — Ready for Instant Deployment</strong>
+          <span style="font-size:0.78rem; color:#bae6fd;">Recommended: <b>${scan.recommendedBuild}</b></span>
+        </div>
+        <div class="scanner-grid">
+          <div class="scanner-metric"><small>Detected Host &amp; Arch</small><strong>${scan.hostOs} · ${scan.arch}</strong></div>
+          <div class="scanner-metric"><small>CPU Threads &amp; RAM</small><strong>${scan.cores} Threads · ${scan.ramDisplay}</strong></div>
+          <div class="scanner-metric"><small>WebGL Graphics Pipeline</small><strong>${scan.gpu}</strong></div>
+          <div class="scanner-metric"><small>Display Clarity</small><strong>${scan.screenRes} @ ${scan.dpr}× DPR</strong></div>
+          <div class="scanner-metric"><small>Predicted Local AI Speed</small><strong>${scan.localAiSpeed}</strong></div>
+          <div class="scanner-metric"><small>Live Edge Latency / ISP</small><strong>${scan.rttMs} ms · ${geo.isp || geo.name}</strong></div>
+        </div>`;
+    }
+
+    function renderProduct(item, db) {
+      currentProduct = item;
+      document.title = `${item.name} — Specifications & Ordering | siraOS 10.0.0 LTS`;
+      document.getElementById('pdCrumbTitle').textContent = item.name;
+      const badgeEl = document.getElementById('pdBadge');
+      badgeEl.textContent = item.badge || 'Official Product';
+      badgeEl.className = item.badgeClass ? `p-badge ${item.badgeClass}` : 'p-badge';
+      document.getElementById('pdTrialChip').style.display = item.trialEligible ? 'inline-flex' : 'none';
+      document.getElementById('pdTitle').textContent = item.name;
+      document.getElementById('pdTagline').textContent = item.tagline || item.desc || '';
+      document.getElementById('pdPriceUnit').textContent = item.unit || 'Official License';
+      document.getElementById('pdQtyWrap').style.display = item.priceUsd > 0 ? 'flex' : 'none';
+
+      // Main Image + Logo + Gallery Switcher
+      const mainImg = document.getElementById('pdMainImg');
+      const heroSrc = '../' + (item.heroImage || 'images/paypal-editorial/security-active-desk.jpg');
+      mainImg.src = heroSrc;
+      mainImg.alt = item.name;
+      const logoImg = document.getElementById('pdMainLogo');
+      if (item.logo) {
+        logoImg.src = '../' + item.logo;
+        document.getElementById('pdMainLogoWrap').style.display = 'grid';
+      } else {
+        document.getElementById('pdMainLogoWrap').style.display = 'none';
+      }
+
+      const gallery = Array.isArray(item.gallery) && item.gallery.length
+        ? item.gallery
+        : [item.heroImage || 'images/paypal-editorial/security-active-desk.jpg'];
+      const thumbsEl = document.getElementById('pdGalleryThumbs');
+      thumbsEl.innerHTML = gallery.length > 1 ? gallery.map((imgPath, i) => `
+        <button type="button" class="pd-thumb-btn${i === 0 ? ' active' : ''}" onclick="setGalleryImage('../${imgPath}', this)" aria-label="View image ${i + 1}">
+          <img src="../${imgPath}" alt="${item.name} gallery ${i + 1}" loading="lazy">
+        </button>`).join('') : '';
+
+      // Quick Specs Cards
+      const specs = Array.isArray(item.specsTable) && item.specsTable.length
+        ? item.specsTable
+        : [
+            { k: 'Platform', v: 'siraOS 10.0.0 LTS · Universal x86_64 & ARM64' },
+            { k: 'License Tier', v: item.unit || 'Commercial Digital License' },
+            { k: 'Security Standard', v: 'NIST FIPS 203 ML-KEM-1024 + AES-256-GCM' },
+            { k: 'Delivery', v: 'Instant Digital Activation + SHA-256 Passport' }
+          ];
+      document.getElementById('pdQuickSpecs').innerHTML = specs.slice(0, 4).map(s => `
+        <div class="pd-qspec-cell"><small>${s.k}</small><strong>${s.v}</strong></div>`).join('');
+
+      // Action Buttons
+      const actionsEl = document.getElementById('pdActionsWrap');
+      let actHtml = '';
+      if (item.downloadUrl) {
+        actHtml += `<a class="btn btn-black btn-lg btn-block" href="${item.downloadUrl}" data-db-iso-link>⬇ Download Free Signed ISO (233.5 MB)</a>`;
+        actHtml += `<a class="btn btn-outline btn-block" href="./?id=siraos-pro">Upgrade to siraOS Pro Commercial ($39) →</a>`;
+      } else {
+        if (item.apkUrl || item.iosUrl) {
+          actHtml += `<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:8px;">
+            ${item.apkUrl ? `<a class="btn btn-emerald" style="gap:6px;" href="../${item.apkUrl}" download>${ANDROID_SVG} Free Android APK</a>` : ''}
+            ${item.iosUrl ? `<a class="btn btn-black" style="gap:6px;" href="../${item.iosUrl}" download>${APPLE_SVG} Apple iOS Profile</a>` : ''}
+          </div>`;
+        }
+        actHtml += `<div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px;">
+          <button type="button" class="btn btn-primary btn-lg" onclick="addCurrentToCartAndGo('cart')">🛒 Add &amp; Review Cart</button>
+          <button type="button" class="btn btn-black btn-lg" onclick="addCurrentToCartAndGo('checkout')">⚡ Buy Now →</button>
+        </div>`;
+        if (item.trialEligible) {
+          actHtml += `<a class="btn btn-emerald btn-block" href="../checkout/?sku=${encodeURIComponent(item.id)}&amp;trial=1">✦ Start Free 15-Day Trial ($0 Today · Zero Card Required) →</a>`;
+        }
+        if (item.partnerUrl) {
+          actHtml += `<a class="btn btn-outline btn-block" href="${item.partnerUrl}">Open Official OEM Partner Intake Form →</a>`;
+        }
+      }
+      actionsEl.innerHTML = actHtml;
+
+      // Tab 1: Overview
+      const featList = Array.isArray(item.features) && item.features.length
+        ? `<ul class="p-list" style="margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px;">${item.features.map(f => `<li>${f}</li>`).join('')}</ul>`
+        : '';
+      document.getElementById('pdTabOverview').innerHTML = `
+        <h2 style="font-size:1.35rem; margin:0 0 12px;">Product Overview &amp; Sovereign Engineering</h2>
+        <p style="font-size:0.98rem; line-height:1.72; color:#334155; margin:0 0 12px;">${item.longDesc || item.desc || ''}</p>
+        ${item.specs ? `<div class="p-specs" style="margin-top:10px;"><strong>Core Architecture:</strong> ${item.specs}</div>` : ''}
+        ${featList}`;
+
+      // Tab 2: Technical Specs
+      document.getElementById('pdTabSpecs').innerHTML = `
+        <h2 style="font-size:1.35rem; margin:0 0 14px;">Verified Technical Specifications</h2>
+        <table class="pd-spec-table">
+          <tbody>
+            ${specs.map(s => `<tr><td>${s.k}</td><td>${s.v}</td></tr>`).join('')}
+          </tbody>
+        </table>`;
+
+      // Tab 3: Deliverables
+      const delivs = Array.isArray(item.deliverables) && item.deliverables.length
+        ? item.deliverables
+        : ['Instant official Sir A Studios commercial license key', 'WebCrypto SHA-256 verifiable digital order passport & PDF invoice', 'Priority software updates through official siraOS channels', 'Direct support access via nosa.telecom@msn.com'];
+      document.getElementById('pdTabDeliverables').innerHTML = `
+        <h2 style="font-size:1.35rem; margin:0 0 14px;">What's Included With Your License</h2>
+        <div class="pd-deliverable-grid">
+          ${delivs.map(d => `<div class="pd-deliv-card"><span class="pd-deliv-check">✓</span><span>${d}</span></div>`).join('')}
+        </div>`;
+
+      // Tab 5: FAQs
+      const faqs = Array.isArray(item.faqs) && item.faqs.length
+        ? item.faqs
+        : [
+            { q: 'How quickly is my license delivered after payment?', a: 'Immediately on the confirmation page with a verifiable WebCrypto SHA-256 receipt, direct license key, and instant download links.' },
+            { q: 'Which payment gateways work in my country?', a: 'Checkout automatically detects your ISP region and activates the highest-reliability gateways for your location — including Paystack/OPay/Moniepoint in Nigeria, Square/Apple Pay/PayPal in US/UK/EU, UPI in India, PIX in Brazil, and global Crypto.' }
+          ];
+      document.getElementById('pdTabFaqs').innerHTML = `
+        <h2 style="font-size:1.35rem; margin:0 0 12px;">Frequently Asked Questions</h2>
+        ${faqs.map(f => `<div class="pd-faq-item"><h4>${f.q}</h4><p>${f.a}</p></div>`).join('')}`;
+
+      // Related Products
+      const relIds = Array.isArray(item.relatedIds) && item.relatedIds.length
+        ? item.relatedIds
+        : ['siraos-pro', 'sira-studio-creator-suite', 'sira-ecosystem-bundle'].filter(x => x !== item.id);
+      const catalogList = db && Array.isArray(db.catalog) ? db.catalog : Object.values(SiraCommerce.CATALOG);
+      const related = relIds.map(rid => catalogList.find(c => c.id === rid) || SiraCommerce.CATALOG[rid]).filter(Boolean).slice(0, 3);
+      document.getElementById('pdRelatedGrid').innerHTML = related.map(r => `
+        <article class="p-card p-card-rich">
+          <a class="p-card-media" href="./?id=${encodeURIComponent(r.id)}">
+            <img src="../${r.heroImage || 'images/paypal-editorial/security-active-desk.jpg'}" alt="${r.name}" loading="lazy">
+            <span class="p-media-chip">Inspect Specs →</span>
+            ${r.logo ? `<span class="p-media-logo"><img src="../${r.logo}" alt="" width="24" height="24"></span>` : ''}
+          </a>
+          <div class="p-card-body">
+            <span class="${r.badgeClass ? 'p-badge ' + r.badgeClass : 'p-badge'}" style="width:fit-content;">${r.badge || 'Flagship'}</span>
+            <h3><a class="p-title-link" href="./?id=${encodeURIComponent(r.id)}">${r.name}</a></h3>
+            <p class="p-desc">${r.desc || ''}</p>
+            <div class="p-price-row">
+              <span class="p-price" data-price-usd="${r.priceUsd}">${r.priceUsd === 0 ? 'Free' : SiraCommerce.formatMoney(r.priceUsd)}</span>
+              <span class="p-unit">${r.unit || ''}</span>
+            </div>
+            <div class="p-actions">
+              <a class="btn btn-outline btn-sm" href="./?id=${encodeURIComponent(r.id)}">Details</a>
+              ${r.priceUsd > 0 ? `<button class="btn btn-primary btn-sm" onclick="SiraCommerce.addToCart('${r.id}', true)">+ Add to Bag</button>` : `<a class="btn btn-primary btn-sm" href="${r.downloadUrl}">⬇ ISO</a>`}
+            </div>
+          </div>
+        </article>`).join('');
+
+      updatePdDynamicPricing();
+      renderPdGeoPreview();
+    }
+
+    function setGalleryImage(src, btn) {
+      document.getElementById('pdMainImg').src = src;
+      document.querySelectorAll('.pd-thumb-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const q = new URLSearchParams(location.search);
+      const reqId = q.get('id') || q.get('sku') || '';
+      const reqApp = q.get('app') || '';
+
+      const db = await SiraCommerce.loadDatabase();
+      let target = null;
+      if (reqId && db && Array.isArray(db.catalog)) {
+        target = db.catalog.find(c => c.id === reqId);
+      }
+      if (!target && reqId && SiraCommerce.CATALOG[reqId]) {
+        target = SiraCommerce.CATALOG[reqId];
+      }
+      if (!target && reqApp && db && Array.isArray(db.inbuiltApps)) {
+        const app = db.inbuiltApps.find(a => a.id === reqApp);
+        if (app) {
+          if (app.sku && db.catalog.find(c => c.id === app.sku)) {
+            target = db.catalog.find(c => c.id === app.sku);
+          } else {
+            target = {
+              id: 'siraos-pro',
+              name: app.name,
+              badge: app.status || 'Built-In Native App',
+              badgeClass: 'green',
+              logo: app.logo,
+              heroImage: app.heroImage || 'images/hero/siraos-fullbleed-hero.jpg',
+              gallery: [app.heroImage || 'images/hero/siraos-fullbleed-hero.jpg', 'images/paypal-editorial/security-active-desk.jpg'],
+              priceUsd: 0,
+              unit: 'Included Free Inside siraOS 10.0.0 LTS ISO',
+              downloadUrl: db.release?.isoUrl || 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso',
+              tagline: app.tagline,
+              desc: app.desc,
+              longDesc: `${app.desc} Compiled natively in C++20/GTK4 directly inside siraOS 10.0.0 LTS with zero Electron bloat, offline privacy, and Retina fluidity (${app.metric}).`,
+              specsTable: [
+                { k: 'Built-In Module', v: app.name },
+                { k: 'Performance Metric', v: app.metric },
+                { k: 'Availability', v: app.status },
+                { k: 'OS Distribution', v: 'Pre-installed inside the free 233.5 MB siraOS 10.0.0 LTS ISO' }
+              ],
+              relatedIds: ['siraos-pro', 'sira-studio-creator-suite', 'sira-ecosystem-bundle']
+            };
+          }
+        }
+      }
+      if (!target) {
+        target = (db && db.catalog && db.catalog.find(c => c.id === 'siraos-pro')) || SiraCommerce.CATALOG['siraos-pro'];
+      }
+      renderProduct(target, db);
+
+      window.addEventListener('sira-geo-ready', () => {
+        renderPdGeoPreview();
+        updatePdDynamicPricing();
+      });
+      window.onSiraCartChange = () => updatePdDynamicPricing();
+    });
+  </script>
+</body>
+</html>

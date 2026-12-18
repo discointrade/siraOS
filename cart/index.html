@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fc">
+  <title>Cart Overview &amp; Sovereign Bundle Optimizer — siraOS 10.0.0 LTS</title>
+  <meta name="description" content="Review your selected siraOS 10.0.0 LTS editions and Sir A Studios applications, apply automatic Sovereign Bundle savings, inspect regional ISP payment gateways, or generate a 1-click CFO justification brief before checkout.">
+  <meta name="author" content="Nosakhare Alex Usiomoifo (Sir A)">
+  <link rel="canonical" href="https://discointrade.github.io/siraOS/cart/">
+  <link rel="icon" href="../favicon.svg?v=10.16" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/siraos-bright.css?v=11.0">
+  <style>
+    body {
+      background:
+        radial-gradient(960px 460px at 8% 0%, rgba(0, 156, 222, 0.10), transparent 58%),
+        radial-gradient(880px 440px at 94% 4%, rgba(0, 82, 255, 0.08), transparent 56%),
+        #f5f8fd;
+    }
+    .cart-stage {
+      width: var(--pp-rail, min(1180px, calc(100% - clamp(32px, 10vw, 160px))));
+      max-width: var(--pp-max-w, 1180px);
+      margin: 0 auto;
+      padding: 28px 0 80px;
+    }
+    .cart-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.82fr);
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .cart-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    }
+    @media (max-width: 640px) {
+      .cart-stage { padding: 18px 14px 88px; width: 100%; }
+    }
+    .cart-panel {
+      background: #ffffff;
+      border: 1px solid rgba(10, 22, 51, 0.09);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 0 24px 64px -26px rgba(0, 48, 135, 0.14);
+      min-width: 0;
+    }
+    @media (max-width: 640px) {
+      .cart-panel { padding: 18px 14px; border-radius: 20px; }
+    }
+    .cart-pin { position: sticky; top: 88px; }
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .cart-text-btn {
+      border: none;
+      background: none;
+      padding: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .cart-text-btn:hover { color: #0052ff; }
+    .cart-text-btn.danger:hover { color: #dc2626; }
+    .promo-row {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0 6px;
+    }
+    .promo-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-family: inherit;
+    }
+    .promo-row input:focus { outline: none; border-color: #0052ff; }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: #475569;
+      margin-bottom: 9px;
+    }
+    .memo-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 17, 43, 0.62);
+      backdrop-filter: blur(8px);
+      z-index: 1100;
+      display: none;
+      place-items: center;
+      padding: 16px;
+    }
+    .memo-modal-backdrop.open { display: grid; }
+    .memo-modal {
+      width: min(680px, 100%);
+      max-height: 86vh;
+      overflow: auto;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 32px 80px -20px rgba(0, 20, 53, 0.45);
+    }
+    .memo-pre {
+      background: #f8fafd;
+      border: 1px solid #dbe4f0;
+      border-radius: 14px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.79rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      color: #0f172a;
+      max-height: 360px;
+      overflow: auto;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-logo-wrap">
+          <img class="logo-black" src="../media/brand/sira-os-mark-black.svg?v=10.16" alt="siraOS Official Logo" width="40" height="40">
+          <img class="logo-white" src="../media/brand/sira-os-mark-white.svg?v=10.16" alt="siraOS Official Logo" width="40" height="40">
+        </span>
+        <span>siraOS</span>
+        <span class="brand-sub">Cart Overview</span>
+      </a>
+      <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+        <a href="../">siraOS</a>
+        <a href="../apps/">Apps</a>
+        <a href="../pricing/">Store</a>
+        <a href="./" class="active">Cart</a>
+        <a href="../siraos/">Specs</a>
+        <a href="../partners/">Partners</a>
+      </nav>
+      <div class="header-actions">
+        <span class="geo-chip" data-geo-pill title="Auto-detected visitor region">🇺🇸 US</span>
+        <select class="curr-select" aria-label="Display currency">
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="GBP">£ GBP</option>
+          <option value="CAD">CA$ CAD</option>
+          <option value="AED">AED</option>
+          <option value="NGN">₦ NGN</option>
+          <option value="INR">₹ INR</option>
+          <option value="KES">KSh KES</option>
+          <option value="BRL">R$ BRL</option>
+        </select>
+        <a class="btn btn-primary btn-sm" href="../checkout/">Checkout →</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="cart-stage">
+    <!-- 4-Step Commerce Stepper -->
+    <nav class="commerce-stepper" aria-label="Order journey">
+      <a class="cs-step done" href="../pricing/"><span class="cs-step-num">✓</span><span>Product Specs</span></a>
+      <a class="cs-step active" href="./"><span class="cs-step-num">2</span><span>Cart Overview</span></a>
+      <a class="cs-step" href="../checkout/"><span class="cs-step-num">3</span><span>Geo-Smart Checkout</span></a>
+      <span class="cs-step"><span class="cs-step-num">4</span><span>SHA-256 Passport</span></span>
+    </nav>
+
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:22px;">
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px;">
+          <img src="../media/brand/sira-os-mark-black.svg?v=10.16" alt="siraOS" width="18" height="18">
+          <span>Pre-Checkout Verification · Sovereign AI Bundle Optimizer</span>
+        </div>
+        <h1 style="font-size:clamp(1.75rem, 3.2vw, 2.5rem); margin:0; letter-spacing:-0.03em;">Review Your Order Bag</h1>
+        <p class="cart-lead" style="color:var(--muted); margin:6px 0 0; font-size:0.95rem;">Inspect every product, adjust seats, unlock automatic bundle discounts, and verify active local payment gateways before checkout.</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="../pricing/">← Continue Browsing Store</a>
+    </div>
+
+    <div class="cart-layout">
+      <!-- LEFT: CART LINE ITEMS + AI BUNDLE OPTIMIZER + SAVED FOR LATER -->
+      <div>
+        <!-- Live ISP Geo-Routing & FX Lock Telemetry Bar -->
+        <div class="geo-telemetry-bar" id="cartGeoBar">
+          <div>
+            <div class="gt-title" id="cartGeoTitle">📍 Detecting your ISP location &amp; fastest local payment gateways…</div>
+            <div class="gt-sub" id="cartGeoSub">Automatic regional currency preview and zero-decline gateway routing active.</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <select id="cartRegionSelect" aria-label="Switch payment region" style="padding:6px 10px; border-radius:10px; border:1px solid rgba(255,255,255,0.28); background:rgba(255,255,255,0.12); color:#fff; font-size:0.78rem; font-weight:700;"></select>
+            <span class="fx-lock-pill" id="cartFxLock">🔒 FX Quote Locked · 15:00</span>
+          </div>
+        </div>
+
+        <!-- Sovereign AI Bundle Optimizer Card -->
+        <div id="aiBundleOptimizerWrap"></div>
+
+        <!-- Main Cart Line Items -->
+        <div id="cartItemsMount"></div>
+
+        <!-- Saved For Later Shelf -->
+        <div id="savedShelfWrap" style="display:none; margin-top:26px;">
+          <h2 style="font-size:1.15rem; margin:0 0 12px; color:#001435;">Saved for Later (<span id="savedCount">0</span>)</h2>
+          <div id="savedShelfMount"></div>
+        </div>
+
+        <!-- Recommended Companion Upsells -->
+        <div class="cart-panel" style="margin-top:24px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+            <div>
+              <strong style="font-size:1rem; color:#001435;">Recommended Companion Licenses</strong>
+              <div style="font-size:0.8rem; color:var(--muted);">Stack 2+ items for 10% off or 3+ items for 15% off automatically.</div>
+            </div>
+          </div>
+          <div id="cartCompanionGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px;"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: STICKY ORDER SUMMARY & PROCEED TO CHECKOUT -->
+      <aside class="cart-panel cart-pin">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h2 style="font-size:1.22rem; margin:0;">Order Overview</h2>
+          <span id="cartCountPill" style="font-size:0.78rem; font-weight:800; color:var(--blue); background:var(--blue-soft); padding:4px 10px; border-radius:999px;">0 items</span>
+        </div>
+
+        <div class="summary-line">
+          <span>Products Subtotal</span>
+          <strong id="coRawSubtotal" style="color:#001435;">$0.00</strong>
+        </div>
+        <div class="summary-line" id="coDiscountRow" style="display:none; color:#047857; font-weight:700;">
+          <span id="coDiscountLabel">Sovereign Discount</span>
+          <strong id="coDiscountVal">−$0.00</strong>
+        </div>
+        <div class="summary-line">
+          <span>Instant Digital Delivery &amp; SHA-256 Seal</span>
+          <strong style="color:#059669;">Free</strong>
+        </div>
+
+        <!-- Promo Code Input -->
+        <div style="padding-top:10px; border-top:1px solid #edf1f7;">
+          <label for="cartPromoInput" style="font-size:0.76rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:#64748b;">Institutional or Promo Code</label>
+          <div class="promo-row">
+            <input id="cartPromoInput" type="text" placeholder="SOVEREIGN10 or EDU15">
+            <button type="button" class="btn btn-soft btn-sm" onclick="handlePromoApply()">Apply</button>
+          </div>
+          <div id="cartPromoStatus" style="font-size:0.76rem; font-weight:700; min-height:18px; color:#059669;"></div>
+        </div>
+
+        <div style="margin-top:12px; padding-top:14px; border-top:1.5px solid #e2e8f0; display:flex; justify-content:space-between; align-items:baseline; gap:10px;">
+          <div>
+            <strong style="font-size:1.05rem; color:#001435;">Estimated Total</strong>
+            <div id="cartLocalEstNote" style="font-size:0.76rem; color:#475569; margin-top:2px;">Live settlement in USD</div>
+          </div>
+          <strong id="cartNetTotal" style="font-family:var(--font-display); font-size:1.9rem; color:#001435; letter-spacing:-0.03em;">$0.00</strong>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:18px;">
+          <a id="proceedCheckoutBtn" class="btn btn-black btn-lg btn-block" href="../checkout/">🔒 Proceed to Geo-Smart Checkout →</a>
+          <a class="btn btn-emerald btn-block" href="../checkout/?trial=1">✦ Or Activate Free 15-Day Trial ($0 Today)</a>
+          <button type="button" class="btn btn-outline btn-sm btn-block" onclick="openCfoMemoModal()">📋 Generate 1-Click CFO / Board Approval Brief</button>
+        </div>
+
+        <!-- Active Local Payment Gateways Readiness Strip -->
+        <div style="margin-top:18px; padding:14px; border-radius:16px; background:#f8faff; border:1px solid rgba(0,82,255,0.12);">
+          <div style="font-size:0.76rem; font-weight:800; color:#001435; margin-bottom:8px;" id="cartRailSummaryTitle">Active Payment Rails Ready at Next Step:</div>
+          <div id="cartRailIcons" style="display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:8px;"></div>
+          <div id="cartRailList" style="font-size:0.74rem; color:#475569; line-height:1.5;"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- 1-Click CFO / Board Procurement Justification Brief Modal -->
+  <div class="memo-modal-backdrop" id="cfoMemoModal" role="dialog" aria-modal="true" aria-label="CFO Procurement Justification Brief">
+    <div class="memo-modal">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;">
+        <div>
+          <span class="p-badge green" style="margin:0 0 6px;">✦ Sovereign Procurement Innovation</span>
+          <h2 style="font-size:1.3rem; margin:0;">Executive CFO &amp; CISO Approval Brief</h2>
+        </div>
+        <button type="button" class="icon-close" onclick="closeCfoMemoModal()" aria-label="Close modal" style="background:#eef2f7; color:#001435;">×</button>
+      </div>
+      <p style="font-size:0.86rem; color:#475569; margin:0 0 12px;">Auto-compiled from your current cart items, regional settlement profile, and verified 5-year TCO savings. Copy into Slack/Email or download as a clean brief.</p>
+      <pre class="memo-pre" id="cfoMemoContent"></pre>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <button type="button" class="btn btn-primary" onclick="copyCfoMemo()">📋 Copy Brief to Clipboard</button>
+        <button type="button" class="btn btn-outline" onclick="downloadCfoMemo()">⬇ Download .TXT Brief</button>
+        <button type="button" class="btn btn-soft" onclick="closeCfoMemoModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer footer-paypal-dark">
+    <div class="wrap">
+      <div class="footer-bottom" style="border-top:0; padding-top:0;">
+        <span>© 2026 Sir A Studios &amp; NT Network Solutions · siraOS 10.0.0 LTS Official Store</span>
+        <span><a href="../pricing/" style="color:#7dd3fc;">Store</a> · <a href="../checkout/" style="color:#7dd3fc;">Checkout</a> · <a href="../account/" style="color:#7dd3fc;">My Account</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/siraos-commerce.js?v=11.0"></script>
+  <script>
+    let fxSeconds = 900;
+
+    function tickFxTimer() {
+      const el = document.getElementById('cartFxLock');
+      if (!el) return;
+      const m = String(Math.floor(fxSeconds / 60)).padStart(2, '0');
+      const s = String(fxSeconds % 60).padStart(2, '0');
+      el.textContent = `🔒 FX Quote Locked · ${m}:${s}`;
+      if (fxSeconds > 0) fxSeconds -= 1;
+    }
+
+    function handlePromoApply() {
+      const inp = document.getElementById('cartPromoInput');
+      const st = document.getElementById('cartPromoStatus');
+      const res = SiraCommerce.applyPromoCode(inp.value);
+      st.style.color = res.ok ? '#059669' : '#dc2626';
+      st.textContent = res.message;
+      renderCartOverview();
+    }
+
+    function openCfoMemoModal() {
+      const memo = SiraCommerce.generateExecutiveJustificationMemo();
+      document.getElementById('cfoMemoContent').textContent = memo;
+      document.getElementById('cfoMemoModal').classList.add('open');
+    }
+    function closeCfoMemoModal() {
+      document.getElementById('cfoMemoModal').classList.remove('open');
+    }
+    function copyCfoMemo() {
+      const txt = document.getElementById('cfoMemoContent').textContent;
+      navigator.clipboard?.writeText(txt).then(() => SiraCommerce.showToast('Executive brief copied to clipboard!'));
+    }
+    function downloadCfoMemo() {
+      const txt = document.getElementById('cfoMemoContent').textContent;
+      const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `siraOS-Procurement-Brief-${new Date().toISOString().slice(0, 10)}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderCartGeo() {
+      const geo = SiraCommerce.getVisitorGeo();
+      const reg = SiraCommerce.getRegionalPaymentProfile(geo.code);
+      const sel = document.getElementById('cartRegionSelect');
+      if (sel && !sel.options.length) {
+        sel.innerHTML = SiraCommerce.COUNTRIES.map(c => `<option value="${c.code}" style="color:#001435;">${c.flag} ${c.name}</option>`).join('');
+        sel.addEventListener('change', () => {
+          SiraCommerce.setManualRegion(sel.value);
+          renderCartOverview();
+        });
+      }
+      if (sel) sel.value = reg.countryCode;
+
+      const isp = geo.isp ? ` · ISP: ${geo.isp}` : '';
+      document.getElementById('cartGeoTitle').innerHTML = `${reg.flag} ${reg.headline}`;
+      document.getElementById('cartGeoSub').textContent = `${geo.city ? geo.city + ', ' : ''}${reg.countryName}${isp} — ${reg.settlementNote}`;
+
+      document.getElementById('cartRailSummaryTitle').textContent = `${reg.flag} Active Payment Gateways for ${reg.countryName}:`;
+      const seen = new Set();
+      const icons = [];
+      reg.gateways.forEach(g => (g.icons || [g.icon]).forEach(ic => {
+        if (ic && !seen.has(ic)) { seen.add(ic); icons.push(ic); }
+      }));
+      document.getElementById('cartRailIcons').innerHTML = icons.slice(0, 7).map(ic =>
+        `<span style="background:#fff; border:1px solid #dbe4f0; border-radius:7px; padding:3px 7px; display:inline-flex; align-items:center;"><img src="../${ic}" alt="" style="height:17px; width:auto; max-width:54px; object-fit:contain;"></span>`
+      ).join('');
+      document.getElementById('cartRailList').innerHTML = reg.gateways.map((g, i) =>
+        `<div>${i === 0 ? '★ ' : '• '}<strong>${g.name}</strong>${i === 0 ? ' <span style="color:#059669; font-weight:800;">(Recommended)</span>' : ''}</div>`
+      ).join('');
+    }
+
+    function renderCartOverview() {
+      const sum = SiraCommerce.getCartSummary();
+      const cur = SiraCommerce.getCurrency();
+      renderCartGeo();
+
+      document.getElementById('cartCountPill').textContent = `${sum.itemCount} ${sum.itemCount === 1 ? 'item' : 'items'}`;
+      document.getElementById('coRawSubtotal').textContent = SiraCommerce.formatMoney(sum.rawUsd, cur);
+      document.getElementById('cartNetTotal').textContent = SiraCommerce.formatMoney(sum.netUsd, cur);
+
+      const discRow = document.getElementById('coDiscountRow');
+      if (sum.totalDiscountUsd > 0) {
+        discRow.style.display = 'flex';
+        document.getElementById('coDiscountLabel').textContent = `✦ ${sum.appliedLabel}`;
+        document.getElementById('coDiscountVal').textContent = `−${SiraCommerce.formatMoney(sum.totalDiscountUsd, cur)}`;
+      } else {
+        discRow.style.display = 'none';
+      }
+
+      const localNote = document.getElementById('cartLocalEstNote');
+      if (cur === 'USD' && sum.localMeta.code !== 'USD' && sum.netUsd > 0) {
+        localNote.innerHTML = `<strong style="color:#001435;">≈ ${SiraCommerce.formatMoney(sum.netUsd, sum.localMeta.code)} ${sum.localMeta.code}</strong> · ${sum.localMeta.flag} Est. ${sum.localMeta.countryName}`;
+      } else if (cur !== 'USD') {
+        localNote.textContent = `Settled live in USD: ${SiraCommerce.formatUsdExact(sum.netUsd)}`;
+      } else {
+        localNote.textContent = 'Live settlement in USD · Zero hidden fees';
+      }
+
+      // Promo input sync
+      const promoInp = document.getElementById('cartPromoInput');
+      if (promoInp && sum.promoCode && !promoInp.value) promoInp.value = sum.promoCode;
+
+      // AI Bundle Optimizer
+      const optWrap = document.getElementById('aiBundleOptimizerWrap');
+      if (sum.bundleTip) {
+        optWrap.innerHTML = `
+          <div class="ai-opt-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;">
+              <div style="flex:1; min-width:220px;">
+                <div style="font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#047857;">✦ Sovereign AI Cart Optimizer</div>
+                <strong style="display:block; font-size:0.98rem; color:#001435; margin:4px 0;">${sum.bundleTip.headline}</strong>
+                <div style="font-size:0.83rem; color:#334155;">${sum.bundleTip.copy}</div>
+              </div>
+              ${sum.bundleTip.type === 'upgrade-bundle'
+                ? `<button type="button" class="btn btn-emerald btn-sm" onclick="SiraCommerce.upgradeCartToEcosystemBundle()">⚡ Switch to Bundle ($129) →</button>`
+                : `<a class="btn btn-outline btn-sm" href="../pricing/#apps">Browse Companion Apps →</a>`}
+            </div>
+          </div>`;
+      } else {
+        optWrap.innerHTML = '';
+      }
+
+      // Cart Line Items
+      const mount = document.getElementById('cartItemsMount');
+      if (!sum.items.length) {
+        mount.innerHTML = `
+          <div class="cart-panel" style="text-align:center; padding:42px 24px;">
+            <img src="../media/brand/sira-os-mark-black.svg?v=10.16" alt="siraOS" width="52" height="52" style="margin-bottom:14px;">
+            <h2 style="font-size:1.45rem; margin:0 0 8px;">Your Sovereign Order Bag is Empty</h2>
+            <p style="color:var(--muted); max-width:460px; margin:0 auto 20px;">Explore any siraOS edition, siraCloud Vault, or native studio application — stack 2+ items to unlock automatic 10%–15% Sovereign Bundle savings.</p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="SiraCommerce.addToCart('siraos-pro')">+ Add siraOS Pro ($39)</button>
+              <button type="button" class="btn btn-outline" onclick="SiraCommerce.addToCart('sira-studio-creator-suite')">+ Add Studio Suite ($149)</button>
+              <a class="btn btn-soft" href="../pricing/">Explore All Products →</a>
+            </div>
+          </div>`;
+      } else {
+        mount.innerHTML = sum.items.map(item => {
+          const p = item.product;
+          const img = p.heroImage ? `../${p.heroImage}` : `../${p.logo || 'media/brand/sira-os-mark-black.svg'}`;
+          return `
+            <article class="cart-row-card">
+              <a class="cart-row-img" href="../product/?id=${encodeURIComponent(p.id)}" title="Inspect ${p.name}">
+                <img src="${img}" alt="${p.name}" loading="lazy">
+              </a>
+              <div style="min-width:0;">
+                <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:4px;">
+                  ${p.logo ? `<img src="../${p.logo}" alt="" width="20" height="20" style="border-radius:5px;">` : ''}
+                  <span style="font-size:0.72rem; font-weight:800; color:#0052ff; text-transform:uppercase;">${p.badge || 'Official Software'}</span>
+                </div>
+                <a href="../product/?id=${encodeURIComponent(p.id)}" style="font-weight:800; font-size:1.02rem; color:#001435; text-decoration:none; display:block; line-height:1.25;">${p.name}</a>
+                <div style="font-size:0.81rem; color:#64748b; margin-top:3px;">${SiraCommerce.formatMoney(p.priceUsd, cur)} · ${p.unit}</div>
+                <div class="cart-item-actions">
+                  <a class="cart-text-btn" href="../product/?id=${encodeURIComponent(p.id)}" style="color:#0052ff; text-decoration:none;">Inspect Specs ↗</a>
+                  <button type="button" class="cart-text-btn" onclick="SiraCommerce.saveForLater('${p.id}')">Save for Later</button>
+                  <button type="button" class="cart-text-btn danger" onclick="SiraCommerce.removeFromCart('${p.id}')">Remove</button>
+                </div>
+              </div>
+              <div class="cart-row-price-col" style="text-align:right;">
+                <div style="font-family:var(--font-display); font-size:1.22rem; font-weight:900; color:#001435; margin-bottom:8px;">${SiraCommerce.formatMoney(p.priceUsd * item.qty, cur)}</div>
+                <div class="qty-box" style="display:inline-flex;">
+                  <button type="button" onclick="SiraCommerce.changeQty('${p.id}', -1)" aria-label="Decrease">−</button>
+                  <span style="font-size:0.86rem; font-weight:800; min-width:22px; text-align:center;">${item.qty}</span>
+                  <button type="button" onclick="SiraCommerce.changeQty('${p.id}', 1)" aria-label="Increase">+</button>
+                </div>
+              </div>
+            </article>`;
+        }).join('');
+      }
+
+      // Saved for later shelf
+      const saved = SiraCommerce.getSavedItems();
+      const savedWrap = document.getElementById('savedShelfWrap');
+      document.getElementById('savedCount').textContent = String(saved.length);
+      if (saved.length) {
+        savedWrap.style.display = 'block';
+        document.getElementById('savedShelfMount').innerHTML = saved.map(id => {
+          const p = SiraCommerce.CATALOG[id];
+          if (!p) return '';
+          return `
+            <div class="cart-row-card" style="padding:14px;">
+              <a class="cart-row-img" href="../product/?id=${encodeURIComponent(p.id)}"><img src="../${p.heroImage || 'images/paypal-editorial/security-active-desk.jpg'}" alt="${p.name}"></a>
+              <div>
+                <a href="../product/?id=${encodeURIComponent(p.id)}" style="font-weight:800; color:#001435; text-decoration:none;">${p.name}</a>
+                <div style="font-size:0.8rem; color:#64748b;">${SiraCommerce.formatMoney(p.priceUsd, cur)} · ${p.unit}</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="SiraCommerce.moveToCartFromSaved('${p.id}')">Move to Cart</button>
+                <button type="button" class="btn btn-soft btn-sm" onclick="SiraCommerce.removeSaved('${p.id}')">Remove</button>
+              </div>
+            </div>`;
+        }).join('');
+      } else {
+        savedWrap.style.display = 'none';
+      }
+
+      // Companion Upsells (exclude items already in cart)
+      const inCartSet = new Set(sum.items.map(i => i.id));
+      const pool = ['soundbooster-pro', 'one-passport-pro', 'siracloud-sovereign-vault', 'pulsestudio-pro', 'sqov-enterprise', 'sirawork-enterprise'];
+      const picks = pool.filter(id => !inCartSet.has(id) && SiraCommerce.CATALOG[id]).slice(0, 3);
+      document.getElementById('cartCompanionGrid').innerHTML = picks.map(id => {
+        const p = SiraCommerce.CATALOG[id];
+        return `
+          <div style="border:1px solid #e2e8f0; border-radius:16px; overflow:hidden; background:#fbfdff; display:flex; flex-direction:column;">
+            <a href="../product/?id=${encodeURIComponent(p.id)}" style="display:block; aspect-ratio:16/9; overflow:hidden;">
+              <img src="../${p.heroImage || 'images/paypal-editorial/security-active-desk.jpg'}" alt="${p.name}" style="width:100%; height:100%; object-fit:cover;">
+            </a>
+            <div style="padding:12px; display:flex; flex-direction:column; flex:1;">
+              <a href="../product/?id=${encodeURIComponent(p.id)}" style="font-weight:800; font-size:0.88rem; color:#001435; text-decoration:none; margin-bottom:4px;">${p.name}</a>
+              <div style="font-size:0.78rem; color:#475569; margin-bottom:10px;">${SiraCommerce.formatMoney(p.priceUsd, cur)} · ${p.unit}</div>
+              <button type="button" class="btn btn-outline btn-sm btn-block" style="margin-top:auto;" onclick="SiraCommerce.addToCart('${p.id}')">+ Add to Bag</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await SiraCommerce.loadDatabase();
+      window.onSiraCartChange = renderCartOverview;
+      window.addEventListener('sira-geo-ready', renderCartOverview);
+      window.addEventListener('sira-cart-updated', renderCartOverview);
+      document.getElementById('cfoMemoModal').addEventListener('click', (e) => {
+        if (e.target.id === 'cfoMemoModal') closeCfoMemoModal();
+      });
+      renderCartOverview();
+      tickFxTimer();
+      setInterval(tickFxTimer, 1000);
+    });
+  </script>
+</body>
+</html>
