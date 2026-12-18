@@ -96,6 +96,7 @@
                     <button type="button" class="don-curr-btn active" data-curr="USD">$ USD</button>
                     <button type="button" class="don-curr-btn" data-curr="GBP">£ GBP</button>
                     <button type="button" class="don-curr-btn" data-curr="EUR">€ EUR</button>
+                    <button type="button" class="don-curr-btn" data-curr="CAD">CA$ CAD</button>
                     <button type="button" class="don-curr-btn" data-curr="NGN">₦ NGN</button>
                   </div>
                 </div>
@@ -268,6 +269,15 @@
                       <label for="dTransferRef">Wire / Transfer Reference (Optional now — confirmable via WhatsApp/Email)</label>
                       <input id="dTransferRef" type="text" placeholder="e.g. SWIFT-84920194 or Corporate Grant Ref">
                     </div>
+                  </div>
+
+                  <!-- DONATION CHECKOUT SUMMARY BAR (MAIN USD + VISITOR LOCAL CURRENCY EQUIVALENT SUB-TEXT) -->
+                  <div class="don-checkout-equiv-bar" id="donCheckoutEquivBar">
+                    <div>
+                      <span class="don-ck-lbl">Donation Checkout Total (USD Default · PayPal Protected)</span>
+                      <span class="don-ck-sub" id="donCheckoutEquivSub">≈ £19.64 GBP · €22.92 EUR · ₦38,500 NGN</span>
+                    </div>
+                    <strong class="don-ck-main" id="donCheckoutMainAmt">$25.00 USD</strong>
                   </div>
 
                   <button type="submit" class="btn btn-paypal btn-flash btn-lg btn-block" id="donSubmitBtn" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;">
@@ -497,6 +507,7 @@
   <script src="tenant-config.js?v=3.2"></script>
   <script src="core.js?v=3.2"></script>
   <script>
+    let donCurrency = 'USD';
     let donFreq = 'once';
     let donAmtUsd = 25;
     let donTierLabel = 'Gift Custom Prescription Eyeglasses';
@@ -504,6 +515,29 @@
     let donRail = 'PayPal Global Express (USD · 200+ Countries)';
     let donMatchOn = false;
     let wallFilter = 'all';
+
+    function getLocalVisitorCurr() {
+      try {
+        return (window.CLINIC && CLINIC.getVisitorLocalCurrency) ? CLINIC.getVisitorLocalCurrency() : 'USD';
+      } catch { return 'USD'; }
+    }
+
+    function formatDonEquivSub(usdVal, verbose = false) {
+      const u = Math.max(0, Number(usdVal || 0));
+      const local = getLocalVisitorCurr();
+      if (donCurrency === 'USD') {
+        if (local !== 'USD' && CLINIC.CURRENCY_RATES[local]) {
+          const val = CLINIC.formatUsd(u, local, false);
+          return verbose ? `≈ ${val} ${local} (Your Local Currency)` : `≈ ${val} ${local}`;
+        }
+        const gbp = CLINIC.formatUsd(u, 'GBP', false);
+        const eur = CLINIC.formatUsd(u, 'EUR', false);
+        const ngn = CLINIC.formatUsd(u, 'NGN', true);
+        return verbose ? `≈ ${gbp} GBP · ${eur} EUR · ${ngn} NGN` : `≈ ${gbp} · ${eur}`;
+      }
+      const usdStr = CLINIC.formatUsd(u, 'USD', false);
+      return verbose ? `≈ ${usdStr} USD (Global USD Base)` : `≈ ${usdStr} USD`;
+    }
 
     function renderGlobalTicker() {
       const cfg = window.TENANT_CONFIG.donationConfig || {};
@@ -524,15 +558,14 @@
           <span>${g.flag || '🌍'}</span>
           <strong>${g.name}</strong>
           <span>(${g.city})</span>
-          <em style="color:#fde68a;font-style:normal;font-weight:900;">${CLINIC.formatUsd(g.amountUsd, null, true)}${g.freq === 'monthly' ? '/mo' : ''}</em>
+          <em style="color:#fde68a;font-style:normal;font-weight:900;">${CLINIC.formatUsd(g.amountUsd, donCurrency, true)} ${donCurrency}${g.freq === 'monthly' ? '/mo' : ''}</em>
           ${g.matched ? '<span class="don-t-badge">2× Match</span>' : ''}
           <span style="opacity:0.72;">via ${g.rail || 'PayPal'}</span>
         </span>`).join('');
     }
 
     function syncDonCurrPills() {
-      const cur = CLINIC.getCurrency();
-      document.querySelectorAll('.don-curr-btn').forEach((b) => b.classList.toggle('active', b.dataset.curr === cur));
+      document.querySelectorAll('.don-curr-btn').forEach((b) => b.classList.toggle('active', b.dataset.curr === donCurrency));
     }
 
     function renderDonationTiers() {
@@ -542,7 +575,8 @@
         return `
           <button type="button" class="donate-tier-card ${usd === Number(donAmtUsd) ? 'active' : ''}" onclick="selectDonateTier(${usd}, '${t.title.replace(/'/g, '')}')">
             <span class="donate-tier-tag">${t.badge}</span>
-            <span class="donate-tier-amt">${CLINIC.formatUsd(usd, null, true)}</span>
+            <span class="donate-tier-amt">${CLINIC.formatUsd(usd, donCurrency, true)} ${donCurrency}</span>
+            <span class="donate-tier-equiv">${formatDonEquivSub(usd, false)}</span>
             <span class="donate-tier-title">${t.title}</span>
             <span class="donate-tier-desc">${t.impact}</span>
           </button>`;
@@ -552,13 +586,14 @@
     function updateDonationImpactUI() {
       const mult = donMatchOn ? 2 : 1;
       const imp = CLINIC.computeImpactBreakdownUsd(donAmtUsd, mult, donFreq);
-      const cur = CLINIC.getCurrency();
+      const cur = donCurrency;
       const disp = CLINIC.formatUsd(donAmtUsd, cur, false);
       const usdFmt = CLINIC.formatUsd(donAmtUsd, 'USD', false);
       const effUsdFmt = CLINIC.formatUsd(imp.effectiveUsd, 'USD', true);
+      const eqSub = formatDonEquivSub(donAmtUsd, true);
 
       document.getElementById('donDisplayCurr').value =
-        `${disp} ${cur}` + (cur !== 'USD' ? ` (${usdFmt} USD)` : '') + (donFreq === 'monthly' ? ' / month' : ' · One-Time');
+        `${disp} ${cur} · ${formatDonEquivSub(donAmtUsd, false)}` + (donFreq === 'monthly' ? ' / mo' : '');
       document.getElementById('donImpactText').textContent = imp.headline;
       document.getElementById('donImpactLivesTag').textContent =
         imp.surgeries >= 1 ? `${imp.surgeries} Surger${imp.surgeries > 1 ? 'ies' : 'y'} Funded` :
@@ -566,7 +601,7 @@
         `${imp.screenings} Free Screenings`;
 
       document.getElementById('donSliderEcho').textContent =
-        `${CLINIC.formatUsd(donAmtUsd, cur, true)} ${cur}${donMatchOn ? ` → ${CLINIC.formatUsd(imp.effectiveUsd, cur, true)} with 2× Match` : ''} · ` +
+        `${CLINIC.formatUsd(donAmtUsd, cur, true)} ${cur} (${formatDonEquivSub(donAmtUsd, false)})${donMatchOn ? ` → ${CLINIC.formatUsd(imp.effectiveUsd, cur, true)} with 2× Match` : ''} · ` +
         (imp.surgeries >= 1 ? `${imp.surgeries} Cataract Surger${imp.surgeries > 1 ? 'ies' : 'y'}` : imp.glasses >= 1 ? `${imp.glasses} Prescription Glasses` : `${imp.screenings} Free Screenings`);
 
       document.getElementById('donMonthlyBadge').textContent = donFreq === 'monthly'
@@ -578,11 +613,16 @@
         : 'Optional · Doubles Lives Restored';
       document.getElementById('donMatchBox').classList.toggle('active', donMatchOn);
 
+      const ckMain = document.getElementById('donCheckoutMainAmt');
+      const ckSub = document.getElementById('donCheckoutEquivSub');
+      if (ckMain) ckMain.textContent = `${disp} ${cur}${donFreq === 'monthly' ? ' / mo' : ''}`;
+      if (ckSub) ckSub.textContent = eqSub;
+
       const btn = document.getElementById('donSubmitBtn');
       const freqWord = donFreq === 'monthly' ? 'Monthly ' : '';
       if (donRailKey === 'paypal') {
         btn.className = 'btn btn-paypal btn-flash btn-lg btn-block';
-        btn.innerHTML = `<span>💝 Donate ${freqWord}${usdFmt} USD with</span><img src="media/brand/paypal-full.svg" alt="PayPal" style="height:21px;width:auto;"><span>→</span>`;
+        btn.innerHTML = `<span>💝 Donate ${freqWord}${disp} ${cur} with</span><img src="media/brand/paypal-full.svg" alt="PayPal" style="height:21px;width:auto;"><span>→</span>`;
       } else {
         btn.className = 'btn btn-primary btn-flash btn-lg btn-block';
         btn.innerHTML = `💝 Complete ${freqWord}Sight Gift (${disp} ${cur}) via ${donRail.split('(')[0].trim()} →`;
@@ -600,9 +640,12 @@
 
     function renderCampaignProgressAndWall() {
       const st = CLINIC.getDonationStats();
+      const local = getLocalVisitorCurr();
+      const raisedSub = donCurrency === 'USD' && local !== 'USD' ? ` (≈ ${CLINIC.formatUsd(st.raisedUsd, local, true)})` : '';
+      const goalSub = donCurrency === 'USD' && local !== 'USD' ? ` (≈ ${CLINIC.formatUsd(st.goalUsd, local, true)})` : '';
       document.getElementById('donPctLabel').textContent = `${st.pct}% of Monthly Goal`;
-      document.getElementById('donRaisedVal').textContent = CLINIC.formatUsd(st.raisedUsd, null, true);
-      document.getElementById('donGoalVal').textContent = CLINIC.formatUsd(st.goalUsd, null, true);
+      document.getElementById('donRaisedVal').textContent = `${CLINIC.formatUsd(st.raisedUsd, donCurrency, true)} ${donCurrency}${raisedSub}`;
+      document.getElementById('donGoalVal').textContent = `${CLINIC.formatUsd(st.goalUsd, donCurrency, true)} ${donCurrency}${goalSub}`;
       document.getElementById('donCountLbl').textContent = String(st.donorCount);
       document.getElementById('donProgressBar').style.width = `${st.pct}%`;
       document.getElementById('donScreened').textContent = st.patientsScreened.toLocaleString() + '+';
@@ -636,7 +679,7 @@
             <span style="font-size:0.74rem; color:#475569;">${g.note}</span>
           </div>
           <div style="text-align:right; flex-shrink:0;">
-            <strong style="color:#003087; display:block; font-size:0.92rem;">${CLINIC.formatUsd(g.amountUsd, null, true)}</strong>
+            <strong style="color:#003087; display:block; font-size:0.92rem;">${CLINIC.formatUsd(g.amountUsd, donCurrency, true)} ${donCurrency}</strong>
             <span style="font-size:0.67rem; color:${g.matched ? '#b45309' : '#059669'}; font-weight:800;">
               ${g.matched ? '🔥 2× Matched' : (g.freq === 'monthly' ? '✦ Monthly' : '✓ Verified')}
             </span>
@@ -710,8 +753,11 @@
 
       document.querySelectorAll('.don-curr-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          CLINIC.setCurrency(btn.dataset.curr);
+          donCurrency = btn.dataset.curr;
           syncDonCurrPills();
+          renderDonationTiers();
+          updateDonationImpactUI();
+          renderCampaignProgressAndWall();
         });
       });
 
@@ -797,7 +843,7 @@
         const baseUsd = CLINIC.formatUsd(rec.amount_usd, 'USD', false);
         const effUsd = CLINIC.formatUsd(rec.effective_usd, 'USD', false);
         document.getElementById('certAmt').textContent = rec.employer_match ? `${effUsd} USD (2× Matched)` : `${baseUsd} USD`;
-        document.getElementById('certAltAmt').textContent = `Gift: ${baseUsd} USD · ≈ ${CLINIC.formatUsd(rec.amount_usd, 'GBP')} GBP · ${CLINIC.formatUsd(rec.amount_usd, 'NGN')} NGN`;
+        document.getElementById('certAltAmt').textContent = `Local equivalent: ${formatDonEquivSub(rec.amount_usd, true)}`;
         document.getElementById('certRail').textContent = `${rec.frequency === 'monthly' ? 'Monthly Sight Guardian' : 'One-Time Gift'} · ${rec.payment_rail}`;
         document.getElementById('certHash').textContent = rec.verify_hash;
         document.getElementById('certDed').textContent = `${rec.flag} ${rec.country}${rec.organization ? ' · ' + rec.organization : ''}${rec.employer_match ? ' · ' + rec.employer_name : ''}`;
@@ -823,7 +869,11 @@
       });
 
       document.getElementById('runVisionCheckBtn').addEventListener('click', evaluateVisionCheck);
-      window.addEventListener('clinic:currency-change', () => { syncDonCurrPills(); renderDonationTiers(); updateDonationImpactUI(); renderCampaignProgressAndWall(); });
+      // Keep Donations in USD by default — refresh local-currency equivalent sub-text whenever header currency or geo updates!
+      const refreshDonEquivs = () => { renderDonationTiers(); updateDonationImpactUI(); renderCampaignProgressAndWall(); };
+      window.addEventListener('clinic:currency-change', refreshDonEquivs);
+      window.addEventListener('clinic:geo-ready', refreshDonEquivs);
+      CLINIC.geoReady.then(refreshDonEquivs);
     });
   </script>
 </body>

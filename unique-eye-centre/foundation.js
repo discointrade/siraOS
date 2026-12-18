@@ -160,6 +160,32 @@
     return Number(amt || 0) / (FX_FROM_USD[c] || 1);
   }
 
+  function getLocalCurr() {
+    try {
+      const c = (window.UEC && typeof UEC.getVisitorLocalCurrency === 'function')
+        ? UEC.getVisitorLocalCurrency()
+        : (window.UEC && typeof UEC.getCurrency === 'function' ? UEC.getCurrency() : 'USD');
+      return FX_FROM_USD[c] ? c : 'USD';
+    } catch { return 'USD'; }
+  }
+
+  function formatEquivSub(usdAmount, verbose = false) {
+    const u = Math.max(0, Number(usdAmount || 0));
+    const local = getLocalCurr();
+    if (state.currency === 'USD') {
+      if (local !== 'USD' && FX_FROM_USD[local]) {
+        const val = fmtCur(usdToCur(u, local), local);
+        return verbose ? `≈ ${val} ${local} (Your Local Currency)` : `≈ ${val} ${local}`;
+      }
+      const gbp = fmtCur(usdToCur(u, 'GBP'), 'GBP');
+      const eur = fmtCur(usdToCur(u, 'EUR'), 'EUR');
+      const ngn = fmtCur(usdToCur(u, 'NGN'), 'NGN');
+      return verbose ? `≈ ${gbp} GBP · ${eur} EUR · ${ngn} NGN` : `≈ ${gbp} · ${eur}`;
+    }
+    const usdStr = fmtCur(u, 'USD');
+    return verbose ? `≈ ${usdStr} USD (Global USD Base)` : `≈ ${usdStr} USD`;
+  }
+
   function fmtCur(amount, curr) {
     const c = curr || state.currency;
     const n = Number(amount || 0);
@@ -264,32 +290,42 @@
     }
 
     function paintBannerStats(payload) {
-      if (!payload || !payload.summary) return;
-      const s = payload.summary;
-      const goalUsd = Number(payload.campaign_goal_usd || 50000);
+      const goalUsd = Number((payload && payload.campaign_goal_usd) || 50000);
+      const s = (payload && payload.summary) || {};
       const raisedUsd = Number(s.total_raised_usd ?? (Number(s.total_raised_ngn || 0) / 1540));
-      const curr = (window.UEC && UEC.getCurrency) ? UEC.getCurrency() : 'USD';
       const raisedEl = document.getElementById('ushfBannerRaised');
       const benEl = document.getElementById('ushfBannerBeneficiaries');
       const pctEl = document.getElementById('ushfBannerPct');
       const fillEl = document.getElementById('ushfBannerFill');
       const goalEl = document.getElementById('ushfBannerGoal');
       const pct = Math.min(100, Math.max(0, Math.round((raisedUsd / goalUsd) * 100)));
-      if (raisedEl) raisedEl.textContent = fmtCur(usdToCur(raisedUsd, curr), curr);
-      if (benEl) benEl.textContent = String(Math.max(0, Number(s.exams_funded || 0) + Number(s.glasses_funded || 0) + Number(s.surgeries_funded || 0)));
-      if (pctEl) pctEl.textContent = pct + '% of 2026 Global Goal';
-      if (goalEl) goalEl.textContent = 'Target: ' + fmtCur(usdToCur(goalUsd, curr), curr);
-      if (fillEl) fillEl.style.width = Math.max(10, pct) + '%';
+      const local = getLocalCurr();
+      const raisedSub = local !== 'USD' ? ` (≈ ${fmtCur(usdToCur(raisedUsd, local), local)})` : '';
+      const goalSub = local !== 'USD' ? ` · ≈ ${fmtCur(usdToCur(goalUsd, local), local)}` : '';
+      if (raisedEl) raisedEl.innerHTML = `${fmtCur(raisedUsd, 'USD')} <small style="font-size:0.55em;opacity:0.86;display:block;font-weight:700;">USD${raisedSub}</small>`;
+      if (benEl && payload && payload.summary) benEl.textContent = String(Math.max(0, Number(s.exams_funded || 0) + Number(s.glasses_funded || 0) + Number(s.surgeries_funded || 0)));
+      if (pctEl && payload && payload.summary) pctEl.textContent = pct + '% of 2026 Global Goal';
+      if (goalEl) goalEl.textContent = `Target: ${fmtCur(goalUsd, 'USD')} USD${goalSub}`;
+      if (fillEl && payload && payload.summary) fillEl.style.width = Math.max(10, pct) + '%';
+
+      // Update homepage quick-give pills with USD primary + local equivalent sub-text
+      document.querySelectorAll('.ushf-qg-chip[data-qg-usd]').forEach((chip) => {
+        const u = Number(chip.getAttribute('data-qg-usd') || 0);
+        const lbl = chip.getAttribute('data-qg-lbl') || '';
+        const eq = local !== 'USD' ? `≈ ${fmtCur(usdToCur(u, local), local)}` : `≈ ${fmtCur(usdToCur(u, 'GBP'), 'GBP')}`;
+        chip.innerHTML = `<span><strong>$${u} USD</strong> <small>${lbl}</small></span><span class="ushf-qg-equiv">${eq}</span>`;
+      });
     }
 
+    paintBannerStats(null);
     apiCall('foundation/summary').then((data) => {
       state.summary = data;
       paintBannerStats(data);
     }).catch(() => {});
 
-    window.addEventListener('uec:currency-change', () => {
-      if (state.summary) paintBannerStats(state.summary);
-    });
+    window.addEventListener('uec:currency-change', () => paintBannerStats(state.summary));
+    window.addEventListener('uec:geo-ready', () => paintBannerStats(state.summary));
+    if (window.UEC && UEC.geoReady) UEC.geoReady.then(() => paintBannerStats(state.summary));
   }
 
   /* ========================================================================
@@ -337,10 +373,8 @@
 
     initVisionClaritySimulator();
 
-    // Sync initial currency from UEC (USD default) & read URL quick-give query (?donate=25&cause=...)
-    if (window.UEC && typeof UEC.getCurrency === 'function') {
-      state.currency = FX_FROM_USD[UEC.getCurrency()] ? UEC.getCurrency() : 'USD';
-    }
+    // Donations ALWAYS default to USD ($) worldwide — visitor's local currency is shown as sub-text underneath!
+    state.currency = 'USD';
     const urlParams = new URLSearchParams(window.location.search);
     const presetUsd = Number(urlParams.get('donate') || 0);
     const presetCause = urlParams.get('cause') || '';
@@ -367,11 +401,15 @@
       if (!host) return;
       host.innerHTML = CAUSES.map((c) => {
         const displayPrice = fmtCur(usdToCur(c.usd, state.currency), state.currency);
+        const equivSub = formatEquivSub(c.usd, false);
         return `
           <button type="button" class="ushf-cause-card ${state.causeId === c.id ? 'active' : ''}" data-cause-id="${c.id}">
             <div class="ushf-cause-top">
               <span class="ushf-cause-ico" aria-hidden="true">${c.icon}</span>
-              <span class="ushf-cause-price">${displayPrice}</span>
+              <span class="ushf-cause-price-stack">
+                <span class="ushf-cause-price">${displayPrice} ${state.currency}</span>
+                <span class="ushf-cause-equiv">${equivSub}</span>
+              </span>
             </div>
             <h4 class="ushf-cause-title">${c.title}</h4>
             <p class="ushf-cause-desc">${c.desc}</p>
@@ -402,7 +440,10 @@
         slider.value = String(usdVal);
       }
       const sliderReadout = document.getElementById('ushfSliderReadout');
-      if (sliderReadout) sliderReadout.textContent = fmtCur(state.amountInput, state.currency);
+      const usdValEq = curToUsd(state.amountInput, state.currency);
+      if (sliderReadout) sliderReadout.innerHTML = `${fmtCur(state.amountInput, state.currency)} ${state.currency} <small style="font-size:0.74rem;font-weight:700;color:#475569;margin-left:5px;">(${formatEquivSub(usdValEq, false)})</small>`;
+      const customEq = document.getElementById('ushfCustomEquivLine');
+      if (customEq) customEq.textContent = `Local equivalent: ${formatEquivSub(usdValEq, true)}`;
     }
 
     function renderAmountChips() {
@@ -411,10 +452,14 @@
       if (symEl) symEl.textContent = SYM[state.currency] || '$';
       if (!host) return;
       const list = QUICK_AMOUNTS[state.currency] || QUICK_AMOUNTS.USD;
-      host.innerHTML = list.map((v) => `
+      host.innerHTML = list.map((v) => {
+        const vUsd = curToUsd(v, state.currency);
+        return `
         <button type="button" class="ushf-amt-chip ${Math.abs(Number(state.amountInput) - v) < 0.01 ? 'active' : ''}" data-amt="${v}">
-          ${fmtCur(v, state.currency)}
-        </button>`).join('');
+          <span>${fmtCur(v, state.currency)}</span>
+          <small class="ushf-chip-equiv">${formatEquivSub(vUsd, false)}</small>
+        </button>`;
+      }).join('');
       host.querySelectorAll('[data-amt]').forEach((b) => {
         b.addEventListener('click', () => {
           state.amountInput = Number(b.getAttribute('data-amt'));
@@ -457,6 +502,16 @@
       if (ppBox) ppBox.style.display = state.railKey === 'paypal' ? 'block' : 'none';
       if (bankBox) bankBox.style.display = (state.railKey === 'wire' || state.railKey === 'csr') ? 'block' : 'none';
 
+      const ckMain = document.getElementById('ushfCheckoutUsdMain');
+      const ckEquiv = document.getElementById('ushfCheckoutEquivSub');
+      if (ckMain || ckEquiv) {
+        const effAmt = effectiveAmountInput();
+        const effUsd = curToUsd(effAmt, state.currency);
+        const freqLbl = state.frequency === 'once' ? '' : ` / ${state.frequency}`;
+        if (ckMain) ckMain.textContent = `${fmtCur(effAmt, state.currency)} ${state.currency}${freqLbl}`;
+        if (ckEquiv) ckEquiv.textContent = `${formatEquivSub(effUsd, true)}${state.coverFees ? ' · incl. +3% fee coverage' : ''}`;
+      }
+
       if (submitBtn) {
         const effAmt = effectiveAmountInput();
         const amtStr = fmtCur(effAmt, state.currency);
@@ -498,13 +553,14 @@
       const listEl = document.getElementById('ushfImpactBreakdown');
       const feeNoteEl = document.getElementById('ushfFeeCalcLabel');
 
-      if (amtBig) amtBig.textContent = fmtCur(effInput, state.currency);
+      const effUsd = curToUsd(effInput, state.currency);
+      if (amtBig) amtBig.textContent = `${fmtCur(effInput, state.currency)} ${state.currency}`;
       if (eqEl) {
         const feeTag = state.coverFees ? ' (incl. +3% fee coverage)' : '';
-        eqEl.textContent = state.currency === 'USD'
-          ? `≈ ${fmtCur(usdToCur(curToUsd(effInput, 'USD'), 'GBP'), 'GBP')} GBP · ${fmtCur(usdToCur(curToUsd(effInput, 'USD'), 'EUR'), 'EUR')} EUR${feeTag}`
-          : `≈ ${fmtCur(curToUsd(effInput, state.currency), 'USD')} USD${feeTag}`;
+        eqEl.textContent = `${formatEquivSub(effUsd, true)}${feeTag}`;
       }
+      const customEq = document.getElementById('ushfCustomEquivLine');
+      if (customEq) customEq.textContent = `Local equivalent: ${formatEquivSub(effUsd, true)}`;
       if (feeNoteEl) {
         const feeDiff = Math.max(0, effInput - baseInput);
         feeNoteEl.textContent = state.coverFees
@@ -560,9 +616,12 @@
       const raisedUsd = Number(s.total_raised_usd ?? (Number(s.total_raised_ngn || 0) / 1540));
       const pct = Math.min(100, Math.max(0, Math.round((raisedUsd / goalUsd) * 100)));
 
+      const local = getLocalCurr();
+      const raisedSub = local !== 'USD' ? ` (≈ ${fmtCur(usdToCur(raisedUsd, local), local)})` : '';
+      const goalSub = local !== 'USD' ? ` · ≈ ${fmtCur(usdToCur(goalUsd, local), local)}` : '';
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      setTxt('ushfStatRaised', fmtCur(usdToCur(raisedUsd, state.currency), state.currency));
-      setTxt('ushfStatGoal', '2026 Global Goal: ' + fmtCur(usdToCur(goalUsd, state.currency), state.currency) + ` (${pct}%)`);
+      setTxt('ushfStatRaised', `${fmtCur(usdToCur(raisedUsd, state.currency), state.currency)} ${state.currency}${state.currency === 'USD' ? raisedSub : ''}`);
+      setTxt('ushfStatGoal', '2026 Global Goal: ' + fmtCur(usdToCur(goalUsd, state.currency), state.currency) + ` ${state.currency}${state.currency === 'USD' ? goalSub : ''} (${pct}%)`);
       const fill = document.getElementById('ushfStatFill');
       if (fill) fill.style.width = Math.max(8, pct) + '%';
 
@@ -613,8 +672,9 @@
       const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
       setTxt('certRef', don.donation_ref);
       setTxt('certDonorName', don.donor_name + (don.organization ? ` (${don.organization})` : ''));
-      const usdStr = don.amount_usd ? ` ($${Number(don.amount_usd).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })} USD)` : '';
-      setTxt('certAmount', `${fmtCur(don.amount_input, don.currency)}${don.currency !== 'USD' ? usdStr : ' USD'}`);
+      const usdNum = Number(don.amount_usd || curToUsd(don.amount_input, don.currency));
+      const localSub = formatEquivSub(usdNum, true);
+      setTxt('certAmount', `${fmtCur(don.amount_input, don.currency)} ${don.currency} (${localSub})`);
       setTxt('certCause', don.cause_title + (don.program_region ? ` · ${don.program_region}` : ''));
       setTxt('certFreq', (don.frequency || 'once').toUpperCase());
       setTxt('certRail', don.payment_rail);
@@ -687,14 +747,22 @@
     document.querySelectorAll('[data-ushf-curr]').forEach((b) => {
       b.addEventListener('click', () => {
         const c = b.getAttribute('data-ushf-curr');
-        if (window.UEC && typeof UEC.setCurrency === 'function') UEC.setCurrency(c);
         syncCurrency(c);
       });
     });
 
-    window.addEventListener('uec:currency-change', () => {
-      if (window.UEC && UEC.getCurrency) syncCurrency(UEC.getCurrency());
-    });
+    function refreshLocalEquivViews() {
+      syncAmountControls();
+      renderCauses();
+      renderAmountChips();
+      renderImpactPanel();
+      if (state.summary) renderSummaryStats(state.summary);
+    }
+
+    // Keep Donations in USD by default — update local equivalent sub-text whenever header currency or geo resolves!
+    window.addEventListener('uec:currency-change', refreshLocalEquivViews);
+    window.addEventListener('uec:geo-ready', refreshLocalEquivViews);
+    if (window.UEC && UEC.geoReady) UEC.geoReady.then(refreshLocalEquivViews);
 
     // Interactive Impact Multiplier Slider
     const sliderEl = document.getElementById('ushfImpactSlider');
@@ -705,7 +773,7 @@
         const inp = document.getElementById('ushfAmountInput');
         if (inp) inp.value = String(state.amountInput);
         const readout = document.getElementById('ushfSliderReadout');
-        if (readout) readout.textContent = fmtCur(state.amountInput, state.currency);
+        if (readout) readout.innerHTML = `${fmtCur(state.amountInput, state.currency)} ${state.currency} <small style="font-size:0.74rem;font-weight:700;color:#475569;margin-left:5px;">(${formatEquivSub(usdVal, false)})</small>`;
         renderAmountChips();
         renderImpactPanel();
       });
@@ -717,7 +785,8 @@
       amtInput.addEventListener('input', () => {
         state.amountInput = Math.max(0, Number(amtInput.value || 0));
         const readout = document.getElementById('ushfSliderReadout');
-        if (readout) readout.textContent = fmtCur(state.amountInput, state.currency);
+        const usdEq = curToUsd(state.amountInput, state.currency);
+        if (readout) readout.innerHTML = `${fmtCur(state.amountInput, state.currency)} ${state.currency} <small style="font-size:0.74rem;font-weight:700;color:#475569;margin-left:5px;">(${formatEquivSub(usdEq, false)})</small>`;
         renderAmountChips();
         renderImpactPanel();
       });

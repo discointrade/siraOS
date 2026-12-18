@@ -272,9 +272,9 @@
         <div class="pp-gallery-deck" data-reveal="up">
           <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:22px;">
             <div>
-              <div class="eyebrow" style="background:#ffffff;color:#002991;border-color:#c5e2ff;margin-bottom:10px;"><span class="eyebrow-dot" style="background:#00cf92;"></span><span>MedricVision Global Storefront · USD ($) Default · PayPal Express</span></div>
+              <div class="eyebrow" style="background:#ffffff;color:#002991;border-color:#c5e2ff;margin-bottom:10px;"><span class="eyebrow-dot" style="background:#00cf92;"></span><span>MedricVision Optical &amp; Clinical Store · Auto-Detected Local Currency</span></div>
               <h2 style="margin:0 0 6px; font-size:clamp(1.65rem,3vw,2.35rem); color:#001435;">Curated <span class="grad-text">Optical Frames &amp; Clinical Packages.</span></h2>
-              <p style="margin:0; color:#425470; max-width:60ch; font-size:0.93rem;">Switch categories live below — reserve luxury prescription eyewear, OCT glaucoma diagnostics, or surgical consultations in USD via PayPal.</p>
+              <p style="margin:0; color:#425470; max-width:60ch; font-size:0.93rem;">Switch categories live below — reserve luxury prescription eyewear, OCT glaucoma diagnostics, or surgical consultations in your auto-detected local currency.</p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <a href="book?type=optical" class="btn btn-navy btn-sm">Book Free Frame Fitting</a>
@@ -332,10 +332,10 @@
           </article>
 
           <article class="bento-card pp-b-mint" data-specular data-reveal="up" data-delay="1">
-            <div class="bento-top"><span class="bento-pill" style="background:#00cf92;color:#00261b;">GLOBAL USD STORE</span><span class="bento-origin" style="color:#007a57;">$ · £ · € · ₦</span></div>
-            <div class="bento-kicker" style="color:#007a57;">PayPal Express Default</div>
+            <div class="bento-top"><span class="bento-pill" style="background:#00cf92;color:#00261b;">LOCAL &amp; GLOBAL STORE</span><span class="bento-origin" style="color:#007a57;">₦ · $ · £ · €</span></div>
+            <div class="bento-kicker" style="color:#007a57;">Auto-Detected Currency</div>
             <h3>Diagnostics, Frames &amp; Contact Lenses</h3>
-            <p>Reserve OCT &amp; glaucoma bundles, surgical evaluations, designer frames, and dry-eye kits in USD via PayPal, cards, or 32+ HMOs.</p>
+            <p>Reserve OCT &amp; glaucoma bundles, surgical evaluations, designer frames, and dry-eye kits in your local currency via Paystack, cards, clinic POS, or 32+ HMOs.</p>
             <a href="shop" class="btn btn-navy btn-sm">Open Storefront →</a>
           </article>
 
@@ -526,9 +526,12 @@
 
     function renderDonationBannerStats() {
       const st = CLINIC.getDonationStats();
+      const local = (window.CLINIC && CLINIC.getVisitorLocalCurrency) ? CLINIC.getVisitorLocalCurrency() : 'USD';
+      const targetCur = local !== 'USD' ? local : 'GBP';
+      const raisedSub = local !== 'USD' ? ` (≈ ${CLINIC.formatUsd(st.raisedUsd, local, true)})` : '';
       document.getElementById('bnPctBadge').textContent = `${st.pct}% Funded`;
-      document.getElementById('bnRaisedVal').textContent = CLINIC.formatUsd(st.raisedUsd, null, true);
-      document.getElementById('bnGoalVal').textContent = CLINIC.formatUsd(st.goalUsd, null, true);
+      document.getElementById('bnRaisedVal').textContent = `${CLINIC.formatUsd(st.raisedUsd, 'USD', true)} USD${raisedSub}`;
+      document.getElementById('bnGoalVal').textContent = `${CLINIC.formatUsd(st.goalUsd, 'USD', true)} USD`;
       document.getElementById('bnProgressFill').style.width = `${st.pct}%`;
       document.getElementById('bnScreenedCnt').textContent = st.patientsScreened.toLocaleString() + '+';
       document.getElementById('bnGlassesCnt').textContent = st.glassesDispensed.toLocaleString() + '+';
@@ -537,7 +540,8 @@
       const labels = { 10: '2 Screenings', 25: 'Eyeglasses', 65: 'Glaucoma OCT', 150: 'Cataract Surgery', 500: 'Full Camp' };
       document.querySelectorAll('#bnQuickPills .pp-quick-don-pill').forEach((el) => {
         const u = Number(el.dataset.qUsd || 25);
-        el.textContent = `${CLINIC.formatUsd(u, null, true)} · ${labels[u] || 'Gift'}`;
+        const eq = CLINIC.formatUsd(u, targetCur, true);
+        el.innerHTML = `<span><strong>$${u} USD</strong> · ${labels[u] || 'Gift'}</span><small style="font-size:0.68em;opacity:0.86;display:block;font-weight:700;">≈ ${eq} ${targetCur}</small>`;
       });
     }
 
@@ -667,6 +671,8 @@
       document.getElementById('homeHmoSearch')?.addEventListener('input', (e) => renderHomeHmos(e.target.value));
       restartHeroAuto();
       window.addEventListener('clinic:currency-change', () => { renderDonationBannerStats(); renderHomeGallery(); });
+      window.addEventListener('clinic:geo-ready', () => { renderDonationBannerStats(); renderHomeGallery(); });
+      CLINIC.geoReady.then(() => { renderDonationBannerStats(); renderHomeGallery(); });
       window.addEventListener('clinic:donation-change', renderDonationBannerStats);
     });
   </script>

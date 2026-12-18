@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8.3">
-  <link rel="stylesheet" href="foundation.css?v=2.0">
+  <link rel="stylesheet" href="styles.css?v=8.4">
+  <link rel="stylesheet" href="foundation.css?v=2.2">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -230,11 +230,12 @@
                 </div>
               </div>
 
-              <label for="ushfAmountInput" style="display:block; font-size:0.77rem; font-weight:800; color:var(--ushf-navy); margin-bottom:6px;">Exact Custom Gift Amount</label>
-              <div class="ushf-custom-amt-wrap" style="margin-bottom:12px;">
+              <label for="ushfAmountInput" style="display:block; font-size:0.77rem; font-weight:800; color:var(--ushf-navy); margin-bottom:6px;">Exact Custom Gift Amount (USD Default)</label>
+              <div class="ushf-custom-amt-wrap" style="margin-bottom:6px;">
                 <span class="ushf-custom-sym" id="ushfCurrencySym">$</span>
                 <input id="ushfAmountInput" type="number" min="1" step="any" required placeholder="Enter amount">
               </div>
+              <div id="ushfCustomEquivLine" style="font-size:0.77rem; font-weight:800; color:#126fac; margin:0 0 12px 4px;">Local equivalent: ≈ £20 GBP · €23 EUR</div>
 
               <!-- Program Region Allocation & Optional +3% Fee Coverage -->
               <div class="field" style="margin-bottom:12px;">
@@ -403,6 +404,15 @@
               </div>
 
               <div id="ushfFormError" style="display:none; padding:12px 14px; border-radius:12px; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:0.83rem; font-weight:700; margin-bottom:12px;"></div>
+
+              <!-- Donation Checkout Amount Summary (Main USD + Local Currency Equivalent Sub-Text) -->
+              <div class="ushf-checkout-equiv-bar" id="ushfCheckoutEquivSummary">
+                <div>
+                  <span class="ushf-ck-lbl">Donation Checkout Total (USD Default)</span>
+                  <span class="ushf-ck-sub" id="ushfCheckoutEquivSub">≈ £20 GBP · €23 EUR</span>
+                </div>
+                <strong class="ushf-ck-main" id="ushfCheckoutUsdMain">$25 USD</strong>
+              </div>
 
               <button type="submit" id="ushfSubmitBtn" class="ushf-submit-btn paypal-mode">
                 <span>Donate $25 USD with</span>
@@ -777,8 +787,8 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=8.2"></script>
-  <script src="foundation.js?v=2.1"></script>
+  <script src="core.js?v=8.4"></script>
+  <script src="foundation.js?v=2.2"></script>
   <script>
     function evaluateVisionCheck() {
       const score =

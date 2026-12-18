@@ -18,9 +18,11 @@
     }
   }
 
-  const TOKEN_KEY = 'uec_jwt_ephemeral_v5';
-  const CART_KEY  = 'uec_session_cart_v5';
-  const CURR_KEY  = 'uec_session_curr_v6_usd';
+  const TOKEN_KEY       = 'uec_jwt_ephemeral_v5';
+  const CART_KEY        = 'uec_session_cart_v5';
+  const CURR_KEY        = 'uec_curr_v7';
+  const CURR_MANUAL_KEY = 'uec_curr_manual_v7';
+  const GEO_CACHE_KEY   = 'uec_geo_cache_v7';
 
   // Auto-resolve live production Cloudflare Edge D1 + Workers AI API URL (always-on everywhere)
   const CLOUDFLARE_EDGE_API = 'https://unique-eye-api.discointrade-378.workers.dev/api/index.php';
@@ -76,8 +78,8 @@
       { label: 'Ajah Branch', phone: '0805 619 9077', category: 'branch' }
     ],
     announcementMarquee: [
-      'UNIQUE EYE CENTRE LIMITED · EST. 1987 (39+ YEARS) · GLOBAL USD PRICING & WORLDWIDE DELIVERY',
-      'PAYPAL GLOBAL EXPRESS · VISA · MASTERCARD · AMEX · APPLE PAY · GOOGLE PAY · SWIFT WIRE · PAYSTACK',
+      'UNIQUE EYE CENTRE LIMITED · EST. 1987 (39+ YEARS) · AUTO-DETECTED LOCAL CURRENCY & WORLDWIDE DELIVERY',
+      'FIDELITY BANK (0% FEE NIBSS) · PAYSTACK · FLUTTERWAVE · VISA · MASTERCARD · APPLE PAY · PAYPAL · SWIFT WIRE',
       'UNIQUE SIGHT & HOPE FOUNDATION — GIVING SIGHT. RESTORING HOPE. TRANSFORMING LIVES. DONATE WORLDWIDE IN USD VIA PAYPAL',
       'MAJOR AUTHORIZED DISTRIBUTOR FOR KEELER (UK) · HEINE · WELCH ALLYN · ICARE · VOLK · CANON · SONOMED · LABOMED · ZEISS',
       'WORLDWIDE DHL AIR EXPORT + 4 OFFICIAL LAGOS CLINICAL HUBS (VICTORIA ISLAND HQ · FOLA AGORO · SHOMOLU · AJAH)',
@@ -86,11 +88,11 @@
     ],
     heroSlides: [
       {
-        eyebrow: 'Est. 1987 · Global USD Pricing · Authorized Distributor for Keeler (UK) & Worldwide OEMs',
+        eyebrow: 'Est. 1987 · Live Multi-Currency Pricing · Authorized Distributor for Keeler (UK) & Worldwide OEMs',
         title: 'Precision Ophthalmic Instruments & Clinical Vision Care.',
         highlight: 'Ophthalmic Instruments',
         highlightClass: 'hl-crimson',
-        lead: 'Equipping eye hospitals, private optometry practices, and global vision missions with factory-authentic Keeler UK, iCare, Labomed, SK Med, Heine, Volk, Zeiss & G-Medics systems — billed transparently in USD with PayPal Global Express & worldwide DHL fulfillment.',
+        lead: 'Equipping eye hospitals, private optometry practices, and global vision missions with factory-authentic Keeler UK, iCare, Labomed, SK Med, Heine, Volk, Zeiss & G-Medics systems — automatically priced in your local currency with regional & global checkout.',
         img: 'media/hero-showroom.jpg',
         cta1Text: 'Shop Live Inventory →',
         cta1Href: 'shop',
@@ -99,11 +101,11 @@
         pillLabel: 'Keeler & OEM Equipment'
       },
       {
-        eyebrow: 'Live Global Stock ($170K+ Valuation) · Worldwide DHL Export & Guaranteed OEM Backorders',
+        eyebrow: 'Live Global Stock · Nationwide Freight, Worldwide DHL Export & Guaranteed OEM Backorders',
         title: 'Turnkey Eye Clinic Setup, Biomedical Repairs & Global Supply.',
         highlight: 'Biomedical Repairs',
         highlightClass: 'hl-cyan',
-        lead: 'Order capital ophthalmic systems like Keeler IntelliPuff, Labomed OPM, and Zeiss Autorefractors in USD via PayPal, Global Cards, SWIFT Wire, or Hospital LPO — with transparent global delivery and backorder lead times.',
+        lead: 'Order capital ophthalmic systems like Keeler IntelliPuff, Labomed OPM, and Zeiss Autorefractors via 0%-fee Fidelity Bank NIBSS, Paystack, International Cards, SWIFT Wire, or Hospital LPO — with transparent delivery and backorder lead times.',
         img: 'media/equip-imaging.jpg',
         cta1Text: 'Explore Optical Frames Rack',
         cta1Href: '#framesRackSection',
@@ -449,21 +451,131 @@
 
   const readyPromise = refreshBootstrap();
 
-  /* ---------- Currency & Money Formatting (USD Global Default) ---------- */
+  /* ---------- Geo-Adaptive Country Currency Engine (Shop = Visitor Country; Donations = USD Default) ---------- */
+  const EURO_COUNTRIES = new Set(['AT','BE','CY','DE','EE','ES','FI','FR','GR','HR','IE','IT','LT','LU','LV','MT','NL','PT','SI','SK','EU']);
+  function countryToCurrency(cc) {
+    const c = String(cc || '').toUpperCase().trim();
+    if (c === 'NG') return 'NGN';
+    if (c === 'GB' || c === 'UK') return 'GBP';
+    if (c === 'CA') return 'CAD';
+    if (EURO_COUNTRIES.has(c)) return 'EUR';
+    return 'USD';
+  }
+
+  function guessGeoFromBrowser() {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(GEO_CACHE_KEY) || 'null');
+      if (cached && cached.country && CURRENCY_RATES[cached.currency]) return cached;
+    } catch {}
+    let tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
+    const lang = (navigator.language || '').toLowerCase();
+    if (/africa\/lagos/i.test(tz) || lang === 'en-ng') {
+      return { country: 'NG', countryName: 'Nigeria', city: 'Lagos', region: 'Lagos', currency: 'NGN', source: 'tz' };
+    }
+    if (/europe\/london/i.test(tz) || lang === 'en-gb') {
+      return { country: 'GB', countryName: 'United Kingdom', city: 'London', region: 'UK', currency: 'GBP', source: 'tz' };
+    }
+    if (/america\/(toronto|vancouver|montreal|edmonton|winnipeg|halifax|regina|st_johns)/i.test(tz) || lang === 'en-ca' || lang === 'fr-ca') {
+      return { country: 'CA', countryName: 'Canada', city: 'Toronto', region: 'Canada', currency: 'CAD', source: 'tz' };
+    }
+    if (/europe\/(paris|berlin|madrid|rome|amsterdam|brussels|vienna|dublin|lisbon|helsinki|athens|luxembourg|valletta|nicosia|ljubljana|bratislava|tallinn|riga|vilnius|zagreb)/i.test(tz)) {
+      return { country: 'EU', countryName: 'Europe', city: '', region: 'Eurozone', currency: 'EUR', source: 'tz' };
+    }
+    return { country: 'US', countryName: 'United States', city: '', region: 'United States', currency: 'USD', source: 'tz' };
+  }
+
+  let detectedGeo = guessGeoFromBrowser();
+
+  function getDetectedGeo() {
+    return { ...detectedGeo };
+  }
+
+  function isCurrencyManuallySet() {
+    try { return sessionStorage.getItem(CURR_MANUAL_KEY) === '1'; } catch { return false; }
+  }
+
   function getCurrency() {
     try {
       const saved = sessionStorage.getItem(CURR_KEY);
       if (saved && CURRENCY_RATES[saved]) return saved;
-      return 'USD';
-    } catch { return 'USD'; }
+    } catch {}
+    return CURRENCY_RATES[detectedGeo.currency] ? detectedGeo.currency : 'USD';
   }
-  function setCurrency(code) {
+
+  function getVisitorLocalCurrency() {
+    return getCurrency();
+  }
+
+  function setCurrency(code, isManual = true) {
     if (!CURRENCY_RATES[code]) return;
-    try { sessionStorage.setItem(CURR_KEY, code); } catch {}
+    try {
+      sessionStorage.setItem(CURR_KEY, code);
+      if (isManual) sessionStorage.setItem(CURR_MANUAL_KEY, '1');
+    } catch {}
     const sel = document.getElementById('headerCurrSelect');
     if (sel && sel.value !== code) sel.value = code;
+    refreshCartUI();
     window.dispatchEvent(new CustomEvent('uec:currency-change', { detail: code }));
   }
+
+  async function detectVisitorGeo() {
+    if (detectedGeo && detectedGeo.source === 'ip') return detectedGeo;
+    const applyGeo = (raw) => {
+      if (!raw || !raw.country) return null;
+      const cc = String(raw.country).toUpperCase().slice(0, 2);
+      const curr = countryToCurrency(cc);
+      detectedGeo = {
+        country: cc,
+        countryName: raw.countryName || raw.country_name || cc,
+        city: raw.city || '',
+        region: raw.region || '',
+        currency: curr,
+        suggested_shipping: raw.suggested_shipping || '',
+        source: 'ip'
+      };
+      try { sessionStorage.setItem(GEO_CACHE_KEY, JSON.stringify(detectedGeo)); } catch {}
+      if (!isCurrencyManuallySet()) {
+        const prev = getCurrency();
+        try { sessionStorage.setItem(CURR_KEY, curr); } catch {}
+        const sel = document.getElementById('headerCurrSelect');
+        if (sel && sel.value !== curr) sel.value = curr;
+        if (prev !== curr) {
+          refreshCartUI();
+          window.dispatchEvent(new CustomEvent('uec:currency-change', { detail: curr }));
+        }
+      }
+      window.dispatchEvent(new CustomEvent('uec:geo-ready', { detail: detectedGeo }));
+      return detectedGeo;
+    };
+    try {
+      const g = await api('geo');
+      if (g && g.country && g.country !== 'GLOBAL') return applyGeo(g);
+    } catch {}
+    try {
+      const r = await fetch('https://ipwho.is/?fields=success,country,country_code,city,region');
+      if (r.ok) {
+        const j = await r.json();
+        if (j && j.success !== false && j.country_code) {
+          return applyGeo({ country: j.country_code, countryName: j.country, city: j.city, region: j.region });
+        }
+      }
+    } catch {}
+    try {
+      const r2 = await fetch('https://ipapi.co/json/');
+      if (r2.ok) {
+        const j2 = await r2.json();
+        if (j2 && j2.country_code) {
+          return applyGeo({ country: j2.country_code, countryName: j2.country_name, city: j2.city, region: j2.region });
+        }
+      }
+    } catch {}
+    window.dispatchEvent(new CustomEvent('uec:geo-ready', { detail: detectedGeo }));
+    return detectedGeo;
+  }
+
+  const geoReady = detectVisitorGeo();
+
   function formatMoney(amountNgn, currCode) {
     const code = currCode || getCurrency();
     const cfg = CURRENCY_RATES[code] || CURRENCY_RATES.USD;
@@ -1096,9 +1208,9 @@
           <div class="wrap" style="position:relative; z-index:2;">
             <div class="footer-cta-deck">
               <div class="footer-cta-copy">
-                <span class="footer-live-pill"><i class="live-pulse-dot"></i> Global USD Commerce · Worldwide DHL Export · 4 Flagship Clinical Hubs</span>
+                <span class="footer-live-pill"><i class="live-pulse-dot"></i> Live Auto-Detected Currency · Worldwide DHL Export · 4 Flagship Clinical Hubs</span>
                 <h3>Equipping Eye Hospitals Worldwide &amp; Protecting Your Family’s Vision.</h3>
-                <p>Order authentic Keeler UK &amp; global ophthalmic instruments in USD with PayPal Global Express, support free eye care via Unique Sight &amp; Hope Foundation, or book a specialist exam.</p>
+                <p>Order authentic Keeler UK &amp; global ophthalmic instruments in your local currency via Bank Transfer, Regional/Global Cards, or Hospital LPO — or donate in USD via PayPal through Unique Sight &amp; Hope Foundation.</p>
               </div>
               <div class="footer-cta-actions">
                 <a href="outreach#sight-hope-foundation" class="btn btn-primary btn-flash">❤️ Donate Free Eye Care →</a>
@@ -1175,18 +1287,17 @@
             </div>
 
             <div class="footer-trust-ribbon">
-              <span class="trust-label">Global Verified Payments &amp; Clinical Standards</span>
+              <span class="trust-label">Verified Local &amp; Global Payments · Clinical Standards</span>
               <div class="trust-pills" style="align-items:center;">
-                <span class="trust-pill trust-pill-paypal" title="PayPal — Default Global Checkout">
-                  <img src="media/brand/paypal-full.svg" alt="PayPal" style="height:17px;width:auto;display:block;">
-                </span>
+                <span class="trust-pill ng">Fidelity Bank NIBSS · Paystack · Flutterwave</span>
                 <span class="trust-pill trust-pill-brand"><img src="media/brand/visa.svg" alt="Visa" style="height:18px;width:auto;display:block;border-radius:3px;"></span>
                 <span class="trust-pill trust-pill-brand"><img src="media/brand/mastercard.svg" alt="Mastercard" style="height:18px;width:auto;display:block;border-radius:3px;"></span>
                 <span class="trust-pill trust-pill-brand"><img src="media/brand/apple_pay.svg" alt="Apple Pay" style="height:18px;width:auto;display:block;border-radius:3px;"></span>
                 <span class="trust-pill trust-pill-brand"><img src="media/brand/google_pay.svg" alt="Google Pay" style="height:18px;width:auto;display:block;border-radius:3px;"></span>
-                <span class="trust-pill">USD Global Default</span>
+                <span class="trust-pill trust-pill-paypal" title="PayPal — Default for Global Donations & Accepted Worldwide">
+                  <img src="media/brand/paypal-full.svg" alt="PayPal" style="height:17px;width:auto;display:block;">
+                </span>
                 <span class="trust-pill">SWIFT Intl Wire</span>
-                <span class="trust-pill ng">Paystack · Flutterwave · NIBSS</span>
                 <span class="trust-pill ng">49 Accredited HMOs</span>
                 <span class="trust-pill oem">★ Keeler UK Authorized</span>
               </div>
@@ -1265,11 +1376,8 @@
             <div class="summary-row"><span>Items Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
             <div class="summary-row total"><span>Estimated Total</span><span id="cartTotal">$0.00</span></div>
             <div style="display:grid;gap:8px;">
-              <a href="checkout?pay=paypal" class="btn btn-paypal-gold btn-block" style="display:flex;align-items:center;justify-content:center;gap:8px;">
-                <span>Express Checkout with</span>
-                <img src="media/brand/paypal-full.svg" alt="PayPal" style="height:18px;width:auto;">
-              </a>
-              <a href="cart" class="btn btn-primary btn-sm btn-block">🔍 Review Cart &amp; AI Bundle Check →</a>
+              <a href="checkout" class="btn btn-primary btn-flash btn-block" style="text-align:center;">🔒 Proceed to Secure Checkout →</a>
+              <a href="cart" class="btn btn-navy btn-sm btn-block">🔍 Review Cart &amp; AI Bundle Check →</a>
               <a href="orders" class="btn btn-outline btn-sm btn-block">📦 Account Dashboard &amp; Orders</a>
             </div>
           </div>
@@ -1438,6 +1546,9 @@
     setToken,
     getCurrency,
     setCurrency,
+    getDetectedGeo,
+    getVisitorLocalCurrency,
+    geoReady,
     formatMoney,
     showToast,
     generateProductImageDataUri,

@@ -5,7 +5,7 @@
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f4f8fd">
-  <title>Global USD &amp; PayPal Checkout — MedricVision</title>
+  <title>Geo-Smart Optical &amp; Clinical Checkout — MedricVision</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,36 +101,30 @@
     <nav class="commerce-stepper" id="coStepsBar" aria-label="Order journey">
       <a href="shop" class="cs-step done"><span class="cs-step-num">✓</span><span>Optical &amp; Care</span></a>
       <a href="cart" class="cs-step done"><span class="cs-step-num">✓</span><span>Cart Review</span></a>
-      <span class="cs-step active" id="st3"><span class="cs-step-num">3</span><span>USD Checkout</span></span>
+      <span class="cs-step active" id="st3"><span class="cs-step-num">3</span><span>Geo-Smart Checkout</span></span>
       <span class="cs-step" id="st4"><span class="cs-step-num">4</span><span>Clinic Receipt</span></span>
     </nav>
 
     <div id="checkoutMainView">
       <div class="co-head">
         <div>
-          <div class="co-head-eyebrow"><i class="live-pulse-dot"></i><span>MedricVision · Global USD ($) Pricing · 200+ Countries Supported</span></div>
-          <h1>Global Express Optical &amp; Clinical Checkout</h1>
+          <div class="co-head-eyebrow"><i class="live-pulse-dot"></i><span>MedricVision · Auto-Detected Local Currency Pricing · Local &amp; Global Payments</span></div>
+          <h1>Optical &amp; Clinical Express Checkout</h1>
         </div>
         <div style="display:flex; gap:9px; flex-wrap:wrap; align-items:center;">
           <a href="cart" class="return-pill">← Edit Cart</a>
-          <span class="secure-pill">
-            <img src="media/brand/paypal-full.svg" alt="PayPal Official Logo" style="height:18px; width:auto; display:block;">
-            <span>Default Global Checkout</span>
-          </span>
+          <span class="secure-pill">🔒 256-Bit Encrypted · Multi-Gateway</span>
         </div>
       </div>
 
       <div class="geo-telemetry-bar">
         <div style="display:flex; align-items:center; gap:13px; flex-wrap:wrap;">
-          <span style="background:#ffffff; border-radius:10px; padding:5px 10px; display:inline-flex; align-items:center; box-shadow:0 6px 18px rgba(0,0,0,0.22);">
-            <img src="media/brand/paypal-full.svg" alt="PayPal" style="height:21px; width:auto; display:block;">
-          </span>
           <div>
-            <div style="font-size:0.93rem; font-weight:850;">🌍 Global USD ($) Default Checkout — PayPal Express, International Cards, Apple Pay &amp; Local Rails Ready</div>
-            <div style="font-size:0.77rem; color:rgba(226,245,255,0.90); margin-top:3px;">Book &amp; pay from anywhere worldwide (US, UK, Canada, EU, UAE, Africa) for yourself or family in Lagos · Switch USD / GBP / EUR / NGN anytime.</div>
+            <div id="coGeoTelemetryTitle" style="font-size:0.93rem; font-weight:850;">📍 Geo-Smart Checkout Active — Auto-Detected Country Currency &amp; Regional Payment Rails</div>
+            <div id="coGeoTelemetrySub" style="font-size:0.77rem; color:rgba(226,245,255,0.90); margin-top:3px;">Book &amp; pay in your auto-detected local currency via Paystack NG, Flutterwave, Lekki POS/NFC, International 3DS Cards, Apple Pay, PayPal, or 32+ HMOs.</div>
           </div>
         </div>
-        <span class="fx-lock-pill" id="coFxLockPill">🔒 USD Rate Locked · 15:00</span>
+        <span class="fx-lock-pill" id="coFxLockPill">🔒 Quote Locked · 15:00</span>
       </div>
 
       <div class="co-layout">
@@ -170,22 +164,21 @@
             <div class="co-step-head">
               <span class="co-step-badge">2</span>
               <div>
-                <h2>Choose Payment Method — PayPal Global Default</h2>
-                <p>Pay effortlessly in USD worldwide with PayPal Express or International 3DS Cards, or select Nigeria/Africa local &amp; HMO options.</p>
+                <h2>Choose Payment Method for Your Location</h2>
+                <p>Recommended local &amp; regional rails are prioritized first — international 3DS cards, PayPal, bank wire, and 32+ HMOs are all one tap away.</p>
               </div>
             </div>
 
             <div class="live-pill-bar">
-              <span style="display:inline-flex; align-items:center; gap:8px; font-size:0.75rem; font-weight:800; color:#003087; text-transform:uppercase; letter-spacing:0.04em;">
-                <img src="media/brand/paypal-pill.svg" alt="PayPal" style="height:22px; width:auto; display:block;">
-                <span>Global USD Gateway Active · 200+ Countries</span>
+              <span id="coLiveRailBadge" style="display:inline-flex; align-items:center; gap:8px; font-size:0.75rem; font-weight:800; color:#003087; text-transform:uppercase; letter-spacing:0.04em;">
+                <span>Geo-Smart Local &amp; Global Rails Active</span>
               </span>
-              <span style="font-size:0.74rem; font-weight:800; color:#003087;">PayPal · Visa · Mastercard · Apple Pay · Paystack · 32+ HMOs</span>
+              <span id="coRegionLabelChip" style="font-size:0.74rem; font-weight:800; color:#003087;">Paystack · Flutterwave · Visa · Mastercard · Apple Pay · PayPal · 32+ HMOs</span>
             </div>
 
             <div class="geo-rail-grid" id="mvRailGrid" role="tablist"></div>
 
-            <div id="mvActiveTerminal" class="sovereign-pay-box paypal-rail">
+            <div id="mvActiveTerminal" class="sovereign-pay-box">
               <div class="card-brand-row">
                 <div>
                   <div id="termTitle" style="font-size:0.98rem; font-weight:900; color:#001435;">PayPal Global Express Checkout</div>
@@ -297,10 +290,8 @@
                 </div>
               </div>
 
-              <button type="submit" class="co-cta-primary is-paypal" id="placeOrderBtn">
-                <span>🔒 Pay $0.00 USD with</span>
-                <img src="media/brand/paypal-full.svg" alt="PayPal" class="btn-pp-logo">
-                <span>→</span>
+              <button type="submit" class="co-cta-primary" id="placeOrderBtn">
+                🔒 Complete Order Securely →
               </button>
               <div id="coErrorBox" style="display:none; margin-top:11px; padding:11px 14px; border-radius:12px; background:#fef2f2; color:#991b1b; font-size:0.82rem; font-weight:700;"></div>
             </div>
@@ -327,11 +318,11 @@
           </div>
           <div style="margin-top:16px; padding:14px 15px; border-radius:16px; background:#f4f9ff; border:1px solid #cfe3f8; font-size:0.78rem; color:#1e293b; line-height:1.58;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-              <strong style="color:#003087;">Global Payment Protection</strong>
-              <img src="media/brand/paypal-pill.svg" alt="PayPal" style="height:22px; width:auto; display:block;">
+              <strong style="color:#003087;">Verified Local &amp; Global Payments</strong>
+              <span style="font-size:0.72rem; font-weight:800; color:#007a57;">256-Bit Encrypted</span>
             </div>
-            <div>✓ Default USD ($) Global Checkout via PayPal (200+ Countries)</div>
-            <div>✓ Visa, Mastercard, Amex, Apple Pay, Paystack &amp; 32+ HMOs</div>
+            <div>✓ Auto-detected local country currency (NGN · USD · GBP · EUR · CAD)</div>
+            <div>✓ Paystack NG, Flutterwave, Lekki POS/NFC, Visa, Mastercard, Apple Pay, PayPal &amp; 32+ HMOs</div>
             <div>✓ Official stamped clinic receipt &amp; instant Lekki slot lock</div>
             <div>✓ Hotlines: <strong>+234 705 565 9622 · +234 706 831 1670</strong></div>
           </div>
@@ -391,16 +382,15 @@
 
     const RAILS = [
       {
-        key: 'paypal',
-        name: 'PayPal Global Express (USD Default · 200+ Countries)',
-        badge: '★ Global Default · Buyer Protection',
-        rec: true,
-        sub: 'Pay in USD ($), GBP, or EUR from anywhere worldwide via PayPal Express, PayPal Pay-in-4, Venmo, or linked Visa/Mastercard/Amex.',
+        key: 'local',
+        name: 'Nigeria & Africa Local Rails (Paystack · Flutterwave · OPay)',
+        badge: 'NGN · Instant',
+        rec: false,
+        sub: 'Paystack NG, Flutterwave, Verve, Visa, Mastercard, OPay & Nigerian USSD / instant local transfers.',
         icons: [
-          { src: 'media/brand/paypal-full.svg', cls: 'pp-hero-logo', alt: 'PayPal Official Logo' },
-          { src: 'media/brand/visa.svg', alt: 'Visa' },
-          { src: 'media/brand/mastercard.svg', alt: 'Mastercard' },
-          { src: 'media/brand/american_express.svg', alt: 'American Express' }
+          { src: 'media/brand/paystack.svg', alt: 'Paystack' },
+          { src: 'media/brand/flutterwave.svg', alt: 'Flutterwave' },
+          { src: 'media/brand/opay.svg', alt: 'OPay' }
         ]
       },
       {
@@ -408,24 +398,12 @@
         name: 'International Cards, Apple Pay & Google Pay',
         badge: 'Stripe 3DS · Global',
         rec: false,
-        sub: 'Direct Visa, Mastercard, Amex, Discover, Apple Pay & Google Pay in USD, GBP, and EUR.',
+        sub: 'Direct Visa, Mastercard, Amex, Discover, Apple Pay & Google Pay in USD, GBP, EUR, and CAD.',
         icons: [
           { src: 'media/brand/stripe.svg', alt: 'Stripe' },
           { src: 'media/brand/apple_pay.svg', alt: 'Apple Pay' },
           { src: 'media/brand/google_pay.svg', alt: 'Google Pay' },
           { src: 'media/brand/visa.svg', alt: 'Visa' }
-        ]
-      },
-      {
-        key: 'local',
-        name: 'Nigeria & Africa Local Rails',
-        badge: 'NGN · Instant',
-        rec: false,
-        sub: 'Paystack NG, Flutterwave, Verve, OPay & Nigerian USSD / instant local transfers.',
-        icons: [
-          { src: 'media/brand/paystack.svg', alt: 'Paystack' },
-          { src: 'media/brand/flutterwave.svg', alt: 'Flutterwave' },
-          { src: 'media/brand/opay.svg', alt: 'OPay' }
         ]
       },
       {
@@ -446,10 +424,39 @@
         rec: false,
         sub: 'Hygeia, Bastion, AXA Mansard, Reliance, Leadway, THT & 32+ HMOs or Corporate LPO Invoice.',
         chip: '🛡️'
+      },
+      {
+        key: 'paypal',
+        name: 'PayPal International Express',
+        badge: 'International · 200+ Countries',
+        rec: false,
+        sub: 'Optional PayPal Express, PayPal Pay-in-4, or linked card settlement across 200+ countries.',
+        icons: [
+          { src: 'media/brand/paypal-full.svg', cls: 'pp-hero-logo', alt: 'PayPal Official Logo' },
+          { src: 'media/brand/visa.svg', alt: 'Visa' },
+          { src: 'media/brand/mastercard.svg', alt: 'Mastercard' }
+        ]
       }
     ];
 
-    let activeRail = 'paypal', ppTab = 'paypal_express', crdTab = 'stripe_card', locTab = 'paystack', offTab = 'bank_transfer', hmoTab = 'hmo_plan', fxSecs = 900;
+    const mvInitGeo = (window.CLINIC && CLINIC.getDetectedGeo) ? CLINIC.getDetectedGeo() : { country: 'NG', currency: 'NGN' };
+    let detectedCountry = mvInitGeo.country || 'NG';
+    let userPickedRail = false;
+    function isNigeriaMode() { return detectedCountry === 'NG' || (window.CLINIC && CLINIC.getCurrency() === 'NGN'); }
+    let activeRail = isNigeriaMode() ? 'local' : 'card';
+    let ppTab = 'paypal_express', crdTab = 'stripe_card', locTab = 'paystack', offTab = 'bank_transfer', hmoTab = 'hmo_plan', fxSecs = 900;
+
+    function getOrderedRails() {
+      const ng = isNigeriaMode();
+      const order = ng ? ['local', 'bank', 'hmo', 'card', 'paypal'] : ['card', 'bank', 'paypal', 'local', 'hmo'];
+      return order.map((k) => {
+        const base = RAILS.find((r) => r.key === k);
+        const r = { ...base, rec: false };
+        if (ng && k === 'local') { r.rec = true; r.badge = '★ Recommended (Nigeria) · Instant'; }
+        else if (!ng && k === 'card') { r.rec = true; r.badge = '★ Recommended (International Cards)'; }
+        return r;
+      });
+    }
 
     function populateDeliveryZones() {
       const sel = document.getElementById('coState');
@@ -469,7 +476,8 @@
 
     function renderRails() {
       const T = window.TENANT_CONFIG;
-      document.getElementById('mvRailGrid').innerHTML = RAILS.map((r) => `
+      const ordered = getOrderedRails();
+      document.getElementById('mvRailGrid').innerHTML = ordered.map((r) => `
         <button type="button" class="geo-rail-card ${r.rec ? 'recommended' : ''} ${activeRail === r.key ? 'active' : ''}" onclick="selectRail('${r.key}')">
           <div class="geo-rail-top">
             <div class="geo-rail-icons">${r.icons ? r.icons.map((ic) => `<img src="${ic.src}" alt="${ic.alt}" class="${ic.cls || ''}">`).join('') : `<span style="font-size:1.15rem;">${r.chip}</span>`}</div>
@@ -479,7 +487,7 @@
           <div class="geo-rail-sub">${r.sub}</div>
         </button>`).join('');
 
-      const def = RAILS.find((x) => x.key === activeRail) || RAILS[0];
+      const def = ordered.find((x) => x.key === activeRail) || ordered[0];
       document.getElementById('termTitle').textContent = def.name;
       document.getElementById('termSub').textContent = def.sub;
       document.getElementById('termIcons').innerHTML = def.icons ? def.icons.map((ic) => `<img src="${ic.src}" alt="${ic.alt}" style="height:${ic.cls ? '24px' : '20px'};">`).join('') : `<span>${def.chip}</span>`;
@@ -500,7 +508,7 @@
       updateSummaryAndCta();
     }
 
-    window.selectRail = (k) => { activeRail = k; renderRails(); };
+    window.selectRail = (k) => { userPickedRail = true; activeRail = k; renderRails(); };
     window.selectPpTab = (t) => {
       ppTab = t;
       document.querySelectorAll('[data-pp-tab]').forEach((b) => b.classList.toggle('active', b.dataset.ppTab === t));
@@ -570,22 +578,22 @@
       document.getElementById('coGrand').textContent = fmt;
       document.getElementById('coApproxAlt').textContent = cur === 'USD' ? `≈ ${gbp} GBP · ${eur} EUR · ${ngn} NGN` : `≈ ${usd} USD · ${gbp} GBP`;
 
-      document.getElementById('larMainAmt').textContent = activeRail === 'paypal' ? `${usd} USD` : `${fmt} ${cur}`;
-      document.getElementById('larSubAmt').textContent = activeRail === 'paypal' ? `≈ ${gbp} GBP · ${eur} EUR · ${ngn} NGN` : `≈ ${usd} USD · ${gbp} GBP`;
+      document.getElementById('larMainAmt').textContent = `${fmt} ${cur}`;
+      document.getElementById('larSubAmt').textContent = cur === 'USD' ? `≈ ${gbp} GBP · ${eur} EUR · ${ngn} NGN` : `≈ ${usd} USD · ${gbp} GBP`;
 
       const btn = document.getElementById('placeOrderBtn');
       btn.classList.toggle('is-paypal', activeRail === 'paypal');
       if (activeRail === 'paypal') {
         const ppLbl = ppTab === 'paypal_payin4' ? 'Pay in 4 with' : ppTab === 'paypal_card' ? 'Pay Guest Card via' : 'Pay Now with';
-        btn.innerHTML = `<span>🔒 ${ppLbl}</span><img src="media/brand/paypal-full.svg" alt="PayPal" class="btn-pp-logo"><span>— ${usd} USD →</span>`;
+        btn.innerHTML = `<span>🔒 ${ppLbl}</span><img src="media/brand/paypal-full.svg" alt="PayPal" class="btn-pp-logo"><span>— ${fmt} ${cur} →</span>`;
       } else if (activeRail === 'card') {
-        btn.innerHTML = `💳 Pay ${fmt} via ${crdTab === 'apple_google' ? 'Apple Pay / Google Pay' : 'Stripe 3DS Global Card'} →`;
+        btn.innerHTML = `💳 Pay ${fmt} ${cur} via ${crdTab === 'apple_google' ? 'Apple Pay / Google Pay' : 'Stripe 3DS Global Card'} →`;
       } else if (activeRail === 'local') {
-        btn.innerHTML = `⚡ Pay ${fmt} (${ngn}) via ${locTab === 'paystack' ? 'Paystack Nigeria' : 'Flutterwave'} →`;
+        btn.innerHTML = `⚡ Pay ${fmt} ${cur} via ${locTab === 'paystack' ? 'Paystack Nigeria' : 'Flutterwave'} →`;
       } else if (activeRail === 'bank') {
-        btn.innerHTML = `🏦 Confirm Order &amp; Lock Settlement (${fmt}) →`;
+        btn.innerHTML = `🏦 Confirm Order &amp; Lock Settlement (${fmt} ${cur}) →`;
       } else {
-        btn.innerHTML = hmoTab === 'hmo_plan' ? `🛡️ Submit Accredited HMO Authorization (${fmt}) →` : `🧾 Generate Corporate Pro-Forma Invoice (${fmt}) →`;
+        btn.innerHTML = hmoTab === 'hmo_plan' ? `🛡️ Submit Accredited HMO Authorization (${fmt} ${cur}) →` : `🧾 Generate Corporate Pro-Forma Invoice (${fmt} ${cur}) →`;
       }
     }
 
@@ -596,15 +604,44 @@
       hmoSel.innerHTML = '<option value="">-- Choose Accredited HMO (32+ Accepted) --</option>' +
         (CLINIC.ACCREDITED_HMOS || []).map((h) => `<option value="${h.name}">${h.no}. ${h.name}</option>`).join('');
 
+      function applyGeoCheckout(g) {
+        if (!g) return;
+        detectedCountry = g.country || detectedCountry || 'NG';
+        const ng = isNigeriaMode();
+        const cur = CLINIC.getCurrency();
+        const locTxt = [g.city, g.region, g.countryName || g.country].filter(Boolean).join(', ');
+        const tTitle = document.getElementById('coGeoTelemetryTitle');
+        const tSub = document.getElementById('coGeoTelemetrySub');
+        const liveB = document.getElementById('coLiveRailBadge');
+        const rChip = document.getElementById('coRegionLabelChip');
+        if (tTitle) tTitle.textContent = ng
+          ? `🇳🇬 Nigeria Regional Checkout Active (${cur})${locTxt ? ' · ' + locTxt : ''} — Paystack, Flutterwave & Lekki POS/NFC Ready`
+          : `🌍 International Checkout Active (${cur})${locTxt ? ' · ' + locTxt : ''} — Global 3DS Cards, Apple Pay & Wire Ready`;
+        if (tSub) tSub.textContent = ng
+          ? 'Prices display in Nigerian Naira (₦ NGN) via Paystack NG, Flutterwave, Lekki POS/NFC, 32+ Accredited HMOs & international payment options.'
+          : `Prices automatically display in ${cur} via International 3D-Secure Cards, Apple/Google Pay, Clinic Wire, PayPal & worldwide DHL delivery.`;
+        if (liveB) liveB.textContent = ng ? 'Nigeria Local Rails Prioritized · Instant NGN Settlement' : `International 3DS Card Checkout · ${cur} Active`;
+        if (rChip) rChip.textContent = `Active Currency: ${cur} · Switch anytime in top menu`;
+        if (!userPickedRail) activeRail = ng ? 'local' : 'card';
+        populateDeliveryZones();
+        renderRails();
+      }
+
       setInterval(() => {
         if (fxSecs > 0) fxSecs -= 1;
         const m = String(Math.floor(fxSecs / 60)).padStart(2, '0'), s = String(fxSecs % 60).padStart(2, '0');
-        document.getElementById('coFxLockPill').textContent = `🔒 USD Rate Locked · ${m}:${s}`;
+        document.getElementById('coFxLockPill').textContent = `🔒 Quote Locked · ${m}:${s}`;
       }, 1000);
 
-      renderRails();
+      applyGeoCheckout(CLINIC.getDetectedGeo());
+      CLINIC.geoReady.then(applyGeoCheckout);
+      window.addEventListener('clinic:geo-ready', (e) => applyGeoCheckout(e.detail));
       window.addEventListener('clinic:cart-change', updateSummaryAndCta);
-      window.addEventListener('clinic:currency-change', () => { populateDeliveryZones(); updateSummaryAndCta(); });
+      window.addEventListener('clinic:currency-change', () => {
+        populateDeliveryZones();
+        if (!userPickedRail) activeRail = isNigeriaMode() ? 'local' : 'card';
+        renderRails();
+      });
       document.getElementById('coState').addEventListener('change', updateSummaryAndCta);
 
       document.getElementById('checkoutForm').addEventListener('submit', (e) => {

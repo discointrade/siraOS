@@ -18,7 +18,7 @@
     /* ── 1. CORE IDENTITY & STORAGE ISOLATION ─────────────────────────────── */
     tenantId: 'medricvision',
     storagePrefix: 'mv_v1_',
-    defaultCurrency: 'USD',
+    defaultCurrency: 'AUTO',
     orderRefPrefix: 'MV',
     apptRefPrefix: 'MV-APT',
     donationRefPrefix: 'MV-GIFT',
@@ -113,7 +113,7 @@
       bankName: 'MedricVision Corporate Clinic Account (Confirm on Pro-Forma)',
       accountName: 'MedricVision Ophthalmic Practice & Diagnostic Medical Centre',
       accountNumber: 'Issued Instantly on Invoice · Desk: 0705 565 9622',
-      deskNote: 'PayPal Global (USD Default · 200+ Countries), Visa/Mastercard/Amex/Apple Pay/Google Pay (Stripe 3DS), plus Nigeria Local Rails (Paystack NG, Flutterwave, OPay/NIBSS Bank Transfer, POS/NFC) & 32+ Accredited HMOs accepted.'
+      deskNote: 'Auto-detected local currency checkout via Nigeria Local Rails (Paystack NG, Flutterwave, OPay/NIBSS Bank Transfer, POS/NFC), International Cards (Visa/Mastercard/Amex/Apple Pay/Google Pay), PayPal & 32+ Accredited HMOs accepted.'
     },
 
     /* ── 6. MISSION, VISION & CORE VALUES (Official MedricVision Copy) ────── */
@@ -138,8 +138,8 @@
 
     /* ── 7. CINEMATIC HERO SLIDER & LIVE TICKER MARQUEE ───────────────────── */
     announcementMarquee: [
-      'MEDRICVISION · REDEFINING EYE CARE DELIVERY — GLOBAL USD PRICING & PAYPAL EXPRESS (200+ COUNTRIES)',
-      'GLOBAL SIGHT-RESTORATION FUND · SPONSOR FREE EYE CARE & CATARACT SURGERIES VIA PAYPAL FROM ANYWHERE',
+      'MEDRICVISION · REDEFINING EYE CARE DELIVERY — AUTO-DETECTED LOCAL CURRENCY & REGIONAL / GLOBAL CHECKOUT',
+      'GLOBAL SIGHT-RESTORATION FUND · DONATE IN USD VIA PAYPAL FROM 200+ COUNTRIES WITH LOCAL EQUIVALENT PREVIEW',
       'G06–08 TRIANGLE BUSINESS PLACE (BESIDE CIRCLE MALL) · 58 LEKKI-EPE EXPRESSWAY, OSAPA LONDON, LEKKI',
       'COMPUTERIZED DIAGNOSTICS: OCT · CENTRAL VISUAL FIELD (CVF) · CORNEAL PACHYMETRY · GONIOSCOPY',
       'MEDICAL & SURGICAL OPHTHALMOLOGY: CATARACT (SICS + IOL) · GLAUCOMA TRABECULECTOMY · VITREORETINAL CARE',

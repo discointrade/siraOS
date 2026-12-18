@@ -19,19 +19,22 @@
 
   const T = window.TENANT_CONFIG || {};
   const PRE = T.storagePrefix || 'reh_v1_';
-  const TOKEN_KEY = PRE + 'jwt';
-  const CART_KEY  = PRE + 'cart';
-  const CURR_KEY  = PRE + 'curr';
-  const API_BASE  = 'local://royal-eye-erp';
+  const TOKEN_KEY       = PRE + 'jwt';
+  const CART_KEY        = PRE + 'cart';
+  const CURR_KEY        = PRE + 'curr_v7';
+  const CURR_MANUAL_KEY = PRE + 'curr_manual_v7';
+  const GEO_CACHE_KEY   = PRE + 'geo_cache_v7';
+  const API_BASE        = 'local://royal-eye-erp';
 
   function lsGet(k, fb) { try { const v = localStorage.getItem(PRE + k); return v ? JSON.parse(v) : fb; } catch { return fb; } }
   function lsSet(k, v) { try { localStorage.setItem(PRE + k, JSON.stringify(v)); } catch {} }
 
   const CURRENCY_RATES = {
-    NGN: { symbol: '₦', rate: 1, label: 'NGN (₦)' },
-    USD: { symbol: '$', rate: 1 / 1540, label: 'USD ($)' },
-    GBP: { symbol: '£', rate: 1 / 1960, label: 'GBP (£)' },
-    EUR: { symbol: '€', rate: 1 / 1680, label: 'EUR (€)' }
+    NGN: { symbol: '₦', rate: 1, label: 'NGN (₦)', locale: 'en-NG' },
+    USD: { symbol: '$', rate: 1 / 1540, label: 'USD ($)', locale: 'en-US' },
+    GBP: { symbol: '£', rate: 1 / 1960, label: 'GBP (£)', locale: 'en-GB' },
+    EUR: { symbol: '€', rate: 1 / 1680, label: 'EUR (€)', locale: 'en-IE' },
+    CAD: { symbol: 'CA$', rate: 1 / 1120, label: 'CAD (CA$)', locale: 'en-CA' }
   };
 
   const SITE_CONFIG = {
@@ -273,7 +276,18 @@
       return { ok: true, user: runtime.user, branches: runtime.branches, departments: runtime.departments, inventory: runtime.inventory, directory: runtime.directory };
     }
     if (route === 'geo') {
-      return { ok: true, country: 'GLOBAL', city: 'Worldwide', region: 'USD Global', suggested_currency: 'USD', suggested_shipping: 'Self-Pickup — Lifecamp / Jabi Flagship Complex' };
+      const g = await geoReady;
+      return {
+        ok: true,
+        country: g.country,
+        countryName: g.countryName,
+        city: g.city,
+        region: g.region,
+        suggested_currency: g.currency,
+        suggested_shipping: g.country === 'NG'
+          ? 'Self-Pickup — Lifecamp / Jabi Flagship Complex'
+          : 'International DHL / Air Export (West Africa / UK / US)'
+      };
     }
     if (route === 'product') {
       const id = Number(params.get('id') || 0), sku = (params.get('sku') || '').trim();
@@ -286,7 +300,7 @@
           ['Facility Campus', 'Lifecamp / Jabi Flagship Complex, Abuja (Wheelchair & Lift Access)'],
           ['Clinical Standard', 'FCTA Accredited · MDCN Licensed Ophthalmic & Medical Centre'],
           ['Lead Time / Slot', prod.backorder_lead_time || 'Same-Day / Scheduled'],
-          ['Accepted Payments', 'PayPal Global (USD Default), Visa / Mastercard / Apple Pay, SWIFT Wire, Paystack NG & 24+ NHIS/HMOs']
+          ['Accepted Payments', 'Hospital Transfer / POS & NFC, Paystack, Flutterwave, Visa / Mastercard / Apple Pay, PayPal, SWIFT Wire & 24+ NHIS/HMOs']
         ],
         related: all.filter((x) => x.id !== prod.id).slice(0, 4)
       };
@@ -433,22 +447,132 @@
   }
   const readyPromise = Promise.resolve(getSnapshot());
 
-  /* ---------- Currency & Money Formatting ---------- */
-  function getCurrency() {
-    try { return sessionStorage.getItem(CURR_KEY) || T.defaultCurrency || 'USD'; } catch { return 'USD'; }
+  /* ---------- Geo-Adaptive Country Currency Engine (Shop = Visitor Country; Donations = USD Default) ---------- */
+  const EURO_COUNTRIES = new Set(['AT','BE','CY','DE','EE','ES','FI','FR','GR','HR','IE','IT','LT','LU','LV','MT','NL','PT','SI','SK','EU']);
+  function countryToCurrency(cc) {
+    const c = String(cc || '').toUpperCase().trim();
+    if (c === 'NG') return 'NGN';
+    if (c === 'GB' || c === 'UK') return 'GBP';
+    if (c === 'CA') return 'CAD';
+    if (EURO_COUNTRIES.has(c)) return 'EUR';
+    return 'USD';
   }
-  function setCurrency(code) {
+
+  function guessGeoFromBrowser() {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(GEO_CACHE_KEY) || 'null');
+      if (cached && cached.country && CURRENCY_RATES[cached.currency]) return cached;
+    } catch {}
+    let tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
+    const lang = (navigator.language || '').toLowerCase();
+    if (/africa\/lagos/i.test(tz) || lang === 'en-ng') {
+      return { country: 'NG', countryName: 'Nigeria', city: 'Abuja', region: 'FCT', currency: 'NGN', source: 'tz' };
+    }
+    if (/europe\/london/i.test(tz) || lang === 'en-gb') {
+      return { country: 'GB', countryName: 'United Kingdom', city: 'London', region: 'UK', currency: 'GBP', source: 'tz' };
+    }
+    if (/america\/(toronto|vancouver|montreal|edmonton|winnipeg|halifax|regina|st_johns)/i.test(tz) || lang === 'en-ca' || lang === 'fr-ca') {
+      return { country: 'CA', countryName: 'Canada', city: 'Toronto', region: 'Canada', currency: 'CAD', source: 'tz' };
+    }
+    if (/europe\/(paris|berlin|madrid|rome|amsterdam|brussels|vienna|dublin|lisbon|helsinki|athens|luxembourg|valletta|nicosia|ljubljana|bratislava|tallinn|riga|vilnius|zagreb)/i.test(tz)) {
+      return { country: 'EU', countryName: 'Europe', city: '', region: 'Eurozone', currency: 'EUR', source: 'tz' };
+    }
+    return { country: 'US', countryName: 'United States', city: '', region: 'United States', currency: 'USD', source: 'tz' };
+  }
+
+  let detectedGeo = guessGeoFromBrowser();
+
+  function getDetectedGeo() {
+    return { ...detectedGeo };
+  }
+
+  function isCurrencyManuallySet() {
+    try { return sessionStorage.getItem(CURR_MANUAL_KEY) === '1'; } catch { return false; }
+  }
+
+  function getCurrency() {
+    try {
+      const saved = sessionStorage.getItem(CURR_KEY);
+      if (saved && CURRENCY_RATES[saved]) return saved;
+    } catch {}
+    return CURRENCY_RATES[detectedGeo.currency] ? detectedGeo.currency : 'USD';
+  }
+
+  function getVisitorLocalCurrency() {
+    return getCurrency();
+  }
+
+  function setCurrency(code, isManual = true) {
     if (!CURRENCY_RATES[code]) return;
-    try { sessionStorage.setItem(CURR_KEY, code); } catch {}
+    try {
+      sessionStorage.setItem(CURR_KEY, code);
+      if (isManual) sessionStorage.setItem(CURR_MANUAL_KEY, '1');
+    } catch {}
+    const sel = document.getElementById('headerCurrSelect');
+    if (sel && sel.value !== code) sel.value = code;
+    refreshCartUI();
     window.dispatchEvent(new CustomEvent('reh:currency-change', { detail: code }));
   }
+
+  async function detectVisitorGeo() {
+    if (detectedGeo && detectedGeo.source === 'ip') return detectedGeo;
+    const applyGeo = (raw) => {
+      if (!raw || !raw.country) return null;
+      const cc = String(raw.country).toUpperCase().slice(0, 2);
+      const curr = countryToCurrency(cc);
+      detectedGeo = {
+        country: cc,
+        countryName: raw.countryName || raw.country_name || cc,
+        city: raw.city || '',
+        region: raw.region || '',
+        currency: curr,
+        source: 'ip'
+      };
+      try { sessionStorage.setItem(GEO_CACHE_KEY, JSON.stringify(detectedGeo)); } catch {}
+      if (!isCurrencyManuallySet()) {
+        const prev = getCurrency();
+        try { sessionStorage.setItem(CURR_KEY, curr); } catch {}
+        const sel = document.getElementById('headerCurrSelect');
+        if (sel && sel.value !== curr) sel.value = curr;
+        if (prev !== curr) {
+          refreshCartUI();
+          window.dispatchEvent(new CustomEvent('reh:currency-change', { detail: curr }));
+        }
+      }
+      window.dispatchEvent(new CustomEvent('reh:geo-ready', { detail: detectedGeo }));
+      return detectedGeo;
+    };
+    try {
+      const r = await fetch('https://ipwho.is/?fields=success,country,country_code,city,region');
+      if (r.ok) {
+        const j = await r.json();
+        if (j && j.success !== false && j.country_code) {
+          return applyGeo({ country: j.country_code, countryName: j.country, city: j.city, region: j.region });
+        }
+      }
+    } catch {}
+    try {
+      const r2 = await fetch('https://ipapi.co/json/');
+      if (r2.ok) {
+        const j2 = await r2.json();
+        if (j2 && j2.country_code) {
+          return applyGeo({ country: j2.country_code, countryName: j2.country_name, city: j2.city, region: j2.region });
+        }
+      }
+    } catch {}
+    window.dispatchEvent(new CustomEvent('reh:geo-ready', { detail: detectedGeo }));
+    return detectedGeo;
+  }
+
+  const geoReady = detectVisitorGeo();
+
   function formatMoney(amountNgn, currCode) {
     const code = currCode || getCurrency();
     const cfg = CURRENCY_RATES[code] || CURRENCY_RATES.USD;
     const val = Number(amountNgn || 0) * cfg.rate;
     const decimals = code === 'NGN' ? 0 : 2;
-    const locale = code === 'NGN' ? 'en-NG' : 'en-US';
-    return cfg.symbol + val.toLocaleString(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    return cfg.symbol + val.toLocaleString(cfg.locale || 'en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   }
 
   /* ---------- Toast Feedback ---------- */
@@ -597,7 +721,7 @@
         listEl.innerHTML = `<div class="cart-empty-state">
           <div style="font-size:2.2rem;margin-bottom:8px;">🛒</div>
           <strong style="color:#0a1633;">Your order cart is empty</strong>
-          <p style="font-size:0.84rem;color:var(--muted);margin:6px 0 14px;">Explore transparent USD clinical packages, Canon OCT diagnostics, cataract &amp; laser procedures, and luxury optical frames — settled globally via PayPal or cards.</p>
+          <p style="font-size:0.84rem;color:var(--muted);margin:6px 0 14px;">Explore clinical packages, Canon OCT diagnostics, cataract &amp; laser procedures, and luxury optical frames — priced automatically in your local currency.</p>
           <a href="shop" class="btn btn-primary btn-sm" onclick="REH.closeCartSheet()">Browse Live Stock →</a>
         </div>`;
       } else {
@@ -1034,7 +1158,7 @@
             </div>
             <div class="royal-top-right">
               <a href="outreach#donateSightFund" class="royal-top-donate">❤️ Donate<span class="emg-prefix"> Free Sight ($ USD)</span></a>
-              <span class="royal-top-paypal"><img src="media/brand/paypal-logo-white.svg" alt="PayPal" style="height:13px;width:auto;"> Global Default</span>
+              <a href="outreach#donateSightFund" class="royal-top-paypal" style="text-decoration:none;"><img src="media/brand/paypal-logo-white.svg" alt="PayPal" style="height:13px;width:auto;"> Sight Donations</a>
               <a href="${s.facebookUrl}" target="_blank" rel="noopener" class="royal-top-soc" aria-label="Facebook">${ICONS.facebook}</a>
               <a href="${s.instagramUrl}" target="_blank" rel="noopener" class="royal-top-soc" aria-label="Instagram">${ICONS.instagram}</a>
               <a href="${s.linkedinUrl}" target="_blank" rel="noopener" class="royal-top-soc" aria-label="LinkedIn">${ICONS.linkedin}</a>
@@ -1063,10 +1187,11 @@
 
             <div class="header-actions">
               <select class="curr-select" id="headerCurrSelect" aria-label="Currency">
+                <option value="NGN" ${cur === 'NGN' ? 'selected' : ''}>₦ NGN</option>
                 <option value="USD" ${cur === 'USD' ? 'selected' : ''}>$ USD</option>
                 <option value="GBP" ${cur === 'GBP' ? 'selected' : ''}>£ GBP</option>
                 <option value="EUR" ${cur === 'EUR' ? 'selected' : ''}>€ EUR</option>
-                <option value="NGN" ${cur === 'NGN' ? 'selected' : ''}>₦ NGN</option>
+                <option value="CAD" ${cur === 'CAD' ? 'selected' : ''}>CA$ CAD</option>
               </select>
               <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Open Cart">
                 <span class="cart-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
@@ -1170,16 +1295,16 @@
             </div>
 
             <div class="footer-trust-ribbon">
-              <span class="trust-label">Global Payments (USD Default) &amp; Accreditation</span>
+              <span class="trust-label">Verified Local &amp; Global Payments · Accreditation</span>
               <div class="trust-pills">
-                <span class="trust-pill paypal-pill"><img src="media/brand/paypal-logo.svg" alt="PayPal" style="height:17px;width:auto;display:block;"></span>
-                <span class="trust-pill card-pill"><img src="media/brand/visa.svg" alt="Visa" style="height:16px;width:auto;display:block;"><img src="media/brand/mastercard.svg" alt="Mastercard" style="height:16px;width:auto;display:block;"><img src="media/brand/apple_pay.svg" alt="Apple Pay" style="height:16px;width:auto;display:block;"></span>
-                <span class="trust-pill">USD · GBP · EUR · NGN</span>
-                <span class="trust-pill">SWIFT Global Wire</span>
+                <span class="trust-pill ng">Hospital POS / NFC · Bank Transfer</span>
                 <span class="trust-pill ng">Paystack · Flutterwave</span>
+                <span class="trust-pill card-pill"><img src="media/brand/visa.svg" alt="Visa" style="height:16px;width:auto;display:block;"><img src="media/brand/mastercard.svg" alt="Mastercard" style="height:16px;width:auto;display:block;"><img src="media/brand/apple_pay.svg" alt="Apple Pay" style="height:16px;width:auto;display:block;"></span>
+                <span class="trust-pill paypal-pill" title="PayPal — Default for Global Donations & Accepted Worldwide"><img src="media/brand/paypal-logo.svg" alt="PayPal" style="height:17px;width:auto;display:block;"></span>
+                <span class="trust-pill">NGN · USD · GBP · EUR · CAD</span>
+                <span class="trust-pill">SWIFT Global Wire</span>
                 <span class="trust-pill ng">24+ NHIS &amp; HMOs</span>
                 <span class="trust-pill oem">★ FCTA Accredited · MDCN Licensed</span>
-                <span class="trust-pill oem">Abuja Flagship · Worldwide Care</span>
               </div>
             </div>
 
@@ -1253,14 +1378,10 @@
           </div>
           <div class="drawer-items" id="cartItemsList"></div>
           <div class="drawer-foot">
-            <div class="summary-row"><span>Items Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
-            <div class="summary-row total"><span>Estimated Total</span><span id="cartTotal">$0.00</span></div>
-            <div class="paypal-mini-strip" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 10px;border-radius:10px;background:#f4f8ff;border:1px solid #d7e4fb;margin-bottom:10px;">
-              <img src="media/brand/paypal-logo.svg" alt="PayPal" style="height:17px;width:auto;">
-              <span style="font-size:0.71rem;font-weight:800;color:#0b3b8c;">Default Global USD Checkout · Cards &amp; Apple Pay</span>
-            </div>
+            <div class="summary-row"><span>Items Subtotal</span><strong id="cartSubtotal">₦0</strong></div>
+            <div class="summary-row total"><span>Estimated Total</span><span id="cartTotal">₦0</span></div>
             <div style="display:grid;gap:8px;">
-              <a href="checkout?pay=paypal" class="btn paypal-cta-btn btn-block" style="justify-content:center;gap:8px;"><span>Checkout with</span><img src="media/brand/paypal-logo.svg" alt="PayPal" style="height:18px;width:auto;"><span>→</span></a>
+              <a href="checkout" class="btn btn-primary btn-flash btn-block" style="text-align:center;">🔒 Proceed to Secure Checkout →</a>
               <a href="cart" class="btn btn-navy btn-sm btn-block">🔍 Review Full Cart Overview</a>
               <a href="orders" class="btn btn-outline btn-sm btn-block">📦 Account Dashboard &amp; Orders</a>
             </div>
@@ -1439,6 +1560,9 @@
     setToken,
     getCurrency,
     setCurrency,
+    getDetectedGeo,
+    getVisitorLocalCurrency,
+    geoReady,
     formatMoney,
     showToast,
     generateProductImageDataUri,

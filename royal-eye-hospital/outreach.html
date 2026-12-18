@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.5">
+  <link rel="stylesheet" href="styles.css?v=4.6">
   <style>
     /* ── Royal Sight Global Free Eye Care Philanthropy Platform v3.0 ── */
     .donate-stage {
@@ -282,6 +282,24 @@
       border: 2px solid #358345; border-radius: 26px; padding: 30px;
       box-shadow: 0 28px 70px -28px rgba(30, 126, 62, 0.32);
     }
+
+    /* Local Currency Equivalent Sub-Text on USD Tiers & Donation Checkout Summary */
+    .impact-tier-price-stack {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+    }
+    .impact-tier-equiv {
+      font-size: 0.72rem; font-weight: 800; color: #126fac; line-height: 1.2;
+    }
+    .impact-tier-card.active .impact-tier-equiv { color: #065f46; }
+    .don-checkout-equiv-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 13px 16px; border-radius: 14px;
+      background: linear-gradient(135deg, #e7f6ff 0%, #f0fdf8 100%);
+      border: 1.5px solid #9fd4f8; margin-bottom: 12px;
+    }
+    .don-ck-lbl { display: block; font-size: 0.71rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; color: #0848a0; }
+    .don-ck-sub { display: block; font-size: 0.8rem; font-weight: 800; color: #047857; margin-top: 2px; }
+    .don-ck-main { font-family: var(--font-display); font-size: 1.36rem; font-weight: 900; color: #0848a0; white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -353,6 +371,7 @@
                 <button type="button" class="don-curr-btn active" data-don-curr="USD">$ USD</button>
                 <button type="button" class="don-curr-btn" data-don-curr="GBP">£ GBP</button>
                 <button type="button" class="don-curr-btn" data-don-curr="EUR">€ EUR</button>
+                <button type="button" class="don-curr-btn" data-don-curr="CAD">CA$ CAD</button>
                 <button type="button" class="don-curr-btn" data-don-curr="NGN">₦ NGN</button>
               </div>
             </div>
@@ -364,11 +383,14 @@
               <button type="button" class="freq-btn" data-freq="corporate" onclick="setDonateFreq('corporate')">🏛️ Corporate / NGO</button>
             </div>
 
-            <!-- 5 Clinical Impact Tier Cards (USD Canonical Base) -->
+            <!-- 5 Clinical Impact Tier Cards (USD Canonical Base + Live Local Currency Equivalent Sub-Text) -->
             <div class="impact-tier-grid" id="impactTierGrid">
               <button type="button" class="impact-tier-card" data-usd="25" data-program="Pediatric &amp; Elder Free Vision Screening + Eyeglasses" onclick="selectDonateTier(this)">
                 <div class="impact-tier-top">
-                  <span class="impact-tier-amt" data-tier-usd="25">$25</span>
+                  <span class="impact-tier-price-stack">
+                    <span class="impact-tier-amt" data-tier-usd="25">$25 USD</span>
+                    <span class="impact-tier-equiv" data-tier-equiv="25">≈ £19.63 GBP</span>
+                  </span>
                   <span class="impact-tier-pill">2 Beneficiaries</span>
                 </div>
                 <div class="impact-tier-title"><img src="media/icons/eyeglasses.svg" alt="" style="width:22px;height:22px;vertical-align:-5px;margin-right:6px;border-radius:6px;">Screening &amp; Prescription Glasses</div>
@@ -377,7 +399,10 @@
 
               <button type="button" class="impact-tier-card" data-usd="50" data-program="Glaucoma Sight-Protection Therapy (6 Months)" onclick="selectDonateTier(this)">
                 <div class="impact-tier-top">
-                  <span class="impact-tier-amt" data-tier-usd="50">$50</span>
+                  <span class="impact-tier-price-stack">
+                    <span class="impact-tier-amt" data-tier-usd="50">$50 USD</span>
+                    <span class="impact-tier-equiv" data-tier-equiv="50">≈ £39.25 GBP</span>
+                  </span>
                   <span class="impact-tier-pill">6-Month Shield</span>
                 </div>
                 <div class="impact-tier-title"><img src="media/icons/eye-oct.svg" alt="" style="width:22px;height:22px;vertical-align:-5px;margin-right:6px;border-radius:6px;">Glaucoma Care &amp; Pressure Drops</div>
@@ -386,7 +411,10 @@
 
               <button type="button" class="impact-tier-card featured-tier active" data-usd="100" data-program="Sight-Saving Cataract Surgery (SICS / Phaco + IOL)" onclick="selectDonateTier(this)">
                 <div class="impact-tier-top">
-                  <span class="impact-tier-amt" data-tier-usd="100">$100</span>
+                  <span class="impact-tier-price-stack">
+                    <span class="impact-tier-amt" data-tier-usd="100">$100 USD</span>
+                    <span class="impact-tier-equiv" data-tier-equiv="100">≈ £78.50 GBP</span>
+                  </span>
                   <span class="impact-tier-pill">★ Most Needed · 1 Eye</span>
                 </div>
                 <div class="impact-tier-title"><img src="media/icons/laser-surgery.svg" alt="" style="width:22px;height:22px;vertical-align:-5px;margin-right:6px;border-radius:6px;">Complete Cataract Surgery</div>
@@ -395,7 +423,10 @@
 
               <button type="button" class="impact-tier-card" data-usd="350" data-program="Rural Mobile Eye Outreach Camp (75+ Villagers)" onclick="selectDonateTier(this)">
                 <div class="impact-tier-top">
-                  <span class="impact-tier-amt" data-tier-usd="350">$350</span>
+                  <span class="impact-tier-price-stack">
+                    <span class="impact-tier-amt" data-tier-usd="350">$350 USD</span>
+                    <span class="impact-tier-equiv" data-tier-equiv="350">≈ £274.75 GBP</span>
+                  </span>
                   <span class="impact-tier-pill">75+ Patients</span>
                 </div>
                 <div class="impact-tier-title"><img src="media/icons/globe-heart.svg" alt="" style="width:22px;height:22px;vertical-align:-5px;margin-right:6px;border-radius:6px;">Sponsor a Mobile Outreach Camp</div>
@@ -404,7 +435,10 @@
 
               <button type="button" class="impact-tier-card patron-wide" data-usd="1000" data-program="Global Sight Patron — 10 Cataract Surgeries" onclick="selectDonateTier(this)">
                 <div class="impact-tier-top">
-                  <span class="impact-tier-amt" data-tier-usd="1000">$1,000</span>
+                  <span class="impact-tier-price-stack">
+                    <span class="impact-tier-amt" data-tier-usd="1000">$1,000 USD</span>
+                    <span class="impact-tier-equiv" data-tier-equiv="1000">≈ £785.00 GBP</span>
+                  </span>
                   <span class="impact-tier-pill">★ Global Sight Patron · 10 Eyes Restored</span>
                 </div>
                 <div class="impact-tier-title">🌍 Sponsor 10 Sight-Saving Cataract Surgeries (Named Community Cohort)</div>
@@ -417,6 +451,7 @@
               <div class="field">
                 <label for="donCustomAmt" id="donAmtLabel">Custom Gift Amount (USD $)</label>
                 <input id="donCustomAmt" type="number" min="5" step="1" value="100" oninput="onCustomDonateInput()">
+                <div id="donCustomEquivSub" style="font-size:0.75rem; font-weight:800; color:#126fac; margin-top:4px;">Local equivalent: ≈ £78.50 GBP · €92.00 EUR</div>
               </div>
               <div class="field">
                 <label for="donProgram">Designate Clinical Program</label>
@@ -558,6 +593,15 @@
               <div id="donTransferBox" style="display:none; padding:14px 16px; border-radius:14px; background:#f0f7ff; border:1px solid rgba(11,59,140,0.22); margin-bottom:14px; font-size:0.81rem; color:#0f2547; line-height:1.58;">
                 <strong>🌍 Global SWIFT / Domiciliary USD-GBP-EUR Wire &amp; Abuja Charity Accounts Desk:</strong><br>
                 Lock your tax-ready pledge below to receive an instant stamped donor reference (<code>REH-GIFT-…</code>) and official international SWIFT / NGN charity wire instructions from our Accounts Desk (<strong>+234 807 710 6192</strong> · WhatsApp <strong>+234 813 883 2696</strong> · <code>enquiry@royaleyehospital.com</code>).
+              </div>
+
+              <!-- Donation Checkout Summary Bar (Main USD + Visitor Local Currency Equivalent Sub-Text) -->
+              <div class="don-checkout-equiv-bar" id="donCheckoutEquivBar">
+                <div>
+                  <span class="don-ck-lbl">Donation Checkout Total (USD Default · PayPal Protected)</span>
+                  <span class="don-ck-sub" id="donCheckoutEquivSub">≈ £80.86 GBP · €94.76 EUR · ₦158,620 NGN</span>
+                </div>
+                <strong class="don-ck-main" id="donCheckoutMainAmt">$103.00 USD</strong>
               </div>
 
               <button type="submit" class="btn paypal-cta-btn btn-lg btn-block" id="donSubmitBtn" style="font-size:1rem; padding:16px 22px; justify-content:center; gap:9px;">
@@ -762,8 +806,8 @@
 
   <div id="rehFooterHost"></div>
 
-  <script src="tenant-config.js?v=4.2"></script>
-  <script src="core.js?v=4.4"></script>
+  <script src="tenant-config.js?v=4.6"></script>
+  <script src="core.js?v=4.6"></script>
   <script>
     REH.mountShell('outreach', { darkHeroTop: false });
 
@@ -780,8 +824,35 @@
       USD: { symbol: '$', rate: 1, decimals: 2, label: 'USD' },
       GBP: { symbol: '£', rate: 0.785, decimals: 2, label: 'GBP' },
       EUR: { symbol: '€', rate: 0.92, decimals: 2, label: 'EUR' },
+      CAD: { symbol: 'CA$', rate: 1.375, decimals: 2, label: 'CAD' },
       NGN: { symbol: '₦', rate: 1540, decimals: 0, label: 'NGN' }
     };
+
+    function getLocalCurr() {
+      try {
+        const c = (window.REH && typeof REH.getVisitorLocalCurrency === 'function')
+          ? REH.getVisitorLocalCurrency()
+          : (window.REH && typeof REH.getCurrency === 'function' ? REH.getCurrency() : 'USD');
+        return FX_FROM_USD[c] ? c : 'USD';
+      } catch { return 'USD'; }
+    }
+
+    function formatLocalEquivSub(usdVal, verbose = false) {
+      const u = Math.max(0, Number(usdVal || 0));
+      const local = getLocalCurr();
+      if (donCurrency === 'USD') {
+        if (local !== 'USD' && FX_FROM_USD[local]) {
+          const val = fmtUsdTo(u, local);
+          return verbose ? `≈ ${val} ${local} (Your Local Currency)` : `≈ ${val} ${local}`;
+        }
+        const gbp = fmtUsdTo(u, 'GBP');
+        const eur = fmtUsdTo(u, 'EUR');
+        const ngn = fmtUsdTo(u, 'NGN');
+        return verbose ? `≈ ${gbp} GBP · ${eur} EUR · ${ngn} NGN` : `≈ ${gbp} · ${eur}`;
+      }
+      const usdStr = fmtUsdTo(u, 'USD');
+      return verbose ? `≈ ${usdStr} USD (Global USD Base)` : `≈ ${usdStr} USD`;
+    }
 
     const SEED_HONOR_WALL = [
       { name: 'Sarah Mitchell', country: '🇬🇧 London, UK', amountUsd: 100, program: 'Sight-Saving Cataract Surgery (SICS / Phaco + IOL)', freq: 'one-time', method: 'PayPal Global', time: '4 mins ago' },
@@ -840,8 +911,11 @@
 
       document.getElementById('donProgPct').textContent = `${pct}% Funded`;
       document.getElementById('donProgFill').style.width = `${pct}%`;
-      document.getElementById('donRaisedText').textContent = `${fmtWhole(totalUsd)} ${donCurrency}`;
-      document.getElementById('donGoalText').textContent = `${fmtWhole(GOAL_USD)} ${donCurrency}`;
+      const local = getLocalCurr();
+      const raisedSub = donCurrency === 'USD' && local !== 'USD' ? ` (≈ ${fmtWhole(totalUsd, local)} ${local})` : '';
+      const goalSub = donCurrency === 'USD' && local !== 'USD' ? ` (≈ ${fmtWhole(GOAL_USD, local)} ${local})` : '';
+      document.getElementById('donRaisedText').textContent = `${fmtWhole(totalUsd)} ${donCurrency}${raisedSub}`;
+      document.getElementById('donGoalText').textContent = `${fmtWhole(GOAL_USD)} ${donCurrency}${goalSub}`;
       document.getElementById('donKpiSurgeries').textContent = (BASE_SURGERIES + extraSurg).toLocaleString('en-US');
       document.getElementById('donKpiScreened').textContent = (BASE_SCREENED + extraScr).toLocaleString('en-US');
       document.getElementById('donKpiCountries').textContent = String(BASE_COUNTRIES + (userList.length ? 1 : 0));
@@ -893,15 +967,22 @@
       }, 280);
     }
 
+    function updateTierLabelsAndEquiv() {
+      document.querySelectorAll('[data-tier-usd]').forEach((el) => {
+        const usd = Number(el.dataset.tierUsd);
+        el.textContent = `${fmtWhole(usd, donCurrency)} ${donCurrency}`;
+      });
+      document.querySelectorAll('[data-tier-equiv]').forEach((el) => {
+        const usd = Number(el.dataset.tierEquiv);
+        el.textContent = formatLocalEquivSub(usd, false);
+      });
+    }
+
     function setDonateCurrency(code) {
       if (!FX_FROM_USD[code]) return;
       donCurrency = code;
       document.querySelectorAll('.don-curr-btn').forEach((b) => b.classList.toggle('active', b.dataset.donCurr === code));
-      // Update tier display labels
-      document.querySelectorAll('[data-tier-usd]').forEach((el) => {
-        const usd = Number(el.dataset.tierUsd);
-        el.textContent = fmtWhole(usd, code);
-      });
+      updateTierLabelsAndEquiv();
       const cfg = FX_FROM_USD[code];
       document.getElementById('donAmtLabel').textContent = `Custom Gift Amount (${cfg.label} ${cfg.symbol})`;
       const inp = document.getElementById('donCustomAmt');
@@ -1001,9 +1082,17 @@
       document.getElementById('donFeeExtra').textContent = `+${fmtUsdTo(feeUsd)}`;
       document.getElementById('donImpactHeadline').innerHTML = describeClinicalImpact(impactUsd);
       document.getElementById('donDisplayAmt').textContent = `${fmtUsdTo(donBaseUsd)} ${donCurrency}`;
+      document.getElementById('donEquivText').textContent = formatLocalEquivSub(donBaseUsd, true);
 
-      const alts = ['USD', 'GBP', 'EUR', 'NGN'].filter((c) => c !== donCurrency).map((c) => `${fmtUsdTo(donBaseUsd, c)} ${c}`).join(' · ');
-      document.getElementById('donEquivText').textContent = `≈ ${alts}`;
+      const custEq = document.getElementById('donCustomEquivSub');
+      if (custEq) custEq.textContent = `Local equivalent: ${formatLocalEquivSub(donBaseUsd, true)}`;
+
+      const freqLbl = donFreq === 'monthly' ? ' / mo' : donFreq === 'corporate' ? ' (Sponsor)' : '';
+      const chargeDisp = `${fmtUsdTo(chargeUsd)} ${donCurrency}${freqLbl}`;
+      const ckMain = document.getElementById('donCheckoutMainAmt');
+      const ckSub = document.getElementById('donCheckoutEquivSub');
+      if (ckMain) ckMain.textContent = chargeDisp;
+      if (ckSub) ckSub.textContent = `${formatLocalEquivSub(chargeUsd, true)}${coverFee ? ' · incl. +3% fee coverage' : ''}`;
 
       if (isMatch) {
         const emp = (document.getElementById('donEmployerName').value || '').trim();
@@ -1017,9 +1106,7 @@
           `✨ <strong>Sight Tribute e-Card Preview:</strong> ${hon ? `<em>“${hon}”</em> — ` : ''}A sight-saving gift of <strong>${fmtUsdTo(donBaseUsd)} ${donCurrency}</strong> has been dedicated to restore vision for an underserved patient at Royal Eye Hospital.`;
       }
 
-      const freqLbl = donFreq === 'monthly' ? ' / mo' : donFreq === 'corporate' ? ' (Sponsor)' : '';
       const btn = document.getElementById('donSubmitBtn');
-      const chargeDisp = `${fmtUsdTo(chargeUsd)} ${donCurrency}${freqLbl}`;
       btn.className = 'btn btn-lg btn-block';
       if (donPay === 'paypal') {
         btn.classList.add('paypal-cta-btn');
@@ -1098,7 +1185,7 @@
       document.getElementById('certDonorName').textContent = rawName;
       document.getElementById('certImpactText').innerHTML =
         `With heartfelt gratitude from <strong>Royal Eye Hospital &amp; Medical Centre</strong>, your ${donFreq === 'monthly' ? 'monthly ' : ''}gift from <strong>${country}</strong> directly funds: <strong>${describeClinicalImpact(impactUsd)}</strong>`;
-      document.getElementById('certAmount').textContent = `${fmtUsdTo(chargeUsd)} ${donCurrency} ($${chargeUsd.toFixed(2)} USD)${donFreq === 'monthly' ? ' / mo' : ''}`;
+      document.getElementById('certAmount').textContent = `${fmtUsdTo(chargeUsd)} ${donCurrency}${donFreq === 'monthly' ? ' / mo' : ''} (${formatLocalEquivSub(chargeUsd, true)})`;
       document.getElementById('certProgram').textContent = program;
       document.getElementById('certMethod').innerHTML = donPay === 'paypal'
         ? `<img src="media/brand/paypal-logo.svg" alt="PayPal" style="height:17px;width:auto;"> Verified`
@@ -1144,16 +1231,20 @@
       document.getElementById('donateSightFund').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
-    // Currency pills & global header currency sync
+    // Donation currency pills (keeps Donations in USD by default; never overridden by shop local currency!)
     document.querySelectorAll('.don-curr-btn').forEach((b) => {
       b.addEventListener('click', () => {
         setDonateCurrency(b.dataset.donCurr);
-        REH.setCurrency(b.dataset.donCurr);
       });
     });
-    window.addEventListener('reh:currency-change', (e) => {
-      if (e.detail && FX_FROM_USD[e.detail] && e.detail !== donCurrency) setDonateCurrency(e.detail);
-    });
+    function refreshDonLocalEquiv() {
+      updateTierLabelsAndEquiv();
+      renderCampaignStats();
+      updateDonateSummary();
+    }
+    window.addEventListener('reh:currency-change', refreshDonLocalEquiv);
+    window.addEventListener('reh:geo-ready', refreshDonLocalEquiv);
+    if (window.REH && REH.geoReady) REH.geoReady.then(refreshDonLocalEquiv);
 
     // Support deep-linking from homepage quick donation pills (?amount=100)
     const donParams = new URLSearchParams(window.location.search);
@@ -1164,7 +1255,7 @@
       if (matchBtn) selectDonateTier(matchBtn);
     }
 
-    setDonateCurrency(REH.getCurrency() || 'USD');
+    setDonateCurrency('USD');
     setInterval(cycleLiveTicker, 5200);
 
     // 30-Second Vision & Glaucoma Self-Check

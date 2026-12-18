@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8.3">
+  <link rel="stylesheet" href="styles.css?v=8.4">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -151,7 +151,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=8.2"></script>
+  <script src="core.js?v=8.4"></script>
   <script>
         const shopState = { cat: 'ALL', brand: 'ALL', avail: 'ALL', search: '', sort: 'sn-asc' };
     let compareIds = [];
@@ -309,12 +309,17 @@
                 <span class="prod-price">${p.unit_price > 0 ? UEC.formatMoney(p.unit_price) : 'Quote / Call'}</span>
                 <span class="prod-unit">${isFrame ? `<a href="book?type=optical&frame=${encodeURIComponent(p.sku)}" style="color:#126fac;font-weight:800;text-decoration:underline;">👓 Free Clinic Fitting</a>` : `Backorder Est: <strong>${p.backorder_lead_time}</strong>`}</span>
               </div>
-              <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
-                <button type="button" class="btn btn-outline btn-sm" style="white-space:nowrap;" onclick="openUecQuickView(${p.id})">👁 Quick View</button><a href="${prodHref}" class="btn btn-outline btn-sm" style="white-space:nowrap;">Details</a>
-                <input type="number" min="1" max="500" value="1" id="qty-${p.id}" aria-label="Order quantity for ${p.description}" style="width:58px;padding:8px 6px;border-radius:10px;border:1.5px solid var(--line);font-weight:800;text-align:center;color:#040d24;background:#fff;">
-                <button type="button" class="btn ${isBo ? 'btn-navy' : 'btn-primary'} btn-sm" style="flex:1;" onclick="UEC.addToCart(${p.id}, Number(document.getElementById('qty-${p.id}').value || 1))">
-                  ${isBo ? '⏳ Backorder' : '+ Add to Cart'}
-                </button>
+              <div style="display:grid;gap:7px;margin-top:8px;">
+                <div style="display:flex;gap:7px;align-items:center;">
+                  <button type="button" class="btn btn-outline btn-sm" style="flex:1;justify-content:center;white-space:nowrap;" onclick="openUecQuickView(${p.id})">👁 Quick View</button>
+                  <a href="${prodHref}" class="btn btn-outline btn-sm" style="flex:1;justify-content:center;white-space:nowrap;">Details</a>
+                </div>
+                <div style="display:flex;gap:7px;align-items:center;">
+                  <input type="number" min="1" max="500" value="1" id="qty-${p.id}" aria-label="Order quantity for ${p.description}" style="width:58px;flex-shrink:0;padding:8px 6px;border-radius:10px;border:1.5px solid var(--line);font-weight:800;text-align:center;color:#040d24;background:#fff;">
+                  <button type="button" class="btn ${isBo ? 'btn-navy' : 'btn-primary'} btn-sm" style="flex:1;justify-content:center;white-space:nowrap;" onclick="UEC.addToCart(${p.id}, Number(document.getElementById('qty-${p.id}').value || 1))">
+                    ${isBo ? '⏳ Place Backorder' : '+ Add to Cart'}
+                  </button>
+                </div>
               </div>
             </div>
           </article>`;
@@ -342,7 +347,7 @@
       renderShop();
       UEC.ready.then(renderShop);
       UEC.onChange(renderShop);
-      window.addEventListener('uec:currency-change', renderShop);
+      window.addEventListener('uec:currency-change', () => { renderShop(); calcLpoRoi(); });
 
       document.getElementById('shopSearch').addEventListener('input', (e) => { shopState.search = e.target.value; renderShop(); });
       document.getElementById('brandSelect').addEventListener('change', (e) => { shopState.brand = e.target.value; renderShop(); });
