@@ -765,7 +765,7 @@
      hero — calls, ONE Music's now-playing card, ONE TV's stage, the SelfDev hub
      and the dashboard all qualify. */
   function ownHeroPresent(C) {
-    if (C.querySelector('#tvStage') || C.querySelector('#radioStage') || C.querySelector('.one-music-hero') || C.querySelector('.one-dashboard') || C.querySelector('.waFill') || C.querySelector('.one-calls-hero') || C.querySelector('.teams-phone-header') || C.querySelector('.oneContactsHero') || C.querySelector('.os-hero') || C.querySelector('.op-wrap')) return true;
+    if (C.querySelector('#tvStage') || C.querySelector('#radioStage') || C.querySelector('.one-media-hub') || C.querySelector('.onex-tv-bar') || C.querySelector('#sbStudio') || C.querySelector('.one-sb-stage') || C.querySelector('.onex-slim-bar') || C.querySelector('.one-music-hero') || C.querySelector('.one-dashboard') || C.querySelector('.waFill') || C.querySelector('.one-calls-hero') || C.querySelector('.teams-phone-header') || C.querySelector('.oneContactsHero') || C.querySelector('.os-hero') || C.querySelector('.op-wrap')) return true;
     if (C.querySelector(':scope > .onex-sd-hero')) return true;
     return $$(':scope > div, :scope > section, :scope > article', C).slice(0, 3).some(function (d) {
       var st = d.getAttribute('style') || '';
@@ -810,7 +810,7 @@
        The first observer pass can run while async data is loading, so it may
        add a generic hero to an empty host; remove that temporary duplicate as
        soon as the real Contacts renderer paints. */
-    if (mine && (C.querySelector('.oneContactsHero,.one-calls-hero,.os-hero,.op-wrap'))) { mine.remove(); return; }
+    if (mine && (C.querySelector('.oneContactsHero,.one-calls-hero,.os-hero,.op-wrap,.one-media-hub,.onex-tv-bar,#sbStudio,.onex-slim-bar'))) { mine.remove(); return; }
     if (mine && mine.nextElementSibling) return;   /* already in place, first child */
     if (mine) mine.remove();
     if (ownHeroPresent(C)) return;

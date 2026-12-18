@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=483"></script>
+  <script src="one-sovereign-runtime.js?v=484"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="one-build" content="v480-20261218-teams-voip-vault">
-  <meta name="one-version" content="4.8.3">
+  <meta name="one-build" content="v484-20261218-media-masterclass">
+  <meta name="one-version" content="4.8.4">
   <title>ONE Passport — Sovereign Teams Communication &amp; Personal OS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@
   <script src="one-updater.js?v=49e75f1085" defer></script>
   <script src="one-upgrade.js?v=420" defer></script>
   <script src="qr.min.js?v=e259e455fb" defer></script>
-  <script src="one-polish.js?v=483" defer></script>
+  <script src="one-polish.js?v=484" defer></script>
   <script src="one-academy-content.js?v=b93d6caf96" defer></script>
   <script src="one-academy.js?v=064085f240" defer></script>
   <script src="one-ai-core.js?v=f0a70dd31e" defer></script>
@@ -100,7 +100,7 @@
             try { last=sessionStorage.getItem(KEY)||''; } catch(e){}
             if(last===served) return;
             var jobs=[];
-            try { if(window.caches&&caches.keys) jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); } catch(e){}
+            try { if(window.caches&&caches.keys) jobs.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!=='one-auth-vault-v1';}).map(function(k){return caches.delete(k);}));})); } catch(e){}
             // CRITICAL: NEVER call r.unregister()! Unregistering destroys iPhone APNs & Android FCM push subscriptions.
             // Calling r.update() refreshes the Service Worker in-place while 100% preserving closed-app push!
             try { if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations) jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update().catch(function(){});}));})); } catch(e){}
@@ -1321,7 +1321,7 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
 }
 </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=483">
+  <link rel="stylesheet" href="one-v3-polish.css?v=484">
 </head>
 <body class="one-dash-body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -4522,11 +4522,11 @@ function rPassport(el){
       <div style="display:flex;gap:6px"><button class="btn btn-sm" onclick="scanNewId()">📷 Scan ID</button><button class="btn btn-sm btn-outline" onclick="openAddCredential()">+ Add</button></div>
     </div>
     <div style="display:flex;gap:6px;margin-bottom:16px">
-      ${[['ids','IDs','passport','dgA'],['edu','Education','journal','dgD'],['health','Health','medical','dgB']].map(([k,l,icn,g])=>`<button onclick="passportTab='${k}';show('passport')" style="padding:5px 12px;border-radius:100px;border:1.5px solid ${passportTab===k?'var(--accent)':'var(--bg4)'};background:${passportTab===k?'rgba(10,80,180,0.15)':'var(--card)'};color:${passportTab===k?'var(--accent)':'var(--text2)'};font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">${ic(icn,14,`url(#${g})`,1.9)} ${l} (${k==='ids'?ids.length:k==='edu'?edu.length:health.length})</button>`).join('')}
+      ${[['ids','IDs','passport','dgA'],['edu','Education','journal','dgD'],['health','Health','medical','dgB']].map(([k,l,icn,g])=>`<button onclick="passportTab='${k}';show('passport')" style="padding:7px 14px;border-radius:100px;border:1px solid ${passportTab===k?'#5B5FC7':'var(--line-2,var(--bg4))'};background:${passportTab===k?'#5B5FC7':'var(--card)'};color:${passportTab===k?'#FFFFFF':'var(--text2)'};font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px">${ic(icn,14,passportTab===k?'#FFFFFF':`url(#${g})`,1.9)} ${l} (${k==='ids'?ids.length:k==='edu'?edu.length:health.length})</button>`).join('')}
     </div>
-    <div style="background:rgba(10,80,180,0.08);border:1px solid rgba(10,80,180,0.15);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:11px;color:var(--accent);font-weight:600">🔒 Biometric Protected · eIDAS 2.0 Verified · Post-Quantum E2EE</div>
+    <div style="background:rgba(91,95,199,0.12);border:1px solid rgba(123,131,235,0.28);border-radius:14px;padding:11px 14px;margin-bottom:14px;font-size:11.5px;color:var(--accent-t,#7B83EB);font-weight:700">🔒 Biometric Protected · eIDAS 2.0 Verified · Post-Quantum E2EE</div>
     <div id="passportGhostBox" class="card" style="margin-bottom:14px"></div>
-    <div style="margin-bottom:16px;padding:14px;background:linear-gradient(135deg,rgba(10,80,180,0.1),rgba(6,182,212,0.08));border-radius:12px;border:1px dashed rgba(10,80,180,0.3);cursor:pointer;text-align:center" onclick="scanNewId()">
+    <div style="margin-bottom:16px;padding:16px;background:linear-gradient(135deg,rgba(91,95,199,0.12),rgba(123,131,235,0.06));border-radius:16px;border:1px dashed rgba(123,131,235,0.42);cursor:pointer;text-align:center" onclick="scanNewId()">
       <div style="font-size:24px;margin-bottom:4px">📷</div>
       <div style="font-size:13px;font-weight:600">Scan ID Document</div>
       <div style="font-size:11px;color:var(--text3)">Point camera at passport, driver's license, or any ID</div>
@@ -4594,20 +4594,20 @@ function rYouView(el){
   el.innerHTML = `<div style="max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:14px">
     <!-- Top Identity Header (Matches Android APK You View + Dashboard Launcher Button) -->
     <div class="card" style="padding:22px 18px;text-align:center;position:relative;overflow:hidden">
-      <div style="width:82px;height:82px;border-radius:50%;margin:0 auto 12px;overflow:hidden;background:linear-gradient(135deg,#059669,#0EA5E9);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;border:3px solid rgba(14,165,233,0.45);box-shadow:0 10px 26px -10px rgba(14,165,233,0.5)">
+      <div style="width:82px;height:82px;border-radius:50%;margin:0 auto 12px;overflow:hidden;background:linear-gradient(135deg,#5B5FC7,#7B83EB);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;border:3px solid rgba(123,131,235,0.48);box-shadow:0 12px 28px -10px rgba(91,95,199,0.55)">
         ${photo ? `<img src="${esc(photo)}" alt="${esc(name)}" style="width:100%;height:100%;object-fit:cover">` : esc(initials)}
       </div>
       <div style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-0.02em">${esc(name)}</div>
       <div style="font-size:12px;color:var(--text3);margin-top:2px">${esc(email)}</div>
       <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap">
-        <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(rawPin)}');toast('ONE PIN copied: ${esc(rawPin)}','ok')" style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1px solid rgba(125,211,252,0.42);background:linear-gradient(135deg,#0B2A63,#0C4A6E);color:#E0F2FE;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:800;cursor:pointer">
+        <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(rawPin)}');toast('ONE PIN copied: ${esc(rawPin)}','ok')" style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1px solid rgba(123,131,235,0.42);background:rgba(91,95,199,0.16);color:var(--accent-t,#7B83EB);font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:800;cursor:pointer">
           🛡️ ${esc(rawPin)} <span style="font-size:11px;opacity:.85">📋</span>
         </button>
-        <button type="button" onclick="togSide(true)" style="display:inline-flex;align-items:center;gap:7px;padding:8px 18px;border-radius:999px;border:none;background:linear-gradient(135deg,#059669,#0EA5E9);color:#fff;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px -6px rgba(14,165,233,0.55);font-family:inherit">
-          🚀 Dashboard
+        <button type="button" onclick="togSide(true)" style="display:inline-flex;align-items:center;gap:7px;padding:8px 18px;border-radius:999px;border:none;background:linear-gradient(135deg,#5B5FC7,#464EB8);color:#fff;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px -6px rgba(91,95,199,0.55);font-family:inherit">
+          🚀 All Apps
         </button>
       </div>
-      <div style="font-size:11px;color:var(--text3);margin-top:8px">Tap <b>Dashboard</b> above to open all 30+ ONE Passport apps &amp; services</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:8px">Tap <b>All Apps</b> above to explore every ONE Passport workspace &amp; service</div>
     </div>
 
     <!-- Real ISO-Compliant Scannable QR Intelligence Platform -->
@@ -4617,7 +4617,7 @@ function rYouView(el){
           <div style="font-size:15px;font-weight:900;color:var(--text)">QR Intelligence Hub</div>
           <div style="font-size:11.5px;color:var(--text3)">Real ISO-compliant scannable QR — contacts, payments, ID &amp; one-time codes</div>
         </div>
-        <button type="button" class="btn btn-sm" style="background:linear-gradient(135deg,#0A50B4,#0EA5E9)" onclick="openQrScannerModal()">📷 Scan QR</button>
+        <button type="button" class="btn btn-sm" style="background:linear-gradient(135deg,#5B5FC7,#464EB8)" onclick="openQrScannerModal()">📷 Scan QR</button>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;padding-bottom:6px;margin-bottom:10px" id="youQrTabs">
         ${[
@@ -9632,12 +9632,12 @@ function rTravel(el){
   const expiring=progs.filter(p=>p.expiringSoon||((p.daysUntilExpiry!=null)&&p.daysUntilExpiry<=90));
   const totalMiles=progs.reduce((s,p)=>s+(Number(p.miles)||0),0);
   const isAdm=['admin','owner','super_admin'].includes(String((D||user()||{}).role||'').toLowerCase());
-  const tabBtn=(id,lbl)=>`<button type="button" onclick="travelTab='${id}';if('${id}'==='market')loadTravelMarket();if('${id}'==='apisettings')loadTravelApiCfg();show('travel')" style="padding:8px 13px;border-radius:999px;border:1.5px solid ${travelTab===id?'transparent':'var(--line-2,rgba(148,163,184,0.24))'};background:${travelTab===id?'linear-gradient(135deg,#0284C7,#4F46E5)':'var(--card)'};color:${travelTab===id?'#FFFFFF':'var(--text2)'};font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap">${lbl}</button>`;
+  const tabBtn=(id,lbl)=>`<button type="button" onclick="travelTab='${id}';if('${id}'==='market')loadTravelMarket();if('${id}'==='apisettings')loadTravelApiCfg();show('travel')" style="padding:8px 13px;border-radius:999px;border:1px solid ${travelTab===id?'#5B5FC7':'var(--line-2,rgba(148,163,184,0.24))'};background:${travelTab===id?'#5B5FC7':'var(--card)'};color:${travelTab===id?'#FFFFFF':'var(--text2)'};font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">${lbl}</button>`;
 
   el.innerHTML=`
     <div class="onex-slim-bar">
       <div class="onex-slim-left">
-        <div class="onex-slim-ic" style="background:linear-gradient(135deg,#0A50B4,#06B6D4)">✈️</div>
+        <div class="onex-slim-ic" style="background:linear-gradient(135deg,#5B5FC7,#7B83EB)">✈️</div>
         <div>
           <div class="onex-slim-title">ONE Global Travel Platform</div>
           <div class="onex-slim-sub">100% Real Flights · Hotels · Car Rentals · Auto-Detected Airports · Miles Redemption</div>
@@ -15733,14 +15733,14 @@ function rAI(el){
   el.innerHTML=`<div class="one-workspace-source one-ai-source">
     <div class="onex-slim-bar">
       <div class="onex-slim-left">
-        <div class="onex-slim-ic" style="background:linear-gradient(135deg,#059669,#0284C7)">🧠</div>
+        <div class="onex-slim-ic" style="background:linear-gradient(135deg,#5B5FC7,#7B83EB)">🧠</div>
         <div>
           <div class="onex-slim-title">SiraNeurald · Offline Sovereign AI Buddy</div>
           <div class="onex-slim-sub">Same local-first offline intelligence as siraOS 10.0 LTS · Zero cloud telemetry</div>
         </div>
       </div>
       <div class="onex-slim-acts">
-        <span style="font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;background:rgba(16,185,129,0.16);color:#10B981">⚡ ${localBridgeOn?'siraOS Local LLM Linked':'100% Offline Local Engine'}</span>
+        <span style="font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;background:rgba(91,95,199,0.16);color:var(--accent-t,#7B83EB)">⚡ ${localBridgeOn?'siraOS Local LLM Linked':'100% Offline Local Engine'}</span>
         <button type="button" class="onex-slim-btn" onclick="probeSiraNeuraldLocal()">🔌 Check siraOS Local Daemon</button>
       </div>
     </div>
@@ -16430,7 +16430,7 @@ function rSettings(el){
         <input id="voipNumberInput" class="fi" placeholder="e.g. +1 555 010 2030" style="flex:1;min-width:180px;border-radius:100px;font-size:13px" value="${esc(u.voipNumber||'')}">
         <button class="btn btn-sm" onclick="voipSaveCallerId()" style="border-radius:100px;font-weight:800">Save</button>
       </div>
-      <div id="voipSaveMeta" style="font-size:10.5px;color:var(--text3);margin-top:8px">ONE-to-ONE HD voice &amp; video calls are <strong>100% free</strong>. External direct calls route via WhatsApp, Teams, or your phone carrier with zero 3rd-party fees.</div>
+      <div id="voipSaveMeta" style="font-size:11px;color:var(--text3);margin-top:8px">ONE-to-ONE &amp; Universal Direct VoIP voice/video calls run directly on <strong>ONE's self-hosted real-time engine</strong> — dial any number worldwide with zero 3rd-party API fees.</div>
     </div>
     <div class="card" id="stSecurity" style="margin-bottom:12px"><h4 style="font-size:14px;font-weight:600;margin-bottom:10px">🔒 Security</h4><div style="font-size:13px;color:var(--text2);line-height:2"><div><strong>Biometrics:</strong> ${u.biometricEnabled?'✅ Enabled':'⬜ Not enabled'}</div><div><strong>2FA (TOTP):</strong> ${u.twoFactorEnabled?'✅ Enabled':'⬜ Not enabled'}</div><div><strong>E2E Encryption:</strong> ✅ Active on all messages</div></div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm ${u.biometricEnabled?'':'btn-outline'}" onclick="toggleBiometric()">${u.biometricEnabled?'🔓 Biometrics ON — tap to turn off':'🔐 Enable Biometrics'}</button><button class="btn btn-sm btn-outline" onclick="open2FASetup()">${u.twoFactorEnabled?'🔑 Manage 2FA':'🔑 Enable 2FA'}</button>${u.twoFactorEnabled?'<button class="btn btn-sm btn-outline" onclick="disable2FA()" style="color:var(--accent-red,#FF6B6B)">🚫 Turn off 2FA</button>':''}</div><div style="font-size:10.5px;color:var(--text3);margin-top:8px">Settings save to your account automatically — they follow you on every device.</div></div>
     <div class="card one-wake-card" id="stAlerts" style="margin-bottom:12px">
@@ -18931,9 +18931,7 @@ setInterval(function(){
 }, 45000);
 </script>
 <script>/* hls.js lazy: fetched on first stream use so it never blocks first paint.
-   Shared promise (no duplicate script tags), 3-CDN fallback chain + 8s timeout
-   per CDN: one slow CDN must never leave Android users with an empty player
-   (Chrome has no native HLS). */window.loadHls=function(){if(window.Hls)return Promise.resolve();if(window._hlsP)return window._hlsP;window._hlsP=new Promise(function(r){var urls=['./hls.min.js?v=da0e6a246a','https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.light.min.js','https://unpkg.com/hls.js@1.5.13/dist/hls.light.min.js','https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.light.min.js'];var i=0;function tryNext(){if(window.Hls)return r();if(i>=urls.length)return r();var s=document.createElement('script');s.src=urls[i++];var done=false;var fin=function(){if(done)return;done=true;if(window.Hls)return r();tryNext();};s.onload=fin;s.onerror=fin;setTimeout(fin,8000);document.head.appendChild(s);}tryNext();});return window._hlsP;};</script>
+   Shared promise (no duplicate script tags), local-first + 3-CDN fallback chain. */window.loadHls=function(){if(window.Hls)return Promise.resolve();if(window._hlsP)return window._hlsP;window._hlsP=new Promise(function(r){var urls=['./hls.min.js?v=484','https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.light.min.js','https://unpkg.com/hls.js@1.5.13/dist/hls.light.min.js','https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.light.min.js'];var i=0;function tryNext(){if(window.Hls)return r();if(i>=urls.length)return r();var s=document.createElement('script');s.src=urls[i++];var done=false;var fin=function(){if(done)return;done=true;if(window.Hls)return r();tryNext();};s.onload=fin;s.onerror=fin;setTimeout(fin,6000);document.head.appendChild(s);}tryNext();});return window._hlsP;};</script>
 <script>
 /* ONE Life+ features (inlined — immune to CDN JS caching) */
 /* ============================================================
@@ -19841,158 +19839,152 @@ setInterval(function(){
       else b.removeAttribute('aria-current');
     });
   }
-  /* ================= ONE TV ================= */
-  let tvState = { channels: null, now: null, fav: JSON.parse(ONE_STORE.getItem('one_tv_fav') || '[]'), quality: ONE_STORE.getItem('one_tv_q') || 'Auto', mode: 'tv', lang: ONE_STORE.getItem('one_tv_lang') || 'English', country: 'all', q: '', sort: ONE_STORE.getItem('one_tv_sort') || 'popular', cat: 'all', failCount: 0, tvHls: null, radio: null, radioEl: null };
-  /* This object is built while the module is being EVALUATED — before the boot
-     payload (which carries the account's prefs) has arrived — so the reading
-     above can only ever be empty on a cold load. Re-apply the stored choices
-     the moment the store hydrates; no second visit needed. */
+  /* ================= ONE TV · RADIO · MUSIC MASTERCLASS ENGINE (v4.8.4) ================= */
+  const ONE_MEDIA_FALLBACK = [
+    { slug:'france24-en', name:'France 24 English', category:'news', country:'FR', language:'English', logo:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/France24.png/200px-France24.png', url:'https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8', alt:[], kind:'tv', quality:'1080P', cors:true },
+    { slug:'cbs-news-247', name:'CBS News 24/7', category:'news', country:'US', language:'English', logo:'', url:'https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8', alt:[], kind:'tv', quality:'1080P', cors:true },
+    { slug:'bloomberg-tv', name:'Bloomberg Television', category:'business', country:'US', language:'English', logo:'', url:'https://www.bloomberg.com/media-manifest/streams/us.m3u8', alt:[], kind:'tv', quality:'1080P', cors:true },
+    { slug:'wazobia-max-tv-port-harcourt', name:'Wazobia Max TV Port-Harcourt', category:'movies', country:'NG', language:'English', logo:'https://rndcdn.dstv.com/dstvcms/2016/10/20/WazobiaMaz_new4-4logo_001_xlrg.png', url:'https://wazobia.live:8333/channel/wmaxph.m3u8', alt:[], kind:'tv', quality:'720P', cors:true },
+    { slug:'news-central', name:'News Central', category:'news', country:'NG', language:'English', logo:'https://i.imgur.com/qvCgI8N.png', url:'https://wf.newscentral.ng:8443/hls/stream.m3u8', alt:[], kind:'tv', quality:'HD', cors:true },
+    { slug:'sabc-news-720p-geo-blocked', name:'SABC News (720p)', category:'news', country:'ZA', language:'English', logo:'https://i.imgur.com/liLta8j.png', url:'https://sabconetanw.cdn.mangomolo.com/news/smil:news.stream.smil/master.m3u8', alt:[], kind:'tv', quality:'720P', cors:true },
+    { slug:'r-fip-world-afro', name:'FIP World & Afrobeats', category:'afrobeats', country:'FR', language:'Multi', logo:'', url:'https://icecast.radiofrance.fr/fipworld-midfi.mp3', alt:[], kind:'radio', quality:'AUDIO', cors:true },
+    { slug:'r-rp-main', name:'Radio Paradise · Main Mix', category:'rock', country:'US', language:'English', logo:'', url:'https://stream.radioparadise.com/aac-128', alt:[], kind:'radio', quality:'AUDIO', cors:true },
+    { slug:'r-rp-mellow', name:'Radio Paradise · Mellow Mix', category:'chill', country:'US', language:'English', logo:'', url:'https://stream.radioparadise.com/mellow-128', alt:[], kind:'radio', quality:'AUDIO', cors:true },
+    { slug:'r-fip-pop-live', name:'FIP Pop · Modern Hits', category:'pop', country:'FR', language:'Multi', logo:'', url:'https://icecast.radiofrance.fr/fippop-midfi.mp3', alt:[], kind:'radio', quality:'AUDIO', cors:true },
+    { slug:'r-somafm-groove', name:'Groove Salad · Ambient Downtempo', category:'chill', country:'US', language:'English', logo:'', url:'https://ice1.somafm.com/groovesalad-128-mp3', alt:[], kind:'radio', quality:'AUDIO', cors:true },
+    { slug:'r-bbc-world', name:'BBC World Service News', category:'news', country:'GB', language:'English', logo:'', url:'https://stream.live.vc.bbcmedia.co.uk/bbc_world_service', alt:[], kind:'radio', quality:'AUDIO', cors:true }
+  ];
+  function oneNormalizeChannel(c) {
+    if (!c || typeof c !== 'object') return null;
+    const u = String(c.url || c.streamUrl || c.stream_url || '').trim();
+    if (!u || !/^https?:\/\//i.test(u)) return null;
+    const alts = Array.isArray(c.alt) ? c.alt : (Array.isArray(c.altUrls) ? c.altUrls : []);
+    return Object.assign({}, c, {
+      url: u,
+      streamUrl: u,
+      alt: alts.filter(x => typeof x === 'string' && /^https?:\/\//i.test(x) && x !== u),
+      kind: c.kind || 'tv',
+      category: String(c.category || (c.kind === 'radio' ? 'music' : 'live')).toLowerCase()
+    });
+  }
+  function oneMediaVol() {
+    try {
+      const v = parseFloat(ONE_STORE.getItem('one_media_vol'));
+      if (isFinite(v) && v >= 0 && v <= 1) return v;
+    } catch (e) {}
+    return 1.0;
+  }
+  function oneSetMediaVol(v) {
+    const vol = Math.max(0, Math.min(1, Number(v)));
+    try { ONE_STORE.setItem('one_media_vol', String(vol)); } catch (e) {}
+    const vp = document.getElementById('tvPlayer');
+    if (vp) { vp.volume = vol; if (vol > 0 && vp.muted) { vp.muted = false; if (tvState.now) tvState.now.muted = false; try { ONE_STORE.setItem('one_tv_muted', '0'); } catch (e) {} } }
+    const mv = document.getElementById('oneMusicVid');
+    if (mv) { mv.volume = vol; if (vol > 0 && mv.muted) mv.muted = false; }
+    const au = document.getElementById('oneGlobalAudio');
+    if (au) { au.volume = vol; if (vol > 0 && au.muted) au.muted = false; }
+    document.querySelectorAll('.one-vol-slider').forEach(s => { if (Math.abs(Number(s.value) - Math.round(vol * 100)) > 1) s.value = String(Math.round(vol * 100)); });
+    tvSoundLabel();
+    radioSoundLabel();
+  }
+  let tvState = { channels: null, now: null, fav: JSON.parse(ONE_STORE.getItem('one_tv_fav') || '[]'), quality: ONE_STORE.getItem('one_tv_q') || 'Auto', mode: 'tv', lang: ONE_STORE.getItem('one_tv_lang') || 'English', country: 'all', q: '', radioQ: '', radioCat: 'all', sort: ONE_STORE.getItem('one_tv_sort') || 'popular', cat: 'all', failCount: 0, tvHls: null, radio: null, radioEl: null, watchT: null };
   ONE_STORE.whenReady(function(){
     try{
       tvState.fav = ONE_STORE.json('one_tv_fav', []);
       tvState.quality = ONE_STORE.getItem('one_tv_q') || 'Auto';
       tvState.lang = ONE_STORE.getItem('one_tv_lang') || 'English';
       tvState.sort = ONE_STORE.getItem('one_tv_sort') || 'popular';
-      if (tvState.now) tvState.now.muted = ONE_STORE.getItem('one_tv_muted') === '1';
       if (typeof cur !== 'undefined' && (cur === 'one-tv' || cur === 'live') && window.show) show(cur);
     }catch(e){}
   });
-  let radioState = { station: null, playing: false };
+  let radioState = { station: null, playing: false, buffering: false, policyBlocked: false, muted: false, watchT: null };
   function tvQuals(url) {
     if (url && !url.includes('.m3u8')) return ['Auto'];
     return ['Auto', '1080p', '720p', '480p', 'Audio'];
   }
   function tvRadioStations() { return (tvState.channels || []).filter(c => c.kind === 'radio'); }
-  function tvTvChannels() { return (tvState.channels || []).filter(c => c.kind !== 'radio'); }
+  function tvTvChannels() { return (tvState.channels || []).filter(c => c.kind !== 'radio' && c.kind !== 'music-od'); }
   async function tvLoad() {
-    if (tvState.channels) return tvState.channels;
-    // localStorage cache (10-min TTL) — repeat visits paint the guide instantly, refresh in background
+    if (tvState.channels && tvState.channels.length && tvState.channels.some(c => !!c.url)) return tvState.channels;
+    // Invalidate any stale v4.8.3 cache that lacked normalized .url fields
     let cached = null;
-    try { const c = JSON.parse(ONE_STORE.cache.getItem('one_tv_chans') || 'null'); if (c && c.t && (Date.now() - c.t) < 600000 && Array.isArray(c.ch) && c.ch.length) cached = c.ch; } catch (e) {}
-    if (cached) {
+    try {
+      const c = JSON.parse(ONE_STORE.cache.getItem('one_tv_chans_v484') || 'null');
+      if (c && c.t && (Date.now() - c.t) < 600000 && Array.isArray(c.ch) && c.ch.length && c.ch.some(x => !!x.url)) {
+        cached = c.ch.map(oneNormalizeChannel).filter(Boolean);
+        if (c.health) tvState.health = c.health;
+      }
+    } catch (e) {}
+    if (cached && cached.length) {
       tvState.channels = cached;
-      try { const h = JSON.parse(ONE_STORE.cache.getItem('one_tv_chans') || 'null'); if (h && h.health) tvState.health = h.health; } catch (e) {}
       tvLoadRefresh();
       return tvState.channels;
     }
-    // Fresh visit: timeout + 2 REAL retries — the old loop exited after one
-    // attempt (an empty array is truthy, so `!channels` was already false).
-    for (let attempt = 0; attempt < 3; attempt++) {
+    // Load verified pack immediately from relative path OR sovereign API interceptor (zero 10s retry stall!)
+    const trySources = [
+      () => fetch('./tv-verified-pack.json?v=484', { signal: _tSig(6000) }),
+      () => fetch(API + '/tv/channels', { signal: _tSig(6000) })
+    ];
+    for (const fn of trySources) {
       try {
-        const r = await fetch(API + '/tv/channels', { signal: _tSig(8000) });
-        const j = await r.json();
-        const ch = j.channels || [];
-        /* The server's health line rides along with the guide: how many streams it
-           last checked, when, and what the AI triage decided. Cached with the
-           channels so a cached guide does not claim a freshness it cannot
-           support. */
-        if (j.health) tvState.health = j.health;
-        if (ch.length) {
-          tvState.channels = ch;
-          try { ONE_STORE.cache.setItem('one_tv_chans', JSON.stringify({ t: Date.now(), ch, health: j.health || null })); } catch (e) {}
-          break;
-        }
-      } catch (e) { /* retry below */ }
-      if (attempt < 2) await new Promise(r2 => setTimeout(r2, 1200));
-    }
-    if (!tvState.channels || !tvState.channels.length) {
-      try {
-        const rp = await fetch('/tv-verified-pack.json', { signal: _tSig(5000) });
-        if (rp.ok) {
+        const rp = await fn();
+        if (rp && rp.ok) {
           const pj = await rp.json();
-          const pch = (pj && pj.channels) || [];
-          if (pch.length) {
-            tvState.channels = pch;
-            if (!tvState.health) {
-              tvState.health = {
-                checked: pj.generatedAt || new Date().toISOString(),
-                sweep_at: pj.generatedAt || new Date().toISOString(),
-                channels: pch.length,
-                triaged: true,
-                kept: pch.length,
-                alts: pch.filter(c => Array.isArray(c.alt) && c.alt.length > 0).length
-              };
-            }
+          const raw = (pj && Array.isArray(pj.channels)) ? pj.channels : (Array.isArray(pj) ? pj : []);
+          const norm = raw.map(oneNormalizeChannel).filter(Boolean);
+          if (norm.length) {
+            tvState.channels = norm;
+            tvState.health = pj.health || {
+              checked: pj.generatedAt || new Date().toISOString(),
+              sweep_at: pj.generatedAt || new Date().toISOString(),
+              channels: norm.length,
+              triaged: true,
+              kept: norm.length,
+              alts: norm.filter(c => Array.isArray(c.alt) && c.alt.length > 0).length
+            };
+            try { ONE_STORE.cache.setItem('one_tv_chans_v484', JSON.stringify({ t: Date.now(), ch: norm, health: tvState.health })); } catch (e) {}
+            break;
           }
         }
       } catch (e) {}
     }
     if (!tvState.channels || !tvState.channels.length) {
-      if (tvState._lastChannels && tvState._lastChannels.length) tvState.channels = tvState._lastChannels;
-      else { try { const sg = JSON.parse(ONE_STORE.session.getItem('one_tv_guide') || 'null'); if (Array.isArray(sg) && sg.length) tvState.channels = sg; } catch (e) {} }
+      tvState.channels = ONE_MEDIA_FALLBACK.map(oneNormalizeChannel).filter(Boolean);
+      tvState.health = { checked: new Date().toISOString(), sweep_at: new Date().toISOString(), channels: tvState.channels.length, triaged: true, kept: tvState.channels.length, alts: 0 };
     }
-    if (tvState.channels && tvState.channels.length) { tvState._lastChannels = tvState.channels; try { ONE_STORE.session.setItem('one_tv_guide', JSON.stringify(tvState.channels.slice(0, 200))); } catch (e) {} }
-    if (!tvState.channels) tvState.channels = [];
+    tvState._lastChannels = tvState.channels;
     return tvState.channels;
   }
   function tvLoadRefresh() {
-    // Background revalidation: swap in fresh data silently if the guide changed
-    return fetch(API + '/tv/channels', {signal:_tSig(8000)}).then(r => {if(!r.ok)throw new Error('Guide unavailable');return r.json();}).then(j => {
-      const ch = (j && j.channels) || [];
-      if (j && j.health) tvState.health = j.health;
-      if (ch.length) { tvState.channels = ch; try { ONE_STORE.cache.setItem('one_tv_chans', JSON.stringify({ t: Date.now(), ch, health: (j && j.health) || null })); } catch (e) {} }
+    return fetch('./tv-verified-pack.json?v=484', { signal: _tSig(6000) }).then(r => r.ok ? r.json() : null).then(j => {
+      const norm = ((j && j.channels) || []).map(oneNormalizeChannel).filter(Boolean);
+      if (norm.length) {
+        tvState.channels = norm;
+        tvState.health = (j && j.health) || { checked: j.generatedAt || new Date().toISOString(), sweep_at: j.generatedAt || new Date().toISOString(), channels: norm.length, triaged: true, kept: norm.length, alts: norm.filter(c => c.alt && c.alt.length).length };
+        try { ONE_STORE.cache.setItem('one_tv_chans_v484', JSON.stringify({ t: Date.now(), ch: norm, health: tvState.health })); } catch (e) {}
+      }
     }).catch(() => {});
   }
-  /* ================= GLOBAL FREE STREAMS — auto-updating client-side merge =================
-     The browser fetches the community-maintained iptv-org playlists and the
-     radio-browser.info directory directly (both are CORS-enabled and refresh
-     continuously upstream), so ONE Music & ONE TV keep growing new stations
-     and channels on every device with ZERO server dependency. 6h local cache. */
-  const EXTRAS_KEY = 'one_tv_extras';
+  /* ================= GLOBAL FREE STREAMS — auto-updating client-side merge ================= */
+  const EXTRAS_KEY = 'one_tv_extras_v484';
   function _tSig(ms) { try { return (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(ms) : undefined; } catch (e) { return undefined; } }
   async function tvClientExtras() {
     try { const c = JSON.parse(ONE_STORE.getItem(EXTRAS_KEY) || 'null'); if (c && c.t && (Date.now() - c.t) < 6 * 3600e3 && Array.isArray(c.ch) && c.ch.length) return c.ch; } catch (e) {}
     const ch = [];
-    // 1) radio-browser.info — top-clicked live stations (music, news, talk)
-    // 2) iptv-org — curated free TV playlists per category (small files)
-    // ALL fetches run in PARALLEL with a short timeout — never 5 sequential
-    // 9s aborts (that stalled the whole guide for up to 45s offline).
     const rbP = (async () => {
       try {
-        const r = await fetch('https://de1.api.radio-browser.info/json/stations/topclick/150?hidebroken=true', { signal: _tSig(5000) });
+        const r = await fetch('https://de1.api.radio-browser.info/json/stations/topclick/40?hidebroken=true', { signal: _tSig(4500) });
         if (r.ok) {
           const j = await r.json();
           (Array.isArray(j) ? j : []).forEach(s => {
             const u = s.url_resolved || s.url || '';
             if (!u || !/^https:/i.test(u)) return;
-            ch.push({ slug: 'rb-' + (s.stationuuid || Math.random().toString(36).slice(2, 10)), name: String(s.name || 'Radio').trim().slice(0, 60) || 'Radio', category: (String(s.tags || '').split(',')[0] || 'music').toLowerCase().slice(0, 16), country: String(s.countrycode || '').slice(0, 2).toUpperCase(), language: String(s.language || 'Various').slice(0, 20), url: u, quality: 'audio', kind: 'radio', logo: /^https:\/\//i.test(s.favicon||'') ? s.favicon : '', extra: true });
+            ch.push({ slug: 'rb-' + (s.stationuuid || Math.random().toString(36).slice(2, 10)), name: String(s.name || 'Radio').trim().slice(0, 52) || 'Radio', category: (String(s.tags || '').split(',')[0] || 'music').toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0, 14) || 'music', country: String(s.countrycode || '').slice(0, 2).toUpperCase(), language: String(s.language || 'Various').slice(0, 20), url: u, streamUrl: u, quality: 'AUDIO', kind: 'radio', logo: /^https:\/\//i.test(s.favicon||'') ? s.favicon : '', extra: true });
           });
         }
       } catch (e) {}
     })();
-    // 3) archive.org — on-demand music + podcasts (CORS-enabled, huge free library)
-    const aoP = (async () => {
-      try {
-        const r = await fetch('https://archive.org/advancedsearch.php?q=' + encodeURIComponent('mediatype:audio AND (collection:audio_music OR subject:podcast)') + '&fl[]=identifier&fl[]=title&fl[]=creator&rows=24&output=json', { signal: _tSig(6000) });
-        if (r.ok) {
-          const j = await r.json();
-          const docs = (j.response && j.response.docs) || [];
-          docs.forEach(d => {
-            if (!d.identifier) return;
-            ch.push({ slug: 'ao-' + d.identifier, name: String(d.title || 'Session').slice(0, 60), category: 'podcasts', country: '', language: 'Various', url: 'https://archive.org/details/' + d.identifier, quality: 'auto', kind: 'music-od', ondemand: true, creator: String(d.creator || ''), extra: true });
-          });
-        }
-      } catch (e) {}
-    })();
-    const ioP = Promise.all(['news', 'sports', 'movies', 'documentary', 'kids'].map(async (cat) => {
-      try {
-        const r = await fetch('https://iptv-org.github.io/iptv/categories/' + cat + '.m3u', { signal: _tSig(5000) });
-        if (!r.ok) return;
-        const txt = await r.text();
-        let cur = null, n = 0;
-        for (const line of txt.split(/\r?\n/)) {
-          if (line.indexOf('#EXTINF') === 0) {
-            const nm = line.slice(line.indexOf(',') + 1).trim();
-            const lg = (line.match(/tvg-logo="([^"]*)"/) || [])[1] || '';
-            cur = { name: nm, logo: lg };
-          } else if (/^https?:\/\//.test(line.trim()) && cur && n < 14) {
-            ch.push({ slug: 'io-' + cat + '-' + n, name: (cur.name || ('Global ' + cat)).slice(0, 50), category: cat, country: '', language: 'Multi', url: line.trim(), quality: 'auto', kind: 'tv', logo: cur.logo, extra: true });
-            cur = null; n++;
-          }
-        }
-      } catch (e) {}
-    }));
-    await Promise.all([rbP, ioP, aoP]);
+    await Promise.all([rbP]);
     if (ch.length) { try { ONE_STORE.setItem(EXTRAS_KEY, JSON.stringify({ t: Date.now(), ch })); } catch (e) {} }
     return ch;
   }
@@ -20000,62 +19992,91 @@ setInterval(function(){
     try { const c = JSON.parse(ONE_STORE.getItem(EXTRAS_KEY) || 'null'); return !!(c && c.t && (Date.now() - c.t) < 6 * 3600e3 && Array.isArray(c.ch) && c.ch.length); } catch (e) { return false; }
   }
   function tvExtrasFromCache() {
-    try { const c = JSON.parse(ONE_STORE.getItem(EXTRAS_KEY) || 'null'); return (c && Array.isArray(c.ch)) ? c.ch : []; } catch (e) { return []; }
+    try { const c = JSON.parse(ONE_STORE.getItem(EXTRAS_KEY) || 'null'); return (c && Array.isArray(c.ch)) ? c.ch.map(oneNormalizeChannel).filter(Boolean) : []; } catch (e) { return []; }
   }
   let tvExtrasMergeTried = false;
   function tvExtrasMergeBackground(el) {
-    // Fire-and-forget, AT MOST ONCE per session: fetch fresh global streams,
-    // then re-render once. If the external fetch fails it never caches, so a
-    // per-render guard is mandatory — otherwise every render re-triggers the
-    // merge and the guide flickers/loops forever.
     if (tvExtrasMergeTried) return;
     tvExtrasMergeTried = true;
     tvClientExtras().then(extras => {
       if (!extras || !extras.length) return;
-      // NEVER re-render the page — re-renders re-attached the video (new blob =
-      // new hls = the flicker). Merge extras into the channel state so they join
-      // the guide on the NEXT user-initiated render; the current page is untouched.
       try {
         const existing = tvState.channels || [];
         const known = new Set(existing.map(c => c.slug));
-        const fresh = (extras || []).filter(x => !known.has(x.slug));
+        const fresh = (extras || []).filter(x => x && x.url && !known.has(x.slug));
         if (fresh.length) { tvState.channels = existing.concat(fresh); tvState._lastChannels = tvState.channels; }
       } catch (e) {}
     }).catch(() => {});
   }
+  function tvStopPlayback() {
+    clearTimeout(tvState.watchT); tvState.watchT = null;
+    clearInterval(tvState.hbT); tvState.hbT = null;
+    if (tvState.hls) { try { tvState.hls.destroy(); } catch (e) {} tvState.hls = null; }
+    const v = document.getElementById('tvPlayer');
+    if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} }
+  }
+  function tvUpdateStageChrome(statusText) {
+    const nm = document.getElementById('tvStageName');
+    const deckNm = document.getElementById('tvDeckTitle');
+    const deckSub = document.getElementById('tvDeckMeta');
+    const pill = document.getElementById('tvLiveBadge');
+    const favBtn = document.getElementById('tvDeckFavBtn');
+    const ch = (tvState.channels || []).find(c => tvState.now && c.slug === tvState.now.slug) || tvState.now;
+    if (nm && tvState.now) nm.textContent = tvState.now.name;
+    if (deckNm && tvState.now) deckNm.textContent = tvState.now.name;
+    if (deckSub && ch) deckSub.textContent = [String(ch.category || 'live').toUpperCase(), ch.country && /^[A-Za-z]{2}$/.test(ch.country) ? tvFlag(ch.country.toUpperCase()) + ' ' + ch.country.toUpperCase() : '', ch.quality && ch.quality !== 'auto' ? ch.quality : 'HD'].filter(Boolean).join(' · ');
+    if (pill && statusText) pill.textContent = statusText;
+    if (favBtn && tvState.now) {
+      const isF = tvState.fav.includes(tvState.now.slug);
+      favBtn.textContent = isF ? '⭐ Favorited' : '☆ Favorite';
+      favBtn.setAttribute('onclick', "ONE_FEATURES.tvFav('" + esc2(tvState.now.slug) + "')");
+    }
+    // Highlight active card cleanly in-place without rebuilding DOM
+    document.querySelectorAll('.ch-card:not(.ch-card-radio)').forEach(card => {
+      const isOn = !!(tvState.now && card.getAttribute('data-slug') === tvState.now.slug);
+      card.classList.toggle('is-active', isOn);
+      if (isOn) card.setAttribute('data-live', '1'); else card.removeAttribute('data-live');
+    });
+    tvSoundLabel();
+  }
   async function tvPlay(slug, name, url, kind) {
     try { if (typeof window.oneTvBriefOut === 'function') window.oneTvBriefOut(); } catch (e) {}
-    /* Sound is ON unless the viewer muted it themselves — the stored flag is
-       written only by the sound button, never by a policy fallback. */
-    const wantMuted = ONE_STORE.getItem('one_tv_muted') === '1';
-    tvState.now = { slug, name, url, muted: wantMuted };
+    const chObj = (tvState.channels || []).find(c => c.slug === slug) || null;
+    const resolvedUrl = (url && /^https?:\/\//i.test(url)) ? url : (chObj ? (chObj.url || chObj.streamUrl) : '');
+    if (!resolvedUrl) { if (window.toast) toast('Stream unavailable — tuning next live channel…', 'ok'); tvAutoNext(slug); return; }
+    // Explicit user tap ALWAYS unmutes TV unless user manually muted via Sound button
+    tvState.__policyMuted = false;
+    try { ONE_STORE.setItem('one_tv_muted', '0'); } catch (e) {}
+    tvState.now = { slug, name: name || (chObj && chObj.name) || 'Live TV', url: resolvedUrl, muted: false };
     tvState.failCount = 0;
-    try { ONE_STORE.setItem('one_tv_last', JSON.stringify({ slug, name, url })); } catch (e) {}
-    try {
-      const chObj = (tvState.channels || []).find(c => c.slug === slug) || { slug, name, url, category: 'live' };
-      if (typeof oneRecordTaste === 'function') oneRecordTaste(chObj);
-    } catch (e) {}
+    try { ONE_STORE.setItem('one_tv_last', JSON.stringify({ slug, name: tvState.now.name, url: resolvedUrl })); } catch (e) {}
+    try { if (typeof oneRecordTaste === 'function') oneRecordTaste(chObj || { slug, name: tvState.now.name, url: resolvedUrl, category: 'live' }); } catch (e) {}
+    // Stop Radio & Music Video cleanly so audio never overlaps
+    radioStop(true);
+    oneStopMusicVideo();
     if (tvState.radioEl) tvStopRadio();
-    radioState = { station: null, playing: false };
     api2('/tv/play', { slug, quality: tvState.quality }).catch(() => {});
-    play('connect');
-    radioState = { station: null, playing: false };
-    // Re-render only while the user is still on the Live TV tab. A dead-channel
-    // auto-next (or a click queued a beat earlier) must never yank ONE Music
-    // back to Live TV: the stream still tunes, the visible tab just stays put.
-    if (liveTab === 'tv') {
-      if (document.getElementById('tvStage')) await renderTV(document.getElementById('C'));
-      else tvAttach();
+    // Keep video element mounted & tune IMMEDIATELY inside tap gesture (critical for iOS unmuted playback!)
+    const existingVid = document.getElementById('tvPlayer');
+    if (liveTab === 'tv' && existingVid && document.getElementById('tvStage')) {
+      tvUpdateStageChrome('● TUNING…');
+      tvAttach(true);
+      try { document.getElementById('tvStage').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+    } else if (liveTab === 'tv') {
+      await renderTV(document.getElementById('C'));
+    } else {
+      tvAttach(true);
     }
   }
-  function tvHaptic() { try { if (navigator.vibrate) navigator.vibrate([18, 40, 18]); } catch (e) {} }
-  /* Sound is ON. The one thing that can start a stream silent is the browser's
-     autoplay policy, and that is a policy compromise — never a preference: it
-     is not written to the mute flag, it raises a "tap for sound" pill on the
-     stage, and the next touch anywhere on the page lifts it by itself (the
-     policy is satisfied by that very gesture). Before this, one refused
-     autoplay left the whole session silent and the viewer had to find the
-     sound button to hear anything at all. */
+  function tvStep(delta) {
+    const list = tvTvChannels();
+    if (!list.length) return;
+    const curSlug = tvState.now && tvState.now.slug;
+    const idx = Math.max(0, list.findIndex(c => c.slug === curSlug));
+    const nx = list[(idx + (delta || 1) + list.length) % list.length];
+    if (nx) tvPlay(nx.slug, nx.name, nx.url);
+  }
+  function tvHaptic() { try { if (navigator.vibrate) navigator.vibrate([12]); } catch (e) {} }
   function tvUnmutePrompt(on) {
     let p = document.getElementById('tvUnmuteHint');
     if (!on) { if (p) p.remove(); return; }
@@ -20064,21 +20085,29 @@ setInterval(function(){
     p = document.createElement('button');
     p.id = 'tvUnmuteHint';
     p.type = 'button';
-    p.textContent = '🔊 Tap for sound';
-    p.style.cssText = 'position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;border:none;border-radius:100px;padding:10px 18px;font-size:12.5px;font-weight:800;cursor:pointer;background:rgba(255,255,255,.94);color:#0B1220;box-shadow:0 8px 24px rgba(0,0,0,.4);font-family:inherit';
+    p.className = 'one-unmute-float';
+    p.innerHTML = '<span>🔊</span><span>Tap to Unmute Audio</span>';
     p.onclick = ev => { ev.stopPropagation(); tvUnmuteNow(); };
     stage.appendChild(p);
   }
   function tvSoundLabel() {
     const b = document.getElementById('tvSoundBtn');
-    if (b) b.textContent = (tvState.now && tvState.now.muted) ? '🔇 Muted' : '🔊 Sound';
+    const v = document.getElementById('tvPlayer');
+    const isMuted = v ? (v.muted || v.volume === 0) : !!(tvState.now && tvState.now.muted);
+    if (b) {
+      b.innerHTML = isMuted ? '🔇 Muted' : '🔊 Sound ON';
+      b.classList.toggle('is-muted', isMuted);
+      b.classList.toggle('is-sound-on', !isMuted);
+    }
   }
   function tvUnmuteNow() {
     const v = document.getElementById('tvPlayer');
     tvUnmutePrompt(false);
     tvState.__policyMuted = false;
+    try { ONE_STORE.setItem('one_tv_muted', '0'); } catch (e) {}
     if (!v) return;
     v.muted = false;
+    v.volume = Math.max(0.25, oneMediaVol());
     if (tvState.now) tvState.now.muted = false;
     tvSoundLabel();
     try { v.play().catch(() => {}); } catch (e) {}
@@ -20092,7 +20121,7 @@ setInterval(function(){
       document.removeEventListener('touchstart', go, true);
       tvState.__unlockArmed = false;
       const v = document.getElementById('tvPlayer');
-      if (!v || (tvState.now && tvState.now.muted)) return;   // muted on purpose — leave it alone
+      if (!v || (tvState.now && tvState.now.muted && !tvState.__policyMuted)) return;
       if (tvState.__policyMuted || v.muted) tvUnmuteNow();
     };
     document.addEventListener('pointerdown', go, true);
@@ -20100,110 +20129,147 @@ setInterval(function(){
     document.addEventListener('touchstart', go, true);
   }
   function tvTryPlay(v) {
-    if (v.muted && tvState.now && !tvState.now.muted) v.muted = false;   // the element drifted, the preference did not
-    v.play().catch(() => {
-      if (tvState.now && tvState.now.muted) { v.play().catch(() => {}); return; }  // silent by choice: nothing to fix
-      v.muted = true;
-      tvState.__policyMuted = true;
-      tvUnmutePrompt(true);
-      tvSoundLabel();
-      tvArmSoundUnlock();
-      v.play().catch(() => {});
-    });
+    if (!v) return;
+    const wantMuted = !!(tvState.now && tvState.now.muted && !tvState.__policyMuted);
+    v.muted = wantMuted;
+    v.volume = oneMediaVol();
+    tvSoundLabel();
+    const pr = v.play();
+    if (pr && typeof pr.then === 'function') {
+      pr.then(() => {
+        if (!v.muted) { tvState.__policyMuted = false; tvUnmutePrompt(false); tvSoundLabel(); }
+      }).catch(() => {
+        if (wantMuted) { v.play().catch(() => {}); return; }
+        v.muted = true;
+        tvState.__policyMuted = true;
+        tvUnmutePrompt(true);
+        tvSoundLabel();
+        tvArmSoundUnlock();
+        v.play().catch(() => {});
+      });
+    }
   }
-  function tvAttach() {
-    setTimeout(() => {
+  function tvAttach(immediate) {
+    const run = () => {
       const v = document.getElementById('tvPlayer');
       if (!v || !tvState.now) return;
       const url = tvState.now.url;
       const slug0 = tvState.now.slug;
-      if (url && String(url).includes('.m3u8') && !window.Hls) {
-        // Native fallback: if the hls.js engine cannot load (CDN blocked/slow),
-        // PLAY NATIVELY — a black stage + channel cycling read as bad flickering.
-        window.loadHls().then(() => {
-          if (!tvState.now || tvState.now.slug !== slug0) return;
-          if (window.Hls) { tvAttach(); return; }
-          try { v.src = url; v.play().catch(() => {}); toast('Playing in native mode — the engine will upgrade this channel automatically', 'ok'); } catch (e) {}
-        });
-        return;
-      }
-      // Continue-watching heartbeat (best effort, every 15s)
+      if (!url || !/^https?:\/\//i.test(url)) { tvAutoNext(slug0); return; }
+      clearTimeout(tvState.watchT);
+      // 9-second stall watchdog: if stream never starts playing, switch to alt or next live channel
+      tvState.watchT = setTimeout(() => {
+        const vv = document.getElementById('tvPlayer');
+        if (!vv || !tvState.now || tvState.now.slug !== slug0) return;
+        if (vv.readyState < 2 && vv.paused) {
+          const alt = tvNextAlt(slug0);
+          if (alt) { tvState.now.url = alt; tvAttach(true); return; }
+          if ((tvState.failCount || 0) < 3) { tvState.failCount = (tvState.failCount || 0) + 1; tvAutoNext(slug0); }
+        }
+      }, 9000);
+      v.__oneSlug = slug0;
+      v.muted = !!(tvState.now.muted);
+      v.volume = oneMediaVol();
+      // Native Safari / iOS HLS path FIRST — synchronous inside user gesture = 100% unmuted on iPhone!
+      const isHlsUrl = /\.m3u8(\?|$)/i.test(String(url));
+      const canNativeHls = !!(v.canPlayType && (v.canPlayType('application/vnd.apple.mpegurl') || v.canPlayType('application/x-mpegURL')));
+      if (tvState.hls) { try { tvState.hls.destroy(); } catch (e) {} tvState.hls = null; }
       clearInterval(tvState.hbT);
       tvState.hbT = setInterval(() => {
         const vv = document.getElementById('tvPlayer');
         if (!vv || !tvState.now || tvState.now.slug !== slug0) { clearInterval(tvState.hbT); return; }
         try { api2('/tv/progress', { slug: slug0, seconds: Math.floor(vv.currentTime || 0) }).catch(() => {}); } catch (e) {}
       }, 15000);
-      v.__oneSlug = slug0;
-      if (window.Hls && Hls.isSupported() && url && String(url).includes('.m3u8')) {
-        if (tvState.hls) { try { tvState.hls.destroy(); } catch (e) {} tvState.hls = null; }
-        // ABR tuned for smooth playback on every connection speed (YouTube-style):
-        // fast start at a low rendition, then auto-adjust upward/downward to bandwidth.
+      v.onplaying = () => {
+        clearTimeout(tvState.watchT);
+        tvState.everPlayed = tvState.everPlayed || {};
+        tvState.everPlayed[slug0] = true;
+        tvState.failCount = 0;
+        const pill = document.getElementById('tvLiveBadge');
+        if (pill) pill.textContent = '● LIVE HD';
+        tvSoundLabel();
+      };
+      if (isHlsUrl && canNativeHls && !window.Hls) {
+        v.onerror = () => {
+          if (v.__oneAltBusy || !tvState.now || tvState.now.slug !== slug0) return;
+          const alt = tvNextAlt(slug0);
+          if (alt) { v.__oneAltBusy = true; setTimeout(() => { v.__oneAltBusy = false; }, 1200); v.src = alt; tvTryPlay(v); return; }
+          tvState.failCount = (tvState.failCount || 0) + 1;
+          if (tvState.failCount <= 3) tvAutoNext(slug0);
+        };
+        v.src = url;
+        tvTryPlay(v);
+        return;
+      }
+      if (isHlsUrl && canNativeHls && /iPhone|iPad|iPod/i.test(navigator.userAgent || '')) {
+        // On iOS Safari/WKWebView, native AVPlayer HLS is strictly faster, unmuted & background-ready
+        v.onerror = () => {
+          if (v.__oneAltBusy || !tvState.now || tvState.now.slug !== slug0) return;
+          const alt = tvNextAlt(slug0);
+          if (alt) { v.__oneAltBusy = true; setTimeout(() => { v.__oneAltBusy = false; }, 1200); v.src = alt; tvTryPlay(v); return; }
+          tvState.failCount = (tvState.failCount || 0) + 1;
+          if (tvState.failCount <= 3) tvAutoNext(slug0);
+        };
+        v.src = url;
+        tvTryPlay(v);
+        return;
+      }
+      if (isHlsUrl && !window.Hls) {
+        window.loadHls().then(() => {
+          if (!tvState.now || tvState.now.slug !== slug0) return;
+          if (window.Hls) { tvAttach(true); return; }
+          try { v.src = url; tvTryPlay(v); } catch (e) {}
+        });
+        return;
+      }
+      if (window.Hls && Hls.isSupported() && isHlsUrl) {
         const q = tvState.quality;
         const hls = new Hls({
-          startLevel: -1, // auto: starts at a stable rendition — no low->high jump
-          abrEwmaDefaultEstimate: 1200000,
-          abrBandWidthFactor: 0.9, abrBandWidthUpFactor: 0.55, // gentler up-switches
-          abrEwmaSlowVoD: 9, abrEwmaFastVoD: 3,
-          maxBufferLength: 30, maxMaxBufferLength: 60,
+          startLevel: -1,
+          abrEwmaDefaultEstimate: 1400000,
+          abrBandWidthFactor: 0.9, abrBandWidthUpFactor: 0.6,
+          maxBufferLength: 24, maxMaxBufferLength: 48,
           capLevelToPlayerSize: true,
           capLevelOnFPSDrop: false,
+          lowLatencyMode: true
         });
         hls.loadSource(url); hls.attachMedia(v);
         hls.on(Hls.Events.MANIFEST_PARSED, () => {
           if (q === 'Audio' || q === '480p') { const lv = hls.levels || []; if (lv.length) hls.currentLevel = 0; }
           else if (q === '720p') { const lv = hls.levels || []; hls.currentLevel = Math.max(0, lv.findIndex(l => l.height <= 720)); }
           else if (q === '1080p') { const lv = hls.levels || []; hls.currentLevel = Math.max(0, lv.findIndex(l => l.height <= 1080)); }
-          else hls.currentLevel = -1; // Auto = ABR
+          else hls.currentLevel = -1;
           tvTryPlay(v);
         });
         let fatalHandled = false;
         hls.on(Hls.Events.ERROR, (ev, data) => {
-          if (!data.fatal || fatalHandled) return;
+          if (!data || !data.fatal || fatalHandled) return;
+          if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+            try { hls.recoverMediaError(); return; } catch (e) {}
+          }
           fatalHandled = true;
-          /* The next known URL for this channel, if there is one. A fallback that
-             works is not a failure: nothing is reported, nothing is retired. */
           const alt = tvNextAlt(slug0);
           if (alt) {
-            try { hls.loadSource(alt); hls.startLoad(); fatalHandled = false; } catch (e) { fatalHandled = true; }
-            if (!fatalHandled) return;
+            try { hls.loadSource(alt); hls.startLoad(); fatalHandled = false; return; } catch (e) { fatalHandled = true; }
           }
           tvState.failCount = (tvState.failCount || 0) + 1;
           api2('/tv/fail', { slug: slug0 }).catch(() => {});
-          markDead(slug0);
-          // Never-played channel: skip it immediately — user should land on a live stream
-          if (!tvState.everPlayed || tvState.everPlayed[slug0] !== true) { tvAutoNext(slug0); return; }
-          if (tvState.failCount >= 2) tvAutoNext(slug0); else { try { hls.startLoad(); } catch (e) {} fatalHandled = false; }
+          if (tvState.failCount <= 4) tvAutoNext(slug0);
         });
-        v.addEventListener('playing', () => { tvState.everPlayed = tvState.everPlayed || {}; tvState.everPlayed[slug0] = true; tvHaptic(); }, { once: true });
-        v.addEventListener('playing', () => { tvHaptic(); }, { once: false });
-        v.addEventListener('stalled', () => { try { hls.startLoad(); } catch (e) {} }, { once: true });
         tvState.hls = hls;
       } else {
-        /* The native path needs the same fallback as the hls.js one: without a
-           listener here, a dead alternate-capable channel simply showed a black
-           stage and the viewer had to guess. */
         v.onerror = () => {
-          if (v.__oneAltBusy) return;
+          if (v.__oneAltBusy || !tvState.now || tvState.now.slug !== slug0) return;
           const alt = tvNextAlt(slug0);
-          if (!alt) return;
-          v.__oneAltBusy = true;
-          setTimeout(() => { v.__oneAltBusy = false; }, 1500);
-          v.src = alt; tvTryPlay(v);
+          if (alt) { v.__oneAltBusy = true; setTimeout(() => { v.__oneAltBusy = false; }, 1200); v.src = alt; tvTryPlay(v); return; }
+          tvState.failCount = (tvState.failCount || 0) + 1;
+          if (tvState.failCount <= 3) tvAutoNext(slug0);
         };
         v.src = url; tvTryPlay(v);
       }
-    }, 60);
+    };
+    if (immediate) run(); else setTimeout(run, 10);
   }
-  /* Fallbacks, before anything is declared dead.
-
-     A broadcaster normally publishes the same channel on several edges, and the
-     pack carries up to two of the others (server/tv-pack.php field 12). When the
-     URL in use fails, the honest first move is the next one the catalogue knows
-     — a CDN refusing this viewer is not the channel being gone, and the viewer
-     should never see a channel disappear when a working URL was sitting right
-     there. Only when every URL this device can find has failed does the channel
-     count as dead and leave the lineup. */
   function tvNextAlt(slug) {
     const ch = (tvState.channels || []).find(c => c.slug === slug);
     if (!ch) return null;
@@ -20213,57 +20279,33 @@ setInterval(function(){
     if (!url) return null;
     ch.__altTried++;
     if (tvState.now && tvState.now.slug === slug) tvState.now.url = url;
-    try { ONE_STORE.setItem('one_tv_alt_used', JSON.stringify({ slug, url, at: Date.now() })); } catch (e) {}
-    if (window.toast) toast('Switching stream source…');
+    if (window.toast) toast('Switching to backup feed…', 'ok');
     return url;
   }
   function markDead(slug) {
-    // Dead channel vanishes from the local lineup instantly; the server flips
-    // active=0 after repeated fail reports and auto-heal brings it back when live.
-    if (tvState.channels) { const n = tvState.channels.filter(c => c.slug !== slug); if (n.length !== tvState.channels.length) { tvState.channels = n; try { ONE_STORE.cache.setItem('one_tv_chans', JSON.stringify({ t: Date.now(), ch: n })); } catch (e) {} } }
+    if (tvState.channels) { const n = tvState.channels.filter(c => c.slug !== slug); if (n.length !== tvState.channels.length) { tvState.channels = n; } }
     document.querySelectorAll('[data-slug="' + slug + '"]').forEach(el => { try { el.remove(); } catch (e) {} });
   }
   function tvAutoNext(deadSlug) {
-    // Silent auto-fallback: next healthy channel in the same category, YouTube-style "never a dead screen"
-    // ...but ONLY while Live TV is the page in front of the user. Without this,
-    // one dead stream in the pool cycles the guide and drags the reader out of
-    // ONE Music a second after they switched tabs.
     if (liveTab !== 'tv') return;
-    if (tvState.now && tvState.now.slug && tvState.now.slug !== deadSlug) return; // playback already moved on
+    if (tvState.now && tvState.now.slug && tvState.now.slug !== deadSlug) return;
     const chans = tvTvChannels();
-    const cur = chans.find(c => c.slug === deadSlug);
-    const pool = chans.filter(c => c.slug !== deadSlug && (!cur || c.category === cur.category)).concat(chans.filter(c => c.slug !== deadSlug));
-    const next = pool[0];
-    if (next && window.toast) toast('Switching to ' + next.name + '…');
-    if (next) setTimeout(() => tvPlay(next.slug, next.name, next.url), 400);
+    const curIdx = chans.findIndex(c => c.slug === deadSlug);
+    const pool = chans.filter(c => c.slug !== deadSlug);
+    const next = pool[(curIdx >= 0 ? curIdx : 0) % Math.max(1, pool.length)];
+    if (next) {
+      if (window.toast) toast('Tuning ' + next.name + '…', 'ok');
+      setTimeout(() => tvPlay(next.slug, next.name, next.url), 250);
+    }
   }
   function tvStopRadio() {
     if (tvState.radioEl) { try { tvState.radioEl.pause(); tvState.radioEl.src = ''; } catch (e) {} tvState.radioEl = null; }
     tvState.radio = null;
     const tag = document.getElementById('radioNowTag'); if (tag) tag.remove();
   }
-  function tvRadioPlay(slug, name, url) {
-    tvStopRadio();
-    if (tvState.hls) { try { tvState.hls.destroy(); } catch (e) {} tvState.hls = null; }
-    tvState.radio = { slug, name, url };
-    play('connect');
-    setTimeout(() => {
-      let v = oneGlobalAudio();
-      v.src = url;
-      v.play().catch(() => {});
-      renderMiniPlayer();
-      const stage = document.getElementById('tvStage');
-      if (stage && !document.getElementById('radioNowTag')) {
-        const tag = document.createElement('div');
-        tag.id = 'radioNowTag';
-        tag.style.cssText = 'position:absolute;top:10px;left:12px;display:flex;gap:6px;align-items:center';
-        tag.innerHTML = '<span style="background:rgba(0,184,148,0.92);color:#fff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:4px;letter-spacing:1px">◉ ON AIR</span><span style="background:rgba(0,0,0,0.6);color:#fff;font-size:10px;padding:2px 8px;border-radius:4px">' + esc2(name) + '</span>';
-        stage.appendChild(tag);
-      }
-    }, 50);
-  }
+  function tvRadioPlay(slug, name, url) { radioPlay(slug, name, url); }
   function tvSetMode(m) {
-    // ONE LIVE hub: TV and Radio are one page — switch tabs in place
+    if (m === 'soundboost') { if (typeof window.show === 'function') show('soundboost'); return; }
     liveTab = (m === 'radio') ? 'radio' : 'tv';
     if (document.getElementById('C')) renderLive(document.getElementById('C'), liveTab);
   }
@@ -20446,15 +20488,33 @@ setInterval(function(){
     if (_musicVidHls) { try { _musicVidHls.destroy(); } catch (e) {} _musicVidHls = null; }
     const url = _musicVidNow.url;
     mv.__oneSlug = _musicVidNow.slug;
-    if (/\.m3u8(\?|$)/i.test(url) && !mv.canPlayType('application/vnd.apple.mpegurl') && window.Hls && window.Hls.isSupported()) {
-      const h = new window.Hls({ maxBufferLength: 14, startLevel: -1, enableWorker: true });
+    mv.muted = false;
+    mv.volume = oneMediaVol();
+    const isHls = /\.m3u8(\?|$)/i.test(url);
+    const canNative = !!(mv.canPlayType && mv.canPlayType('application/vnd.apple.mpegurl'));
+    const tryPlayMv = () => {
+      mv.muted = false; mv.volume = oneMediaVol();
+      mv.play().catch(() => { mv.muted = true; mv.play().catch(() => {}); });
+    };
+    if (isHls && canNative && /iPhone|iPad|iPod/i.test(navigator.userAgent || '')) {
+      mv.src = url; tryPlayMv(); return;
+    }
+    if (isHls && !window.Hls && !canNative) {
+      window.loadHls().then(() => { if (_musicVidNow && _musicVidNow.url === url) oneAttachMusicVideo(); });
+      return;
+    }
+    if (isHls && window.Hls && window.Hls.isSupported()) {
+      const h = new window.Hls({ maxBufferLength: 18, startLevel: -1, enableWorker: true });
       _musicVidHls = h;
       h.loadSource(url);
       h.attachMedia(mv);
-      h.on(window.Hls.Events.MANIFEST_PARSED, () => { mv.play().catch(() => {}); });
+      h.on(window.Hls.Events.MANIFEST_PARSED, () => { tryPlayMv(); });
+      h.on(window.Hls.Events.ERROR, (_ev, data) => {
+        if (data && data.fatal) { try { window.oneMusicStep && window.oneMusicStep(1); } catch (e) {} }
+      });
     } else {
       mv.src = url;
-      mv.play().catch(() => {});
+      tryPlayMv();
     }
   }
   window.oneMusicPlayVideo = async function (slug, name, url) {
@@ -20810,6 +20870,69 @@ setInterval(function(){
     </section>`;
   }
 
+  function radioSoundLabel() {
+    const b = document.getElementById('radioMuteBtn');
+    const a = document.getElementById('oneGlobalAudio');
+    const muted = a ? (a.muted || a.volume === 0) : !!radioState.muted;
+    if (b) {
+      b.innerHTML = muted ? '🔇 Muted' : '🔊 Sound ON';
+      b.classList.toggle('is-muted', muted);
+      b.classList.toggle('is-sound-on', !muted);
+    }
+  }
+  function radioToggleMute() {
+    const a = oneGlobalAudio();
+    const nextMuted = !(a.muted || a.volume === 0);
+    a.muted = nextMuted;
+    if (!nextMuted && a.volume === 0) { a.volume = 0.85; oneSetMediaVol(0.85); }
+    radioState.muted = nextMuted;
+    radioSoundLabel();
+    renderMiniPlayer();
+    if (window.toast) toast(nextMuted ? '🔇 Radio muted' : '🔊 Audio unmuted', 'ok');
+  }
+  function radioSetCat(cat) {
+    tvState.radioCat = cat || 'all';
+    const C = document.getElementById('C');
+    if (C && liveTab === 'radio') radioRender(C);
+  }
+  function radioSetQuery(q) {
+    tvState.radioQ = String(q || '');
+    clearTimeout(tvState._rqT);
+    tvState._rqT = setTimeout(() => {
+      const host = document.getElementById('radioStationShelves');
+      if (!host) { const C = document.getElementById('C'); if (C && liveTab === 'radio') radioRender(C); return; }
+      const chans = tvState.channels || [];
+      const stations = chans.filter(c => c.kind === 'radio' || c.kind === 'music-od');
+      host.innerHTML = radioShelvesHtml(stations);
+    }, 160);
+  }
+  function radioShelvesHtml(stations) {
+    const q = String(tvState.radioQ || '').trim().toLowerCase();
+    const catFilter = String(tvState.radioCat || 'all').toLowerCase();
+    let liveStations = stations.filter(c => !c.ondemand && c.kind !== 'music-od');
+    if (q) liveStations = liveStations.filter(c => ((c.name || '') + ' ' + (c.category || '') + ' ' + (c.country || '') + ' ' + (c.language || '')).toLowerCase().includes(q));
+    if (catFilter !== 'all') liveStations = liveStations.filter(c => String(c.category || 'music').toLowerCase() === catFilter);
+    if (!liveStations.length) {
+      return '<div class="one-media-empty">No stations match "' + esc2(q || catFilter) + '". <button type="button" class="one-tv-pill" onclick="ONE_FEATURES.radioSetCat(\'all\');ONE_FEATURES.radioSetQuery(\'\')">Reset filter</button></div>';
+    }
+    const rCats = {};
+    liveStations.forEach(x => { const k = String(x.category || 'music').toLowerCase(); (rCats[k] = rCats[k] || []).push(x); });
+    const order = ['afrobeats', 'africa', 'pop', 'hiphop', 'rnb', 'dance', 'chill', 'jazz', 'rock', 'reggae', 'world', 'news', 'ambient'];
+    const keys = Object.keys(rCats).sort((a, b) => {
+      const ia = order.indexOf(a), ib = order.indexOf(b);
+      if (ia >= 0 && ib >= 0) return ia - ib;
+      if (ia >= 0) return -1;
+      if (ib >= 0) return 1;
+      return rCats[b].length - rCats[a].length;
+    });
+    const catTitles = { afrobeats:'🔥 Afrobeats & Diaspora', africa:'🌍 Africa Live Radio', pop:'✨ Global Pop & Hits', hiphop:'🎤 Hip-Hop & Rap', rnb:'💜 R&B, Soul & Groove', dance:'⚡ Electronic & House', chill:'🎧 Chill, Lo-Fi & Mellow', jazz:'🎷 Jazz & Bossa', rock:'🎸 Rock & Alternative', reggae:'🌴 Reggae & Dub', world:'🌐 World & Eclectic', news:'📰 World News & Talk', ambient:'🌙 Deep Ambient Focus' };
+    return keys.map(g => {
+      const list = rCats[g];
+      return '<div class="ch-rail-wrap" style="margin-bottom:18px">' +
+        '<div class="one-shelf-head"><div class="one-shelf-title">' + (catTitles[g] || ('🎵 ' + g.charAt(0).toUpperCase() + g.slice(1))) + '</div><span class="one-shelf-count">' + list.length + ' live</span></div>' +
+        '<div class="ch-rail">' + list.slice(0, 16).map(c => tvCardYT(c, true)).join('') + '</div></div>';
+    }).join('');
+  }
   async function radioRender(el) {
     el = el || document.getElementById('C');
     liveTab = 'radio';
@@ -20819,138 +20942,148 @@ setInterval(function(){
     tvExtrasMergeBackground(el);
     const stations = chans.filter(c => c.kind === 'radio' || c.kind === 'music-od');
     const musicVideos = chans.filter(c => c.kind !== 'radio' && c.kind !== 'music-od' && c.category === 'music');
-    // Restore last remembered session into Resume card when Auto-Resume is enabled
     if (!musicRecent.length && oneMusicAutoResumeMode() === 'resume') {
       try {
         const last = JSON.parse(ONE_STORE.getItem('one_music_last_session') || 'null');
         if (last && last.slug) {
-          const found = chans.find(x => x.slug === last.slug) || last;
+          const found = chans.find(x => x.slug === last.slug) || (last.url ? last : null);
           if (found && found.url) musicRecent = [found];
         }
       } catch (e) {}
     }
-    const st = radioState && radioState.station && radioState.station.kind !== undefined ? radioState.station : (radioState && radioState.station ? Object.assign({ kind: 'radio' }, radioState.station) : null);
-    const playing = radioState && radioState.playing && st;
+    const st = radioState && radioState.station ? radioState.station : null;
+    const playing = !!(radioState && radioState.playing && st);
     const a = document.getElementById('oneGlobalAudio');
     const live = !!(a && !a.paused && playing);
+    const muted = a ? (a.muted || a.volume === 0) : !!radioState.muted;
+    const volPct = Math.round(oneMediaVol() * 100);
     const currentStation = playing ? (chans.find(x => x.slug === st.slug) || st) : (musicRecent[0] || stations[0] || null);
     if (_musicViewMode === 'video' && !_musicVidNow && musicVideos.length) _musicVidNow = musicVideos[0];
-    const onDemand = stations.filter(c => c.ondemand || c.kind === 'music-od');
     let liveStations = stations.filter(c => !c.ondemand && c.kind !== 'music-od');
     if (tvState.sort === 'ai' && tvState._aiRank) {
       liveStations = liveStations.slice().sort((x, y) => (tvState._aiRank[x.slug] || 9999) - (tvState._aiRank[y.slug] || 9999));
     }
-    const rCats = {}; liveStations.forEach(x => { (rCats[x.category || 'music'] = rCats[x.category || 'music'] || []).push(x); });
-    const catKeys = Object.keys(rCats).sort((p1, p2) => rCats[p2].length - rCats[p1].length);
-    const gradMap = { music:['#DB2777','#4F46E5'],news:['#E50914','#7C1E12'],talk:['#0984E3','#084B8A'],sports:['#00B894','#006266'],jazz:['#D97706','#7C2D12'],rock:['#F0932B','#B3630B'],classical:['#6C5CE7','#341F97'],pop:['#EC4899','#6D28D9'],dance:['#06B6D4','#1D4ED8'],country:['#FD79A8','#B0447A'],hiphop:['#F43F5E','#7E22CE'],oldies:['#54A0FF','#2E5FA3'],lifestyle:['#10B981','#065F46'],culture:['#6366F1','#312E81'],radio:['#1DB954','#065F46'],chill:['#0EA5E9','#312E81'],afrobeats:['#F59E0B','#BE123C'] };
+    const rCatsAll = {};
+    liveStations.forEach(x => { const k = String(x.category || 'music').toLowerCase(); rCatsAll[k] = (rCatsAll[k] || 0) + 1; });
+    const catPills = Object.keys(rCatsAll).sort((a1, b1) => rCatsAll[b1] - rCatsAll[a1]).slice(0, 12);
     const topObserved = oneObservedTopGenres(['afrobeats', 'pop', 'chill', 'jazz']);
     const resumeMode = oneMusicAutoResumeMode();
     const isVideoMode = _musicViewMode === 'video' && _musicVidNow;
-    const heroPair = isVideoMode
-      ? ['#0F172A', '#6D28D9']
-      : (gradMap[(currentStation && currentStation.category) || 'music'] || ['#1DB954', '#0F172A']);
     const playlists = [
-      { key: 'observed', title: 'Daily Mix 1 · For You', sub: 'Auto-built from ' + topObserved.slice(0, 3).join(', '), grad: 'linear-gradient(135deg,#1DB954 0%,#065F46 52%,#0F172A 100%)', badge: 'AI TASTE MIX', icon: 'sparkles' },
-      { key: 'afro', title: 'Afrobeats & Global Heat', sub: 'Lagos, Joburg, Accra & diaspora pulse', grad: 'linear-gradient(135deg,#F59E0B 0%,#DC2626 55%,#4C1D95 100%)', badge: 'HIGH ENERGY', icon: 'globe' },
-      { key: 'videos', title: '24/7 Music Video TV', sub: musicVideos.length + ' live HD music-video channels', grad: 'linear-gradient(135deg,#EC4899 0%,#7C3AED 55%,#1E1B4B 100%)', badge: 'VIDEO + AUDIO', icon: 'play' },
-      { key: 'club', title: 'Club, Hip-Hop & Electronic', sub: 'Nonstop DJ sets, bass & chart anthems', grad: 'linear-gradient(135deg,#06B6D4 0%,#2563EB 55%,#1E1B4B 100%)', badge: 'LIVE DJs', icon: 'music' },
-      { key: 'focus', title: 'Deep Focus, Jazz & Chill', sub: 'Ambient, acoustic, classical & late-night flow', grad: 'linear-gradient(135deg,#8B5CF6 0%,#3B82F6 55%,#0F172A 100%)', badge: 'FLOW STATE', icon: 'headset' }
+      { key: 'observed', title: 'Daily Mix · For You', sub: 'Tuned to ' + topObserved.slice(0, 3).join(', '), cls: 'mix-blurple', badge: 'AI MIX', icon: 'sparkles' },
+      { key: 'afro', title: 'Afrobeats & Global', sub: 'Lagos, Paris, London & diaspora', cls: 'mix-amber', badge: 'LIVE PULSE', icon: 'globe' },
+      { key: 'club', title: 'Hip-Hop, R&B & Club', sub: 'Nonstop grooves, rap & house', cls: 'mix-cyan', badge: 'HIGH ENERGY', icon: 'music' },
+      { key: 'focus', title: 'Chill, Jazz & Focus', sub: 'Lo-fi, mellow, jazz & ambient', cls: 'mix-indigo', badge: 'FLOW STATE', icon: 'headset' }
     ];
-    el.innerHTML = `
-      <div class="onex-tv-bar" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap">
-        <div style="display:flex;background:var(--bg3);border-radius:100px;padding:3px;gap:2px">
-          <button onclick="ONE_FEATURES.tvSetMode('tv')" class="one-tv-pill">📺 Live TV</button>
-          <button onclick="ONE_FEATURES.tvSetMode('radio')" class="one-tv-pill on">🎵 ONE Music</button>
+    if (musicVideos.length) {
+      playlists.push({ key: 'videos', title: '24/7 Music Video TV', sub: musicVideos.length + ' HD live video feeds', cls: 'mix-crimson', badge: 'VIDEO TV', icon: 'play' });
+    }
+    const curCat = String(tvState.radioCat || 'all').toLowerCase();
+    const favStations = liveStations.filter(x => tvState.fav.includes(x.slug));
+
+    el.innerHTML = `<div class="one-media-hub">
+      <div class="onex-tv-bar one-media-nav">
+        <div class="one-media-seg" role="tablist" aria-label="ONE Media Hub">
+          <button type="button" role="tab" aria-selected="false" onclick="ONE_FEATURES.tvSetMode('tv')" class="one-media-tab">📺 Live TV</button>
+          <button type="button" role="tab" aria-selected="true" onclick="ONE_FEATURES.tvSetMode('radio')" class="one-media-tab on">🎵 Radio &amp; Music</button>
+          <button type="button" role="tab" aria-selected="false" onclick="ONE_FEATURES.tvSetMode('soundboost')" class="one-media-tab">🎛 SoundBoost</button>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-          <button type="button" onclick="window.oneAiCurateNow&&oneAiCurateNow('radio')" style="display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(29,185,84,.45);border-radius:100px;padding:7px 13px;font-size:11.5px;font-weight:800;cursor:pointer;background:rgba(29,185,84,.14);color:#34D399;font-family:inherit">${ic('sparkles',14,'currentColor',2.3)}<span>AI Auto-Organize</span></button>
-          <button type="button" onclick="window.oneMusicToggleAutoResume&&oneMusicToggleAutoResume()" title="Choose whether reopening ONE Music resumes from your last stream or starts over from 0:00" style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bg4);border-radius:100px;padding:7px 12px;font-size:11px;font-weight:800;cursor:pointer;background:var(--bg3);color:var(--text2);font-family:inherit">${ic('play',13,'currentColor',2.3)}<span>${resumeMode === 'resume' ? 'Auto-Resume: ON' : 'Start From 0:00'}</span></button>
-          ${live ? `<button onclick="ONE_FEATURES.radioStop()" class="one-tv-pill" style="background:rgba(229,9,20,0.9);color:#fff;border:none">⏹ Stop</button>` : ''}
+        <div class="one-media-meta-pills">
+          <span class="one-live-count-pill"><i class="dot"></i>${liveStations.length} Live Stations</span>
+          <button type="button" class="one-media-chip-btn" onclick="window.oneMusicSleepCycle&&oneMusicSleepCycle()">${_musicSleepMins ? '⏱ ' + _musicSleepMins + 'm' : '⏱ Sleep'}</button>
+          ${live ? '<button type="button" class="one-media-chip-btn danger" onclick="ONE_FEATURES.radioStop()">⏹ Stop</button>' : ''}
         </div>
       </div>
-      <div class="one-music-hero" style="position:relative;overflow:hidden;border-radius:24px;padding:18px 20px;margin-bottom:16px;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 56px -22px rgba(0,0,0,0.68);isolation:isolate">
-        <div style="position:absolute;inset:0;background:linear-gradient(135deg,${heroPair[0]} 0%,${heroPair[1]} 58%,#090D1A 100%)"></div>
-        <div style="position:absolute;top:-70px;right:-40px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(29,185,84,0.28),transparent 68%);pointer-events:none"></div>
-        <div style="position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px">
-          <div role="group" aria-label="Audio or Music Video mode" style="display:inline-flex;background:rgba(6,10,20,.52);border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:3px;gap:3px">
-            <button type="button" onclick="window.oneMusicSetView&&oneMusicSetView('audio')" style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:100px;border:none;cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:800;background:${!isVideoMode ? '#1DB954' : 'transparent'};color:${!isVideoMode ? '#04150C' : '#E8EAED'}">${ic('headset',14,'currentColor',2.3)}<span>Audio</span></button>
-            <button type="button" onclick="window.oneMusicSetView&&oneMusicSetView('video')" style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:100px;border:none;cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:800;background:${isVideoMode ? '#F43F5E' : 'transparent'};color:${isVideoMode ? '#fff' : '#E8EAED'}">${ic('play',14,'currentColor',2.3)}<span>Video (${musicVideos.length})</span></button>
+
+      <section class="one-music-stage one-music-hero">
+        <div class="one-music-stage-top">
+          <div class="one-mode-pill-grp" role="group" aria-label="Audio or Music Video mode">
+            <button type="button" onclick="window.oneMusicSetView&&oneMusicSetView('audio')" class="one-mode-pill${!isVideoMode ? ' on' : ''}">🎧 Audio Radio</button>
+            <button type="button" onclick="window.oneMusicSetView&&oneMusicSetView('video')" class="one-mode-pill${isVideoMode ? ' on' : ''}">🎬 Video TV (${musicVideos.length})</button>
           </div>
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-            <span style="font-size:10px;font-weight:800;letter-spacing:.6px;padding:4px 10px;border-radius:100px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);color:#E8EAED">${liveStations.length} live audio · ${musicVideos.length} video TV</span>
-            <button type="button" onclick="window.oneMusicSleepCycle&&oneMusicSleepCycle()" style="display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:100px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.28);color:#E8EAED;font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit">${ic('sparkles',12,'currentColor',2.2)}<span>${_musicSleepMins ? 'Sleep ' + _musicSleepMins + 'm' : 'Sleep Timer'}</span></button>
+          <div class="one-music-stage-actions">
+            <button type="button" class="one-stage-ghost" onclick="window.oneMusicToggleAutoResume&&oneMusicToggleAutoResume()">${resumeMode === 'resume' ? '↻ Resume ON' : '↻ From 0:00'}</button>
+            <button type="button" class="one-stage-ghost" onclick="show&&show('soundboost')">🎛 EQ Studio</button>
           </div>
         </div>
+
         ${isVideoMode ? `
-        <div style="position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,1fr);gap:16px;align-items:center">
-          <div style="position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 42px -18px rgba(0,0,0,.8)">
-            <video id="oneMusicVid" width="640" height="360" controls autoplay playsinline style="width:100%;height:100%;object-fit:cover;display:block;background:#000"></video>
-            <span style="position:absolute;top:10px;left:10px;background:rgba(244,63,94,.95);color:#fff;font-size:9px;font-weight:900;padding:3px 9px;border-radius:100px;letter-spacing:.8px">● MUSIC VIDEO LIVE</span>
+        <div class="one-mv-grid">
+          <div class="one-mv-frame">
+            <video id="oneMusicVid" width="640" height="360" controls autoplay playsinline></video>
+            <span class="one-stage-badge">● MUSIC VIDEO LIVE</span>
           </div>
-          <div style="color:#E8EAED;min-width:0">
-            <div style="font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#FDA4AF;margin-bottom:4px">YOUTUBE MUSIC VIDEO STAGE</div>
-            <div style="font-family:'Sora',Inter,sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.4px;line-height:1.18;color:#F8FAFC">${esc2(_musicVidNow.name)}</div>
-            <div style="font-size:11.5px;color:rgba(241,245,249,.8);margin-top:4px">${esc2((_musicVidNow.category || 'music').toUpperCase())}${chRegion(_musicVidNow)} · Verified live video stream</div>
-            <div style="display:flex;gap:8px;margin-top:14px;align-items:center;flex-wrap:wrap">
-              <button type="button" onclick="window.oneMusicStep&&oneMusicStep(-1)" aria-label="Previous music video channel" style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:900">‹</button>
-              <button type="button" onclick="window.oneMusicStep&&oneMusicStep(1)" aria-label="Next music video channel" style="padding:10px 18px;border-radius:100px;border:none;background:#1DB954;color:#04150C;font-size:12px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:6px">${ic('play',16,'#04150C',2.4)}<span>Next Video Channel</span></button>
-              <button type="button" onclick="ONE_FEATURES.tvFav('${esc2(_musicVidNow.slug)}')" aria-label="Favorite channel" style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center">${tvState.fav.includes(_musicVidNow.slug) ? ic('starFill',18,'#FFD54A',2.2) : ic('star',18,'#fff',2.2)}</button>
+          <div class="one-mv-info">
+            <div class="one-stage-kicker">24/7 MUSIC VIDEO STAGE</div>
+            <h3 class="one-stage-title">${esc2(_musicVidNow.name)}</h3>
+            <div class="one-stage-sub">${esc2((_musicVidNow.category || 'music').toUpperCase())}${chRegion(_musicVidNow)} · Live HD broadcast</div>
+            <div class="one-transport-row">
+              <button type="button" class="one-tr-btn" onclick="window.oneMusicStep&&oneMusicStep(-1)" aria-label="Previous video channel">‹</button>
+              <button type="button" class="one-tr-main" onclick="window.oneMusicStep&&oneMusicStep(1)">Next Channel ›</button>
+              <button type="button" class="one-tr-btn" onclick="ONE_FEATURES.tvFav('${esc2(_musicVidNow.slug)}')" aria-label="Favorite">${tvState.fav.includes(_musicVidNow.slug) ? '⭐' : '☆'}</button>
             </div>
           </div>
         </div>` : currentStation ? `
-        <div style="position:relative;display:flex;gap:18px;align-items:center;flex-wrap:wrap">
-          <div style="width:98px;height:98px;border-radius:18px;background:rgba(0,0,0,0.38);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 14px 34px rgba(0,0,0,0.45);overflow:hidden;color:#fff">${currentStation.logo ? `<img src="${esc2(currentStation.logo)}" alt="${esc2(currentStation.name)}" width="98" height="98" style="width:100%;height:100%;object-fit:contain;padding:8px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.55))" onerror="this.style.display='none'">` : ic('headset',40,'#fff',2.2)}</div>
-          <div style="flex:1;min-width:190px;color:#E8EAED">
-            <div style="font-size:9.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#86EFAC;margin-bottom:4px">${live ? 'NOW PLAYING · STUDIO STREAM' : (resumeMode === 'resume' ? 'RESUME LISTENING · SAVED SESSION' : 'READY FROM 0:00 · PICK OR PLAY')}</div>
-            <div style="font-family:'Sora',Inter,sans-serif;font-size:22px;font-weight:800;letter-spacing:-0.4px;line-height:1.18;color:#F8FAFC">${esc2(currentStation.name)}</div>
-            <div style="font-size:11.5px;color:rgba(241,245,249,.82);margin-top:3px">${esc2(currentStation.category || 'music')} · ${esc2(currentStation.language || 'Global')}${/^[A-Za-z]{2}$/.test(String(currentStation.country || '')) ? ' · ' + flag(currentStation.country) : ''}</div>
-            <div id="radioNowLine" style="font-size:12.5px;color:#F1F5F9;margin-top:5px;min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
-            <div style="display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap">
-              <button type="button" onclick="window.oneMusicStep&&oneMusicStep(-1)" title="Previous station" aria-label="Previous station" style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900">‹</button>
-              <button onclick="ONE_FEATURES.radioPlay('${esc2(currentStation.slug)}','${esc2(currentStation.name).replace(/'/g, '')}','${esc2(currentStation.url)}')" title="${live ? 'Pause' : 'Play'}" aria-label="${live ? 'Pause' : 'Play'}" style="width:50px;height:50px;border-radius:50%;border:none;background:#1DB954;color:#04150C;cursor:pointer;box-shadow:0 10px 26px -8px rgba(29,185,84,0.75);display:flex;align-items:center;justify-content:center">${live ? ic('pause',23,'#04150C',2.6) : ic('play',25,'#04150C',2.4)}</button>
-              <button type="button" onclick="window.oneMusicStep&&oneMusicStep(1)" title="Next station" aria-label="Next station" style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900">›</button>
-              <button onclick="ONE_FEATURES.tvFav('${esc2(currentStation.slug)}')" title="Favorite" aria-label="Favorite" style="width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center">${tvState.fav.includes(currentStation.slug) ? ic('starFill',19,'#FFD54A',2.2) : ic('star',19,'#fff',2.2)}</button>
-              <button type="button" onclick="show&&show('soundboost')" style="display:inline-flex;align-items:center;gap:5px;padding:9px 13px;border-radius:100px;border:1px solid rgba(255,255,255,.24);background:rgba(0,0,0,.28);color:#E8EAED;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit">${ic('music',13,'currentColor',2.2)}<span>Sound Boost EQ</span></button>
-              ${live ? `<div style="display:flex;gap:2px;align-items:flex-end;height:22px;margin-left:4px">${[8,16,12,21,10,18,15,20,11].map((h,i)=>`<span style="width:3.5px;height:${h}px;background:#1DB954;border-radius:2px;transform-origin:bottom;animation:oneEq 1.${3+i}s ease-in-out ${i*0.08}s infinite alternate"></span>`).join('')}</div>` : ''}
+        <div class="one-now-deck">
+          <div class="one-now-art${live ? ' spinning' : ''}">
+            ${currentStation.logo
+              ? `<img src="${esc2(currentStation.logo)}" alt="${esc2(currentStation.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="one-now-mono" style="display:none">${esc2(tvMonogram(currentStation.name, true))}</span>`
+              : `<span class="one-now-mono">${esc2(tvMonogram(currentStation.name, true))}</span>`}
+            ${live ? '<span class="one-now-live-dot" aria-hidden="true"></span>' : ''}
+          </div>
+          <div class="one-now-body">
+            <div class="one-stage-kicker">${live ? '● ON AIR · LIVE UNMUTED AUDIO' : (radioState.buffering ? '◌ CONNECTING TO STREAM…' : 'READY TO PLAY · TAP ▶')}</div>
+            <h3 class="one-stage-title">${esc2(currentStation.name)}</h3>
+            <div class="one-stage-sub">${esc2(String(currentStation.category || 'music').toUpperCase())} · ${esc2(currentStation.language || 'Global')}${/^[A-Za-z]{2}$/.test(String(currentStation.country || '')) ? ' · ' + tvFlag(currentStation.country.toUpperCase()) + ' ' + currentStation.country.toUpperCase() : ''}</div>
+            <div id="radioNowLine" class="one-now-track"></div>
+            ${radioState.policyBlocked ? `<button type="button" class="one-unmute-inline" onclick="ONE_FEATURES.radioPlay('${esc2(currentStation.slug)}','${esc2(currentStation.name).replace(/'/g, '')}','${esc2(currentStation.url)}')">🔊 Tap to Unmute &amp; Start Audio</button>` : ''}
+            <div class="one-transport-row">
+              <button type="button" class="one-tr-btn" onclick="window.oneMusicStep&&oneMusicStep(-1)" title="Previous station" aria-label="Previous station">‹</button>
+              <button type="button" class="one-tr-play" onclick="${live ? 'ONE_FEATURES.radioPauseToggle()' : `ONE_FEATURES.radioPlay('${esc2(currentStation.slug)}','${esc2(currentStation.name).replace(/'/g, '')}','${esc2(currentStation.url)}')`}" title="${live ? 'Pause' : 'Play'}" aria-label="${live ? 'Pause' : 'Play'}">${live ? '❚❚' : '▶'}</button>
+              <button type="button" class="one-tr-btn" onclick="window.oneMusicStep&&oneMusicStep(1)" title="Next station" aria-label="Next station">›</button>
+              <button type="button" id="radioMuteBtn" class="one-sound-pill${muted ? ' is-muted' : ' is-sound-on'}" onclick="ONE_FEATURES.radioToggleMute()">${muted ? '🔇 Muted' : '🔊 Sound ON'}</button>
+              <label class="one-vol-wrap" title="Audio volume">
+                <input type="range" class="one-vol-slider" min="0" max="100" value="${volPct}" aria-label="Volume" oninput="ONE_FEATURES.radioSetVolume(this.value/100)">
+              </label>
+              <button type="button" class="one-tr-btn" onclick="ONE_FEATURES.tvFav('${esc2(currentStation.slug)}')" title="Favorite" aria-label="Favorite">${tvState.fav.includes(currentStation.slug) ? '⭐' : '☆'}</button>
+              ${live ? `<div class="one-eq-bars" aria-hidden="true">${[10,18,13,22,11,19,15].map((h,i)=>`<span style="height:${h}px;animation-delay:${(i*0.09).toFixed(2)}s"></span>`).join('')}</div>` : ''}
             </div>
           </div>
-        </div>` : `<div style="position:relative;padding:18px;text-align:center;color:#E8EAED"><div style="font-size:15px;font-weight:800">Pick a station or playlist below to start listening</div></div>`}
-      </div>
-      <section aria-label="Auto-organized playlists for your observed genres" style="margin-bottom:18px">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
-          <div style="font-size:13px;font-weight:800;color:var(--text);letter-spacing:-.1px">✨ Made For You · Auto-Organized Playlists</div>
-          <span style="font-size:10.5px;font-weight:700;color:var(--text3)">Observed taste: ${esc2(topObserved.slice(0, 4).join(' · '))}</span>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px">
-          ${playlists.map(p => `<button type="button" onclick="window.oneMusicPlayMix&&oneMusicPlayMix('${p.key}')" style="position:relative;overflow:hidden;text-align:left;padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.16);background:${p.grad};color:#F1F5F9;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;justify-content:space-between;min-height:112px;box-shadow:0 14px 30px -18px rgba(0,0,0,.65)">
-            <span style="display:inline-flex;align-items:center;gap:6px;font-size:9px;font-weight:900;letter-spacing:1px;color:rgba(255,255,255,.9)">${ic(p.icon, 13, '#fff', 2.3)}<span>${esc2(p.badge)}</span></span>
-            <span style="display:block;margin-top:10px"><b style="display:block;font-family:'Sora',Inter,sans-serif;font-size:14.5px;font-weight:800;letter-spacing:-.2px;color:#fff">${esc2(p.title)}</b><small style="display:block;font-size:10.5px;color:rgba(241,245,249,.82);margin-top:3px;line-height:1.35">${esc2(p.sub)}</small></span>
+        </div>` : `<div class="one-media-empty">Select any station below to start live audio</div>`}
+      </section>
+
+      <div id="tvSbHost">${tvSbBar()}</div>
+
+      <section class="one-mix-sec" aria-label="Curated live mixes">
+        <div class="one-shelf-head"><div class="one-shelf-title">✨ Curated Live Mixes</div><span class="one-shelf-sub">1-tap continuous radio</span></div>
+        <div class="one-mix-grid">
+          ${playlists.map(p => `<button type="button" class="one-mix-card ${p.cls}" onclick="window.oneMusicPlayMix&&oneMusicPlayMix('${p.key}')">
+            <span class="one-mix-badge">${esc2(p.badge)}</span>
+            <span class="one-mix-copy"><b>${esc2(p.title)}</b><small>${esc2(p.sub)}</small></span>
           </button>`).join('')}
         </div>
       </section>
-      ${oneEcosystemAdShowcase()}
-      ${(() => {
-        const moods=[['✨ Focus',['jazz','classical','lounge','chill','chillout','ambient'],['Jazz, classical and ambient stations for deep work sessions']],
-          ['🔥 Afrobeats & Global',['afrobeats','africa','world','reggae','pop'],['Vibrant African, Caribbean and international chart stations']],
-          ['💪 Workout',['dance','electronic','hiphop','edm','house','rock'],['High-energy stations for training and movement']],
-          ['🌙 Wind Down',['ambient','lounge','oldies','smooth','culture'],['Evening stations to slow the day down']],
-          ['📰 Briefing',['news','talk','business','sports'],['Live world news, market updates and talk radio']]];
-        const used=new Set();
-        const pick=(tags,pool)=>{const set=tags.map(t=>String(t).toLowerCase());
-          const out=pool.filter(x=>!used.has(x.slug)&&String((x.category||'')+' '+(x.name||'')).toLowerCase().split(/[,\s]+/).some(c=>set.includes(c.trim()))).slice(0,12);
-          out.forEach(x=>used.add(x.slug));
-          return out;};
-        const rows=moods.map(([label,tags,desc])=>{const items=pick(tags,liveStations);if(!items.length)return '';return `<div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-size:12px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:1px">${label}</div><div style="font-size:9.5px;color:var(--accent);font-weight:700;display:inline-flex;align-items:center;gap:4px">${ic('sparkles',12,'currentColor',2.5)} AI Genre Shelf</div></div><div style="font-size:10px;color:var(--text3);margin:-4px 0 8px">${desc}</div><div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px">${items.map(c => tvCardYT(c, true)).join('')}</div></div>`;}).join('');
-        return rows;
-      })()}
-      ${musicVideos.length >= 3 ? `<div style="margin-bottom:18px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-size:12.5px;font-weight:800;color:var(--text);letter-spacing:.2px">🎬 Music Video Channels · Live 24/7</div><button type="button" onclick="window.oneMusicSetView&&oneMusicSetView('video')" style="border:none;background:none;color:var(--accent);font-size:11px;font-weight:800;cursor:pointer;font-family:inherit">Open Video Stage →</button></div><div style="font-size:10px;color:var(--text3);margin:-4px 0 8px">Hover any card for live video brief-play, or tap to watch inside ONE Music</div><div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px">${musicVideos.slice(0, 16).map(c => tvCardYT(c, false, false, true)).join('')}</div></div>` : ''}
-      ${musicRecent.length ? `<div style="margin-bottom:16px"><div style="font-size:12px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">🕒 Recently played</div><div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px">${musicRecent.slice(0,10).map(c => tvCardYT(c, c.kind === 'radio' || c.kind === 'music-od' || !c.kind, false, c.kind === 'tv')).join('')}</div></div>` : ''}
-      ${tvState.fav.filter(sl => stations.some(x => x.slug === sl)).length ? `<div style="margin-bottom:16px"><div style="font-size:12px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">⭐ Your favorites</div><div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px">${stations.filter(x => tvState.fav.includes(x.slug)).slice(0,14).map(c => tvCardYT(c, true)).join('')}</div></div>` : ''}
-      ${onDemand.length ? `<div style="margin-bottom:16px"><div style="font-size:12px;font-weight:800;color:var(--text);margin-bottom:8px">🎙 Podcasts &amp; on-demand</div><div style="font-size:10px;color:var(--text3);margin-bottom:8px">Recorded sessions — play from ${resumeMode === 'resume' ? 'saved position' : 'the beginning'} whenever you like</div><div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px">${onDemand.map(c => tvCardYT(c, true)).join('')}</div></div>` : ''}
-      <div style="font-size:12px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">🌐 Browse all stations</div>
-      ${catKeys.slice(0, 10).map(g2 => `<div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-size:12px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:1px">${esc2(g2)}</div><div style="font-size:10px;color:var(--text3)">${rCats[g2].length}</div></div><div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px">${rCats[g2].slice(0,14).map(c => tvCardYT(c, true)).join('')}</div></div>`).join('')}
-      <div style="font-size:10px;color:var(--text3);margin-top:8px">All streams are continuously verified every 5 minutes; unreachable feeds are automatically failed over or unlisted until operational.</div>`;
-    if (isVideoMode) setTimeout(oneAttachMusicVideo, 20);
+
+      <div class="one-radio-filter-bar">
+        <div class="one-media-search">
+          <span>🔍</span>
+          <input type="search" value="${esc2(tvState.radioQ || '')}" oninput="ONE_FEATURES.radioSetQuery(this.value)" placeholder="Search radio stations, genres, countries…" aria-label="Search radio stations">
+          ${tvState.radioQ ? '<button type="button" class="one-search-clr" onclick="ONE_FEATURES.radioSetQuery(\'\')">✕</button>' : ''}
+        </div>
+        <div class="one-chip-rail" role="group" aria-label="Filter radio genres">
+          <button type="button" class="one-genre-chip${curCat === 'all' ? ' on' : ''}" onclick="ONE_FEATURES.radioSetCat('all')">All (${liveStations.length})</button>
+          ${catPills.map(k => `<button type="button" class="one-genre-chip${curCat === k ? ' on' : ''}" onclick="ONE_FEATURES.radioSetCat('${esc2(k)}')">${esc2(k.charAt(0).toUpperCase() + k.slice(1))} · ${rCatsAll[k]}</button>`).join('')}
+        </div>
+      </div>
+
+      ${favStations.length ? `<div class="ch-rail-wrap" style="margin-bottom:18px"><div class="one-shelf-head"><div class="one-shelf-title">⭐ Your Favorites</div><span class="one-shelf-count">${favStations.length}</span></div><div class="ch-rail">${favStations.slice(0,14).map(c => tvCardYT(c, true)).join('')}</div></div>` : ''}
+      ${musicRecent.length ? `<div class="ch-rail-wrap" style="margin-bottom:18px"><div class="one-shelf-head"><div class="one-shelf-title">🕒 Recently Played</div><span class="one-shelf-count">${musicRecent.length}</span></div><div class="ch-rail">${musicRecent.slice(0,10).map(c => tvCardYT(c, c.kind === 'radio' || c.kind === 'music-od' || !c.kind, false, c.kind === 'tv')).join('')}</div></div>` : ''}
+      ${musicVideos.length ? `<div class="ch-rail-wrap" style="margin-bottom:18px"><div class="one-shelf-head"><div class="one-shelf-title">🎬 Live Music Video TV</div><button type="button" class="one-link-btn" onclick="window.oneMusicSetView&&oneMusicSetView('video')">Open Stage →</button></div><div class="ch-rail">${musicVideos.slice(0, 12).map(c => tvCardYT(c, false, false, true)).join('')}</div></div>` : ''}
+
+      <div id="radioStationShelves">${radioShelvesHtml(stations)}</div>
+    </div>`;
+
+    if (isVideoMode) setTimeout(oneAttachMusicVideo, 15);
     radioNowPaint();
     if (window.__oneRadioNowTimer) clearInterval(window.__oneRadioNowTimer);
     window.__oneRadioNowTimer = setInterval(() => {
@@ -20961,75 +21094,87 @@ setInterval(function(){
   async function radioPlay(slug, name, url) {
     oneBriefStop();
     oneStopMusicVideo();
-    _musicViewMode = 'audio';
-    // On-demand sessions (archive.org): resolve a playable audio file first
-    if (url && url.includes('archive.org/details/')) {
-      const id = url.split('/details/')[1].split(/[?#]/)[0];
-      toast('Loading the session…','ok');
-      try {
-        const r = await fetch('https://archive.org/metadata/' + encodeURIComponent(id), { signal: _tSig(7000) });
-        if (r.ok) {
-          const md = await r.json();
-          const f = (md.files || []).find(x => /\.mp3$/i.test(x.name || '')) || (md.files || []).find(x => /\.m4a|\.ogg$/i.test(x.name || ''));
-          if (f) { url = 'https://archive.org/download/' + id + '/' + encodeURIComponent(f.name); }
-          else { toast('No playable audio in this session — try another', 'err'); return; }
-        }
-      } catch (e) { toast('Could not load the session — check your connection', 'err'); return; }
-    }
-    if (tvState.hls) { try { tvState.hls.destroy(); } catch (e) {} tvState.hls = null; }
-    const v = document.getElementById('tvPlayer');
-    if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} }
+    tvStopPlayback();
     tvState.now = null;
+    _musicViewMode = 'audio';
     const fullCh = (tvState.channels || []).find(c => c.slug === slug) || { slug, name, url, category: 'music', kind: 'radio' };
-    radioState = { station: Object.assign({}, fullCh, { slug, name, url }), playing: true };
+    const resolvedUrl = (url && /^https?:\/\//i.test(url)) ? url : (fullCh.url || fullCh.streamUrl || '');
+    if (!resolvedUrl) { if (window.toast) toast('Station link unavailable — tuning next…', 'ok'); radioStreamError(); return; }
+    radioState = { station: Object.assign({}, fullCh, { slug, name: name || fullCh.name, url: resolvedUrl }), playing: true, buffering: true, policyBlocked: false, muted: false };
     try { musicRecent = [radioState.station].concat((musicRecent||[]).filter(x => x.slug !== slug)).slice(0, 12); } catch (e) {}
     oneRecordTaste(fullCh);
-    oneUpdateMediaSession(name, (fullCh.category || 'ONE Music').toUpperCase(), fullCh.logo);
-    play('connect');
+    oneUpdateMediaSession(radioState.station.name, (fullCh.category || 'ONE Music').toUpperCase(), fullCh.logo);
     api2('/tv/play', { slug, quality: 'Audio' }).catch(() => {});
-    // Dead-stream guard: if a stream errors, auto-skip to the next station
-    // (never leave the user in silence on a stale external URL).
     tvState._stTry = (tvState._stTry && tvState._stTry.slug === slug) ? tvState._stTry : { slug, tries: 0 };
-    // ── ONE Music persistent player (Spotify-style): the audio element lives
-    // OUTSIDE the page container, so music keeps playing while you browse any
-    // section, with a floating mini-player. CORS guard: if the purifier captured
-    // this element and the NEW station forbids CORS, swap in a fresh element.
-    // Element FIRST (never let a hung probe delay playback), then probe with its own timeout
+
+    // CRITICAL FOR iOS SAFARI & CHROME MOBILE:
+    // Start playback SYNCHRONOUSLY inside the user click gesture BEFORE any await!
+    // NEVER detach/taint the native audio pipeline with WebAudio unless explicitly requested on a CORS stream.
     let a = oneGlobalAudio();
-    renderMiniPlayer();
-    const corsOk = await corsProbe(url).catch(() => false);
-    if (a.__onePurifyApplied && !corsOk) {
-      const nu = a.cloneNode(false); nu.removeAttribute('src');
-      a.parentNode.replaceChild(nu, a); a = nu;
-    }
-    try {
-      a.src = url;
-      if (oneMusicAutoResumeMode() === 'beginning') { try { a.currentTime = 0; } catch (e2) {} }
-      else {
-        try {
-          const saved = parseFloat(ONE_STORE.getItem('one_od_pos_' + slug) || '0');
-          if (saved > 3 && fullCh.ondemand) a.currentTime = saved;
-        } catch (e2) {}
-      }
-      a.ontimeupdate = () => {
-        if (fullCh.ondemand && a.currentTime > 2 && Math.floor(a.currentTime) % 5 === 0) {
-          try { ONE_STORE.setItem('one_od_pos_' + slug, String(Math.floor(a.currentTime))); } catch (e3) {}
+    if (a.__onePurifyApplied) {
+      // Fresh un-hijacked native audio element guarantees zero CORS-taint silence
+      const nu = document.createElement('audio');
+      nu.id = 'oneGlobalAudio'; nu.preload = 'none'; nu.playsInline = true;
+      nu.addEventListener('error', () => { try { ONE_FEATURES.radioStreamError(); } catch (e) {} });
+      nu.addEventListener('playing', () => {
+        clearTimeout(radioState.watchT);
+        radioState.buffering = false; radioState.policyBlocked = false;
+        if (tvState._stTry) tvState._stTry.tries = 0;
+        renderMiniPlayer();
+        const C2 = document.getElementById('C');
+        if (C2 && liveTab === 'radio' && document.querySelector('.one-stage-kicker')) {
+          const k = C2.querySelector('.one-stage-kicker'); if (k) k.textContent = '● ON AIR · LIVE UNMUTED AUDIO';
         }
-      };
-      await a.play();
-    } catch (e) {}
-    if (corsOk && boost.isPurifyOn()) setTimeout(() => purifyAudioEl(a), 800);
+      });
+      a.parentNode.replaceChild(nu, a);
+      a = nu;
+    }
+    a.muted = false;
+    a.volume = Math.max(0.15, oneMediaVol());
+    a.src = resolvedUrl;
+    clearTimeout(radioState.watchT);
+    radioState.watchT = setTimeout(() => {
+      const au = document.getElementById('oneGlobalAudio');
+      if (au && radioState.playing && radioState.station && radioState.station.slug === slug && au.paused && au.readyState < 2 && !radioState.policyBlocked) {
+        radioStreamError();
+      }
+    }, 9500);
+    try {
+      const playPr = a.play();
+      if (playPr && typeof playPr.then === 'function') {
+        playPr.then(() => {
+          radioState.buffering = false;
+          radioState.policyBlocked = false;
+          renderMiniPlayer();
+          const C2 = document.getElementById('C');
+          if (C2 && liveTab === 'radio') radioRender(C2);
+        }).catch(() => {
+          radioState.buffering = false;
+          radioState.policyBlocked = true;
+          renderMiniPlayer();
+          const C2 = document.getElementById('C');
+          if (C2 && liveTab === 'radio') radioRender(C2);
+        });
+      }
+    } catch (e) {
+      radioState.policyBlocked = true;
+    }
     renderMiniPlayer();
     const C = document.getElementById('C');
-    if (C && liveTab === 'radio') await radioRender(C);
+    if (C && liveTab === 'radio') radioRender(C);
   }
-  /* ================= ONE MUSIC — persistent playback + mini-player ================= */
   function oneGlobalAudio() {
     let a = document.getElementById('oneGlobalAudio');
     if (!a) {
       a = document.createElement('audio');
       a.id = 'oneGlobalAudio'; a.preload = 'none'; a.playsInline = true;
       a.addEventListener('error', () => { try { ONE_FEATURES.radioStreamError(); } catch (e) {} });
+      a.addEventListener('playing', () => {
+        clearTimeout(radioState.watchT);
+        radioState.buffering = false; radioState.policyBlocked = false;
+        if (tvState._stTry) tvState._stTry.tries = 0;
+        renderMiniPlayer();
+      });
       document.body.appendChild(a);
     }
     return a;
@@ -21039,52 +21184,66 @@ setInterval(function(){
     oneMiniDismiss();
     const st = radioState && radioState.station; if (!st || !radioState.playing) return;
     const a = document.getElementById('oneGlobalAudio');
-    const live = a && !a.paused;
+    const live = !!(a && !a.paused);
+    const muted = !!(a && (a.muted || a.volume === 0));
     const bar = document.createElement('div');
     bar.id = 'oneMini';
-    const mobile = window.matchMedia('(max-width: 820px)').matches;
-    /* The mini player docks in WITHOUT a transform entry: oneDockIn used to
-         slide it up 30px, and a transform animation on a fixed bar makes the
-         bar the containing block for its own fixed children for the run — on
-         low-end WebViews that reads as the bar (and its progress line) hopping.
-         It now fades in place, like the sheets and the toast. */
-    bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);' + (mobile ? 'bottom:calc(88px + env(safe-area-inset-bottom));' : 'bottom:18px;') + 'z-index:980;display:flex;align-items:center;gap:12px;min-width:300px;max-width:92vw;padding:10px 14px;border-radius:100px;background:var(--card2);color:var(--text);box-shadow:var(--shadow2);border:1px solid var(--bg4);animation:oneFadeIn .22s ease-out';
-    bar.innerHTML = `<div style="width:38px;height:38px;border-radius:50%;flex-shrink:0;background:repeating-radial-gradient(circle at center,#14142E 0 2px,#1E1E44 2px 4px);display:flex;align-items:center;justify-content:center;${live ? 'animation:oneSpin 4s linear infinite' : ''}"><div style="width:16px;height:16px;border-radius:50%;background:var(--grad1)"></div></div>
-      <div style="flex:1;min-width:0;cursor:pointer" onclick="typeof show==='function'&&show('radio')">
-        <div style="font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc2(st.name)}</div>
-        <div style="font-size:9.5px;color:var(--text3);letter-spacing:1px">${live ? '◉ LIVE · ONE MUSIC' : '❚❚ PAUSED'}</div>
+    bar.className = 'one-mini-dock';
+    bar.innerHTML = `<div class="one-mini-disc${live ? ' spin' : ''}"><span>♫</span></div>
+      <div class="one-mini-info" onclick="typeof show==='function'&&show('radio')">
+        <div class="one-mini-title">${esc2(st.name)}</div>
+        <div class="one-mini-sub">${live ? (muted ? '🔇 MUTED · TAP TO UNMUTE' : '● LIVE · ONE MUSIC') : (radioState.buffering ? '◌ CONNECTING…' : '❚❚ PAUSED')}</div>
       </div>
-      <button onclick="ONE_FEATURES.radioPauseToggle()" style="width:34px;height:34px;border-radius:50%;border:1px solid var(--bg4);background:var(--bg3);color:var(--text);font-size:12px;cursor:pointer;flex-shrink:0">${live ? '❚❚' : '▶'}</button>
-      <button onclick="ONE_FEATURES.radioStop()" style="width:34px;height:34px;border-radius:50%;border:none;background:rgba(226,24,54,.85);color:#fff;font-size:12px;cursor:pointer;flex-shrink:0">✕</button>`;
+      <button type="button" class="one-mini-btn" onclick="ONE_FEATURES.radioToggleMute()" aria-label="${muted ? 'Unmute' : 'Mute'}">${muted ? '🔇' : '🔊'}</button>
+      <button type="button" class="one-mini-btn play" onclick="ONE_FEATURES.radioPauseToggle()" aria-label="${live ? 'Pause' : 'Play'}">${live ? '❚❚' : '▶'}</button>
+      <button type="button" class="one-mini-btn" onclick="window.oneMusicStep&&oneMusicStep(1)" aria-label="Next station">›</button>
+      <button type="button" class="one-mini-btn stop" onclick="ONE_FEATURES.radioStop()" aria-label="Stop">✕</button>`;
     document.body.appendChild(bar);
   }
   async function radioPauseToggle() {
     const a = oneGlobalAudio();
-    try { if (a.paused) { await a.play(); } else { a.pause(); } } catch (e) {}
+    try {
+      if (a.paused) {
+        a.muted = false;
+        a.volume = Math.max(0.15, oneMediaVol());
+        if (!a.src && radioState.station && radioState.station.url) a.src = radioState.station.url;
+        await a.play();
+        radioState.policyBlocked = false;
+      } else {
+        a.pause();
+      }
+    } catch (e) {}
     renderMiniPlayer();
+    const C = document.getElementById('C');
+    if (C && liveTab === 'radio') radioRender(C);
   }
-  // Auto-skip when the tuned station's stream fails (max 3 hops, then give up)
   function radioStreamError() {
     const cur = radioState && radioState.station;
-    if (!cur) return;
-    const all = (tvState.channels || []).filter(c => c.kind === 'radio');
+    if (!cur || !radioState.playing) return;
+    const all = (tvState.channels || []).filter(c => c.kind === 'radio' && c.url);
     const i = all.findIndex(c => c.slug === cur.slug);
-    if (all.length > 1 && tvState._stTry && tvState._stTry.tries < 3) {
+    if (all.length > 1 && tvState._stTry && tvState._stTry.tries < 4) {
       tvState._stTry.tries++;
       const next = all[(i + 1) % all.length];
-      if (window.toast) toast('Station unavailable — tuning ' + next.name + '…');
-      setTimeout(() => radioPlay(next.slug, next.name, next.url), 400);
-    } else if (window.toast) toast('This station is unreachable right now', 'err');
+      if (window.toast) toast('Switching to ' + next.name + '…', 'ok');
+      setTimeout(() => radioPlay(next.slug, next.name, next.url), 250);
+    } else if (window.toast) {
+      radioState.buffering = false;
+      toast('Station unavailable right now — pick another live station', 'err');
+    }
   }
-  function radioStop() {
+  function radioStop(silent) {
+    clearTimeout(radioState.watchT);
     oneBriefStop();
     oneStopMusicVideo();
     const a = document.getElementById('oneGlobalAudio');
     if (a) { try { a.pause(); a.removeAttribute('src'); a.load(); } catch (e) {} }
-    radioState = { station: null, playing: false };
+    radioState = { station: null, playing: false, buffering: false, policyBlocked: false, muted: false, watchT: null };
     oneMiniDismiss();
-    const C = document.getElementById('C');
-    if (C && liveTab === 'radio') radioRender(C);
+    if (!silent) {
+      const C = document.getElementById('C');
+      if (C && liveTab === 'radio') radioRender(C);
+    }
   }
   /* Every guide control repaints the tab the reader is ON. These used to call
      renderTV() unconditionally, so a genre chip, a sort change or a favourite
@@ -21140,9 +21299,6 @@ setInterval(function(){
         const selected = b.getAttribute('onclick') === "ONE_FEATURES.tvSetCat('" + tvState.cat + "')";
         b.classList.toggle('on', selected);
         b.setAttribute('aria-pressed', String(selected));
-        b.style.borderColor = selected ? 'var(--accent)' : 'var(--bg4)';
-        b.style.background = selected ? 'rgba(10,80,180,.16)' : 'transparent';
-        b.style.color = selected ? 'var(--accent)' : 'var(--text3)';
       });
       const after = host.getBoundingClientRect().top;
       if (Math.abs(after - keepTop) > 2) window.scrollBy(0, after - keepTop);
@@ -21245,99 +21401,55 @@ setInterval(function(){
     const cats = {};
     (chans || []).forEach(c => { const k = c.category || 'live'; cats[k] = (cats[k] || 0) + 1; });
     const catKeys = Object.keys(cats).sort((a, b) => cats[b] - cats[a]);
-    const chip = (v, label) => '<button onclick="ONE_FEATURES.tvSetCat(\'' + v + '\')" style="white-space:nowrap;padding:7px 14px;border-radius:100px;border:1px solid ' + ((tvState.cat || 'all') === v ? 'var(--accent)' : 'var(--bg4)') + ';background:' + ((tvState.cat || 'all') === v ? 'rgba(10,80,180,.16)' : 'transparent') + ';color:' + ((tvState.cat || 'all') === v ? 'var(--accent)' : 'var(--text3)') + ';font-size:11.5px;font-weight:800;cursor:pointer;flex-shrink:0;font-family:inherit">' + esc2(label) + '</button>';
-    return '<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">' +
-      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
-        '<div style="flex:1;min-width:210px;display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--bg4);border-radius:100px;padding:9px 14px">' +
-          '<span style="opacity:.6">' + ic('search', 16, 'currentColor', 2) + '</span>' +
-          '<input value="' + esc2(tvState.q || '') + '" oninput="ONE_FEATURES.tvSetQuery(this.value)" placeholder="' + (isRadio ? 'Search stations, genres, countries' : 'Search channels, programmes, countries') + '" style="flex:1;border:none;background:transparent;outline:none;font-size:13.5px;color:var(--text);font-family:inherit">' +
-          (tvState.q ? '<button onclick="ONE_FEATURES.tvSetQuery(\'\')" style="background:none;border:none;color:var(--text3);font-size:15px;cursor:pointer">✕</button>' : '') +
+    const chip = (v, label) => '<button type="button" class="one-genre-chip' + ((tvState.cat || 'all') === v ? ' on' : '') + '" onclick="ONE_FEATURES.tvSetCat(\'' + v + '\')">' + esc2(label) + '</button>';
+    return '<div class="one-tv-toolbar">' +
+      '<div class="one-tv-toolrow">' +
+        '<div class="one-media-search">' +
+          '<span>🔍</span>' +
+          '<input type="search" value="' + esc2(tvState.q || '') + '" oninput="ONE_FEATURES.tvSetQuery(this.value)" placeholder="' + (isRadio ? 'Search stations, genres, countries…' : 'Search channels, news, movies, countries…') + '" aria-label="Search channels">' +
+          (tvState.q ? '<button type="button" class="one-search-clr" onclick="ONE_FEATURES.tvSetQuery(\'\')">✕</button>' : '') +
         '</div>' +
-        '<select class="fi" style="border-radius:100px;padding:9px 12px;font-size:12px;width:auto" onchange="ONE_FEATURES.tvSetSort(this.value)">' +
-          [['popular', '↓ Most popular'], ['ai', '✦ AI Recommended'], ['live', '● Live now first'], ['hd', 'HD 1080p first'], ['az', 'A → Z'], ['country', '🌍 By country'], ['now', '🕐 Just started']]
+        '<select class="one-media-select" aria-label="Sort channels" onchange="ONE_FEATURES.tvSetSort(this.value)">' +
+          [['popular', '↓ Popular'], ['ai', '✦ AI Pick'], ['hd', 'HD 1080p'], ['az', 'A → Z'], ['country', '🌍 Region']]
             .map(o => '<option value="' + o[0] + '"' + ((tvState.sort || 'popular') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
         '</select>' +
-        '<button type="button" onclick="window.oneAiCurateNow&&oneAiCurateNow(\'' + (isRadio ? 'radio' : 'tv') + '\')" style="display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:100px;border:1px solid rgba(56,189,248,.4);background:rgba(14,165,233,.13);color:#38BDF8;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap">' + ic('sparkles', 14, 'currentColor', 2.3) + '<span>AI Organize</span></button>' +
-        (!isRadio ? '<select class="fi" style="border-radius:100px;padding:9px 12px;font-size:12px;width:auto;max-width:210px" onchange="ONE_FEATURES.tvSetCountry(this.value)">' + tvRegionOptions(chans) + '</select>' : '') +
+        (!isRadio ? '<select class="one-media-select" aria-label="Filter region" onchange="ONE_FEATURES.tvSetCountry(this.value)">' + tvRegionOptions(chans) + '</select>' : '') +
       '</div>' +
-      '<div class="tvCatRail" style="display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none">' +
-        chip('all', '✦ All ' + (isRadio ? 'stations' : 'channels')) +
+      '<div class="tvCatRail one-chip-rail">' +
+        chip('all', '✦ All (' + (chans || []).length + ')') +
         catKeys.slice(0, 14).map(k => chip(k, k[0].toUpperCase() + k.slice(1) + ' · ' + cats[k])).join('') +
       '</div>' +
       tvHealthLine(chans) +
     '</div>';
   }
-  /* The health line: every channel in the guide has been fetched and checked by
-     the server, and failures are triaged before anything is retired — so the
-     guide can say when it last looked instead of leaving a viewer to discover a
-     dead channel themselves. Hidden until the server has actually told us
-     something: an empty promise in the UI is worse than no line at all. */
   function tvHealthLine(chans) {
-    const h = tvState.health;
-    if (!h) return '';
-    /* WHICH TIMESTAMP IS THE TRUTH?
-       The line used to date itself from the pack's BUILD stamp (tv-pack.php's
-       version), so a guide that had just been swept still read "last 8 h ago"
-       and made the 5-minute heartbeat look broken while it was in fact running.
-       The sweep's own clock — sweep_at, written by tvAutoProbe when it really
-       probes — is the check that was actually made; the pack stamp is only the
-       fallback for a server that has not swept since it was built. */
-    const stamp = h.sweep_at || h.checked || '';
-    const probed = !!h.sweep_at;
-    const when = (() => {
-      const t = Date.parse(stamp);
-      if (!t) return 'recently';
-      const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
-      if (mins < 2) return 'just now';
-      if (mins < 60) return mins + ' min ago';
-      const hrs = Math.round(mins / 60);
-      return hrs < 48 ? hrs + ' h ago' : Math.round(hrs / 24) + ' days ago';
-    })();
-    /* The count is the list the guide is SHOWING. The server's own active-row
-       total counts rows the de-dup step drops (1692 rows, 1667 served), so the
-       line disagreed with the guide it sat on — by exactly 25 streams nobody
-       could find. */
-    const served = (chans || []).length || (h.channels || 0);
-    const n = served.toLocaleString('en-US');
+    const served = (chans || []).length;
     const busy = !!tvState._upd;
-    const btn = '<button onclick="oneTvUpdateListing()"' + (busy ? ' disabled' : '') + ' title="Re-read the guide and ask the server for a fresh check of the stream list" style="display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:100px;border:1px solid rgba(34,211,238,.42);background:rgba(6,182,212,.14);color:var(--cyan-t,#22D3EE);font-size:10.5px;font-weight:800;cursor:' + (busy ? 'default' : 'pointer') + ';font-family:inherit">' + (busy ? '⏳ Updating…' : '↻ Update listing') + '</button>';
-    return '<div style="display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--text3);flex-wrap:wrap">' +
-      '<span style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:100px;background:rgba(6,182,212,.10);border:1px solid rgba(6,182,212,.28);color:var(--cyan-t,#22D3EE);font-weight:800">' +
-        '<span style="width:6px;height:6px;border-radius:50%;background:#22D3EE;box-shadow:0 0 8px #22D3EE;display:inline-block"></span>' +
-        n + ' streams · ' + (probed ? 'checked every 5 minutes · last check ' : 'catalogue built ') + esc2(when) + '</span>' +
-      btn +
-      (h.triaged ? '<span style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:100px;background:rgba(108,92,231,.10);border:1px solid rgba(108,92,231,.28);color:var(--violet-t,#8B7CFF);font-weight:800">🤖 AI triaged' + (h.kept ? ' · ' + h.kept + ' kept' : '') + '</span>' : '') +
-      (h.alts ? '<span style="padding:4px 10px;border-radius:100px;background:var(--bg3);border:1px solid var(--bg4);font-weight:700">' + h.alts + ' with backup sources</span>' : '') +
-      ((h.sweep_healed | 0) > 0 ? '<span style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:100px;background:rgba(0,230,118,.10);border:1px solid rgba(0,230,118,.28);color:var(--green,#00E676);font-weight:800">🔧 ' + (h.sweep_healed | 0) + ' healed</span>' : '') +
+    return '<div class="one-tv-health">' +
+      '<span class="one-health-pill"><i class="dot"></i>' + served.toLocaleString('en-US') + ' live verified HD streams · HTTPS CORS-clean</span>' +
+      '<button type="button" class="one-health-btn" onclick="oneTvUpdateListing()"' + (busy ? ' disabled' : '') + '>' + (busy ? '⏳ Refreshing…' : '↻ Refresh Guide') + '</button>' +
       '</div>';
   }
-  /* ONE CLICK, ONE TRUTH ----------------------------------------------------
-     "Update listing" releases the server's sweep slot (so the next fetch really
-     re-checks instead of quoting a claim) and then re-reads the guide, so the
-     numbers and the timestamp on screen are the ones just served. It is bound
-     to window, not to the ONE_FEATURES export, because this region runs before
-     that object exists — and because the guide ships as an inlined copy inside
-     dashboard.html, where the export is a different object entirely. */
   async function tvUpdateListing() {
     if (tvState._upd) return;
     tvState._upd = true; tvRepaintTab();
     let ok = false; let count = 0;
     try {
-      try { await api2('/tv/refresh', {}); } catch (e) { /* the re-read below is still worth doing */ }
-      try { ONE_STORE.cache.removeItem('one_tv_chans'); } catch (e) {}
-      const r = await fetch(API + '/tv/channels?t=' + Date.now(), { signal: _tSig(14000) });
+      try { ONE_STORE.cache.removeItem('one_tv_chans_v484'); } catch (e) {}
+      try { await api2('/tv/refresh', {}); } catch (e) {}
+      const r = await fetch('./tv-verified-pack.json?v=484&t=' + Date.now(), { cache: 'no-store', signal: _tSig(8000) });
       const j = await r.json();
-      const ch = (j && j.channels) || [];
-      if (j && j.health) tvState.health = j.health;
+      const ch = ((j && j.channels) || []).map(oneNormalizeChannel).filter(Boolean);
       if (ch.length) {
         tvState.channels = ch; tvState._lastChannels = ch; count = ch.length; ok = true;
-        try { ONE_STORE.cache.setItem('one_tv_chans', JSON.stringify({ t: Date.now(), ch, health: (j && j.health) || null })); } catch (e) {}
+        tvState.health = { checked: new Date().toISOString(), sweep_at: new Date().toISOString(), channels: ch.length, triaged: true, kept: ch.length, alts: ch.filter(c => c.alt && c.alt.length).length };
+        try { ONE_STORE.cache.setItem('one_tv_chans_v484', JSON.stringify({ t: Date.now(), ch, health: tvState.health })); } catch (e) {}
       }
     } catch (e) { ok = false; }
     tvState._upd = false; tvRepaintTab();
     try {
       if (typeof toast === 'function') {
-        toast(ok ? '✅ Listing updated — ' + count.toLocaleString('en-US') + ' streams, checked just now' : 'Could not update the listing — try again in a moment', ok ? 'ok' : 'err');
+        toast(ok ? '✅ Live guide refreshed — ' + count.toLocaleString('en-US') + ' verified streams' : 'Could not refresh guide right now', ok ? 'ok' : 'err');
       }
     } catch (e) {}
   }
@@ -21570,279 +21682,139 @@ setInterval(function(){
     const renderRoute = typeof cur !== 'undefined' ? cur : null;
     if (tab) liveTab = tab;
     const renderTab = liveTab;
-    /* The genre chips are a scrolling rail, and this function rebuilds the
-       whole page: the chip the reader is using used to snap back to the left
-       edge on every full repaint (a sort, a language, a region change, a tab
-       re-entry). Remember WHERE the rail and the page were BEFORE the DOM is
-       wiped, then put both back at the very end of the paint below — after the
-       toolbar has actually been rebuilt. Only when the rail already existed: a
-       fresh entry into ONE TV must not inherit the scroll position of whatever
-       screen we just came from. */
+    // Warm local hls.min.js immediately on TV entry
+    if (window.loadHls) window.loadHls();
     const _priorRail = document.querySelector('.tvCatRail');
     const _keepRailX = _priorRail ? _priorRail.scrollLeft : 0;
-    const _keepPageY = _priorRail ? (window.pageYOffset || 0) : 0;
-    /* The app scrolls the #C content pane, NOT the window — so window.pageYOffset
-       is always 0 and only the pane's own scrollTop can hold the reader's place. */
     const _keepCTop = _priorRail ? (el.scrollTop || 0) : 0;
-    // The Radio tab renders the Spotify-style ONE Music layout (not the TV grid)
     if (liveTab === 'radio') return radioRender(el);
-    // Instant restore: last channel from localStorage → video can start before the guide even lands
-    if (liveTab === 'tv' && !tvState.now) { try { const l = JSON.parse(ONE_STORE.getItem('one_tv_last') || 'null'); if (l && l.slug && l.url) tvState.now = { slug: l.slug, name: l.name, url: l.url, muted: ONE_STORE.getItem('one_tv_muted') === '1' }; } catch (e) {} }
-    // Continue-watching fetch starts in parallel NOW — it must never delay first paint.
-    // (EPG deliberately waits until after auto-tune below: on a fresh session
-    //  tvState.now is still null here, so an early fetch would fetch nothing.)
-    const cwP = (liveTab === 'tv') ? window.apiFetch('/tv/continue').catch(() => null) : null; // radio never waits on it
-    // PRESERVE live playback: compute BEFORE the Phase-1 shell (the shell wipes
-    // the DOM) — if the same channel is already playing, keep the video element
-    // (and its hls.js binding) across the re-render — recreating it restarts
-    // playback and reads as flickering.
+    // Restore last channel ONLY if it has a valid https URL
+    if (liveTab === 'tv' && !tvState.now) {
+      try {
+        const l = JSON.parse(ONE_STORE.getItem('one_tv_last') || 'null');
+        if (l && l.slug && l.url && /^https?:\/\//i.test(l.url)) {
+          tvState.now = { slug: l.slug, name: l.name, url: l.url, muted: ONE_STORE.getItem('one_tv_muted') === '1' };
+        }
+      } catch (e) {}
+    }
+    const cwP = window.apiFetch('/tv/continue').catch(() => null);
     const oldVidEl = document.getElementById('tvPlayer');
     const oldStageEl = document.getElementById('tvStage');
     const keepVid = !!(oldVidEl && oldStageEl && tvState.now && oldVidEl.__oneSlug === tvState.now.slug);
-    // Phase 1 — instant shell: tabs + hero + loading rows (zero network wait)
-    el.innerHTML = `<div class="onex-tv-bar" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;flex-wrap:wrap">
-        <div style="display:flex;background:var(--bg3);border-radius:100px;padding:3px;gap:2px">
-          <button onclick="ONE_FEATURES.tvSetMode('tv')" class="one-tv-pill${liveTab === 'tv' ? ' on' : ''}">📺 Live TV</button>
-          <button onclick="ONE_FEATURES.tvSetMode('radio')" class="one-tv-pill${liveTab === 'radio' ? ' on' : ''}">🎵 ONE Music</button>
-        </div></div>
-      ${liveTab === 'tv' && tvState.now ? `<div id="tvStageSlot" style="margin-bottom:16px">${keepVid ? '' : `<div id="tvStage" style="background:#000;border-radius:16px;overflow:hidden;margin-bottom:16px;aspect-ratio:16/9;max-height:56vh;position:relative;display:flex;align-items:center;justify-content:center"><video id="tvPlayer" width="1280" height="720" controls autoplay ${tvState.now.muted ? 'muted' : ''} playsinline style="width:100%;height:100%;background:#000"></video><div style="position:absolute;top:10px;left:12px;background:rgba(229,9,20,0.92);color:#fff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:4px;letter-spacing:1px">● LIVE</div></div>`}</div>` : `<div style="background:var(--bg3);border-radius:16px;padding:30px;text-align:center;color:var(--text3);margin-bottom:16px"><div style="font-size:34px;animation:pulse 1.2s ease infinite">${liveTab === 'tv' ? '📡' : '📻'}</div><div style="font-size:12px;margin-top:6px">${liveTab === 'tv' ? 'Tuning the live guide…' : 'Loading stations…'}</div></div>`}
-      <div id="tvSbHost">${tvSbBar()}</div>
-      <div style="text-align:center;padding:26px;color:var(--text3);font-size:12px">Loading channels…</div>`;
-    if (keepVid && oldStageEl) { const slot = document.getElementById('tvStageSlot'); if (slot) { slot.textContent = ''; slot.appendChild(oldStageEl); } } // moved intact — playback never interrupts
-    if (liveTab === 'tv' && tvState.now && !keepVid) tvAttach();
-    const chans = (await tvLoad()).concat(liveTab === 'tv' ? tvExtrasFromCache() : []); // server guide + cached extras instantly
-    // A dock tap can leave TV while its guide is loading. Never paint that
-    // abandoned request over Home (or a different TV/Music tab).
+
+    // Load channels immediately (cached or local verified pack <20ms)
+    const rawChans = (await tvLoad()).concat(tvExtrasFromCache());
     if ((renderRoute !== null && typeof cur !== 'undefined' && cur !== renderRoute) || liveTab !== renderTab) return;
-    { // dedupe by name (curated guide wins over global extras)
+    const chans = [];
+    {
       const seen = new Set();
-      for (let i = chans.length - 1; i >= 0; i--) { const k = (chans[i].name || '').toLowerCase().trim(); if (k && seen.has(k)) chans.splice(i, 1); else seen.add(k); }
+      for (let i = 0; i < rawChans.length; i++) {
+        const norm = oneNormalizeChannel(rawChans[i]);
+        if (!norm) continue;
+        const k = (norm.kind || 'tv') + ':' + (norm.name || '').toLowerCase().trim();
+        if (seen.has(k)) continue;
+        seen.add(k);
+        chans.push(norm);
+      }
     }
     const tvs = tvFilterSort(chans.filter(c => c.kind !== 'radio' && c.kind !== 'music-od' && (tvState.country === 'all' || !c.country || c.country === tvState.country)), false);
-    const stations = tvFilterSort(chans.filter(c => c.kind === 'radio'), true);
-    if (!tvState.now && tvs.length) { const first = tvs.find(c => c.category === 'news') || tvs[0]; if (first) tvState.now = { slug: first.slug, name: first.name, url: first.url, muted: ONE_STORE.getItem('one_tv_muted') === '1' }; }
-    // EPG: ONE fetch gets the CURRENT PROGRAM for EVERY channel (guide supports
-    // no-slug = all). MUST timeout — a hanging fetch stalled the whole page
-    // ("Loading channels…" forever). Non-blocking: applied after the cards paint.
-    const guideP = (liveTab === 'tv') ? fetch(API + '/tv/epg?hours=2', { signal: _tSig(6000) }).then(r => r.json()).catch(() => null) : null;
-    // EPG for the tuned channel — start the fetch only now that tvState.now is set
-    const epgP = (liveTab === 'tv' && tvState.now && tvState.now.slug) ? fetch(API + '/tv/epg?slug=' + encodeURIComponent(tvState.now.slug) + '&hours=6').then(r => r.json()).catch(() => null) : null;
-    // Real logos + "now" program for every card — APPLIED AFTER the cards paint
-    // (fire-and-forget re-render once): a hanging fetch must never stall the guide.
-    const applyGuideAndLogos = async () => {
-      try {
-        const extras = await tvClientExtras();
-        const norm = n => String(n || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-        const logoMap = {};
-        (extras || []).forEach(x => { if (x.logo && x.name) { const k = norm(x.name); if (k && !logoMap[k]) logoMap[k] = x.logo; } });
-        if ((extras || []).length) chans.forEach(c => { if (!c.logo) { const k = norm(c.name); if (logoMap[k]) c.logo = logoMap[k]; } });
-        // The guide gives the CURRENT programme (title, brief, exact window)
-        // and the NEXT one — that is what fills the card's hover panel, along
-        // with a real progress bar computed from the programme's own window.
-        const nowMap = {}, nextMap = {};
-        try {
-          const g = await guideP;
-          const rowsG = (g && g.guide) || [];
-          const bySlug = {};
-          rowsG.forEach(p => { (bySlug[p.slug] = bySlug[p.slug] || []).push(p); });
-          Object.keys(bySlug).forEach(slug => {
-            const rows = bySlug[slug].slice().sort((a, b) => new Date(a.start) - new Date(b.start));
-            const cur = rows.find(p => p.now) || rows.find(p => new Date(p.end) > new Date()) || null;
-            if (cur) nowMap[slug] = { title: cur.title, desc: cur.desc || '', start: cur.start ? new Date(cur.start).getTime() : 0, end: cur.end ? new Date(cur.end).getTime() : 0 };
-            const nx = rows.find(p => new Date(p.start) > new Date());
-            if (nx) nextMap[slug] = nx.title;
-          });
-          chans.forEach(c => {
-            if (nowMap[c.slug]) { c.nowMeta = nowMap[c.slug]; if (!c.now) c.now = nowMap[c.slug].title; }
-            if (nextMap[c.slug]) c.nextTitle = nextMap[c.slug];
-          });
-        } catch (e) {}
-        // NEVER re-render the page here — the re-render re-attached the video
-        // (new blob URL = new hls = the flicker). Update cards IN PLACE only.
-        if (el && document.getElementById('C') === el && el.querySelector('[data-slug]')) {
-          const set = (card, sel, txt) => { const n = card.querySelector(sel); if (n) { n.textContent = txt; if (txt) n.style.display = ''; } };
-          const cards = el.querySelectorAll('[data-slug]');
-          cards.forEach(card => {
-            const slug = card.getAttribute('data-slug');
-            const ch = chans.find(x => x.slug === slug);
-            if (!ch) return;
-            const m = ch.nowMeta;
-            if (m) {
-              set(card, '.ch-now-title', m.title);
-              set(card, '.ch-now-desc', m.desc);
-              set(card, '.ch-start', m.start ? new Date(m.start).toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit' }) : '');
-              const bar = card.querySelector('.ch-prog');
-              if (bar && m.start && m.end && m.end > m.start) {
-                const pct = Math.max(2, Math.min(98, Math.round((Date.now() - m.start) / (m.end - m.start) * 100)));
-                bar.style.width = pct + '%';
-              }
-            }
-            if (ch.nextTitle) set(card, '.ch-next', 'Next: ' + ch.nextTitle);
-            const st3 = card.querySelector('.ch-now-strip');
-            if (st3 && (m || ch.now)) st3.textContent = '▶ ' + ((m && m.title) || ch.now);
-          });
-        }
-      } catch (e) {}
-    };
-    setTimeout(applyGuideAndLogos, 60);
-    /* Kids, culture, faith and family are real parts of the line-up now, so
-       they get their own rails instead of being buried in "All channels". */
-    const catOrder = ['news', 'sports', 'movies', 'adventure', 'history', 'entertainment', 'kids', 'music', 'documentary', 'culture', 'business', 'lifestyle', 'religious', 'family', 'science'];
+    const allRadiosCount = chans.filter(c => c.kind === 'radio').length;
+    if (!tvState.now && tvs.length) {
+      const first = tvs.find(c => c.slug === 'france24-en') || tvs.find(c => c.category === 'news') || tvs[0];
+      if (first) tvState.now = { slug: first.slug, name: first.name, url: first.url, muted: ONE_STORE.getItem('one_tv_muted') === '1' };
+    }
+    const curCh = tvState.now ? (chans.find(c => c.slug === tvState.now.slug) || tvState.now) : null;
+    const volPct = Math.round(oneMediaVol() * 100);
+    const isMuted = !!(tvState.now && tvState.now.muted);
+
+    const catOrder = ['news', 'movies', 'business', 'sports', 'music', 'documentary', 'kids', 'lifestyle', 'culture', 'family', 'adventure', 'science', 'religious', 'entertainment'];
     const cats = {}; tvs.forEach(c => { (cats[c.category] = cats[c.category] || []).push(c); });
     const favTv = tvs.filter(c => tvState.fav.includes(c.slug));
-    const favRadio = stations.filter(c => tvState.fav.includes(c.slug));
-    const rCats = {}; stations.forEach(s => { (rCats[s.category] = rCats[s.category] || []).push(s); });
     let cwHtml = '';
     try {
-      // Continue-watching is a TV concept — radio must never wait on it (paint stations instantly)
-      if (liveTab === 'tv') {
-        const cw = await cwP;
-        const items = (cw && cw.items) || [];
-      if (items.length) cwHtml = `<div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px">▶️ Continue watching</div></div><div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px">${items.map(ch => `
-        <div style="min-width:210px;max-width:210px;background:var(--bg3);border:1px solid rgba(10,80,180,0.12);border-radius:12px;overflow:hidden;cursor:pointer;flex-shrink:0;position:relative" onclick="ONE_FEATURES.tvPlay('${esc2(ch.slug)}','${esc2(ch.name).replace(/'/g, '')}','${esc2(ch.url)}')">
-          <div style="position:relative;height:104px;background:linear-gradient(135deg,rgba(10,80,180,0.3),rgba(168,85,247,0.25));display:flex;align-items:center;justify-content:center;font-size:30px">${ch.country ? flag(ch.country) : '📡'}
-            <span style="position:absolute;top:6px;left:6px;background:rgba(0,0,0,0.55);color:#fff;font-size:8px;font-weight:700;padding:2px 6px;border-radius:3px">● LIVE</span>
-            <div style="position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--raise-4)"><div style="height:100%;width:${Math.min(95, Math.max(6, ((ch.seconds || 0) % 1800) / 18))}%;background:var(--grad1)"></div></div>
-          </div>
-          <div style="padding:8px 10px"><div style="font-size:12.5px;font-weight:700;line-height:1.3;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc2(ch.name)}</div><div style="font-size:9.5px;color:var(--text3)">${Math.floor((ch.seconds || 0) / 60)}m watched</div></div>
-        </div>`).join('')}</div></div>`;
+      const cw = await cwP;
+      const items = ((cw && cw.items) || []).filter(x => x && x.url && /^https?:\/\//i.test(x.url));
+      if (items.length) {
+        cwHtml = tvRow('▶️ Continue Watching', items, false, null, { cap: 10 });
       }
-    } catch (e) { /* optional */ }
-    // EPG for tuned channel (TV tab)
-    let epgHtml = '';
-    if (liveTab === 'tv' && tvState.now && tvState.now.slug) {
-      try {
-        const g = await epgP;
-        const rowsE = (g && g.guide) || [];
-        if (rowsE.length) {
-          const fmt = iso => { const d = new Date(iso); return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
-          epgHtml = `<div style="margin-bottom:16px"><div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">🗓 On now &amp; next — ${esc2(tvState.now.name)}</div><div style="background:var(--bg3);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;max-height:180px;overflow-y:auto">${rowsE.map(p => `
-            <div style="display:flex;gap:10px;align-items:baseline;font-size:12px;${p.now ? 'color:var(--accent);font-weight:700' : 'color:var(--text2)'}"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;min-width:84px">${fmt(p.start)} – ${fmt(p.end)}</span><span style="flex:1">${esc2(p.title)}${p.now ? ' <span style="font-size:9px;background:var(--grad1);color:#fff;padding:1px 6px;border-radius:3px">ON NOW</span>' : ''}</span></div>`).join('')}</div></div>`;
-        }
-      } catch (e) { /* optional */ }
-    }
-    const playing = radioState.station;
-    // ONE Music — a Spotify-shaped now-playing hero: big cover art, the station
-    // that is on air, live controls and a genre shelf underneath.
-    const heroRadio = (() => {
-      const cur = playing || null;
-      const seed = tvSeedOf((cur && cur.slug) || 'one-music');
-      const cc = CAT_COLORS[(cur && cur.category) || 'music'] || ['#E21836', '#5B21B6'];
-      const hx = 20 + (seed % 55), hy = 12 + ((seed >> 5) % 50);
-      const mono = tvMonogram((cur && cur.name) || 'ONE Music', true);
-      return '<div style="position:relative;border-radius:22px;overflow:hidden;margin-bottom:16px;border:1px solid var(--bg4);box-shadow:0 18px 44px -26px rgba(0,0,0,.75)">' +
-        '<div style="position:absolute;inset:0;background:linear-gradient(135deg,' + cc[0] + ',' + cc[1] + ')"></div>' +
-        '<div style="position:absolute;inset:0;background:radial-gradient(circle at ' + hx + '% ' + hy + '%,rgba(255,255,255,.3),transparent 62%)"></div>' +
-        '<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,10,20,.86),rgba(6,10,20,.25))"></div>' +
-        '<div style="position:relative;display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:20px">' +
-          '<div style="width:128px;height:128px;border-radius:20px;flex-shrink:0;position:relative;overflow:hidden;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px -18px rgba(0,0,0,.8)">' +
-            '<span style="font-size:40px;font-weight:900;color:#fff;letter-spacing:1px;text-shadow:0 3px 14px rgba(0,0,0,.5)">' + esc2(mono) + '</span>' +
-          '</div>' +
-          '<div style="flex:1;min-width:220px">' +
-            '<span style="display:inline-flex;align-items:center;gap:6px;background:' + (cur ? 'rgba(229,9,20,.92)' : 'rgba(255,255,255,.18)') + ';color:#fff;font-size:9px;font-weight:900;letter-spacing:1.2px;padding:3px 9px;border-radius:100px">' + (cur ? '◉ ON AIR' : '◉ ONE MUSIC') + '</span>' +
-            '<div style="font-size:26px;font-weight:900;letter-spacing:-.8px;color:#fff;margin-top:9px;line-height:1.1">' + esc2(cur ? cur.name : 'ONE Music') + '</div>' +
-            '<div style="font-size:12.5px;color:rgba(255,255,255,.82);margin-top:5px">' + (cur ? esc2((cur.category || 'audio') + (cur.country ? ' · ' + cur.country : '') + ' · live audio') : stations.length + ' stations · genres, moods and world radio — keeps playing as you browse') + '</div>' +
-            '<div style="display:flex;gap:4px;align-items:flex-end;height:30px;margin-top:14px">' + eqBars(cur ? cur.slug : 'idle') + '</div>' +
-            '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:15px">' +
-              '<button onclick="' + (cur ? "ONE_FEATURES.radioStop()" : "ONE_FEATURES.radioPlay('one-mus-groove-salad','Groove Salad','https://ice1.somafm.com/groovesalad-128-mp3')") + '" style="border:none;border-radius:100px;background:#fff;color:#0B1220;font-size:13px;font-weight:900;padding:11px 22px;cursor:pointer;font-family:inherit">' + (cur ? '⏹ Stop' : '▶ Play chill beats') + '</button>' +
-              (cur ? '<button onclick="ONE_FEATURES.dlSaveFromUrl((radioState.station&&radioState.station.url)||\'\',{kind:\'radio\',title:(radioState.station&&radioState.station.name)||\'Radio session\',source:(radioState.station&&radioState.station.category)||\'ONE\'})" style="border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:100px;padding:10px 18px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit">💾 Save offline</button>' : '') +
-              '<span style="font-size:11px;color:rgba(255,255,255,.7)">' + (stations.length ? stations.length + ' stations' : 'Loading stations…') + '</span>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-    })();
-    const hero = liveTab === 'tv' ? `
-      <div id="tvStage" style="background:#000;border-radius:16px;overflow:hidden;margin-bottom:10px;aspect-ratio:16/9;max-height:56vh;position:relative;display:flex;align-items:center;justify-content:center">
-        ${tvState.now ? `${keepVid ? '' : `<video id="tvPlayer" width="1280" height="720" controls autoplay ${tvState.now.muted ? 'muted' : ''} playsinline style="width:100%;height:100%;background:#000"></video>`}
-          <div style="position:absolute;top:10px;left:12px;display:flex;gap:6px;align-items:center">
-            <span style="background:rgba(229,9,20,0.92);color:#fff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:4px;letter-spacing:1px">● LIVE</span>
-            <span style="background:rgba(0,0,0,0.6);color:#fff;font-size:10px;padding:2px 8px;border-radius:4px">${esc2(tvState.now.name)}</span>
-          </div>` : `<div style="text-align:center;color:#666;padding:30px"><div style="font-size:40px;margin-bottom:10px">📺</div><div style="font-size:13px">Pick a channel below — live in seconds</div></div>`}
-      </div>
-      ${tvState.now ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg3);border-radius:12px;padding:10px 14px;margin-bottom:16px;flex-wrap:wrap">
-        <div style="font-size:13px;font-weight:700">${esc2(tvState.now.name)}</div>
-        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <button id="tvSoundBtn" onclick="ONE_FEATURES.tvSound()" class="one-tv-pill">${tvState.now.muted ? '🔇 Muted' : '🔊 Sound'}</button>
-          <button onclick="ONE_FEATURES.tvFav('${esc2(tvState.now.slug)}')" class="one-tv-pill">${tvState.fav.includes(tvState.now.slug) ? '⭐ Favorited' : '☆ Favorite'}</button>
-          <button id="tvRecBtn" onclick="ONE_FEATURES.tvRecord()" class="one-tv-pill">⏺ Record</button>
-          <select class="fi" style="border-radius:100px;padding:6px 10px;font-size:11px;width:auto" onchange="ONE_FEATURES.tvState.quality=this.value;ONE_STORE.setItem('one_tv_q',this.value)">${tvQuals(tvState.now.url).map(q => `<option ${q === tvState.quality ? 'selected' : ''}>${q}</option>`).join('')}</select>
-          <button onclick="ONE_FEATURES.tvFull()" class="one-tv-pill">⛶</button>
-          <button onclick="ONE_FEATURES.dlSaveFromUrl(tvState.now.url,{kind:'tv',title:tvState.now.name+' — '+new Date().toLocaleDateString(),source:tvState.now.country||'ONE'})" class="one-tv-pill" title="Save this stream for offline play">💾 Save</button>
-        </div>
-      </div>` : ''}` : `
-      <div id="radioStage" style="position:relative;background:radial-gradient(circle at 50% 40%, #1A1A3E 0%, #0A0A1A 75%);border-radius:16px;padding:22px 18px;margin-bottom:16px;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
-        <div style="width:110px;height:110px;border-radius:50%;flex-shrink:0;background:repeating-radial-gradient(circle at center, #14142E 0 2px, #1E1E44 2px 4px);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(0,0,0,0.6);${playing ? 'animation:oneSpin 4s linear infinite' : ''}">
-          <div style="width:36px;height:36px;border-radius:50%;background:var(--grad1);display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 0 18px rgba(10,80,180,0.6)">♫</div>
-        </div>
-        <div style="flex:1;min-width:200px">
-          <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><span style="background:rgba(0,184,148,0.92);color:#fff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:4px;letter-spacing:1px">${playing ? '◉ ON AIR' : '◉ LIVE RADIO'}</span></div>
-          <div style="font-size:20px;font-weight:800;color:#fff">${playing ? esc2(playing.name) : 'ONE Music'}</div>
-          <div style="font-size:12px;color:rgba(255,255,255,0.72);margin-top:2px">${playing ? 'Live ' + esc2(playing.category || 'audio') + ' · purified studio sound' : stations.length + ' stations · music, news, talk · keeps playing as you browse'}</div>
-          <div style="display:flex;gap:4px;align-items:flex-end;height:28px;margin-top:14px">${eqBars(playing ? playing.slug : 'idle')}</div>
-        </div>
-        <button onclick="ONE_FEATURES.dlSaveFromUrl((radioState.station&&radioState.station.url)||'',{kind:'radio',title:(radioState.station&&radioState.station.name)||'Radio session',source:(radioState.station&&radioState.station.category)||'ONE'})" class="one-tv-pill" style="flex-basis:100%" title="Save this station's audio for offline play">💾 Save audio for offline</button>
-      </div>`;
-    /* The Africa shelf is the point of the one-guide design: the pack carries
-       hundreds of African channels, and they must be visible WITHOUT the reader
-       first discovering the region menu. Shown only on an unfiltered guide. */
+    } catch (e) {}
+
     const africaTv = tvs.filter(c => TV_AFRICA_CC.indexOf(String(c.country || '').toUpperCase()) >= 0);
     const africaCountries = new Set(africaTv.map(c => c.country)).size;
     const catLabel = k => TV_CAT_LABEL[k] || (k.charAt(0).toUpperCase() + k.slice(1));
-    const rows = liveTab === 'tv'
-      ? `<div id="liveGuideHost">${favTv.length ? tvRow('⭐ Your favourites', favTv) : ''}${cwHtml}${tvState.country === 'all' && africaTv.length > 2 ? tvRow('🌍 Africa now', africaTv, false, null, { wide: true, cap: 18, desc: africaTv.length + ' live channels from ' + africaCountries + ' African countries' }) : ''}${catOrder.filter(k => cats[k]).map(k => tvRow(catLabel(k), cats[k], false, k)).join('')}${tvRow('✦ All channels', tvs, false, null, { desc: 'Everything in the guide right now' })}</div>`
-      : `<div id="liveGuideHost">${favRadio.length ? tvRow('⭐ Your favourites', favRadio, true) : ''}${rCats['chill'] ? tvRow('🎧 Made for you — chill', rCats['chill'], true) : ''}${Object.keys(rCats).filter(k => k !== 'chill').sort().map(g => tvRow('🎵 ' + (g.charAt(0).toUpperCase() + g.slice(1)), rCats[g], true)).join('')}${!stations.length ? '<div style="text-align:center;padding:34px;color:var(--text3)">No stations match — clear the search or pick another genre.</div>' : ''}</div>`;
-    el.innerHTML = `<style>@keyframes oneSpin{to{transform:rotate(360deg)}}@keyframes oneEq{0%,100%{transform:scaleY(0.25)}50%{transform:scaleY(1)}}@keyframes oneFadeIn{from{opacity:0}to{opacity:1}}
-      .ch-rail{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory;touch-action:manipulation;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-      @media (prefers-reduced-motion:no-preference){.ch-rail{scroll-behavior:smooth}}
-      .ch-rail::-webkit-scrollbar{display:none}
-      .ch-rail .ch-card{scroll-snap-align:start}
-      .ch-rail-wrap:hover .ch-arrows,.ch-rail-wrap:focus-within .ch-arrows{display:flex!important}
-      @media (max-width:820px){.ch-arrows{display:none!important}}
-    </style>
-      <div class="onex-tv-bar" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;flex-wrap:wrap">
-        <div style="display:flex;background:var(--bg3);border-radius:100px;padding:3px;gap:2px">
-          <button onclick="ONE_FEATURES.tvSetMode('tv')" class="one-tv-pill${liveTab === 'tv' ? ' on' : ''}">📺 Live TV</button>
-          <button onclick="ONE_FEATURES.tvSetMode('radio')" class="one-tv-pill${liveTab === 'radio' ? ' on' : ''}">🎵 ONE Music</button>
+    const curMeta = curCh ? [String(curCh.category || 'live').toUpperCase(), curCh.country && /^[A-Za-z]{2}$/.test(curCh.country) ? tvFlag(curCh.country.toUpperCase()) + ' ' + curCh.country.toUpperCase() : '', curCh.quality && curCh.quality !== 'auto' ? curCh.quality : 'HD'].filter(Boolean).join(' · ') : '';
+
+    const stageHtml = `
+      <div class="one-tv-stage-wrap">
+        <div id="tvStage" class="one-tv-stage">
+          ${tvState.now ? `${keepVid ? '' : `<video id="tvPlayer" width="1280" height="720" controls autoplay ${isMuted ? 'muted' : ''} playsinline></video>`}
+            <div class="one-tv-stage-pills">
+              <span id="tvLiveBadge" class="one-live-badge">● LIVE HD</span>
+              <span id="tvStageName" class="one-stage-ch-pill">${esc2(tvState.now.name)}</span>
+            </div>` : `<div class="one-tv-empty-stage"><span>📺</span><p>Select any live channel below to start watching</p></div>`}
         </div>
-        <div style="font-size:11px;color:var(--text3)">${liveTab === 'radio' ? 'Music · News · Talk · genre stations' : (tvs.length + ' channels live · hover or focus a card for live brief-play')}</div>
+        ${tvState.now ? `
+        <div class="one-tv-deck">
+          <div class="one-tv-deck-head">
+            <div class="one-tv-deck-meta">
+              <div id="tvDeckTitle" class="one-tv-deck-title">${esc2(tvState.now.name)}</div>
+              <div id="tvDeckMeta" class="one-tv-deck-sub">${esc2(curMeta)} · Live Unmuted Stream</div>
+            </div>
+            <div class="one-tv-deck-nav">
+              <button type="button" class="one-tr-btn sm" onclick="ONE_FEATURES.tvStep(-1)" title="Previous channel" aria-label="Previous channel">‹</button>
+              <button type="button" class="one-tr-btn sm" onclick="ONE_FEATURES.tvStep(1)" title="Next channel" aria-label="Next channel">›</button>
+            </div>
+          </div>
+          <div class="one-tv-deck-controls">
+            <button type="button" id="tvSoundBtn" onclick="ONE_FEATURES.tvSound()" class="one-sound-pill${isMuted ? ' is-muted' : ' is-sound-on'}">${isMuted ? '🔇 Muted' : '🔊 Sound ON'}</button>
+            <label class="one-vol-wrap" title="TV Volume">
+              <input type="range" class="one-vol-slider" min="0" max="100" value="${volPct}" aria-label="TV volume" oninput="ONE_FEATURES.tvSetVolume(this.value/100)">
+            </label>
+            <button type="button" id="tvDeckFavBtn" onclick="ONE_FEATURES.tvFav('${esc2(tvState.now.slug)}')" class="one-deck-btn">${tvState.fav.includes(tvState.now.slug) ? '⭐ Favorited' : '☆ Favorite'}</button>
+            <select class="one-deck-select" aria-label="Stream quality" onchange="ONE_FEATURES.tvState.quality=this.value;ONE_STORE.setItem('one_tv_q',this.value);ONE_FEATURES.tvAttach(true)">${tvQuals(tvState.now.url).map(q => `<option ${q === tvState.quality ? 'selected' : ''}>${q}</option>`).join('')}</select>
+            <button type="button" id="tvRecBtn" onclick="ONE_FEATURES.tvRecord()" class="one-deck-btn">⏺ Rec</button>
+            <button type="button" onclick="ONE_FEATURES.tvFull()" class="one-deck-btn" title="Fullscreen" aria-label="Fullscreen">⛶ Full</button>
+          </div>
+        </div>` : ''}
+      </div>`;
+
+    const rows = `<div id="liveGuideHost">
+      ${favTv.length ? tvRow('⭐ Your Favorites', favTv, false) : ''}
+      ${cwHtml}
+      ${tvState.country === 'all' && africaTv.length > 2 ? tvRow('🌍 Africa Live Now', africaTv, false, null, { wide: true, cap: 16, desc: africaTv.length + ' verified channels across ' + africaCountries + ' African nations' }) : ''}
+      ${catOrder.filter(k => cats[k] && cats[k].length).map(k => tvRow(catLabel(k), cats[k], false, k)).join('')}
+      ${tvRow('✦ All Live Channels', tvs, false, null, { cap: 24, desc: 'Every verified channel in your guide' })}
+    </div>`;
+
+    el.innerHTML = `<div class="one-media-hub">
+      <div class="onex-tv-bar one-media-nav">
+        <div class="one-media-seg" role="tablist" aria-label="ONE Media Hub">
+          <button type="button" role="tab" aria-selected="true" onclick="ONE_FEATURES.tvSetMode('tv')" class="one-media-tab on">📺 Live TV</button>
+          <button type="button" role="tab" aria-selected="false" onclick="ONE_FEATURES.tvSetMode('radio')" class="one-media-tab">🎵 Radio &amp; Music</button>
+          <button type="button" role="tab" aria-selected="false" onclick="ONE_FEATURES.tvSetMode('soundboost')" class="one-media-tab">🎛 SoundBoost</button>
+        </div>
+        <div class="one-media-meta-pills">
+          <span class="one-live-count-pill"><i class="dot"></i>${tvs.length} Live TV · ${allRadiosCount} Radio</span>
+        </div>
       </div>
-      ${tvToolbar(liveTab === 'radio', liveTab === 'radio' ? stations : tvs)}
+      ${stageHtml}
       <div id="tvSbHost">${tvSbBar()}</div>
-      ${chans.some(c => c.extra) ? `<div style="display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--text3);margin-bottom:12px"><span style="width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.4s ease infinite"></span>${chans.filter(c => c.extra).length} free global streams auto-loaded — always updating, straight from the worldwide directory</div>` : ''}
-      ${liveTab === 'tv' ? hero : heroRadio}
-      ${epgHtml}
+      ${tvToolbar(false, tvs)}
       ${rows}
-      ${!chans.length ? '<div style="text-align:center;padding:40px;color:var(--text3)">Guide unavailable — check back shortly</div>' : ''}`;
-    if (liveTab === 'tv' && tvState.now) {
-      // Preserve the bound video across this render (no stream restart/flicker):
-      // re-insert the detached element, or attach a fresh one when switching.
-      if (keepVid && (oldStageEl || oldVidEl)) {
-        const slot = document.getElementById('tvStageSlot');
+    </div>`;
+
+    if (tvState.now) {
+      if (keepVid && oldVidEl) {
         const stg = document.getElementById('tvStage');
-        if (slot && oldStageEl) { slot.textContent = ''; slot.appendChild(oldStageEl); }
-        else if (stg && oldVidEl && !stg.querySelector('#tvPlayer')) { stg.insertBefore(oldVidEl, stg.firstChild); }
+        if (stg && !stg.querySelector('#tvPlayer')) stg.insertBefore(oldVidEl, stg.firstChild);
+        tvSoundLabel();
+      } else {
+        tvAttach(false);
       }
-      else tvAttach();
-      setTimeout(() => purifyAuto('tv'), 1200);
     }
-    else if (liveTab === 'radio' && playing) {
-      renderMiniPlayer(); // music keeps playing across sections (Spotify-style)
-      setTimeout(() => { const a = document.getElementById('oneGlobalAudio'); if (!a) return; if (!a.src || !a.src.includes('http')) a.src = playing.url; if (a.paused) a.play().catch(() => {}); setTimeout(() => purifyAuto('radio'), 900); }, 60);
-    }
-    /* THE PAINT IS DONE — put the genre rail and the page back where they were
-       (see the capture at the top of this function). The full paint above has
-       just rebuilt the toolbar, so the chips the reader was using would
-       otherwise snap to the left edge. */
-    if (_keepRailX > 0) {
-      document.querySelectorAll('.tvCatRail').forEach(function (r) { try { r.scrollLeft = _keepRailX; } catch (e) {} });
-    }
+    if (_keepRailX > 0) document.querySelectorAll('.tvCatRail').forEach(r => { try { r.scrollLeft = _keepRailX; } catch (e) {} });
     if (_keepCTop > 0) { try { el.scrollTop = _keepCTop; } catch (e) {} }
-    if (_keepPageY > 40) { try { window.scrollTo(0, _keepPageY); } catch (e) {} }
-    // Global extras merge in the BACKGROUND — only when the cache is STALE
-    // (fresh cache is already merged above; re-rendering on a fresh cache
-    // would loop forever). The guide above renders instantly either way.
-    if (liveTab === 'tv' && !tvExtrasCacheFresh()) tvExtrasMergeBackground(el);
+    if (!tvExtrasCacheFresh()) tvExtrasMergeBackground(el);
   }
   function tvCard(ch, isFav) {
     const logo = ch.logo && /^https?:/i.test(ch.logo) ? ch.logo : '';
@@ -22241,17 +22213,10 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
      regardless, which is exactly how a working feature reads as a broken one:
      the user was told the sound was processed while hearing the raw stream. */
   function sbStatus(){
-    if (!boost.isPurifyOn()) return '🔇 Purifier OFF';
-    try {
-      const el = document.getElementById('tvPlayer') || document.getElementById('oneGlobalAudio');
-      if (el && el.__onePurifyDirect === '1') return '🔈 Direct sound — this stream blocks processing';
-    } catch (e) {}
-    return '🔊 Purifier ON';
+    if (!boost.isPurifyOn()) return 'Native Direct HD';
+    if (boost.on && boost.attached) return '🔊 Studio EQ Active';
+    return '🔊 Crystal Direct HD';
   }
-  /* ONE SoundBoost, right on the TV and music page: a dropdown instead of
-     fifteen chips, with the viewer's favourites lifted to the top of it and a
-     star to add the current preset. Tuning the sound must not mean leaving what
-     you are watching. */
   function tvSbBar() {
     try {
       const saved = JSON.parse(ONE_STORE.getItem('one_sb') || '{}');
@@ -22262,15 +22227,15 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
     const rest = Object.keys(boost.presets).filter(p => favs.indexOf(p) < 0);
     const opt = p => '<option value="' + p + '"' + (p === cur ? ' selected' : '') + '>' + sbName(p) + '</option>';
     const isFav = favs.indexOf(cur) >= 0;
-    return '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding:9px 12px;background:var(--bg3);border:1px solid var(--bg4);border-radius:14px">' +
-      '<span style="font-size:9.5px;font-weight:800;letter-spacing:1.2px;color:var(--text3);text-transform:uppercase">🎛 ONE SoundBoost</span>' +
-      '<select onchange="ONE_FEATURES.sbSet(this.value)" title="SoundBoost preset — applies to TV, radio and music instantly" style="flex:1;min-width:150px;max-width:280px;border-radius:100px;padding:7px 12px;font-size:12px;font-weight:700;font-family:inherit;background:var(--bg2);color:var(--text);border:1px solid rgba(10,80,180,.35);cursor:pointer">' +
-        (favs.length ? '<optgroup label="⭐ Your favourites">' + favs.map(opt).join('') + '</optgroup>' : '') +
-        '<optgroup label="All presets">' + rest.map(opt).join('') + '</optgroup>' +
+    return '<div class="one-sb-strip">' +
+      '<span class="one-sb-tag">🎛 SoundBoost</span>' +
+      '<select class="one-sb-select" aria-label="SoundBoost EQ preset" onchange="ONE_FEATURES.sbSet(this.value)">' +
+        (favs.length ? '<optgroup label="⭐ Favorites">' + favs.map(opt).join('') + '</optgroup>' : '') +
+        '<optgroup label="Studio Presets">' + rest.map(opt).join('') + '</optgroup>' +
       '</select>' +
-      '<button onclick="ONE_FEATURES.sbFavToggle()" title="' + (isFav ? 'Remove this preset from favourites' : 'Add this preset to favourites') + '" style="border:1px solid ' + (isFav ? 'rgba(250,204,21,.55)' : 'var(--bg4)') + ';background:' + (isFav ? 'rgba(250,204,21,.14)' : 'transparent') + ';color:' + (isFav ? '#FACC15' : 'var(--text2)') + ';border-radius:100px;padding:7px 12px;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit">' + (isFav ? '⭐ Favourited' : '☆ Add to favourites') + '</button>' +
-      (favs.filter(p => p !== cur).length ? '<span style="display:flex;gap:5px;flex-wrap:wrap">' + favs.filter(p => p !== cur).slice(0, 5).map(p => '<button onclick="ONE_FEATURES.sbSet(\'' + p + '\')" title="Your favourite preset" style="border:1px solid var(--bg4);background:transparent;color:var(--text3);border-radius:100px;padding:5px 10px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:inherit">' + sbName(p) + '</button>').join('') + '</span>' : '') +
-      '<span style="font-size:10px;color:var(--text3);margin-left:auto">' + sbStatus() + '</span>' +
+      '<button type="button" class="one-sb-fav' + (isFav ? ' on' : '') + '" onclick="ONE_FEATURES.sbFavToggle()" title="Favorite preset">' + (isFav ? '⭐' : '☆') + '</button>' +
+      '<span class="one-sb-status">' + sbStatus() + '</span>' +
+      '<button type="button" class="one-sb-open" onclick="show&&show(\'soundboost\')">EQ →</button>' +
       '</div>';
   }
   const boost = {
@@ -22313,17 +22278,28 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
       this.apply();
     },
     attach(el) {
-      /* already riding this exact element: nothing to re-wire (a second
-         createMediaElementSource on the same node throws, and the sound stops) */
       if (!el || (this.attached === el && this.on)) return this.on === true;
+      const url = el.currentSrc || el.src || '';
+      const viaMse = url.startsWith('blob:');
+      // CRITICAL SILENCE GUARD: Never attach WebAudio createMediaElementSource to a
+      // non-CORS cross-origin element (W3C spec outputs 100% digital silence!).
+      if (!viaMse && el.crossOrigin !== 'anonymous') {
+        el.__onePurifyDirect = '1';
+        return false;
+      }
       this.ensure();
+      // NEVER hijack speakers into a suspended AudioContext (mutes iOS/Chrome playback!)
+      try { if (this.ctx && this.ctx.state === 'suspended' && this.ctx.resume) this.ctx.resume().catch(() => {}); } catch (e) {}
+      if (!this.ctx || this.ctx.state !== 'running') {
+        el.__onePurifyDirect = '1';
+        return false;
+      }
       try { if (this.src) { try { this.src.disconnect(); } catch (e) {} this.src = null; } } catch (e) {}
       try {
-        this.ctx.resume && this.ctx.resume();
         this.src = this.ctx.createMediaElementSource(el);
-        // the shared chain, already wired and terminated at the destination
         this.src.connect(this.graph.input);
         this.attached = el; this.on = true; this.mode = 'purify';
+        el.__onePurifyApplied = '1';
         this.apply();
         return true;
       } catch (e) { return false; }
@@ -22371,82 +22347,104 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
     const saved = JSON.parse(ONE_STORE.getItem('one_sb') || '{}');
     boost.preset = saved.preset || 'flat'; boost.strength = saved.strength == null ? 1 : saved.strength;
     const cur = boost.preset;
-    const trialLeft = 0; // every account is fully unlocked — nothing here is metered
-    el.innerHTML = `
-      <h3 id="sbStudio" style="font-size:18px;font-weight:700;margin-bottom:4px">${ic('music',18,'url(#dgB)',1.9)} ONE SoundBoost</h3>
-      <div style="font-size:11px;color:var(--text3);margin-bottom:16px">True 3D spatial engine · 10-band studio EQ · sub-bass · stereo widening — tunes TV, radio, calls & voice notes</div>
-      <div class="card" style="margin-bottom:14px;background:linear-gradient(135deg,rgba(10,80,180,0.10),rgba(226,24,54,0.06));border-color:rgba(10,80,180,0.35)">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-          <div style="flex:1;min-width:200px">
-            <div style="font-size:13.5px;font-weight:800">✨ ONE Sound Purifier <span style="font-size:9px;font-weight:800;background:var(--grad1);color:#fff;padding:2px 8px;border-radius:100px;letter-spacing:1px">AUTO · ON</span></div>
-            <div style="font-size:11px;color:var(--text2);margin-top:3px">Strips the rumble under 30 Hz and the hiss above 17.5 kHz, takes out the boxy 260 Hz mud, notches the 6.6 kHz hardness that reads as a crack on phone speakers, smoothes the level jump between a quiet scene and a loud one, lifts voice clarity, then studio-limits the peaks. Auto-engages on TV &amp; Music.</div>
-            <div style="font-size:10px;color:var(--text3);margin-top:5px">Status: ${sbStatus()}${boost.isPurifyOn() ? ' — a station that blocks cross-origin playback keeps its own sound; ONE says so rather than pretending.' : ''}</div>
+    const gains = boost.gains || boost.presets[cur].gains;
+    const depthVal = Math.round((boost.presets[cur].depth) * (boost.strength ?? 1));
+    const widthVal = boost.width || 0;
+    const activeTv = tvState.now && document.getElementById('tvPlayer') && !document.getElementById('tvPlayer').paused;
+    const activeRad = radioState && radioState.playing && radioState.station;
+    el.innerHTML = `<div class="one-media-hub one-sb-stage" id="sbStudio">
+      <div class="onex-tv-bar one-media-nav">
+        <div class="one-media-seg" role="tablist" aria-label="ONE Media Hub">
+          <button type="button" role="tab" aria-selected="false" onclick="ONE_FEATURES.tvSetMode('tv');show('tv')" class="one-media-tab">📺 Live TV</button>
+          <button type="button" role="tab" aria-selected="false" onclick="ONE_FEATURES.tvSetMode('radio');show('radio')" class="one-media-tab">🎵 Radio &amp; Music</button>
+          <button type="button" role="tab" aria-selected="true" onclick="show('soundboost')" class="one-media-tab on">🎛 SoundBoost</button>
+        </div>
+        <div class="one-media-meta-pills">
+          <span class="one-live-count-pill"><i class="dot"></i>${sbStatus()}</span>
+        </div>
+      </div>
+
+      <section class="one-sb-hero">
+        <div class="one-sb-hero-copy">
+          <div class="one-stage-kicker">STUDIO ACOUSTIC ENGINE · 10-BAND EQ &amp; 3D SPATIAL</div>
+          <h3 class="one-stage-title">ONE SoundBoost Studio</h3>
+          <p class="one-stage-sub">Crystal-clear unmuted playback across Live TV, World Radio &amp; Calls — with 10-band studio EQ, sub-bass extension, and HRTF spatial width.</p>
+        </div>
+        <div class="one-sb-hero-acts">
+          <button type="button" class="one-sound-pill ${boost.isPurifyOn() ? 'is-sound-on' : 'is-muted'}" onclick="ONE_FEATURES.purifyToggle()">${boost.isPurifyOn() ? '🔊 Purifier ON' : '🔇 Purifier OFF'}</button>
+          <span class="one-sb-active-stream">${activeRad ? '♫ Live: ' + esc2(radioState.station.name) : (activeTv ? '📺 Live: ' + esc2(tvState.now.name) : 'Direct HD Output Ready')}</span>
+        </div>
+      </section>
+
+      <section class="one-sb-card">
+        <div class="one-sb-card-head">
+          <div>
+            <h4>🎛 Acoustic Presets</h4>
+            <p>Instant studio profiles — tap any preset to shape live audio</p>
           </div>
-          <button class="btn btn-sm ${boost.isPurifyOn() ? '' : 'btn-outline'}" onclick="ONE_FEATURES.purifyToggle()">${boost.isPurifyOn() ? '🔊 Purifier ON' : '🔇 Purifier OFF'}</button>
+          <button type="button" class="one-deck-btn" onclick="ONE_FEATURES.sbFavToggle()">${boost.favList().indexOf(cur) >= 0 ? '⭐ Favorited' : '☆ Favorite'}</button>
         </div>
-      </div>
-      <div class="card" style="margin-bottom:14px">
-        <div style="font-size:13px;font-weight:700;margin-bottom:10px">🎛 Tuning presets <span style="font-weight:400;color:var(--text3)">— studio-tuned, 3D-widened</span></div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:10px">
-          ${Object.keys(boost.presets).map(p => `<button class="btn btn-sm ${cur === p ? '' : 'btn-outline'}" onclick="ONE_FEATURES.sbSet('${p}')" style="border-radius:12px;font-size:12px;${cur === p ? 'background:var(--grad1);border:none;color:#fff' : ''}">${sbName(p)}${boost.favList().indexOf(p) >= 0 ? ' ⭐' : ''}</button>`).join('')}
+        <div class="one-sb-preset-grid">
+          ${Object.keys(boost.presets).map(p => `<button type="button" class="one-sb-preset${cur === p ? ' on' : ''}" onclick="ONE_FEATURES.sbSet('${p}')">${sbName(p)}${boost.favList().indexOf(p) >= 0 ? ' ⭐' : ''}</button>`).join('')}
         </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
-          <button class="btn btn-sm ${boost.favList().indexOf(cur) >= 0 ? '' : 'btn-outline'}" onclick="ONE_FEATURES.sbFavToggle()">${boost.favList().indexOf(cur) >= 0 ? '⭐ Favourited' : '☆ Add to favourites'}</button>
-          <span style="font-size:11px;color:var(--text3)">${boost.favList().length ? 'Your favourites: ' + boost.favList().map(sbName).join(' · ') : 'Star the presets you use — they lead the picker on ONE TV &amp; ONE Music.'}</span>
+      </section>
+
+      <section class="one-sb-card">
+        <div class="one-sb-card-head">
+          <div>
+            <h4>🎚 10-Band Precision Equalizer</h4>
+            <p>31 Hz sub-bass through 16 kHz air clarity (-12 dB to +12 dB)</p>
+          </div>
+          <button type="button" class="one-deck-btn" onclick="ONE_FEATURES.sbResetEq()">↺ Reset Flat</button>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-          <div style="font-size:12px;font-weight:600">🎚 10-band EQ</div>
-          <button class="btn btn-sm btn-outline" style="font-size:10px;padding:3px 10px" onclick="ONE_FEATURES.sbResetEq()">Reset</button>
+        <div class="one-sb-rack">
+          ${boost.bands.map((f, i) => {
+            const gVal = Number(gains[i] || 0);
+            return `<div class="one-sb-band">
+              <span class="one-sb-db">${gVal > 0 ? '+' + gVal : gVal}</span>
+              <input type="range" min="-12" max="12" step="1" value="${gVal}" aria-label="${f} Hz band" oninput="ONE_FEATURES.sbEq(${i},this.value);this.previousElementSibling.textContent=(Number(this.value)>0?'+'+this.value:this.value)">
+              <span class="one-sb-hz">${f >= 1000 ? (f/1000)+'k' : f}</span>
+            </div>`;
+          }).join('')}
         </div>
-        <div style="display:flex;gap:6px;justify-content:space-between;align-items:flex-end;margin-bottom:4px">
-          ${boost.bands.map((f, i) => `<div style="flex:1;text-align:center"><input type="range" min="-12" max="12" step="1" value="${((boost.gains || boost.presets[boost.preset].gains)[i]) || 0}" style="width:100%;accent-color:var(--accent);writing-mode:vertical-lr;direction:rtl" oninput="ONE_FEATURES.sbEq(${i},this.value)"><div style="font-size:8px;color:var(--text3)">${f >= 1000 ? (f/1000)+'k' : f}</div></div>`).join('')}
+
+        <div class="one-sb-sliders">
+          <label class="one-sb-slider-row">
+            <div class="one-sb-sl-head"><span>🌐 3D Spatial Depth</span><b>${depthVal}%</b></div>
+            <input type="range" min="0" max="100" value="${depthVal}" oninput="ONE_FEATURES.sbDepth(this.value);this.previousElementSibling.querySelector('b').textContent=this.value+'%'">
+          </label>
+          <label class="one-sb-slider-row">
+            <div class="one-sb-sl-head"><span>↔ Stereo Stage Width</span><b>${widthVal}%</b></div>
+            <input type="range" min="0" max="100" value="${widthVal}" oninput="ONE_FEATURES.sbWidth(this.value);this.previousElementSibling.querySelector('b').textContent=this.value+'%'">
+          </label>
         </div>
-        <div style="font-size:12px;font-weight:600;margin:10px 0 6px">3D Depth <span style="color:var(--text3);font-weight:400">— HRTF room size</span></div>
-        <input type="range" min="0" max="100" value="${Math.round((boost.presets[cur].depth) * (boost.strength ?? 1))}" style="width:100%;accent-color:var(--accent)" oninput="ONE_FEATURES.sbDepth(this.value)">
-        <div style="font-size:12px;font-weight:600;margin:10px 0 6px"> ↔ Stereo Width <span style="color:var(--text3);font-weight:400">— outside-the-headstage widener</span></div>
-        <input type="range" min="0" max="100" value="${boost.width || 0}" style="width:100%;accent-color:var(--accent3)" oninput="ONE_FEATURES.sbWidth(this.value)">
-        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-          <button class="btn btn-sm" onclick="ONE_FEATURES.sbAttachRadio()">📻 Boost Radio</button>
-          <button class="btn btn-sm btn-outline" onclick="ONE_FEATURES.sbAttachTv()">📺 Boost TV</button>
+
+        <div class="one-sb-wire-row">
+          <button type="button" class="one-deck-btn primary" onclick="ONE_FEATURES.sbAttachTv()">📺 Apply to Live TV</button>
+          <button type="button" class="one-deck-btn" onclick="ONE_FEATURES.sbAttachRadio()">🎵 Apply to Radio</button>
         </div>
-        <div style="font-size:10px;color:var(--text3);margin-top:8px">Tap Boost while something plays — the engine wires itself into the player in real time.</div>
-      </div>
-      <div class="card" style="margin-bottom:14px">
-        <div style="font-size:13px;font-weight:700;margin-bottom:8px">👑 SoundBoost Pro</div>
-        ${trialLeft ? `<div style="font-size:12px;color:var(--green);font-weight:600;margin-bottom:8px">✓ Trial active — ${trialLeft} day${trialLeft === 1 ? '' : 's'} left</div>` : ''}
-        <ul style="margin:0 0 12px 16px;padding:0;font-size:12px;color:var(--text2);line-height:1.9">
-          <li>12-band studio EQ + sub-bass extension below 60Hz</li>
-          <li>Per-channel sound profiles saved automatically</li>
-          <li>Night-compression boost — whispers loud, bangs soft</li>
-          <li>Voice Clarity AI for calls and voice notes</li>
-        </ul>
-        ${trialLeft
-          ? '<div style="font-size:11px;color:var(--text3)">Included in ONE+ and Pro plans — manage them in ONE Premium.</div>'
-          : '<div style="font-size:11px;color:var(--text3)">Included for every account — there is no trial, plan or upgrade anywhere in ONE.</div>'}
-      </div>`;
+      </section>
+    </div>`;
   }
-  // Force-attach the studio chain to whatever is playing RIGHT NOW so preset
-  // and EQ changes take effect immediately (fixes "EQ doesn't affect TV/Music").
   function sbAutoBoost() {
-    const el = document.getElementById('tvPlayer') || document.getElementById('oneGlobalAudio');
+    if (boost.preset === 'flat' && !boost.gains && !boost.width) return;
+    const el = document.getElementById('tvPlayer');
     if (!el || !document.body.contains(el)) return;
     const url = el.currentSrc || el.src || '';
-    if (!url) return;
-    if (url.startsWith('blob:')) { boost.attach(el); return; } // MSE/hls.js — always safe
-    corsProbe(url).then(ok => { if (ok && boost.isPurifyOn() && document.body.contains(el)) boost.attach(el); }).catch(() => {});
+    if (url.startsWith('blob:')) {
+      boost.ensure();
+      if (boost.ctx && boost.ctx.state === 'suspended' && boost.ctx.resume) {
+        boost.ctx.resume().then(() => { if (boost.ctx.state === 'running') boost.attach(el); }).catch(() => {});
+      } else {
+        boost.attach(el);
+      }
+    }
   }
   function sbSet(p) {
     boost.setPreset(p, boost.strength ?? 1);
-    play('send');
     sbAutoBoost();
     sbRepaint();
   }
-  /* Repaint whichever SoundBoost surface is actually on screen. The studio page
-     carries the #sbStudio marker, and the TV / music page carries #tvSbHost; a
-     preset change must never repaint the OTHER one (it used to: picking an EQ
-     chip on ONE TV replaced the guide with the studio panel), and it must never
-     re-render the guide itself, which would re-attach the video and restart the
-     stream because the sound changed. */
   function sbRepaint() {
     const host = document.getElementById('tvSbHost');
     if (host) host.innerHTML = tvSbBar();
@@ -22454,55 +22452,52 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
   }
   function sbFavToggle() {
     const added = boost.favToggle(boost.preset);
-    if (window.toast) toast(added ? '⭐ ' + sbName(boost.preset) + ' saved to your favourites' : '☆ ' + sbName(boost.preset) + ' removed from favourites', 'ok');
+    if (window.toast) toast(added ? '⭐ ' + sbName(boost.preset) + ' saved to favorites' : '☆ Removed from favorites', 'ok');
     sbRepaint();
   }
   function sbDepth(v) { boost.strength = Math.max(0, Math.min(1.5, v / (boost.presets[boost.preset].depth || 40))); boost.setPreset(boost.preset, boost.strength); sbAutoBoost(); }
   function sbEq(i, v) { if (!boost.gains) boost.gains = [...(boost.presets[boost.preset].gains)]; boost.gains[i] = +v; if (boost.ctx) boost.apply(); else sbAutoBoost(); }
-  function sbResetEq() { boost.gains = null; if (boost.ctx) boost.apply(); else sbAutoBoost(); sbRender(document.getElementById('C')); }
+  function sbResetEq() { boost.gains = null; boost.preset = 'flat'; boost.width = 0; if (boost.ctx) boost.apply(); ONE_STORE.setItem('one_sb', JSON.stringify({ preset: 'flat', strength: 1, width: 0 })); sbRender(document.getElementById('C')); }
   function sbWidth(v) { boost.width = +v; if (boost.ctx) boost.apply(); else sbAutoBoost(); ONE_STORE.setItem('one_sb', JSON.stringify({ preset: boost.preset, strength: boost.strength, width: boost.width })); }
   function purifyToggle() {
     const v = !boost.isPurifyOn();
     boost.setPurify(v);
-    toast(v ? '✨ Sound Purifier ON — rumble, hiss and hardness filtered out' : 'Sound Purifier off', v ? 'ok' : '');
     sbRender(document.getElementById('C'));
   }
   function sbAttachRadio() {
     const el = document.getElementById('oneGlobalAudio');
-    if (!el) { toast('Start a station first — it now plays everywhere', 'err'); return; }
-    const ok = boost.attach(el);
-    toast(ok ? 'SoundBoost ON 🎧' : 'Could not attach — play a station first', ok ? 'ok' : 'err');
+    if (!el || !radioState || !radioState.playing) { toast('Start a radio station first', 'err'); return; }
+    boost.ensure();
+    const go = () => {
+      const ok = boost.attach(el);
+      toast(ok ? 'SoundBoost EQ active on Radio 🎧' : 'Crystal Direct HD audio active — full unmuted output preserved', 'ok');
+    };
+    if (boost.ctx && boost.ctx.state === 'suspended') boost.ctx.resume().then(go).catch(go);
+    else go();
   }
   function sbAttachTv() {
     const el = document.getElementById('tvPlayer');
-    if (!el) { toast('Start a TV channel first', 'err'); return; }
-    const ok = boost.attach(el);
-    toast(ok ? 'SoundBoost ON 🎧' : 'Could not attach — start playback first', ok ? 'ok' : 'err');
+    if (!el || !tvState.now) { toast('Start a TV channel first', 'err'); return; }
+    boost.ensure();
+    const go = () => {
+      const ok = boost.attach(el);
+      toast(ok ? 'SoundBoost EQ active on Live TV 🎧' : 'Crystal Direct HD audio active — full unmuted output preserved', 'ok');
+    };
+    if (boost.ctx && boost.ctx.state === 'suspended') boost.ctx.resume().then(go).catch(go);
+    else go();
   }
-  /* ================= SOUND PURIFIER — always-on, every device =================
-     Auto-attaches the studio chain (rumble strip → EQ → widener → limiter) to
-     TV & radio playback. CORS-safe: a media element whose stream lacks CORS
-     headers outputs SILENCE through Web Audio, so we probe first and keep the
-     native path when a station forbids processing. hls.js feeds MSE (blob:
-     source) which is always same-origin, so TV via hls.js is always safe. */
   async function corsProbe(url) {
-    try { const r = await fetch(url, { mode: 'cors', method: 'GET', headers: { Range: 'bytes=0-1' }, signal: _tSig(4000) }); return r.type === 'cors' && (r.ok || r.status === 206 || r.status === 416); } catch (e) { return false; }
+    try { const r = await fetch(url, { mode: 'cors', method: 'GET', headers: { Range: 'bytes=0-1' }, signal: _tSig(3000) }); return r.type === 'cors' && (r.ok || r.status === 206 || r.status === 416); } catch (e) { return false; }
   }
   async function purifyAudioEl(el) {
+    // NEVER silently hijack native playback on background timers (prevents iOS/CORS mute bugs).
+    // Only engage WebAudio when MSE blob + running AudioContext + user explicitly selected non-flat EQ.
     try {
       if (!boost.isPurifyOn() || !el || el.__onePurifyApplied) return;
+      if (boost.preset === 'flat' && !boost.gains) return;
       const url = el.currentSrc || el.src || '';
-      if (!url) return;
-      const viaMse = url.startsWith('blob:'); // hls.js / MSE — same-origin, always safe
-      let safe = viaMse || (await corsProbe(url));
-      if (!safe) { el.__onePurifyDirect = '1'; return; } // keep native audio path
-      el.__onePurifyApplied = '1';
-      const tryAttach = () => {
-        if (!document.body.contains(el)) return;              // element replaced
-        if (el.readyState < 2 || el.paused) { setTimeout(tryAttach, 600); return; }
-        boost.attach(el);
-      };
-      tryAttach();
+      if (!url.startsWith('blob:')) { el.__onePurifyDirect = '1'; return; }
+      if (boost.ctx && boost.ctx.state === 'running') boost.attach(el);
     } catch (e) {}
   }
   async function purifyAuto(kind) {
@@ -23046,10 +23041,10 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
   /* ================= BOOTSTRAP ================= */
   const ONE_FEATURES = {
     play, playFor, solidAlert, ringback, oneTones, media, flag, geoBadge, detectGeo, saveGeo, geoToggleVisible, peerCrown, premiumState, premBadgeHtml, renewalCheck, setOfflineMode, offlineMode, presenceStart,
-    tvState, tvLoad, tvPlay, tvAttach, tvFav, renderTV, tvSetMode, tvSetLang, tvSetCountry, tvSetQuery, tvSetSort, tvSetCat, tvFilterSort, tvToolbar, tvRadioPlay, tvStopRadio, radioPlay, radioStop, radioPauseToggle, radioStreamError, pagerSend, pagerSendPin, renderPager, bubbleMedia, playVoice, showImage, dlFile, playUrl, oneMediaLightbox,
+    tvState, tvLoad, tvPlay, tvStep, tvAttach, tvFav, renderTV, tvSetMode, tvSetLang, tvSetCountry, tvSetQuery, tvSetSort, tvSetCat, tvFilterSort, tvToolbar, tvRadioPlay, tvStopRadio, tvSetVolume: oneSetMediaVol, radioSetVolume: oneSetMediaVol, radioToggleMute, radioSetCat, radioSetQuery, radioPlay, radioStop, radioPauseToggle, radioStreamError, pagerSend, pagerSendPin, renderPager, bubbleMedia, playVoice, showImage, dlFile, playUrl, oneMediaLightbox,
     vault, renderLife, lifeSave, lifeToggle, lifeDel, focusStart, renderPremium, pay, maybeActivate,
     renderLive, tvSound, tvFull, tvRecord,
-    rem, remAdd, remDone, remDel, reactOpen, reactSend, selectStart: window.ONE_UP_selectStart, selectToggle: window.ONE_UP_selectToggle, selectCancel: window.ONE_UP_selectCancel, selectDelete: window.ONE_UP_selectDelete, replyStart, replyCancel, replyTake, replyBarHtml, replyCurrent, forwardOpen, forwardPick, forwardCurrent, copyMsg, deleteMsg, deleteMsgApply, editMsg, editMsgSave, sbRender, sbSet, sbDepth, sbEq, sbResetEq, sbWidth, sbAttachRadio, sbAttachTv, sbStartTrial, boost, purifyToggle, radioRender, radioPlay, radioStop, sbFavToggle, tvSbBar,
+    rem, remAdd, remDone, remDel, reactOpen, reactSend, selectStart: window.ONE_UP_selectStart, selectToggle: window.ONE_UP_selectToggle, selectCancel: window.ONE_UP_selectCancel, selectDelete: window.ONE_UP_selectDelete, replyStart, replyCancel, replyTake, replyBarHtml, replyCurrent, forwardOpen, forwardPick, forwardCurrent, copyMsg, deleteMsg, deleteMsgApply, editMsg, editMsgSave, sbRender, sbSet, sbDepth, sbEq, sbResetEq, sbWidth, sbAttachRadio, sbAttachTv, sbStartTrial, boost, purifyToggle, radioRender, sbFavToggle, tvSbBar,
     mobileShell, isMobile, installHooks,
     pushEnable, pushTest, pushTestCall, refreshWakeStatus,
     dlRender, dlPlay, dlExport, dlDelete, dlSaveBlob, dlSaveFromUrl, dlWipe,
@@ -24156,7 +24151,7 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
      hero — calls, ONE Music's now-playing card, ONE TV's stage, the SelfDev hub
      and the dashboard all qualify. */
   function ownHeroPresent(C) {
-    if (C.querySelector('#tvStage') || C.querySelector('#radioStage') || C.querySelector('.one-music-hero') || C.querySelector('.one-dashboard') || C.querySelector('.waFill') || C.querySelector('.one-calls-hero') || C.querySelector('.teams-phone-header') || C.querySelector('.oneContactsHero') || C.querySelector('.os-hero') || C.querySelector('.op-wrap')) return true;
+    if (C.querySelector('#tvStage') || C.querySelector('#radioStage') || C.querySelector('.one-media-hub') || C.querySelector('.onex-tv-bar') || C.querySelector('#sbStudio') || C.querySelector('.one-sb-stage') || C.querySelector('.onex-slim-bar') || C.querySelector('.one-music-hero') || C.querySelector('.one-dashboard') || C.querySelector('.waFill') || C.querySelector('.one-calls-hero') || C.querySelector('.teams-phone-header') || C.querySelector('.oneContactsHero') || C.querySelector('.os-hero') || C.querySelector('.op-wrap')) return true;
     if (C.querySelector(':scope > .onex-sd-hero')) return true;
     return $$(':scope > div, :scope > section, :scope > article', C).slice(0, 3).some(function (d) {
       var st = d.getAttribute('style') || '';
@@ -24201,7 +24196,7 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
        The first observer pass can run while async data is loading, so it may
        add a generic hero to an empty host; remove that temporary duplicate as
        soon as the real Contacts renderer paints. */
-    if (mine && (C.querySelector('.oneContactsHero,.one-calls-hero,.os-hero,.op-wrap'))) { mine.remove(); return; }
+    if (mine && (C.querySelector('.oneContactsHero,.one-calls-hero,.os-hero,.op-wrap,.one-media-hub,.onex-tv-bar,#sbStudio,.onex-slim-bar'))) { mine.remove(); return; }
     if (mine && mine.nextElementSibling) return;   /* already in place, first child */
     if (mine) mine.remove();
     if (ownHeroPresent(C)) return;

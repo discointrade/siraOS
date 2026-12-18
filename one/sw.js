@@ -1,4 +1,4 @@
-// ONE Passport Service Worker v4.8.3 — Zero-Jitter Landing + VoIP Clipboard Paste & Device Contacts Picker
+// ONE Passport Service Worker v4.8.4 — Zero-Jitter Landing + VoIP Clipboard Paste & Device Contacts Picker
 const BUILD = (function () {
   try { return new URL(self.location.href).searchParams.get('v') || 'v483_20261218'; }
   catch (e) { return 'v483_20261218'; }

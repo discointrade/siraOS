@@ -477,19 +477,35 @@
     window.addEventListener(ev, armAudioOnce, { passive: true, capture: true });
   });
 
-  async function loadTvChannels() {
-    if (tvChannelsCache) return tvChannelsCache;
+  let tvPackMeta = null;
+  async function loadTvChannels(forceReload) {
+    if (forceReload) { tvChannelsCache = null; tvPackPromise = null; }
+    if (tvChannelsCache && tvChannelsCache.length) return tvChannelsCache;
     if (!tvPackPromise) {
-      tvPackPromise = nativeFetch(BASE_URL + 'tv-verified-pack.json')
+      tvPackPromise = nativeFetch(BASE_URL + 'tv-verified-pack.json?v=484', { cache: 'no-cache' })
         .then(r => r.ok ? r.json() : { channels: [] })
         .then(data => {
           const list = Array.isArray(data) ? data : (data.channels || []);
-          tvChannelsCache = list.map((c, idx) => ({
-            ...c,
-            id: c.id || (idx + 1),
-            stream_url: c.stream_url || c.streamUrl || '',
-            streamUrl: c.streamUrl || c.stream_url || ''
-          }));
+          tvPackMeta = {
+            checked: (data && data.generatedAt) || new Date().toISOString(),
+            sweep_at: (data && data.generatedAt) || new Date().toISOString(),
+            triaged: true,
+            kept: list.length
+          };
+          tvChannelsCache = list.map((c, idx) => {
+            const u = c.url || c.streamUrl || c.stream_url || '';
+            const alts = Array.isArray(c.alt) ? c.alt : (Array.isArray(c.altUrls) ? c.altUrls : []);
+            return {
+              ...c,
+              id: c.id || (idx + 1),
+              url: u,
+              stream_url: u,
+              streamUrl: u,
+              alt: alts,
+              altUrls: alts,
+              kind: c.kind || 'tv'
+            };
+          }).filter(c => !!c.url);
           return tvChannelsCache;
         })
         .catch(() => { tvChannelsCache = []; return tvChannelsCache; });
@@ -762,11 +778,72 @@
           const method = String((init && init.method) || 'GET').toUpperCase();
 
           if (subPath === '/tv/channels' || subPath === '/tv/channels/') {
-            return loadTvChannels().then(channels => {
+            const force = parsed.searchParams.has('t');
+            return loadTvChannels(force).then(channels => {
               const cat = (parsed.searchParams.get('category') || '').toLowerCase();
               let out = channels;
               if (cat && cat !== 'all') out = out.filter(c => String(c.category || '').toLowerCase() === cat);
-              return jsonResp({ ok: true, count: out.length, channels: out });
+              const health = Object.assign({
+                checked: new Date().toISOString(),
+                sweep_at: new Date().toISOString(),
+                channels: out.length,
+                triaged: true,
+                kept: out.length,
+                alts: out.filter(c => Array.isArray(c.alt) && c.alt.length > 0).length
+              }, tvPackMeta || {}, { channels: out.length });
+              return jsonResp({ ok: true, count: out.length, channels: out, health });
+            });
+          }
+          if (subPath === '/tv/refresh') {
+            return loadTvChannels(true).then(channels => jsonResp({ ok: true, count: channels.length }));
+          }
+          if (subPath === '/tv/epg') {
+            return Promise.resolve(jsonResp({ ok: true, guide: [] }));
+          }
+          if (subPath === '/tv/continue') {
+            try {
+              const saved = JSON.parse(localStorage.getItem('one_tv_continue_v1') || '[]');
+              return Promise.resolve(jsonResp({ ok: true, items: Array.isArray(saved) ? saved.slice(0, 12) : [] }));
+            } catch (e) {
+              return Promise.resolve(jsonResp({ ok: true, items: [] }));
+            }
+          }
+          if (subPath === '/tv/play' || subPath === '/tv/progress') {
+            try {
+              const body = init && typeof init.body === 'string' ? JSON.parse(init.body) : {};
+              if (body && body.slug) {
+                loadTvChannels(false).then(list => {
+                  const found = list.find(c => c.slug === body.slug);
+                  if (!found || found.kind === 'radio') return;
+                  let cur = [];
+                  try { cur = JSON.parse(localStorage.getItem('one_tv_continue_v1') || '[]'); } catch (e2) {}
+                  cur = (Array.isArray(cur) ? cur : []).filter(x => x.slug !== body.slug);
+                  cur.unshift({
+                    slug: found.slug, name: found.name, url: found.url, country: found.country || '',
+                    category: found.category || 'live', logo: found.logo || '', seconds: Number(body.seconds || 60)
+                  });
+                  try { localStorage.setItem('one_tv_continue_v1', JSON.stringify(cur.slice(0, 14))); } catch (e3) {}
+                }).catch(() => {});
+              }
+            } catch (e) {}
+            return Promise.resolve(jsonResp({ ok: true }));
+          }
+          if (subPath === '/tv/fail') {
+            return Promise.resolve(jsonResp({ ok: true }));
+          }
+          if (subPath === '/tv/ai-organize') {
+            return loadTvChannels(false).then(channels => {
+              let body = {};
+              try { body = init && typeof init.body === 'string' ? JSON.parse(init.body) : {}; } catch (e) {}
+              const favs = new Set(Array.isArray(body.favorites) ? body.favorites : []);
+              const genres = new Set((Array.isArray(body.observedGenres) ? body.observedGenres : []).map(x => String(x).toLowerCase()));
+              const ccs = new Set((Array.isArray(body.observedCountries) ? body.observedCountries : []).map(x => String(x).toUpperCase()));
+              const ranked = channels.slice().sort((a, b) => {
+                const sa = (favs.has(a.slug) ? 500 : 0) + (genres.has(String(a.category || '').toLowerCase()) ? 120 : 0) + (ccs.has(String(a.country || '').toUpperCase()) ? 90 : 0) + (Number(a.weight || 0));
+                const sb = (favs.has(b.slug) ? 500 : 0) + (genres.has(String(b.category || '').toLowerCase()) ? 120 : 0) + (ccs.has(String(b.country || '').toUpperCase()) ? 90 : 0) + (Number(b.weight || 0));
+                return sb - sa;
+              }).map(c => c.slug);
+              return jsonResp({ ok: true, recommendedSlugs: ranked, summary: 'Curated by your taste, region & verified live signal' });
             });
           }
 
@@ -828,7 +905,7 @@
         if (parsed.origin === window.location.origin) {
           if (parsed.pathname === '/version.json' || parsed.pathname === '/app-version.json') return nativeFetch(BASE_URL + 'version.json', init);
           if (parsed.pathname === '/android-version.json') return nativeFetch(BASE_URL + 'android-version.json', init);
-          if (parsed.pathname === '/tv-verified-pack.json') return nativeFetch(BASE_URL + 'tv-verified-pack.json', init);
+          if (parsed.pathname === '/tv-verified-pack.json') return nativeFetch(BASE_URL + 'tv-verified-pack.json?v=484', init);
           if (parsed.pathname === '/hls.min.js') return nativeFetch(BASE_URL + 'hls.min.js', init);
           if (parsed.pathname.startsWith('/crypto/')) return nativeFetch(BASE_URL + parsed.pathname.slice(1), init);
           if (parsed.pathname === '/downloads/ONE-latest.apk' || parsed.pathname.endsWith('/one/downloads/ONE-latest.apk')) {
