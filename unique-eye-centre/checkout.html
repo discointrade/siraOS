@@ -4,143 +4,978 @@
   <meta charset="utf-8">
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#040D24">
-  <title>Executive Checkout &amp; Backorder Billing — Unique Eye Centre Limited</title>
+  <meta name="theme-color" content="#f4f7fc">
+  <title>Geo-Smart Executive Checkout — Unique Eye Centre Limited</title>
+  <meta name="description" content="Complete your Unique Eye Centre Limited ophthalmic equipment, Keeler OEM, or optical boutique order online via Fidelity Bank instant NIBSS transfer (4011143531), Paystack, Flutterwave, PayPal, Stripe, 49 Accredited HMOs, or Hospital LPO.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6.5">
+  <link rel="stylesheet" href="styles.css?v=6.6">
   <style>
-    .bank-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
-    @media (max-width: 560px) { .bank-detail-grid { grid-template-columns: 1fr; } }
-    .bank-detail-cell { background: #ffffff; border: 1px solid #dbe4f0; border-radius: 13px; padding: 11px 13px; }
-    .bank-detail-cell small { display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 3px; }
-    .bank-detail-cell strong { font-size: 0.92rem; color: #0b1f4d; word-break: break-word; }
+    /* ── siraOS-Grade Light Ambient Checkout Stage (Tuned for Unique Eye Centre Ltd) ── */
+    body.co-stage-body {
+      background:
+        radial-gradient(980px 500px at 8% 0%, rgba(16, 185, 129, 0.09), transparent 58%),
+        radial-gradient(900px 460px at 94% 4%, rgba(11, 31, 77, 0.09), transparent 56%),
+        #f4f7fc;
+      color: #0b1633;
+      min-height: 100vh;
+    }
+
+    .co-stage {
+      width: min(1180px, calc(100% - clamp(28px, 8vw, 120px)));
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 96px 0 84px;
+    }
+
+    /* 4-Step Commerce Stepper */
+    .commerce-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+      padding: 11px 14px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid rgba(11, 31, 77, 0.09);
+      box-shadow: 0 12px 30px -20px rgba(11, 31, 77, 0.16);
+    }
+    @media (max-width: 720px) {
+      .commerce-stepper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 10px;
+      }
+    }
+    .cs-step {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      text-decoration: none !important;
+      color: #475569;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: background 0.16s ease, color 0.16s ease;
+      min-width: 0;
+    }
+    .cs-step span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cs-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.74rem;
+      font-weight: 900;
+      background: #eef2f7;
+      color: #475569;
+      flex-shrink: 0;
+    }
+    .cs-step.done {
+      color: #047857;
+      background: #ecfdf5;
+    }
+    .cs-step.done .cs-step-num {
+      background: #059669;
+      color: #ffffff;
+    }
+    .cs-step.active {
+      color: #0b1f4d;
+      background: #edf3ff;
+      box-shadow: inset 0 0 0 1px rgba(11, 31, 77, 0.14);
+    }
+    .cs-step.active .cs-step-num {
+      background: #0b1f4d;
+      color: #ffffff;
+    }
+
+    /* Checkout Page Header */
+    .co-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .co-head-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(11, 31, 77, 0.10);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #0b1f4d;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 12px -8px rgba(11, 31, 77, 0.25);
+    }
+    .co-head h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.9vw, 2.32rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #040d24;
+      margin: 0;
+      line-height: 1.12;
+    }
+    .co-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .return-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: #0b1f4d;
+      font-size: 0.81rem;
+      font-weight: 800;
+      text-decoration: none !important;
+      transition: all 0.16s ease;
+    }
+    .return-pill:hover {
+      border-color: #0b1f4d;
+      background: #eef4ff;
+    }
+    .secure-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      color: #047857;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    /* Live Edge Geolocation & FX Quote Lock Telemetry Bar */
+    .geo-telemetry-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #040d24 0%, #0b2663 58%, #0b4a6f 100%);
+      color: #ffffff;
+      margin-bottom: 20px;
+      box-shadow: 0 18px 42px -20px rgba(4, 13, 36, 0.45);
+    }
+    .geo-telemetry-bar .gt-title {
+      font-size: 0.91rem;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .geo-telemetry-bar .gt-sub {
+      font-size: 0.77rem;
+      color: rgba(226, 240, 255, 0.88);
+      margin-top: 3px;
+    }
+    .fx-lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.44);
+      color: #a7f3d0;
+      font-size: 0.75rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Main Split Layout */
+    .co-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.82fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .co-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .co-panel {
+      background: #ffffff;
+      border: 1px solid rgba(11, 31, 77, 0.09);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 0 24px 64px -26px rgba(11, 31, 77, 0.14), 0 2px 6px rgba(11, 31, 77, 0.03);
+      min-width: 0;
+      max-width: 100%;
+    }
+    .co-summary-pin {
+      position: sticky;
+      top: 86px;
+    }
+
+    /* Account Sync Strip inside Panel */
+    .co-auth-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f4f8ff 0%, #eef4ff 100%);
+      border: 1px solid #d5e3fb;
+      margin-bottom: 20px;
+      font-size: 0.82rem;
+      color: #1e293b;
+      font-weight: 700;
+    }
+
+    /* Step Headings & Dividers */
+    .co-step-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .co-step-badge {
+      width: 31px;
+      height: 31px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0b1f4d 0%, #1d4ed8 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 0.84rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -6px rgba(11, 31, 77, 0.45);
+    }
+    .co-step-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #040d24;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .co-step-head p {
+      font-size: 0.81rem;
+      color: #64748b;
+      margin: 2px 0 0;
+    }
+    .co-divider {
+      height: 1px;
+      background: #e6ecf5;
+      margin: 24px 0;
+    }
+
+    /* Geo Detect Inline Strip */
+    .geo-detect-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: #f8fafd;
+      border: 1px solid #dbe4f0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0b1f4d;
+      margin-bottom: 16px;
+    }
+
+    /* VAT Toggle Inline Strip */
+    .vat-toggle-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: #f8fafd;
+      border: 1px solid #dbe4f0;
+    }
+    .vat-toggle-strip label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0b1f4d;
+      cursor: pointer;
+    }
+    .vat-toggle-strip input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #0b1f4d;
+      cursor: pointer;
+    }
+
+    /* Live Settlement Pill Bar */
+    .live-pill-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #f0f6ff 0%, #eefaf4 100%);
+      border: 1px solid rgba(11, 31, 77, 0.14);
+      border-radius: 14px;
+      padding: 10px 15px;
+      margin-bottom: 15px;
+    }
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #047857;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .live-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #059669;
+      box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.18);
+    }
+
+    /* 5-Card Visual Payment Rail Matrix (siraOS Geo-Smart Style) */
+    .geo-rail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .geo-rail-card {
+      position: relative;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: #f8faff;
+      border: 1.5px solid #cbd5e1;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: all 0.18s ease;
+      font-family: inherit;
+      min-width: 0;
+    }
+    .geo-rail-card:hover {
+      border-color: #1d4ed8;
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
+    .geo-rail-card.recommended {
+      background: linear-gradient(180deg, #f3faf7 0%, #ffffff 100%);
+      border-color: rgba(5, 150, 105, 0.42);
+    }
+    .geo-rail-card.active {
+      border-color: #0b1f4d;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(11, 31, 77, 0.11), 0 14px 28px -14px rgba(11, 31, 77, 0.28);
+    }
+    .geo-rail-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .geo-rail-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .geo-rail-icons img {
+      height: 19px;
+      width: auto;
+      max-width: 58px;
+      object-fit: contain;
+    }
+    .rail-icon-chip {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      background: #eef4ff;
+      color: #0b1f4d;
+      font-weight: 800;
+    }
+    .geo-rail-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #0b1f4d;
+      white-space: nowrap;
+    }
+    .geo-rail-card.recommended .geo-rail-badge {
+      background: #dcfce7;
+      color: #065f46;
+    }
+    .geo-rail-badge.crimson {
+      background: #fff1f2;
+      color: #b91c1c;
+    }
+    .geo-rail-name {
+      font-weight: 800;
+      font-size: 0.89rem;
+      color: #040d24;
+      line-height: 1.25;
+    }
+    .geo-rail-sub {
+      font-size: 0.74rem;
+      color: #475569;
+      line-height: 1.4;
+    }
+
+    /* Active Payment Terminal Box (siraOS Sovereign Pay Box) */
+    .sovereign-pay-box {
+      border-radius: 20px;
+      border: 1.5px solid rgba(11, 31, 77, 0.14);
+      background: #ffffff;
+      padding: 20px;
+      box-shadow: 0 18px 44px -26px rgba(11, 31, 77, 0.18), 0 1px 2px rgba(11, 31, 77, 0.04);
+    }
+    .sovereign-pay-box.emerald-rail {
+      border-color: rgba(5, 150, 105, 0.30);
+      background: linear-gradient(180deg, #ffffff 0%, #f5fbf8 100%);
+    }
+    .card-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 13px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid #edf1f7;
+    }
+    .card-brand-icons {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .card-brand-icons img {
+      height: 20px;
+      width: auto;
+    }
+
+    /* Locked Order Total Ribbon */
+    .locked-amount-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 15px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #040d24 0%, #0b2663 100%);
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    .locked-amount-ribbon .lar-left {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.90);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .locked-amount-ribbon .lar-logo-pill {
+      background: #ffffff;
+      border-radius: 7px;
+      padding: 3px 6px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .locked-amount-ribbon .lar-amt {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .locked-amount-ribbon .lar-sub {
+      display: block;
+      font-family: var(--font);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #a7f3d0;
+    }
+
+    /* Segmented Sub-Rail Tabs (exact siraOS style) */
+    .sub-rail-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      background: #edf2f8;
+      padding: 4px;
+      border-radius: 13px;
+      margin-bottom: 14px;
+    }
+    .sub-rail-tabs.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (max-width: 560px) {
+      .sub-rail-tabs, .sub-rail-tabs.two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+    .sub-rail-btn {
+      border: 0;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 0.79rem;
+      font-weight: 800;
+      color: #475569;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .sub-rail-btn:hover {
+      color: #040d24;
+    }
+    .sub-rail-btn.active {
+      background: #ffffff;
+      color: #040d24;
+      box-shadow: 0 3px 10px -4px rgba(11, 31, 77, 0.20);
+    }
+
+    /* Official Bank Account 2x2 Instant Copy Grid (Fidelity Bank 4011143531) */
+    .bank-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    @media (max-width: 560px) {
+      .bank-detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .bank-detail-cell {
+      background: #ffffff;
+      border: 1px solid #dbe4f0;
+      border-radius: 13px;
+      padding: 11px 13px;
+    }
+    .bank-detail-cell small {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+    .bank-detail-cell strong {
+      font-size: 0.93rem;
+      color: #0b1f4d;
+      word-break: break-word;
+    }
+
+    /* 3-Step Settlement Bar */
+    .offline-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #e2ece7;
+    }
+    @media (max-width: 600px) {
+      .offline-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+    .offline-step {
+      background: #ffffff;
+      border: 1px solid rgba(11, 31, 77, 0.10);
+      border-radius: 12px;
+      padding: 10px 11px;
+      font-size: 0.75rem;
+      color: #334155;
+      line-height: 1.42;
+    }
+    .offline-step b {
+      display: block;
+      color: #0b1f4d;
+      margin-bottom: 2px;
+      font-size: 0.77rem;
+    }
+
+    /* Collapsible Quick Offline Lookup */
+    .offline-lookup-box {
+      margin-top: 13px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+    }
+
+    /* Active Rail Feature Callout */
+    .rail-info-strip {
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: #f5f9ff;
+      border: 1px solid #dbe7fb;
+      font-size: 0.81rem;
+      color: #1e293b;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    /* Primary Submit Button & Footer Bar */
+    .co-cta-primary {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 14px;
+      border: 0;
+      background: linear-gradient(135deg, #040d24 0%, #0b2663 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 14px 30px -12px rgba(4, 13, 36, 0.55);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .co-cta-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 34px -12px rgba(11, 31, 77, 0.65);
+      filter: brightness(1.06);
+    }
+    .co-cta-primary.emerald-cta {
+      background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+      box-shadow: 0 14px 30px -12px rgba(5, 150, 105, 0.50);
+    }
+    .co-cta-primary:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
+
+    .co-sec-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid #edf1f7;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .return-footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e6ecf5;
+      font-size: 0.83rem;
+    }
+
+    /* Sticky Right Order Summary Panel */
+    .co-sum-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .co-sum-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.16rem;
+      font-weight: 900;
+      color: #040d24;
+      margin: 0;
+    }
+    .co-sum-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #0b1f4d;
+      background: #eef4ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .co-buyer-guarantee {
+      margin-top: 16px;
+      padding: 14px 15px;
+      border-radius: 15px;
+      background: #f5f9ff;
+      border: 1px solid rgba(11, 31, 77, 0.11);
+      font-size: 0.79rem;
+      color: #1e293b;
+      line-height: 1.58;
+    }
+    .co-buyer-guarantee strong {
+      display: block;
+      color: #0b1f4d;
+      margin-bottom: 5px;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 640px) {
+      .co-stage {
+        width: 100%;
+        padding: 86px 12px 84px;
+      }
+      .co-panel {
+        padding: 18px 14px;
+        border-radius: 20px;
+      }
+      .sovereign-pay-box {
+        padding: 15px 13px;
+      }
+      .co-head h1 {
+        font-size: 1.48rem;
+      }
+      .co-cta-primary {
+        font-size: 0.88rem;
+        padding: 14px 14px;
+      }
+    }
   </style>
 </head>
-<body class="co-page-bg">
+<body class="co-stage-body">
   <div id="uecHeaderHost"></div>
 
-  <main>
-    <section class="page-hero" style="padding:112px 0 54px;">
-      <div class="wrap">
-        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <a href="shop">Shop</a> <span>/</span> <a href="cart">Cart Preview</a> <span>/</span> <span>Executive Checkout</span></div>
-        <div class="eyebrow"><i class="live-pulse-dot"></i><span>Cloudflare Edge D1 Live Stock &amp; Backorder Fulfillment · Smart Geo Auto-Fill · Paystack · Flutterwave · OPay · PayPal · Stripe · LPO</span></div>
-        <h1>Executive <span class="hl-emerald">Checkout</span> &amp; Payment Suite.</h1>
-        <p>Order available warehouse stock and guaranteed backorders in one unified transaction — engineered for Nigerian eye hospitals, optometrists, diaspora sponsors, and individual patients.</p>
-      </div>
-    </section>
+  <main class="co-stage">
+    <!-- 4-Step Commerce Stepper -->
+    <nav class="commerce-stepper" id="coStepsBar" aria-label="Order journey">
+      <a href="shop" class="cs-step done" id="st1"><span class="cs-step-num">✓</span><span>Product Specs</span></a>
+      <a href="cart" class="cs-step done" id="st2"><span class="cs-step-num">✓</span><span>Cart &amp; AI Check</span></a>
+      <span class="cs-step active" id="st3"><span class="cs-step-num">3</span><span>Geo-Smart Checkout</span></span>
+      <span class="cs-step" id="st4"><span class="cs-step-num">4</span><span>Official ERP Receipt</span></span>
+    </nav>
 
-    <section class="sec" style="padding:46px 0 76px;">
-      <div class="wrap">
-        <div class="checkout-steps" id="coStepsBar">
-          <a href="shop" class="co-step-pill done" id="st1" style="text-decoration:none;">✓ 1. Product Details</a>
-          <a href="cart" class="co-step-pill done" id="st2" style="text-decoration:none;">✓ 2. Cart Preview &amp; AI Check</a>
-          <span class="co-step-pill active" id="st3">3. Delivery &amp; Payment</span>
-          <span class="co-step-pill" id="st4">4. Official Receipt / Invoice</span>
+    <!-- MAIN CHECKOUT WORKSPACE -->
+    <div id="checkoutMainView">
+      <div class="co-head">
+        <div>
+          <div class="co-head-eyebrow">
+            <i class="live-pulse-dot"></i>
+            <span>Unique Eye Centre Limited · Live Edge D1 Stock &amp; Backorder ERP · Est. 1987</span>
+          </div>
+          <h1>Complete Your Clinical &amp; Optical Order</h1>
         </div>
+        <div class="co-head-actions">
+          <a href="cart" class="return-pill">← Edit Cart Overview</a>
+          <span class="secure-pill">🔒 256-Bit TLS 1.3 · Edge D1</span>
+        </div>
+      </div>
 
-        <!-- MAIN SPLIT-PANE CHECKOUT -->
-        <div id="checkoutMainView" class="co-shell">
-          <div>
-            <!-- Signed-in Account Status Strip -->
-            <div class="co-section-card" id="coAuthStrip" style="padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:18px; background:linear-gradient(135deg,#f8fbff,#eef4ff); border-color:#c8daf8;">
-              <div id="coAuthInfo" style="font-size:0.86rem; color:var(--ink-2); font-weight:700;">
-                👤 Checking out as Guest — sign in to save this order &amp; backorder schedule directly to your account history.
+      <!-- Live ISP Location & FX Quote Lock Telemetry Bar -->
+      <div class="geo-telemetry-bar" id="coGeoTelemetry">
+        <div>
+          <div class="gt-title" id="coGeoTelemetryTitle">📍 Detecting your location &amp; optimizing regional payment rails…</div>
+          <div class="gt-sub" id="coGeoTelemetrySub">Automatically enabling Fidelity Bank NIBSS (4011143531), Paystack, Flutterwave, PayPal, Stripe, 49 Accredited HMOs &amp; Hospital LPO.</div>
+        </div>
+        <span class="fx-lock-pill" id="coFxLockPill">🔒 Quote Locked · 15:00</span>
+      </div>
+
+      <div class="co-layout">
+        <!-- LEFT COLUMN: UNIFIED BUYER DETAILS + GEO-ADAPTIVE PAYMENT MATRIX -->
+        <div class="co-panel">
+          <!-- Signed-in Account Sync Bar -->
+          <div class="co-auth-bar" id="coAuthStrip">
+            <div id="coAuthInfo">
+              👤 Checking out as Guest — sign in to sync this order &amp; backorder schedule directly to your account history.
+            </div>
+            <button type="button" id="coSignInBtn" class="btn btn-navy btn-sm" onclick="UEC.openLoginDrawer('login')">Sign In / Register →</button>
+          </div>
+
+          <!-- Empty Cart Smart Concierge -->
+          <div id="emptyCartCard" style="display:none; padding:16px 18px; border-radius:16px; border:1.5px solid rgba(212,30,40,0.28); background:linear-gradient(155deg,#ffffff 0%,#fff7f7 100%); margin-bottom:20px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+              <strong style="font-size:0.98rem; color:#040d24;">Your Checkout Bag Is Empty</strong>
+              <a href="shop" class="btn btn-primary btn-sm">Browse Live Stock (82 Items) →</a>
+            </div>
+            <p style="color:#475569; margin:0 0 12px; font-size:0.84rem;">Quick-add a featured stock item or optical boutique frame below, or browse our live warehouse catalog:</p>
+            <div id="quickAddRow" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+          </div>
+
+          <form id="checkoutForm">
+            <!-- STEP 1: BUYER IDENTITY & DELIVERY -->
+            <div class="co-step-head">
+              <span class="co-step-badge">1</span>
+              <div>
+                <h2>Buyer Identity, Delivery Hub &amp; Clinical Setup</h2>
+                <p>Select Lagos branch pickup (FREE), nationwide insured freight, or international DHL air export.</p>
               </div>
-              <button type="button" id="coSignInBtn" class="btn btn-navy btn-sm" onclick="UEC.openLoginDrawer('login')">Sign In / Register →</button>
             </div>
 
-            <!-- Empty Cart Smart Concierge -->
-            <div class="co-section-card" id="emptyCartCard" style="display:none; border-color:rgba(212,30,40,0.28); background:linear-gradient(155deg,#ffffff 0%,#fff7f7 100%);">
-              <div class="co-section-head" style="margin-bottom:12px;">
-                <h2 class="co-section-title">Your Checkout Bag Is Empty</h2>
-                <a href="shop" class="btn btn-primary btn-sm">Browse Live Stock (82 Items) →</a>
-              </div>
-              <p style="color:var(--muted); margin:0 0 14px; font-size:0.88rem;">Quick-add a featured stock item or optical boutique frame below, or browse our full Excel-synced inventory:</p>
-              <div id="quickAddRow" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+            <div class="geo-detect-bar">
+              <span id="coGeoBadge">📍 Edge Geolocation: Checking region…</span>
+              <span style="color:#64748b; font-weight:600;">4 Lagos Branches · 36 States · Worldwide DHL</span>
             </div>
 
-            <form id="checkoutForm">
-              <!-- SECTION 1: Contact & Nationwide Logistics -->
-              <div class="co-section-card">
-                <div class="co-section-head">
-                  <h2 class="co-section-title"><span class="co-section-num">1</span>Buyer &amp; Nationwide Delivery</h2>
-                  <span class="bento-pill" id="coGeoBadge">📍 AUTO-DETECTING LOCATION…</span>
-                </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="coName">Full Name / Procurement Officer *</label>
+                <input id="coName" type="text" required placeholder="e.g. Dr. Emeka Okafor">
+              </div>
+              <div class="field">
+                <label for="coOrg">Hospital / Clinic / Company (Optional)</label>
+                <input id="coOrg" type="text" placeholder="Individual Patient or Clinic Name">
+              </div>
+              <div class="field">
+                <label for="coEmail">Email for Official Receipt / Invoice *</label>
+                <input id="coEmail" type="email" required placeholder="billing@clinic.com">
+              </div>
+              <div class="field">
+                <label for="coPhone">Phone / WhatsApp Hotline *</label>
+                <input id="coPhone" type="tel" required placeholder="e.g. 0805 619 9083">
+              </div>
+              <div class="field full">
+                <label for="coState">Delivery Destination / Collection Branch *</label>
+                <select id="coState">
+                  <option value="Self-Pickup — Victoria Island Flagship HQ" data-fee="0">Self-Pickup — Victoria Island Flagship HQ (Suite 101, Edo House) · FREE</option>
+                  <option value="Self-Pickup — Fola Agoro Branch (1 Fola Agoro St, Shomolu · 0805 619 9070)" data-fee="0">Self-Pickup — Fola Agoro Branch (1 Fola Agoro St, Shomolu) · FREE</option>
+                  <option value="Self-Pickup — Shomolu Branch (33 Shipeolu St, Palm Grove · 0805 619 9072)" data-fee="0">Self-Pickup — Shomolu Branch (33 Shipeolu St, Palm Grove, Lagos 102216) · FREE</option>
+                  <option value="Self-Pickup — Ajah Branch (Addo Rd, Eti-Osa, Lekki · 0805 619 9077)" data-fee="0">Self-Pickup — Ajah Branch (Addo Rd, Eti-Osa, Lekki 106104) · FREE</option>
+                  <option value="Lagos Island Delivery (VI / Ikoyi / Lekki / Ajah)" data-fee="6500" selected>Lagos Island (VI / Lekki / Ajah) · ₦6,500</option>
+                  <option value="Lagos Mainland Delivery (Fola Agoro / Shomolu / Yaba / Ikeja)" data-fee="8500">Lagos Mainland (Fola Agoro / Shomolu / Ikeja) · ₦8,500</option>
+                  <option value="South-West Insured Courier (Ogun, Oyo, Osun, Ondo, Ekiti)" data-fee="14000">South-West States (Ogun / Ibadan / Oyo / Ondo) · ₦14,000</option>
+                  <option value="South-South & South-East Freight (Benin, PH, Enugu, Warri, Uyo)" data-fee="22000">South-South &amp; South-East (Benin / PH / Enugu) · ₦22,000</option>
+                  <option value="Abuja FCT & North-Central Air Freight (Insured Crate)" data-fee="20000">Abuja FCT &amp; North-Central Air Freight · ₦20,000</option>
+                  <option value="Northern Nigeria Air Freight (Kaduna, Kano, Jos, Ilorin, Sokoto)" data-fee="28000">Northern Air Freight (Kaduna / Kano / Jos) · ₦28,000</option>
+                  <option value="International DHL / Air Export (West Africa / UK / US)" data-fee="95000">International DHL / Air Export · ₦95,000</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="coAddress">Street Address / Hospital Department *</label>
+                <input id="coAddress" type="text" required placeholder="e.g. Plot 12, Adeola Odeku St., Victoria Island, Lagos">
+              </div>
+              <div class="field">
+                <label for="coInstall">Biomedical Engineer Installation?</label>
+                <select id="coInstall">
+                  <option value="0">Standard Insured Crating (Delivery Only)</option>
+                  <option value="75000">Lagos On-Site Installation &amp; Calibration (+₦75,000)</option>
+                  <option value="185000">Nationwide Out-of-State Engineer Setup (+₦185,000)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="coNotes">Rx / Backorder / Delivery Note (Optional)</label>
+                <input id="coNotes" type="text" placeholder="Eyeglass Rx, split-shipment preference, or gate note">
+              </div>
+            </div>
 
-                <div class="form-grid">
-                  <div class="field">
-                    <label for="coName">Full Name / Procurement Officer *</label>
-                    <input id="coName" type="text" required placeholder="e.g. Dr. Emeka Okafor">
-                  </div>
-                  <div class="field">
-                    <label for="coOrg">Hospital / Clinic / Company (Optional)</label>
-                    <input id="coOrg" type="text" placeholder="Individual Patient or Clinic Name">
-                  </div>
-                  <div class="field">
-                    <label for="coEmail">Email for Official Receipt / Invoice *</label>
-                    <input id="coEmail" type="email" required placeholder="billing@clinic.com">
-                  </div>
-                  <div class="field">
-                    <label for="coPhone">Phone / WhatsApp Hotline *</label>
-                    <input id="coPhone" type="tel" required placeholder="e.g. 0805 619 9083">
-                  </div>
-                  <div class="field full">
-                    <label for="coState">Delivery Destination / Collection Branch *</label>
-                    <select id="coState">
-                      <option value="Self-Pickup — Victoria Island Flagship HQ" data-fee="0">Self-Pickup — Victoria Island Flagship HQ (Suite 101, Edo House) · FREE</option>
-                      <option value="Self-Pickup — Fola Agoro Branch (1 Fola Agoro St, Shomolu · 0805 619 9070)" data-fee="0">Self-Pickup — Fola Agoro Branch (1 Fola Agoro St, Shomolu) · FREE</option>
-                      <option value="Self-Pickup — Shomolu Branch (33 Shipeolu St, Palm Grove · 0805 619 9072)" data-fee="0">Self-Pickup — Shomolu Branch (33 Shipeolu St, Palm Grove, Lagos 102216) · FREE</option>
-                      <option value="Self-Pickup — Ajah Branch (Addo Rd, Eti-Osa, Lekki · 0805 619 9077)" data-fee="0">Self-Pickup — Ajah Branch (Addo Rd, Eti-Osa, Lekki 106104) · FREE</option>
-                      <option value="Lagos Island Delivery (VI / Ikoyi / Lekki / Ajah)" data-fee="6500" selected>Lagos Island (VI / Lekki / Ajah) · ₦6,500</option>
-                      <option value="Lagos Mainland Delivery (Fola Agoro / Shomolu / Yaba / Ikeja)" data-fee="8500">Lagos Mainland (Fola Agoro / Shomolu / Ikeja) · ₦8,500</option>
-                      <option value="South-West Insured Courier (Ogun, Oyo, Osun, Ondo, Ekiti)" data-fee="14000">South-West States (Ogun / Ibadan / Oyo / Ondo) · ₦14,000</option>
-                      <option value="South-South & South-East Freight (Benin, PH, Enugu, Warri, Uyo)" data-fee="22000">South-South &amp; South-East (Benin / PH / Enugu) · ₦22,000</option>
-                      <option value="Abuja FCT & North-Central Air Freight (Insured Crate)" data-fee="20000">Abuja FCT &amp; North-Central Air Freight · ₦20,000</option>
-                      <option value="Northern Nigeria Air Freight (Kaduna, Kano, Jos, Ilorin, Sokoto)" data-fee="28000">Northern Air Freight (Kaduna / Kano / Jos) · ₦28,000</option>
-                      <option value="International DHL / Air Export (West Africa / UK / US)" data-fee="95000">International DHL / Air Export · ₦95,000</option>
-                    </select>
-                  </div>
-                  <div class="field full">
-                    <label for="coAddress">Street Address / Hospital Department *</label>
-                    <input id="coAddress" type="text" required placeholder="e.g. Plot 12, Adeola Odeku St., Victoria Island, Lagos">
-                  </div>
-                  <div class="field">
-                    <label for="coInstall">Biomedical Engineer Installation?</label>
-                    <select id="coInstall">
-                      <option value="0">Standard Insured Crating (Delivery Only)</option>
-                      <option value="75000">Lagos On-Site Installation &amp; Calibration (+₦75,000)</option>
-                      <option value="185000">Nationwide Out-of-State Engineer Setup (+₦185,000)</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="coNotes">Rx / Backorder / Delivery Note (Optional)</label>
-                    <input id="coNotes" type="text" placeholder="Eyeglass Rx, split-shipment preference, or gate instructions">
-                  </div>
+            <div class="vat-toggle-strip">
+              <label for="coVatToggle">
+                <input id="coVatToggle" type="checkbox">
+                <span>Include 7.5% Nigeria Corporate VAT (FIRS Tax Invoice)</span>
+              </label>
+              <span style="font-size:0.74rem; font-weight:700; color:#64748b;">Optional for Institutional Procurement</span>
+            </div>
+
+            <div class="co-divider"></div>
+
+            <!-- STEP 2: GEO-ADAPTIVE PAYMENT METHOD MATRIX -->
+            <div class="co-step-head">
+              <span class="co-step-badge">2</span>
+              <div>
+                <h2>Choose Active Payment Gateway for Your Location</h2>
+                <p id="coGatewaySubhead">Select any payment rail below to open its dedicated settlement terminal right on this page.</p>
+              </div>
+            </div>
+
+            <div class="live-pill-bar">
+              <span class="live-dot" id="coLiveRailBadge">Verified Corporate &amp; Clinical Rails Active</span>
+              <span style="font-size:0.76rem; font-weight:800; color:#0b1f4d;" id="coRegionLabelChip">Nigeria · Fidelity Bank NIBSS · Paystack · 49 HMOs</span>
+            </div>
+
+            <!-- 5-CARD VISUAL PAYMENT RAIL MATRIX -->
+            <div class="geo-rail-grid" id="uecRailGrid" role="tablist" aria-label="Payment gateway options"></div>
+
+            <!-- ACTIVE PAYMENT TERMINAL BOX -->
+            <div id="uecActiveTerminal" class="sovereign-pay-box emerald-rail">
+              <!-- Dynamic Brand Row -->
+              <div class="card-brand-row">
+                <div>
+                  <div id="termTitle" style="font-size:0.95rem; font-weight:900; color:#040d24;">Fidelity Bank Instant Corporate Transfer &amp; Offline Settlement</div>
+                  <div id="termSub" style="font-size:0.78rem; color:#475569;">0% surcharge via NIBSS instant transfer to Unique Eye Centre Ltd — or request USD/GBP/EUR wire.</div>
                 </div>
+                <div class="card-brand-icons" id="termIcons"></div>
               </div>
 
-              <!-- SECTION 2: Payment Gateway Selector -->
-              <div class="co-section-card">
-                <div class="co-section-head">
-                  <h2 class="co-section-title"><span class="co-section-num">2</span>Select Payment Gateway</h2>
-                  <span style="font-size:0.78rem; color:var(--emerald); font-weight:800;">🔒 Direct Cloudflare Edge D1 Order Logging</span>
+              <!-- Locked Order Total Ribbon -->
+              <div class="locked-amount-ribbon">
+                <span class="lar-left">
+                  <span class="lar-logo-pill"><img src="media/uec-logo.svg" alt="Unique Eye Centre" style="height:17px; width:auto;"></span>
+                  <span id="larLabel">Locked Net Order Total (ERP Reserved)</span>
+                </span>
+                <span class="lar-amt">
+                  <span id="larMainAmt">₦0</span>
+                  <span class="lar-sub" id="larSubAmt">≈ $0.00 USD</span>
+                </span>
+              </div>
+
+              <!-- PANEL 1: FIDELITY BANK & OFFLINE SETTLEMENT -->
+              <div id="railPanelFidelity">
+                <div class="sub-rail-tabs" role="tablist" aria-label="Offline settlement channel">
+                  <button type="button" class="sub-rail-btn active" data-off-tab="bank_transfer" onclick="selectOfflineSubTab('bank_transfer')">🏦 Fidelity Bank (4011143531)</button>
+                  <button type="button" class="sub-rail-btn" data-off-tab="zelle_wise" onclick="selectOfflineSubTab('zelle_wise')">🌍 USD / GBP / EUR Wire</button>
+                  <button type="button" class="sub-rail-btn" data-off-tab="whatsapp_assisted" onclick="selectOfflineSubTab('whatsapp_assisted')">💬 WhatsApp / VI HQ Desk</button>
                 </div>
 
-                <div class="gw-accordion" id="gatewayAccordion"></div>
-
-                <!-- OFFLINE / MANUAL PAYMENT PANEL (FIDELITY BANK 4011143531 + REQUEST ACCOUNT -> PAY -> SUBMIT PROOF) -->
-                <div id="coOfflinePanel" style="display:none; padding:16px 18px; border-radius:16px; background:linear-gradient(155deg,#f5fbf8 0%,#ffffff 100%); border:1.5px solid rgba(5,150,105,0.28); margin-bottom:16px;">
-                  <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-                    <div>
-                      <div style="font-size:0.75rem; font-weight:900; color:#065f46; text-transform:uppercase; letter-spacing:0.06em;">🏦 Official Corporate Bank &amp; Offline Payment — Instant NIBSS Transfer</div>
-                      <div style="font-size:0.79rem; color:var(--muted); margin-top:2px;">Pay directly into Unique Eye Centre Ltd’s official Fidelity Bank corporate account below (0% surcharge), or request USD/GBP/EUR wire details, then place your order &amp; submit your transfer reference.</div>
-                    </div>
-                  </div>
-
-                  <!-- OFFICIAL FIDELITY BANK CORPORATE ACCOUNT CARD (MATCHING SIRAOS MONIEPOINT RAIL) -->
+                <!-- Sub-Tab 1A: Fidelity Bank Instant Copy Card -->
+                <div id="offSubBank">
                   <div id="coFidelityBankCard">
                     <div class="bank-detail-grid">
                       <div class="bank-detail-cell">
@@ -161,239 +996,371 @@
                       <div class="bank-detail-cell">
                         <small>Transfer Narration / Reference</small>
                         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                          <strong id="coPreNarration" style="font-family:var(--mono); font-size:0.86rem;">UEC-PAY</strong>
-                          <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.72rem;" onclick="const r=document.getElementById('coPreNarration')?.textContent||'UEC-PAY'; navigator.clipboard?.writeText(r); UEC.showToast('Reference ' + r + ' copied!')">Copy</button>
+                          <strong id="coPreNarration" style="font-family:var(--mono); font-size:0.86rem;">UEC-PENDING</strong>
+                          <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.72rem;" onclick="navigator.clipboard?.writeText(document.getElementById('coPreNarration')?.textContent || ''); UEC.showToast('Order reference copied!')">Copy</button>
                         </div>
                       </div>
                     </div>
-                    <div style="font-size:0.78rem; color:#334155; margin-bottom:13px;">
-                      <strong>Supported Instant Apps:</strong> Fidelity Mobile · GTBank · Zenith · Access · UBA · FirstBank · OPay · PalmPay · Kuda · Moniepoint · All Nigerian Banks (0% surcharge — confirms within seconds).
-                    </div>
-                  </div>
-
-                  <div style="font-size:0.78rem; font-weight:800; color:#0b1f4d; margin-bottom:8px;">1. Select Preferred Offline / Manual Settlement Option</div>
-                  <div id="coOfflineChannelGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:9px; margin-bottom:13px;">
-                    <button type="button" class="gw-item active" data-uec-off="bank_transfer" onclick="selectUecOfflineChannel('bank_transfer')" style="text-align:left; padding:11px 13px; cursor:pointer; margin:0;">
-                      <strong style="display:block; font-size:0.84rem; color:#000;">🏦 Fidelity Bank Direct Transfer</strong>
-                      <span style="display:block; font-size:0.73rem; color:var(--muted); margin-top:2px;">Instant NIBSS transfer to Fidelity Bank · 4011143531 · Unique Eye Centre Ltd</span>
-                    </button>
-                    <button type="button" class="gw-item" data-uec-off="zelle_wise" onclick="selectUecOfflineChannel('zelle_wise')" style="text-align:left; padding:11px 13px; cursor:pointer; margin:0;">
-                      <strong style="display:block; font-size:0.84rem; color:#000;">💸 OPay · Wise · Zelle · Diaspora</strong>
-                      <span style="display:block; font-size:0.73rem; color:var(--muted); margin-top:2px;">Transfer to Fidelity Bank 4011143531 or request USD/GBP/EUR diaspora transfer instructions</span>
-                    </button>
-                    <button type="button" class="gw-item" data-uec-off="hospital_lpo_proforma" onclick="selectUecOfflineChannel('hospital_lpo_proforma')" style="text-align:left; padding:11px 13px; cursor:pointer; margin:0;">
-                      <strong style="display:block; font-size:0.84rem; color:#000;">🧾 Hospital LPO / Pro-Forma Wire</strong>
-                      <span style="display:block; font-size:0.73rem; color:var(--muted); margin-top:2px;">Stamped Pro-Forma Invoice displaying Fidelity Bank (4011143531) for bursary sign-off</span>
-                    </button>
-                    <button type="button" class="gw-item" data-uec-off="whatsapp_assisted" onclick="selectUecOfflineChannel('whatsapp_assisted')" style="text-align:left; padding:11px 13px; cursor:pointer; margin:0;">
-                      <strong style="display:block; font-size:0.84rem; color:#000;">💬 Direct WhatsApp / VI HQ Desk</strong>
-                      <span style="display:block; font-size:0.73rem; color:var(--muted); margin-top:2px;">Confirm Fidelity Bank transfer or request international account via 0803 346 6876</span>
-                    </button>
-                  </div>
-                  <div class="form-grid" style="margin-bottom:12px;">
-                    <div class="field">
-                      <label for="coOfflineCurrency">2. Preferred Settlement Currency</label>
-                      <select id="coOfflineCurrency">
-                        <option value="NGN">🇳🇬 NGN — Fidelity Bank (4011143531)</option>
-                        <option value="USD">🇺🇸 USD — Request Domiciliary / Wire</option>
-                        <option value="GBP">🇬🇧 GBP — Request UK / GBP Account</option>
-                        <option value="EUR">🇪🇺 EUR — Request SEPA / EUR Wire</option>
-                        <option value="INTL">🌍 Other Currency / Intl Wire</option>
-                      </select>
-                    </div>
-                    <div class="field">
-                      <label for="coOfflineNote">Transfer Reference or Note (Optional)</label>
-                      <input id="coOfflineNote" type="text" placeholder="e.g. Fidelity ref or USD wire note">
-                    </div>
-                  </div>
-                  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; padding-top:10px; border-top:1px solid #d1fae5; font-size:0.75rem; color:#1e293b;">
-                    <div style="background:#fff; padding:9px 10px; border-radius:10px; border:1px solid #e2e8f0;"><strong style="display:block; color:var(--navy);">1. Reserve Order</strong>Stock &amp; Order Ref (<code>UEC-…</code>) locked in D1 immediately.</div>
-                    <div style="background:#fff; padding:9px 10px; border-radius:10px; border:1px solid #e2e8f0;"><strong style="display:block; color:var(--navy);">2. Transfer to Fidelity</strong>Pay <strong>4011143531</strong> (Unique Eye Centre Ltd) or request USD/GBP/EUR wire.</div>
-                    <div style="background:#fff; padding:9px 10px; border-radius:10px; border:1px solid #e2e8f0;"><strong style="display:block; color:var(--navy);">3. Submit Proof</strong>Enter transfer ref for verified receipt &amp; immediate dispatch.</div>
-                  </div>
-                </div>
-
-                <div id="coHmoPanel" style="display:none; padding:14px 16px; border-radius:14px; background:#fff5f6; border:1.5px solid rgba(212,30,40,0.24); margin-bottom:16px;">
-                  <div style="font-size:0.74rem; font-weight:900; color:var(--crimson); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">🛡️ Select Accredited Eye Care HMO (49 HMOs Accepted)</div>
-                  <div class="form-grid">
-                    <div class="field">
-                      <label for="coHmoProvider">Accredited HMO Partner *</label>
-                      <select id="coHmoProvider"></select>
-                    </div>
-                    <div class="field">
-                      <label for="coHmoEnrollee">Enrollee / Policy Number *</label>
-                      <input id="coHmoEnrollee" type="text" placeholder="e.g. AXA/2026/004192">
+                    <div style="font-size:0.76rem; color:#475569; line-height:1.48; margin-bottom:12px;">
+                      <strong>Supported Instant Apps:</strong> Fidelity Mobile · OPay · GTBank · Zenith · Access · UBA · FirstBank · PalmPay · Kuda · Moniepoint · All Nigerian Banks (0% surcharge — confirms within seconds).
                     </div>
                   </div>
                 </div>
 
-                <div style="padding:12px 14px; border-radius:14px; background:#f6f9fe; border:1px solid var(--line); margin-bottom:16px;">
-                  <label style="display:flex; align-items:center; gap:10px; font-size:0.84rem; font-weight:700; color:var(--ink-2); cursor:pointer;">
-                    <input type="checkbox" id="coVatToggle">
-                    <span>Include Nigeria 7.5% VAT Breakdown on Official Tax Invoice / Hospital LPO</span>
-                  </label>
+                <!-- Sub-Tab 1B: International USD/GBP/EUR Domiciliary & Diaspora Wire -->
+                <div id="offSubIntl" style="display:none;">
+                  <div class="rail-info-strip">
+                    <strong>🌍 International &amp; Diaspora Settlement (Wise · Zelle · SWIFT / Domiciliary):</strong><br>
+                    Select your preferred foreign currency below and lock your order — Unique Eye Centre’s Victoria Island Accounts Desk immediately dispatches official receiving wire details to your email &amp; WhatsApp while reserving your warehouse stock.
+                  </div>
+                  <div class="field" style="margin-bottom:12px;">
+                    <label for="coOfflineCurrency">Preferred International Settlement Currency</label>
+                    <select id="coOfflineCurrency">
+                      <option value="NGN">🇳🇬 NGN — Fidelity Bank (4011143531)</option>
+                      <option value="USD">🇺🇸 USD — Domiciliary / US Wire Account</option>
+                      <option value="GBP">🇬🇧 GBP — UK Transfer / GBP Domiciliary</option>
+                      <option value="EUR">🇪🇺 EUR — Eurozone SEPA / IBAN Wire</option>
+                      <option value="INTL">🌍 Other Local Currency / International Wire</option>
+                    </select>
+                  </div>
                 </div>
 
-                <div id="coErrorBox" style="display:none; padding:12px 14px; border-radius:12px; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:0.84rem; font-weight:700; margin-bottom:12px;"></div>
+                <!-- Sub-Tab 1C: Direct WhatsApp / VI HQ Desk -->
+                <div id="offSubDesk" style="display:none;">
+                  <div class="rail-info-strip">
+                    <strong>💬 Guided Settlement with Victoria Island HQ &amp; Accounts Desk:</strong><br>
+                    Lock your warehouse allocation now and complete confirmation live with our Accounts &amp; Procurement Desk on <strong>WhatsApp 0803 346 6876</strong> or <strong>Front Desk 0805 619 9083</strong>. Transfers settle directly to <strong>Fidelity Bank · 4011143531 · Unique Eye Centre Ltd</strong>.
+                  </div>
+                </div>
 
-                <button type="submit" id="placeOrderBtn" class="btn btn-primary btn-flash btn-lg btn-block">
-                  🔒 Confirm &amp; Place Order →
-                </button>
-                <div style="text-align:center; margin-top:10px; font-size:0.76rem; color:var(--muted); font-weight:700;">
-                  Factory-Serialized OEM Authenticity · In-Stock Units Reserved Immediately · Backorders Scheduled Automatically
+                <div class="field" style="margin-bottom:14px;">
+                  <label for="coOfflineNote">Transfer Reference or Accounts Desk Note (Optional)</label>
+                  <input id="coOfflineNote" type="text" placeholder="e.g. Paid via Fidelity Mobile / OPay or request USD wire details">
                 </div>
               </div>
-            </form>
-          </div>
 
-          <!-- RIGHT COLUMN: Portable Order & Backorder Summary -->
-          <aside class="co-summary-card">
-            <div class="co-summary-top">
-              <h2>Order Summary (<span id="coItemCount">0</span>)</h2>
-              <a href="cart">← Edit / Preview Cart</a>
+              <!-- PANEL 2: PAYSTACK & FLUTTERWAVE -->
+              <div id="railPanelLocalCards" style="display:none;">
+                <div class="sub-rail-tabs two-col" role="tablist" aria-label="Nigerian instant card rail">
+                  <button type="button" class="sub-rail-btn active" data-local-tab="paystack" onclick="selectLocalSubTab('paystack')">⚡ Paystack Nigeria (Cards · USSD)</button>
+                  <button type="button" class="sub-rail-btn" data-local-tab="flutterwave" onclick="selectLocalSubTab('flutterwave')">🌍 Flutterwave Africa (NGN/USD/GBP)</button>
+                </div>
+                <div class="rail-info-strip" id="localRailDesc">
+                  <strong>Paystack Nigeria Instant Settlement:</strong> Pay seamlessly using Nigerian Verve, Visa, Mastercard, Apple Pay, GTBank/Zenith/Access Instant Bank Transfer, or USSD — your order is logged live into Cloudflare Edge D1 with immediate warehouse dispatch allocation.
+                </div>
+              </div>
+
+              <!-- PANEL 3: PAYPAL & GLOBAL CARDS / STRIPE -->
+              <div id="railPanelGlobalPay" style="display:none;">
+                <div class="sub-rail-tabs two-col" role="tablist" aria-label="International card and PayPal rail">
+                  <button type="button" class="sub-rail-btn active" data-global-tab="paypal" onclick="selectGlobalSubTab('paypal')">🅿️ PayPal Express (USD / GBP / EUR)</button>
+                  <button type="button" class="sub-rail-btn" data-global-tab="stripe" onclick="selectGlobalSubTab('stripe')">💳 Stripe 3DS Global Cards &amp; Apple Pay</button>
+                </div>
+                <div class="rail-info-strip" id="globalRailDesc">
+                  <strong>PayPal Global &amp; Diaspora Checkout:</strong> Ideal for UK, US, Canada, and EU family eye-care sponsors and international NGOs equipping Nigerian eye clinics — locked foreign-currency quote with immediate ERP invoice generation.
+                </div>
+              </div>
+
+              <!-- PANEL 4: ACCREDITED HMO BILLING (49 HMOs) -->
+              <div id="railPanelHmo" style="display:none;">
+                <div class="rail-info-strip" style="background:#fff5f6; border-color:rgba(212,30,40,0.22); color:#7f1d1d;">
+                  <strong>🛡️ 49 Accredited Eye Care HMOs Accepted:</strong> Select your HMO partner and enter your Enrollee ID below — our Victoria Island HMO Desk instantly verifies optical frame, prescription lens, and diagnostic coverage.
+                </div>
+                <div class="form-grid" style="margin-bottom:14px;">
+                  <div class="field full">
+                    <label for="coHmoProvider">Accredited HMO Partner *</label>
+                    <select id="coHmoProvider"></select>
+                  </div>
+                  <div class="field">
+                    <label for="coHmoEnrollee">Enrollee / Policy ID Number</label>
+                    <input id="coHmoEnrollee" type="text" placeholder="e.g. AXA/LAG/2026/00482">
+                  </div>
+                  <div class="field">
+                    <label for="coHmoPaCode">Pre-Authorization / PA Code (Optional)</label>
+                    <input id="coHmoPaCode" type="text" placeholder="Leave blank if desk should request">
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL 5: HOSPITAL LPO & PRO-FORMA INVOICE -->
+              <div id="railPanelLpo" style="display:none;">
+                <div class="rail-info-strip">
+                  <strong>🧾 Institutional LPO &amp; Stamped Pro-Forma Invoice:</strong> Immediately locks available warehouse stock and backorder slots while generating a formal Pro-Forma Invoice displaying <strong>Unique Eye Centre Ltd · Fidelity Bank · 4011143531</strong> for Bursary / Procurement sign-off.
+                </div>
+                <div class="form-grid" style="margin-bottom:14px;">
+                  <div class="field">
+                    <label for="coLpoRef">Hospital LPO / PO Number (Optional)</label>
+                    <input id="coLpoRef" type="text" placeholder="e.g. LUTH/PROC/2026/084">
+                  </div>
+                  <div class="field">
+                    <label for="coLpoTerms">Institutional Settlement Window</label>
+                    <select id="coLpoTerms">
+                      <option value="Immediate Fidelity Bank Wire">Immediate Wire (Fidelity Bank 4011143531)</option>
+                      <option value="14-Day Hospital Credit Terms">14-Day Approved Hospital Credit</option>
+                      <option value="30-Day Ministry / NGO LPO">30-Day Ministry / Teaching Hospital LPO</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- UNIFIED SUBMIT ACTION BUTTON -->
+              <button type="submit" class="co-cta-primary emerald-cta" id="placeOrderBtn">
+                🏦 Complete Order &amp; Lock Fidelity Bank Transfer (4011143531) →
+              </button>
+
+              <div id="coErrorBox" style="display:none; margin-top:12px; padding:12px 14px; border-radius:12px; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:0.83rem; font-weight:700;"></div>
+
+              <div class="co-sec-foot">
+                <span>🛡️ Cloudflare Edge D1 ERP · Instant Warehouse Stock Reservation</span>
+                <span>Authentic Keeler UK &amp; OEM Warranty</span>
+              </div>
+
+              <!-- 3-STEP SETTLEMENT FLOW + QUICK LOOKUP (SHOWN FOR FIDELITY / OFFLINE & LPO) -->
+              <div id="coOfflineExtras">
+                <div class="offline-steps">
+                  <div class="offline-step"><b>1. Stock &amp; Ref Locked</b>Order ID (<code>UEC-…</code>) saved immediately in our Cloudflare D1 ERP.</div>
+                  <div class="offline-step"><b>2. Transfer to Fidelity</b>Pay <strong>4011143531</strong> (Unique Eye Centre Ltd) or request USD/GBP/EUR wire.</div>
+                  <div class="offline-step"><b>3. Proof → Dispatch</b>Submit transfer reference for verified receipt &amp; immediate dispatch.</div>
+                </div>
+                <div class="offline-lookup-box">
+                  <details id="uecQuickLookup">
+                    <summary style="cursor:pointer; font-size:0.81rem; font-weight:800; color:#0b1f4d;">
+                      🔎 Already placed an Offline Order? Check Live Status or Submit Payment Proof
+                    </summary>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:11px;">
+                      <input id="uecLookupInput" type="text" placeholder="Enter Order Ref (e.g. UEC-20261218-4821)" style="flex:1 1 210px; padding:9px 12px; border-radius:10px; border:1.5px solid #cbd5e1; font-size:0.83rem; font-family:var(--mono);">
+                      <button type="button" class="btn btn-navy btn-sm" onclick="quickLookupUecOrder()">Check Live Status →</button>
+                    </div>
+                    <div id="uecLookupResult" style="margin-top:10px; font-size:0.81rem;"></div>
+                  </details>
+                </div>
+              </div>
             </div>
-            <div class="free-ship-wrap" id="coFreeShipBar"></div>
-            <div id="coBackorderSummaryBanner" style="display:none; padding:11px 16px; background:#fffbeb; border-bottom:1px solid #fde68a; color:#92400e; font-size:0.78rem; font-weight:800; line-height:1.45;">
-              ⏳ <strong>Backorder Items Included:</strong> Available in-stock units dispatch immediately; remaining backorder quantities are reserved with guaranteed lead times printed on your official invoice.
+
+            <div class="return-footer-bar">
+              <a href="cart" style="color:#0b1f4d; font-weight:800; text-decoration:none;">← Return to Cart &amp; AI Optimizer</a>
+              <a href="shop" style="color:#64748b; font-weight:700; text-decoration:none;">Browse Live Ophthalmic Stock →</a>
             </div>
-            <div class="co-summary-body">
-              <div id="coCartList" style="display:grid; gap:10px; max-height:360px; overflow-y:auto; margin-bottom:14px;"></div>
-
-              <!-- Totals -->
-              <div style="border-top:1px solid var(--line); padding-top:14px; display:grid; gap:8px; font-size:0.87rem;">
-                <div class="summary-row" style="margin:0;"><span>Items Subtotal</span><strong id="coSub">₦0</strong></div>
-                <div class="summary-row" style="margin:0;"><span>Delivery Logistics</span><strong id="coShip">₦0</strong></div>
-                <div class="summary-row" id="coInstRow" style="margin:0; display:none;"><span>Engineer Installation</span><strong id="coInstAmt">₦0</strong></div>
-                <div class="summary-row" id="coVatRow" style="margin:0; display:none;"><span>Nigeria VAT (7.5%)</span><strong id="coVatAmt">₦0</strong></div>
-                <div class="summary-row total" style="margin:6px 0 0; padding-top:12px; border-top:1.5px solid var(--line-strong);">
-                  <span>Total Due</span>
-                  <span id="coGrand">₦0</span>
-                </div>
-                <div id="coApproxAlt" style="text-align:right; font-size:0.74rem; color:var(--muted); font-weight:700;"></div>
-              </div>
-
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px;">
-                <a href="shop" class="btn btn-outline btn-sm">← Continue Shopping</a>
-                <a href="orders" class="btn btn-outline btn-sm">📦 Track Orders</a>
-              </div>
-
-              <div class="co-trust-grid">
-                <div class="co-trust-chip">🔒 256-Bit SSL</div>
-                <div class="co-trust-chip">★ Keeler Genuine</div>
-                <div class="co-trust-chip">⏳ Backorder Protected</div>
-                <div class="co-trust-chip">☎ 0805 619 9083</div>
-              </div>
-            </div>
-          </aside>
+          </form>
         </div>
 
-        <!-- OFFICIAL STAMPED RECEIPT / BACKORDER INVOICE VIEW -->
-        <div id="checkoutSuccessView" style="display:none; max-width:900px; margin:0 auto;">
-          <div class="invoice-paper" id="printableInvoice">
-            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-bottom:18px; border-bottom:2px solid #0b1f4d; margin-bottom:20px;">
-              <div style="display:flex; align-items:center; gap:12px;">
-                <img src="media/uec-logo.svg" alt="Unique Eye Centre Logo" style="width:64px; height:40px; object-fit:contain;">
-                <div>
-                  <strong style="font-family:var(--font-display); font-size:1.35rem; color:#000; display:block;">UNIQUE EYE CENTRE LIMITED</strong>
-                  <span style="font-size:0.78rem; color:var(--muted); display:block;">Medical &amp; Optical Supplies Ltd. · Est. 1987 · MD: Dr. Joe Owie, OD, FNOA</span>
-                  <span style="font-size:0.76rem; color:var(--muted); display:block;">Suite 101, Edo House, Ahmadu Bello Way, Victoria Island, Lagos</span>
-                </div>
+        <!-- RIGHT COLUMN: STICKY CLINICAL ORDER SUMMARY -->
+        <aside class="co-panel co-summary-pin">
+          <div class="co-sum-head">
+            <h2>Order Summary</h2>
+            <span class="co-sum-pill"><span id="coItemCount">0</span> items</span>
+          </div>
+
+          <div class="free-ship-wrap" id="coFreeShipBar" style="padding:0 0 12px; border-bottom:1px solid #edf1f7; margin-bottom:12px;"></div>
+
+          <div id="coBackorderSummaryBanner" style="display:none; padding:11px 13px; border-radius:13px; background:#fffbeb; border:1px solid #fde68a; color:#92400e; font-size:0.77rem; font-weight:800; line-height:1.45; margin-bottom:13px;">
+            ⏳ <strong>Backorder Items Included:</strong> Available in-stock units dispatch immediately; remaining backorder quantities are reserved with guaranteed lead times printed on your official invoice.
+          </div>
+
+          <div id="coCartList" style="display:grid; gap:10px; max-height:360px; overflow-y:auto; margin-bottom:14px;"></div>
+
+          <!-- Itemized Totals -->
+          <div style="border-top:1px solid #e6ecf5; padding-top:14px; display:grid; gap:7px; font-size:0.86rem;">
+            <div class="summary-row" style="margin:0;"><span>Items Subtotal</span><strong id="coSub">₦0</strong></div>
+            <div class="summary-row" style="margin:0;"><span>Delivery Logistics</span><strong id="coShip">₦0</strong></div>
+            <div class="summary-row" id="coInstRow" style="margin:0; display:none;"><span>Engineer Installation</span><strong id="coInstAmt">₦0</strong></div>
+            <div class="summary-row" id="coVatRow" style="margin:0; display:none;"><span>Nigeria VAT (7.5%)</span><strong id="coVatAmt">₦0</strong></div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:8px; padding-top:12px; border-top:1.5px solid #cbd5e1;">
+              <div>
+                <strong style="font-size:1.02rem; color:#040d24;">Total Due</strong>
+                <div id="coApproxAlt" style="font-size:0.73rem; color:#64748b; font-weight:700; margin-top:2px;"></div>
               </div>
-              <div style="text-align:right;">
-                <span class="invoice-stamp" id="invStamp">VERIFIED ORDER RECEIPT</span>
-                <div style="font-family:var(--mono); font-size:0.98rem; font-weight:900; color:#000; margin-top:8px;" id="invRef">UEC-XXXX</div>
-                <div style="font-size:0.76rem; color:var(--muted);" id="invDate"></div>
-              </div>
-            </div>
-
-            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:20px; font-size:0.86rem;">
-              <div style="background:#f6f8fc; padding:14px 16px; border-radius:14px;">
-                <div style="font-size:0.7rem; font-weight:900; color:var(--crimson); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Billed / Shipped To</div>
-                <div id="invBuyerBlock" style="line-height:1.55; color:#000;"></div>
-              </div>
-              <div style="background:#f6f8fc; padding:14px 16px; border-radius:14px;">
-                <div style="font-size:0.7rem; font-weight:900; color:var(--crimson); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Payment &amp; Fulfillment</div>
-                <div id="invPayBlock" style="line-height:1.55; color:#000;"></div>
-              </div>
-            </div>
-
-            <div id="invBackorderBanner" style="display:none; padding:12px 16px; border-radius:12px; background:#fffbeb; border:1px solid #fcd34d; color:#92400e; font-size:0.83rem; font-weight:700; margin-bottom:16px;"></div>
-
-            <div class="admin-table-wrap" style="margin-bottom:18px;">
-              <table class="admin-table">
-                <thead>
-                  <tr><th>DESCRIPTION / SKU</th><th>QTY</th><th>FULFILLMENT &amp; LEAD TIME</th><th>UNIT PRICE</th><th>LINE TOTAL</th></tr>
-                </thead>
-                <tbody id="invItemsBody"></tbody>
-              </table>
-            </div>
-
-            <div style="display:flex; justify-content:flex-end; margin-bottom:20px;">
-              <div style="width:min(340px,100%); display:grid; gap:6px; font-size:0.88rem;" id="invTotalsBlock"></div>
-            </div>
-
-            <div style="padding:14px 16px; border-radius:14px; background:#eff6ff; border:1px solid #cce0ff; font-size:0.8rem; color:var(--navy); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-              <span>✓ Logged directly in Unique Eye Centre Cloudflare Edge D1 ERP · Front Desk: <strong>0805 619 9083</strong> · MD: <strong>0803 346 6876</strong></span>
-              <strong style="color:var(--emerald);">Authentic OEM Warranty Guaranteed</strong>
+              <strong id="coGrand" style="font-family:var(--font-display); font-size:1.68rem; color:#0b1f4d; letter-spacing:-0.03em; font-variant-numeric:tabular-nums;">₦0</strong>
             </div>
           </div>
 
-          <!-- OFFLINE ACCOUNT REQUEST & TRANSFER PROOF SUBMISSION PANEL (SHOWN FOR OFFLINE/MANUAL ORDERS) -->
-          <div id="invOfflineActionsBox" class="no-print" style="display:none; margin-top:20px;"></div>
-
-          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:22px;" class="no-print">
-            <a id="invTrackLiveBtn" href="orders" class="btn btn-navy btn-lg">📦 Track Order Live →</a>
-            <button type="button" onclick="window.print()" class="btn btn-outline btn-lg">🖨 Print / Save PDF</button>
-            <a id="invWaDispatch" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-flash btn-lg">💬 Dispatch Copy on WhatsApp</a>
-            <a id="invEmailCopy" href="#" class="btn btn-outline btn-lg">✉ Email Sales Copy</a>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px;">
+            <a href="shop" class="btn btn-outline btn-sm">← Continue Shopping</a>
+            <a href="orders" class="btn btn-outline btn-sm">📦 Track Orders</a>
           </div>
+
+          <div class="co-buyer-guarantee">
+            <strong>Unique Eye Centre Clinical Buyer Guarantee</strong>
+            <div>✓ Official stamped ERP receipt &amp; instant stock lock</div>
+            <div>✓ Genuine Keeler UK &amp; authorized OEM warranty</div>
+            <div>✓ Split-shipment backorder lead-time guarantee</div>
+            <div>✓ Victoria Island HQ Hotline: <strong>0805 619 9083</strong></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- OFFICIAL STAMPED RECEIPT / BACKORDER INVOICE VIEW -->
+    <div id="checkoutSuccessView" style="display:none; max-width:920px; margin:0 auto;">
+      <div class="invoice-paper" id="printableInvoice" style="border-radius:24px; box-shadow:0 24px 64px -26px rgba(11,31,77,0.16);">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-bottom:18px; border-bottom:2px solid #0b1f4d; margin-bottom:20px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <img src="media/uec-logo.svg" alt="Unique Eye Centre Logo" style="width:64px; height:40px; object-fit:contain;">
+            <div>
+              <strong style="font-family:var(--font-display); font-size:1.35rem; color:#000; display:block;">UNIQUE EYE CENTRE LIMITED</strong>
+              <span style="font-size:0.78rem; color:var(--muted); display:block;">Medical &amp; Optical Supplies Ltd. · Est. 1987 · MD: Dr. Joe Owie, OD, FNOA</span>
+              <span style="font-size:0.76rem; color:var(--muted); display:block;">Suite 101, Edo House, Ahmadu Bello Way, Victoria Island, Lagos</span>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <span class="invoice-stamp" id="invStamp">VERIFIED ORDER RECEIPT</span>
+            <div style="font-family:var(--mono); font-size:0.98rem; font-weight:900; color:#000; margin-top:8px;" id="invRef">UEC-XXXX</div>
+            <div style="font-size:0.76rem; color:var(--muted);" id="invDate"></div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:20px; font-size:0.86rem;">
+          <div style="background:#f6f8fc; padding:14px 16px; border-radius:14px;">
+            <div style="font-size:0.7rem; font-weight:900; color:var(--crimson); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Billed / Shipped To</div>
+            <div id="invBuyerBlock" style="line-height:1.55; color:#000;"></div>
+          </div>
+          <div style="background:#f6f8fc; padding:14px 16px; border-radius:14px;">
+            <div style="font-size:0.7rem; font-weight:900; color:var(--crimson); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Payment &amp; Fulfillment</div>
+            <div id="invPayBlock" style="line-height:1.55; color:#000;"></div>
+          </div>
+        </div>
+
+        <div id="invBackorderBanner" style="display:none; padding:12px 16px; border-radius:12px; background:#fffbeb; border:1px solid #fcd34d; color:#92400e; font-size:0.83rem; font-weight:700; margin-bottom:16px;"></div>
+
+        <div class="admin-table-wrap" style="margin-bottom:18px;">
+          <table class="admin-table">
+            <thead>
+              <tr><th>DESCRIPTION / SKU</th><th>QTY</th><th>FULFILLMENT &amp; LEAD TIME</th><th>UNIT PRICE</th><th>LINE TOTAL</th></tr>
+            </thead>
+            <tbody id="invItemsBody"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-bottom:20px;">
+          <div style="width:min(340px,100%); display:grid; gap:6px; font-size:0.88rem;" id="invTotalsBlock"></div>
+        </div>
+
+        <div style="padding:14px 16px; border-radius:14px; background:#eff6ff; border:1px solid #cce0ff; font-size:0.8rem; color:var(--navy); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <span>✓ Logged directly in Unique Eye Centre Cloudflare Edge D1 ERP · Front Desk: <strong>0805 619 9083</strong> · MD: <strong>0803 346 6876</strong></span>
+          <strong style="color:var(--emerald);">Authentic OEM Warranty Guaranteed</strong>
         </div>
       </div>
-    </section>
+
+      <div id="invOfflineActionsBox" style="display:none; margin-top:18px;"></div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:20px;">
+        <button type="button" class="btn btn-navy" onclick="window.print()">🖨️ Print / Save Official PDF Invoice</button>
+        <a id="invWaDispatch" href="#" target="_blank" rel="noopener" class="btn btn-primary">💬 Send Invoice to VI HQ Dispatch (WhatsApp) →</a>
+        <a id="invEmailCopy" href="#" class="btn btn-outline">✉ Email Copy to Accounts Desk</a>
+        <a id="invTrackLiveBtn" href="orders" class="btn btn-outline">📦 Track Order Live →</a>
+      </div>
+    </div>
   </main>
 
   <div id="uecFooterHost"></div>
-
-  <script src="core.js?v=6.2"></script>
+  <script src="core.js?v=6.6"></script>
   <script>
-    const UEC_FIDELITY_BANK = {
-      bankName: 'Fidelity Bank',
-      accountName: 'Unique Eye Centre Ltd',
-      accountNumber: '4011143531',
-      channels: 'Fidelity Mobile · GTBank · Zenith · Access · UBA · FirstBank · OPay · PalmPay · Kuda · Moniepoint · All Nigerian Banks'
-    };
-
-    const GATEWAYS = [
-      { id: 'Offline / Manual Payment (Fidelity Bank 4011143531 · Bank Transfer · Wire · Invoice)', title: '🏦 Offline / Bank Transfer (Fidelity Bank · 4011143531)', badge: '0% Fee · Instant NIBSS', badgeClass: 'ng', desc: 'Transfer directly to Unique Eye Centre Ltd — Fidelity Bank (4011143531) with 0% surcharge, or request USD/GBP/EUR wire details and submit your transfer reference for immediate dispatch.' },
-      { id: 'Paystack Nigeria (Cards · Bank Transfer · USSD)', title: 'Paystack Nigeria', badge: 'NGN · Instant', badgeClass: 'ng', desc: 'Pay instantly with Nigerian Verve, Visa, Mastercard, GTBank/Zenith/Access Instant Transfer, or USSD.' },
-      { id: 'Flutterwave Africa & Global (NGN/USD/GBP/EUR)', title: 'Flutterwave Multi-Currency', badge: 'NGN / USD / GBP', badgeClass: 'ng', desc: 'Supports Naira cards, USD/GBP/EUR international hospital cards, and mobile wallets across Africa.' },
-      { id: 'OPay / Direct NIBSS Corporate Transfer (Fidelity Bank 4011143531)', title: 'OPay & Direct NIBSS Transfer (Fidelity Bank)', badge: 'Zero Fee · Instant', badgeClass: 'ng', desc: 'Direct corporate bank settlement to Unique Eye Centre Ltd — Fidelity Bank (4011143531) — instant invoice clearance via Victoria Island HQ.' },
-      { id: 'PayPal Global Checkout (Diaspora & USD)', title: 'PayPal International', badge: 'USD / GBP / EUR', badgeClass: 'gl', desc: 'Ideal for diaspora family eye-care sponsors and international NGOs equipping Nigerian eye clinics.' },
-      { id: 'Stripe 3DS Global Card Rail', title: 'Stripe Global Cards & Apple Pay', badge: '3D-Secure Global', badgeClass: 'gl', desc: 'International corporate Visa, Mastercard, and Amex processing with 256-bit 3D-Secure verification.' },
-      { id: 'Hospital LPO / Institutional Pro-Forma Invoice', title: 'Hospital LPO / Pro-Forma Request', badge: 'Teaching Hospitals & NGOs', badgeClass: 'lpo', desc: 'Reserve live stock & backorder queue immediately and generate a stamped Pro-Forma Invoice for Bursary / Procurement sign-off.' },
-      { id: 'Accredited HMO Billing Authorization (49 HMOs)', title: 'Accredited HMO Eye Care Billing', badge: '49 HMOs Accepted', badgeClass: 'ng', desc: 'For optical frames, prescription lenses, and clinical eye care covered by any of our 49 accredited HMOs — select your HMO below for instant desk pre-authorization.' }
+    /* ── Payment Rail Matrix Definitions (siraOS Geo-Smart Pattern) ── */
+    const RAIL_DEFS = [
+      {
+        key: 'fidelity',
+        name: 'Fidelity Bank & Offline Transfer',
+        badge: '0% Fee · Recommended',
+        badgeClass: '',
+        recommended: true,
+        sub: 'Instant NIBSS transfer to Fidelity Bank (4011143531 · Unique Eye Centre Ltd), OPay, or USD/GBP/EUR wire.',
+        icons: [
+          { src: '../media/brand/bank_wire.svg', alt: 'Bank Transfer' },
+          { src: '../media/brand/opay.svg', alt: 'OPay' }
+        ],
+        termTitle: 'Fidelity Bank Instant Corporate Transfer & Offline Settlement',
+        termSub: '0% surcharge via NIBSS instant transfer to Unique Eye Centre Ltd — or switch tab for USD/GBP/EUR wire.',
+        emeraldTheme: true
+      },
+      {
+        key: 'local_cards',
+        name: 'Paystack & Flutterwave',
+        badge: 'NGN · Instant',
+        badgeClass: '',
+        recommended: false,
+        sub: 'Nigerian Verve, Visa, Mastercard, Apple Pay, USSD & African multi-currency instant rails.',
+        icons: [
+          { src: '../media/brand/paystack.svg', alt: 'Paystack' },
+          { src: '../media/brand/flutterwave.svg', alt: 'Flutterwave' },
+          { src: '../media/brand/visa.svg', alt: 'Visa' },
+          { src: '../media/brand/mastercard.svg', alt: 'Mastercard' }
+        ],
+        termTitle: 'Paystack Nigeria & Flutterwave Instant Settlement',
+        termSub: 'Verified card, bank transfer, and USSD checkout with live Cloudflare Edge D1 inventory reservation.',
+        emeraldTheme: false
+      },
+      {
+        key: 'global_pay',
+        name: 'PayPal & Global Cards',
+        badge: 'USD / GBP / EUR',
+        badgeClass: '',
+        recommended: false,
+        sub: 'PayPal Express & Stripe 3DS international cards for diaspora sponsors & global clinics.',
+        icons: [
+          { src: '../media/brand/paypal.svg', alt: 'PayPal' },
+          { src: '../media/brand/visa.svg', alt: 'Visa' },
+          { src: '../media/brand/mastercard.svg', alt: 'Mastercard' },
+          { src: '../media/brand/apple_pay.svg', alt: 'Apple Pay' }
+        ],
+        termTitle: 'PayPal Express & Stripe 3DS International Checkout',
+        termSub: 'Built for US, UK, EU, and Canada family eye-care sponsors and international hospital procurement.',
+        emeraldTheme: false
+      },
+      {
+        key: 'hmo',
+        name: 'Accredited HMO Billing',
+        badge: '49 HMOs Accepted',
+        badgeClass: 'crimson',
+        recommended: false,
+        sub: 'Optical frames, prescription lenses & eye care billed via AXA Mansard, Hygeia, Leadway & 46 more.',
+        iconChip: '🛡️',
+        termTitle: 'Accredited HMO Eye Care Pre-Authorization & Billing',
+        termSub: 'Instant routing to Victoria Island HMO Desk across all 49 accredited health maintenance organizations.',
+        emeraldTheme: false
+      },
+      {
+        key: 'lpo',
+        name: 'Hospital LPO / Pro-Forma',
+        badge: 'B2B · 14–30 Days',
+        badgeClass: '',
+        recommended: false,
+        sub: 'Stamped Pro-Forma Invoice displaying Fidelity Bank (4011143531) for Teaching Hospitals, NGOs & Ministries.',
+        iconChip: '🧾',
+        termTitle: 'Hospital LPO & Institutional Pro-Forma Invoice',
+        termSub: 'Lock warehouse stock & backorder slots immediately and download a bursary-ready stamped invoice.',
+        emeraldTheme: false
+      }
     ];
 
     const UEC_OFFLINE_LABELS = {
-      bank_transfer: 'Corporate Bank Transfer / Account Request',
-      zelle_wise: 'OPay · Wise · Zelle · Diaspora Transfer',
-      hospital_lpo_proforma: 'Hospital LPO / Pro-Forma Bank Wire',
-      whatsapp_assisted: 'Direct WhatsApp / Victoria Island HQ Desk'
+      bank_transfer: 'Fidelity Bank Direct NIBSS Transfer (4011143531)',
+      zelle_wise: 'International USD / GBP / EUR Wire · Wise · Zelle',
+      whatsapp_assisted: 'Direct WhatsApp / Victoria Island HQ Desk',
+      hospital_lpo_proforma: 'Hospital LPO / Pro-Forma Wire (Fidelity Bank 4011143531)'
     };
 
-    let selectedGateway = GATEWAYS[1].id;
-    let selectedOfflineChannel = 'bank_transfer';
+    let activeRail = 'fidelity';
+    let activeOfflineSubTab = 'bank_transfer';
+    let activeLocalSubTab = 'paystack';
+    let activeGlobalSubTab = 'paypal';
+    let detectedCountry = 'NG';
+    let fxLockSeconds = 15 * 60;
 
-    function selectUecOfflineChannel(ch) {
-      selectedOfflineChannel = ch;
-      document.querySelectorAll('#coOfflineChannelGrid [data-uec-off]').forEach((b) => {
-        b.classList.toggle('active', b.getAttribute('data-uec-off') === ch);
-      });
+    function isOfflineRailActive() {
+      return activeRail === 'fidelity' || activeRail === 'lpo';
     }
-    window.selectUecOfflineChannel = selectUecOfflineChannel;
 
-    function isOfflineSelected() {
-      return selectedGateway.includes('Offline / Manual Payment') || selectedGateway.includes('Direct NIBSS Corporate Transfer');
+    function getOrderedRails() {
+      const copy = RAIL_DEFS.map((r) => ({ ...r }));
+      if (detectedCountry && detectedCountry !== 'NG') {
+        copy.forEach((r) => {
+          r.recommended = r.key === 'global_pay';
+          if (r.key === 'global_pay') r.badge = 'Recommended · Global';
+          if (r.key === 'fidelity') r.badge = '0% Fee · NIBSS / Wire';
+        });
+        copy.sort((a, b) => (a.key === 'global_pay' ? -1 : b.key === 'global_pay' ? 1 : 0));
+      }
+      return copy;
     }
 
     function populateCheckoutHmos() {
@@ -404,69 +1371,192 @@
         list.map((h) => `<option value="${h.name}">${h.no}. ${h.name}</option>`).join('');
     }
 
-    function renderGateways() {
+    function renderRailGrid() {
       populateCheckoutHmos();
-      const host = document.getElementById('gatewayAccordion');
-      host.innerHTML = GATEWAYS.map((g, idx) => `
-        <label class="gw-item ${selectedGateway === g.id ? 'active' : ''}" data-gw-idx="${idx}">
-          <div class="gw-item-head">
-            <input type="radio" name="gateway" value="${g.id}" ${selectedGateway === g.id ? 'checked' : ''}>
-            <div style="flex:1; min-width:0;">
-              <strong>${g.title}</strong>
+      const host = document.getElementById('uecRailGrid');
+      const rails = getOrderedRails();
+      host.innerHTML = rails.map((r) => {
+        const iconHtml = r.icons
+          ? r.icons.map((ic) => `<img src="${ic.src}" alt="${ic.alt}">`).join('')
+          : `<span class="rail-icon-chip">${r.iconChip || '🏦'}</span>`;
+        return `
+          <button type="button" role="tab" aria-selected="${activeRail === r.key}"
+            class="geo-rail-card ${r.recommended ? 'recommended' : ''} ${activeRail === r.key ? 'active' : ''}"
+            onclick="selectPaymentRail('${r.key}')">
+            <div class="geo-rail-top">
+              <div class="geo-rail-icons">${iconHtml}</div>
+              <span class="geo-rail-badge ${r.badgeClass}">${r.badge}</span>
             </div>
-            <span class="gw-badge ${g.badgeClass}">${g.badge}</span>
-          </div>
-          <div class="gw-item-body">${g.desc}</div>
-        </label>`).join('');
+            <div class="geo-rail-name">${r.name}</div>
+            <div class="geo-rail-sub">${r.sub}</div>
+          </button>`;
+      }).join('');
 
-      const hmoPanel = document.getElementById('coHmoPanel');
-      if (hmoPanel) hmoPanel.style.display = selectedGateway.includes('Accredited HMO') ? 'block' : 'none';
-      const offPanel = document.getElementById('coOfflinePanel');
-      if (offPanel) offPanel.style.display = isOfflineSelected() ? 'block' : 'none';
+      syncActiveTerminal();
+    }
+
+    function syncActiveTerminal() {
+      const def = RAIL_DEFS.find((r) => r.key === activeRail) || RAIL_DEFS[0];
+      const box = document.getElementById('uecActiveTerminal');
+      if (box) box.classList.toggle('emerald-rail', Boolean(def.emeraldTheme));
+
+      document.getElementById('termTitle').textContent = def.termTitle;
+      document.getElementById('termSub').textContent = def.termSub;
+      document.getElementById('termIcons').innerHTML = def.icons
+        ? def.icons.map((ic) => `<img src="${ic.src}" alt="${ic.alt}">`).join('')
+        : `<span class="rail-icon-chip">${def.iconChip || '🏦'}</span>`;
+
+      document.getElementById('railPanelFidelity').style.display = activeRail === 'fidelity' ? 'block' : 'none';
+      document.getElementById('railPanelLocalCards').style.display = activeRail === 'local_cards' ? 'block' : 'none';
+      document.getElementById('railPanelGlobalPay').style.display = activeRail === 'global_pay' ? 'block' : 'none';
+      document.getElementById('railPanelHmo').style.display = activeRail === 'hmo' ? 'block' : 'none';
+      document.getElementById('railPanelLpo').style.display = activeRail === 'lpo' ? 'block' : 'none';
+      document.getElementById('coOfflineExtras').style.display = isOfflineRailActive() ? 'block' : 'none';
+
+      // Pre-generate preview narration reference once
       const preNar = document.getElementById('coPreNarration');
       if (preNar && !window.__uecPreNar) {
         window.__uecPreNar = 'UEC-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.random().toString(36).toUpperCase().slice(2,6);
         preNar.textContent = window.__uecPreNar;
       }
-      const submitBtn = document.getElementById('placeOrderBtn');
-      if (submitBtn && !submitBtn.disabled) {
-        const curSel = document.getElementById('coOfflineCurrency')?.value || 'NGN';
-        submitBtn.innerHTML = isOfflineSelected()
-          ? (curSel === 'NGN' ? '🏦 Complete Order &amp; Lock Fidelity Bank Transfer (4011143531) →' : '🏦 Complete Order &amp; Request International Account →')
-          : '🔒 Confirm &amp; Place Order →';
-      }
-      const offCurrSel = document.getElementById('coOfflineCurrency');
-      if (offCurrSel && !offCurrSel.dataset.userChanged) {
-        const cur = UEC.getCurrency();
-        if (['NGN','USD','GBP','EUR'].includes(cur)) offCurrSel.value = cur;
-      }
-      if (offCurrSel && !offCurrSel.dataset.boundChange) {
-        offCurrSel.dataset.boundChange = '1';
-        offCurrSel.addEventListener('change', () => {
-          offCurrSel.dataset.userChanged = '1';
-          const btn = document.getElementById('placeOrderBtn');
-          if (btn && !btn.disabled && isOfflineSelected()) {
-            btn.innerHTML = offCurrSel.value === 'NGN'
-              ? '🏦 Complete Order &amp; Lock Fidelity Bank Transfer (4011143531) →'
-              : '🏦 Complete Order &amp; Request International Account →';
-          }
-        });
+
+      updateTerminalTotalsAndCta();
+    }
+
+    function updateTerminalTotalsAndCta() {
+      const { grandNgn } = computeTotals();
+      const fmtMain = UEC.formatMoney(grandNgn);
+      const fmtUsd = UEC.formatMoney(grandNgn, 'USD');
+      const fmtGbp = UEC.formatMoney(grandNgn, 'GBP');
+
+      const larMain = document.getElementById('larMainAmt');
+      const larSub = document.getElementById('larSubAmt');
+      const larLabel = document.getElementById('larLabel');
+
+      if (activeRail === 'global_pay') {
+        if (larLabel) larLabel.textContent = 'Locked International Order Total';
+        if (larMain) larMain.textContent = `${fmtUsd} USD`;
+        if (larSub) larSub.textContent = `Base: ${fmtMain} · ≈ ${fmtGbp} GBP`;
+      } else {
+        if (larLabel) larLabel.textContent = 'Locked Net Order Total (ERP Reserved)';
+        if (larMain) larMain.textContent = fmtMain;
+        if (larSub) larSub.textContent = UEC.getCurrency() === 'NGN' ? `≈ ${fmtUsd} USD · ${fmtGbp} GBP` : `Base Naira: ${UEC.formatMoney(grandNgn, 'NGN')}`;
       }
 
-      host.querySelectorAll('input[name="gateway"]').forEach((r) => {
-        r.addEventListener('change', () => {
-          selectedGateway = r.value;
-          renderGateways();
-        });
-      });
+      const btn = document.getElementById('placeOrderBtn');
+      if (!btn || btn.disabled) return;
+      btn.classList.toggle('emerald-cta', activeRail === 'fidelity' && activeOfflineSubTab !== 'zelle_wise');
+
+      if (activeRail === 'fidelity') {
+        if (activeOfflineSubTab === 'zelle_wise') {
+          const curSel = document.getElementById('coOfflineCurrency')?.value || 'USD';
+          btn.textContent = curSel === 'NGN'
+            ? `🏦 Complete Order & Lock Fidelity Bank Transfer (${fmtMain}) →`
+            : `🌍 Complete Order & Request ${curSel} Receiving Wire (${fmtMain}) →`;
+        } else if (activeOfflineSubTab === 'whatsapp_assisted') {
+          btn.textContent = `💬 Reserve Order (${fmtMain}) & Connect VI HQ Accounts Desk →`;
+        } else {
+          btn.textContent = `🏦 Complete Order & Lock Fidelity Bank Transfer — ${fmtMain} →`;
+        }
+      } else if (activeRail === 'local_cards') {
+        btn.textContent = activeLocalSubTab === 'paystack'
+          ? `🔒 Confirm & Pay ${fmtMain} via Paystack Nigeria →`
+          : `🔒 Confirm & Pay ${fmtMain} via Flutterwave Africa →`;
+      } else if (activeRail === 'global_pay') {
+        btn.textContent = activeGlobalSubTab === 'paypal'
+          ? `🔒 Confirm & Checkout ${fmtUsd} USD via PayPal Express →`
+          : `🔒 Confirm & Pay ${fmtUsd} USD via Stripe 3DS Card →`;
+      } else if (activeRail === 'hmo') {
+        btn.textContent = `🛡️ Submit Accredited HMO Authorization Order (${fmtMain}) →`;
+      } else if (activeRail === 'lpo') {
+        btn.textContent = `🧾 Generate Stamped Hospital Pro-Forma Invoice (${fmtMain}) →`;
+      }
     }
+
+    window.selectPaymentRail = function (key) {
+      activeRail = key;
+      renderRailGrid();
+    };
+
+    window.selectOfflineSubTab = function (tab) {
+      activeOfflineSubTab = tab;
+      document.querySelectorAll('#railPanelFidelity [data-off-tab]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-off-tab') === tab);
+      });
+      document.getElementById('offSubBank').style.display = tab === 'bank_transfer' ? 'block' : 'none';
+      document.getElementById('offSubIntl').style.display = tab === 'zelle_wise' ? 'block' : 'none';
+      document.getElementById('offSubDesk').style.display = tab === 'whatsapp_assisted' ? 'block' : 'none';
+      const curSel = document.getElementById('coOfflineCurrency');
+      if (curSel) {
+        if (tab === 'zelle_wise' && curSel.value === 'NGN') curSel.value = 'USD';
+        if (tab === 'bank_transfer') curSel.value = 'NGN';
+      }
+      updateTerminalTotalsAndCta();
+    };
+
+    window.selectLocalSubTab = function (tab) {
+      activeLocalSubTab = tab;
+      document.querySelectorAll('#railPanelLocalCards [data-local-tab]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-local-tab') === tab);
+      });
+      const desc = document.getElementById('localRailDesc');
+      if (desc) {
+        desc.innerHTML = tab === 'paystack'
+          ? '<strong>Paystack Nigeria Instant Settlement:</strong> Pay seamlessly using Nigerian Verve, Visa, Mastercard, Apple Pay, GTBank/Zenith/Access Instant Bank Transfer, or USSD — your order is logged live into Cloudflare Edge D1 with immediate warehouse dispatch allocation.'
+          : '<strong>Flutterwave Africa Multi-Currency Rail:</strong> Supports Nigerian Naira cards, USD/GBP/EUR international hospital cards, mobile wallets, and pan-African settlements with automatic ERP receipt stamping.';
+      }
+      updateTerminalTotalsAndCta();
+    };
+
+    window.selectGlobalSubTab = function (tab) {
+      activeGlobalSubTab = tab;
+      document.querySelectorAll('#railPanelGlobalPay [data-global-tab]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-global-tab') === tab);
+      });
+      const desc = document.getElementById('globalRailDesc');
+      if (desc) {
+        desc.innerHTML = tab === 'paypal'
+          ? '<strong>PayPal Global &amp; Diaspora Checkout:</strong> Ideal for UK, US, Canada, and EU family eye-care sponsors and international NGOs equipping Nigerian eye clinics — locked foreign-currency quote with immediate ERP invoice generation.'
+          : '<strong>Stripe 3D-Secure Global Cards &amp; Apple/Google Pay:</strong> International corporate Visa, Mastercard, and American Express processing protected by 256-bit 3D-Secure verification.';
+      }
+      updateTerminalTotalsAndCta();
+    };
+
+    window.quickLookupUecOrder = async function () {
+      const code = (document.getElementById('uecLookupInput')?.value || '').trim().toUpperCase();
+      const out = document.getElementById('uecLookupResult');
+      if (!code) {
+        out.innerHTML = '<span style="color:#991b1b; font-weight:700;">Enter your exact Order Reference (e.g. UEC-20261218-4821).</span>';
+        return;
+      }
+      out.innerHTML = '<span style="color:#0b1f4d; font-weight:700;">⏳ Querying Cloudflare Edge D1 order registry…</span>';
+      try {
+        const res = await UEC.api('orders?ref=' + encodeURIComponent(code));
+        const o = (res.orders || [])[0];
+        if (!o) {
+          out.innerHTML = `<span style="color:#991b1b; font-weight:700;">No order found matching <code>${code}</code>. Verify your reference or call 0805 619 9083.</span>`;
+          return;
+        }
+        const offSt = o.offline_payment?.offline_status ? ` · Offline: ${o.offline_payment.offline_status.replace(/_/g, ' ')}` : '';
+        out.innerHTML = `
+          <div style="padding:11px 13px; border-radius:12px; background:#ffffff; border:1px solid #cbd5e1; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <div>
+              <strong style="color:#0b1f4d;">${o.order_ref}</strong> — ${o.status}${offSt}
+              <div style="color:#64748b; font-size:0.76rem; margin-top:2px;">Total: ${UEC.formatMoney(Number(o.total_ngn || 0))} · ${o.delivery_state || ''}</div>
+            </div>
+            <a href="orders?ref=${encodeURIComponent(o.order_ref)}" class="btn btn-navy btn-sm">Open &amp; Submit Proof →</a>
+          </div>`;
+      } catch (err) {
+        out.innerHTML = `<span style="color:#991b1b; font-weight:700;">Lookup error: ${err.message}</span>`;
+      }
+    };
 
     function syncUserPrefill() {
       const u = UEC.getUser();
       const info = document.getElementById('coAuthInfo');
       const btn = document.getElementById('coSignInBtn');
       if (u) {
-        info.innerHTML = `✓ Signed in as <strong>${u.full_name}</strong> (${u.email} · <code>${u.role}</code>) — order will sync directly to your account history.`;
+        info.innerHTML = `✓ Signed in as <strong>${u.full_name}</strong> (${u.email} · <code>${u.role}</code>) — order syncs directly to your account history.`;
         btn.style.display = 'none';
         if (!document.getElementById('coName').value) document.getElementById('coName').value = u.full_name || '';
         if (!document.getElementById('coEmail').value) document.getElementById('coEmail').value = u.email || '';
@@ -478,15 +1568,15 @@
           if ([...stSel.options].some((o) => o.value === u.saved_state)) stSel.value = u.saved_state;
         }
       } else {
-        info.innerHTML = '👤 Checking out as Guest — sign in to link orders, backorder schedules &amp; invoices to your verified account.';
-        btn.style.display = '';
+        info.innerHTML = `👤 Checking out as Guest — sign in to save this order &amp; backorder schedule directly to your account history.`;
+        btn.style.display = 'inline-flex';
       }
     }
 
     function computeTotals() {
       const det = UEC.getCartDetails();
-      const selOpt = document.getElementById('coState').selectedOptions[0];
-      let shipFee = Number(selOpt?.dataset?.fee || 0);
+      const stSel = document.getElementById('coState');
+      let shipFee = Number(stSel.options[stSel.selectedIndex]?.dataset.fee || 0);
       if (det.subNgn >= 1500000 && (shipFee === 6500 || shipFee === 8500)) shipFee = 0;
       const installFee = Number(document.getElementById('coInstall').value || 0);
       const vatOn = document.getElementById('coVatToggle').checked;
@@ -501,7 +1591,6 @@
       document.getElementById('emptyCartCard').style.display = det.lines.length ? 'none' : 'block';
       document.getElementById('coBackorderSummaryBanner').style.display = det.hasBackorder ? 'block' : 'none';
 
-      // Populate quick-add pills from real live inventory
       const qRow = document.getElementById('quickAddRow');
       if (!det.lines.length && qRow) {
         const inv = UEC.loadData().inventory || [];
@@ -509,7 +1598,6 @@
         qRow.innerHTML = picks.map((p) => `<button type="button" class="btn btn-outline btn-sm" onclick="UEC.addToCart(${p.id}, 1)">+ ${p.description.slice(0, 30)}</button>`).join('');
       }
 
-      // Free Lagos Shipping Progress Bar
       const fsBar = document.getElementById('coFreeShipBar');
       const thresh = 1500000;
       const pct = Math.min(100, Math.round((det.subNgn / thresh) * 100));
@@ -526,8 +1614,8 @@
             ? `<div class="bo-split-pill">⏳ ${l.inStockQty > 0 ? `${l.inStockQty} In Stock + ` : ''}${l.backorderQty} Backorder · Est. ${l.backorder_lead_time}</div>`
             : `<div class="stock-ok-pill">✓ ${l.qty} In Stock (Immediate Dispatch)</div>`;
           return `
-            <div class="cart-row" style="padding:10px; border-radius:14px; background:#f8fafd; border:1px solid var(--line);">
-              <img src="${l.image_url}" alt="${l.description}" style="width:58px; height:58px;" onerror="this.src=UEC.generateProductImageDataUri('${l.description.replace(/'/g, '')}','${l.brand.replace(/'/g, '')}','${l.category}','${l.sku}')">
+            <div class="cart-row" style="padding:10px; border-radius:14px; background:#f8fafd; border:1px solid #e2e8f0;">
+              <img src="${l.image_url}" alt="${l.description}" style="width:56px; height:56px;" onerror="this.src=UEC.generateProductImageDataUri('${l.description.replace(/'/g, '')}','${l.brand.replace(/'/g, '')}','${l.category}','${l.sku}')">
               <div>
                 <h4 style="font-size:0.84rem;">${l.description}</h4>
                 <div class="cart-meta">${l.sku} · <strong>${UEC.formatMoney(l.lineNgn)}</strong></div>
@@ -552,20 +1640,25 @@
       document.getElementById('coGrand').textContent = UEC.formatMoney(grandNgn);
       document.getElementById('coApproxAlt').textContent = UEC.getCurrency() === 'NGN'
         ? `≈ ${UEC.formatMoney(grandNgn, 'USD')} USD / ${UEC.formatMoney(grandNgn, 'GBP')} GBP`
-        : `Base Naira Total: ${UEC.formatMoney(grandNgn, 'NGN')}`;
+        : `Base Naira: ${UEC.formatMoney(grandNgn, 'NGN')}`;
+
+      updateTerminalTotalsAndCta();
     }
 
     function renderInvoice(orderResult, formPayload, totals) {
       document.getElementById('checkoutMainView').style.display = 'none';
       document.getElementById('checkoutSuccessView').style.display = 'block';
-      document.getElementById('st4').classList.add('done');
+      const st3 = document.getElementById('st3');
+      const st4 = document.getElementById('st4');
+      if (st3) { st3.classList.remove('active'); st3.classList.add('done'); st3.querySelector('.cs-step-num').textContent = '✓'; }
+      if (st4) { st4.classList.add('active', 'done'); st4.querySelector('.cs-step-num').textContent = '✓'; }
 
       const ref = orderResult.order_ref;
       const isOff = Boolean(orderResult.is_offline || formPayload.offline_payment);
       const isNgnOff = isOff && ((formPayload.offline_currency || formPayload.currency || 'NGN') === 'NGN');
       document.getElementById('invRef').textContent = ref;
       document.getElementById('invStamp').textContent = isOff
-        ? (isNgnOff ? 'OFFLINE ORDER RESERVED · FIDELITY BANK (4011143531)' : 'OFFLINE ORDER RESERVED · ACCOUNT REQUESTED')
+        ? (isNgnOff ? 'OFFLINE ORDER RESERVED · FIDELITY BANK (4011143531)' : 'OFFLINE ORDER RESERVED · WIRE ACCOUNT REQUESTED')
         : (orderResult.has_backorder ? 'CONFIRMED · BACKORDER INCLUDED' : 'VERIFIED ORDER RECEIPT');
       document.getElementById('invDate').textContent = new Date().toLocaleString('en-GB', { hour12: false }) + ' WAT';
 
@@ -613,34 +1706,33 @@
       const waMsg = isOff
         ? (isNgnOff
             ? `Hello Unique Eye Centre Ltd,\nI just placed an OFFLINE BANK TRANSFER Order: ${ref}\nCustomer: ${formPayload.customer}${formPayload.org ? ' (' + formPayload.org + ')' : ''}\nPhone: ${formPayload.phone} · Email: ${formPayload.email}\nDelivery: ${formPayload.state}\nOfficial Account: Fidelity Bank · 4011143531 · Unique Eye Centre Ltd\nNarration: ${ref}\nTotal Due: ${UEC.formatMoney(totals.grandNgn)}\nItems:\n${lines.map((l) => `- ${l.qty_ordered}x ${l.description}`).join('\n')}\n\nPlease confirm receipt once my Fidelity Bank transfer clears so my order can be dispatched.`
-            : `Hello Unique Eye Centre Ltd,\nI just placed an INTERNATIONAL OFFLINE Order: ${ref}\nCustomer: ${formPayload.customer}${formPayload.org ? ' (' + formPayload.org + ')' : ''}\nPhone: ${formPayload.phone} · Email: ${formPayload.email}\nDelivery: ${formPayload.state}\nRequested Method: ${UEC_OFFLINE_LABELS[formPayload.offline_channel] || formPayload.gateway} (${formPayload.offline_currency || formPayload.currency})\nTotal Due: ${UEC.formatMoney(totals.grandNgn)}\nItems:\n${lines.map((l) => `- ${l.qty_ordered}x ${l.description}`).join('\n')}\n\nKindly send Unique Eye Centre Ltd's official ${formPayload.offline_currency || formPayload.currency} receiving account details so I can complete payment and receive my order.`)
+            : `Hello Unique Eye Centre Ltd,\nI just placed an INTERNATIONAL OFFLINE Order: ${ref}\nCustomer: ${formPayload.customer}${formPayload.org ? ' (' + formPayload.org + ')' : ''}\nPhone: ${formPayload.phone} · Email: ${formPayload.email}\nDelivery: ${formPayload.state}\nRequested Method: ${formPayload.gateway}\nTotal Due: ${UEC.formatMoney(totals.grandNgn)}\nItems:\n${lines.map((l) => `- ${l.qty_ordered}x ${l.description}`).join('\n')}\n\nKindly send Unique Eye Centre Ltd's official ${formPayload.offline_currency || 'USD'} receiving wire details so I can complete payment and receive my order.`)
         : `Hello Unique Eye Centre Limited,\nOfficial Order Reference: ${ref}\nCustomer: ${formPayload.customer}${formPayload.org ? ' (' + formPayload.org + ')' : ''}\nPhone: ${formPayload.phone}\nDelivery: ${formPayload.state}\nGateway: ${formPayload.gateway}\nTotal: ${UEC.formatMoney(totals.grandNgn)}\n${orderResult.has_backorder ? 'Backorder Schedule: ' + orderResult.backorder_summary + '\n' : ''}Items:\n${lines.map((l) => `- ${l.qty_ordered}x ${l.description} (${l.qty_backorder > 0 ? l.qty_backorder + ' Backorder · ' + l.backorder_lead_time : 'In Stock'})`).join('\n')}`;
       document.getElementById('invWaDispatch').href = `https://wa.me/${UEC.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
-      document.getElementById('invEmailCopy').href = `mailto:${UEC.SITE_CONFIG.email}?subject=${encodeURIComponent((isOff ? 'Payment Account Request — Order ' : 'Order Confirmation ') + ref)}&body=${encodeURIComponent(waMsg)}`;
+      document.getElementById('invEmailCopy').href = `mailto:${UEC.SITE_CONFIG.email}?subject=${encodeURIComponent((isOff ? 'Payment Confirmation / Account Request — Order ' : 'Order Confirmation ') + ref)}&body=${encodeURIComponent(waMsg)}`;
 
       const offBox = document.getElementById('invOfflineActionsBox');
       if (offBox) {
         if (isOff) {
-          // Dispatch automatic email notice to Unique Eye Centre accounts desk
           try {
             fetch(`https://formsubmit.co/ajax/${encodeURIComponent(UEC.SITE_CONFIG.email)}`, {
               method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
               body: JSON.stringify({
-                _subject: `[OFFLINE ACCOUNT REQUEST] Unique Eye Order ${ref} — ${UEC.formatMoney(totals.grandNgn)} (${formPayload.offline_currency || 'NGN'})`,
+                _subject: `[OFFLINE ORDER] Unique Eye Order ${ref} — ${UEC.formatMoney(totals.grandNgn)} (${formPayload.offline_currency || 'NGN'})`,
                 _template: 'table', orderRef: ref, customer: formPayload.customer, organization: formPayload.org || 'Individual',
                 email: formPayload.email, phone: formPayload.phone, deliveryState: formPayload.state,
-                requestedChannel: UEC_OFFLINE_LABELS[formPayload.offline_channel] || formPayload.gateway,
+                requestedChannel: formPayload.gateway,
                 preferredCurrency: formPayload.offline_currency || 'NGN',
                 totalDue: UEC.formatMoney(totals.grandNgn),
                 items: lines.map((l) => `${l.qty_ordered}x ${l.description}`).join(' | '),
-                note: formPayload.notes || 'Customer requesting official receiving bank/payment account details.'
+                note: formPayload.notes || 'Fidelity Bank (4011143531) / offline settlement order reserved.'
               })
             }).catch(() => {});
           } catch (_) {}
 
           offBox.style.display = 'block';
           offBox.innerHTML = `
-            <div style="background:linear-gradient(180deg,#ffffff 0%,#f5fbf8 100%); border:1.5px solid rgba(5,150,105,0.32); border-radius:18px; padding:18px 20px; margin-bottom:16px;">
+            <div style="background:linear-gradient(180deg,#ffffff 0%,#f5fbf8 100%); border:1.5px solid rgba(5,150,105,0.32); border-radius:20px; padding:20px; margin-bottom:16px;">
               <div style="font-weight:900; font-size:0.96rem; color:#065f46; margin-bottom:4px;">🏦 Official Corporate Bank Account — Pay Now via Instant NIBSS Transfer</div>
               <p style="margin:0 0 10px; font-size:0.83rem; color:#047857; line-height:1.5;">
                 Your order <code>${ref}</code> is reserved in our warehouse ERP. Complete your transfer to <strong>Unique Eye Centre Ltd</strong> using the official Fidelity Bank corporate details below (include <code>${ref}</code> as narration), then submit your transfer reference beneath:
@@ -671,12 +1763,12 @@
                 <a href="mailto:${UEC.SITE_CONFIG.email}?subject=${encodeURIComponent('Payment Confirmation / Account Request — ' + ref)}&body=${encodeURIComponent(waMsg)}" class="btn btn-navy btn-sm">✉ Email Accounts Desk (${UEC.SITE_CONFIG.email})</a>
               </div>
             </div>
-            <div style="background:#f5f9ff; border:1.5px solid rgba(11,31,77,0.18); border-radius:18px; padding:18px 20px;">
-              <div style="font-weight:900; font-size:0.98rem; color:var(--navy); margin-bottom:4px;">Already Completed Your Bank / Manual Transfer? Submit Payment Proof</div>
-              <p style="margin:0 0 14px; font-size:0.82rem; color:var(--muted);">Enter your transfer reference / session ID below (or anytime later in <strong>Track Orders</strong>) so Unique Eye Centre Accounts Desk can verify your payment and dispatch immediately.</p>
+            <div style="background:#f5f9ff; border:1.5px solid rgba(11,31,77,0.18); border-radius:20px; padding:20px;">
+              <div style="font-weight:900; font-size:0.98rem; color:#0b1f4d; margin-bottom:4px;">Already Completed Your Bank / Manual Transfer? Submit Payment Proof</div>
+              <p style="margin:0 0 14px; font-size:0.82rem; color:#475569;">Enter your transfer reference / session ID below (or anytime later in <strong>Track Orders</strong>) so Unique Eye Centre Accounts Desk can verify your payment and dispatch immediately.</p>
               <div class="form-grid">
                 <div class="field"><label for="uecProofSender">Sender / Account Name</label><input id="uecProofSender" type="text" value="${String(formPayload.customer).replace(/"/g,'&quot;')}"></div>
-                <div class="field"><label for="uecProofBank">Bank / Payment App Used</label><input id="uecProofBank" type="text" placeholder="e.g. GTBank, Zenith, Access, OPay, Wise, Zelle"></div>
+                <div class="field"><label for="uecProofBank">Bank / Payment App Used</label><input id="uecProofBank" type="text" placeholder="e.g. Fidelity, GTBank, Zenith, Access, OPay, Wise"></div>
                 <div class="field"><label for="uecProofRef">Transfer Reference / Session ID *</label><input id="uecProofRef" type="text" placeholder="Paste bank transaction reference"></div>
                 <div class="field"><label for="uecProofAmt">Amount Paid</label><input id="uecProofAmt" type="text" value="${UEC.formatMoney(totals.grandNgn)}"></div>
                 <div class="field full"><label for="uecProofNote">Payment / Delivery Note (Optional)</label><input id="uecProofNote" type="text" placeholder="Time sent or special branch pickup note"></div>
@@ -702,16 +1794,15 @@
       const btn = document.getElementById('uecProofBtn');
       if (refVal.length < 3) {
         alertEl.style.display = 'block'; alertEl.style.background = '#fef2f2'; alertEl.style.color = '#991b1b';
-        alertEl.textContent = 'Please enter a valid bank transfer reference or transaction ID.';
+        alertEl.textContent = 'Please enter your bank transfer reference or transaction ID.';
         return;
       }
-      btn.disabled = true; btn.textContent = 'Submitting payment proof…';
+      btn.disabled = true; btn.textContent = '⏳ Recording Payment Proof in ERP…';
       try {
         const res = await UEC.api('orders/offline-proof', {
           method: 'POST',
           body: { order_ref: orderRef, email, phone, sender_name: sender, bank_or_provider: bank, transfer_reference: refVal, amount_sent: amt, proof_note: note }
         });
-        document.getElementById('invStamp').textContent = 'PAYMENT PROOF SUBMITTED · VERIFYING';
         const stEl = document.getElementById('invStatusText');
         if (stEl) { stEl.textContent = res.status || 'Payment Proof Submitted · Verifying'; stEl.style.color = '#3730a3'; }
         alertEl.style.display = 'block'; alertEl.style.background = '#ecfdf5'; alertEl.style.color = '#065f46';
@@ -726,26 +1817,59 @@
     };
 
     document.addEventListener('DOMContentLoaded', () => {
-      UEC.mountShell('shop', { darkHeroTop: true, hideFab: true });
+      /* Mount shared header in permanent light frosted-glass mode for the bright checkout stage */
+      UEC.mountShell('shop', { darkHeroTop: false, hideFab: true });
+
       const coParams = new URLSearchParams(location.search);
-      if (coParams.get('offline') === '1' || coParams.get('pay') === 'offline') {
-        selectedGateway = GATEWAYS[0].id;
-      }
+      const forcedOffline = coParams.get('offline') === '1' || coParams.get('pay') === 'offline';
+      if (forcedOffline) activeRail = 'fidelity';
+      else if (coParams.get('pay') === 'hmo') activeRail = 'hmo';
+      else if (coParams.get('pay') === 'lpo') activeRail = 'lpo';
+      else if (coParams.get('pay') === 'paypal' || coParams.get('pay') === 'global') activeRail = 'global_pay';
+      else if (coParams.get('pay') === 'card' || coParams.get('pay') === 'paystack') activeRail = 'local_cards';
+
+      /* Live 15:00 Quote Lock Countdown */
+      setInterval(() => {
+        if (fxLockSeconds > 0) fxLockSeconds -= 1;
+        const m = String(Math.floor(fxLockSeconds / 60)).padStart(2, '0');
+        const s = String(fxLockSeconds % 60).padStart(2, '0');
+        const pill = document.getElementById('coFxLockPill');
+        if (pill) pill.textContent = `🔒 Quote Locked · ${m}:${s}`;
+      }, 1000);
+
       document.getElementById('coOfflineCurrency')?.addEventListener('change', (e) => {
         e.target.dataset.userChanged = '1';
-        renderGateways();
+        updateTerminalTotalsAndCta();
       });
-      renderGateways();
+
+      renderRailGrid();
       renderCheckoutSummary();
 
       UEC.ready.then(() => {
         syncUserPrefill();
         renderCheckoutSummary();
-        // Auto-detect visitor location via Cloudflare Edge Geo
+
         UEC.api('geo').then((g) => {
-          const badge = document.getElementById('coGeoBadge');
+          detectedCountry = g.country || 'NG';
           const locTxt = [g.city, g.region, g.country].filter(Boolean).join(', ');
-          if (badge) badge.textContent = locTxt ? `📍 Auto-Detected: ${locTxt}` : '4 LAGOS HUBS · 36 STATES';
+          const badge = document.getElementById('coGeoBadge');
+          const tTitle = document.getElementById('coGeoTelemetryTitle');
+          const tSub = document.getElementById('coGeoTelemetrySub');
+          const rChip = document.getElementById('coRegionLabelChip');
+
+          if (badge) badge.textContent = locTxt ? `📍 Auto-Detected Location: ${locTxt}` : '📍 4 Lagos Hubs · 36 States';
+          if (detectedCountry === 'NG') {
+            if (tTitle) tTitle.textContent = `📍 ISP Geolocation Active: ${locTxt || 'Nigeria'} — Instant NGN Corporate & Local Rails Prioritized`;
+            if (tSub) tSub.textContent = 'Fidelity Bank NIBSS (4011143531 · 0% Fee), Paystack, Flutterwave, 49 Accredited HMOs & Hospital LPO ready.';
+            if (rChip) rChip.textContent = `${g.city || 'Nigeria'} · Fidelity Bank NIBSS · Paystack · 49 HMOs`;
+          } else {
+            if (tTitle) tTitle.textContent = `📍 ISP Geolocation Active: ${locTxt} — International & Diaspora Rails Enabled`;
+            if (tSub) tSub.textContent = 'PayPal Express, Stripe 3DS Global Cards & USD/GBP/EUR Domiciliary Wire optimized for your location.';
+            if (rChip) rChip.textContent = `${locTxt} · PayPal · Stripe 3DS · Intl Wire`;
+            if (!forcedOffline && !coParams.get('pay')) activeRail = 'global_pay';
+            renderRailGrid();
+          }
+
           const u = UEC.getUser();
           if ((!u || !u.saved_state) && g.suggested_shipping) {
             const stSel = document.getElementById('coState');
@@ -762,9 +1886,12 @@
           }
         }).catch(() => {
           const badge = document.getElementById('coGeoBadge');
-          if (badge) badge.textContent = '4 LAGOS HUBS · 36 STATES';
+          const tTitle = document.getElementById('coGeoTelemetryTitle');
+          if (badge) badge.textContent = '📍 4 Lagos Hubs · 36 States · Worldwide DHL';
+          if (tTitle) tTitle.textContent = '📍 Unique Eye Centre Live Checkout — Fidelity Bank NIBSS, Paystack, PayPal & 49 HMOs Active';
         });
       });
+
       UEC.onChange(() => { syncUserPrefill(); renderCheckoutSummary(); });
       window.addEventListener('uec:cart-change', renderCheckoutSummary);
       window.addEventListener('uec:currency-change', renderCheckoutSummary);
@@ -783,30 +1910,55 @@
           return;
         }
 
-        let finalGateway = selectedGateway;
-        const offlineSelected = isOfflineSelected();
-        const offCurr = document.getElementById('coOfflineCurrency')?.value || UEC.getCurrency();
-        const offNote = (document.getElementById('coOfflineNote')?.value || '').trim();
-        if (offlineSelected) {
-          finalGateway = `Offline / Manual Payment — ${UEC_OFFLINE_LABELS[selectedOfflineChannel] || 'Bank Transfer'} (${offCurr})`;
-        } else if (selectedGateway.includes('Accredited HMO')) {
+        let finalGateway = 'Fidelity Bank Direct NIBSS Transfer (4011143531)';
+        let offlineSelected = false;
+        let offChannel = '';
+        let offCurr = 'NGN';
+        let extraNote = '';
+
+        if (activeRail === 'fidelity') {
+          offlineSelected = true;
+          offChannel = activeOfflineSubTab;
+          offCurr = activeOfflineSubTab === 'zelle_wise'
+            ? (document.getElementById('coOfflineCurrency')?.value || 'USD')
+            : 'NGN';
+          extraNote = (document.getElementById('coOfflineNote')?.value || '').trim();
+          finalGateway = `Offline / Manual Payment — ${UEC_OFFLINE_LABELS[offChannel] || 'Fidelity Bank Transfer'} (${offCurr})`;
+        } else if (activeRail === 'local_cards') {
+          finalGateway = activeLocalSubTab === 'paystack'
+            ? 'Paystack Nigeria (Cards · Bank Transfer · USSD)'
+            : 'Flutterwave Africa & Global (NGN/USD/GBP/EUR)';
+        } else if (activeRail === 'global_pay') {
+          finalGateway = activeGlobalSubTab === 'paypal'
+            ? 'PayPal Global Checkout (Diaspora & USD)'
+            : 'Stripe 3DS Global Card Rail';
+        } else if (activeRail === 'hmo') {
           const hmoP = document.getElementById('coHmoProvider')?.value || '';
           const hmoE = (document.getElementById('coHmoEnrollee')?.value || '').trim();
+          const hmoPa = (document.getElementById('coHmoPaCode')?.value || '').trim();
           if (!hmoP) {
             errBox.textContent = 'Please select your Accredited HMO from the dropdown list.';
             errBox.style.display = 'block';
             return;
           }
-          finalGateway = `Accredited HMO — ${hmoP}${hmoE ? ' (ID: ' + hmoE + ')' : ''}`;
+          finalGateway = `Accredited HMO — ${hmoP}${hmoE ? ' (ID: ' + hmoE + ')' : ''}${hmoPa ? ' [PA: ' + hmoPa + ']' : ''}`;
+        } else if (activeRail === 'lpo') {
+          offlineSelected = true;
+          offChannel = 'hospital_lpo_proforma';
+          offCurr = 'NGN';
+          const lpoRef = (document.getElementById('coLpoRef')?.value || '').trim();
+          const lpoTerms = document.getElementById('coLpoTerms')?.value || 'Immediate Fidelity Bank Wire';
+          extraNote = [lpoRef ? 'LPO: ' + lpoRef : '', 'Terms: ' + lpoTerms].filter(Boolean).join(' · ');
+          finalGateway = `Hospital LPO / Pro-Forma Invoice (Fidelity Bank 4011143531 · ${lpoTerms})`;
         }
 
         const btn = document.getElementById('placeOrderBtn');
         btn.disabled = true;
         btn.textContent = offlineSelected
-          ? '⏳ Reserving Stock & Requesting Receiving Payment Account...'
-          : '⏳ Logging Order & Reserving Stock in Cloudflare Edge D1...';
+          ? '⏳ Reserving Stock & Locking Official Fidelity Bank Invoice…'
+          : '⏳ Logging Order & Reserving Stock in Cloudflare Edge D1…';
 
-        const combinedNotes = [document.getElementById('coNotes').value.trim(), offlineSelected ? offNote : ''].filter(Boolean).join(' · ');
+        const combinedNotes = [document.getElementById('coNotes').value.trim(), extraNote].filter(Boolean).join(' · ');
         const payload = {
           customer: document.getElementById('coName').value.trim(),
           org: document.getElementById('coOrg').value.trim(),
@@ -817,7 +1969,7 @@
           gateway: finalGateway,
           currency: UEC.getCurrency(),
           offline_payment: offlineSelected,
-          offline_channel: offlineSelected ? selectedOfflineChannel : '',
+          offline_channel: offChannel,
           offline_currency: offlineSelected ? offCurr : '',
           shipping_ngn: totals.shipFee + totals.installFee,
           vat_ngn: totals.vatNgn,
@@ -838,11 +1990,11 @@
           UEC.showToast(`✓ Order ${res.order_ref} confirmed in database!`);
           renderInvoice(res, payload, totals);
         } catch (err) {
-          errBox.innerHTML = `⚠️ ${err.message}<br><small>If you are previewing on GitHub Pages while DNS propagates to Freehostia, you can dispatch this order directly to Victoria Island HQ on <a href="https://wa.me/${UEC.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent('Order Request from ' + payload.customer + ' (' + payload.phone + '): ' + totals.det.lines.map(l => l.qty + 'x ' + l.description).join(', '))}" target="_blank" rel="noopener" style="text-decoration:underline; color:#991b1b;">WhatsApp (0803 346 6876)</a>.</small>`;
+          errBox.innerHTML = `⚠️ ${err.message}<br><small>You can also dispatch this order directly to Victoria Island HQ on <a href="https://wa.me/${UEC.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent('Order Request from ' + payload.customer + ' (' + payload.phone + '): ' + totals.det.lines.map(l => l.qty + 'x ' + l.description).join(', '))}" target="_blank" rel="noopener" style="text-decoration:underline; color:#991b1b;">WhatsApp (0803 346 6876)</a>.</small>`;
           errBox.style.display = 'block';
         } finally {
           btn.disabled = false;
-          btn.textContent = '🔒 Confirm & Place Order →';
+          updateTerminalTotalsAndCta();
         }
       });
     });
