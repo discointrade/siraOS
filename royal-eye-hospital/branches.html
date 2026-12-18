@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.4">
+  <link rel="stylesheet" href="styles.css?v=4.5">
 </head>
 <body>
   <div id="rehHeaderHost"></div>
@@ -201,7 +201,7 @@
         const dir = (data.site.contactDirectory || []).filter((d) => d.category !== 'branch');
         deptStrip.innerHTML = dir.map((d) => `
           <a href="tel:${cleanDial(d.phone)}" style="display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:999px; background:rgba(255,255,255,0.09); border:1px solid rgba(147,197,253,0.28); color:#ffffff; font-size:0.8rem; font-weight:700; text-decoration:none;">
-            <span style="color:#fda4af;">☎</span>
+            <span style="color:#7ef9f6;">☎</span>
             <span style="color:#cbd5e1;">${d.label}:</span>
             <strong style="color:#ffffff;">${d.phone}</strong>
           </a>
@@ -220,11 +220,11 @@
       grid.innerHTML = list.map((b) => {
         const phoneChips = Array.isArray(b.directPhones) && b.directPhones.length
           ? b.directPhones.map((dp) => `
-              <a href="tel:${cleanDial(dp.phone)}" style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:rgba(244,63,94,0.16); border:1px solid rgba(253,164,175,0.35); color:#ffe4e6; font-size:0.78rem; font-weight:800; text-decoration:none;">
+              <a href="tel:${cleanDial(dp.phone)}" style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(181,224,252,0.52); color:#ffffff; white-space:nowrap; font-size:0.78rem; font-weight:800; text-decoration:none;">
                 ☎ <span style="opacity:0.88; font-weight:600;">${dp.label}:</span> ${dp.phone}
               </a>
             `).join('')
-          : `<a href="tel:${cleanDial(b.phone)}" style="color:#fda4af; font-weight:800; text-decoration:none;">☎ ${b.phone}</a>`;
+          : `<a href="tel:${cleanDial(b.phone)}" style="color:#7ef9f6; font-weight:800; text-decoration:none;">☎ ${b.phone}</a>`;
         return `
         <article class="state-card ${b.isHq ? 'hq-star' : ''}" id="${b.id}">
           <span class="state-tag">${b.tag || b.state}</span>
