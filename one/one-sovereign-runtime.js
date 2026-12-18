@@ -9,8 +9,9 @@
 (function () {
   'use strict';
   if (window.__ONE_SOVEREIGN_RUNTIME__) return;
-  window.__ONE_SOVEREIGN_RUNTIME__ = '4.6.0';
-  window.ONE_APP_VERSION = '4.6.0';
+  window.__ONE_SOVEREIGN_RUNTIME__ = '4.7.0';
+  window.ONE_APP_VERSION = '4.7.0';
+  window.__ONE_CLIENT_ID = window.__ONE_CLIENT_ID || ('cli_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8));
 
   // Tag installed native app & iOS environments immediately
   (function tagNativeEnv() {
@@ -451,7 +452,17 @@
             if (window.ONE && window.ONE.calls && typeof window.ONE.calls._onWsSignal === 'function') {
               window.ONE.calls._onWsSignal(data);
             }
-          } else if (data.type === 'call_answered' || data.type === 'call_ended') {
+          } else if (data.type === 'call_answered' || data.type === 'call_ended' || data.type === 'call_answered_elsewhere') {
+            if (data.type === 'call_answered_elsewhere') {
+              // ONLY silence other ringing devices — NEVER drop the device that just answered!
+              if (data.answeredByClientId && data.answeredByClientId === window.__ONE_CLIENT_ID) return;
+              try {
+                if (window.ONE && window.ONE.calls && typeof window.ONE.calls._onWsState === 'function') {
+                  window.ONE.calls._onWsState(data);
+                }
+              } catch (e) {}
+              return;
+            }
             try { if (window.OneAndroid && typeof window.OneAndroid.stopTones === 'function') window.OneAndroid.stopTones(); } catch (e) {}
             if (window.ONE && window.ONE.calls && typeof window.ONE.calls._onWsState === 'function') {
               window.ONE.calls._onWsState(data);
@@ -687,7 +698,7 @@
           if (parsed.pathname === '/hls.min.js') return nativeFetch(BASE_URL + 'hls.min.js', init);
           if (parsed.pathname.startsWith('/crypto/')) return nativeFetch(BASE_URL + parsed.pathname.slice(1), init);
           if (parsed.pathname === '/downloads/ONE-latest.apk' || parsed.pathname.endsWith('/one/downloads/ONE-latest.apk')) {
-            return nativeFetch(new URL('../downloads/OnePassport-Native-v4.6.0.apk', BASE_URL).href, init);
+            return nativeFetch(new URL('../downloads/OnePassport-Native-v4.7.0.apk', BASE_URL).href, init);
           }
         }
       }

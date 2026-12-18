@@ -383,15 +383,16 @@
     return '<div class="waTop">' +
       '<div class="waTitleRow">' +
         '<button class="waAvatarBtn" onclick="show(\'profile\')" title="My profile" aria-label="My profile">' +
-          (myPhoto ? '<img src="' + esc(myPhoto) + '" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display=\'none\'">' : initials) +
+          (myPhoto ? '<img src="' + esc(myPhoto) + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block" onerror="this.style.display=\'none\'">' : '<span>' + initials + '</span>') +
+          '<span class="waAvatarDot" aria-hidden="true"></span>' +
         '</button>' +
-        '<div style="flex:1;min-width:0"><div class="waTitle">Ping</div>' +
+        '<div class="waTitleCol" style="flex:1;min-width:0"><div class="waTitle">PINg</div>' +
           '<div class="waSub">' + (total ? '<b style="color:#16C79A;font-weight:900">' + total + ' unread</b> · ' : '') +
             (online ? online + ' online · ' : '') + convs.length + ' chat' + (convs.length === 1 ? '' : 's') + '</div>' +
         '</div>' +
-        '<button class="waIconBtn" onclick="openCallPicker(\'audio\')" title="Voice call" aria-label="Voice call">' + ic('phone', 20, 'currentColor', 1.9) + '</button>' +
-        '<button class="waIconBtn" onclick="openCallPicker(\'video\')" title="Video call" aria-label="Video call">' + ic('video', 21, 'currentColor', 1.9) + '</button>' +
-        '<button class="waIconBtn waIconSolid" onclick="openNewPinChat()" title="New chat" aria-label="New chat">' + ic('chatNew', 21, '#fff', 2) + '</button>' +
+        '<button class="waIconBtn" onclick="openCallPicker(\'audio\')" title="Voice call" aria-label="Voice call">' + ic('phone', 20, 'currentColor', 2) + '</button>' +
+        '<button class="waIconBtn" onclick="openCallPicker(\'video\')" title="Video call" aria-label="Video call">' + ic('video', 21, 'currentColor', 2) + '</button>' +
+        '<button class="waIconBtn waIconSolid" onclick="openNewPinChat()" title="New chat" aria-label="New chat">' + ic('chatNew', 21, '#fff', 2.1) + '</button>' +
       '</div>' +
       '<div class="waPanel">' +
         '<button class="waPa" onclick="openCallPicker(\'audio\')">'+ic('phone',20,'currentColor',2.2)+'Call</button>' +

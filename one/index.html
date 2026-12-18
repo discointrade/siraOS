@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=460"></script>
+  <script src="one-sovereign-runtime.js?v=470"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="one-build" content="v461-20261218-whatsapp-wake-crystal">
-  <meta name="one-version" content="4.6.0">
+  <meta name="one-version" content="4.7.0">
   <title>ONE Passport — Your Personal Operating System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5262,7 +5262,7 @@
     .connector-info h3, .demo-info h3 { color: var(--band-accent); }
   </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=460">
+  <link rel="stylesheet" href="one-v3-polish.css?v=470">
 </head>
 <body>
 
@@ -5478,7 +5478,7 @@
         </div>
         <div class="one-v3-cmd-actions">
           <a href="login.html" class="one-v3-btn-web">🚀 Launch Web App →</a>
-          <a id="heroApkBtn" href="../downloads/OnePassport-Native-v4.6.0.apk" download class="one-v3-btn-apk">⬇ Android APK v4.6</a>
+          <a id="heroApkBtn" href="../downloads/OnePassport-Native-v4.7.0.apk" download class="one-v3-btn-apk">⬇ Android APK v4.7</a>
           <a href="../downloads/OnePassport-iOS.mobileconfig" download class="one-v3-btn-apk">🍎 Apple iOS</a>
           <a href="dashboard.html#tv" class="one-v3-btn-apk">📺 ONE TV</a>
           <a href="downloads.html" class="one-v3-btn-apk">📦 Downloads</a>
@@ -9568,7 +9568,7 @@
         if (btn) {
           fetch('android-version.json?t=' + Date.now(), { cache: 'no-store' })
             .then((r) => (r.ok ? r.json() : null))
-            .then((m) => fetch('../downloads/OnePassport-Native-v4.6.0.apk', { method: 'HEAD' })
+            .then((m) => fetch('../downloads/OnePassport-Native-v4.7.0.apk', { method: 'HEAD' })
               .then((r) => ({ m, exists: r.ok }))
               .catch(() => ({ m, exists: false })))
             .then(({ m, exists }) => {
@@ -9576,7 +9576,7 @@
               if (m && m.sha256 && exists) {
                 // The APK is cached for hours, so the published hash is what
                 // makes this a link to *this* build rather than yesterday's.
-                btn.href = '../downloads/OnePassport-Native-v4.6.0.apk?v=' + String(m.sha256).slice(0, 10);
+                btn.href = '../downloads/OnePassport-Native-v4.7.0.apk?v=' + String(m.sha256).slice(0, 10);
                 btn.setAttribute('download', '');
                 btn.innerHTML = PLAY_MARK + 'Download ONE v' + m.version + ' (APK)';
               }
@@ -9631,7 +9631,7 @@ checkLoginStatus();
   fetch('android-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(m){
     if(!m||!m.sha256)return;
     var mb=m.size?(m.size/1048576).toFixed(1)+' MB':'';
-    btn.href=(m.apk||'../downloads/OnePassport-Native-v4.6.0.apk')+'?v='+String(m.sha256).slice(0,10);
+    btn.href=(m.apk||'../downloads/OnePassport-Native-v4.7.0.apk')+'?v='+String(m.sha256).slice(0,10);
     btn.textContent='⬇ Download Android APK v'+(m.version||'3.0.0')+(mb?' · '+mb:'');
     if(meta)meta.textContent='Verified V2/V3 Release APK · SHA-256 '+String(m.sha256).slice(0,16)+'… · Device Contacts, Live TV & AI Music';
   }).catch(function(){});

@@ -1,7 +1,7 @@
-// ONE Passport Service Worker v4.6.0 — Offline Support + WhatsApp-Grade Closed-App Call & Message Wake
+// ONE Passport Service Worker v4.7.0 — Offline Support + WhatsApp-Grade Closed-App Call & Message Wake
 const BUILD = (function () {
-  try { return new URL(self.location.href).searchParams.get('v') || 'v460_20261218'; }
-  catch (e) { return 'v460_20261218'; }
+  try { return new URL(self.location.href).searchParams.get('v') || 'v470_20261218'; }
+  catch (e) { return 'v470_20261218'; }
 })();
 const CACHE_NAME = 'one-' + BUILD;
 const STATIC_CACHE = 'one-static-' + BUILD;
@@ -12,9 +12,9 @@ const STATIC_ASSETS = [
   './index.html',
   './login.html',
   './dashboard.html',
-  './one-sovereign-runtime.js?v=460',
-  './one-v3-polish.css?v=460',
-  './one-polish.js?v=460',
+  './one-sovereign-runtime.js?v=470',
+  './one-v3-polish.css?v=470',
+  './one-polish.js?v=470',
   './qr.min.js?v=e259e455fb',
   './downloads.html',
   './blog.html',
