@@ -78,6 +78,7 @@
       'UNIQUE EYE CENTRE LIMITED · EST. 1987 (39+ YEARS)',
       'MAJOR AUTHORIZED DISTRIBUTOR FOR KEELER (UK)',
       'HEINE · WELCH ALLYN · ICARE · VOLK · CANON · SONOMED · GRAFTON OPTICAL · G-MEDICS · LABOMED · ZEISS',
+      'UNIQUE SIGHT & HOPE FOUNDATION — GIVING SIGHT. RESTORING HOPE. TRANSFORMING LIVES. DONATE FREE EYE CARE TODAY',
       '4 OFFICIAL LAGOS BRANCHES: VICTORIA ISLAND HQ · FOLA AGORO · SHOMOLU · AJAH',
       '49 ACCREDITED HMOs ACCEPTED FOR CLINICAL EYE CARE & OPTICAL DISPENSING',
       'FRONT DESK: 0805 619 9083 · MARKETING: 0805 619 9086 / 0805 619 9078 · MD: 0803 346 6876',
@@ -1142,6 +1143,7 @@
                   <li><a href="team">MD, Staffs &amp; Advanced Directory</a></li>
                   <li><a href="about">Heritage Since ${s.estYear} &amp; Repairs</a></li>
                   <li><a href="branches">4 Lagos Branches &amp; Logistics</a></li>
+                  <li><a href="outreach#sight-hope-foundation" style="color:#fda4af; font-weight:800;">❤️ Unique Sight &amp; Hope Foundation (Donate)</a></li>
                   <li><a href="outreach">Community CSR Outreach</a></li>
                   <li><a href="vision-ai/download">Vision AI Mobile Suite (Android/iOS)</a></li>
                   <li><a href="book">Calendar Eye Checkup Booking</a></li>
