@@ -207,9 +207,9 @@ def dispatch_heal_dialog(entry: Dict[str, Any]) -> None:
         return
     if not Path("/usr/local/bin/siraos-heal-dialog").exists():
         return
-    # Never stack duplicate heal dialogs on top of an already open one
+    # Never stack duplicate heal dialogs on top of an already open one (use -f because name > 15 chars!)
     try:
-        chk = subprocess.run(["pgrep", "-x", "siraos-heal-dialog"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+        chk = subprocess.run(["pgrep", "-f", "/usr/local/bin/siraos-heal-dialog"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
         if chk.returncode == 0:
             return
     except Exception:
