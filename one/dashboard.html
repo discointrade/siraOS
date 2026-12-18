@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=486"></script>
+  <script src="one-sovereign-runtime.js?v=487"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="one-build" content="v486-20261218-hls-instant-1080p">
-  <meta name="one-version" content="4.8.6">
+  <meta name="one-build" content="v487-20261218-media-masterclass-final">
+  <meta name="one-version" content="4.8.7">
   <title>ONE Passport — Sovereign Teams Communication &amp; Personal OS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,8 +37,8 @@
   <script src="one-updater.js?v=49e75f1085" defer></script>
   <script src="one-upgrade.js?v=420" defer></script>
   <script src="qr.min.js?v=e259e455fb" defer></script>
-  <script src="one-polish.js?v=486" defer></script>
-  <script src="hls.min.js?v=486" defer></script>
+  <script src="one-polish.js?v=487" defer></script>
+  <script src="hls.min.js?v=487" defer></script>
   <script src="one-academy-content.js?v=b93d6caf96" defer></script>
   <script src="one-academy.js?v=064085f240" defer></script>
   <script src="one-ai-core.js?v=f0a70dd31e" defer></script>
@@ -1322,7 +1322,7 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
 }
 </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=486">
+  <link rel="stylesheet" href="one-v3-polish.css?v=487">
 </head>
 <body class="one-dash-body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -18932,7 +18932,7 @@ setInterval(function(){
 }, 45000);
 </script>
 <script>/* hls.js lazy: fetched on first stream use so it never blocks first paint.
-   Shared promise (no duplicate script tags), local-first + 3-CDN fallback chain. */window.loadHls=function(){if(window.Hls)return Promise.resolve();if(window._hlsP)return window._hlsP;window._hlsP=new Promise(function(r){var urls=['./hls.min.js?v=486','https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.light.min.js','https://unpkg.com/hls.js@1.5.13/dist/hls.light.min.js','https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.light.min.js'];var i=0;function tryNext(){if(window.Hls)return r();if(i>=urls.length)return r();var s=document.createElement('script');s.src=urls[i++];var done=false;var fin=function(){if(done)return;done=true;if(window.Hls)return r();tryNext();};s.onload=fin;s.onerror=fin;setTimeout(fin,6000);document.head.appendChild(s);}tryNext();});return window._hlsP;};</script>
+   Shared promise (no duplicate script tags), local-first + 3-CDN fallback chain. */window.loadHls=function(){if(window.Hls)return Promise.resolve();if(window._hlsP)return window._hlsP;window._hlsP=new Promise(function(r){var urls=['./hls.min.js?v=487','https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.light.min.js','https://unpkg.com/hls.js@1.5.13/dist/hls.light.min.js','https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.light.min.js'];var i=0;function tryNext(){if(window.Hls)return r();if(i>=urls.length)return r();var s=document.createElement('script');s.src=urls[i++];var done=false;var fin=function(){if(done)return;done=true;if(window.Hls)return r();tryNext();};s.onload=fin;s.onerror=fin;setTimeout(fin,6000);document.head.appendChild(s);}tryNext();});return window._hlsP;};</script>
 <script>
 /* ONE Life+ features (inlined — immune to CDN JS caching) */
 /* ============================================================
@@ -19923,7 +19923,7 @@ setInterval(function(){
     }
     // Load verified pack immediately from relative path OR sovereign API interceptor (zero 10s retry stall!)
     const trySources = [
-      () => fetch('./tv-verified-pack.json?v=486', { signal: _tSig(6000) }),
+      () => fetch('./tv-verified-pack.json?v=487', { signal: _tSig(6000) }),
       () => fetch(API + '/tv/channels', { signal: _tSig(6000) })
     ];
     for (const fn of trySources) {
@@ -19957,7 +19957,7 @@ setInterval(function(){
     return tvState.channels;
   }
   function tvLoadRefresh() {
-    return fetch('./tv-verified-pack.json?v=486', { signal: _tSig(6000) }).then(r => r.ok ? r.json() : null).then(j => {
+    return fetch('./tv-verified-pack.json?v=487', { signal: _tSig(6000) }).then(r => r.ok ? r.json() : null).then(j => {
       const norm = ((j && j.channels) || []).map(oneNormalizeChannel).filter(Boolean);
       if (norm.length) {
         tvState.channels = norm;
@@ -20231,7 +20231,6 @@ setInterval(function(){
           if (q === 'Audio' || q === '480p') { const lv = hls.levels || []; if (lv.length) hls.currentLevel = 0; }
           else if (q === '720p') { const lv = hls.levels || []; hls.currentLevel = Math.max(0, lv.findIndex(l => l.height <= 720)); }
           else if (q === '1080p') { const lv = hls.levels || []; hls.currentLevel = Math.max(0, lv.findIndex(l => l.height <= 1080)); }
-          else hls.currentLevel = -1;
           tvTryPlay(v);
         });
         let fatalHandled = false;
@@ -21432,7 +21431,7 @@ setInterval(function(){
     try {
       try { ONE_STORE.cache.removeItem('one_tv_chans_v484'); } catch (e) {}
       try { await api2('/tv/refresh', {}); } catch (e) {}
-      const r = await fetch('./tv-verified-pack.json?v=486&t=' + Date.now(), { cache: 'no-store', signal: _tSig(8000) });
+      const r = await fetch('./tv-verified-pack.json?v=487&t=' + Date.now(), { cache: 'no-store', signal: _tSig(8000) });
       const j = await r.json();
       const ch = ((j && j.channels) || []).map(oneNormalizeChannel).filter(Boolean);
       if (ch.length) {
