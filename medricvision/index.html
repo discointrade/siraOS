@@ -11,17 +11,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.1">
+  <link rel="stylesheet" href="styles.css?v=3.2">
 </head>
 <body>
   <div id="clinicHeaderHost"></div>
 
   <main>
     <!-- =====================================================================
-         1. PAYPAL-EDITION ASYMMETRIC SPLIT EDITORIAL HERO SHOWCASE
+         1. FULL-SECTION REAL-TIME AUTO-CONTINUOUS-PLAY VIDEO HERO SHOWCASE
          ===================================================================== -->
-    <section class="pp-hero-stage" id="heroSlider" aria-label="MedricVision Flagship Showcase">
-      <div class="pp-hero-grid-bg" aria-hidden="true"></div>
+    <section class="pp-hero-stage pp-hero-video-mode" id="heroSlider" aria-label="MedricVision Flagship Live Video Showcase">
+      <!-- Full-Section Auto-Continuous-Play Real-Human Optical, Clinical & Free Outreach Video -->
+      <video class="pp-hero-bg-video" id="mvHeroVideo" autoplay muted loop playsinline preload="auto" poster="media/video/medricvision-hero-poster.jpg" aria-hidden="true">
+        <source src="media/video/medricvision-hero-reel.mp4" type="video/mp4">
+      </video>
+      <div class="pp-hero-video-scrim" aria-hidden="true"></div>
       <div class="hero-ambient-flash" aria-hidden="true"></div>
 
       <div class="wrap">
@@ -51,19 +55,33 @@
             </div>
           </div>
 
-          <!-- RIGHT CURVED PHOTO SHOWCASE CARD + 3 VIBRANT FLOATING CHIPS -->
+          <!-- RIGHT TRANSLUCENT GLASS LIVE CLINIC TELEMETRY & VIDEO WINDOW -->
           <div class="pp-hero-visual-wrap">
-            <div class="pp-hero-frame" id="ppHeroFrameHost"></div>
-            <div class="pp-float-chips-row" id="ppHeroChipsHost"></div>
+            <div class="pp-hero-live-glass">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+                <span style="display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px; background:rgba(0,207,146,0.22); border:1px solid rgba(0,207,146,0.48); color:#d1fae5; font-size:0.73rem; font-weight:800;">
+                  <i class="live-pulse-dot"></i> LIVE CLINICAL &amp; OUTREACH REEL
+                </span>
+                <span style="font-size:0.78rem; font-weight:900; color:#ffd140;">★★★★★ 4.9 / 5.0</span>
+              </div>
+              <div style="font-family:var(--font-display); font-size:1.18rem; font-weight:800; color:#ffffff; margin-bottom:6px;" id="ppLiveSceneLabel">
+                Specialist Ophthalmology · OCT Lab · Optical Boutique · Free Sight Outreach
+              </div>
+              <p style="margin:0 0 14px; font-size:0.81rem; color:rgba(230,244,255,0.88); line-height:1.52;">
+                G06–08 Triangle Business Place (Beside Circle Mall), 58 Lekki-Epe Expressway · Serving patients in Lekki &amp; global diaspora sponsors.
+              </p>
+              <div class="pp-float-chips-row" id="ppHeroChipsHost" style="margin-top:0;"></div>
+            </div>
           </div>
         </div>
 
-        <!-- BOTTOM SLIDE SWITCHER BAR -->
+        <!-- BOTTOM SLIDE COPY SWITCHER + VIDEO PLAY/PAUSE CONTROL -->
         <div class="pp-hero-tabs">
           <div class="pp-slide-pills" id="heroPillsHost"></div>
-          <div class="slider-arrows">
-            <button type="button" class="slider-arrow" onclick="stepHeroSlide(-1)" aria-label="Previous slide">‹</button>
-            <button type="button" class="slider-arrow" onclick="stepHeroSlide(1)" aria-label="Next slide">›</button>
+          <div class="slider-arrows" style="display:inline-flex; align-items:center; gap:8px;">
+            <button type="button" class="slider-arrow" onclick="stepHeroSlide(-1)" aria-label="Previous highlight">‹</button>
+            <button type="button" class="slider-arrow" onclick="stepHeroSlide(1)" aria-label="Next highlight">›</button>
+            <button type="button" class="pp-video-toggle" id="mvHeroVideoToggle" onclick="toggleHeroVideo()" aria-label="Pause background video">⏸ Pause Video</button>
           </div>
         </div>
       </div>
@@ -114,11 +132,15 @@
     </section>
 
     <!-- =====================================================================
-         4. ANIMATED GLOBAL SIGHT-RESTORATION DONATION BANNER (1-CLICK TIERS)
+         4. ANIMATED GLOBAL SIGHT-RESTORATION DONATION BANNER (LIVE OUTREACH VIDEO)
          ===================================================================== -->
     <section class="mv-donate-banner-sec" aria-label="Sponsor Free Eye Care Worldwide" style="background:#f4f8fd;">
       <div class="wrap">
         <div class="mv-donate-banner" data-reveal="up">
+          <video class="mv-don-bg-video" autoplay muted loop playsinline preload="metadata" poster="media/video/medricvision-donation-poster.jpg" aria-hidden="true">
+            <source src="media/video/medricvision-donation-reel.mp4" type="video/mp4">
+          </video>
+          <div class="mv-don-video-scrim" aria-hidden="true"></div>
           <div class="mv-donate-orb" aria-hidden="true"></div>
           <div class="mv-donate-grid">
             <div>
@@ -398,8 +420,8 @@
 
   <div id="clinicFooterHost"></div>
 
-  <script src="tenant-config.js?v=3.1"></script>
-  <script src="core.js?v=3.1"></script>
+  <script src="tenant-config.js?v=3.2"></script>
+  <script src="core.js?v=3.2"></script>
   <script>
     let heroIdx = 0;
     let heroTimer = null;
@@ -423,16 +445,25 @@
     }
 
     function goHeroSlide(idx) {
-      const slides = document.querySelectorAll('.pp-hero-frame-slide');
+      const s = CLINIC.SITE_CONFIG;
       const pills = document.querySelectorAll('.pp-slide-pill');
-      if (!slides.length) return;
-      heroIdx = (idx + slides.length) % slides.length;
-      slides.forEach((el, i) => el.classList.toggle('active', i === heroIdx));
+      const total = (s.heroSlides || []).length || 4;
+      heroIdx = (idx + total) % total;
       pills.forEach((el, i) => el.classList.toggle('active', i === heroIdx));
       updateHeroCopy(heroIdx);
+      const sl = s.heroSlides[heroIdx];
+      const lbl = document.getElementById('ppLiveSceneLabel');
+      if (lbl && sl) lbl.textContent = `${sl.pillLabel} · MedricVision Flagship Care`;
       restartHeroAuto();
     }
     function stepHeroSlide(delta) { goHeroSlide(heroIdx + delta); }
+    function toggleHeroVideo() {
+      const v = document.getElementById('mvHeroVideo');
+      const b = document.getElementById('mvHeroVideoToggle');
+      if (!v || !b) return;
+      if (v.paused) { v.play().catch(() => {}); b.textContent = '⏸ Pause Video'; }
+      else { v.pause(); b.textContent = '▶ Play Video'; }
+    }
     function restartHeroAuto() {
       if (heroTimer) clearInterval(heroTimer);
       heroTimer = setInterval(() => goHeroSlide(heroIdx + 1), 7200);
@@ -441,16 +472,6 @@
     function renderHomeDynamic() {
       const s = CLINIC.SITE_CONFIG;
       const ic = CLINIC.ICONS;
-
-      // Render Right Framed Hero Slides
-      document.getElementById('ppHeroFrameHost').innerHTML = s.heroSlides.map((sl, i) => `
-        <div class="pp-hero-frame-slide ${i === 0 ? 'active' : ''}" data-slide="${i}">
-          <img src="${sl.img}" alt="${sl.title}">
-          <div class="pp-hero-frame-caption">
-            <span>${sl.pillLabel} · MedricVision Lekki</span>
-            <span style="color:#ffd140;">★★★★★ ${s.ratingText}</span>
-          </div>
-        </div>`).join('');
 
       document.getElementById('ppHeroChipsHost').innerHTML = `
         <div class="pp-float-chip">
@@ -472,6 +493,8 @@
         </button>`).join('');
 
       updateHeroCopy(0);
+      const hv = document.getElementById('mvHeroVideo');
+      if (hv) hv.play().catch(() => {});
 
       // Marquee
       const mItems = [...s.announcementMarquee, ...s.announcementMarquee];

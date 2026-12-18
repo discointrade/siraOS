@@ -11,23 +11,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8.3">
+  <link rel="stylesheet" href="styles.css?v=8.4">
   <link rel="stylesheet" href="foundation.css?v=2.0">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
 
   <main>
-    <!-- FULL-BLEED CINEMATIC LIVE HERO SLIDER -->
-    <section class="hero-slider-wrap" id="heroSlider" aria-label="Unique Eye Centre Flagship Showcase">
+    <!-- FULL-BLEED CINEMATIC AUTO-CONTINUOUS-PLAY REAL-TIME HERO VIDEO -->
+    <section class="hero-slider-wrap uec-hero-video-mode" id="heroSlider" aria-label="Unique Eye Centre Live Video Showcase">
+      <video class="uec-hero-bg-video" id="uecHeroVideo" autoplay muted loop playsinline preload="auto" poster="media/video/unique-eye-hero-poster.jpg" aria-hidden="true">
+        <source src="media/video/unique-eye-hero-reel.mp4" type="video/mp4">
+      </video>
+      <div class="uec-hero-video-scrim" aria-hidden="true"></div>
       <div class="hero-ambient-flash" aria-hidden="true"></div>
       <div class="hero-slides" id="heroSlidesHost"></div>
       <div class="hero-slider-controls">
         <div class="slider-dock">
           <div class="slider-pills" id="heroPillsHost"></div>
-          <div class="slider-arrows">
+          <div class="slider-arrows" style="display:inline-flex;align-items:center;gap:6px;">
             <button type="button" class="slider-arrow" onclick="stepHeroSlide(-1)" aria-label="Previous slide">‹</button>
             <button type="button" class="slider-arrow" onclick="stepHeroSlide(1)" aria-label="Next slide">›</button>
+            <button type="button" class="uec-video-toggle" id="uecHeroVideoToggle" onclick="toggleUecHeroVideo()" aria-label="Pause background video">⏸ Video</button>
           </div>
         </div>
       </div>
@@ -397,11 +402,20 @@
       restartHeroAuto();
     }
     function stepHeroSlide(d) { goHeroSlide(heroIdx + d); }
-    function restartHeroAuto() { clearInterval(heroTimer); heroTimer = setInterval(() => goHeroSlide(heroIdx + 1), 5400); }
+    function toggleUecHeroVideo() {
+      const v = document.getElementById('uecHeroVideo');
+      const b = document.getElementById('uecHeroVideoToggle');
+      if (!v || !b) return;
+      if (v.paused) { v.play().catch(() => {}); b.textContent = '⏸ Video'; }
+      else { v.pause(); b.textContent = '▶ Video'; }
+    }
+    function restartHeroAuto() { clearInterval(heroTimer); heroTimer = setInterval(() => goHeroSlide(heroIdx + 1), 6200); }
 
     function renderHomeDynamic() {
       const data = UEC.loadData();
       const s = data.site;
+      const hv = document.getElementById('uecHeroVideo');
+      if (hv) hv.play().catch(() => {});
 
       document.getElementById('heroSlidesHost').innerHTML = s.heroSlides.map((sl, i) => {
         const titleHtml = sl.highlight && sl.title.includes(sl.highlight)

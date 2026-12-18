@@ -808,109 +808,128 @@
     if (footerHost) {
       const cleanDial = (ph) => '+234' + ph.replace(/\D/g, '').replace(/^0/, '');
       footerHost.innerHTML = `
-        <footer class="site-footer">
-          <div class="footer-ambient-orb" aria-hidden="true"></div>
+        <footer class="mv-bright-footer">
+          <div class="mv-bf-top-accent" aria-hidden="true"></div>
           <div class="wrap" style="position:relative; z-index:2;">
-            <div class="footer-cta-deck">
-              <div class="footer-cta-copy">
-                <span class="footer-live-pill"><i class="live-pulse-dot"></i> G06–08 Triangle Business Place (Beside Circle Mall), Osapa London, Lekki · 32+ HMOs</span>
-                <h3>Redefining Eye Care Delivery &amp; Preventing Avoidable Blindness in Lagos.</h3>
-                <p>Schedule a computerized OCT &amp; glaucoma workup, cataract or vitreoretinal surgical consultation, bespoke optical frame fitting—or sponsor free eye care for the less privileged.</p>
+
+            <!-- BRIGHT ELECTRIC PAYPAL-SKY CURVED CALLOUT RIBBON -->
+            <div class="mv-bf-cta-banner">
+              <div class="mv-bf-cta-copy">
+                <span class="mv-bf-live-badge"><i class="live-pulse-dot"></i> Global USD ($) · PayPal 200+ Countries · Lekki Flagship Clinic Open</span>
+                <h3>Clearer Sight, Brighter Lives — From Lekki to the World.</h3>
+                <p>Book a computerized OCT glaucoma workup, designer optical frame fitting, or sponsor free community eye screenings &amp; cataract surgeries worldwide.</p>
               </div>
-              <div class="footer-cta-actions">
-                <a href="outreach#donate-sight" class="btn btn-white-glow btn-flash">💝 Donate to Free Eye Care →</a>
-                <a href="vision-ai/download" class="btn btn-glass-light">📱 Vision AI Suite (3 Apps)</a>
-                <a href="https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent(`Hello ${s.companyName}, I would like to book an appointment or inquire about eye care services in Lekki.`)}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.whatsapp} WhatsApp Clinic</a>
+              <div class="mv-bf-cta-btns">
+                <a href="outreach#donate-sight" class="btn btn-paypal btn-flash" style="display:inline-flex;align-items:center;gap:7px;"><span>Donate with</span><img src="${PAYPAL_LOGOS.full}" alt="PayPal" style="height:18px;width:auto;"><span>→</span></a>
+                <a href="book" class="btn btn-white-glow">Book Eye Visit →</a>
+                <a href="vision-ai/download" class="btn btn-glass-light">Vision AI 3 Apps</a>
               </div>
             </div>
 
-            <div class="footer-bento-grid">
-              <div class="footer-brand-card">
-                <div class="footer-brand-lockup">
-                  <img src="${s.logoImg}" alt="${s.companyName}" class="footer-brand-logo" style="background:#ffffff; padding:5px 10px; border-radius:10px; height:38px; width:auto; max-width:165px;">
-                </div>
-                <p class="footer-brand-desc" style="margin-top:10px;">
-                  <strong>${s.legalName}</strong> — delivering personalized medical and surgical ophthalmology, computerized OCT / CVF / pachymetry diagnostics, optometry, luxury optical dispensing, and monthly First-Friday free community screenings in Lekki, Lagos.
+            <!-- UNIQUE BRIGHT DAYLIGHT 3-CARD MODULAR FOOTER LAYOUT -->
+            <div class="mv-bf-grid">
+              <!-- Card 1: Brand & Leadership Porcelain Card -->
+              <div class="mv-bf-card mv-bf-brand">
+                <a href="./" style="display:inline-flex;align-items:center;gap:10px;margin-bottom:12px;">
+                  <img src="${s.logoImg}" alt="${s.companyName}" style="height:40px;width:auto;max-width:170px;">
+                </a>
+                <span class="mv-bf-tagline-pill">${s.tagline}</span>
+                <p class="mv-bf-desc">
+                  <strong>${s.legalName}</strong> — personalized medical &amp; surgical ophthalmology, computerized OCT/CVF/pachymetry diagnostics, designer eyewear boutique, and monthly First-Friday free community screenings.
                 </p>
-                <div class="footer-md-badge">
-                  <span>Medical Director &amp; Consultant Ophthalmologist</span>
+                <div class="mv-bf-md-box">
+                  <small>Medical Director &amp; Consultant Ophthalmologist</small>
                   <strong>${s.mdName}</strong>
                 </div>
-                <div class="footer-socials">
-                  <a href="${s.socials.facebook}" target="_blank" rel="noopener" class="footer-social-pill">${ICONS.facebook}<span>Facebook</span></a>
-                  <a href="${s.socials.instagram}" target="_blank" rel="noopener" class="footer-social-pill">${ICONS.instagram}<span>Instagram</span></a>
-                  <a href="${s.socials.linkedin}" target="_blank" rel="noopener" class="footer-social-pill">${ICONS.linkedin}<span>LinkedIn</span></a>
+                <div class="mv-bf-socials">
+                  <a href="${s.socials.facebook}" target="_blank" rel="noopener" class="mv-bf-soc fb" aria-label="MedricVision Facebook">${ICONS.facebook}<span>Facebook</span></a>
+                  <a href="${s.socials.instagram}" target="_blank" rel="noopener" class="mv-bf-soc ig" aria-label="MedricVision Instagram">${ICONS.instagram}<span>Instagram</span></a>
+                  <a href="${s.socials.linkedin}" target="_blank" rel="noopener" class="mv-bf-soc li" aria-label="MedricVision LinkedIn">${ICONS.linkedin}<span>LinkedIn</span></a>
+                  <a href="https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent(`Hello ${s.companyName}, I would like to book an appointment or inquire about eye care services.`)}" target="_blank" rel="noopener" class="mv-bf-soc wa" aria-label="MedricVision WhatsApp">${ICONS.whatsapp}<span>WhatsApp</span></a>
                 </div>
               </div>
 
-              <div class="footer-col">
-                <h4>Clinical &amp; Optical</h4>
-                <ul>
-                  <li><a href="services">Ophthalmology &amp; Eye Surgery</a></li>
-                  <li><a href="services#diagnostics-suite">OCT, CVF &amp; Glaucoma Workups</a></li>
-                  <li><a href="shop">Diagnostic Packages &amp; Eyewear</a></li>
-                  <li><a href="./#framesRackSection">Optical Boutique Frames Rack</a></li>
-                  <li><a href="./#hmoPartnersSection">Over 32 Accredited HMOs</a></li>
-                  <li><a href="checkout">Multi-Gateway Checkout</a></li>
-                </ul>
+              <!-- Card 2: Bright Crisp 2-Column Navigation Directory -->
+              <div class="mv-bf-card mv-bf-navcard">
+                <div class="mv-bf-navcols">
+                  <div>
+                    <h4><i class="mv-bf-dot" style="background:#008cff;"></i>Clinical &amp; Optical</h4>
+                    <ul>
+                      <li><a href="services">Ophthalmology &amp; Eye Surgery</a></li>
+                      <li><a href="services#diagnostics-suite">OCT, CVF &amp; Glaucoma Lab</a></li>
+                      <li><a href="shop">Optical &amp; Care Storefront</a></li>
+                      <li><a href="./#framesRackSection">Optical Boutique Gallery</a></li>
+                      <li><a href="./#visionSimulator">Live Eye Vision Simulator</a></li>
+                      <li><a href="./#hmoPartnersSection">Over 32 Accredited HMOs</a></li>
+                      <li><a href="checkout">Global USD PayPal Checkout</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4><i class="mv-bf-dot" style="background:#00cf92;"></i>Outreach, Team &amp; AI</h4>
+                    <ul>
+                      <li><a href="./">Flagship Home</a></li>
+                      <li><a href="outreach">Community Outreaches &amp; Training</a></li>
+                      <li><a href="outreach#donate-sight" style="color:#002991;font-weight:900;">Global Sight Donation Platform ↗</a></li>
+                      <li><a href="team">Medical Director &amp; Specialists</a></li>
+                      <li><a href="branches">Lekki Location &amp; Clinic Wings</a></li>
+                      <li><a href="about">About MedricVision &amp; Values</a></li>
+                      <li><a href="vision-ai/download">MedricVision AI Suite (3 Apps)</a></li>
+                      <li><a href="book">Online Appointment Calendar</a></li>
+                    </ul>
+                  </div>
+                </div>
               </div>
 
-              <div class="footer-col">
-                <h4>Clinic, Outreach &amp; AI</h4>
-                <ul>
-                  <li><a href="./">Flagship Home</a></li>
-                  <li><a href="outreach">Community Outreaches &amp; Training</a></li>
-                  <li><a href="outreach#donate-sight" style="color:#67e8f9;font-weight:800;">💝 Online Free Eye Care Donation</a></li>
-                  <li><a href="team">Medical Director &amp; Specialists</a></li>
-                  <li><a href="branches">Lekki Location &amp; Clinic Wings</a></li>
-                  <li><a href="about">About MedricVision &amp; Values</a></li>
-                  <li><a href="vision-ai/download">MedricVision AI Suite (3 Apps)</a></li>
-                  <li><a href="book">Online Appointment Calendar</a></li>
-                </ul>
-              </div>
-
-              <div class="footer-hq-card">
-                <div class="footer-hq-eyebrow">★ LEKKI FLAGSHIP CLINIC</div>
-                <p class="footer-hq-addr">${s.address}</p>
-                <div class="footer-hq-hours">
+              <!-- Card 3: Bright Mint-Sky Lekki Clinic Contact Card -->
+              <div class="mv-bf-card mv-bf-contact">
+                <span class="mv-bf-eyebrow">LEKKI FLAGSHIP CLINIC · LAGOS</span>
+                <p class="mv-bf-addr">${s.address}</p>
+                <div class="mv-bf-hours">
                   <div><span>Mon – Fri</span><strong>${s.hoursWeekday}</strong></div>
                   <div><span>Saturday</span><strong>${s.hoursSaturday}</strong></div>
                 </div>
-                <div class="footer-hq-phones">
-                  ${s.contactDirectory.map((entry) => `<a href="tel:${cleanDial(entry.phone)}" class="footer-phone-chip primary" title="${entry.label}: ${entry.phone}"><span>☎ ${entry.label}</span><strong>${entry.phone}</strong></a>`).join('')}
+                <div class="mv-bf-phones">
+                  ${s.contactDirectory.map((entry) => `<a href="tel:${cleanDial(entry.phone)}" class="mv-bf-phone"><span>${entry.label}</span><strong>${entry.phone}</strong></a>`).join('')}
                 </div>
-                <div class="footer-hq-links">
-                  <a href="mailto:${s.email}">${ICONS.mailEnvelope}<span>${s.email}</span></a>
-                  <a href="${s.mapsUrl}" target="_blank" rel="noopener" style="color:#67e8f9;">📍 Google Maps Directions ↗</a>
+                <div class="mv-bf-contact-foot">
+                  <a href="mailto:${s.email}" class="mv-bf-email">${ICONS.mailEnvelope}<span>${s.email}</span></a>
+                  <a href="${s.mapsUrl}" target="_blank" rel="noopener" class="mv-bf-map-link">Google Maps ↗</a>
                 </div>
               </div>
             </div>
 
-            <div class="footer-trust-ribbon">
-              <span class="trust-label">Global USD Payments, Insurance &amp; Care</span>
-              <div class="trust-pills" style="align-items:center;">
-                <a href="checkout" class="trust-paypal-badge" title="PayPal Global Express — Default Payment Option (USD · 200+ Countries)"><img src="${PAYPAL_LOGOS.pill}" alt="PayPal Official Logo" style="height:26px;width:auto;display:block;"></a>
-                <span class="trust-pill">Visa · Mastercard · Amex</span>
-                <span class="trust-pill">Stripe 3DS · Apple Pay</span>
-                <span class="trust-pill ng">Paystack · Flutterwave · OPay</span>
-                <span class="trust-pill ng">32+ Accredited HMOs</span>
-                <span class="trust-pill oem">✦ First-Friday Free Screening</span>
-                <span class="trust-pill oem">💝 Global Sight Fund</span>
+            <!-- ELEVATED PURE-WHITE GLOBAL PAYMENT & TRUST DOCK -->
+            <div class="mv-bf-pay-bar">
+              <div class="mv-bf-pay-title">
+                <span class="mv-bf-pay-kicker">Global USD Checkout &amp; Protection</span>
+                <strong>PayPal Default Across 200+ Countries</strong>
+              </div>
+              <div class="mv-bf-pay-logos">
+                <a href="checkout" title="PayPal Global Express Default"><img src="${PAYPAL_LOGOS.full}" alt="PayPal Official Logo" style="height:23px;width:auto;"></a>
+                <img src="media/brand/visa.svg" alt="Visa" style="height:18px;width:auto;">
+                <img src="media/brand/mastercard.svg" alt="Mastercard" style="height:20px;width:auto;">
+                <img src="media/brand/american_express.svg" alt="American Express" style="height:20px;width:auto;">
+                <img src="media/brand/apple_pay.svg" alt="Apple Pay" style="height:20px;width:auto;">
+                <img src="media/brand/paystack.svg" alt="Paystack" style="height:17px;width:auto;">
+                <img src="media/brand/flutterwave.svg" alt="Flutterwave" style="height:17px;width:auto;">
+                <span class="mv-bf-trust-chip mint">✓ 32+ Accredited HMOs</span>
+                <span class="mv-bf-trust-chip gold">★ 0% Admin Sight Fund</span>
               </div>
             </div>
 
-            <div class="footer-bottom">
-              <div class="footer-legal">
-                <span>© ${new Date().getFullYear()} <strong>${s.companyName}</strong> · Triangle Business Place, Lekki, Lagos. All rights reserved.</span>
-                <span class="footer-dot">·</span>
+            <!-- CLEAN DAYLIGHT BOTTOM LEGAL & PORTAL BAR -->
+            <div class="mv-bf-bottom">
+              <div class="mv-bf-legal">
+                <span>© ${new Date().getFullYear()} <strong>${s.companyName}</strong> · Triangle Business Place, Lekki, Lagos.</span>
+                <span>·</span>
                 <span>Engineered by <strong>Nosakhare Alex Usiomoifo (Sir A)</strong></span>
               </div>
-              <div class="footer-bottom-actions">
-                <a href="orders" class="sira-credit">📦 Orders &amp; Donations</a>
-                <button type="button" class="sira-credit" style="cursor:pointer;" onclick="CLINIC.openLoginDrawer()">👤 Account Portal</button>
-                <a href="admin" class="sira-credit">🏥 Clinic Admin Demo</a>
-                <button type="button" class="sira-credit" style="cursor:pointer;" onclick="window.SiraWelcomeCookie && window.SiraWelcomeCookie.openCookieSettings()">🛡️ Cookie Preferences</button>
-                <a href="https://discointrade.github.io/siraOS/founder/" target="_blank" rel="noopener" class="sira-credit">✦ Sir A Studios</a>
+              <div class="mv-bf-actions">
+                <a href="orders" class="mv-bf-pill-btn">Orders &amp; Donations</a>
+                <button type="button" class="mv-bf-pill-btn" onclick="CLINIC.openLoginDrawer()">Account Portal</button>
+                <a href="admin" class="mv-bf-pill-btn">Clinic Admin Demo</a>
+                <button type="button" class="mv-bf-pill-btn" onclick="window.SiraWelcomeCookie && window.SiraWelcomeCookie.openCookieSettings()">Cookie Settings</button>
+                <a href="https://discointrade.github.io/siraOS/founder/" target="_blank" rel="noopener" class="mv-bf-pill-btn accent">Sir A Studios ↗</a>
               </div>
             </div>
           </div>
