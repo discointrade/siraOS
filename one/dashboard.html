@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="one-build" content="v480-20261218-teams-voip-vault">
-  <meta name="one-version" content="4.8.0">
+  <meta name="one-version" content="4.8.1">
   <title>ONE Passport — Sovereign Teams Communication &amp; Personal OS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13129,7 +13129,41 @@ async function openNewPinChat(){
 }
 let _pinLiveTimer=null;
 function formatPinEntry(el, resultId, actionMode){
-  const raw=String(el.value||'').toUpperCase();
+  const rawStr = String(el.value || '');
+  const trimmed = rawStr.trim();
+  const isCallMode = actionMode === 'audio' || actionMode === 'video';
+  const looksExplicitPin = /^(ON|ONE|GH)/i.test(trimmed);
+  const digits = trimmed.replace(/\D/g, '');
+  // In Call mode, accept ANY random local/international phone number (+234..., 080..., +1...) OR any ONE PIN!
+  if(isCallMode && !looksExplicitPin && (trimmed.startsWith('+') || trimmed.startsWith('0') || digits.length > 8 || (digits.length >= 5 && !/^1111/.test(digits)))){
+    const cleanPhone = trimmed.replace(/[^\d+\s\-()]/g, '');
+    if(cleanPhone !== rawStr) el.value = cleanPhone;
+    el.style.borderColor = digits.length >= 5 ? '#5B5FC7' : 'var(--border)';
+    if(resultId){
+      clearTimeout(_pinLiveTimer);
+      const out = document.getElementById(resultId);
+      if(digits.length >= 5){
+        const dialArg = trimmed.replace(/[^\d+]/g, '');
+        if(out){
+          out.innerHTML = `<div style="padding:12px;background:var(--bg3);border:1.5px solid rgba(91,95,199,0.45);border-radius:14px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+              <div><div style="font-weight:800;font-size:15px;color:var(--text)">${esc(cleanPhone)}</div><div style="font-size:11.5px;color:var(--accent-t,#7B83EB);margin-top:2px">ONE Universal VoIP · Works for any number</div></div>
+              <span style="padding:3px 9px;border-radius:999px;background:rgba(91,95,199,0.18);color:var(--accent-t,#7B83EB);font-size:10.5px;font-weight:800">VoIP Ready</span>
+            </div>
+            <button type="button" class="btn" style="width:100%;padding:11px;font-weight:800" onclick="closeM();voipDial('${esc(dialArg)}')">📞 Call ${esc(cleanPhone)} via ONE VoIP</button>
+          </div>`;
+        }
+        // Silently check if this phone number ALSO matches a verified ONE account
+        if(digits.length === 8){
+          _pinLiveTimer = setTimeout(()=>liveResolvePin('ON-' + digits.slice(0,4) + '-' + digits.slice(4), resultId, actionMode, dialArg), 220);
+        }
+      } else if(out){
+        out.innerHTML = '';
+      }
+    }
+    return;
+  }
+  const raw=rawStr.toUpperCase();
   const isGhost=raw.startsWith('GH');
   const d=raw.replace(/\D/g,'').slice(0,8);
   const pref=isGhost?'GH-':'ON-';
@@ -13139,14 +13173,14 @@ function formatPinEntry(el, resultId, actionMode){
     clearTimeout(_pinLiveTimer);
     const out=document.getElementById(resultId);
     if(d.length===8){
-      if(out) out.innerHTML='<div style="font-size:12px;color:var(--text3);text-align:center;padding:6px">Resolving verified ONE identity…</div>';
-      _pinLiveTimer=setTimeout(()=>liveResolvePin(el.value, resultId, actionMode), 180);
+      if(out) out.innerHTML='<div style="font-size:12px;color:var(--text3);text-align:center;padding:6px">Resolving ONE identity…</div>';
+      _pinLiveTimer=setTimeout(()=>liveResolvePin(el.value, resultId, actionMode, d), 180);
     } else if(out){
       out.innerHTML='';
     }
   }
 }
-async function liveResolvePin(pin, resultId, actionMode){
+async function liveResolvePin(pin, resultId, actionMode, rawDialFallback){
   const el=document.getElementById(resultId); if(!el) return;
   try{
     const res=await apiFetch(`/directory/resolve?q=${encodeURIComponent(pin)}`);
@@ -13156,20 +13190,26 @@ async function liveResolvePin(pin, resultId, actionMode){
         : `<div style="width:44px;height:44px;border-radius:50%;background:var(--grad1);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0">${esc(String(res.name||'O').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase())}</div>`;
       const meta=[res.pin, res.organization||'', res.country||''].filter(Boolean).join(' · ');
       const actions=actionMode==='audio'
-        ? `<div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-green" style="flex:1;padding:11px" onclick="closeM();ONE.calls.start('${esc(res.pin)}','audio')">📞 Voice Call ${esc(res.name)}</button><button class="btn btn-outline" style="padding:11px 14px" onclick="closeM();ONE.calls.start('${esc(res.pin)}','video')">📹</button></div>`
+        ? `<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;padding:11px" onclick="closeM();ONE.calls.start('${esc(res.pin)}','audio')">📞 Voice Call ${esc(res.name)}</button><button class="btn btn-outline" style="padding:11px 14px" onclick="closeM();ONE.calls.start('${esc(res.pin)}','video')">📹</button></div>`
         : actionMode==='video'
-          ? `<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;padding:11px;background:linear-gradient(135deg,#0A50B4,#2E7BE6)" onclick="closeM();ONE.calls.start('${esc(res.pin)}','video')">📹 Video Call ${esc(res.name)}</button><button class="btn btn-outline" style="padding:11px 14px" onclick="closeM();ONE.calls.start('${esc(res.pin)}','audio')">📞</button></div>`
+          ? `<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;padding:11px" onclick="closeM();ONE.calls.start('${esc(res.pin)}','video')">📹 Video Call ${esc(res.name)}</button><button class="btn btn-outline" style="padding:11px 14px" onclick="closeM();ONE.calls.start('${esc(res.pin)}','audio')">📞</button></div>`
           : actionMode==='chat'
-            ? `<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;padding:11px;background:linear-gradient(135deg,#16C79A,#128C7E)" onclick="startPinChat('${esc(res.pin)}','${esc(res.name)}','${esc(res.avatar||'👤')}','${esc(res.photoUrl||'')}')">💬 Message ${esc(res.name)}</button><button class="btn btn-outline" style="padding:11px 14px" onclick="closeM();ONE.calls.start('${esc(res.pin)}','audio')">📞</button></div>`
+            ? `<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;padding:11px" onclick="startPinChat('${esc(res.pin)}','${esc(res.name)}','${esc(res.avatar||'👤')}','${esc(res.photoUrl||'')}')">💬 Message ${esc(res.name)}</button><button class="btn btn-outline" style="padding:11px 14px" onclick="closeM();ONE.calls.start('${esc(res.pin)}','audio')">📞</button></div>`
             : '';
-      el.innerHTML=`<div style="padding:12px;background:var(--bg3);border:1.5px solid rgba(34,197,94,0.45);border-radius:14px">
+      el.innerHTML=`<div style="padding:12px;background:var(--bg3);border:1.5px solid rgba(91,95,199,0.48);border-radius:14px">
         <div style="display:flex;align-items:center;gap:12px">${avHtml}
           <div style="flex:1;min-width:0">
-            <div style="font-weight:800;font-size:15px;color:var(--text);display:flex;align-items:center;gap:6px">${esc(res.name)} ${res.isVerified?'<span style="font-size:11px;color:#16C79A">✓ Verified</span>':''}</div>
+            <div style="font-weight:800;font-size:15px;color:var(--text);display:flex;align-items:center;gap:6px">${esc(res.name)} ${res.isVerified?'<span style="font-size:11px;color:#6BB700">✓ Verified</span>':''}</div>
             <div style="font-size:11.5px;color:var(--text3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(meta)}</div>
-            <div style="font-size:11px;color:${res.online?'#16C79A':'var(--text3)'};margin-top:2px">${res.online?'● Online now':'○ Ready for instant push'} ${res.statusText?'· '+esc(res.statusText):''}</div>
+            <div style="font-size:11px;color:${res.online?'#6BB700':'var(--text3)'};margin-top:2px">${res.online?'● Online now':'○ Ready for instant wake'} ${res.statusText?'· '+esc(res.statusText):''}</div>
           </div>
         </div>${actions}
+      </div>`;
+    } else if(actionMode==='audio' || actionMode==='video') {
+      const dialTarget = String(rawDialFallback || pin || '').replace(/[^\d+]/g, '');
+      el.innerHTML=`<div style="padding:12px;background:var(--bg3);border:1.5px solid rgba(91,95,199,0.45);border-radius:14px">
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px">Not registered on ONE yet — dial directly via ONE VoIP:</div>
+        <button type="button" class="btn" style="width:100%;padding:11px;font-weight:800" onclick="closeM();voipDial('${esc(dialTarget)}')">📞 Call ${esc(dialTarget)} via ONE VoIP</button>
       </div>`;
     } else {
       el.innerHTML='<div style="font-size:12px;color:var(--red,#ef4444);text-align:center;padding:8px;background:rgba(239,68,68,0.08);border-radius:10px">No ONE Passport account found for that PIN.</div>';
@@ -13197,19 +13237,19 @@ function openCallPicker(kind){
   const isVid=kind==='video';
   const convs=D?.pinMessages||[];
   const pickable=convs.filter(c=>c.pin||c.id);
-  const accent=isVid?'linear-gradient(135deg,#0A50B4,#2E7BE6)':'linear-gradient(135deg,#16C79A,#128C7E)';
-  const row=(c)=>`<div style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;cursor:pointer" onclick="closeM();ONE.calls.start('${esc(c.pin||c.id)}','${kind}')">${chatAvatar(c,42,false)}<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</div><div style="font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace">${esc(c.pin||'')}</div></div><button class="btn btn-sm" style="background:${accent};color:#fff;flex-shrink:0;border-radius:100px" onclick="event.stopPropagation();closeM();ONE.calls.start('${esc(c.pin||c.id)}','${kind}')">${isVid?ic('video',14,'#fff',2):ic('phone',14,'#fff',2)}</button></div>`;
+  const accent='linear-gradient(135deg,#5B5FC7,#464EB8)';
+  const row=(c)=>`<div style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;cursor:pointer" onclick="closeM();ONE.calls.start('${esc(c.pin||c.id)}','${kind}')">${chatAvatar(c,42,false)}<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</div><div style="font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace">${esc(c.pin||'')}</div></div><button class="btn btn-sm" style="background:${accent};color:#fff;flex-shrink:0;border-radius:100px" onclick="event.stopPropagation();closeM();ONE.calls.start('${esc(c.pin||c.id)}','${kind}')">${isVid?ic('video',14,'#fff',2):ic('phone',14,'#fff',2)}</button></div>`;
   openM(`<div class="modal" onclick="event.stopPropagation()" style="max-width:440px;width:min(94%,440px);max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:hidden;margin:0 auto;display:flex;flex-direction:column">
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:${accent};color:#fff;border-radius:22px 22px 0 0;flex-shrink:0">
-      <h3 style="font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px">${isVid?ic('video',18,'#fff',1.9):ic('phone',18,'#fff',1.9)} ${isVid?'Video call':'Voice call'}</h3>
-      <button onclick="closeM()" style="background:var(--raise-5);border:1px solid var(--line-3);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px">✕</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:${accent};color:#fff;border-radius:16px 16px 0 0;flex-shrink:0">
+      <h3 style="font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px">${isVid?ic('video',18,'#fff',1.9):ic('phone',18,'#fff',1.9)} ${isVid?'Video call':'Voice / VoIP call'}</h3>
+      <button onclick="closeM()" style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px">✕</button>
     </div>
     <div style="padding:16px 18px;overflow-y:auto;flex:1">
-      <p style="font-size:12px;color:var(--text3);margin-bottom:12px">Enter any ONE PIN — verified name &amp; photo auto-detect before you dial</p>
-      <input id="vidPinInput" type="text" autocomplete="off" placeholder="ONE-XXXX-XXXX" style="width:100%;padding:14px;background:var(--bg3);border:2px solid var(--bg4);border-radius:12px;color:var(--text);font-size:17px;font-weight:700;font-family:'JetBrains Mono',monospace;text-align:center;letter-spacing:1.5px;margin-bottom:10px" oninput="formatPinEntry(this,'callPinLookupResult','${kind}')" onkeydown="if(event.key==='Enter'){event.preventDefault();const p=(this.value||'').trim();if(p.replace(/\\D/g,'').length>=8){closeM();ONE.calls.start(p,'${kind}');}}">
+      <p style="font-size:12px;color:var(--text3);margin-bottom:12px">Enter ANY phone number (+1…, +234…, 080…) or ONE PIN — works whether the person is on ONE or not</p>
+      <input id="vidPinInput" type="text" autocomplete="off" placeholder="+1 / +234 phone number or ON-XXXX-XXXX" style="width:100%;padding:14px;background:var(--bg3);border:2px solid var(--bg4);border-radius:12px;color:var(--text);font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;text-align:center;letter-spacing:0.8px;margin-bottom:10px" oninput="formatPinEntry(this,'callPinLookupResult','${kind}')" onkeydown="if(event.key==='Enter'){event.preventDefault();const p=(this.value||'').trim();if(p.replace(/\\D/g,'').length>=5){closeM();if(/^(ON|ONE|GH)-?\\d{4}-?\\d{4}$/i.test(p))ONE.calls.start(p,'${kind}');else voipDial(p);}}">
       <div id="callPinLookupResult" style="margin-bottom:10px"></div>
       <div style="font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--text3);text-transform:uppercase;margin:14px 0 8px">Recent chats</div>
-      ${pickable.length?pickable.slice(0,8).map(row).join(''):'<div style="font-size:11.5px;color:var(--text3);text-align:center;padding:12px">No chats yet — enter any ONE PIN above to call immediately.</div>'}
+      ${pickable.length?pickable.slice(0,8).map(row).join(''):'<div style="font-size:11.5px;color:var(--text3);text-align:center;padding:12px">Enter any phone number or ONE PIN above to call immediately.</div>'}
     </div>
   </div>`);
   setTimeout(()=>{ const i=document.getElementById('vidPinInput'); if(i)i.focus(); },100);
@@ -13872,9 +13912,9 @@ async function voipDial(explicitNum){
   const st=document.getElementById('voipStatus');
   const num=String(typeof explicitNum === 'string' && explicitNum.trim() ? explicitNum : (voipNumberEntry||'')).trim();
   const digits=num.replace(/\D/g,'');
-  if(digits.length<7){
-    if(st) st.innerHTML='<span style="color:#F59E0B">Enter a valid local or international number (7+ digits, e.g. +1...)</span>';
-    else toast('Enter a valid number (7+ digits)','err');
+  if(digits.length<5){
+    if(st) st.innerHTML='<span style="color:#F59E0B">Enter a valid local or international number (5+ digits, e.g. +1...)</span>';
+    else toast('Enter a valid number (5+ digits)','err');
     return;
   }
   const preferWa = (function(){ try{ return localStorage.getItem('one_dial_prefer_wa')==='1'; }catch(e){ return false; } })();
@@ -17804,6 +17844,12 @@ async function resendVerification(){
   async function start(toPin, kind) {
     if (S.state !== 'idle') { if (window.toast) toast('Already in a call', 'err'); return; }
     if (window.ONE_FEATURES && (ONE_FEATURES.media.rec || ONE_FEATURES.media.starting)) { toast('Stop your voice recording before calling', 'err'); return; }
+    // UNIVERSAL ANY-NUMBER ROUTER: If target is ANY phone number (not an explicit ON-/GH- PIN), dial straight via ONE VoIP — NEVER reject with "No active account found"!
+    const rawTarget = String(toPin || '').trim();
+    const isExplicitPin = /^(ON|ONE|GH)-?\d{4}-?\d{4}$/i.test(rawTarget);
+    if (!isExplicitPin && rawTarget.replace(/\D/g, '').length >= 5) {
+      if (typeof voipDial === 'function') { voipDial(rawTarget); return; }
+    }
     // CRITICAL iOS Safari/PWA fix: unlock WebAudio synchronously INSIDE the tap gesture BEFORE any await!
     try { unlockAudioForRing(); } catch (e) {}
     S.state = 'preparing';
@@ -17824,7 +17870,21 @@ async function resendVerification(){
     let r;
     try { r = await api('/calls/start', { toPin, kind: S.kind }); }
     catch (e) { cleanup(); hide(); S.state = 'idle'; toast('Could not reach calling service', 'err'); return; }
-    if (!r || !r.callId) { cleanup(); hide(); S.state = 'idle'; if (window.toast) toast((r && r.error) || 'Unable to start the call', 'err'); return; }
+    // If Worker routed an unregistered number to Universal ONE VoIP, transition seamlessly into startDirectVoip!
+    if (r && r.isExternalVoip) {
+      cleanup(); S.state = 'idle';
+      return startDirectVoip(r.to || rawTarget, r);
+    }
+    if (!r || !r.callId) {
+      // Fallback: if numeric target wasn't on ONE, seamlessly open Direct VoIP instead of dead-end error
+      if (rawTarget.replace(/\D/g, '').length >= 5) {
+        cleanup(); S.state = 'idle';
+        if (typeof voipDial === 'function') { voipDial(rawTarget); return; }
+      }
+      cleanup(); hide(); S.state = 'idle';
+      if (window.toast) toast((r && r.error) || 'Unable to start the call', 'err');
+      return;
+    }
     S.callId = r.callId; S.role = 'caller';
     S.peerName = (r.peer && r.peer.name) || S.peerName || toPin;
     S.peerPin = (r.peer && r.peer.pin) || toPin;
@@ -18539,30 +18599,42 @@ async function resendVerification(){
     return [a, b, c, d].map(v => { let s = ''; for (let j = 0; j < 4; j++) s += ((v >> (j * 8)) & 255).toString(16).padStart(2, '0'); return s; }).join('');
   }
 
-  // ---- ONE Sovereign Self-Hosted VoIP Direct Caller (Runs 100% INSIDE #callOverlay — ZERO 3rd-Party API!) ----
+  // ---- ONE Sovereign Self-Hosted VoIP Direct Caller (Dials ANY number worldwide INSIDE #callOverlay — ZERO 3rd-Party API!) ----
   async function startDirectVoip(number, meta) {
     if (S.state !== 'idle') { if (window.toast) toast('Already in a call', 'err'); return; }
     try { unlockAudioForRing(); } catch (e) {}
     const cleanNum = String(number || '').replace(/[^\d+]/g, '');
     const waDigits = (meta && meta.waDigits) || cleanNum.replace(/\D/g, '');
+    const hasSipHost = Boolean(meta && meta.selfHostedSipReady && meta.sipConfig && meta.sipConfig.wssUrl);
     S.state = 'outgoing'; S.kind = 'audio'; S.role = 'caller';
     S.callId = (meta && meta.callId) || ('voip_' + Date.now());
     S.peerName = cleanNum; S.peerPin = cleanNum; S.peerPhoto = '';
     S.sipMeta = meta || {};
-    show('outgoing', (meta && meta.selfHostedSipReady) ? 'Dialing via ONE Hosted SIP VoIP…' : 'Calling via ONE Sovereign VoIP…');
+    show('outgoing', hasSipHost ? ('Dialing ' + cleanNum + ' via ONE Hosted SIP…') : ('Calling ' + cleanNum + ' via ONE VoIP…'));
     try { if (window.OneAndroid && typeof window.OneAndroid.setCallAudioMode === 'function') window.OneAndroid.setCallAudioMode(true, spkOn); } catch (e) {}
     startRingback();
 
-    try { S.local = await getMedia(); } catch (e) { S.local = null; }
+    // Render live VoIP bridge tools IMMEDIATELY (never wait behind getMedia!)
+    const joinUrl = (meta && meta.joinUrl) || ('https://discointrade.github.io/siraOS/one/call.html?room=' + encodeURIComponent(S.callId));
+    const dt = $('callDirectTools');
+    if (dt && !hasSipHost) {
+      dt.style.display = 'flex';
+      dt.innerHTML =
+        '<button type="button" onclick="voipWhatsAppDialGo(\'' + esc(waDigits) + '\',false)" style="padding:8px 13px;border-radius:10px;border:1px solid rgba(37,211,102,0.55);background:rgba(37,211,102,0.20);color:#86EFAC;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit">🟢 Ring WhatsApp</button>' +
+        '<button type="button" onclick="navigator.share?navigator.share({title:\'Answer ONE VoIP Call\',text:\'Join my live voice call on ONE VoIP (no app needed):\',url:\'' + esc(joinUrl) + '\'}).catch(()=>{}):(navigator.clipboard&&navigator.clipboard.writeText(\'' + esc(joinUrl) + '\').then(()=>toast(\'🔗 Live VoIP call link copied! Send to ' + esc(cleanNum) + ' to answer in browser\',\'ok\')))" style="padding:8px 13px;border-radius:10px;border:1px solid rgba(123,131,235,0.55);background:rgba(91,95,199,0.28);color:#E0E7FF;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit">🔗 Send Guest Call Link</button>' +
+        '<a href="tel:' + esc(cleanNum) + '" style="padding:8px 13px;border-radius:10px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.10);color:#FFFFFF;font-size:11.5px;font-weight:700;text-decoration:none;font-family:inherit">📱 SIM Line</a>';
+    }
 
-    // 1. Self-Hosted RFC 7118 SIP-over-WebSocket PBX Connection (Asterisk / FreeSWITCH on owner's own host!)
-    if (meta && meta.selfHostedSipReady && meta.sipConfig && meta.sipConfig.wssUrl) {
+    try { S.local = await getMedia(); } catch (e) { S.local = null; }
+    if (S.state !== 'outgoing' && S.state !== 'active') return;
+
+    // 1. Self-Hosted RFC 7118 SIP-over-WebSocket PBX Connection (Asterisk / FreeSWITCH on owner's own host -> Real PSTN cellular/landline!)
+    if (hasSipHost) {
       const cfg = meta.sipConfig;
       try {
         S.pc = await wirePc();
         const offer = await S.pc.createOffer({ offerToReceiveAudio: true, offerToReceiveVideo: false });
         await S.pc.setLocalDescription(offer);
-        // Wait briefly for ICE gathering so SDP carries full host/srflx candidates
         await new Promise(res => {
           if (S.pc.iceGatheringState === 'complete') return res();
           const t = setTimeout(res, 1800);
@@ -18629,20 +18701,20 @@ async function resendVerification(){
       } catch (e) {}
     }
 
-    // 2. ONE Sovereign Direct VoIP Room (Active inside #callOverlay — NEVER leaves ONE to device tel: or Teams!)
-    const dt = $('callDirectTools');
-    if (dt) {
-      const joinUrl = (meta && meta.joinUrl) || ('https://discointrade.github.io/siraOS/one/dashboard.html?joinCall=' + encodeURIComponent(S.callId));
-      dt.style.display = 'flex';
-      dt.innerHTML =
-        '<button type="button" onclick="voipWhatsAppDialGo(\'' + esc(waDigits) + '\',false)" style="padding:8px 14px;border-radius:10px;border:1px solid rgba(37,211,102,0.5);background:rgba(37,211,102,0.18);color:#86EFAC;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit">🟢 Ring on WhatsApp (if active)</button>' +
-        '<button type="button" onclick="navigator.share?navigator.share({title:\'Join my ONE VoIP Call\',url:\'' + esc(joinUrl) + '\'}).catch(()=>{}):(navigator.clipboard&&navigator.clipboard.writeText(\'' + esc(joinUrl) + '\').then(()=>toast(\'🔗 Free ONE VoIP call link copied!\',\'ok\')))" style="padding:8px 14px;border-radius:10px;border:1px solid rgba(123,131,235,0.5);background:rgba(91,95,199,0.22);color:#E0E7FF;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit">🔗 Send Free VoIP Call Link</button>';
-    }
+    // 2. LIVE ONE Guest WebRTC VoIP Room (Real two-way HD voice bridge ready for call.html?room=<callId> — ZERO account needed!)
+    try {
+      S.pc = await wirePc();
+      const offer = await S.pc.createOffer({ offerToReceiveAudio: true, offerToReceiveVideo: false });
+      await S.pc.setLocalDescription(offer);
+      await api('/calls/signal', { callId: S.callId, data: { t: 'offer', sdp: { type: offer.type, sdp: offer.sdp } } });
+      startPolling();
+    } catch (e) {}
+
     setTimeout(() => {
       if (S.state === 'outgoing' && S.peerPin === cleanNum) {
-        $('callStatus').textContent = 'Not on ONE yet · Ring on WhatsApp, share link, or attach your SIP PBX in Admin';
+        $('callStatus').textContent = 'ONE VoIP Line Live · Send Guest Link, Ring WhatsApp, or connect SIP PBX in Admin';
       }
-    }, 3200);
+    }, 2800);
   }
   window.ONE = window.ONE || {};
   window.ONE.calls = { start, startDirectVoip, hangup, accept, decline, declineWithReply, incoming, _onWsSignal, _onWsState, mute, speaker, toggleRecord, toggleHold, conference, pip, camToggle, pad, flipCam, filter, lens, sticker, mirrorFx, surprise, tab, aiPick, voiceSet, aiSpeakToggle, aiGoLive, aiAutoToggle, aiPhotoPick, aiMemory: aiMemOf, aiMemoryForget: aiMemForget, aiMemoryLine: aiMemLine, maximizeVid, aiStartLoop, aiStopLoop, get state() { return S.state; }, get inCall() { return S.state !== 'idle'; }, get status() { const el = $('callStatus'); return el ? el.textContent : ''; },

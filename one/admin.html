@@ -226,6 +226,15 @@
             <div id="voipTestRes" style="margin-bottom:12px;font-size:12.5px"></div>
             <button type="submit" class="pill primary" style="padding:11px 20px">💾 Save ONE Self-Hosted VoIP Host</button>
           </form>
+          <div style="margin-top:18px;padding:14px;border-radius:12px;background:rgba(91,95,199,0.10);border:1px solid rgba(123,131,235,0.32)">
+            <div style="font-size:13px;font-weight:800;margin-bottom:6px;color:#A6A7DC">🛰 Self-Hosted PSTN Cellular / Landline Breakout Blueprint (Zero 3rd-Party API)</div>
+            <p style="font-size:12px;line-height:1.55;color:#CBD5E1;margin-bottom:8px">
+              Every browser &amp; phone app calls ONE accounts and Guest Call Links (<code>/one/call.html</code>) 100% free over Cloudflare WebRTC. To make <strong>any random non-ONE cellular or landline number</strong> (e.g. <code>+234…</code>, <code>+1…</code>, <code>+44…</code>) physically ring on a carrier tower straight from ONE's dialpad with zero Twilio/Telnyx APIs, run your own free open-source <strong>Asterisk 20 WebRTC-SIP server</strong> on your VPS / siraOS host with either a standard SIP trunk or a GSM SIM VoIP gateway (GoIP / OpenVox), then paste <code>wss://sip.yourdomain.com:8089/ws</code> above.
+            </p>
+            <div style="font-size:11px;font-family:monospace;padding:10px;border-radius:8px;background:rgba(0,0,0,0.35);color:#E2E8F0;overflow-x:auto">
+              apt update &amp;&amp; apt install -y asterisk certbot # Enable res_http_websocket + PJSIP WSS (:8089/ws) + DTLS-SRTP + attach your SIP trunk or SIM GSM gateway
+            </div>
+          </div>
         </div>`;
         return;
       }

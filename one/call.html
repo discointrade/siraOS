@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>ONE Passport VoIP — Live Voice Call</title>
+  <meta name="theme-color" content="#141418">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%; width: 100%; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 22%, rgba(91,95,199,0.28), transparent 62%), linear-gradient(180deg, #141418 0%, #0D0D12 65%, #08080C 100%);
+      color: #F5F5F7;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+      display: flex; flex-direction: column;
+    }
+    .stage {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: calc(24px + env(safe-area-inset-top)) 20px 16px; text-align: center; gap: 12px;
+    }
+    .badge {
+      padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; background: rgba(91,95,199,0.22); border: 1px solid rgba(123,131,235,0.45); color: #C5C8F8;
+    }
+    .avatar {
+      width: 116px; height: 116px; border-radius: 50%; margin-top: 6px;
+      background: linear-gradient(135deg, #5B5FC7, #7B83EB);
+      display: flex; align-items: center; justify-content: center; font-size: 42px; font-weight: 800; color: #fff;
+      border: 2.5px solid rgba(123,131,235,0.5); box-shadow: 0 0 60px rgba(91,95,199,0.35); overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.4px; }
+    .sub { font-size: 13px; color: #B8B8C8; }
+    .timer { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; color: #A6A7DC; min-height: 24px; }
+    .dock {
+      padding: 18px 24px calc(32px + env(safe-area-inset-bottom));
+      display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .ring-row { display: flex; gap: 48px; align-items: center; justify-content: center; }
+    .active-row { display: none; gap: 24px; align-items: center; justify-content: center; }
+    .ctl {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      background: none; border: none; color: #fff; cursor: pointer; font-family: inherit;
+    }
+    .ctl .circ {
+      width: 68px; height: 68px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 26px; transition: transform 0.14s ease, background 0.16s ease;
+    }
+    .ctl:active .circ { transform: scale(0.92); }
+    .ctl.accept .circ { background: #237B4B; box-shadow: 0 10px 28px rgba(35,123,75,0.45); }
+    .ctl.decline .circ, .ctl.end .circ { background: #C4314B; box-shadow: 0 10px 28px rgba(196,49,75,0.45); }
+    .ctl.util .circ { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18); }
+    .ctl.util.on .circ { background: #FFFFFF; color: #141418; }
+    .ctl span { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.88); }
+    .foot { font-size: 11px; color: #7C7C8C; text-align: center; padding-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="badge">ONE Sovereign HD VoIP · No App Required</div>
+    <div class="avatar" id="av">📞</div>
+    <h1 id="callerName">ONE VoIP Call</h1>
+    <div class="sub" id="status">Connecting to encrypted voice room…</div>
+    <div class="timer" id="timer"></div>
+  </div>
+  <div class="dock">
+    <div class="ring-row" id="ringRow">
+      <button type="button" class="ctl decline" id="btnDecline"><div class="circ">✕</div><span>Decline</span></button>
+      <button type="button" class="ctl accept" id="btnAccept"><div class="circ">📞</div><span>Answer</span></button>
+    </div>
+    <div class="active-row" id="activeRow">
+      <button type="button" class="ctl util" id="btnMute"><div class="circ">🎙</div><span>Mute</span></button>
+      <button type="button" class="ctl end" id="btnEnd"><div class="circ">📵</div><span>End</span></button>
+    </div>
+  </div>
+  <div class="foot">End-to-end WebRTC HD audio · Powered by ONE Passport Sovereign VoIP</div>
+  <audio id="remoteAudio" autoplay playsinline></audio>
+
+  <script>
+    (async function () {
+      const API = 'https://one-passport-realtime.discointrade-378.workers.dev/api/one';
+      const params = new URLSearchParams(location.search);
+      const room = (params.get('room') || params.get('callId') || '').trim();
+      const fromHint = (params.get('from') || '').trim();
+      const $ = id => document.getElementById(id);
+      if (fromHint) $('callerName').textContent = fromHint;
+      if (!room) { $('status').textContent = 'Invalid or missing VoIP call link.'; $('ringRow').style.display = 'none'; return; }
+
+      let pc = null, localStream = null, afterId = 0, pollTimer = null, tickTimer = null, startedAt = 0, muted = false, ended = false;
+      const pendingIce = [];
+
+      async function loadInfo() {
+        try {
+          const r = await fetch(API + '/voip-room/info?room=' + encodeURIComponent(room));
+          const j = await r.json();
+          if (!j.ok) { $('status').textContent = j.error || 'This call has already ended.'; $('ringRow').style.display = 'none'; return; }
+          const nm = j.callerName || fromHint || 'ONE VoIP Caller';
+          $('callerName').textContent = nm;
+          if (j.callerPhoto) $('av').innerHTML = '<img src="' + j.callerPhoto.replace(/"/g, '&quot;') + '" alt="">';
+          else $('av').textContent = nm.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '📞';
+          $('status').textContent = j.status === 'ended' ? 'Call has ended' : ('Incoming HD voice call for ' + (j.calleeNumber || 'you'));
+          if (j.status === 'ended') $('ringRow').style.display = 'none';
+        } catch (e) {
+          $('status').textContent = 'Ready to answer ONE VoIP call';
+        }
+      }
+      await loadInfo();
+
+      async function sendSig(data) {
+        await fetch(API + '/voip-room/signal', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ callId: room, data })
+        });
+      }
+
+      async function pumpSignals() {
+        if (ended) return;
+        try {
+          const r = await fetch(API + '/voip-room/poll?room=' + encodeURIComponent(room) + '&after=' + afterId);
+          const j = await r.json();
+          if (!j.ok || j.status === 'ended') { finish('Call ended'); return; }
+          for (const s of (j.signals || [])) {
+            if (s.id > afterId) afterId = s.id;
+            const d = s.data || {};
+            if (d.t === 'offer' && pc && pc.signalingState === 'stable' && !pc.remoteDescription) {
+              await pc.setRemoteDescription(typeof d.sdp === 'string' ? { type: 'offer', sdp: d.sdp } : d.sdp);
+              const ans = await pc.createAnswer();
+              await pc.setLocalDescription(ans);
+              await sendSig({ t: 'answer', sdp: { type: ans.type, sdp: ans.sdp } });
+              while (pendingIce.length) { try { await pc.addIceCandidate(pendingIce.shift()); } catch {} }
+            } else if (d.t === 'ice' && d.c) {
+              if (pc && pc.remoteDescription) { try { await pc.addIceCandidate(d.c); } catch {} }
+              else pendingIce.push(d.c);
+            }
+          }
+        } catch {}
+      }
+
+      function finish(msg) {
+        if (ended) return;
+        ended = true;
+        clearInterval(pollTimer); clearInterval(tickTimer);
+        if (pc) { try { pc.close(); } catch {} pc = null; }
+        if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
+        $('ringRow').style.display = 'none';
+        $('activeRow').style.display = 'none';
+        $('status').textContent = msg || 'Call ended';
+        fetch(API + '/voip-room/end', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ callId: room }) }).catch(() => {});
+      }
+
+      $('btnAccept').onclick = async () => {
+        try {
+          $('status').textContent = 'Connecting HD audio…';
+          localStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
+          pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }, { urls: 'stun:stun.l.google.com:19302' }] });
+          localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
+          pc.ontrack = ev => {
+            const audio = $('remoteAudio');
+            if (ev.streams && ev.streams[0]) audio.srcObject = ev.streams[0];
+            audio.play().catch(() => {});
+          };
+          pc.onicecandidate = ev => { if (ev.candidate) sendSig({ t: 'ice', c: ev.candidate.toJSON() }).catch(() => {}); };
+          pc.onconnectionstatechange = () => {
+            if (!pc) return;
+            if (pc.connectionState === 'connected') {
+              $('status').textContent = 'Connected · HD Encrypted Voice';
+              if (!startedAt) {
+                startedAt = Date.now();
+                tickTimer = setInterval(() => {
+                  const sec = Math.floor((Date.now() - startedAt) / 1000);
+                  $('timer').textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+                }, 1000);
+              }
+            } else if (pc.connectionState === 'failed' || pc.connectionState === 'closed') {
+              finish('Call disconnected');
+            }
+          };
+          $('ringRow').style.display = 'none';
+          $('activeRow').style.display = 'flex';
+          await pumpSignals();
+          pollTimer = setInterval(pumpSignals, 1000);
+        } catch (e) {
+          $('status').textContent = 'Microphone access is required to answer.';
+        }
+      };
+      $('btnDecline').onclick = () => finish('Call declined');
+      $('btnEnd').onclick = () => finish('Call ended');
+      $('btnMute').onclick = () => {
+        muted = !muted;
+        if (localStream) localStream.getAudioTracks().forEach(t => { t.enabled = !muted; });
+        $('btnMute').classList.toggle('on', muted);
+        $('btnMute').querySelector('span').textContent = muted ? 'Muted' : 'Mute';
+      };
+    })();
+  </script>
+</body>
+</html>
