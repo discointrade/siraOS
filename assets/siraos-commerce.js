@@ -712,7 +712,7 @@
     if (id.includes('pulse')) return `${root}media/apps/pulse-studio.svg`;
     if (id.includes('sound')) return `${root}media/apps/soundbooster.svg`;
     if (id.includes('sqov')) return `${root}media/apps/sira-vault-logo.svg`;
-    return `${root}media/apps/sira-os-logo.svg`;
+    return `${root}media/brand/sira-os-mark-black.svg`;
   }
 
   function ensureDrawerMarkup() {
@@ -724,7 +724,7 @@
       <aside class="drawer" id="siraCartDrawer" role="dialog" aria-modal="true" aria-label="Sovereign Order Bag">
         <div class="drawer-head">
           <div style="display:flex; align-items:center; gap:12px;">
-            <img src="${root}media/brand/sira-os-logo.svg" alt="siraOS" width="32" height="32" style="border-radius:8px; background:#fff; padding:2px;">
+            <img src="${root}media/brand/sira-os-mark-white.svg" alt="siraOS" width="34" height="34">
             <div>
               <h3 id="siraDrawerTitle">Sovereign Order Bag</h3>
               <div class="drawer-head-sub" id="siraDrawerSub">Instant PCI-DSS Checkout · Square · Apple Pay · Crypto · PayPal</div>
@@ -771,8 +771,8 @@
     if (!cart.length) {
       body.innerHTML = `
         <div style="text-align:center; padding:26px 12px 16px;">
-          <div style="width:58px; height:58px; margin:0 auto 14px; border-radius:18px; background:#eaf1ff; display:grid; place-items:center;">
-            <img src="${root}media/brand/sira-os-logo.svg" alt="siraOS" width="32" height="32">
+          <div style="margin:0 auto 14px; display:grid; place-items:center;">
+            <img src="${root}media/brand/sira-os-mark-black.svg" alt="siraOS" width="44" height="44">
           </div>
           <h4 style="font-family:var(--font-display); font-size:1.3rem; font-weight:900; margin-bottom:6px; color:#000;">Your order bag is ready</h4>
           <p style="color:var(--muted); font-size:0.9rem; margin:0 0 20px;">Add any siraOS edition, Sovereign Software Suite, or flagship studio app for instant digital activation.</p>
@@ -962,15 +962,7 @@
     detectVisitorGeo();
     loadDatabase();
 
-    if (!document.getElementById('siraScrollProgress')) {
-      const bar = document.createElement('div');
-      bar.id = 'siraScrollProgress';
-      bar.className = 'scroll-progress';
-      document.body.prepend(bar);
-    }
-
     const header = document.querySelector('.site-header');
-    const progBar = document.getElementById('siraScrollProgress');
     const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
     const expandEls = Array.from(document.querySelectorAll('[data-scroll-expand]'));
     const splitEls = Array.from(document.querySelectorAll('[data-paypal-split]'));
@@ -1001,7 +993,6 @@
       }
 
       // PHASE 2: FASTDOM WRITE-ONLY GPU COMPOSITOR PASS
-      if (progBar) progBar.style.transform = `scaleX(${Math.min(1, y / max)})`;
       if (header) header.classList.toggle('scrolled', y > 20);
       if (reducedMotion) return;
 
@@ -1094,24 +1085,65 @@
       }
     }
 
-    // 6. Viewport-Gated Continuous Zero-Jerk Silent Auto-Play (Never Pauses Visible Video During Scroll!)
+    // 6. Viewport-Gated Continuous Zero-Rough / Zero-Squeeze Frame-0 Crossfade Playback
     const bgVideos = Array.from(document.querySelectorAll('video.live-bg-video'));
     if (bgVideos.length) {
       const visibleVideos = new Set();
+      const markVideoReady = (v) => {
+        if (!v || v.classList.contains('v-ready')) return;
+        const finish = () => {
+          if (v.videoWidth > 0 && v.readyState >= 2) {
+            v.classList.add('v-ready');
+          }
+        };
+        if (typeof v.requestVideoFrameCallback === 'function') {
+          v.requestVideoFrameCallback(() => finish());
+        } else {
+          requestAnimationFrame(() => requestAnimationFrame(finish));
+        }
+      };
       bgVideos.forEach(v => {
         v.muted = true;
         v.defaultMuted = true;
         v.loop = true;
         v.playsInline = true;
         v.controls = false;
+        v.preload = 'auto';
         v.removeAttribute('controls');
+        // Mirror exact poster onto parent layer so t=0ms matches decoded Frame 0 pixel-for-pixel
+        const poster = v.getAttribute('poster');
+        if (poster && v.parentElement && !v.parentElement.style.backgroundImage) {
+          v.parentElement.style.backgroundImage = `url("${poster}")`;
+        }
+        const checkReady = () => {
+          if (v.readyState >= 3 && !v.paused && v.currentTime > 0.02) {
+            markVideoReady(v);
+          }
+        };
+        v.addEventListener('playing', checkReady, { passive: true });
+        v.addEventListener('canplaythrough', checkReady, { passive: true });
+        v.addEventListener('timeupdate', function onTu() {
+          if (v.readyState >= 3 && v.currentTime > 0.03) {
+            markVideoReady(v);
+            v.removeEventListener('timeupdate', onTu);
+          }
+        }, { passive: true });
       });
       const safePlay = (v) => {
         if (!v || document.hidden) return;
         v.muted = true;
+        if (v.readyState === 0) {
+          try { v.load(); } catch (_) {}
+        }
         if (v.paused) {
           const p = v.play();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              if (v.readyState >= 3) markVideoReady(v);
+            }).catch(() => {});
+          }
+        } else if (v.readyState >= 3) {
+          markVideoReady(v);
         }
       };
       if ('IntersectionObserver' in window) {
@@ -1126,7 +1158,7 @@
               if (!v.paused) { try { v.pause(); } catch (_) {} }
             }
           });
-        }, { rootMargin: '260px 0px', threshold: 0.01 });
+        }, { rootMargin: '360px 0px', threshold: 0.01 });
         bgVideos.forEach(v => vio.observe(v));
       } else {
         safePlay(bgVideos[0]);
@@ -1139,6 +1171,9 @@
         }
       });
     }
+
+    // 7. Automatic Live Download & Release Telemetry Tracker (Streams to Sir A Control Center D1)
+    initDownloadTelemetryTracker();
 
     let scrollTick = false;
     function scheduleScrollUpdate() {
@@ -1178,7 +1213,7 @@
     if (!window.__siraPlatformUiLoaded && !document.querySelector('script[src*="siraos-platform-ui.js"]')) {
       window.__siraPlatformUiLoaded = true;
       const uiScript = document.createElement('script');
-      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=10.10`;
+      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=10.16`;
       uiScript.async = true;
       document.body.appendChild(uiScript);
     }
@@ -1240,6 +1275,7 @@
     cartSubtotalUsd,
     getCart: () => cart,
     getCurrency: () => currency,
+    trackTelemetryEvent,
     showToast
   };
 
@@ -1247,28 +1283,86 @@
   else initSite();
 
   // =========================================================================
-  // v10.13 FLAGSHIP UPGRADES: Top Reading Progress Ribbon, Site-Wide ⌘K
-  // SiraQuantum Command Palette & Interactive Benchmark + Hardware Fit Studio
+  // v10.16 LIVE DOWNLOAD, INSTALL & PRODUCT TELEMETRY ENGINE
   // =========================================================================
-  function initReadingRibbon() {
-    if (document.getElementById('siraScrollRibbon')) return;
-    const bar = document.createElement('div');
-    bar.id = 'siraScrollRibbon';
-    bar.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(bar);
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const doc = document.documentElement;
-      const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
-      const pct = Math.max(0, Math.min(100, (window.scrollY / max) * 100));
-      bar.style.width = pct.toFixed(2) + '%';
-    };
-    window.addEventListener('scroll', () => {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    update();
+  function trackTelemetryEvent(eventType, productId, productName, extra = {}) {
+    try {
+      const payload = JSON.stringify({
+        eventType: eventType || 'download',
+        productId: productId || 'siraos-10.0-lts',
+        productName: productName || productId || 'siraOS 10.0.0 LTS',
+        version: extra.version || '10.0.0 LTS',
+        arch: extra.arch || (navigator.userAgent.includes('ARM') || navigator.userAgent.includes('Apple') ? 'arm64' : 'x86_64'),
+        edition: extra.edition || 'Web',
+        platform: extra.platform || (navigator.platform || 'web'),
+        page: location.pathname || '/',
+        href: extra.href || '',
+        country: (visitorGeo && visitorGeo.country) || '',
+        machineId: getSiraDeviceFingerprint()
+      });
+      const url = `${WORKER_ORIGIN}/api/telemetry/event`;
+      if (navigator.sendBeacon) {
+        const blob = new Blob([payload], { type: 'application/json' });
+        if (navigator.sendBeacon(url, blob)) return;
+      }
+      fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+        keepalive: true
+      }).catch(() => {});
+    } catch (_) {}
   }
+
+  function classifyDownloadProduct(href, label) {
+    const h = String(href || '').toLowerCase();
+    const t = String(label || '').toLowerCase();
+    if (h.includes('siraos') && (h.endsWith('.iso') || h.includes('secureboot'))) {
+      return { id: 'siraos-10.0-lts-iso', name: 'siraOS 10.0.0 LTS Universal ISO' };
+    }
+    if (h.includes('pulsestudio') || t.includes('pulsestudio')) {
+      return { id: 'pulsestudio-mobile-apk', name: 'PulseStudio 4K Mobile APK' };
+    }
+    if (h.includes('onepassport') || h.includes('one-passport') || t.includes('one passport')) {
+      return { id: h.endsWith('.mobileconfig') ? 'onepassport-ios-profile' : 'onepassport-android-apk', name: h.endsWith('.mobileconfig') ? 'ONE Passport iOS Profile' : 'ONE Passport Android APK' };
+    }
+    if (h.includes('unique-eye') || h.includes('vision-ai')) {
+      return { id: 'unique-eye-vision-ai', name: 'Unique Eye Vision AI Mobile App' };
+    }
+    if (h.endsWith('.deb')) {
+      return { id: 'siraos-deb-package', name: (label || 'siraOS .deb Package').trim().slice(0, 72) };
+    }
+    if (h.endsWith('.apk')) {
+      return { id: 'sira-android-apk', name: (label || 'Sir A Android APK').trim().slice(0, 72) };
+    }
+    if (h.endsWith('.sha256') || h.endsWith('.asc') || h.includes('sbom')) {
+      return { id: 'siraos-verification-artifact', name: 'siraOS SHA-256 / SBOM Audit Artifact' };
+    }
+    return { id: 'siraos-release-download', name: (label || 'siraOS Release Download').trim().slice(0, 72) };
+  }
+
+  function initDownloadTelemetryTracker() {
+    if (window.__siraDlTrackerBound) return;
+    window.__siraDlTrackerBound = true;
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      const isDl = a.hasAttribute('download') ||
+        a.hasAttribute('data-db-iso-link') ||
+        a.hasAttribute('data-track-download') ||
+        /\.(iso|apk|deb|dmg|exe|msi|appimage|mobileconfig|tar\.gz|zip|sha256|asc)(\?|$)/i.test(href) ||
+        /releases\/download\//i.test(href);
+      if (!isDl) return;
+      const meta = classifyDownloadProduct(href, a.getAttribute('data-track-download') || a.textContent);
+      trackTelemetryEvent('download', meta.id, meta.name, { href });
+    }, true);
+  }
+
+  // =========================================================================
+  // v10.16 FLAGSHIP UPGRADES: Site-Wide ⌘K SiraQuantum Command Palette &
+  // Interactive Benchmark + Hardware Fit Studio (Top Scroll Bars Removed!)
+  // =========================================================================
 
   function initCommandPalette() {
     if (document.getElementById('siraCmdkOverlay')) return;
@@ -1542,7 +1636,6 @@
   }
 
   function initFlagshipV1013() {
-    initReadingRibbon();
     initCommandPalette();
     initBenchmarkAndFitStudio();
   }

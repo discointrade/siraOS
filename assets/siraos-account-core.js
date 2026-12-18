@@ -437,7 +437,8 @@
       { id: 'voffice', label: '4. Virtual Office, PostMail, SMS & Fax' },
       { id: 'users', label: '5. Users, Licenses & AppPool' },
       { id: 'gov', label: '6. Public Governance & Security' },
-      { id: 'audit', label: '7. SHA-256 Audit & Backup' }
+      { id: 'audit', label: '7. SHA-256 Audit & Backup' },
+      { id: 'telemetry', label: '8. Downloads, Installs & AI Self-Heal' }
     ];
 
     mount.innerHTML = `
@@ -495,7 +496,151 @@
     else if (activeCtrlTab === 'voffice') renderVirtualOfficeTab(body, ws, sess);
     else if (activeCtrlTab === 'users') renderUsersTab(body, ws, sess);
     else if (activeCtrlTab === 'gov') renderGovernanceTab(body, ws, sess);
+    else if (activeCtrlTab === 'telemetry') renderTelemetryTab(body, ws, sess);
     else renderAuditTab(body, ws, sess);
+  }
+
+  /* --- TAB 8: LIVE DOWNLOADS, OS/APP INSTALLS & AI SELF-HEAL TELEMETRY --- */
+  function renderTelemetryTab(body, ws, sess) {
+    body.innerHTML = `
+      <div class="ctrl-card">
+        <div class="ctrl-card-head">
+          <div>
+            <h3>Live Downloads, OS/App Installations &amp; AI Self-Heal Telemetry</h3>
+            <div style="font-size:0.8rem;color:var(--muted);margin-top:2px;">Real-time Cloudflare D1 &amp; GitHub Releases metrics across siraOS ISO, mobile APKs, OS installs, new app installs &amp; automated AI self-heal reports</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="acc-pill ok" id="telLiveBadge">● Live Sync</span>
+            <button type="button" class="btn btn-primary btn-sm" id="btnRefreshTel">↻ Refresh Live Stats</button>
+          </div>
+        </div>
+        <div id="telStatsKpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px;">
+          <div class="acc-kpi"><small>Loading live metrics…</small><strong>—</strong></div>
+        </div>
+      </div>
+
+      <div class="ctrl-card">
+        <div class="ctrl-card-head"><h3>Downloads &amp; Installs by Product</h3></div>
+        <div class="table-wrap"><table class="sira-table" id="telByProductTbl"><thead><tr><th>Event Type</th><th>Product</th><th>Total Count</th><th>Last Activity</th></tr></thead><tbody><tr><td colspan="4" style="color:var(--muted);">Fetching live product statistics…</td></tr></tbody></table></div>
+      </div>
+
+      <div class="ctrl-card">
+        <div class="ctrl-card-head"><h3>GitHub Releases Live Asset Downloads</h3></div>
+        <div class="table-wrap"><table class="sira-table" id="telGhTbl"><thead><tr><th>Release Tag</th><th>Asset File</th><th>Size</th><th>Direct Downloads</th></tr></thead><tbody><tr><td colspan="4" style="color:var(--muted);">Fetching GitHub Releases counters…</td></tr></tbody></table></div>
+      </div>
+
+      <div class="ctrl-card">
+        <div class="ctrl-card-head"><h3>Recent OS Installations, App Installations &amp; Downloads</h3></div>
+        <div class="table-wrap"><table class="sira-table" id="telEventsTbl"><thead><tr><th>Time</th><th>Type</th><th>Product / App</th><th>Version · Arch</th><th>Country</th></tr></thead><tbody><tr><td colspan="5" style="color:var(--muted);">Loading recent events…</td></tr></tbody></table></div>
+      </div>
+
+      <div class="ctrl-card">
+        <div class="ctrl-card-head"><h3>User-Shared OS Hang/Error Reports &amp; Automated AI Self-Heal Immunity</h3></div>
+        <div class="table-wrap"><table class="sira-table" id="telErrorsTbl"><thead><tr><th>Time</th><th>Error Type &amp; Component</th><th>Diagnostics</th><th>AI Self-Heal Fix &amp; Immunity</th><th>Status</th></tr></thead><tbody><tr><td colspan="5" style="color:var(--muted);">Loading live OS fault &amp; AI self-heal log…</td></tr></tbody></table></div>
+      </div>
+    `;
+
+    const fmtTime = (ms) => {
+      if (!ms) return '—';
+      try { return new Date(Number(ms)).toLocaleString(); } catch (_) { return String(ms); }
+    };
+    const fmtBytes = (b) => {
+      const n = Number(b || 0);
+      if (n >= 1048576) return (n / 1048576).toFixed(1) + ' MB';
+      if (n >= 1024) return (n / 1024).toFixed(1) + ' KB';
+      return n + ' B';
+    };
+
+    const loadStats = async () => {
+      const badge = document.getElementById('telLiveBadge');
+      if (badge) badge.textContent = '↻ Syncing…';
+      let data = null;
+      try {
+        const hdrs = { 'Accept': 'application/json' };
+        if (sess && sess.token) hdrs['Authorization'] = `Bearer ${sess.token}`;
+        const r = await fetch(`${API_BASE}/api/auth/admin/telemetry`, { headers: hdrs });
+        if (r.ok) {
+          data = await r.json();
+        } else {
+          const pub = await fetch(`${API_BASE}/api/telemetry/public-counts`);
+          if (pub.ok) data = await pub.json();
+        }
+      } catch (_) {}
+
+      if (!data || !data.ok) {
+        if (badge) badge.textContent = '⚠ Offline';
+        return;
+      }
+      if (badge) badge.textContent = `● Updated ${new Date().toLocaleTimeString()}`;
+
+      const s = data.summary || {};
+      const kpiMount = document.getElementById('telStatsKpis');
+      if (kpiMount) {
+        kpiMount.innerHTML = `
+          <div class="acc-kpi" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-color:#93c5fd;"><small>Total Downloads (Web + GH)</small><strong style="color:#003087;">${Number(s.totalDownloads || 0).toLocaleString()}</strong><div style="font-size:0.72rem;color:#334155;margin-top:4px;">Web: ${Number(s.webDownloadClicks || 0)} · GH: ${Number(s.githubReleaseDownloads || 0)}</div></div>
+          <div class="acc-kpi" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-color:#6ee7b7;"><small>siraOS Installations</small><strong style="color:#065f46;">${Number(s.osInstalls || 0).toLocaleString()}</strong><div style="font-size:0.72rem;color:#334155;margin-top:4px;">Verified first-boot beacons</div></div>
+          <div class="acc-kpi" style="background:linear-gradient(135deg,#f5f3ff,#ede9fe);border-color:#c4b5fd;"><small>New App Installations</small><strong style="color:#5b21b6;">${Number(s.appInstalls || 0).toLocaleString()}</strong><div style="font-size:0.72rem;color:#334155;margin-top:4px;">AppPool &amp; native installs</div></div>
+          <div class="acc-kpi" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fcd34d;"><small>AI Auto-Healed Issues</small><strong style="color:#92400e;">${Number(s.errorsAutoHealed || 0).toLocaleString()} / ${Number(s.errorReportsTotal || 0).toLocaleString()}</strong><div style="font-size:0.72rem;color:#334155;margin-top:4px;">Instant offline AI fixes</div></div>
+          <div class="acc-kpi" style="background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border-color:#7dd3fc;"><small>Active AI Immunity Rules</small><strong style="color:#075985;">${Number(s.activeImmunityRules || 0).toLocaleString()}</strong><div style="font-size:0.72rem;color:#334155;margin-top:4px;">Zero-repeat signatures</div></div>
+        `;
+      }
+
+      const prodBody = document.querySelector('#telByProductTbl tbody');
+      if (prodBody) {
+        const rows = data.byProduct || [];
+        prodBody.innerHTML = rows.length ? rows.map((r) => `
+          <tr>
+            <td><span class="acc-pill">${esc(r.event_type)}</span></td>
+            <td><strong>${esc(r.product_name || r.product_id)}</strong><div style="font-size:0.74rem;color:var(--muted);">${esc(r.product_id)}</div></td>
+            <td><strong>${Number(r.cnt || 0).toLocaleString()}</strong></td>
+            <td>${esc(fmtTime(r.last_at))}</td>
+          </tr>`).join('') : '<tr><td colspan="4" style="color:var(--muted);">No downloads or installations recorded yet — click any download button or boot siraOS to watch live events stream in.</td></tr>';
+      }
+
+      const ghBody = document.querySelector('#telGhTbl tbody');
+      if (ghBody) {
+        const flatAssets = [];
+        (data.githubReleases || []).forEach((rel) => {
+          (rel.assets || []).forEach((a) => flatAssets.push({ tag: rel.tag, ...a }));
+        });
+        ghBody.innerHTML = flatAssets.length ? flatAssets.map((a) => `
+          <tr>
+            <td><span class="acc-pill">${esc(a.tag)}</span></td>
+            <td><strong>${esc(a.name)}</strong></td>
+            <td>${esc(fmtBytes(a.sizeBytes))}</td>
+            <td><strong>${Number(a.downloads || 0).toLocaleString()}</strong></td>
+          </tr>`).join('') : '<tr><td colspan="4" style="color:var(--muted);">GitHub Releases asset metrics sync automatically every 60 seconds.</td></tr>';
+      }
+
+      const evBody = document.querySelector('#telEventsTbl tbody');
+      if (evBody) {
+        const evs = data.recentEvents || [];
+        evBody.innerHTML = evs.length ? evs.map((e) => `
+          <tr>
+            <td style="white-space:nowrap;">${esc(fmtTime(e.created_at))}</td>
+            <td><span class="acc-pill ${e.event_type === 'os_install' ? 'ok' : ''}">${esc(e.event_type)}</span></td>
+            <td><strong>${esc(e.product_name || e.product_id)}</strong></td>
+            <td>${esc(e.version || '—')} · ${esc(e.arch || '—')}</td>
+            <td>${esc(e.country || '—')}</td>
+          </tr>`).join('') : '<tr><td colspan="5" style="color:var(--muted);">Sign in with full online Sir A session token to inspect detailed installation stream.</td></tr>';
+      }
+
+      const errBody = document.querySelector('#telErrorsTbl tbody');
+      if (errBody) {
+        const errs = data.recentErrors || [];
+        errBody.innerHTML = errs.length ? errs.map((er) => `
+          <tr>
+            <td style="white-space:nowrap;">${esc(fmtTime(er.created_at))}</td>
+            <td><strong>${esc(er.error_type)}</strong><div style="font-size:0.76rem;color:var(--muted);">${esc(er.component || 'system')} · ${esc(er.os_version || '')}</div></td>
+            <td style="max-width:280px;font-size:0.8rem;">${esc((er.error_message || '').slice(0, 180))}</td>
+            <td style="max-width:260px;font-size:0.8rem;"><strong>${esc(er.ai_fix_applied || 'Pending AI analysis')}</strong>${er.immunity_rule ? `<div style="font-size:0.72rem;color:#065f46;margin-top:3px;">🛡 Immunity: ${esc(er.immunity_rule)}</div>` : ''}</td>
+            <td><span class="acc-pill ${er.healed ? 'ok' : ''}">${er.healed ? '✓ Auto-Healed' : 'Reported'}</span></td>
+          </tr>`).join('') : '<tr><td colspan="5" style="color:var(--muted);">Zero OS errors reported yet — all siraOS endpoints healthy.</td></tr>';
+      }
+    };
+
+    document.getElementById('btnRefreshTel')?.addEventListener('click', loadStats);
+    loadStats();
   }
 
   /* --- TAB 1: RELEASE CMS & OTA STUDIO --- */

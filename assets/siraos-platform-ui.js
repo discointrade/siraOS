@@ -373,9 +373,37 @@
       const wrap = document.createElement('span');
       wrap.className = 'brand-logo-wrap';
       wrap.innerHTML = `
-        <img class="logo-black" src="${root}media/brand/sira-os-mark-black.svg" alt="siraOS Logo" width="40" height="40">
-        <img class="logo-white" src="${root}media/brand/sira-os-mark-white.svg" alt="siraOS Logo" width="40" height="40">`;
+        <img class="logo-black" src="${root}media/brand/sira-os-mark-black.svg?v=10.16" alt="siraOS Logo" width="40" height="40">
+        <img class="logo-white" src="${root}media/brand/sira-os-mark-white.svg?v=10.16" alt="siraOS Logo" width="40" height="40">`;
       img.replaceWith(wrap);
+    });
+
+    // 2A2. Automatically select pure white vs deep obsidian siraOS mark based on surface luminance (zero colored card anywhere)
+    const parseBgLum = (el) => {
+      let node = el;
+      while (node && node !== document.documentElement) {
+        const bg = getComputedStyle(node).backgroundColor;
+        const m = bg && bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+        if (m) {
+          const alpha = m[4] === undefined ? 1 : parseFloat(m[4]);
+          if (alpha > 0.25) {
+            return (0.299 * +m[1] + 0.587 * +m[2] + 0.114 * +m[3]) / 255;
+          }
+        }
+        node = node.parentElement;
+      }
+      return 1;
+    };
+    document.querySelectorAll('img[src*="sira-os-logo.svg"], img[src*="sira-os-mark-"]').forEach(img => {
+      if (img.closest('.brand-logo-wrap')) return;
+      img.style.background = 'transparent';
+      img.style.padding = '0';
+      img.style.borderRadius = '0';
+      img.style.boxShadow = 'none';
+      if (img.getAttribute('src')?.includes('sira-os-logo.svg')) {
+        const isDark = parseBgLum(img.parentElement) < 0.45;
+        img.src = `${root}media/brand/${isDark ? 'sira-os-mark-white.svg' : 'sira-os-mark-black.svg'}?v=10.16`;
+      }
     });
 
     // 2B. Enhance YouTube links with real Red YouTube SVG icon
