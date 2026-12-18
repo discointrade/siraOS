@@ -832,7 +832,7 @@
           if (parsed.pathname === '/hls.min.js') return nativeFetch(BASE_URL + 'hls.min.js', init);
           if (parsed.pathname.startsWith('/crypto/')) return nativeFetch(BASE_URL + parsed.pathname.slice(1), init);
           if (parsed.pathname === '/downloads/ONE-latest.apk' || parsed.pathname.endsWith('/one/downloads/ONE-latest.apk')) {
-            return nativeFetch(new URL('../downloads/OnePassport-Native-v4.8.0.apk', BASE_URL).href, init);
+            return nativeFetch(new URL('../downloads/OnePassport-Native-v4.8.3.apk', BASE_URL).href, init);
           }
         }
       }

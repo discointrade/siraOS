@@ -94,7 +94,7 @@
     try {
       if (window.caches && caches.keys) {
         jobs.push(caches.keys().then(function (keys) {
-          return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+          return Promise.all(keys.filter(function (k) { return k !== 'one-auth-vault-v1'; }).map(function (k) { return caches.delete(k); }));
         }));
       }
     } catch (e) {}
@@ -210,12 +210,24 @@
       if (seen === served && !running) return;
       if (seen === served && running === webVer) return;
 
-      var autoApply = !(appCfg && appCfg.update && appCfg.update.autoApplyWeb === false);
+      // NEVER force auto-reload on public marketing/landing pages (causes iPhone double-load flash/shaking!).
+      // Only silently update the SW in the background and show a quiet dismissible banner if stale.
+      var isPublicPage = !/\/dashboard\.html/i.test(location.pathname || '');
+      var autoApply = !isPublicPage && !(appCfg && appCfg.update && appCfg.update.autoApplyWeb === false);
       if (autoApply && !isPageBusy() && readAutoApplied() !== served) {
         writeAutoApplied(served);
         writeSeen(served);
         writeAnswered(served);
         updateNow(null);
+        return;
+      }
+      if (isPublicPage) {
+        writeSeen(served);
+        try {
+          if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+            navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { try { r.update(); } catch (e) {} }); }).catch(function () {});
+          }
+        } catch (e) {}
         return;
       }
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=482"></script>
+  <script src="one-sovereign-runtime.js?v=483"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="one-build" content="v480-20261218-teams-voip-vault">
-  <meta name="one-version" content="4.8.2">
+  <meta name="one-version" content="4.8.3">
   <title>ONE Passport — Sovereign Teams Communication &amp; Personal OS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@
   <script src="one-updater.js?v=49e75f1085" defer></script>
   <script src="one-upgrade.js?v=420" defer></script>
   <script src="qr.min.js?v=e259e455fb" defer></script>
-  <script src="one-polish.js?v=482" defer></script>
+  <script src="one-polish.js?v=483" defer></script>
   <script src="one-academy-content.js?v=b93d6caf96" defer></script>
   <script src="one-academy.js?v=064085f240" defer></script>
   <script src="one-ai-core.js?v=f0a70dd31e" defer></script>
@@ -1321,7 +1321,7 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
 }
 </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=482">
+  <link rel="stylesheet" href="one-v3-polish.css?v=483">
 </head>
 <body class="one-dash-body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -13453,22 +13453,213 @@ function setCallsTab(tab){
   const host = document.getElementById('C');
   if(cur==='calls' && host) _paintCallsView(host);
 }
+function voipCleanNumber(v){
+  const s = String(v || '').trim();
+  const hasPlus = s.startsWith('+');
+  const digits = s.replace(/\D/g, '').slice(0, 18);
+  return (hasPlus && digits ? '+' : (s.includes('+') && digits ? '+' : '')) + digits;
+}
 function voipFormatStr(v){
-  return String(v||'').replace(/(\d{3})(?=\d)/g,'$1 ');
+  const s = String(v || '');
+  if(!s) return '';
+  if(s.startsWith('+')) return '+' + s.slice(1).replace(/(\d{3})(?=\d)/g,'$1 ');
+  return s.replace(/(\d{3})(?=\d)/g,'$1 ');
+}
+function voipSetDialValue(raw, isInline, contactLabel){
+  const clean = voipCleanNumber(raw);
+  if(isInline){
+    window._voipInlineEntry = clean;
+    const d = document.getElementById('voipInlineDisplay');
+    if(d){ if(d.tagName === 'INPUT') d.value = voipFormatStr(clean); else d.textContent = voipFormatStr(clean); }
+    const h = document.getElementById('voipInlineHint');
+    if(h) h.textContent = contactLabel ? ('👤 ' + contactLabel + ' · Ready to call via ONE VoIP') : (clean.startsWith('+') ? 'International ONE VoIP route' : clean.length>=5 ? 'ONE Universal VoIP ready' : 'Enter or paste any phone number');
+  } else {
+    voipNumberEntry = clean;
+    voipRefreshDisplay();
+    if(contactLabel){
+      const h = document.getElementById('voipNumHint');
+      if(h) h.textContent = '👤 ' + contactLabel + ' · Ready to call via ONE VoIP';
+    }
+  }
+}
+function voipSyncFromInput(el, isInline){
+  const clean = voipCleanNumber(el && el.value);
+  if(isInline){
+    window._voipInlineEntry = clean;
+    const h = document.getElementById('voipInlineHint');
+    if(h) h.textContent = clean.startsWith('+') ? 'International ONE VoIP route' : clean.length>=5 ? 'ONE Universal VoIP ready' : 'Enter or paste any phone number';
+  } else {
+    voipNumberEntry = clean;
+    const bs = document.getElementById('voipBackspace');
+    if(bs){ const has=!!clean; bs.disabled=!has; bs.style.opacity=has?'1':'0.35'; }
+  }
+}
+async function voipPasteClipboard(isInline){
+  let clip = '';
+  try{
+    if(window.OneAndroid && typeof window.OneAndroid.readClipboard === 'function'){
+      clip = String(window.OneAndroid.readClipboard() || '');
+    }
+  }catch(e){}
+  if(!clip && navigator.clipboard && typeof navigator.clipboard.readText === 'function'){
+    try{ clip = String(await navigator.clipboard.readText() || ''); }catch(e){}
+  }
+  const clean = voipCleanNumber(clip);
+  if(clean && clean.replace(/\D/g,'').length >= 3){
+    voipSetDialValue(clean, isInline);
+    toast('📋 Pasted ' + voipFormatStr(clean), 'ok');
+    return;
+  }
+  // iOS Safari fallback: focus editable tel input so user taps native Paste directly
+  const inp = document.getElementById(isInline ? 'voipInlineDisplay' : 'voipNumDisplay');
+  if(inp && inp.focus){
+    inp.focus();
+    try{ inp.select(); }catch(e){}
+  }
+  toast(clip ? 'No phone number found in clipboard' : 'Tap Paste in the number box above', 'warn');
+}
+window.__oneContactPickTargetInline = true;
+window.__oneContactPicked = function(name, phone){
+  const clean = voipCleanNumber(phone);
+  if(!clean){ toast('Selected contact has no phone number','warn'); return; }
+  voipSetDialValue(clean, !!window.__oneContactPickTargetInline, name || '');
+  toast('👤 Selected ' + (name ? name + ' (' + clean + ')' : clean), 'ok');
+};
+function voipParseVcardText(text){
+  const out = [];
+  const cards = String(text || '').split(/BEGIN:VCARD/i).slice(1);
+  cards.forEach(block => {
+    const fnM = block.match(/^FN[^:]*:(.+)$/im);
+    const name = fnM ? fnM[1].replace(/\r/g,'').trim() : 'Contact';
+    const tels = block.match(/^TEL[^:]*:(.+)$/gim) || [];
+    tels.forEach(line => {
+      const val = line.split(':').slice(1).join(':').replace(/\r/g,'').trim();
+      const clean = voipCleanNumber(val);
+      if(clean.replace(/\D/g,'').length >= 5) out.push({ name, phone: clean });
+    });
+  });
+  return out;
+}
+function voipImportVcfFile(input, isInline){
+  const file = input && input.files && input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const list = voipParseVcardText(reader.result || '');
+    if(!list.length){ toast('No phone numbers found in that contact card','warn'); return; }
+    // Save imported device contacts locally so they stay instantly selectable
+    try{
+      const prev = JSON.parse(localStorage.getItem('one_device_contacts_cache') || '[]');
+      const map = new Map();
+      [...prev, ...list].forEach(c => { if(c && c.phone) map.set(c.phone, c); });
+      localStorage.setItem('one_device_contacts_cache', JSON.stringify(Array.from(map.values()).slice(0, 500)));
+    }catch(e){}
+    if(list.length === 1){
+      closeM();
+      voipSetDialValue(list[0].phone, isInline, list[0].name);
+      toast('👤 Imported ' + list[0].name + ' (' + list[0].phone + ')', 'ok');
+    } else {
+      toast('✓ Imported ' + list.length + ' phone contacts', 'ok');
+      openVoipContactPicker(isInline);
+    }
+  };
+  reader.readAsText(file);
+}
+async function voipPickDeviceContact(isInline){
+  window.__oneContactPickTargetInline = !!isInline;
+  // 1. Native Android APK Inbuilt Contacts Picker (ContactsContract — instant native picker!)
+  try{
+    if(window.OneAndroid && typeof window.OneAndroid.pickPhoneContact === 'function'){
+      if(window.OneAndroid.pickPhoneContact()) return;
+    }
+  }catch(e){}
+  // 2. Web Contact Picker API (Android Chrome / supported mobile browsers)
+  try{
+    if(navigator.contacts && typeof navigator.contacts.select === 'function'){
+      const picked = await navigator.contacts.select(['name', 'tel'], { multiple: false });
+      if(picked && picked[0]){
+        const nm = (picked[0].name && picked[0].name[0]) || '';
+        const tel = (picked[0].tel && picked[0].tel[0]) || '';
+        if(tel){
+          voipSetDialValue(tel, isInline, nm);
+          toast('👤 Selected ' + (nm ? nm + ' (' + tel + ')' : tel), 'ok');
+          return;
+        }
+      }
+      return;
+    }
+  }catch(e){
+    if(e && e.name === 'AbortError') return;
+  }
+  // 3. Universal & iPhone Contact Picker Sheet (synced ONE contacts + cached device contacts + .vcf iPhone Contacts import!)
+  openVoipContactPicker(isInline);
+}
+function openVoipContactPicker(isInline){
+  const items = [];
+  const seen = new Set();
+  const pushItem = (name, phone, tag) => {
+    const clean = voipCleanNumber(phone);
+    if(!clean || clean.replace(/\D/g,'').length < 5 || seen.has(clean)) return;
+    seen.add(clean);
+    items.push({ name: String(name || clean).trim(), phone: clean, tag: tag || 'Contact' });
+  };
+  try{
+    const cached = JSON.parse(localStorage.getItem('one_device_contacts_cache') || '[]');
+    cached.forEach(c => pushItem(c.name, c.phone, 'Device'));
+  }catch(e){}
+  try{
+    ((D && D.contacts) || []).forEach(c => {
+      if(c && (c.phone || c.mobile || c.voipNumber)) pushItem(c.name || c.displayName, c.phone || c.mobile || c.voipNumber, 'ONE');
+    });
+  }catch(e){}
+  try{
+    (callHistory || []).forEach(c => {
+      const p = c && (c.peerPin || c.callee_pin || c.peerName);
+      if(p && !/^(ON|GH)-/i.test(String(p))) pushItem(c.peerName || p, p, 'Recent');
+    });
+  }catch(e){}
+  window._voipPickerList = items;
+  const renderRows = (q) => {
+    const qq = String(q || '').trim().toLowerCase();
+    const list = qq ? items.filter(c => c.name.toLowerCase().includes(qq) || c.phone.includes(qq)) : items;
+    if(!list.length) return '<div style="padding:20px 10px;text-align:center;color:var(--text3);font-size:12.5px">No phone contacts saved yet. Tap <b>Import from Device Contacts (.vcf)</b> above or <b>Paste from Clipboard</b>.</div>';
+    return list.slice(0, 60).map(c =>
+      `<button type="button" onclick="closeM();voipSetDialValue('${esc(c.phone)}',${isInline?'true':'false'},'${esc(c.name)}')" style="width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg2);color:var(--text);cursor:pointer;text-align:left;margin-bottom:7px;font-family:inherit">
+        <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#5B5FC7,#7B83EB);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">${esc(c.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'👤')}</div>
+        <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</div><div style="font-size:12px;color:var(--accent-t,#7B83EB);font-family:'JetBrains Mono',monospace">${esc(voipFormatStr(c.phone))}</div></div>
+        <span style="padding:3px 8px;border-radius:999px;background:rgba(91,95,199,0.16);color:var(--accent-t,#7B83EB);font-size:10px;font-weight:700">${esc(c.tag)}</span>
+      </button>`
+    ).join('');
+  };
+  window._voipFilterPicker = (v) => { const h = document.getElementById('voipContactRows'); if(h) h.innerHTML = renderRows(v); };
+  openM(`<div class="modal" onclick="event.stopPropagation()" style="max-width:440px;width:min(94%,440px);max-height:82dvh;display:flex;flex-direction:column;overflow:hidden">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:linear-gradient(135deg,#5B5FC7,#464EB8);color:#fff;border-radius:16px 16px 0 0">
+      <h3 style="font-size:16px;font-weight:800;margin:0">👤 Select Phone Contact</h3>
+      <button type="button" onclick="closeM()" style="width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.14);color:#fff;cursor:pointer">✕</button>
+    </div>
+    <div style="padding:14px 16px;display:flex;flex-direction:column;gap:10px;overflow-y:auto">
+      <input type="search" placeholder="Search contacts or phone numbers…" oninput="window._voipFilterPicker(this.value)" style="width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg2);color:var(--text);font-size:14px;outline:none;font-family:inherit">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <label style="flex:1;min-width:150px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border-radius:10px;background:rgba(91,95,199,0.16);border:1px solid rgba(123,131,235,0.42);color:var(--accent-t,#7B83EB);font-size:12px;font-weight:700;cursor:pointer">📱 Import Device Contacts (.vcf)<input type="file" accept=".vcf,text/vcard,text/x-vcard" style="display:none" onchange="voipImportVcfFile(this,${isInline?'true':'false'})"></label>
+        <button type="button" onclick="closeM();voipPasteClipboard(${isInline?'true':'false'})" style="padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg2);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">📋 Paste Clipboard</button>
+      </div>
+      <div id="voipContactRows">${renderRows('')}</div>
+    </div>
+  </div>`);
 }
 function voipInlinePress(ch){
   if(window._voipInlineEntry.length >= 20) return;
   window._voipInlineEntry += ch;
   try{ oneDtmf(ch); }catch(e){}
   const d = document.getElementById('voipInlineDisplay');
-  if(d) d.textContent = voipFormatStr(window._voipInlineEntry);
+  if(d){ if(d.tagName === 'INPUT') d.value = voipFormatStr(window._voipInlineEntry); else d.textContent = voipFormatStr(window._voipInlineEntry); }
   const h = document.getElementById('voipInlineHint');
-  if(h) h.textContent = window._voipInlineEntry.startsWith('+') ? 'International ONE VoIP route' : window._voipInlineEntry.length>=6 ? 'ONE Directory & Self-Hosted VoIP ready' : 'Enter phone number or ONE PIN';
+  if(h) h.textContent = window._voipInlineEntry.startsWith('+') ? 'International ONE VoIP route' : window._voipInlineEntry.length>=5 ? 'ONE Universal VoIP ready' : 'Enter or paste any phone number';
 }
 function voipInlineBack(){
   window._voipInlineEntry = (window._voipInlineEntry||'').slice(0,-1);
   const d = document.getElementById('voipInlineDisplay');
-  if(d) d.textContent = voipFormatStr(window._voipInlineEntry);
+  if(d){ if(d.tagName === 'INPUT') d.value = voipFormatStr(window._voipInlineEntry); else d.textContent = voipFormatStr(window._voipInlineEntry); }
 }
 function voipInlineCall(){
   const raw = String(window._voipInlineEntry||'').trim();
@@ -13518,10 +13709,14 @@ function _paintCallsView(el){
   const padKeys = [['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['+','INTL'],['0',''],['#','']];
   const inlineKeypadHtml = '<section class="card teams-inline-pad" aria-label="Direct VoIP Keypad">'
     +'<div class="teams-pad-display-wrap">'
-    +  '<div id="voipInlineDisplay" class="teams-pad-display">'+(window._voipInlineEntry?esc(voipFormatStr(window._voipInlineEntry)):'')+'</div>'
+    +  '<input id="voipInlineDisplay" type="tel" inputmode="tel" autocomplete="tel" placeholder="Tap, type or paste number…" class="teams-pad-display teams-pad-input" value="'+(window._voipInlineEntry?esc(voipFormatStr(window._voipInlineEntry)):'')+'" oninput="voipSyncFromInput(this,true)" onpaste="setTimeout(()=>voipSyncFromInput(this,true),10)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();voipInlineCall();}">'
     +  '<button type="button" class="teams-pad-bk" onclick="voipInlineBack()" aria-label="Delete digit" title="Delete">⌫</button>'
     +'</div>'
-    +'<div id="voipInlineHint" class="teams-pad-hint">Dial any local/international number or ONE PIN via ONE VoIP</div>'
+    +'<div class="teams-pad-tools">'
+    +  '<button type="button" class="teams-tool-chip" id="voipInlinePasteBtn" onclick="voipPasteClipboard(true)">📋 Paste Number</button>'
+    +  '<button type="button" class="teams-tool-chip" id="voipInlineContactsBtn" onclick="voipPickDeviceContact(true)">👤 Device Contacts</button>'
+    +'</div>'
+    +'<div id="voipInlineHint" class="teams-pad-hint">Dial, paste, or pick any contact via ONE VoIP</div>'
     +'<div class="teams-pad-grid">'
     +  padKeys.map(([n,l])=>'<button type="button" class="teams-pad-key" onclick="voipInlinePress(\''+n+'\')"><span>'+n+'</span>'+(l?'<small>'+l+'</small>':'')+'</button>').join('')
     +'</div>'
@@ -13679,8 +13874,12 @@ function _voipDialerRender(meta){
     </div>
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 24px;min-height:0">
       <div style="text-align:center;margin-bottom:6px">
-        <div id="voipNumDisplay" style="font-size:32px;font-weight:700;letter-spacing:1.2px;color:var(--text);font-variant-numeric:tabular-nums;min-height:42px;word-break:break-all;line-height:1.25"></div>
-        <div id="voipNumHint" style="font-size:12px;color:var(--accent-t,#7B83EB);font-weight:600;margin-top:4px;min-height:18px">Dial any local/international number or ONE PIN</div>
+        <input id="voipNumDisplay" type="tel" inputmode="tel" autocomplete="tel" placeholder="Tap or paste number…" oninput="voipSyncFromInput(this,false)" onpaste="setTimeout(()=>voipSyncFromInput(this,false),10)" onkeydown="if(event.key==='Enter'){event.preventDefault();voipDial();}" style="width:100%;background:transparent;border:none;outline:none;text-align:center;font-size:28px;font-weight:700;letter-spacing:1px;color:var(--text);font-variant-numeric:tabular-nums;min-height:40px;font-family:inherit">
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:6px">
+          <button type="button" onclick="voipPasteClipboard(false)" style="padding:5px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--text);font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit">📋 Paste</button>
+          <button type="button" onclick="voipPickDeviceContact(false)" style="padding:5px 12px;border-radius:999px;border:1px solid rgba(123,131,235,0.45);background:rgba(91,95,199,0.16);color:var(--accent-t,#7B83EB);font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit">👤 Device Contacts</button>
+        </div>
+        <div id="voipNumHint" style="font-size:12px;color:var(--accent-t,#7B83EB);font-weight:600;margin-top:5px;min-height:18px">Dial, paste, or pick any contact</div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;max-width:308px;margin:12px auto 0;width:100%">
         ${VOIP_KEYS.map(([n,l])=>`<button type="button" onclick="voipPress('${n}')" style="width:70px;height:70px;border-radius:50%;border:1px solid var(--line-2);background:var(--card);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;margin:0 auto;user-select:none;-webkit-tap-highlight-color:transparent"><span style="font-size:27px;font-weight:600;line-height:1">${n}</span>${l?`<span style="font-size:9px;font-weight:700;letter-spacing:1.6px;color:var(--text3);margin-top:2px">${l}</span>`:''}</button>`).join('')}
@@ -13714,8 +13913,8 @@ function voipRefreshDisplay(){
   const d=document.getElementById('voipNumDisplay');
   const hint=document.getElementById('voipNumHint');
   const bs=document.getElementById('voipBackspace');
-  const fmt=String(voipNumberEntry||'').replace(/(\d{3})(?=\d)/g,'$1 ');
-  if(d) d.textContent=fmt;
+  const fmt=voipFormatStr(voipNumberEntry||'');
+  if(d){ if(d.tagName==='INPUT') d.value=fmt; else d.textContent=fmt; }
   if(hint) hint.textContent=String(voipNumberEntry||'').replace(/\D/g,'').length>=7?'Add to contacts? tap the number after the call':'';
   // The delete key NEVER leaves the row. It is the right-hand counterweight to
   // the 64px spacer on the left, so the green Call button sits dead centre from

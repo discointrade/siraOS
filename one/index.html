@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=480"></script>
+  <script src="one-sovereign-runtime.js?v=483"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="one-build" content="v461-20261218-whatsapp-wake-crystal">
-  <meta name="one-version" content="4.8.0">
+  <meta name="one-version" content="4.8.3">
   <title>ONE Passport — Your Personal Operating System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5262,7 +5262,7 @@
     .connector-info h3, .demo-info h3 { color: var(--band-accent); }
   </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=482">
+  <link rel="stylesheet" href="one-v3-polish.css?v=483">
 </head>
 <body>
 
@@ -5478,7 +5478,7 @@
         </div>
         <div class="one-v3-cmd-actions">
           <a href="login.html" class="one-v3-btn-web">🚀 Launch Web App →</a>
-          <a id="heroApkBtn" href="../downloads/OnePassport-Native-v4.8.0.apk" download class="one-v3-btn-apk">⬇ Android APK v4.8</a>
+          <a id="heroApkBtn" href="../downloads/OnePassport-Native-v4.8.3.apk" download class="one-v3-btn-apk">⬇ Android APK v4.8.3</a>
           <a href="../downloads/OnePassport-iOS.mobileconfig" download class="one-v3-btn-apk">🍎 Apple iOS</a>
           <a href="dashboard.html#tv" class="one-v3-btn-apk">📺 ONE TV</a>
           <a href="downloads.html" class="one-v3-btn-apk">📦 Downloads</a>
@@ -7116,19 +7116,26 @@
     });
 
     // ============================================
-    // PARALLAX EFFECT ON PHONE
+    // PARALLAX EFFECT ON PHONE (Desktop only — disabled on touch/iPhone to eliminate scroll jitter!)
     // ============================================
-    window.addEventListener('scroll', () => {
-      const scrolled = window.scrollY;
-      const phones = document.querySelectorAll('.phone-mockup');
-      phones.forEach(phone => {
-        const rect = phone.getBoundingClientRect();
-        if (rect.top < window.innerHeight && rect.bottom > 0) {
-          const offset = (rect.top - window.innerHeight / 2) * 0.05;
-          phone.style.transform = `rotateY(-5deg) rotateX(2deg) translateY(${offset}px)`;
-        }
-      });
-    });
+    if (window.matchMedia && window.matchMedia('(min-width: 960px) and (pointer: fine)').matches) {
+      let phoneTick = false;
+      window.addEventListener('scroll', () => {
+        if (phoneTick) return;
+        phoneTick = true;
+        requestAnimationFrame(() => {
+          const phones = document.querySelectorAll('.phone-mockup');
+          phones.forEach(phone => {
+            const rect = phone.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+              const offset = (rect.top - window.innerHeight / 2) * 0.05;
+              phone.style.transform = `rotateY(-5deg) rotateX(2deg) translateY(${offset}px)`;
+            }
+          });
+          phoneTick = false;
+        });
+      }, { passive: true });
+    }
 
     // ============================================
     // FEATURE CARD HOVER EFFECT
@@ -7257,17 +7264,17 @@
         'Passport',
         'Wallet',
         'Money',
+        'Calling',
+        'Security',
         'Career',
         'Family',
-        'Future',
-        'Security',
-        'Communication',
-        'Credentials',
-        'Health',
-        'Travel'
+        'Travel',
+        'Future'
       ];
       const el = document.getElementById('heroSlideWord');
       if (!el) return;
+      el.style.display = 'inline-block';
+      el.style.whiteSpace = 'nowrap';
       let wordIndex = 0;
 
       function slideWord() {
@@ -7280,14 +7287,16 @@
         }, 220);
       }
 
-      setInterval(slideWord, 2500);
+      setInterval(slideWord, 3000);
     })();
 
     // ============================================
-    // HERO PARTICLES
+    // HERO PARTICLES (Desktop only — zero mobile GPU/HLS video flicker!)
     // ============================================
     (() => {
-      // ── Hero background: ONE's own live TV (premium media, autoplay loop) ──
+      const isMobileTouch = (window.matchMedia && window.matchMedia('(max-width: 900px)').matches) || ('ontouchstart' in window);
+      if (isMobileTouch) return;
+      // ── Hero background: ONE's own live TV (desktop ambient preview) ──
       (function heroLive(){
         const v=document.getElementById('heroVid'); if(!v) return;
         const start=(url)=>{
@@ -7393,7 +7402,13 @@
       resize();
       initParticles();
       draw();
-      window.addEventListener('resize', () => { resize(); initParticles(); });
+      let lastW = window.innerWidth;
+      window.addEventListener('resize', () => {
+        if (Math.abs(window.innerWidth - lastW) < 4) return;
+        lastW = window.innerWidth;
+        resize();
+        initParticles();
+      }, { passive: true });
       // Pause animation when hero is off-screen for performance
       const heroObs = new IntersectionObserver(entries => {
         heroVisible = entries[0]?.isIntersecting ?? false;
@@ -7554,25 +7569,26 @@
         enhancedObserver.observe(el);
       });
 
-      // Parallax on scroll (throttled)
-      let ticking = false;
-      window.addEventListener('scroll', () => {
-        if (!ticking) {
-          requestAnimationFrame(() => {
-            const scrolled = window.scrollY;
-            // Only apply parallax if hero is visible
-            if (scrolled < window.innerHeight * 1.5) {
-              const shapes = document.querySelectorAll('.floating-shape');
-              for (let i = 0; i < shapes.length; i++) {
-                const speed = (i + 1) * 0.015;
-                shapes[i].style.transform = `translateY(${scrolled * speed}px)`;
+      // Parallax on scroll (desktop fine pointer only — zero iPhone scroll shaking!)
+      if (window.matchMedia && window.matchMedia('(min-width: 960px) and (pointer: fine)').matches) {
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            requestAnimationFrame(() => {
+              const scrolled = window.scrollY;
+              if (scrolled < window.innerHeight * 1.5) {
+                const shapes = document.querySelectorAll('.floating-shape');
+                for (let i = 0; i < shapes.length; i++) {
+                  const speed = (i + 1) * 0.015;
+                  shapes[i].style.transform = `translateY(${scrolled * speed}px)`;
+                }
               }
-            }
-            ticking = false;
-          });
-          ticking = true;
-        }
-      });
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }, { passive: true });
+      }
     })();
 
     // PAGE LOAD ANIMATION
@@ -9568,15 +9584,13 @@
         if (btn) {
           fetch('android-version.json?t=' + Date.now(), { cache: 'no-store' })
             .then((r) => (r.ok ? r.json() : null))
-            .then((m) => fetch('../downloads/OnePassport-Native-v4.8.0.apk', { method: 'HEAD' })
+            .then((m) => fetch('../downloads/OnePassport-Native-v4.8.3.apk', { method: 'HEAD' })
               .then((r) => ({ m, exists: r.ok }))
               .catch(() => ({ m, exists: false })))
             .then(({ m, exists }) => {
               if (!btn.isConnected) return;
               if (m && m.sha256 && exists) {
-                // The APK is cached for hours, so the published hash is what
-                // makes this a link to *this* build rather than yesterday's.
-                btn.href = '../downloads/OnePassport-Native-v4.8.0.apk?v=' + String(m.sha256).slice(0, 10);
+                btn.href = '../downloads/OnePassport-Native-v4.8.3.apk?v=' + String(m.sha256).slice(0, 10);
                 btn.setAttribute('download', '');
                 btn.innerHTML = PLAY_MARK + 'Download ONE v' + m.version + ' (APK)';
               }
@@ -9601,26 +9615,25 @@
   </script>
 
   <script src="one-3d-passport.js?v=7f82e9286c" defer></script>
-  <script src="one-updater.js?v=49e75f1085" defer></script>
-  <script src="pwa-install.js?v=430" defer></script>
+  <script src="one-updater.js?v=483" defer></script>
+  <script src="pwa-install.js?v=483" defer></script>
 <script>
-// Show logged-in user in nav with name, avatar and logout
+// Show logged-in user in nav using durable ONE Sovereign Auth Vault (zero hardcoded null!)
 function checkLoginStatus(){
   try{
-    var user={};
-    var token=null;
-    if(token||user.email){
-      var name=user.displayName||user.name||'User';
-      var email=user.email||'';
-      var pin=user.onePinShort||user.onePin||'';
-      var initials=name.split(' ').map(function(w){return w[0]}).join('').substring(0,2).toUpperCase();
-      var loginBtn=document.getElementById('navLoginBtn');
-      if(loginBtn)loginBtn.parentElement.style.display='none';
-      var userSec=document.getElementById('navUserSection');
-      if(userSec){userSec.style.display='';
-        document.getElementById('navAvatar').textContent=initials;
-        document.getElementById('navName').textContent=name.split(' ')[0];
-      }
+    var token = (window.ONE_GET_TOKEN && window.ONE_GET_TOKEN()) || localStorage.getItem('one_v4_session_token') || '';
+    if (!token) return;
+    var cached = (window.ONE_CACHE && window.ONE_CACHE.get('/sync/all')) || {};
+    var user = (cached && (cached.user || cached)) || {};
+    var name = user.displayName || user.name || 'My ONE';
+    var initials = String(name).split(/\s+/).filter(Boolean).map(function(w){return w[0]}).join('').substring(0,2).toUpperCase() || 'ON';
+    var loginBtn = document.getElementById('navLoginBtn');
+    if (loginBtn && loginBtn.parentElement) loginBtn.parentElement.style.display = 'none';
+    var userSec = document.getElementById('navUserSection');
+    if (userSec) {
+      userSec.style.display = '';
+      var av = document.getElementById('navAvatar'); if (av) av.textContent = initials;
+      var nm = document.getElementById('navName'); if (nm) nm.textContent = String(name).split(/\s+/)[0];
     }
   }catch(e){}
 }
@@ -9630,10 +9643,11 @@ checkLoginStatus();
   if(!btn)return;
   fetch('android-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(m){
     if(!m||!m.sha256)return;
-    var mb=m.size?(m.size/1048576).toFixed(1)+' MB':'';
-    btn.href=(m.apk||'../downloads/OnePassport-Native-v4.8.0.apk')+'?v='+String(m.sha256).slice(0,10);
-    btn.textContent='⬇ Download Android APK v'+(m.version||'3.0.0')+(mb?' · '+mb:'');
-    if(meta)meta.textContent='Verified V2/V3 Release APK · SHA-256 '+String(m.sha256).slice(0,16)+'… · Device Contacts, Live TV & AI Music';
+    var kb=m.size?Math.round(m.size/1024)+' KB':'';
+    // Keep heroApkBtn single-line (zero 53px CLS layout jump on iPhone!)
+    btn.href=(m.apk||'../downloads/OnePassport-Native-v4.8.3.apk')+'?v='+String(m.sha256).slice(0,10);
+    btn.textContent='⬇ Android APK v'+(m.version||'4.8.3');
+    if(meta)meta.textContent='Verified V2/V3 Release APK'+(kb?' · '+kb:'')+' · SHA-256 '+String(m.sha256).slice(0,16)+'…';
   }).catch(function(){});
 })();
 </script>

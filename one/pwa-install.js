@@ -54,7 +54,7 @@
      release. The manifest CI rewrites on every build is the source of truth —
      with no sha256 published yet there is nothing to download, and the button
      falls back to the normal install flow rather than pointing at a 404. */
-  const APK_URL = '../downloads/OnePassport-Native-v4.8.0.apk';
+  const APK_URL = '../downloads/OnePassport-Native-v4.8.3.apk';
   const APK_MANIFEST = './android-version.json';
   const canInstallApk = () => /android/i.test(navigator.userAgent || '');
 
@@ -192,7 +192,7 @@
         // panel leaves as soon as the file is on its way.
         const a = document.createElement('a');
         a.href = apk;
-        a.download = 'OnePassport-Native-v4.8.0.apk';
+        a.download = 'OnePassport-Native-v4.8.3.apk';
         a.rel = 'noopener';
         document.body.appendChild(a);
         a.click();

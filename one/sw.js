@@ -1,7 +1,7 @@
-// ONE Passport Service Worker v4.8.2 — Crisp Zero-Blur Headers + Refined PINg Top Panel + Pre-Configured Sovereign VoIP
+// ONE Passport Service Worker v4.8.3 — Zero-Jitter Landing + VoIP Clipboard Paste & Device Contacts Picker
 const BUILD = (function () {
-  try { return new URL(self.location.href).searchParams.get('v') || 'v482_20261218'; }
-  catch (e) { return 'v482_20261218'; }
+  try { return new URL(self.location.href).searchParams.get('v') || 'v483_20261218'; }
+  catch (e) { return 'v483_20261218'; }
 })();
 const CACHE_NAME = 'one-' + BUILD;
 const STATIC_CACHE = 'one-static-' + BUILD;
@@ -13,9 +13,9 @@ const STATIC_ASSETS = [
   './login.html',
   './dashboard.html',
   './call.html',
-  './one-sovereign-runtime.js?v=482',
-  './one-v3-polish.css?v=482',
-  './one-polish.js?v=482',
+  './one-sovereign-runtime.js?v=483',
+  './one-v3-polish.css?v=483',
+  './one-polish.js?v=483',
   './qr.min.js?v=e259e455fb',
   './downloads.html',
   './blog.html',
