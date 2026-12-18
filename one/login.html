@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=470"></script>
+  <script src="one-sovereign-runtime.js?v=480"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="one-build" content="v461-20261218-whatsapp-wake-crystal">
-  <meta name="one-version" content="4.7.0">
+  <meta name="one-version" content="4.8.0">
   <title>ONE Passport — Sign In or Create Account</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -137,7 +137,7 @@
   </script>
   <link rel="mask-icon" href="icons/icon.svg?v=4518fb105b" color="#4F46E5">
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=470">
+  <link rel="stylesheet" href="one-v3-polish.css?v=480">
 </head>
 <body class="one-login-v3">
   <a href="./" class="one-v3-back-home">← ONE Passport</a>
@@ -617,14 +617,35 @@
       }
     }
     
-    // Persistent Session Auto-Resume: stay permanently signed in until explicit logout
-    (function autoResumeSession() {
+    // Persistent Session Auto-Resume: stay permanently signed in on iPhone/Android/Web until explicit logout
+    (async function autoResumeSession() {
       try {
         if (/[?&](logout|signedout|switch|force)=1/i.test(location.search || '')) return;
-        const tok = (window.ONE_SOVEREIGN && typeof window.ONE_SOVEREIGN.getToken === 'function' ? window.ONE_SOVEREIGN.getToken() : '') ||
-          localStorage.getItem('one_token') || localStorage.getItem('one_session_token') || '';
+        const vault = (window.ONE_RESTORE_AUTH_VAULT ? await window.ONE_RESTORE_AUTH_VAULT() : {}) || {};
+        const tok = vault.token ||
+          (window.ONE_GET_TOKEN ? window.ONE_GET_TOKEN() : '') ||
+          localStorage.getItem('one_v4_session_token') ||
+          localStorage.getItem('one_token') ||
+          localStorage.getItem('one_session_token') || '';
         if (tok && tok.length > 12) {
           window.location.replace('dashboard.html');
+          return;
+        }
+        // Fallback: silent device-login via durable deviceId (survives iOS WebKit cookie/localStorage purges!)
+        const did = vault.deviceId || localStorage.getItem('one_persistent_device_id') || '';
+        if (did) {
+          const r = await fetch('/server/api.php/auth/device-login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ deviceId: did })
+          });
+          if (r.ok) {
+            const d = await r.json();
+            if (d && d.token) {
+              if (window.ONE_SET_TOKEN) window.ONE_SET_TOKEN(d.token);
+              window.location.replace('dashboard.html');
+            }
+          }
         }
       } catch (e) {}
     })();

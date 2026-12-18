@@ -9,8 +9,8 @@
 (function () {
   'use strict';
   if (window.__ONE_SOVEREIGN_RUNTIME__) return;
-  window.__ONE_SOVEREIGN_RUNTIME__ = '4.7.0';
-  window.ONE_APP_VERSION = '4.7.0';
+  window.__ONE_SOVEREIGN_RUNTIME__ = '4.8.0';
+  window.ONE_APP_VERSION = '4.8.0';
   window.__ONE_CLIENT_ID = window.__ONE_CLIENT_ID || ('cli_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8));
 
   // Tag installed native app & iOS environments immediately
@@ -32,9 +32,10 @@
       const syncAndroidTheme = () => {
         try {
           if (window.OneAndroid && typeof window.OneAndroid.setTheme === 'function') {
+            const tAttr = document.documentElement.getAttribute('data-theme') || '';
             const isDark = document.documentElement.getAttribute('data-sun') === '0' ||
               (document.body && document.body.classList.contains('dark')) ||
-              document.documentElement.getAttribute('data-theme') === 'midnight';
+              tAttr === 'midnight' || tAttr === 'teams_dark' || tAttr === 'black';
             window.OneAndroid.setTheme(!!isDark);
           }
         } catch (e) {}
@@ -83,43 +84,171 @@
   let wsHeartbeatTimer = null;
   let idleCallPollTimer = null;
 
-  // ── Permanent Persistent Token Storage (localStorage + Cookie + Android SharedPreferences) ──
+  // ── 4-Layer iPhone/Android Permanent Persistent Auth Vault ──
+  // Mirrors session token, persistent deviceId & user snapshot across:
+  // (1) localStorage, (2) IndexedDB, (3) CacheStorage, (4) Secure Cookie + Android SharedPreferences.
+  // Guarantees iPhone Home Screen PWA & Safari NEVER prompt to login on close/reopen!
+  const DEVICE_ID_KEY = 'one_persistent_device_id';
+  const AUTH_IDB_NAME = 'one_sovereign_auth_v1';
+  const AUTH_CACHE_NAME = 'one-auth-vault-v1';
+  const AUTH_CACHE_URL = '/__one_auth_vault__.json';
+
   function readCookie(name) {
     try {
       const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'));
       return m ? decodeURIComponent(m[1]) : '';
     } catch (e) { return ''; }
   }
+  function openAuthIdb() {
+    return new Promise((res, rej) => {
+      try {
+        if (typeof indexedDB === 'undefined') return rej(new Error('no idb'));
+        const req = indexedDB.open(AUTH_IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+        };
+        req.onsuccess = () => res(req.result);
+        req.onerror = () => rej(req.error);
+      } catch (e) { rej(e); }
+    });
+  }
+  async function idbSet(k, v) {
+    try {
+      const db = await openAuthIdb();
+      await new Promise((res) => {
+        const tx = db.transaction('kv', 'readwrite');
+        if (v === '' || v == null) tx.objectStore('kv').delete(k);
+        else tx.objectStore('kv').put(v, k);
+        tx.oncomplete = () => res(true);
+        tx.onerror = () => res(false);
+      });
+    } catch (e) {}
+  }
+  async function idbGet(k) {
+    try {
+      const db = await openAuthIdb();
+      return await new Promise((res) => {
+        const tx = db.transaction('kv', 'readonly');
+        const r = tx.objectStore('kv').get(k);
+        r.onsuccess = () => res(r.result || '');
+        r.onerror = () => res('');
+      });
+    } catch (e) { return ''; }
+  }
+  async function cacheVaultSave(obj) {
+    try {
+      if (typeof caches === 'undefined') return;
+      const c = await caches.open(AUTH_CACHE_NAME);
+      if (!obj || (!obj.token && !obj.deviceId)) {
+        await c.delete(AUTH_CACHE_URL);
+        return;
+      }
+      await c.put(AUTH_CACHE_URL, new Response(JSON.stringify(obj), { headers: { 'Content-Type': 'application/json' } }));
+    } catch (e) {}
+  }
+  async function cacheVaultRead() {
+    try {
+      if (typeof caches === 'undefined') return null;
+      const c = await caches.open(AUTH_CACHE_NAME);
+      const r = await c.match(AUTH_CACHE_URL);
+      return r ? await r.json() : null;
+    } catch (e) { return null; }
+  }
+  function getPersistentDeviceId() {
+    let id = '';
+    try { id = localStorage.getItem(DEVICE_ID_KEY) || ''; } catch (e) {}
+    if (!id) id = readCookie(DEVICE_ID_KEY);
+    if (!id) {
+      try {
+        const buf = new Uint8Array(24);
+        crypto.getRandomValues(buf);
+        id = 'one-' + Date.now().toString(36) + '-' + Array.from(buf, b => b.toString(16).padStart(2, '0')).join('');
+      } catch (e) {
+        id = 'one-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 14);
+      }
+    }
+    setPersistentDeviceId(id);
+    return id;
+  }
+  function setPersistentDeviceId(id) {
+    const val = String(id || '').trim();
+    try { if (val) localStorage.setItem(DEVICE_ID_KEY, val); else localStorage.removeItem(DEVICE_ID_KEY); } catch (e) {}
+    try {
+      const sec = location.protocol === 'https:' ? '; Secure' : '';
+      if (val) document.cookie = `${DEVICE_ID_KEY}=${encodeURIComponent(val)}; Path=/; Max-Age=315360000; SameSite=Lax${sec}`;
+      else document.cookie = `${DEVICE_ID_KEY}=; Path=/; Max-Age=0; SameSite=Lax${sec}`;
+    } catch (e) {}
+    idbSet('deviceId', val);
+  }
   function getSessionToken() {
     let tok = '';
-    try { tok = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+    try { tok = localStorage.getItem(TOKEN_KEY) || localStorage.getItem('one_token') || ''; } catch (e) {}
     if (!tok) tok = readCookie(TOKEN_KEY);
     if (!tok && window.OneAndroid && typeof window.OneAndroid.getToken === 'function') {
       try { tok = window.OneAndroid.getToken() || ''; } catch (e) {}
     }
     if (tok) {
-      try { localStorage.setItem(TOKEN_KEY, tok); } catch (e) {}
+      try { localStorage.setItem(TOKEN_KEY, tok); localStorage.setItem('one_token', tok); } catch (e) {}
     }
     return tok;
   }
   function setSessionToken(tok) {
     const val = String(tok || '').trim();
     try {
-      if (val) localStorage.setItem(TOKEN_KEY, val);
-      else localStorage.removeItem(TOKEN_KEY);
+      if (val) { localStorage.setItem(TOKEN_KEY, val); localStorage.setItem('one_token', val); }
+      else { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem('one_token'); }
     } catch (e) {}
     try {
-      if (val) document.cookie = `${TOKEN_KEY}=${encodeURIComponent(val)}; Path=/; Max-Age=315360000; SameSite=Lax`;
-      else document.cookie = `${TOKEN_KEY}=; Path=/; Max-Age=0; SameSite=Lax`;
+      const sec = location.protocol === 'https:' ? '; Secure' : '';
+      if (val) document.cookie = `${TOKEN_KEY}=${encodeURIComponent(val)}; Path=/; Max-Age=315360000; SameSite=Lax${sec}`;
+      else document.cookie = `${TOKEN_KEY}=; Path=/; Max-Age=0; SameSite=Lax${sec}`;
     } catch (e) {}
     try {
       if (window.OneAndroid && typeof window.OneAndroid.saveToken === 'function') {
         window.OneAndroid.saveToken(val);
       }
     } catch (e) {}
+    idbSet('token', val);
+    const did = (function () { try { return localStorage.getItem(DEVICE_ID_KEY) || ''; } catch (e) { return ''; } })();
+    cacheVaultSave(val ? { token: val, deviceId: did, savedAt: Date.now() } : null);
   }
+  let _restoreVaultPromise = null;
+  function restoreAuthVault() {
+    if (_restoreVaultPromise) return _restoreVaultPromise;
+    _restoreVaultPromise = (async () => {
+      try {
+        let tok = getSessionToken();
+        let did = '';
+        try { did = localStorage.getItem(DEVICE_ID_KEY) || readCookie(DEVICE_ID_KEY) || ''; } catch (e) {}
+        if (!tok || !did) {
+          const [idbTok, idbDid, cv] = await Promise.all([idbGet('token'), idbGet('deviceId'), cacheVaultRead()]);
+          if (!tok) tok = String(idbTok || (cv && cv.token) || '').trim();
+          if (!did) did = String(idbDid || (cv && cv.deviceId) || '').trim();
+          if (did) setPersistentDeviceId(did);
+          if (tok) {
+            setSessionToken(tok);
+            setTimeout(connectRealtimeRelay, 150);
+            setTimeout(startIdleCallPoller, 1200);
+          }
+        }
+        return { token: tok, deviceId: did };
+      } catch (e) {
+        return { token: getSessionToken(), deviceId: '' };
+      }
+    })();
+    return _restoreVaultPromise;
+  }
+  // Proactively kick off durable vault recovery at script load (runs before DOMContentLoaded!)
+  restoreAuthVault();
   window.ONE_GET_TOKEN = getSessionToken;
   window.ONE_SET_TOKEN = setSessionToken;
+  window.ONE_GET_DEVICE_ID = getPersistentDeviceId;
+  window.ONE_SET_DEVICE_ID = setPersistentDeviceId;
+  window.ONE_RESTORE_AUTH_VAULT = restoreAuthVault;
+  window.ONE_SOVEREIGN = window.ONE_SOVEREIGN || {};
+  window.ONE_SOVEREIGN.getToken = getSessionToken;
+  window.ONE_SOVEREIGN.restoreAuthVault = restoreAuthVault;
 
   // ── Offline-First Local Snapshot Cache ──
   const ONE_CACHE = {
@@ -676,8 +805,7 @@
                 }
               } catch (e) {}
             } else if (resp.status === 401 && subPath === '/sync/all') {
-              // Only clear token if explicitly rejected as unauthorized (never on network outage)
-              setSessionToken('');
+              // NEVER immediately wipe token on a single 401 — validateSession() will try durable vault & device-login first!
             }
             return resp;
           }).catch(err => {
@@ -698,7 +826,7 @@
           if (parsed.pathname === '/hls.min.js') return nativeFetch(BASE_URL + 'hls.min.js', init);
           if (parsed.pathname.startsWith('/crypto/')) return nativeFetch(BASE_URL + parsed.pathname.slice(1), init);
           if (parsed.pathname === '/downloads/ONE-latest.apk' || parsed.pathname.endsWith('/one/downloads/ONE-latest.apk')) {
-            return nativeFetch(new URL('../downloads/OnePassport-Native-v4.7.0.apk', BASE_URL).href, init);
+            return nativeFetch(new URL('../downloads/OnePassport-Native-v4.8.0.apk', BASE_URL).href, init);
           }
         }
       }

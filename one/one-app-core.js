@@ -879,8 +879,8 @@ function rAbout(el){
   function hardRescue(){ return new Promise(function(resolve){
     try{
       const jobs=[];
-      if(window.caches && caches.keys){ jobs.push(caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k))))); }
-      if(navigator.serviceWorker){ jobs.push(navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister().then(()=>true).catch(()=>false))))); }
+      if(window.caches && caches.keys){ jobs.push(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='one-auth-vault-v1').map(k=>caches.delete(k))))); }
+      if(navigator.serviceWorker){ jobs.push(navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.update().then(()=>true).catch(()=>false))))); }
       Promise.all(jobs).catch(()=>{}).then(resolve);
     }catch(e){ resolve(); }
   }); }

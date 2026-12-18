@@ -1,7 +1,7 @@
-// ONE Passport Service Worker v4.7.0 — Offline Support + WhatsApp-Grade Closed-App Call & Message Wake
+// ONE Passport Service Worker v4.8.0 — Offline Support + Microsoft Teams UI + Closed-App Call & Message Wake
 const BUILD = (function () {
-  try { return new URL(self.location.href).searchParams.get('v') || 'v470_20261218'; }
-  catch (e) { return 'v470_20261218'; }
+  try { return new URL(self.location.href).searchParams.get('v') || 'v480_20261218'; }
+  catch (e) { return 'v480_20261218'; }
 })();
 const CACHE_NAME = 'one-' + BUILD;
 const STATIC_CACHE = 'one-static-' + BUILD;
@@ -12,9 +12,9 @@ const STATIC_ASSETS = [
   './index.html',
   './login.html',
   './dashboard.html',
-  './one-sovereign-runtime.js?v=470',
-  './one-v3-polish.css?v=470',
-  './one-polish.js?v=470',
+  './one-sovereign-runtime.js?v=480',
+  './one-v3-polish.css?v=480',
+  './one-polish.js?v=480',
   './qr.min.js?v=e259e455fb',
   './downloads.html',
   './blog.html',
@@ -37,12 +37,12 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// Activate — clean old caches and claim clients immediately
+// Activate — clean old caches (NEVER delete one-auth-vault-v1!) and claim clients immediately
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then(keys =>
       Promise.all(keys
-        .filter(key => key !== STATIC_CACHE && key !== DYNAMIC_CACHE)
+        .filter(key => key !== STATIC_CACHE && key !== DYNAMIC_CACHE && key !== 'one-auth-vault-v1')
         .map(key => caches.delete(key))
       )
     ).then(() => self.clients.claim())

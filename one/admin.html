@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ONE Passport · Founder & Admin Command Console</title>
-  <script src="one-sovereign-runtime.js?v=470"></script>
-  <link rel="stylesheet" href="one-v3-polish.css?v=470">
+  <script src="one-sovereign-runtime.js?v=480"></script>
+  <link rel="stylesheet" href="one-v3-polish.css?v=480">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root { --bg:#070C18; --card:#0F172A; --card2:#162036; --line:rgba(255,255,255,0.12); --text:#F8FAFC; --muted:#94A3B8; --accent:#38BDF8; --green:#10B981; --amber:#F59E0B; --red:#EF4444; }
@@ -51,7 +51,7 @@
       <div class="brand">
         <img src="icons/icon.svg?v=4518fb105b" alt="ONE">
         <span>ONE Passport · Sovereign Admin Console</span>
-        <span class="badge b-ok">v4.7.0 Live D1</span>
+        <span class="badge b-ok">v4.8.0 Live D1</span>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <a href="dashboard.html" class="pill">← Back to Dashboard</a>
@@ -198,33 +198,33 @@
       if (TAB === 'voipapi') {
         const v = DATA.voipApi || {};
         host.innerHTML = `<div class="card">
-          <h3 style="font-size:16px;margin-bottom:6px">📞 Direct Number VoIP Telephony Carrier &amp; WebRTC TURN Configuration</h3>
+          <h3 style="font-size:16px;margin-bottom:6px">📞 ONE Sovereign Self-Hosted VoIP Engine (Zero 3rd-Party API)</h3>
           <div class="note-box">
-            <strong>Real Global PSTN Calling:</strong> Enter your <strong>Twilio Programmable Voice</strong> or <strong>Telnyx Call Control v2</strong> credentials to dial any landline or mobile number worldwide directly from ONE Passport using user wallet credit (Admin calls free). Optionally add a Cloudflare/Twilio <strong>TURN relay</strong> for 100% WebRTC traversal behind strict corporate/carrier firewalls.
+            <strong>Your Own Hosted VoIP Switchboard:</strong> ONE-to-ONE HD voice &amp; video calls run 100% free over your Cloudflare Edge + WebRTC relay. To break out directly to external landlines &amp; cellular phones straight from ONE's Active Call Screen with <strong>zero Twilio/Telnyx 3rd-party API lock-in</strong>, connect your own self-hosted <strong>Asterisk / FreeSWITCH / Kamailio</strong> SIP-over-WebSocket (<code>RFC 7118 wss://</code>) server hosted on your VPS or siraOS server below.
           </div>
           <form onsubmit="saveVoipApi(event)">
+            <input type="hidden" id="vProv" value="one_self_hosted_sip">
             <div class="grid2">
-              <div class="fg"><label class="fl">Active PSTN Carrier</label><select class="fs" id="vProv"><option value="twilio" ${v.provider==='twilio'?'selected':''}>Twilio Programmable Voice</option><option value="telnyx" ${v.provider==='telnyx'?'selected':''}>Telnyx Call Control v2</option><option value="plivo" ${v.provider==='plivo'?'selected':''}>Plivo Voice API</option></select></div>
-              <div class="fg"><label class="fl">Customer Rate ($ / min)</label><input class="fi mono" type="number" step="0.01" min="0" max="2" id="vRate" value="${Number(v.ratePerMinUsd??0.04)}"></div>
+              <div class="fg"><label class="fl">Self-Hosted SIP WebSocket URL (WSS) ${v.sipConfigured?'<span class="badge b-ok">Live Connected</span>':''}</label><input class="fi mono" id="vSipWss" value="${esc(v.sipWssUrl||'')}" placeholder="wss://sip.yourdomain.com:8089/ws"></div>
+              <div class="fg"><label class="fl">SIP Realm / Host Domain</label><input class="fi mono" id="vSipDom" value="${esc(v.sipDomain||'')}" placeholder="sip.yourdomain.com"></div>
             </div>
             <div class="grid3">
-              <div class="fg"><label class="fl">Twilio Account SID ${v.twilioConfigured?'<span class="badge b-ok">Live</span>':''}</label><input class="fi mono" id="vTwSid" value="${esc(v.twilioAccountSid||'')}" placeholder="ACxxxxxxxxxxxxxxxx"></div>
-              <div class="fg"><label class="fl">Twilio Auth Token</label><input class="fi mono" type="password" id="vTwTok" placeholder="Leave blank to keep"></div>
-              <div class="fg"><label class="fl">Twilio From Number</label><input class="fi mono" id="vTwFrom" value="${esc(v.twilioFromNumber||'')}" placeholder="+12025550199"></div>
+              <div class="fg"><label class="fl">SIP Trunk / Extension Username</label><input class="fi mono" id="vSipUser" value="${esc(v.sipUsername||'')}" placeholder="one_trunk_1001"></div>
+              <div class="fg"><label class="fl">SIP Password</label><input class="fi mono" type="password" id="vSipPass" placeholder="${v.sipPassword?'Configured (leave blank to keep)':'SIP extension secret'}"></div>
+              <div class="fg"><label class="fl">Default Caller ID Number</label><input class="fi mono" id="vSipCid" value="${esc(v.sipCallerId||'')}" placeholder="+12395550101"></div>
             </div>
-            <div class="grid3">
-              <div class="fg"><label class="fl">Telnyx API Key ${v.telnyxConfigured?'<span class="badge b-ok">Live</span>':''}</label><input class="fi mono" type="password" id="vTxKey" placeholder="KEY..."></div>
-              <div class="fg"><label class="fl">Telnyx Connection ID</label><input class="fi mono" id="vTxConn" value="${esc(v.telnyxConnectionId||'')}" placeholder="Connection ID"></div>
-              <div class="fg"><label class="fl">Telnyx From Number</label><input class="fi mono" id="vTxFrom" value="${esc(v.telnyxFromNumber||'')}" placeholder="+1..."></div>
+            <div class="grid2">
+              <div class="fg"><label class="fl">Caller Display Name</label><input class="fi" id="vSipName" value="${esc(v.sipDisplayName||'ONE Sovereign VoIP')}" placeholder="ONE Sovereign VoIP"></div>
+              <div class="fg"><label class="fl">Per-Minute Internal Rate ($ / min, 0 = Free)</label><input class="fi mono" type="number" step="0.01" min="0" max="2" id="vRate" value="${Number(v.ratePerMinUsd??0)}"></div>
             </div>
-            <h4 style="font-size:13.5px;margin:14px 0 10px;color:var(--accent)">⚡ WebRTC TURN Server (Optional NAT Boost)</h4>
+            <h4 style="font-size:13.5px;margin:14px 0 10px;color:var(--accent)">⚡ Self-Hosted WebRTC TURN Relay (Optional coturn NAT Boost)</h4>
             <div class="grid3">
-              <div class="fg"><label class="fl">TURN Server URL ${v.turnConfigured?'<span class="badge b-ok">Active</span>':''}</label><input class="fi mono" id="vTurnUrl" value="${esc(v.turnUrl||'')}" placeholder="turn:turn.cloudflare.com:3478"></div>
-              <div class="fg"><label class="fl">TURN Username</label><input class="fi mono" id="vTurnUser" placeholder="Username"></div>
-              <div class="fg"><label class="fl">TURN Credential</label><input class="fi mono" type="password" id="vTurnPass" placeholder="Credential"></div>
+              <div class="fg"><label class="fl">TURN Server URL ${v.turnConfigured?'<span class="badge b-ok">Active</span>':''}</label><input class="fi mono" id="vTurnUrl" value="${esc(v.turnUrl||'')}" placeholder="turn:turn.yourdomain.com:3478"></div>
+              <div class="fg"><label class="fl">TURN Username</label><input class="fi mono" id="vTurnUser" placeholder="coturn user"></div>
+              <div class="fg"><label class="fl">TURN Credential</label><input class="fi mono" type="password" id="vTurnPass" placeholder="coturn secret"></div>
             </div>
             <div id="voipTestRes" style="margin-bottom:12px;font-size:12.5px"></div>
-            <button type="submit" class="pill primary" style="padding:11px 20px">💾 Save &amp; Test VoIP Carrier API</button>
+            <button type="submit" class="pill primary" style="padding:11px 20px">💾 Save ONE Self-Hosted VoIP Host</button>
           </form>
         </div>`;
         return;
@@ -300,26 +300,24 @@
     async function saveVoipApi(e) {
       e.preventDefault();
       const payload = {
-        provider: document.getElementById('vProv').value,
-        ratePerMinUsd: Number(document.getElementById('vRate').value || 0.04),
-        twilioAccountSid: document.getElementById('vTwSid').value.trim() || undefined,
-        twilioAuthToken: document.getElementById('vTwTok').value.trim() || undefined,
-        twilioFromNumber: document.getElementById('vTwFrom').value.trim(),
-        telnyxApiKey: document.getElementById('vTxKey').value.trim() || undefined,
-        telnyxConnectionId: document.getElementById('vTxConn').value.trim(),
-        telnyxFromNumber: document.getElementById('vTxFrom').value.trim(),
+        provider: 'one_self_hosted_sip',
+        ratePerMinUsd: Number(document.getElementById('vRate').value || 0),
+        sipWssUrl: document.getElementById('vSipWss').value.trim(),
+        sipDomain: document.getElementById('vSipDom').value.trim(),
+        sipUsername: document.getElementById('vSipUser').value.trim(),
+        sipPassword: document.getElementById('vSipPass').value.trim() || undefined,
+        sipCallerId: document.getElementById('vSipCid').value.trim(),
+        sipDisplayName: document.getElementById('vSipName').value.trim() || 'ONE Sovereign VoIP',
         turnUrl: document.getElementById('vTurnUrl').value.trim(),
         turnUsername: document.getElementById('vTurnUser').value.trim() || undefined,
-        turnCredential: document.getElementById('vTurnPass').value.trim() || undefined,
-        testConnection: true
+        turnCredential: document.getElementById('vTurnPass').value.trim() || undefined
       };
       const r = await fetch('/server/api.php/admin/voip-api', { method: 'POST', body: JSON.stringify(payload) });
       const j = await r.json();
       const el = document.getElementById('voipTestRes');
       if (j.ok) {
-        const msg = j.testResult ? `${j.testResult.provider}: ${j.testResult.message}` : 'Saved!';
-        el.innerHTML = `<span style="color:${j.testResult && !j.testResult.ok ? '#F59E0B' : '#10B981'};font-weight:700">${esc(msg)}</span>`;
-        toast('✅ VoIP Carrier API saved to Cloudflare D1');
+        el.innerHTML = `<span style="color:#10B981;font-weight:700">✅ Self-Hosted SIP/WSS VoIP Host saved to siraOS D1! Direct calls will dial straight through ONE's Active Call Screen.</span>`;
+        toast('✅ ONE Sovereign VoIP Host saved');
         loadAdmin();
       } else toast(j.error || 'Save failed', true);
     }

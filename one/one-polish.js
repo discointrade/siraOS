@@ -242,43 +242,43 @@
       '.waResultCount{font-size:12px;color:var(--text3);padding:10px 16px;min-height:32px}',
       '.waRow:focus-visible,.waPa:focus-visible,.ochip:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}',
       '.waDraft{color:var(--accent-t);font-weight:800}',
-      '.waList{background:var(--card);padding:6px 0 10px}',
-      '.waRow{display:flex;align-items:center;gap:14px;padding:10px 16px;cursor:pointer;border-radius:16px;transition:background .14s;position:relative}',
+      '.waList{background:var(--bg);padding:6px 0 10px}',
+      '.waRow{display:flex;align-items:center;gap:13px;padding:11px 16px;cursor:pointer;border-radius:12px;transition:background .14s;position:relative;border-bottom:1px solid var(--line-1,rgba(128,128,140,0.08))}',
       '.waRow:hover{background:var(--bg3)}',
       '.waRow:active{background:var(--bg4)}',
-      '.waRow.unread{background:rgba(22,199,154,.06)}',
-      '.waRow.unread:hover{background:rgba(22,199,154,.11)}',
+      '.waRow.unread{background:rgba(91,95,199,.10)}',
+      '.waRow.unread:hover{background:rgba(91,95,199,.16)}',
       '.waNameRow{display:flex;align-items:baseline;justify-content:space-between;gap:10px}',
-      '.waName{font-size:16.5px;font-weight:600;letter-spacing:-.25px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.waName{font-size:15.5px;font-weight:600;letter-spacing:-.2px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.waRow.unread .waName{font-weight:800}',
       '.waTime{font-size:11.5px;color:var(--text3);flex-shrink:0;font-weight:500}',
-      '.waRow.unread .waTime{color:#16C79A;font-weight:800}',
+      '.waRow.unread .waTime{color:var(--accent-t,#7B83EB);font-weight:800}',
       '.waPreview{display:flex;align-items:center;gap:6px;margin-top:2px}',
-      '.waPrevText{font-size:13.8px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;line-height:1.35}',
+      '.waPrevText{font-size:13.5px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;line-height:1.35}',
       '.waRow.unread .waPrevText{color:var(--text2);font-weight:600}',
-      '.waBadge{min-width:23px;height:23px;padding:0 7px;border-radius:100px;background:#25D366;color:#04150C;font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px -3px rgba(37,211,102,.65);margin-top:2px}',
+      '.waBadge{min-width:22px;height:22px;padding:0 7px;border-radius:100px;background:#5B5FC7;color:#FFFFFF;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px -3px rgba(91,95,199,.65);margin-top:2px}',
       '.waTicks{display:inline-flex;align-items:center;flex-shrink:0;opacity:.85}',
       '.waDot{position:absolute;bottom:9px;right:13px;width:13px;height:13px;border-radius:50%;border:2.5px solid var(--card)}',
-      '.waFab{position:fixed;right:18px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:965;width:58px;height:58px;border-radius:19px;border:none;background:linear-gradient(135deg,#25D366,#128C7E);box-shadow:0 12px 30px -8px rgba(37,211,102,.75);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .18s}',
+      '.waFab{position:fixed;right:18px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:965;width:56px;height:56px;border-radius:16px;border:none;background:linear-gradient(135deg,#5B5FC7,#464EB8);box-shadow:0 10px 26px -6px rgba(91,95,199,.68);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .18s}',
       '.waFab:hover{transform:scale(1.06)}',      '.waEmpty{text-align:center;padding:56px 22px;color:var(--text3)}',
-      '.waEmpty b{font-size:16px;font-weight:900;color:var(--text)}',
+      '.waEmpty b{font-size:16px;font-weight:800;color:var(--text)}',
 
-      /* ---- Chats page app panel (this IS the page header) --------------- */
-      '.waIconSolid{border-radius:15px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff}',
-      '.waPanel{display:flex;gap:8px;margin-top:13px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}',
+      /* ---- Teams Chat page app panel (this IS the page header) ----------- */
+      '.waIconSolid{border-radius:12px;background:linear-gradient(135deg,#5B5FC7,#464EB8);color:#fff}',
+      '.waPanel{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}',
       '.waPanel::-webkit-scrollbar{display:none}',
-      '.waPa{display:flex;align-items:center;gap:8px;padding:10px 15px;border-radius:15px;border:1px solid var(--bg4);background:var(--bg3);color:var(--text);font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:inherit;letter-spacing:-.1px}',
+      '.waPa{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;border:1px solid var(--line-2,var(--bg4));background:var(--card,var(--bg3));color:var(--text);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:inherit;letter-spacing:-.1px}',
       '.waPa:active{transform:scale(.96)}',
       '.waPa b{font-size:15px;line-height:1}',
-      '.waOnline{display:flex;gap:11px;margin-top:13px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}',
+      '.waOnline{display:flex;gap:11px;margin-top:12px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}',
       '.waOnline::-webkit-scrollbar{display:none}',
       '.waOnlineAv{position:relative;background:none;border:none;padding:0;cursor:pointer;flex-shrink:0}',
-      '.waOnlineAv i{position:absolute;bottom:1px;right:1px;width:13px;height:13px;border-radius:50%;background:#25D366;border:2.5px solid var(--bg2)}',
-      '.waChips{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}',
+      '.waOnlineAv i{position:absolute;bottom:1px;right:1px;width:13px;height:13px;border-radius:50%;background:#6BB700;border:2.5px solid var(--bg2)}',
+      '.waChips{display:flex;gap:7px;margin-top:11px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}',
       '.waChips::-webkit-scrollbar{display:none}',
-      '.ochip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:100px;border:1px solid var(--bg4);background:transparent;color:var(--text3);font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:inherit}',
-      '.ochip.on{background:var(--accent);border-color:var(--accent);color:#fff}',
-      '.waRowCall{width:40px;height:40px;border-radius:50%;border:1px solid var(--bg4);background:var(--bg3);color:var(--accent);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:2px}',
+      '.ochip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--line-2,var(--bg4));background:var(--card,transparent);color:var(--text2);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:inherit}',
+      '.ochip.on{background:#5B5FC7;border-color:#5B5FC7;color:#fff}',
+      '.waRowCall{width:38px;height:38px;border-radius:10px;border:1px solid var(--line-2,var(--bg4));background:var(--card,var(--bg3));color:var(--accent-t,#7B83EB);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:2px}',
       '.waRowCall:active{transform:scale(.92)}',
       '.waTop{padding-bottom:13px}',
 
@@ -346,7 +346,7 @@
     return '<div role="button" tabindex="0" aria-label="Open chat with '+esc(c.name||'Unknown')+'" onkeydown="if(event.target===this&&(event.key===\'Enter\'||event.key===\' \')){event.preventDefault();this.click()}" class="waRow' + (unread > 0 ? ' unread' : '') + '" onclick="selectedConv=' + jsq(String(c.id)) + ';show(\'pinping\')">' +
       '<div style="position:relative;flex-shrink:0;cursor:pointer" onclick="event.stopPropagation();contactSheet(' + jsq(String(c.pin || c.id)) + ')" title="Contact info — call, video or message">' +
         chatAvatar(c, 56, unread > 0) +
-        '<span class="waDot" style="background:' + (c.online ? '#25D366' : 'var(--text3)') + '"></span>' +
+        '<span class="waDot" style="background:' + (c.online ? '#6BB700' : 'var(--text3)') + '"></span>' +
       '</div>' +
       '<div style="flex:1;min-width:0">' +
         '<div class="waNameRow"><div class="waName">' + esc(c.name || 'Unknown') + '</div><div class="waTime">' + esc(c.time || '') + '</div></div>' +
@@ -1071,28 +1071,31 @@
          ZERO invisible spacer above attach, ZERO auto-popping tray on focus,
          leaving maximum vertical space for chat message history above the keyboard! */
       '.oneComposerRow{display:flex;align-items:flex-end;gap:7px;width:100%;margin:0;padding:0}',
-      '.onePlusBtn{flex:0 0 auto;width:38px;height:38px;margin-bottom:1px;padding:0;border-radius:50%;border:1px solid var(--line-2,var(--bg4));background:var(--card,var(--bg3));color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .16s ease,background .15s ease}',
+      '.onePlusBtn{flex:0 0 auto;width:38px;height:38px;margin-bottom:1px;padding:0;border-radius:12px;border:1px solid var(--line-2,var(--bg4));background:var(--card,var(--bg3));color:var(--accent,#7B83EB);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .16s ease,background .15s ease,color .15s ease}',
       '.onePlusBtn:hover{background:var(--raise-2,var(--bg4))}',
-      '#chatComposer.trayOpen .onePlusBtn{transform:rotate(45deg);background:var(--accent,#0A50B4);color:#fff;border-color:transparent}',
-      '.oneFieldPill{flex:1 1 auto;min-width:0;display:flex;align-items:flex-end;gap:2px;padding:3px 6px!important;border-radius:22px!important;min-height:40px!important;background:var(--card,var(--bg3))!important;border:1px solid var(--line-2,var(--bg4))!important}',
+      '#chatComposer.trayOpen .onePlusBtn{transform:rotate(45deg);background:#5B5FC7;color:#fff;border-color:transparent}',
+      '.oneFieldPill{flex:1 1 auto;min-width:0;display:flex;align-items:flex-end;gap:2px;padding:3px 8px!important;border-radius:18px!important;min-height:40px!important;background:var(--card,var(--bg3))!important;border:1px solid var(--line-2,var(--bg4))!important}',
+      '.oneFieldPill:focus-within{border-color:#5B5FC7!important;box-shadow:0 0 0 2px rgba(91,95,199,0.22)!important}',
       '.oneFieldPill #pinInput{flex:1 1 auto;min-width:80px!important;padding:6px 4px!important;min-height:24px!important;max-height:100px!important;font-size:16px!important;line-height:1.35!important}',
-      '.oneInlineTB{flex:0 0 auto;width:30px;height:30px;margin-bottom:2px;padding:0;border:none;border-radius:50%;background:transparent;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .12s ease,color .12s ease}',
+      '.oneInlineTB{flex:0 0 auto;width:30px;height:30px;margin-bottom:2px;padding:0;border:none;border-radius:8px;background:transparent;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .12s ease,color .12s ease}',
       '.oneInlineTB:hover{background:var(--raise-2,var(--bg4));color:var(--text)}',
-      '#oneAIInlineBtn{color:#7C6CF6}',
-      '.oneMediaBtn{flex:0 0 auto;width:40px;height:40px;padding:0;border-radius:50%;border:none;background:var(--bg4);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center}',
-      '.oneMediaBtn.oneMicBtn{width:40px;height:40px;border:none;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 4px 12px rgba(37,211,102,.32)}',
+      '#oneAIInlineBtn{color:#7B83EB}',
+      '.oneMediaBtn{flex:0 0 auto;width:40px;height:40px;padding:0;border-radius:12px;border:none;background:var(--bg4);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center}',
+      '.oneMediaBtn.oneMicBtn{width:40px;height:40px;border:none;background:linear-gradient(135deg,#5B5FC7,#464EB8);color:#fff;box-shadow:0 4px 12px rgba(91,95,199,.38)}',
       /* CRITICAL: Use display:none (NEVER visibility:hidden!) when typing or keyboard is open so ZERO blank gap sits between chat history & composer! */
       '#chatComposer.oneWriting #oneAssistHost,#chatComposer:focus-within #oneAssistHost,body.one-kb-up #oneAssistHost{display:none!important;margin:0!important;padding:0!important;height:0!important}',
       '#trPreviewHost:empty{display:none!important;margin:0!important;padding:0!important}',
       '#chatComposer,#chatComposer *{scroll-behavior:auto!important}',
       '#oneEmojiBtn{color:var(--text2)}',
       '#oneEmojiBtn:hover{color:var(--text)}',
-      /* Attach & tools drawer ONLY opens when user taps the + button (.trayOpen), NEVER automatically on focus! */
-      '.oneFeatureTray{display:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;align-items:center;padding:6px 2px 8px;margin-bottom:4px;border-bottom:1px solid var(--line-1,var(--bg4))}',
-      '.oneFeatureTray::-webkit-scrollbar{display:none}',
-      '#chatComposer.trayOpen .oneFeatureTray{display:flex}',
-      '.oneFeatureTray .oneTB{height:38px;padding:0 12px;gap:6px;border-radius:999px;border:1px solid var(--line-2,var(--bg4));background:var(--card,var(--bg3));color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;font-size:12px;font-weight:700;font-family:inherit}',
-      '.oneFeatureTray .oneTB:hover{background:var(--raise-2,var(--bg4))}',
+      /* MICROSOFT TEAMS MOBILE 4x2 FLUENT ACTION GRID (+ Button Tray) — ZERO scatter, ZERO width collision! */
+      '.oneFeatureTray{display:none!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px 6px!important;padding:12px 6px 14px!important;margin-bottom:8px!important;background:var(--card,var(--bg2))!important;border:1px solid var(--line-2,var(--bg4))!important;border-radius:16px!important;box-shadow:0 -8px 28px rgba(0,0,0,0.22)!important}',
+      '#chatComposer.trayOpen .oneFeatureTray{display:grid!important}',
+      '.oneFeatureTray .oneTeamsTile{width:100%!important;height:auto!important;padding:4px 2px!important;border:none!important;background:transparent!important;color:var(--text)!important;cursor:pointer!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;position:relative!important;font-family:inherit!important;-webkit-tap-highlight-color:transparent!important}',
+      '.oneFeatureTray .oneTeamsTileIc{width:46px!important;height:46px!important;border-radius:14px!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#fff!important;transition:transform .14s ease!important;flex-shrink:0!important}',
+      '.oneFeatureTray .oneTeamsTile:active .oneTeamsTileIc{transform:scale(0.92)!important}',
+      '.oneFeatureTray .oneTeamsTileLbl{font-size:11px!important;font-weight:700!important;color:var(--text2)!important;line-height:1.15!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}',
+      '.oneFeatureTray .oneTeamsTile.oneTBon .oneTeamsTileIc{box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px #5B5FC7!important}',
     ].join('');
     (document.head || document.documentElement).appendChild(s);
   }
@@ -1114,9 +1117,11 @@
       (onctx ? ' oncontextmenu="' + onctx + '"' : '') +
       ' title="' + esc(title) + '" aria-label="' + esc(title) + '">' + ic(icon, 21, 'currentColor', 1.9) + '</button>';
   }
-  /** A clean labeled pill inside the on-demand + attach & tools drawer. */
-  function trayTB(icon, title, onclick, id, extra, label) {
-    return '<button type="button"' + (id ? ' id="' + id + '"' : '') + ' class="oneTB" onclick="try{document.getElementById(\'chatComposer\').classList.remove(\'trayOpen\');}catch(e){}' + onclick + '" title="' + esc(title) + '" aria-label="' + esc(title) + '">' + (extra || '') + ic(icon, 17, 'currentColor', 2) + (label ? '<span>' + esc(label) + '</span>' : '') + '</button>';
+  /** A clean Teams Fluent tile inside the 4x2 on-demand + attach & tools grid. */
+  function trayTile(icon, bg, title, onclick, label, id, extra) {
+    return '<button type="button"' + (id ? ' id="' + id + '"' : '') + ' class="oneTeamsTile" onclick="try{document.getElementById(\'chatComposer\').classList.remove(\'trayOpen\');}catch(e){}' + onclick + '" title="' + esc(title) + '" aria-label="' + esc(title) + '">' +
+      '<span class="oneTeamsTileIc" style="background:' + bg + '">' + (extra || '') + ic(icon, 21, '#FFFFFF', 2) + '</span>' +
+      '<span class="oneTeamsTileLbl">' + esc(label) + '</span></button>';
   }
 
   /** WhatsApp-exact single-row composer:
@@ -1150,17 +1155,20 @@
       inlineTB('sparkles', 'oneAIInlineBtn', 'ONE AI Enhance — rewrites, tones, replies', 'oneAIEnhance(null)') +
       inlineTB('camera', 'camBtn', 'Camera — take a photo', 'ONE_FEATURES.media.camera()'));
 
-    /* On-demand Attach & Chat Tools drawer — ONLY opens when user taps + button! */
+    /* Microsoft Teams Mobile 4x2 Fluent Action Grid — opens cleanly when user taps + button! */
     let tray = $('oneFeatureTray');
     if (!tray) { tray = document.createElement('div'); tray.id = 'oneFeatureTray'; tray.className = 'oneFeatureTray'; }
     if (tray.parentNode !== bar) bar.insertBefore(tray, oldRow);
     tray.innerHTML =
-      trayTB('attach', 'Attach photos or files', 'ONE_FEATURES.media.attachSheet()', '', '', 'Attach') +
-      trayTB('globe', 'Live translate', 'toggleChatTranslate(' + p + ')', 'chatTransBtn', '', 'Translate') +
-      trayTB('timer', 'Disappearing messages',
-        'window.ONE_FEATURES_disappearToggle&&window.ONE_FEATURES_disappearToggle(' + p + ')', 'disappearBtn',
-        '<span id="disappearChip" style="display:none;position:absolute;top:-4px;right:-4px;background:#FFB300;color:#111;border-radius:100px;padding:1px 5px;font-size:8px;font-weight:800">⏱</span>', 'Timer') +
-      trayTB('grid', 'All chat tools', 'oneChatTools(' + p + ')', 'oneToolsBtn', '', 'Tools');
+      trayTile('image', '#5B5FC7', 'Send photos or media', 'ONE_FEATURES.media.attach()', 'Photos') +
+      trayTile('camera', '#0078D4', 'Take a photo', 'ONE_FEATURES.media.camera()', 'Camera') +
+      trayTile('file', '#464EB8', 'Send document or file', 'ONE_FEATURES.media.attach()', 'Document') +
+      trayTile('map', '#107C10', 'Share live location', 'ONE_FEATURES.media.shareLocation()', 'Location') +
+      trayTile('contacts', '#744DA9', 'Share a contact', 'ONE_FEATURES.media.shareContact()', 'Contact') +
+      trayTile('globe', '#038387', 'Live translate messages', 'toggleChatTranslate(' + p + ')', 'Translate', 'chatTransBtn') +
+      trayTile('timer', '#D83B01', 'Disappearing messages', 'window.ONE_FEATURES_disappearToggle&&window.ONE_FEATURES_disappearToggle(' + p + ')', 'Timer', 'disappearBtn',
+        '<span id="disappearChip" style="display:none;position:absolute;top:2px;right:10px;background:#FFB900;color:#111;border-radius:100px;padding:1px 5px;font-size:8px;font-weight:800">⏱</span>') +
+      trayTile('grid', '#605E5C', 'Polls, events & chat tools', 'oneChatTools(' + p + ')', 'More Tools', 'oneToolsBtn');
 
     /* Single sleek WhatsApp composer row: [+] + [pill] + [mic/send] */
     let row = $('oneComposerRow');

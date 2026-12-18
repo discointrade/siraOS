@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=470"></script>
+  <script src="one-sovereign-runtime.js?v=480"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="one-build" content="v470-20261218-teams-dialer-wake">
-  <meta name="one-version" content="4.7.0">
-  <title>ONE Passport — Your Personal Operating System</title>
+  <meta name="one-build" content="v480-20261218-teams-voip-vault">
+  <meta name="one-version" content="4.8.0">
+  <title>ONE Passport — Sovereign Teams Communication &amp; Personal OS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- PayPal SDK is now lazy-loaded on first payment interaction (loadPayPal) — it was render-blocking and could hang the whole page when PayPal was slow -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
-  <meta name="theme-color" content="#F2F3EE">
+  <meta name="theme-color" content="#141414">
   <link rel="manifest" href="manifest.json?v=c7134ac84e">
   <link rel="icon" href="icons/icon.svg?v=4518fb105b" type="image/svg+xml">
   <link rel="icon" href="icons/favicon.ico?v=fec0027d27" sizes="16x16 32x32 48x48">
@@ -37,7 +37,7 @@
   <script src="one-updater.js?v=49e75f1085" defer></script>
   <script src="one-upgrade.js?v=420" defer></script>
   <script src="qr.min.js?v=e259e455fb" defer></script>
-  <script src="one-polish.js?v=470" defer></script>
+  <script src="one-polish.js?v=480" defer></script>
   <script src="one-academy-content.js?v=b93d6caf96" defer></script>
   <script src="one-academy.js?v=064085f240" defer></script>
   <script src="one-ai-core.js?v=f0a70dd31e" defer></script>
@@ -121,15 +121,24 @@
        the moment the boot payload lands. The boot veil below covers that
        instant, so neither path shows a half-themed screen. */
     try{
+      var savedT=''; try{ savedT=localStorage.getItem('one_theme_choice')||''; }catch(e){}
       var dc=null; try{ dc=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches; }catch(e){}
-      if(dc){ var ds=document.documentElement.style;
-        ds.setProperty('--bg','#182233');ds.setProperty('--bg2','#1E2A3E');ds.setProperty('--bg3','#25334B');ds.setProperty('--bg4','#344766');
-        ds.setProperty('--card','#212E44');ds.setProperty('--card2','#283852');ds.setProperty('--card-hover','#304260');
-        ds.setProperty('--text','#F4F7FC');ds.setProperty('--text2','#CBD6EB');ds.setProperty('--text3','#95A8C8');
-        ds.setProperty('--dock-glass','rgba(38,52,80,0.56)');ds.setProperty('--dock-border','rgba(255,255,255,0.24)');ds.setProperty('--dock-text','#F4F7FC');
-        document.documentElement.setAttribute('data-theme','midnight');
+      var wantDark = savedT ? (savedT==='teams_dark'||savedT==='midnight'||savedT==='black'||savedT==='ocean'||savedT==='forest'||savedT==='royal'||savedT==='sunset'||savedT==='gold'||savedT==='gray'||savedT==='green'||savedT==='rose'||savedT==='cosmic'||(savedT==='auto'&&dc)) : (dc !== false);
+      var ds=document.documentElement.style;
+      if(wantDark){
+        ds.setProperty('--bg','#141414');ds.setProperty('--bg2','#1B1B1D');ds.setProperty('--bg3','#242426');ds.setProperty('--bg4','#36363A');
+        ds.setProperty('--card','#1F1F22');ds.setProperty('--card2','#29292D');ds.setProperty('--card-hover','#323237');
+        ds.setProperty('--text','#FFFFFF');ds.setProperty('--text2','#D6D6DC');ds.setProperty('--text3','#9E9EA8');
+        ds.setProperty('--accent','#7B83EB');ds.setProperty('--accent-t','#9299F7');
+        ds.setProperty('--dock-glass','rgba(32,32,36,0.82)');ds.setProperty('--dock-border','rgba(123,131,235,0.28)');ds.setProperty('--dock-text','#F5F5F7');
+        document.documentElement.setAttribute('data-theme', savedT && savedT!=='auto' ? savedT : 'teams_dark');
         document.documentElement.setAttribute('data-sun','0');
       } else {
+        ds.setProperty('--bg','#F5F5F5');ds.setProperty('--bg2','#FAFAFA');ds.setProperty('--bg3','#FFFFFF');ds.setProperty('--bg4','#E0E0E5');
+        ds.setProperty('--card','#FFFFFF');ds.setProperty('--card2','#F3F2F8');ds.setProperty('--card-hover','#ECEBF6');
+        ds.setProperty('--text','#242424');ds.setProperty('--text2','#4B4B57');ds.setProperty('--text3','#6E6E7C');
+        ds.setProperty('--accent','#5B5FC7');ds.setProperty('--accent-t','#4F52B2');
+        document.documentElement.setAttribute('data-theme', savedT && savedT!=='auto' ? savedT : 'teams_light');
         document.documentElement.setAttribute('data-sun','1');
       }
     }catch(e){}
@@ -138,11 +147,11 @@
    stays small; this file is edge-cached under its ?v= content stamp. */
     *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
     :root{
-      /* Default = Light “Day” theme (dimmed off-white — set pre-paint to avoid flash) */
-      --bg:#E9EBEF;--bg2:#F2F3EE;--bg3:#F7F7F3;--bg4:#D9DCE2;
-      --card:#FBFBF8;--card2:#F1F2ED;--card-hover:#EFEFF9;
-      --text:#20263A;--text2:#4A5266;--text3:#6B7385;
-      --accent:#0A50B4;--accent2:#E21836;--accent3:#00A8E8;
+      /* Default = Microsoft Teams Fluent 2 Light (pre-paint switches to Teams Dark automatically) */
+      --bg:#F5F5F5;--bg2:#FAFAFA;--bg3:#FFFFFF;--bg4:#E0E0E5;
+      --card:#FFFFFF;--card2:#F3F2F8;--card-hover:#ECEBF6;
+      --text:#242424;--text2:#4B4B57;--text3:#6E6E7C;
+      --accent:#5B5FC7;--accent2:#C4314B;--accent3:#7B83EB;
       /* Fills keep the vivid brand hue; the *-t variants are the same colours
          darkened just enough to stay readable when used AS TEXT on light
          surfaces. applyTheme() swaps both sets per palette. */
@@ -1312,7 +1321,7 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
 }
 </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=470">
+  <link rel="stylesheet" href="one-v3-polish.css?v=480">
 </head>
 <body class="one-dash-body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1794,6 +1803,9 @@ async function validateSession(retry=true){
   if(_sessionInFlight)return _sessionInFlight;
   _sessionInFlight=(async()=>{
     try{
+      // CRITICAL iPhone PWA fix: ALWAYS restore durable token & deviceId from IndexedDB/CacheStorage BEFORE calling /sync/all!
+      try{ if(window.ONE_RESTORE_AUTH_VAULT) await window.ONE_RESTORE_AUTH_VAULT(); }catch(e){}
+      _hydrateLocalSessionCache();
       const r=await fT(`${API}/sync/all`,{credentials:'include',headers:getH()},12000);
       if(!r.ok){
         if(r.status===401){
@@ -1823,6 +1835,7 @@ async function validateSession(retry=true){
       const ok=await deviceLogin();
       if(!ok){
         if(!navigator.onLine && (SESSION_USER || _hydrateLocalSessionCache())) return true;
+        try{ if(window.ONE_SET_TOKEN) window.ONE_SET_TOKEN(''); }catch(err){}
         const pinCode=pinDeepLinkCode();
         try{ if(pinCode) ONE_STORE.setItem('one_pin_link',pinCode); }catch(err){}
         window.location.replace('login.html');
@@ -1835,15 +1848,21 @@ async function validateSession(retry=true){
 }
 function doLogout(){
   // Signing out also un-binds THIS device so it can never silently log back in.
+  const did = getDeviceId();
   try { ONE_STORE.removeItem('one_device_id'); } catch(e) {}
-  try { fetch(`${API}/auth/device-bind`,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({revoke:true})}).catch(()=>{}); } catch(e) {}
-  fetch(`${API}/auth/logout`,{method:'POST',credentials:'include',headers:getH()}).finally(()=>window.location.replace('login.html'));
+  try { if(window.ONE_SET_DEVICE_ID) window.ONE_SET_DEVICE_ID(''); } catch(e) {}
+  try { if(window.ONE_SET_TOKEN) window.ONE_SET_TOKEN(''); } catch(e) {}
+  try { fetch(`${API}/auth/device-bind`,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({revoke:true,deviceId:did})}).catch(()=>{}); } catch(e) {}
+  fetch(`${API}/auth/logout`,{method:'POST',credentials:'include',headers:getH()}).finally(()=>window.location.replace('login.html?logout=1'));
 }
-// ---- Device binding: an activated phone stays logged in, forever ----
+// ---- Device binding: durable localStorage + IndexedDB + Cookie ID so iPhone NEVER loses sign-in ----
 function getDeviceId(){
   try{
-    let id=ONE_STORE.getItem('one_device_id');
-    if(!id){ const buf=new Uint8Array(24); crypto.getRandomValues(buf); id='one-'+Date.now().toString(36)+'-'+Array.from(buf,b=>b.toString(16).padStart(2,'0')).join(''); ONE_STORE.setItem('one_device_id',id); }
+    if(window.ONE_GET_DEVICE_ID) return window.ONE_GET_DEVICE_ID();
+    let id=localStorage.getItem('one_persistent_device_id')||ONE_STORE.getItem('one_device_id');
+    if(!id){ const buf=new Uint8Array(24); crypto.getRandomValues(buf); id='one-'+Date.now().toString(36)+'-'+Array.from(buf,b=>b.toString(16).padStart(2,'0')).join(''); }
+    try{ localStorage.setItem('one_persistent_device_id',id); }catch(e){}
+    try{ ONE_STORE.setItem('one_device_id',id); }catch(e){}
     return id;
   }catch(e){ return ''; }
 }
@@ -1856,6 +1875,7 @@ async function deviceLogin(){
   try{
     const r=await fT(`${API}/auth/device-login`,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({deviceId:id})},10000);
     if(!r.ok) return false;
+    try{ const d=await r.clone().json(); if(d&&d.token&&window.ONE_SET_TOKEN) window.ONE_SET_TOKEN(d.token); }catch(e){}
     _sessionInFlight=null;
     return await validateSession(false);
   }catch(e){ return false; }
@@ -3972,47 +3992,59 @@ function rHome(el){
   const totalMiles=progs.reduce((s,p)=>s+(Number(p.miles)||0),0);
   const expMiles=progs.filter(p=>p.expiringSoon||((p.daysUntilExpiry!=null)&&p.daysUntilExpiry<=90));
   const isAdm=['admin','owner','super_admin'].includes(String(u.role||'').toLowerCase());
+  const actTab = window._teamsActTab || 'all';
+  const curP = (function(){ try{ return localStorage.getItem('one_presence_status')||'available'; }catch(e){ return 'available'; } })();
+  const presCol = curP==='busy'||curP==='dnd' ? '#C4314B' : curP==='away' ? '#FAA06B' : '#6BB700';
   if(document.getElementById('b_tasks'))document.getElementById('b_tasks').textContent=openT;
   if(document.getElementById('b_pinMsgs'))document.getElementById('b_pinMsgs').textContent=totalUnread;
+  const filteredConvs = actTab==='unread' ? pinConvs.filter(c=>(c.unread||0)>0) : pinConvs;
 
   el.innerHTML=`
-    <div class="one-dashboard bento-wrap">
-      <!-- 1. Microsoft Teams Fluent Activity & Presence Command Strip -->
+    <div class="one-dashboard bento-wrap one-teams-workspace">
+      <!-- 1. Microsoft Teams Fluent 2 Activity & Command Header -->
       <section class="bento-top-strip one-teams-command">
         <div class="bento-greet">
-          <div style="font-size:10.5px;font-weight:800;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent-t,var(--accent));margin-bottom:4px;display:flex;align-items:center;gap:6px"><span class="one-teams-status-dot" id="homePresenceDot"></span>ONE TEAMS WORKSPACE · ${esc(new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</div>
+          <div class="teams-kicker"><span class="one-teams-status-dot" id="homePresenceDot" style="background:${presCol};box-shadow:0 0 0 3px ${presCol}33"></span>ONE TEAMS · ${esc(new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</div>
           <h2>${_g.tod}, ${esc(name)}</h2>
-          <p>${esc(u.email||uEmail())} · ${pinConvs.length} encrypted PINg thread${pinConvs.length===1?'':'s'} · ${todayE.length} meeting${todayE.length===1?'':'s'} today</p>
+          <p>${esc(u.email||uEmail())} · ${pinConvs.length} chat${pinConvs.length===1?'':'s'} · ${todayE.length} meeting${todayE.length===1?'':'s'} today</p>
         </div>
         <div class="bento-pin-cluster">
           <button type="button" class="bento-pin-pill" onclick="copyOnePin(event)" title="Tap to copy your permanent ONE PIN">
-            <span>🔐 PIN</span><span class="mono">${esc(u.onePinShort||u.onePin||uPin())}</span>
+            <span>PIN</span><span class="mono">${esc(u.onePinShort||u.onePin||uPin())}</span>
           </button>
-          <button type="button" class="bento-ghost-btn" onclick="show('pinping')">💬 PINg</button>
-          <button type="button" class="bento-ghost-btn" onclick="voipDialerOpen()">📞 Direct Call</button>
-          <button type="button" class="bento-ghost-btn" onclick="show('calendar')">📅 Meetings</button>
+          <button type="button" class="bento-ghost-btn teams-act-primary" onclick="show('pinping')">💬 New Chat</button>
+          <button type="button" class="bento-ghost-btn" onclick="show('calls')">📞 Direct VoIP</button>
+          <button type="button" class="bento-ghost-btn" onclick="show('calendar')">📅 Meet Now</button>
           <button type="button" class="bento-ghost-btn" onclick="show('tv')">📺 ONE TV</button>
-          ${isAdm?`<a href="admin.html" class="bento-ghost-btn" style="text-decoration:none;border-color:rgba(91,95,199,0.45);color:var(--accent-t,#7B83EB)">🛡️ Admin</a>`:''}
+          ${isAdm?`<a href="admin.html" class="bento-ghost-btn" style="text-decoration:none;border-color:rgba(123,131,235,0.48);color:var(--accent-t,#7B83EB)">🛡️ Admin</a>`:''}
         </div>
       </section>
-      <div class="one-teams-presence-bar" role="group" aria-label="Presence status">
-        ${[['available','🟢','Available'],['busy','🔴','Busy'],['away','🟡','Away'],['dnd','⛔','DND']].map(([k,ic0,lb])=>{
-          const curP = (function(){ try{ return localStorage.getItem('one_presence_status')||'available'; }catch(e){ return 'available'; } })();
-          return `<button type="button" class="one-presence-chip${curP===k?' on':''}" onclick="try{localStorage.setItem('one_presence_status','${k}');}catch(e){}show('home');toast('Status set to ${lb}','ok')">${ic0} ${lb}</button>`;
-        }).join('')}
+
+      <!-- Teams Presence + Activity Filter Strip -->
+      <div class="teams-strip-row">
+        <div class="one-teams-presence-bar" role="group" aria-label="Presence status">
+          ${[['available','#6BB700','Available'],['busy','#C4314B','Busy'],['away','#FAA06B','Away'],['dnd','#C4314B','DND']].map(([k,dot,lb])=>{
+            return `<button type="button" class="one-presence-chip${curP===k?' on':''}" onclick="try{localStorage.setItem('one_presence_status','${k}');}catch(e){}show('home');toast('Status set to ${lb}','ok')"><span style="width:8px;height:8px;border-radius:50%;background:${dot};display:inline-block"></span> ${lb}</button>`;
+          }).join('')}
+        </div>
+        <div class="teams-filter-bar" role="tablist" aria-label="Activity filter">
+          ${[['all','All'],['unread','Unread'+(totalUnread?' ('+totalUnread+')':'')],['meetings','Meetings'],['tasks','Tasks']].map(([k,lb])=>
+            `<button type="button" role="tab" aria-selected="${actTab===k?'true':'false'}" class="teams-filter-pill${actTab===k?' on':''}" onclick="window._teamsActTab='${k}';show('home')">${lb}</button>`
+          ).join('')}
+        </div>
       </div>
 
-      <!-- 2. 4-Card Live D1 KPI Bento Grid -->
+      <!-- 2. Microsoft Teams Fluent 2 4-Card KPI Grid -->
       <section class="bento-kpi-grid" aria-label="Account Overview">
         <button type="button" class="bento-kpi" onclick="show('pinping')">
-          <div class="bento-kpi-head"><span>PIN Messages</span><span>💬</span></div>
+          <div class="bento-kpi-head"><span>PINg Chats</span><span>💬</span></div>
           <div class="bento-kpi-val">${pinConvs.length}</div>
-          <div class="bento-kpi-sub">${totalUnread?`<strong style="color:#25D366">${totalUnread} unread</strong> · Edge live`:'Sub-50ms E2EE Relay active'}</div>
+          <div class="bento-kpi-sub">${totalUnread?`<strong style="color:var(--accent-t,#7B83EB)">${totalUnread} unread</strong> · Live Relay`:'E2EE Teams Chat live'}</div>
         </button>
-        <button type="button" class="bento-kpi" onclick="show('travel')">
-          <div class="bento-kpi-head"><span>Travel &amp; Miles</span><span>✈️</span></div>
-          <div class="bento-kpi-val">${totalMiles.toLocaleString()}</div>
-          <div class="bento-kpi-sub">${expMiles.length?`<strong style="color:#F59E0B">⚠️ ${expMiles.length} expiring soon</strong>`:`${bookings.length} ticket${bookings.length===1?'':'s'} · Protected`}</div>
+        <button type="button" class="bento-kpi" onclick="show('calls')">
+          <div class="bento-kpi-head"><span>ONE VoIP Calls</span><span>📞</span></div>
+          <div class="bento-kpi-val">HD VoIP</div>
+          <div class="bento-kpi-sub">Direct keypad · Auto-Record ready</div>
         </button>
         <button type="button" class="bento-kpi" onclick="show('money')">
           <div class="bento-kpi-head"><span>ONE Balance</span><span>💳</span></div>
@@ -4022,50 +4054,50 @@ function rHome(el){
         <button type="button" class="bento-kpi" onclick="show('passport')">
           <div class="bento-kpi-head"><span>Passport &amp; Tasks</span><span>🛂</span></div>
           <div class="bento-kpi-val">${creds.length} IDs · ${openT}</div>
-          <div class="bento-kpi-sub">eIDAS 2.0 Verified · ${todayE.length} event${todayE.length===1?'':'s'} today</div>
+          <div class="bento-kpi-sub">eIDAS 2.0 · ${todayE.length} meeting${todayE.length===1?'':'s'} today</div>
         </button>
       </section>
 
-      <!-- 3. Inline SiraNeurald Offline AI Command Bar -->
+      <!-- 3. Microsoft Teams Command / SiraNeurald AI Search Bar -->
       <form class="bento-ai-bar" onsubmit="event.preventDefault();const q=document.getElementById('homeAiPrompt').value.trim();if(!q)return;show('ai');setTimeout(()=>quickAi(q),80);">
-        <span style="font-size:18px">🧠</span>
-        <input id="homeAiPrompt" type="text" placeholder="Ask SiraNeurald AI…">
-        <span class="bento-ai-badge">⚡ Local Offline</span>
-        <button type="submit" class="btn btn-sm" style="border-radius:999px">Ask →</button>
+        <span style="font-size:17px">✨</span>
+        <input id="homeAiPrompt" type="text" placeholder="Search chats, people, or ask SiraNeurald AI…">
+        <span class="bento-ai-badge">AI Copilot</span>
+        <button type="submit" class="btn btn-sm" style="border-radius:8px">Ask</button>
       </form>
 
-      <!-- 4. Split Live Activity Bento: Encrypted Threads & Active Flight + Today's Tasks & Events -->
+      <!-- 4. Microsoft Teams Activity Feed & Schedule Split -->
       <div class="bento-split">
-        <section class="bento-card">
+        ${actTab!=='meetings'&&actTab!=='tasks'?`<section class="bento-card">
           <div class="bento-card-h">
-            <h3>💬 Recent Chats &amp; Flight</h3>
-            <button type="button" class="bento-link" onclick="show('pinping')">Open Chats →</button>
+            <h3>🔔 Activity &amp; Recent Chats</h3>
+            <button type="button" class="bento-link" onclick="show('pinping')">Open PINg →</button>
           </div>
-          ${bookings[0]?`<div onclick="travelTab='bookings';show('travel')" style="padding:11px 13px;border-radius:14px;background:rgba(14,165,233,0.12);border:1px solid rgba(56,189,248,0.28);margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px">
-            <div><div style="font-size:12.5px;font-weight:800">✈️ ${esc(bookings[0].origin)} → ${esc(bookings[0].destination)} · ${esc(bookings[0].flightNumber)}</div><div style="font-size:11px;color:var(--text3)">PNR ${esc(bookings[0].pnr)} · Seat ${esc(bookings[0].seat)} · ${bookings[0].checkedIn?'✓ Checked-In':'Tap for Online Check-In'}</div></div>
-            <span style="font-size:11px;font-weight:800;color:#38BDF8">Boarding →</span>
+          ${bookings[0]?`<div onclick="travelTab='bookings';show('travel')" style="padding:11px 13px;border-radius:10px;background:rgba(91,95,199,0.12);border:1px solid rgba(123,131,235,0.28);margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <div><div style="font-size:12.5px;font-weight:700">✈️ ${esc(bookings[0].origin)} → ${esc(bookings[0].destination)} · ${esc(bookings[0].flightNumber)}</div><div style="font-size:11px;color:var(--text3)">PNR ${esc(bookings[0].pnr)} · Seat ${esc(bookings[0].seat)} · ${bookings[0].checkedIn?'✓ Checked-In':'Online Check-In'}</div></div>
+            <span style="font-size:11px;font-weight:700;color:var(--accent-t,#7B83EB)">Boarding →</span>
           </div>`:''}
-          ${pinConvs.slice(0,3).map(c=>`<div class="li" style="cursor:pointer" onclick="show('pinping')">
-            <div class="li-ic" style="background:rgba(37,211,102,0.15);border-radius:50%;font-size:15px">${c.photoUrl?`<img src="${esc(c.photoUrl)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc(c.avatar||'💬')}</div>
+          ${filteredConvs.slice(0,4).map(c=>`<div class="li" style="cursor:pointer" onclick="selectedConv='${esc(String(c.id))}';show('pinping')">
+            <div class="li-ic" style="background:rgba(91,95,199,0.18);border-radius:50%;font-size:14px;color:var(--accent-t,#7B83EB)">${c.photoUrl?`<img src="${esc(c.photoUrl)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc(c.avatar||'💬')}</div>
             <div class="li-info"><div class="li-name">${esc(c.name)}</div><div class="li-sub">${esc(String(c.lastMsg||'').slice(0,56))}</div></div>
-            <div style="text-align:right;font-size:10.5px;color:var(--text3)">${esc(c.time||'')}${c.unread?`<div style="margin-top:3px;display:inline-block;padding:1px 6px;border-radius:999px;background:#25D366;color:#052e16;font-weight:800">${c.unread}</div>`:''}</div>
-          </div>`).join('')||'<div style="padding:14px 0;color:var(--text3);font-size:12.5px">No recent PIN conversations</div>'}
-        </section>
+            <div style="text-align:right;font-size:10.5px;color:var(--text3)">${esc(c.time||'')}${c.unread?`<div style="margin-top:3px;display:inline-block;padding:1px 7px;border-radius:999px;background:#5B5FC7;color:#FFFFFF;font-weight:800">${c.unread}</div>`:''}</div>
+          </div>`).join('')||`<div style="padding:14px 0;color:var(--text3);font-size:12.5px">${actTab==='unread'?'All caught up — 0 unread messages ✓':'No recent PIN conversations yet'}</div>`}
+        </section>`:''}
 
-        <section class="bento-card">
+        ${actTab!=='unread'?`<section class="bento-card">
           <div class="bento-card-h">
-            <h3>📋 Today's Focus &amp; Schedule</h3>
+            <h3>📅 Meetings &amp; Action Items</h3>
             <div style="display:flex;gap:10px"><button type="button" class="bento-link" onclick="openCreateTask()">+ Task</button><button type="button" class="bento-link" onclick="show('tasks')">All →</button></div>
           </div>
           <div id="upcomingReqHost"></div>
-          ${openTasks.slice(0,3).map(t=>`<div class="li"><div style="width:20px;height:20px;border-radius:6px;border:2px solid var(--accent);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center" onclick="toggleTask('${esc(t.id)}')"></div><div class="li-info"><div class="li-name">${esc(t.title)}</div><div class="li-sub">${esc(t.category||'General')}${t.dueDate?' · Due '+esc(String(t.dueDate).slice(0,10)):''}</div></div><span style="padding:3px 8px;border-radius:999px;font-size:10px;font-weight:700;background:${t.priority==='critical'?'rgba(239,68,68,0.16);color:#F87171':'rgba(14,165,233,0.15);color:#38BDF8'}">${cap(t.priority||'routine')}</span></div>`).join('')||'<div style="padding:10px 0;color:var(--text3);font-size:12.5px">All tasks completed ✓</div>'}
-          ${events.slice(0,2).map(ev=>{const d=new Date(ev.startTime);return `<div class="li" style="cursor:pointer" onclick="show('calendar')"><div class="li-ic" style="background:rgba(16,185,129,0.14)">📅</div><div class="li-info"><div class="li-name">${esc(ev.title)}</div><div class="li-sub">${d.toLocaleDateString('en',{month:'short',day:'numeric'})} · ${d.toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'})}${ev.location?' · '+esc(ev.location):''}</div></div></div>`;}).join('')}
-        </section>
+          ${actTab!=='meetings'?(openTasks.slice(0,3).map(t=>`<div class="li"><div style="width:18px;height:18px;border-radius:5px;border:2px solid var(--accent);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center" onclick="toggleTask('${esc(t.id)}')"></div><div class="li-info"><div class="li-name">${esc(t.title)}</div><div class="li-sub">${esc(t.category||'General')}${t.dueDate?' · Due '+esc(String(t.dueDate).slice(0,10)):''}</div></div><span style="padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;background:${t.priority==='critical'?'rgba(196,49,75,0.16);color:#F87171':'rgba(91,95,199,0.16);color:var(--accent-t,#7B83EB)'}">${cap(t.priority||'routine')}</span></div>`).join('')||'<div style="padding:10px 0;color:var(--text3);font-size:12.5px">All action items completed ✓</div>'):''}
+          ${actTab!=='tasks'?(events.slice(0,3).map(ev=>{const d=new Date(ev.startTime);return `<div class="li" style="cursor:pointer" onclick="show('calendar')"><div class="li-ic" style="background:rgba(91,95,199,0.16);color:var(--accent-t,#7B83EB)">📅</div><div class="li-info"><div class="li-name">${esc(ev.title)}</div><div class="li-sub">${d.toLocaleDateString('en',{month:'short',day:'numeric'})} · ${d.toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'})}${ev.location?' · '+esc(ev.location):''}</div></div></div>`;}).join('')||(actTab==='meetings'?'<div style="padding:10px 0;color:var(--text3);font-size:12.5px">No meetings scheduled today</div>':'')):''}
+        </section>`:''}
       </div>
 
-      <!-- 5. Clean Workspace App Launcher -->
+      <!-- 5. Microsoft Teams Workspace App Launcher -->
       <section class="one-home-launcher" aria-label="My workspace apps">
-        <div class="one-section-heading"><div><span class="one-section-kicker">Sovereign Ecosystem</span><h3>Workspace Apps</h3></div><button type="button" class="one-edit-tiles" onclick="editHomeTiles()">${ic('settings',15,'currentColor',1.9)} Customize</button></div>
+        <div class="one-section-heading"><div><span class="one-section-kicker">ONE Teams Apps</span><h3>Workspace Apps</h3></div><button type="button" class="one-edit-tiles" onclick="editHomeTiles()">${ic('settings',15,'currentColor',1.9)} Customize</button></div>
         <div class="row4" id="homeTiles">${homeTilesHtml()}</div>
       </section>
 
@@ -5617,11 +5649,11 @@ function openSystemAppHub(){
   </div>`;
   openM(`<div class="modal-h"><h3>${ic('shield',18,'currentColor',2)} ONE System App &amp; Permissions</h3><button class="modal-x" onclick="closeM()">✕</button></div>
     <div style="padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#09152E,#0B439C);color:#F1F5F9;margin-bottom:12px;border:1px solid rgba(255,255,255,.16)">
-      <div style="font-size:10px;font-weight:800;letter-spacing:1.2px;color:#7DD3FC">SOVEREIGN SYSTEM APP · v4.7.0</div>
+      <div style="font-size:10px;font-weight:800;letter-spacing:1.2px;color:#7DD3FC">SOVEREIGN SYSTEM APP · v4.8.0</div>
       <div style="font-size:14.5px;font-weight:800;margin-top:3px">${isStandalone?'Running as Installed Native System App':'Install ONE as a Native System App'}</div>
       <div style="font-size:11.5px;color:rgba(241,245,249,.82);margin-top:3px;line-height:1.45">${isStandalone?'Full native permissions, background call wake service, hardware-accelerated calling, and offline-first vault are active.':'Signed Android APK (V2/V3 RSA-4096 Keystore Verified) and iOS Standalone App with background call wake & OS contacts.'}</div>
       ${isStandalone?'':`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-        <a href="../downloads/OnePassport-Native-v4.7.0.apk" download style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:100px;background:#F8FAFC;color:#09152E;font-size:11.5px;font-weight:900;text-decoration:none">⬇ Android APK v4.7.0</a>
+        <a href="../downloads/OnePassport-Native-v4.8.0.apk" download style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:100px;background:#F8FAFC;color:#09152E;font-size:11.5px;font-weight:900;text-decoration:none">⬇ Android APK v4.8.0</a>
         <a href="./downloads.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:100px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);color:#F8FAFC;font-size:11.5px;font-weight:800;text-decoration:none">All Device Installers →</a>
       </div>`}
     </div>
@@ -10653,11 +10685,22 @@ async function unequipFrame(){
   try{ await apiFetch('/frames/equip',{method:'POST',body:JSON.stringify({id:null})}); frameStoreCache=null; await loadData(); toast('Frame removed'); show('profile'); }
   catch(e){ toast(e.message||'Could not remove frame','err'); }
 }
-/* ============ FRAME CELEBRATION — full-screen reveal when a new frame lands ============ */
+/* ============ FRAME CELEBRATION — strict 48-hour cooldown (never nags on every login!) ============ */
 function celebrateFrame(id,name,badge,css,glow,purchased){
-  const key='one_frame_celebrated_'+id;
-  // Auto-earned milestones celebrate once (buy is always a deliberate moment)
-  if(!purchased){ try{ if(ONE_STORE.getItem(key))return; ONE_STORE.setItem(key,'1'); }catch(e){} }
+  const COOLDOWN_MS = 48 * 3600 * 1000;
+  const tsKey = 'one_milestone_last_shown_ts';
+  if(!purchased){
+    try{
+      const lastLocal = Number(localStorage.getItem(tsKey) || '0');
+      const lastCloud = Number(ONE_STORE.getItem(tsKey) || '0');
+      const lastShown = Math.max(lastLocal, lastCloud);
+      if(lastShown && (Date.now() - lastShown) < COOLDOWN_MS) return;
+      const nowStr = String(Date.now());
+      localStorage.setItem(tsKey, nowStr);
+      ONE_STORE.setItem(tsKey, nowStr);
+      ONE_STORE.setItem('one_frame_celebrated_' + id, '1');
+    }catch(e){}
+  }
   if(!purchased && /[?&]instant=1/.test(location.search||'')) return;
   try{ if(navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate([30,40,30,40,80]); }catch(e){}
   const ov=document.createElement('div');
@@ -11286,8 +11329,8 @@ function chatMsgsHtml(conv,selMode){
         : `data-selrow="${selKey}" onpointerdown="ONE_UP_pressStart(event,'${esc(conv.pin)}','${selKey}')" onpointerup="ONE_UP_pressEnd(event)" onpointercancel="ONE_UP_pressEnd(event)" onpointermove="ONE_UP_pressMove(event)" ondblclick="ONE_FEATURES.reactOpen('${esc(conv.pin)}',${m.id||0})" oncontextmenu="event.preventDefault();ONE_FEATURES.reactOpen('${esc(conv.pin)}',${m.id||0})"`;
       return`<div ${rowAttrs} style="margin-bottom:6px;padding:3px 4px;border-radius:14px;transition:background .15s;${selMode?'cursor:pointer;':''}${picked?'background:rgba(90,162,255,0.16);':''}display:flex;${selMode?'align-items:center;gap:8px;':''}${m.from==='me'?'justify-content:flex-end':'justify-content:flex-start'}">
           ${selMode?`<button data-sel="${selKey}" tabindex="-1" aria-hidden="true" style="pointer-events:none;width:24px;height:24px;border-radius:50%;border:2px solid ${picked?'#5AA2FF':'var(--bg4)'};background:${picked?'#5AA2FF':'transparent'};color:#fff;font-size:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center">${picked?'✓':''}</button>`:''}
-          <div style="max-width:78%;padding:9px 13px 7px;border-radius:16px;position:relative;${m.from==='me'?'background:linear-gradient(135deg,#075E54,#128C7E);color:#fff;border-bottom-right-radius:4px;box-shadow:0 2px 10px -4px rgba(7,94,84,0.5)':'background:var(--card);border:1px solid rgba(10,80,180,0.12);border-bottom-left-radius:4px;box-shadow:0 2px 10px -6px rgba(0,0,0,0.4)'};${del?'opacity:0.7;font-style:italic':''}">
-            ${m.from!=='me'&&!del?`<div style="font-size:11px;font-weight:800;color:#16C79A;margin-bottom:2px">${esc(conv.name)}</div>`:''}
+          <div class="${m.from==='me'?'one-teams-msg-me':'one-teams-msg-peer'}" style="max-width:80%;padding:10px 14px 8px;border-radius:12px;position:relative;${m.from==='me'?'border-bottom-right-radius:4px;':'border-bottom-left-radius:4px;'}${del?'opacity:0.7;font-style:italic':''}">
+            ${m.from!=='me'&&!del?`<div style="font-size:11.5px;font-weight:700;color:var(--accent-t,#7B83EB);margin-bottom:3px">${esc(conv.name)}</div>`:''}
             ${fwd&&!del?`<div style="font-size:10px;font-style:italic;color:${m.from==='me'?'rgba(255,255,255,0.65)':'var(--text3)'};margin-bottom:3px">↪ Forwarded</div>`:''}
             ${!del&&m.replyTo?`<div style="border-left:3px solid ${m.from==='me'?'rgba(255,255,255,0.5)':'#16C79A'};background:${m.from==='me'?'rgba(255,255,255,0.14)':'var(--bg3)'};border-radius:6px;padding:5px 9px;margin:3px 0 6px;cursor:pointer" onclick="event.stopPropagation();ONE_FEATURES.replyCurrent('${esc(conv.pin)}',${m.replyTo.id||0})"><div style="font-size:10px;font-weight:700;color:${m.from==='me'?'#fff':'#16C79A'}">${esc(m.replyTo.author||'')} ↩</div><div style="font-size:11px;color:${m.from==='me'?'rgba(255,255,255,0.85)':'var(--text2)'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px">${esc(m.replyTo.snippet||'')}</div></div>`:''}
             <div style="font-size:13.5px;line-height:1.45;word-wrap:break-word;font-weight:600;white-space:pre-wrap">${del?'🚫 This message was deleted':(moneyReq(m)?moneyReqCard(m,conv):((typeof ONE_FEATURES!=='undefined'&&ONE_FEATURES.bubbleMedia&&m.msgType&&m.msgType!=='text')?ONE_FEATURES.bubbleMedia(m):escPinLink(m.text)))}</div>
@@ -12700,7 +12743,7 @@ function onePerfStyles(){
     '@keyframes oneFade{from{opacity:0}to{opacity:1}}',
     'body.chatlist-open header.top{display:none!important}',
     'body.chatlist-open #C{padding-top:0!important;padding-left:0!important;padding-right:0!important;max-width:none;overflow-x:hidden}',
-    '.oneTB{width:48px;height:46px;border-radius:15px;border:1px solid var(--bg4);background:var(--bg3);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .14s ease,background .14s ease;padding:0}',
+    '.oneTB{border-radius:12px;border:1px solid var(--bg4);background:var(--bg3);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .14s ease,background .14s ease}',
     '.oneTB:hover{background:var(--bg4)}',
     '.oneTB:active{transform:scale(.92)}',
     '.oneTBond{width:54px;height:50px;border-radius:16px;border:1.5px solid var(--accent);background:rgba(10,80,180,.12);color:var(--accent)}',
@@ -13363,6 +13406,33 @@ function buildCallsRowsImplOld(history, stats){
       +'</div>';
   }).join('');
 }
+window._callsActiveTab = window._callsActiveTab || 'keypad';
+window._voipInlineEntry = window._voipInlineEntry || '';
+function setCallsTab(tab){
+  window._callsActiveTab = tab || 'keypad';
+  const host = document.getElementById('C');
+  if(cur==='calls' && host) _paintCallsView(host);
+}
+function voipInlinePress(ch){
+  if(window._voipInlineEntry.length >= 20) return;
+  window._voipInlineEntry += ch;
+  try{ oneDtmf(ch); }catch(e){}
+  const d = document.getElementById('voipInlineDisplay');
+  if(d) d.textContent = formatPhone(window._voipInlineEntry);
+  const h = document.getElementById('voipInlineHint');
+  if(h) h.textContent = window._voipInlineEntry.startsWith('+') ? 'International ONE VoIP route' : window._voipInlineEntry.length>=6 ? 'ONE Directory & Self-Hosted VoIP ready' : 'Enter phone number or ONE PIN';
+}
+function voipInlineBack(){
+  window._voipInlineEntry = (window._voipInlineEntry||'').slice(0,-1);
+  const d = document.getElementById('voipInlineDisplay');
+  if(d) d.textContent = formatPhone(window._voipInlineEntry);
+}
+function voipInlineCall(){
+  const raw = String(window._voipInlineEntry||'').trim();
+  if(!raw){ toast('Enter a phone number or ONE PIN to call','warn'); return; }
+  voipNumberEntry = raw;
+  voipDial(raw);
+}
 function _paintCallsView(el){
   const normHist=(callHistory||[]).map(normalizeCallRow).filter(Boolean);
   const stats={};
@@ -13380,61 +13450,99 @@ function _paintCallsView(el){
   const totalSecs=normHist.reduce((n,c)=>n+(c.duration_secs||0),0);
   const connected=normHist.filter(c=>(c.duration_secs||0)>0).length;
   const avgSecs=connected?Math.round(totalSecs/connected):0;
-  const statsHtml='<div class="row4" style="margin-bottom:14px">'
-    +'<div class="stat"><div class="stat-v">'+normHist.length+'</div><div class="stat-l">Calls (30d)</div></div>'
-    +'<div class="stat"><div class="stat-v">'+fmtDur(totalSecs)+'</div><div class="stat-l">Total talk time</div></div>'
-    +'<div class="stat"><div class="stat-v">'+fmtDur(avgSecs)+'</div><div class="stat-l">Avg connected</div></div>'
-    +'<div class="stat"><div class="stat-v">'+normHist.filter(c=>c.status==='missed'||c.status==='declined').length+'</div><div class="stat-l">Missed</div></div>'
-    +'</div>';
-  const speedPeers=peers.length?peers.slice(0,4):(callFavs||[]).slice(0,4);
-  const speedDial=speedPeers.length?'<div class="one-call-speed-list">'
-    +speedPeers.map(p=>'<button type="button" class="one-call-speed" onclick="ONE.calls.start(\''+esc(p.pin||p.name)+'\',\'audio\')" aria-label="Call '+esc(p.name||p.pin)+'">'
-      +'<span>'+esc((p.name||p.pin||'O').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase())+'</span>'
-      +'<b>'+esc((p.name||p.pin||'').split(/\s+/)[0])+'</b></button>').join('')
-    +'</div>':'<p style="font-size:12px;color:var(--text2);line-height:1.6">Your most-called people appear here for one-tap speed dial.</p>';
+  const tab = window._callsActiveTab || 'keypad';
   const autoRecOn = (function(){ try{ return localStorage.getItem('one_auto_record_calls')==='1'; }catch(e){ return false; } })();
   const preferWaOn = (function(){ try{ return localStorage.getItem('one_dial_prefer_wa')==='1'; }catch(e){ return false; } })();
-  const heroHtml='<section class="one-calls-hero one-calls-studio one-teams-calls-hero" aria-label="ONE Teams Phone" style="margin-bottom:18px">'
-    +'<div class="one-call-story"><div><div class="one-call-eyebrow">ONE TEAMS PHONE · LOCAL, INTERNATIONAL &amp; WHATSAPP ROUTING</div>'
-    +'<div class="one-calls-head"><h2 class="one-calls-title">Calls</h2></div>'
-    +'<h3>Direct Calling.<br>Zero 3rd-Party Lock-In.</h3>'
-    +'<p class="one-call-caption">Free E2EE HD voice &amp; video for any ONE PIN or registered phone number, instant WhatsApp routing when active, device native calling, and automatic conversation recording.</p></div>'
-    +'<div class="onex-trustline"><span class="onex-trust">'+ic('lock',15,'#fff',2)+' E2EE HD Voice</span><span class="onex-trust">'+ic('phone',15,'#fff',2)+' Direct Dialpad</span><span class="onex-trust">'+ic('radio',15,'#fff',2)+' Auto-Record Ready</span></div></div>'
-    +'<div class="onex-callacts">'
-    +'<button type="button" onclick="voipDialerOpen()" class="one-calls-action one-calls-cta">'+ic('grid',26,'currentColor',2)+'<span class="one-call-action-text"><b>Direct Dialpad</b><small>Local, international, WhatsApp &amp; ONE PIN</small></span><span class="one-call-action-arrow">↗</span></button>'
-    +'<button type="button" onclick="openCallPicker(\'audio\')" class="one-calls-action">'+ic('phone',26,'currentColor',2)+'<span class="one-call-action-text"><b>ONE HD Voice</b><small>Free encrypted calls across iPhone &amp; Android</small></span><span class="one-call-action-arrow">↗</span></button>'
-    +'<button type="button" onclick="openCallPicker(\'video\')" class="one-calls-action">'+ic('video',26,'currentColor',2)+'<span class="one-call-action-text"><b>Teams Video Call</b><small>HD camera + screen-clear active layout</small></span><span class="one-call-action-arrow">↗</span></button></div>'
-    +'<section class="one-calls-sd"><h3>Speed Dial</h3>'+speedDial+'</section></section>';
-  const callFeaturesBar = '<div class="card one-call-adv-bar" style="margin-bottom:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">'
-    +'<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:var(--bg2);border:1px solid var(--line-1)">'
-    +  '<div><div style="font-size:12.5px;font-weight:800;color:var(--text)">🎙 Auto-Record Calls</div><div style="font-size:11px;color:var(--text3)">Save local + peer audio automatically</div></div>'
-    +  '<button type="button" class="btn btn-sm '+(autoRecOn?'':'btn-outline')+'" onclick="window.toggleAutoRecordCalls&&toggleAutoRecordCalls()">'+(autoRecOn?'● ON':'Off')+'</button>'
+  const speedPeers=peers.length?peers.slice(0,6):(callFavs||[]).slice(0,6);
+
+  // 1. Clean Compact Microsoft Teams Phone Header + Segmented Tabs
+  const teamsHead = '<section class="teams-phone-header" aria-label="ONE Teams Phone">'
+    +'<div class="teams-phone-top">'
+    +  '<div><div class="teams-kicker">ONE SELF-HOSTED VOIP · ZERO 3RD-PARTY API</div><h2>Calls</h2></div>'
+    +  '<div class="teams-phone-quick">'
+    +    '<button type="button" class="teams-icon-btn" onclick="openCallPicker(\'audio\')" title="ONE Audio Call">'+ic('phone',18,'currentColor',2)+'<span>Audio</span></button>'
+    +    '<button type="button" class="teams-icon-btn" onclick="openCallPicker(\'video\')" title="ONE Video Call">'+ic('video',18,'currentColor',2)+'<span>Video</span></button>'
+    +  '</div>'
     +'</div>'
-    +'<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:var(--bg2);border:1px solid var(--line-1)">'
-    +  '<div><div style="font-size:12.5px;font-weight:800;color:var(--text)">🟢 Ring via WhatsApp</div><div style="font-size:11px;color:var(--text3)">Prefer WhatsApp call if number is active</div></div>'
-    +  '<button type="button" class="btn btn-sm '+(preferWaOn?'':'btn-outline')+'" onclick="window.togglePreferWhatsappCall&&togglePreferWhatsappCall()">'+(preferWaOn?'● ON':'Off')+'</button>'
+    +'<div class="teams-seg-bar" role="tablist" aria-label="Calls view">'
+    +  [['keypad','Keypad'],['history','History'+(normHist.length?' ('+normHist.length+')':'')],['speed','Speed Dial'],['recordings','Recordings']].map(([id,lb])=>
+         '<button type="button" role="tab" aria-selected="'+(tab===id?'true':'false')+'" class="teams-seg-btn'+(tab===id?' on':'')+'" onclick="setCallsTab(\''+id+'\')">'+lb+'</button>'
+       ).join('')
     +'</div>'
+    +'</section>';
+
+  // 2. Inline Microsoft Teams VoIP Keypad (dials directly inside ONE Native Active Call Screen)
+  const padKeys = [['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['+','INTL'],['0',''],['#','']];
+  const inlineKeypadHtml = '<section class="card teams-inline-pad" aria-label="Direct VoIP Keypad">'
+    +'<div class="teams-pad-display-wrap">'
+    +  '<div id="voipInlineDisplay" class="teams-pad-display">'+(window._voipInlineEntry?esc(formatPhone(window._voipInlineEntry)):'')+'</div>'
+    +  '<button type="button" class="teams-pad-bk" onclick="voipInlineBack()" aria-label="Delete digit" title="Delete">⌫</button>'
+    +'</div>'
+    +'<div id="voipInlineHint" class="teams-pad-hint">Dial any local/international number or ONE PIN via ONE VoIP</div>'
+    +'<div class="teams-pad-grid">'
+    +  padKeys.map(([n,l])=>'<button type="button" class="teams-pad-key" onclick="voipInlinePress(\''+n+'\')"><span>'+n+'</span>'+(l?'<small>'+l+'</small>':'')+'</button>').join('')
+    +'</div>'
+    +'<div class="teams-pad-toggles">'
+    +  '<button type="button" class="teams-pill-toggle'+(autoRecOn?' on-red':'')+'" onclick="window.toggleAutoRecordCalls&&toggleAutoRecordCalls()">'+(autoRecOn?'● Auto-Record: ON':'🎙 Auto-Record: Off')+'</button>'
+    +  '<button type="button" class="teams-pill-toggle'+(preferWaOn?' on-green':'')+'" onclick="window.togglePreferWhatsappCall&&togglePreferWhatsappCall()">'+(preferWaOn?'🟢 WhatsApp Ring: ON':'○ Ring on WhatsApp')+'</button>'
+    +'</div>'
+    +'<div class="teams-pad-call-row">'
+    +  '<button type="button" class="teams-call-fab" onclick="voipInlineCall()">'+ic('phone',20,'#FFFFFF',2.1)+'<span>Call via ONE VoIP</span></button>'
+    +'</div>'
+    +'</section>';
+
+  const statsHtml='<div class="row4" style="margin-bottom:12px">'
+    +'<div class="stat"><div class="stat-v">'+normHist.length+'</div><div class="stat-l">Calls (30d)</div></div>'
+    +'<div class="stat"><div class="stat-v">'+fmtDur(totalSecs)+'</div><div class="stat-l">Talk time</div></div>'
+    +'<div class="stat"><div class="stat-v">'+fmtDur(avgSecs)+'</div><div class="stat-l">Avg call</div></div>'
+    +'<div class="stat"><div class="stat-v">'+normHist.filter(c=>c.status==='missed'||c.status==='declined').length+'</div><div class="stat-l">Missed</div></div>'
     +'</div>';
+
   const toneHtml='<div class="card" style="margin-bottom:12px;display:flex;align-items:center;gap:12px">'
-    +'<div style="font-size:22px">'+ic('music',20,'var(--icon-ink)',1.9)+'</div>'
-    +'<div style="flex:1"><div style="font-size:13px;font-weight:700">Ringtone &amp; Dialer Caller Tone</div>'
-    +'<div style="font-size:11px;color:var(--text3);line-height:1.5">Test incoming ringtone or outgoing caller dialer tone now.</div></div>'
-    +'<button class="btn btn-sm btn-outline" onclick="try{oneTones.previewCt(oneTones.getCt())}catch(e){}">📞 Dial Tone</button>'
-    +'<button class="btn btn-sm btn-outline" onclick="try{oneTones.preview(oneTones.get())}catch(e){}">🔔 Ring</button></div>';
-  const favsHtml=callFavs.length?'<div id="callsFavsHost" class="card" style="margin-bottom:14px"><div class="card-h"><h3>⭐ Speed Dial Favorites</h3></div>'
-    +'<div style="display:flex;gap:14px;overflow-x:auto;padding:2px 0 6px">'
-    +callFavs.map(f=>{ const fPin=String((f&&(f.pin||f.peer_pin||f.peerPin))||''); const fLabel=String((f&&(f.name||f.peer_name||f.peerName))||fPin||'Contact'); const fPhoto=(f&&f.photoUrl)||''; const fInit=fLabel.split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'O'; return '<div style="text-align:center;flex-shrink:0;cursor:pointer;width:74px" onclick="ONE.calls.start(\''+esc(fPin||fLabel)+'\',\'audio\')" title="Tap to redial">'
-      +(fPhoto?'<img src="'+esc(fPhoto)+'" style="width:62px;height:62px;margin:0 auto;border-radius:50%;object-fit:cover;display:block;border:2px solid rgba(91,95,199,0.5)">':'<div style="width:62px;height:62px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#5B5FC7,#7B83EB);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;box-shadow:0 6px 16px rgba(91,95,199,0.34);border:2px solid rgba(255,255,255,0.22)">'+esc(fInit)+'</div>')
-      +'<div style="font-size:10.5px;font-weight:700;margin-top:5px;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(fLabel)+'</div></div>'; }).join('')
-    +'</div></div>':'<div id="callsFavsHost"></div>';
+    +'<div style="font-size:20px">'+ic('music',20,'var(--accent-t,#7B83EB)',1.9)+'</div>'
+    +'<div style="flex:1"><div style="font-size:13px;font-weight:700">Ringtone &amp; VoIP Dial Tone</div>'
+    +'<div style="font-size:11px;color:var(--text3);line-height:1.45">Preview incoming ringtone or outgoing caller tone.</div></div>'
+    +'<button class="btn btn-sm btn-outline" onclick="try{oneTones.previewCt(oneTones.getCt())}catch(e){}">Dial Tone</button>'
+    +'<button class="btn btn-sm btn-outline" onclick="try{oneTones.preview(oneTones.get())}catch(e){}">Ring</button></div>';
+
+  const speedGridHtml = '<div class="card" style="margin-bottom:12px"><div class="card-h"><h3>⭐ Speed Dial</h3><button type="button" class="bento-link" onclick="openCallPicker(\'audio\')">+ Call Contact</button></div>'
+    +(speedPeers.length?'<div class="teams-speed-grid">'+speedPeers.map(p=>{
+      const fPin=String(p.pin||p.peer_pin||p.peerPin||p.name||'');
+      const fLabel=String(p.name||p.peer_name||p.peerName||fPin||'Contact');
+      const fInit=fLabel.split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'O';
+      return '<div class="teams-speed-card" onclick="ONE.calls.start(\''+esc(fPin)+'\',\'audio\')">'
+        +'<div class="teams-speed-av">'+esc(fInit)+'</div>'
+        +'<div class="teams-speed-name">'+esc(fLabel)+'</div>'
+        +'<div class="teams-speed-acts">'
+        +  '<button type="button" class="teams-speed-btn" onclick="event.stopPropagation();ONE.calls.start(\''+esc(fPin)+'\',\'audio\')" aria-label="Voice call">'+ic('phone',15,'currentColor',2)+'</button>'
+        +  '<button type="button" class="teams-speed-btn" onclick="event.stopPropagation();ONE.calls.start(\''+esc(fPin)+'\',\'video\')" aria-label="Video call">'+ic('video',15,'currentColor',2)+'</button>'
+        +'</div></div>';
+    }).join('')+'</div>':'<div style="padding:18px 8px;text-align:center;color:var(--text3);font-size:12.5px">Your frequently called ONE contacts and favorites appear here for 1-tap voice &amp; video calling.</div>')
+    +'</div>';
+
   buildCallsRows=()=>{return buildCallsRowsImpl(callsHistory,statsRef||{});};
   const rows=buildCallsRowsImpl(callsHistory,statsRef||{});
-  el.innerHTML = heroHtml + callFeaturesBar + statsHtml + favsHtml + toneHtml
-    + '<div id="callsRecVaultHost"></div>'
+  const recentPreview = normHist.length
+    ? '<div class="card" style="margin-top:12px"><div class="card-h"><h3>Recent Calls</h3><button type="button" class="bento-link" onclick="setCallsTab(\'history\')">See All →</button></div>'+buildCallsRowsImpl(callsHistory.slice(0,3),statsRef||{})+'</div>'
+    : '';
+
+  let bodyHtml = '';
+  if(tab==='keypad'){
+    bodyHtml = inlineKeypadHtml + recentPreview + '<div id="callsRecVaultHost"></div>';
+  } else if(tab==='history'){
+    bodyHtml = statsHtml + toneHtml + '<div id="callsHistHost">' + rows + '</div>';
+  } else if(tab==='speed'){
+    bodyHtml = speedGridHtml + toneHtml;
+  } else {
+    bodyHtml = '<div id="callsRecVaultHost"></div>'
+      +'<div class="card" style="margin-top:12px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><div style="font-size:13.5px;font-weight:700">🎙 Auto-Record All Conversations</div><div style="font-size:11.5px;color:var(--text3)">Automatically records local + peer audio on every ONE VoIP call</div></div><button type="button" class="btn btn-sm '+(autoRecOn?'':'btn-outline')+'" onclick="window.toggleAutoRecordCalls&&toggleAutoRecordCalls()">'+(autoRecOn?'● ON':'Off')+'</button></div></div>';
+  }
+
+  el.innerHTML = '<div class="one-teams-calls-wrap">' + teamsHead + bodyHtml
     + '<div id="voipDialerHost"></div>'
     + '<div id="callerIdHost"></div>'
     + '<div id="callsCreditHost"></div>'
-    + '<div id="callsHistHost">' + rows + '</div>';
+    + '</div>';
   setTimeout(()=>{ try{ if(window.ONE_CALL_RECORDER) ONE_CALL_RECORDER.renderVault('callsRecVaultHost'); }catch(e){} }, 30);
 }
 async function rCalls(el){
@@ -13495,8 +13603,8 @@ function voipDialerOpen(){
     if(chip) chip.textContent = r.adminUnlimited ? 'Admin Unlimited' : ('$'+Number(r.balance||0).toFixed(2)+' credit');
     const cstat=document.getElementById('voipCarrierPill');
     if(cstat){
-      cstat.textContent = r.carrierConfigured ? ('● ' + (r.provider||'HD VoIP') + ' Live') : '○ Carrier API Setup Pending (Device Dialer Ready)';
-      cstat.style.color = r.carrierConfigured ? '#16C79A' : '#F59E0B';
+      cstat.textContent = r.carrierConfigured ? ('● ' + (r.provider||'ONE Hosted SIP') + ' Live') : '● ONE Self-Hosted VoIP Active';
+      cstat.style.color = r.carrierConfigured ? '#6BB700' : '#7B83EB';
     }
   }).catch(()=>{});
 }
@@ -13509,44 +13617,43 @@ function toggleAutoRecordCalls(){
 function togglePreferWhatsappCall(){
   const next = localStorage.getItem('one_dial_prefer_wa') === '1' ? '0' : '1';
   try{ localStorage.setItem('one_dial_prefer_wa', next); }catch(e){}
-  toast(next === '1' ? '🟢 Direct calls will ring WhatsApp when registered' : 'Direct calls set to ONE VoIP / Device Carrier', 'ok');
+  toast(next === '1' ? '🟢 Direct calls will offer WhatsApp ring when active' : 'Direct calls set to ONE Self-Hosted VoIP', 'ok');
   if(cur === 'calls') show('calls');
 }
 function _voipDialerRender(meta){
   voipNumberEntry='';
   const preferWa = (function(){ try{ return localStorage.getItem('one_dial_prefer_wa')==='1'; }catch(e){ return false; } })();
   const autoRec = (function(){ try{ return localStorage.getItem('one_auto_record_calls')==='1'; }catch(e){ return false; } })();
-  openM(`<div onclick="event.stopPropagation()" class="one-voip-sheet" style="position:fixed;inset:0;z-index:10060;max-width:520px;width:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;will-change:transform,opacity;transform:translateZ(0)">
+  openM(`<div onclick="event.stopPropagation()" class="one-voip-sheet one-teams-dialer" style="position:fixed;inset:0;z-index:10060;max-width:520px;width:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;will-change:transform,opacity;transform:translateZ(0)">
     <div style="display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 16px 8px;flex-shrink:0">
-      <button onclick="closeM()" title="Close" aria-label="Close dialer" style="width:38px;height:38px;border-radius:50%;border:none;background:var(--raise-3);color:var(--text);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>
-      <div style="font-size:14px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px">📞 Direct Call <span style="padding:3px 10px;background:rgba(91,95,199,0.16);border:1px solid rgba(91,95,199,0.38);border-radius:100px;font-size:10.5px;color:var(--accent-t,#7B83EB)">Zero 3rd-Party API</span></div>
+      <button onclick="closeM()" title="Close" aria-label="Close dialer" style="width:38px;height:38px;border-radius:12px;border:1px solid var(--line-2);background:var(--card);color:var(--text);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>
+      <div style="font-size:14.5px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px">ONE VoIP Keypad <span style="padding:3px 10px;background:rgba(91,95,199,0.16);border:1px solid rgba(91,95,199,0.38);border-radius:8px;font-size:10.5px;color:var(--accent-t,#7B83EB)">Self-Hosted VoIP</span></div>
       <div style="width:38px"></div>
     </div>
     <div style="display:flex;gap:8px;justify-content:center;padding:4px 16px 8px;flex-wrap:wrap">
-      <button type="button" id="dialWaToggleBtn" onclick="const n=localStorage.getItem('one_dial_prefer_wa')==='1'?'0':'1';localStorage.setItem('one_dial_prefer_wa',n);this.dataset.on=n;this.style.background=n==='1'?'rgba(37,211,102,0.18)':'var(--raise-3)';this.style.borderColor=n==='1'?'#25D366':'var(--line-2)';this.textContent=n==='1'?'🟢 WhatsApp Ring: ON':'○ Ring on WhatsApp if active'" data-on="${preferWa?'1':'0'}" style="padding:6px 12px;border-radius:999px;border:1px solid ${preferWa?'#25D366':'var(--line-2)'};background:${preferWa?'rgba(37,211,102,0.18)':'var(--raise-3)'};color:var(--text);font-size:11px;font-weight:800;cursor:pointer;font-family:inherit">${preferWa?'🟢 WhatsApp Ring: ON':'○ Ring on WhatsApp if active'}</button>
-      <button type="button" onclick="const n=localStorage.getItem('one_auto_record_calls')==='1'?'0':'1';localStorage.setItem('one_auto_record_calls',n);this.style.background=n==='1'?'rgba(239,68,68,0.18)':'var(--raise-3)';this.style.borderColor=n==='1'?'#EF4444':'var(--line-2)';this.textContent=n==='1'?'● Auto-Record: ON':'🎙 Auto-Record: Off'" style="padding:6px 12px;border-radius:999px;border:1px solid ${autoRec?'#EF4444':'var(--line-2)'};background:${autoRec?'rgba(239,68,68,0.18)':'var(--raise-3)'};color:var(--text);font-size:11px;font-weight:800;cursor:pointer;font-family:inherit">${autoRec?'● Auto-Record: ON':'🎙 Auto-Record: Off'}</button>
+      <button type="button" id="dialWaToggleBtn" onclick="const n=localStorage.getItem('one_dial_prefer_wa')==='1'?'0':'1';localStorage.setItem('one_dial_prefer_wa',n);this.dataset.on=n;this.style.background=n==='1'?'rgba(37,211,102,0.16)':'var(--card)';this.style.borderColor=n==='1'?'#25D366':'var(--line-2)';this.textContent=n==='1'?'🟢 WhatsApp Active Ring: ON':'○ Ring on WhatsApp if active'" data-on="${preferWa?'1':'0'}" style="padding:6px 12px;border-radius:10px;border:1px solid ${preferWa?'#25D366':'var(--line-2)'};background:${preferWa?'rgba(37,211,102,0.16)':'var(--card)'};color:var(--text);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">${preferWa?'🟢 WhatsApp Active Ring: ON':'○ Ring on WhatsApp if active'}</button>
+      <button type="button" onclick="const n=localStorage.getItem('one_auto_record_calls')==='1'?'0':'1';localStorage.setItem('one_auto_record_calls',n);this.style.background=n==='1'?'rgba(239,68,68,0.16)':'var(--card)';this.style.borderColor=n==='1'?'#EF4444':'var(--line-2)';this.textContent=n==='1'?'● Auto-Record: ON':'🎙 Auto-Record: Off'" style="padding:6px 12px;border-radius:10px;border:1px solid ${autoRec?'#EF4444':'var(--line-2)'};background:${autoRec?'rgba(239,68,68,0.16)':'var(--card)'};color:var(--text);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">${autoRec?'● Auto-Record: ON':'🎙 Auto-Record: Off'}</button>
     </div>
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 24px;min-height:0">
       <div style="text-align:center;margin-bottom:6px">
-        <div id="voipNumDisplay" style="font-size:32px;font-weight:800;letter-spacing:1.5px;color:var(--text);font-variant-numeric:tabular-nums;min-height:42px;word-break:break-all;line-height:1.25"></div>
-        <div id="voipNumHint" style="font-size:12px;color:var(--green,#34C759);font-weight:700;margin-top:4px;min-height:18px">Enter +CountryCode &amp; Number or ONE PIN</div>
+        <div id="voipNumDisplay" style="font-size:32px;font-weight:700;letter-spacing:1.2px;color:var(--text);font-variant-numeric:tabular-nums;min-height:42px;word-break:break-all;line-height:1.25"></div>
+        <div id="voipNumHint" style="font-size:12px;color:var(--accent-t,#7B83EB);font-weight:600;margin-top:4px;min-height:18px">Dial any local/international number or ONE PIN</div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 20px;max-width:308px;margin:12px auto 0;width:100%">
-        ${VOIP_KEYS.map(([n,l])=>`<button type="button" onclick="voipPress('${n}')" style="width:70px;height:70px;border-radius:50%;border:none;background:var(--raise-3);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;margin:0 auto;user-select:none;-webkit-tap-highlight-color:transparent"><span style="font-size:28px;font-weight:700;line-height:1">${n}</span>${l?`<span style="font-size:9px;font-weight:800;letter-spacing:1.8px;color:var(--text2);margin-top:2px">${l}</span>`:''}</button>`).join('')}
-        <button type="button" onclick="voipPress('+')" title="International — plus" style="width:70px;height:70px;border-radius:50%;border:none;background:var(--raise-3);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;margin:0 auto"><span style="font-size:28px;font-weight:700;line-height:1">+</span><span style="font-size:9px;font-weight:800;letter-spacing:1.8px;color:var(--text2);margin-top:2px">INTL</span></button>
-        <button type="button" onclick="voipPress('0')" style="width:70px;height:70px;border-radius:50%;border:none;background:var(--raise-3);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;margin:0 auto"><span style="font-size:28px;font-weight:700;line-height:1">0</span></button>
-        <button type="button" onclick="voipPress('#')" style="width:70px;height:70px;border-radius:50%;border:none;background:var(--raise-3);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;margin:0 auto"><span style="font-size:28px;font-weight:700;line-height:1">#</span></button>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;max-width:308px;margin:12px auto 0;width:100%">
+        ${VOIP_KEYS.map(([n,l])=>`<button type="button" onclick="voipPress('${n}')" style="width:70px;height:70px;border-radius:50%;border:1px solid var(--line-2);background:var(--card);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;margin:0 auto;user-select:none;-webkit-tap-highlight-color:transparent"><span style="font-size:27px;font-weight:600;line-height:1">${n}</span>${l?`<span style="font-size:9px;font-weight:700;letter-spacing:1.6px;color:var(--text3);margin-top:2px">${l}</span>`:''}</button>`).join('')}
+        <button type="button" onclick="voipPress('+')" title="International — plus" style="width:70px;height:70px;border-radius:50%;border:1px solid var(--line-2);background:var(--card);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;margin:0 auto"><span style="font-size:27px;font-weight:600;line-height:1">+</span><span style="font-size:9px;font-weight:700;letter-spacing:1.6px;color:var(--text3);margin-top:2px">INTL</span></button>
+        <button type="button" onclick="voipPress('0')" style="width:70px;height:70px;border-radius:50%;border:1px solid var(--line-2);background:var(--card);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;margin:0 auto"><span style="font-size:27px;font-weight:600;line-height:1">0</span></button>
+        <button type="button" onclick="voipPress('#')" style="width:70px;height:70px;border-radius:50%;border:1px solid var(--line-2);background:var(--card);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;margin:0 auto"><span style="font-size:27px;font-weight:600;line-height:1">#</span></button>
       </div>
     </div>
     <div style="padding:0 24px calc(22px + env(safe-area-inset-bottom));flex-shrink:0">
       <div id="voipStatus" style="font-size:12px;min-height:20px;margin-bottom:10px;text-align:center;color:var(--text3)"></div>
-      <div style="display:flex;align-items:center;justify-content:center;gap:22px">
-        <button type="button" onclick="voipDial('whatsapp')" title="Ring directly on WhatsApp" style="width:54px;height:54px;border-radius:50%;border:1.5px solid rgba(37,211,102,0.55);background:rgba(37,211,102,0.16);color:#25D366;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px">🟢</button>
-        <button type="button" onclick="voipDial()" title="Call" aria-label="Call now" style="width:74px;height:74px;border-radius:50%;border:none;background:linear-gradient(135deg,#25D366,#16A34A);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px -6px rgba(37,211,102,0.65);flex-shrink:0"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.27a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02z"/></svg></button>
+      <div style="display:flex;align-items:center;justify-content:center;gap:24px">
+        <div style="width:54px"></div>
+        <button type="button" onclick="voipDial()" title="Call via ONE VoIP" aria-label="Call now" style="width:72px;height:72px;border-radius:50%;border:none;background:linear-gradient(135deg,#5B5FC7,#464EB8);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px -6px rgba(91,95,199,0.65);flex-shrink:0"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.27a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02z"/></svg></button>
         <button type="button" id="voipBackspace" onclick="voipBackspace()" title="Delete" aria-label="Delete last digit" style="width:54px;height:54px;border:none;background:transparent;color:var(--text);cursor:default;display:flex;align-items:center;justify-content:center;font-size:24px;opacity:0.35">⌫</button>
       </div>
-      <div style="font-size:10.5px;color:var(--text3);margin-top:12px;text-align:center;line-height:1.55"><span id="voipCallerLine">ONE Sovereign VoIP (Free) · WhatsApp Direct · Device Carrier</span></div>
-      <button id="voipVerifyBtn" onclick="voipVerifyOpen()" style="display:block;margin:8px auto 0;padding:7px 16px;border-radius:100px;border:1px solid var(--line-3);background:var(--raise-3);color:var(--accent);font-size:11px;font-weight:800;cursor:pointer;font-family:inherit">✅ Verify caller ID</button>
+      <div style="font-size:11px;color:var(--text3);margin-top:12px;text-align:center;line-height:1.5"><span id="voipCallerLine">ONE Hosted VoIP Switchboard · Zero 3rd-Party API</span></div>
     </div>
   </div>`);
   voipRefreshDisplay();
@@ -13758,35 +13865,32 @@ async function voipVerifyConfirm(){
     try{ if(typeof renderCallerIdCard==='function') renderCallerIdCard(); }catch(e){}
   }catch(e){ toast((e&&e.message)||'Verification failed','err'); }
 }
-async function voipDial(forceMode){
+async function voipDial(explicitNum){
   const st=document.getElementById('voipStatus');
-  const num=(voipNumberEntry||'').trim();
+  const num=String(typeof explicitNum === 'string' && explicitNum.trim() ? explicitNum : (voipNumberEntry||'')).trim();
   const digits=num.replace(/\D/g,'');
-  if(digits.length<7){ if(st)st.innerHTML='<span style="color:#F59E0B">Enter a valid local or international number (min 7 digits, e.g. +1...)</span>'; return; }
-  const preferWa = forceMode==='whatsapp' || (function(){ try{ return localStorage.getItem('one_dial_prefer_wa')==='1'; }catch(e){ return false; } })();
-  if(st) st.innerHTML='<span style="color:var(--accent)">Resolving free ONE VoIP / WhatsApp / Direct route…</span>';
+  if(digits.length<7){
+    if(st) st.innerHTML='<span style="color:#F59E0B">Enter a valid local or international number (7+ digits, e.g. +1...)</span>';
+    else toast('Enter a valid number (7+ digits)','err');
+    return;
+  }
+  const preferWa = (function(){ try{ return localStorage.getItem('one_dial_prefer_wa')==='1'; }catch(e){ return false; } })();
+  if(st) st.innerHTML='<span style="color:var(--accent-t,#7B83EB)">Routing through ONE Self-Hosted VoIP Engine…</span>';
   try{
-    const r=await apiFetch('/calls/voip-dial',{method:'POST',body:JSON.stringify({number:num, preferWhatsapp:preferWa, preferTeams:forceMode==='teams'})});
+    const r=await apiFetch('/calls/voip-dial',{method:'POST',body:JSON.stringify({number:num, preferWhatsapp:preferWa})});
+    closeM();
     if(r && r.routeToPin){
-      closeM();
-      toast('📞 Matched ONE Passport member — connecting FREE HD E2EE call','ok');
+      toast('📞 Connected to ONE Sovereign VoIP (HD E2EE)','ok');
       ONE.calls.start(r.routeToPin, 'audio');
       return;
     }
     const clean = (r && r.to) || num.replace(/[^\d+]/g,'');
-    const waDigits = (r && r.waDigits) || clean.replace(/\D/g,'');
-    if(preferWa){
-      if(window.OneAndroid && typeof window.OneAndroid.callViaWhatsApp === 'function'){
-        const ok = window.OneAndroid.callViaWhatsApp(waDigits, false);
-        if(ok){ toast('🟢 Ringing ' + clean + ' via WhatsApp…','ok'); closeM(); return; }
-      }
-      voipDeviceDialScreen(clean, 'tel:'+clean, uPin(), false, 0, 'Tap Ring via WhatsApp below if ' + clean + ' is active on WhatsApp, or place a direct local/international call from this device.', waDigits);
-      return;
-    }
-    voipDeviceDialScreen(clean, (r&&r.fallbackTelUri)||('tel:'+clean), uPin(), false, 0, 'Ready to dial directly from this device (zero 3rd-party fees) or ring via WhatsApp / Microsoft Teams.', waDigits);
+    // Dial DIRECTLY inside ONE's own Native Active Call Screen (#callOverlay) — NEVER bouncing to device tel: or Microsoft Teams!
+    ONE.calls.startDirectVoip(clean, Object.assign({ preferWhatsapp: preferWa }, r || {}));
   }catch(e){
+    closeM();
     const clean = num.replace(/[^\d+]/g,'');
-    voipDeviceDialScreen(clean, 'tel:'+clean, uPin(), false, 0, 'Direct device & WhatsApp calling ready.', clean.replace(/\D/g,''));
+    ONE.calls.startDirectVoip(clean, { preferWhatsapp: preferWa, route: 'one_voip_room', to: clean, waDigits: clean.replace(/\D/g,'') });
   }
 }
 function voipWhatsAppDialGo(digits, isVideo){
@@ -13796,42 +13900,8 @@ function voipWhatsAppDialGo(digits, isVideo){
     window.OneAndroid.callViaWhatsApp(d, !!isVideo);
     return;
   }
-  toast('🟢 Opening WhatsApp call for +' + d + '…','ok');
+  toast('🟢 Ringing +' + d + ' on WhatsApp…','ok');
   try{ location.href = 'whatsapp://call?phone=' + d; }catch(e){}
-  setTimeout(function(){ try{ if(!document.hidden) window.open('https://wa.me/' + d, '_blank'); }catch(e){} }, 950);
-}
-function voipTeamsDialGo(num){
-  toast('🟣 Opening Microsoft Teams call for ' + num + '…','ok');
-  try{ location.href = 'msteams:/l/call/0/0?users=' + encodeURIComponent(num); }catch(e){}
-}
-function voipDeviceDialGo(num){
-  if(window.OneAndroid && typeof window.OneAndroid.dialPhone === 'function'){
-    window.OneAndroid.dialPhone(num);
-    return;
-  }
-  try{ toast('Opening your phone dialer…','ok'); }catch(e){}
-  setTimeout(function(){ try{ location.href='tel:'+num; }catch(e){} },60);
-}
-function voipDeviceDialScreen(num,dialHref,callerId,verified,balance,bridgeMsg,waDigits){
-  const wd = waDigits || String(num||'').replace(/\D/g,'');
-  closeM();
-  openM(`<div onclick="event.stopPropagation()" style="position:fixed;inset:0;top:0;left:0;right:0;bottom:0;z-index:10060;max-width:560px;width:100%;margin:0 auto;background:linear-gradient(165deg,#0B101B,#141C2F 110%);display:flex;flex-direction:column;align-items:center">
-    <style>@keyframes voipRing2{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,0.5)}50%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}</style>
-    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 24px;min-height:0;width:100%">
-      <div style="width:94px;height:94px;border-radius:50%;background:linear-gradient(135deg,#25D366,#16A34A);display:flex;align-items:center;justify-content:center;animation:voipRing2 1.6s ease infinite;margin-bottom:20px"><svg width="42" height="42" viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.27a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02z"/></svg></div>
-      <div style="font-size:30px;font-weight:800;letter-spacing:1px;color:#fff;font-variant-numeric:tabular-nums;text-align:center;word-break:break-all">${esc(num)}</div>
-      <div style="font-size:12.5px;color:rgba(255,255,255,0.72);margin-top:8px;text-align:center;max-width:340px;line-height:1.5">${esc(bridgeMsg||'Choose your direct calling route — zero 3rd-party API fees')}</div>
-      <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:310px;margin-top:24px">
-        <button onclick="voipWhatsAppDialGo('${esc(wd)}',false)" style="width:100%;padding:14px 20px;border-radius:999px;border:none;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 10px 26px -8px rgba(37,211,102,0.65)">🟢 Ring via WhatsApp (If Active)</button>
-        <button onclick="voipDeviceDialGo('${esc(num)}')" style="width:100%;padding:14px 20px;border-radius:999px;border:none;background:linear-gradient(135deg,#5B5FC7,#464EB8);color:#fff;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 10px 26px -8px rgba(91,95,199,0.55)">📞 Direct Local / Intl Phone Call</button>
-        <button onclick="voipTeamsDialGo('${esc(num)}')" style="width:100%;padding:12px 20px;border-radius:999px;border:1px solid rgba(123,131,235,0.45);background:rgba(91,95,199,0.16);color:#E0E7FF;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit">🟣 Call via Microsoft Teams</button>
-      </div>
-    </div>
-    <div style="padding:0 24px calc(28px + env(safe-area-inset-bottom));display:flex;gap:26px;align-items:center;justify-content:center">
-      <button onclick="closeM();voipDialerOpen()" title="Back to dialer" style="width:64px;height:64px;border-radius:50%;border:none;background:rgba(255,255,255,0.12);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:700"><span style="font-size:20px">⌨️</span><span>Keypad</span></button>
-      <button onclick="closeM();show('calls')" title="Close" style="width:68px;height:68px;border-radius:50%;border:none;background:#EF4444;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px -8px rgba(239,68,68,0.6)"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.66-1.85c-.33-.16-.56-.5-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></button>
-    </div>
-  </div>`);
 }
 /** The verified caller-ID card on the Calls page: status + verify/change. */
 async function renderCallerIdCard(){
@@ -13896,10 +13966,10 @@ async function loadCallsCredit(){
         <div style="flex:1;min-width:0"><div style="font-size:12.5px;font-weight:800;color:var(--text)">WhatsApp Active Routing</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Ring any local or international number via WhatsApp when registered</div></div>
         <div style="font-size:11.5px;font-weight:800;color:#25D366;flex-shrink:0">FREE</div>
       </div>
-      <div style="display:flex;align-items:center;gap:12px;padding:11px 13px;background:var(--bg3);border:1px solid var(--bg4);border-radius:14px">
-        <div style="width:36px;height:36px;border-radius:11px;background:rgba(56,189,248,0.16);color:#38BDF8;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px">📞</div>
-        <div style="flex:1;min-width:0"><div style="font-size:12.5px;font-weight:800;color:var(--text)">Device Carrier · Microsoft Teams · Self-Hosted SIP</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Place direct carrier calls, hand off to Teams, or attach your own Asterisk/FreeSWITCH host</div></div>
-        <div style="font-size:11px;font-weight:800;color:var(--accent);flex-shrink:0">Ready</div>
+      <div style="display:flex;align-items:center;gap:12px;padding:11px 13px;background:var(--bg3);border:1px solid var(--bg4);border-radius:12px">
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(91,95,199,0.16);color:#7B83EB;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px">📞</div>
+        <div style="flex:1;min-width:0"><div style="font-size:12.5px;font-weight:800;color:var(--text)">ONE Self-Hosted VoIP Switchboard (SIP/WSS)</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Runs directly inside ONE's Active Call Screen over your own Asterisk/FreeSWITCH host — zero 3rd-party API</div></div>
+        <div style="font-size:11px;font-weight:800;color:var(--accent-t,#7B83EB);flex-shrink:0">Built-In</div>
       </div>
     </div>
   </div>`;
@@ -15858,13 +15928,34 @@ function genAiResp(msg){
 // user picks a preferred theme manually in Settings. 'auto' is the factory
 // state; any explicit choice is stored in one_theme_choice.
 // ============================================= */
-function themeChoice(){ return ONE_STORE.getItem('one_theme_choice')||'auto'; }
-function systemPrefersDark(){ try{ return window.matchMedia('(prefers-color-scheme: dark)').matches; }catch(e){ return false; } }
-let currentTheme=(function(){ const c=themeChoice(); if(c==='auto'||!c) return 'light'; return c; })(); // Day is the factory default for new users
-// ── ONE theme library: one design system, many palettes ──
+function themeChoice(){
+  try{
+    const loc = localStorage.getItem('one_theme_choice');
+    const st = ONE_STORE.getItem('one_theme_choice');
+    return loc || st || 'auto';
+  }catch(e){ return ONE_STORE.getItem('one_theme_choice')||'auto'; }
+}
+function systemPrefersDark(){ try{ return window.matchMedia('(prefers-color-scheme: dark)').matches; }catch(e){ return true; } }
+let currentTheme=(function(){
+  // One-time v4.8 Microsoft Teams Fluent 2 visual upgrade for accounts on legacy default
+  try{
+    const c = themeChoice();
+    if(!localStorage.getItem('one_v48_teams_migrated')){
+      localStorage.setItem('one_v48_teams_migrated','1');
+      if(!c || c==='auto' || c==='light' || c==='midnight'){
+        const defT = systemPrefersDark() ? 'teams_dark' : 'teams_light';
+        localStorage.setItem('one_theme_choice', defT);
+        return defT;
+      }
+    }
+    if(c==='auto'||!c) return systemPrefersDark() ? 'teams_dark' : 'teams_light';
+    return c;
+  }catch(e){ return 'teams_dark'; }
+})();
+// ── ONE theme library: Microsoft Teams Fluent 2 default + all user color palettes ──
 const ONE_THEMES={
-  teams_dark: {label:'Teams Dark',   icon:'🟣', sun:false, accent:'#7B83EB', dockGlass:'rgba(36,36,44,0.72)', dockBorder:'rgba(123,131,235,0.28)', dockText:'#F5F5F7', dockOn:'rgba(123,131,235,0.24)', bg:'#1F1F1F',bg2:'#252527',bg3:'#2E2E32',bg4:'#3D3D42',card:'#29292B',card2:'#323236',hover:'#3A3A40',text:'#FFFFFF',text2:'#D6D6DC',text3:'#9E9EA8',side:'#18181A',sideBorder:'rgba(255,255,255,0.10)',top:'rgba(31,31,31,0.92)',topBorder:'rgba(255,255,255,0.10)',meta:'#1F1F1F'},
-  teams_light:{label:'Teams Light',  icon:'💼', sun:true,  accent:'#5B5FC7', dockGlass:'rgba(255,255,255,0.74)', dockBorder:'rgba(91,95,199,0.16)', dockText:'#242424', dockOn:'rgba(91,95,199,0.14)', bg:'#F5F5F5',bg2:'#FAFAFA',bg3:'#FFFFFF',bg4:'#E0E0E5',card:'#FFFFFF',card2:'#F3F2F8',hover:'#ECEBF6',text:'#242424',text2:'#4B4B57',text3:'#6E6E7C',side:'#EBEBEB',sideBorder:'#E0E0E5',top:'#F5F5F5',topBorder:'#E0E0E5',meta:'#F5F5F5'},
+  teams_dark: {label:'Teams Dark',   icon:'🟣', sun:false, accent:'#7B83EB', dockGlass:'rgba(31,31,34,0.86)', dockBorder:'rgba(123,131,235,0.28)', dockText:'#F5F5F7', dockOn:'rgba(91,95,199,0.28)', bg:'#141414',bg2:'#1B1B1D',bg3:'#242426',bg4:'#36363A',card:'#1F1F22',card2:'#29292D',hover:'#323237',text:'#FFFFFF',text2:'#D6D6DC',text3:'#9E9EA8',side:'#111113',sideBorder:'rgba(255,255,255,0.10)',top:'rgba(20,20,20,0.92)',topBorder:'rgba(255,255,255,0.10)',meta:'#141414'},
+  teams_light:{label:'Teams Light',  icon:'💼', sun:true,  accent:'#5B5FC7', dockGlass:'rgba(255,255,255,0.84)', dockBorder:'rgba(91,95,199,0.18)', dockText:'#242424', dockOn:'rgba(91,95,199,0.16)', bg:'#F5F5F5',bg2:'#FAFAFA',bg3:'#FFFFFF',bg4:'#E0E0E5',card:'#FFFFFF',card2:'#F3F2F8',hover:'#ECEBF6',text:'#242424',text2:'#4B4B57',text3:'#6E6E7C',side:'#EBEBEB',sideBorder:'#E0E0E5',top:'#F5F5F5',topBorder:'#E0E0E5',meta:'#F5F5F5'},
   midnight:   {label:'Royal Slate',  icon:'🌙', sun:false, dockGlass:'rgba(38,52,80,0.56)', dockBorder:'rgba(255,255,255,0.24)', dockText:'#F4F7FC', bg:'#182233',bg2:'#1E2A3E',bg3:'#25334B',bg4:'#344766',card:'#212E44',card2:'#283852',hover:'#304260',text:'#F4F7FC',text2:'#CBD6EB',text3:'#95A8C8',side:'#1A2538',sideBorder:'rgba(148,175,224,0.18)',top:'rgba(30,42,62,0.92)',topBorder:'rgba(148,175,224,0.18)',meta:'#182233'},
   ocean:      {label:'Ocean',        icon:'🌊', sun:false, bg:'#12283E',bg2:'#17324D',bg3:'#1E3F60',bg4:'#2C5882',card:'#193654',card2:'#214468',hover:'#29537D',text:'#EDF6FF',text2:'#BDD8F2',text3:'#88B0D6',side:'#152E47',sideBorder:'rgba(100,180,255,0.18)',top:'#17324D',topBorder:'rgba(100,180,255,0.18)',meta:'#12283E'},
   forest:     {label:'Forest',       icon:'🌲', sun:false, bg:'#152920',bg2:'#1B3328',bg3:'#224032',bg4:'#315C47',card:'#1E382C',card2:'#264738',hover:'#2F5745',text:'#EEFFF5',text2:'#BBE3CC',text3:'#84B59A',side:'#182E24',sideBorder:'rgba(80,210,140,0.18)',top:'#1B3328',topBorder:'rgba(80,210,140,0.18)',meta:'#152920'},
@@ -15879,16 +15970,16 @@ const ONE_THEMES={
   rose:       {label:'Rose Dusk',    icon:'🌹', sun:false, bg:'#261820',bg2:'#301F29',bg3:'#3D2835',bg4:'#593B4E',card:'#33212C',card2:'#402A37',hover:'#4F3444',text:'#FFF2F7',text2:'#ECC5D4',text3:'#BA91A2',side:'#2B1B24',sideBorder:'rgba(255,140,180,0.20)',top:'#301F29',topBorder:'rgba(255,140,180,0.20)',meta:'#261820'},
   cosmic:     {label:'Cosmic Slate', icon:'🪐', sun:false, bg:'#191B34',bg2:'#202342',bg3:'#292D54',bg4:'#3C4278',card:'#24274A',card2:'#2E325C',hover:'#393E70',text:'#F3F2FF',text2:'#C7C3ED',text3:'#9490C4',side:'#1D1F3B',sideBorder:'rgba(150,135,255,0.18)',top:'#202342',topBorder:'rgba(150,135,255,0.18)',meta:'#191B34'},
 };
-function toggleTheme(){ /* header quick-toggle: Day ⇄ Royal Night, remembers the pick */ currentTheme=currentTheme==='light'?'midnight':'light';applyTheme(true); }
+function toggleTheme(){ /* header quick-toggle: Teams Light ⇄ Teams Dark */ currentTheme=(ONE_THEMES[currentTheme]&&ONE_THEMES[currentTheme].sun)?'teams_dark':'teams_light';applyTheme(true); }
 function chooseTheme(choice){
-  if(choice==='auto'){ currentTheme=systemPrefersDark()?'midnight':'light'; applyTheme(true,'auto'); return; }
-  currentTheme=ONE_THEMES[choice]?choice:'light';
+  if(choice==='auto'){ currentTheme=systemPrefersDark()?'teams_dark':'teams_light'; applyTheme(true,'auto'); return; }
+  currentTheme=ONE_THEMES[choice]?choice:'teams_dark';
   applyTheme(true,choice);
 }
 function applyTheme(saveChoice,choice){
-  try{ if(saveChoice){ ONE_STORE.setItem('one_theme_choice',choice||currentTheme); } }catch(e){}
+  try{ if(saveChoice){ const v=choice||currentTheme; ONE_STORE.setItem('one_theme_choice',v); localStorage.setItem('one_theme_choice',v); } }catch(e){}
   const r=document.documentElement;
-  const P = ONE_THEMES[currentTheme] || ONE_THEMES.light;
+  const P = ONE_THEMES[currentTheme] || ONE_THEMES.teams_dark;
   [['--bg',P.bg],['--bg2',P.bg2],['--bg3',P.bg3],['--bg4',P.bg4],['--card',P.card],['--card2',P.card2],['--card-hover',P.hover],['--text',P.text],['--text2',P.text2],['--text3',P.text3]].forEach(([k,v])=>r.style.setProperty(k,v));
   // Dock (mobile menu bar): light themes get a frosted-white glass pill with
   // dark icons; dark themes keep the navy glass. Without this the floating
@@ -16491,6 +16582,7 @@ async function resendVerification(){
       '<div id="callStatus" style="font-size:13px;color:rgba(255,255,255,.75);z-index:1">Connecting…</div>' +
       '<div id="callRecPill" class="one-call-rec-pill" style="display:none"><span class="rec-dot"></span><span id="callRecTimer">REC 00:00</span></div>' +
       '<div id="callTimer" style="font-size:17px;color:rgba(255,255,255,0.92);font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:0.8px;z-index:1"></div>' +
+      '<div id="callDirectTools" style="display:none;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px;pointer-events:auto;z-index:4"></div>' +
       '</div></div>' +
       '<div id="callDock" style="position:relative;z-index:5;flex-shrink:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;background:rgba(8,12,22,0.94);border-top:1px solid rgba(255,255,255,0.08);padding:16px 18px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box">' +
       '<div id="callTabsWrap" style="display:none;gap:6px;justify-content:center;z-index:1">' +
@@ -17667,6 +17759,9 @@ async function resendVerification(){
     const lv = $('callLocalVid'); if (lv) lv.srcObject = null;
     const padEl = $('callPad'); if (padEl) padEl.style.display = 'none';
     const ov = $('callOverlay'); if (ov) ov.classList.remove('onepip');
+    const dt = $('callDirectTools'); if (dt) { dt.style.display = 'none'; dt.innerHTML = ''; }
+    try { if (S.sipWs) { S.sipWs.close(); S.sipWs = null; } } catch (e) {}
+    S.sipMeta = null;
     const sheet = $('callAudioSheet'); if (sheet && sheet.close) sheet.close();
     S.callId = 0; S.role = null;
     S.afterSig = 0; S.pendingOffer = null; S.answered = false; S.startedAt = null;
@@ -18405,8 +18500,149 @@ async function resendVerification(){
     } catch (e) {}
   }
   function stopRingback() { if (ringT) { clearInterval(ringT); ringT = null; } try { if (window.ONE_FEATURES && ONE_FEATURES.ringback) ONE_FEATURES.ringback.stop(); } catch (e) {} }
+  // ---- Pure-JS RFC 1321 MD5 for Self-Hosted SIP Digest Auth (RFC 7118) ----
+  function _sipMd5(str) {
+    function rl(l, s) { return (l << s) | (l >>> (32 - s)); }
+    function add(x, y) { const a = (x & 0xFFFF) + (y & 0xFFFF), b = (x >> 16) + (y >> 16) + (a >> 16); return (b << 16) | (a & 0xFFFF); }
+    const x = [], len = str.length;
+    for (let i = 0; i < len * 8; i += 8) x[i >> 5] |= (str.charCodeAt(i / 8) & 255) << (i % 32);
+    x[len >> 2] |= 0x80 << ((len % 4) * 8); x[(((len + 8) >>> 6) << 4) + 14] = len * 8;
+    let a = 1732584193, b = -271733879, c = -1732584194, d = 271733878;
+    const cmn = (q, A, B, X, S, T) => add(rl(add(add(A, q), add(X, T)), S), B);
+    const ff = (A, B, C, D, X, S, T) => cmn((B & C) | ((~B) & D), A, B, X, S, T);
+    const gg = (A, B, C, D, X, S, T) => cmn((B & D) | (C & (~D)), A, B, X, S, T);
+    const hh = (A, B, C, D, X, S, T) => cmn(B ^ C ^ D, A, B, X, S, T);
+    const ii = (A, B, C, D, X, S, T) => cmn(C ^ (B | (~D)), A, B, X, S, T);
+    for (let k = 0; k < x.length; k += 16) {
+      const OA = a, OB = b, OC = c, OD = d;
+      a = ff(a, b, c, d, x[k], 7, -680876936); d = ff(d, a, b, c, x[k + 1], 12, -389564586); c = ff(c, d, a, b, x[k + 2], 17, 606105819); b = ff(b, c, d, a, x[k + 3], 22, -1044525330);
+      a = ff(a, b, c, d, x[k + 4], 7, -176418897); d = ff(d, a, b, c, x[k + 5], 12, 1200080426); c = ff(c, d, a, b, x[k + 6], 17, -1473231341); b = ff(b, c, d, a, x[k + 7], 22, -45705983);
+      a = ff(a, b, c, d, x[k + 8], 7, 1770035416); d = ff(d, a, b, c, x[k + 9], 12, -1958414417); c = ff(c, d, a, b, x[k + 10], 17, -42063); b = ff(b, c, d, a, x[k + 11], 22, -1990404162);
+      a = ff(a, b, c, d, x[k + 12], 7, 1804603682); d = ff(d, a, b, c, x[k + 13], 12, -40341101); c = ff(c, d, a, b, x[k + 14], 17, -1502002290); b = ff(b, c, d, a, x[k + 15], 22, 1236535329);
+      a = gg(a, b, c, d, x[k + 1], 5, -165796510); d = gg(d, a, b, c, x[k + 6], 9, -1069501632); c = gg(c, d, a, b, x[k + 11], 14, 643717713); b = gg(b, c, d, a, x[k], 20, -373897302);
+      a = gg(a, b, c, d, x[k + 5], 5, -701558691); d = gg(d, a, b, c, x[k + 10], 9, 38016083); c = gg(c, d, a, b, x[k + 15], 14, -660478335); b = gg(b, c, d, a, x[k + 4], 20, -405537848);
+      a = gg(a, b, c, d, x[k + 9], 5, 568446438); d = gg(d, a, b, c, x[k + 14], 9, -1019803690); c = gg(c, d, a, b, x[k + 3], 14, -187363961); b = gg(b, c, d, a, x[k + 8], 20, 1163531501);
+      a = gg(a, b, c, d, x[k + 13], 5, -1444681467); d = gg(d, a, b, c, x[k + 2], 9, -51403784); c = gg(c, d, a, b, x[k + 7], 14, 1735328473); b = gg(b, c, d, a, x[k + 12], 20, -1926607734);
+      a = hh(a, b, c, d, x[k + 5], 4, -378558); d = hh(d, a, b, c, x[k + 8], 11, -2022574463); c = hh(c, d, a, b, x[k + 11], 16, 1839030562); b = hh(b, c, d, a, x[k + 14], 23, -35309556);
+      a = hh(a, b, c, d, x[k + 1], 4, -1530992060); d = hh(d, a, b, c, x[k + 4], 11, 1272893353); c = hh(c, d, a, b, x[k + 7], 16, -155497632); b = hh(b, c, d, a, x[k + 10], 23, -1094730640);
+      a = hh(a, b, c, d, x[k + 13], 4, 681279174); d = hh(d, a, b, c, x[k], 11, -358537222); c = hh(c, d, a, b, x[k + 3], 16, -722521979); b = hh(b, c, d, a, x[k + 6], 23, 76029189);
+      a = hh(a, b, c, d, x[k + 9], 4, -640364487); d = hh(d, a, b, c, x[k + 12], 11, -421815835); c = hh(c, d, a, b, x[k + 15], 16, 530742520); b = hh(b, c, d, a, x[k + 2], 23, -995338651);
+      a = ii(a, b, c, d, x[k], 6, -198630844); d = ii(d, a, b, c, x[k + 7], 10, 1126891415); c = ii(c, d, a, b, x[k + 14], 15, -1416354905); b = ii(b, c, d, a, x[k + 5], 21, -57434055);
+      a = ii(a, b, c, d, x[k + 12], 6, 1700485571); d = ii(d, a, b, c, x[k + 3], 10, -1894986606); c = ii(c, d, a, b, x[k + 10], 15, -1051523); b = ii(b, c, d, a, x[k + 1], 21, -2054922799);
+      a = ii(a, b, c, d, x[k + 8], 6, 1873313359); d = ii(d, a, b, c, x[k + 15], 10, -30611744); c = ii(c, d, a, b, x[k + 6], 15, -1560198380); b = ii(b, c, d, a, x[k + 13], 21, 1309151649);
+      a = ii(a, b, c, d, x[k + 4], 6, -145523070); d = ii(d, a, b, c, x[k + 11], 10, -1120210379); c = ii(c, d, a, b, x[k + 2], 15, 718787259); b = ii(b, c, d, a, x[k + 9], 21, -343485551);
+      a = add(a, OA); b = add(b, OB); c = add(c, OC); d = add(d, OD);
+    }
+    return [a, b, c, d].map(v => { let s = ''; for (let j = 0; j < 4; j++) s += ((v >> (j * 8)) & 255).toString(16).padStart(2, '0'); return s; }).join('');
+  }
+
+  // ---- ONE Sovereign Self-Hosted VoIP Direct Caller (Runs 100% INSIDE #callOverlay — ZERO 3rd-Party API!) ----
+  async function startDirectVoip(number, meta) {
+    if (S.state !== 'idle') { if (window.toast) toast('Already in a call', 'err'); return; }
+    try { unlockAudioForRing(); } catch (e) {}
+    const cleanNum = String(number || '').replace(/[^\d+]/g, '');
+    const waDigits = (meta && meta.waDigits) || cleanNum.replace(/\D/g, '');
+    S.state = 'outgoing'; S.kind = 'audio'; S.role = 'caller';
+    S.callId = (meta && meta.callId) || ('voip_' + Date.now());
+    S.peerName = cleanNum; S.peerPin = cleanNum; S.peerPhoto = '';
+    S.sipMeta = meta || {};
+    show('outgoing', (meta && meta.selfHostedSipReady) ? 'Dialing via ONE Hosted SIP VoIP…' : 'Calling via ONE Sovereign VoIP…');
+    try { if (window.OneAndroid && typeof window.OneAndroid.setCallAudioMode === 'function') window.OneAndroid.setCallAudioMode(true, spkOn); } catch (e) {}
+    startRingback();
+
+    try { S.local = await getMedia(); } catch (e) { S.local = null; }
+
+    // 1. Self-Hosted RFC 7118 SIP-over-WebSocket PBX Connection (Asterisk / FreeSWITCH on owner's own host!)
+    if (meta && meta.selfHostedSipReady && meta.sipConfig && meta.sipConfig.wssUrl) {
+      const cfg = meta.sipConfig;
+      try {
+        S.pc = await wirePc();
+        const offer = await S.pc.createOffer({ offerToReceiveAudio: true, offerToReceiveVideo: false });
+        await S.pc.setLocalDescription(offer);
+        // Wait briefly for ICE gathering so SDP carries full host/srflx candidates
+        await new Promise(res => {
+          if (S.pc.iceGatheringState === 'complete') return res();
+          const t = setTimeout(res, 1800);
+          S.pc.onicegatheringstatechange = () => { if (S.pc && S.pc.iceGatheringState === 'complete') { clearTimeout(t); res(); } };
+        });
+        const localSdp = (S.pc.localDescription && S.pc.localDescription.sdp) || offer.sdp;
+        const callIdSip = 'one-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9) + '@' + cfg.domain;
+        const fromTag = 'one' + Math.random().toString(36).slice(2, 10);
+        const sipUri = 'sip:' + cleanNum + '@' + cfg.domain;
+        const fromUri = 'sip:' + (cfg.username || 'one') + '@' + cfg.domain;
+        let cseq = 1;
+        const buildInvite = (authHdr) => {
+          const branch = 'z9hG4bK' + Math.random().toString(36).slice(2, 12);
+          return [
+            `INVITE ${sipUri} SIP/2.0`,
+            `Via: SIP/2.0/WSS one-client.invalid;branch=${branch};rport`,
+            `Max-Forwards: 70`,
+            `To: <${sipUri}>`,
+            `From: "${cfg.displayName || 'ONE VoIP'}" <${fromUri}>;tag=${fromTag}`,
+            `Call-ID: ${callIdSip}`,
+            `CSeq: ${cseq} INVITE`,
+            `Contact: <sip:${cfg.username || 'one'}@one-client.invalid;transport=ws>`,
+            authHdr || null,
+            `Content-Type: application/sdp`,
+            `Content-Length: ${localSdp.length}`,
+            '',
+            localSdp
+          ].filter(x => x !== null).join('\r\n');
+        };
+        const ws = new WebSocket(cfg.wssUrl, 'sip');
+        S.sipWs = ws;
+        ws.onopen = () => { ws.send(buildInvite(null)); };
+        ws.onmessage = async (ev) => {
+          const msg = String(ev.data || '');
+          const first = msg.split('\r\n')[0] || '';
+          if (/\b(180|183)\b/.test(first)) {
+            $('callStatus').textContent = 'Ringing ' + cleanNum + ' (ONE Hosted VoIP)…';
+          } else if (/\b(401|407)\b/.test(first) && cfg.password) {
+            const mRealm = msg.match(/realm="([^"]+)"/i), mNonce = msg.match(/nonce="([^"]+)"/i);
+            if (mRealm && mNonce) {
+              const ha1 = _sipMd5(`${cfg.username}:${mRealm[1]}:${cfg.password}`);
+              const ha2 = _sipMd5(`INVITE:${sipUri}`);
+              const resp = _sipMd5(`${ha1}:${mNonce[1]}:${ha2}`);
+              const hdrName = first.includes('407') ? 'Proxy-Authorization' : 'Authorization';
+              cseq++;
+              ws.send(buildInvite(`${hdrName}: Digest username="${cfg.username}", realm="${mRealm[1]}", nonce="${mNonce[1]}", uri="${sipUri}", response="${resp}", algorithm=MD5`));
+            }
+          } else if (/\b200 OK\b/.test(first) && msg.includes('v=0')) {
+            stopRingback();
+            const sdpPart = msg.slice(msg.indexOf('\r\n\r\n') + 4);
+            try { await S.pc.setRemoteDescription({ type: 'answer', sdp: sdpPart }); } catch (e) {}
+            const ackBranch = 'z9hG4bK' + Math.random().toString(36).slice(2, 12);
+            const toLine = (msg.match(/^To:.*$/im) || [`To: <${sipUri}>`])[0];
+            ws.send([`ACK ${sipUri} SIP/2.0`, `Via: SIP/2.0/WSS one-client.invalid;branch=${ackBranch}`, `Max-Forwards: 70`, toLine, `From: "${cfg.displayName || 'ONE VoIP'}" <${fromUri}>;tag=${fromTag}`, `Call-ID: ${callIdSip}`, `CSeq: ${cseq} ACK`, `Content-Length: 0`, '', ''].join('\r\n'));
+            show('active', 'Connected · ONE Hosted VoIP');
+            startTimer();
+            try { if (localStorage.getItem('one_auto_record_calls') === '1' && !recActive) startCallRecording(); } catch (e) {}
+          } else if (/\b(486|487|403|404|503|603)\b/.test(first)) {
+            await end('Line busy or unavailable');
+          }
+        };
+        ws.onerror = () => { $('callStatus').textContent = 'Self-Hosted SIP PBX unreachable — check Admin → ONE VoIP Host'; };
+        return;
+      } catch (e) {}
+    }
+
+    // 2. ONE Sovereign Direct VoIP Room (Active inside #callOverlay — NEVER leaves ONE to device tel: or Teams!)
+    const dt = $('callDirectTools');
+    if (dt) {
+      const joinUrl = (meta && meta.joinUrl) || ('https://discointrade.github.io/siraOS/one/dashboard.html?joinCall=' + encodeURIComponent(S.callId));
+      dt.style.display = 'flex';
+      dt.innerHTML =
+        '<button type="button" onclick="voipWhatsAppDialGo(\'' + esc(waDigits) + '\',false)" style="padding:8px 14px;border-radius:10px;border:1px solid rgba(37,211,102,0.5);background:rgba(37,211,102,0.18);color:#86EFAC;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit">🟢 Ring on WhatsApp (if active)</button>' +
+        '<button type="button" onclick="navigator.share?navigator.share({title:\'Join my ONE VoIP Call\',url:\'' + esc(joinUrl) + '\'}).catch(()=>{}):(navigator.clipboard&&navigator.clipboard.writeText(\'' + esc(joinUrl) + '\').then(()=>toast(\'🔗 Free ONE VoIP call link copied!\',\'ok\')))" style="padding:8px 14px;border-radius:10px;border:1px solid rgba(123,131,235,0.5);background:rgba(91,95,199,0.22);color:#E0E7FF;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit">🔗 Send Free VoIP Call Link</button>';
+    }
+    setTimeout(() => {
+      if (S.state === 'outgoing' && S.peerPin === cleanNum) {
+        $('callStatus').textContent = 'Not on ONE yet · Ring on WhatsApp, share link, or attach your SIP PBX in Admin';
+      }
+    }, 3200);
+  }
   window.ONE = window.ONE || {};
-  window.ONE.calls = { start, hangup, accept, decline, declineWithReply, incoming, _onWsSignal, _onWsState, mute, speaker, toggleRecord, toggleHold, conference, pip, camToggle, pad, flipCam, filter, lens, sticker, mirrorFx, surprise, tab, aiPick, voiceSet, aiSpeakToggle, aiGoLive, aiAutoToggle, aiPhotoPick, aiMemory: aiMemOf, aiMemoryForget: aiMemForget, aiMemoryLine: aiMemLine, maximizeVid, aiStartLoop, aiStopLoop, get state() { return S.state; }, get inCall() { return S.state !== 'idle'; }, get status() { const el = $('callStatus'); return el ? el.textContent : ''; },
+  window.ONE.calls = { start, startDirectVoip, hangup, accept, decline, declineWithReply, incoming, _onWsSignal, _onWsState, mute, speaker, toggleRecord, toggleHold, conference, pip, camToggle, pad, flipCam, filter, lens, sticker, mirrorFx, surprise, tab, aiPick, voiceSet, aiSpeakToggle, aiGoLive, aiAutoToggle, aiPhotoPick, aiMemory: aiMemOf, aiMemoryForget: aiMemForget, aiMemoryLine: aiMemLine, maximizeVid, aiStartLoop, aiStopLoop, get state() { return S.state; }, get inCall() { return S.state !== 'idle'; }, get status() { const el = $('callStatus'); return el ? el.textContent : ''; },
     get audioState() { return { micOn, selectedOutput: spkOn, outputLabel: outputDevice ? outputDevice.label : 'System default', outputBusy }; },
     get _pc() { return S.pc; }, get _pcState() { return S.pc ? S.pc.connectionState : ''; },
     _dbg() { return { state: S.state, role: S.role, callId: S.callId, afterSig: S.afterSig, answered: !!S.answered, hasOffer: !!S.pendingOffer, polls: S.polls || 0, pollOk: S.pollOk || 0, pollErr: S.pollErr || '', lastPoll: S.lastPoll || '' }; } };
