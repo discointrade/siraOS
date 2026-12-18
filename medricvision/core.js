@@ -1055,7 +1055,7 @@
         <button type="button" id="mvAiFab" class="mv-ai-fab" aria-label="Open ${s.companyName} AI Advisor" title="${s.companyName} Vision AI Advisor">
           <span class="ai-fab-ico" aria-hidden="true">🧠</span><span class="ai-fab-lbl">AI Advisor</span>
         </button>
-        <div id="mvAiPanel" style="display:none;position:fixed;right:20px;bottom:132px;z-index:960;width:min(380px,calc(100vw - 28px));max-height:72vh;background:#041628;color:#fff;border:1px solid rgba(56,232,245,0.38);border-radius:22px;box-shadow:0 28px 70px rgba(4,22,40,0.62);overflow:hidden;flex-direction:column;">
+        <div id="mvAiPanel" style="display:none;position:fixed;right:20px;bottom:132px;z-index:960;width:min(380px,calc(100% - 28px));max-height:72vh;background:#041628;color:#fff;border:1px solid rgba(56,232,245,0.38);border-radius:22px;box-shadow:0 28px 70px rgba(4,22,40,0.62);overflow:hidden;flex-direction:column;">
           <div style="padding:14px 16px;background:linear-gradient(135deg,#041628,#0d4a7a);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.12);">
             <div><strong style="font-size:0.92rem;display:block;">🧠 ${s.companyName} AI Advisor</strong><small style="color:#67e8f9;font-size:0.72rem;">OCT · Glaucoma · Surgery · 32+ HMOs · Donations</small></div>
             <button type="button" id="mvAiClose" style="background:rgba(255,255,255,0.14);border:0;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:800;">✕</button>

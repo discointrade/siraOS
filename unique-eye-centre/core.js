@@ -1330,7 +1330,7 @@
         <button type="button" id="uecAiFab" aria-label="Open Unique Eye AI Concierge" style="position:fixed;right:20px;bottom:78px;z-index:940;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid rgba(125,211,252,0.45);background:linear-gradient(135deg,#0848a0 0%,#126fac 62%,#00a27c 100%);color:#fff;font-weight:800;font-size:0.82rem;cursor:pointer;box-shadow:0 14px 34px rgba(4,13,36,0.36);">
           <span>🧠</span><span>AI Advisor</span>
         </button>
-        <div id="uecAiPanel" style="display:none;position:fixed;right:20px;bottom:132px;z-index:960;width:min(380px,calc(100vw - 28px));max-height:72vh;background:#07122b;color:#fff;border:1px solid rgba(125,211,252,0.34);border-radius:22px;box-shadow:0 28px 70px rgba(4,13,36,0.55);overflow:hidden;flex-direction:column;">
+        <div id="uecAiPanel" style="display:none;position:fixed;right:20px;bottom:132px;z-index:960;width:min(380px,calc(100% - 28px));max-height:72vh;background:#07122b;color:#fff;border:1px solid rgba(125,211,252,0.34);border-radius:22px;box-shadow:0 28px 70px rgba(4,13,36,0.55);overflow:hidden;flex-direction:column;">
           <div style="padding:14px 16px;background:linear-gradient(135deg,#040d24,#122b68);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.12);">
             <div><strong style="font-size:0.92rem;display:block;">🧠 Unique Eye AI Concierge</strong><small style="color:#93c5fd;font-size:0.72rem;">Live 82-Item Catalog · Clinical &amp; LPO Assistant</small></div>
             <button type="button" id="uecAiClose" style="background:rgba(255,255,255,0.12);border:0;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:800;">✕</button>
