@@ -623,7 +623,7 @@
           </div>
           <div class="sv-policy-pane" id="svLegalPane-security">
             <h4>Post-Quantum Security &amp; Regulatory Compliance</h4>
-            <p>siraOS 10.0.0 LTS is verified across 35 automated QA gates, 145/145 Ed25519 sealed binaries, and a 235-component SPDX 2.3 SBOM.</p>
+            <p>siraOS 10.0.0 LTS is verified across 35 automated QA gates, 146/146 Ed25519 sealed binaries, and a 235-component SPDX 2.3 SBOM.</p>
             <ul>
               <li><strong>Cryptography:</strong> OpenSSL 3.5.5 NIST FIPS 203 ML-KEM-1024 + X25519 hybrid encryption and ML-DSA-87 digital signatures.</li>
               <li><strong>Kernel Hardening:</strong> Signed Ring-0 Linux 7.0, 110 kernel-enforced AppArmor profiles, LUKS2 + TPM 2.0 sealing, and 20 atomic Btrfs rollback subvolumes.</li>
