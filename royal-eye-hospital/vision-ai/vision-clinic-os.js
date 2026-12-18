@@ -348,7 +348,7 @@
 
     container.querySelectorAll('[data-reh-sign]').forEach((b) => {
       b.addEventListener('click', () => {
-        const sc = V.state.scans.find((x) => x.id === b.dataset.uecSign);
+        const sc = V.state.scans.find((x) => x.id === b.dataset.rehSign);
         if (!sc) return;
         const noteEl = document.getElementById('note-' + sc.id);
         const customNote = noteEl ? noteEl.value.trim() : '';
@@ -362,7 +362,7 @@
 
     container.querySelectorAll('[data-reh-ack]').forEach((b) => {
       b.addEventListener('click', () => {
-        const item = V.state.triageQueue.find((x) => x.id === b.dataset.uecAck);
+        const item = V.state.triageQueue.find((x) => x.id === b.dataset.rehAck);
         if (!item) return;
         item.status = `Acknowledged by ${V.state.clinicStaffName}`;
         V.logAudit(V.state.clinicStaffName, `Acknowledged triage alert ${item.id} (${item.level})`);
@@ -406,7 +406,7 @@
             <h2 class="card-title">📂 Royal Eye Hospital Patient EHR Roster (${profiles.length})</h2>
             <p class="card-sub">Select any patient chart or search by Vision Pass ID.</p>
           </div>
-          <input type="text" id="uecPassSearch" placeholder="Search Name or Vision Pass ID..." value="${V.esc(cliRt.passSearch)}" style="max-width:240px;" />
+          <input type="text" id="rehPassSearch" placeholder="Search Name or Vision Pass ID..." value="${V.esc(cliRt.passSearch)}" style="max-width:240px;" />
         </div>
         <div class="tab-bar" style="margin-bottom:0;">
           ${profiles.filter((p) => !cliRt.passSearch || (p.name + ' ' + (p.visionPassId || '')).toLowerCase().includes(cliRt.passSearch.toLowerCase())).map((p) => `
@@ -450,8 +450,8 @@
               <div class="list-row"><div class="list-row-left"><div class="list-row-title">Active Meds &amp; Remote Scans (${scans.length})</div><div class="list-row-sub">${prof.medications.map((m) => m.name).join('; ') || 'None'} · Latest: ${scans[0] ? scans[0].module + ' (' + scans[0].riskLevel + ')' : 'None'}</div></div></div>
             </div>
             <div class="cta-row">
-              <button class="btn btn-cyan btn-sm" id="btnUecConsultSummary">✨ Generate EHR Consultation Note</button>
-              <button class="btn btn-sm" id="btnUecExportChart">⬇ Export FHIR Chart</button>
+              <button class="btn btn-cyan btn-sm" id="btnRehConsultSummary">✨ Generate EHR Consultation Note</button>
+              <button class="btn btn-sm" id="btnRehExportChart">⬇ Export FHIR Chart</button>
             </div>
             ${cliRt.consultNote ? `<div class="list-row" style="margin-top:10px;border-color:rgba(16,185,129,0.45);"><div class="list-row-left"><div class="list-row-title">Generated Clinical Summary</div><div class="list-row-sub">${V.esc(cliRt.consultNote)}</div></div></div>` : ''}
           </div>
@@ -463,19 +463,19 @@
               <span class="badge green">Direct Patient Sync</span>
             </div>
             <div class="grid-2" style="gap:8px;margin-bottom:8px;">
-              <input type="text" id="uecErxDrug" placeholder="Medication (e.g., Dorzolamide/Timolol)" />
-              <input type="text" id="uecErxDose" placeholder="Sig (e.g., 1 drop OU twice daily)" />
+              <input type="text" id="rehErxDrug" placeholder="Medication (e.g., Dorzolamide/Timolol)" />
+              <input type="text" id="rehErxDose" placeholder="Sig (e.g., 1 drop OU twice daily)" />
             </div>
-            <button class="btn btn-emerald btn-sm btn-block" id="btnUecIssueErx" style="margin-bottom:12px;">✓ Sign &amp; Deliver Drug e-Rx to Patient App</button>
+            <button class="btn btn-emerald btn-sm btn-block" id="btnRehIssueErx" style="margin-bottom:12px;">✓ Sign &amp; Deliver Drug e-Rx to Patient App</button>
 
             <div style="border-top:1px solid var(--border);padding-top:10px;">
               <div style="font-size:0.78rem;font-weight:800;margin-bottom:8px;">👓 Update Spectacle Prescription (OD / OS Sphere &amp; Lens)</div>
               <div class="grid-3" style="gap:8px;margin-bottom:8px;">
-                <input type="text" id="uecOdSph" value="${V.esc(prof.rx.glasses.odSph)}" placeholder="OD SPH" />
-                <input type="text" id="uecOsSph" value="${V.esc(prof.rx.glasses.osSph)}" placeholder="OS SPH" />
-                <input type="text" id="uecLensType" value="${V.esc(prof.rx.glasses.lensType)}" placeholder="Lens Spec" />
+                <input type="text" id="rehOdSph" value="${V.esc(prof.rx.glasses.odSph)}" placeholder="OD SPH" />
+                <input type="text" id="rehOsSph" value="${V.esc(prof.rx.glasses.osSph)}" placeholder="OS SPH" />
+                <input type="text" id="rehLensType" value="${V.esc(prof.rx.glasses.lensType)}" placeholder="Lens Spec" />
               </div>
-              <button class="btn btn-cyan btn-sm btn-block" id="btnUecUpdateRx">Save &amp; Sync Optical Rx to Patient Passport</button>
+              <button class="btn btn-cyan btn-sm btn-block" id="btnRehUpdateRx">Save &amp; Sync Optical Rx to Patient Passport</button>
             </div>
           </div>
         </div>
@@ -487,8 +487,8 @@
             <span class="badge green">E2EE TLS 1.3</span>
           </div>
           <div class="canvas-stage" style="min-height:190px;max-height:230px;margin-bottom:10px;">
-            <video id="uecTeleVideo" playsinline autoplay muted style="display:none;"></video>
-            <div id="uecTelePh" style="text-align:center;padding:18px;color:#cbd5e1;">
+            <video id="rehTeleVideo" playsinline autoplay muted style="display:none;"></video>
+            <div id="rehTelePh" style="text-align:center;padding:18px;color:#cbd5e1;">
               <div style="font-size:2rem;margin-bottom:6px;">🩺📹</div>
               <div style="font-weight:800;">Doctor Video Console Ready</div>
               <div style="font-size:0.76rem;opacity:0.8;">Connect clinician HD camera or invite retinal/glaucoma co-specialist.</div>
@@ -499,8 +499,8 @@
             </div>
           </div>
           <div class="cta-row" style="margin-bottom:12px;">
-            <button class="btn btn-sm btn-cyan" id="btnUecTeleCam">📹 Start Clinician HD Video</button>
-            <button class="btn btn-sm" id="btnUecTeleSpec">👥 Add Co-Specialist Token</button>
+            <button class="btn btn-sm btn-cyan" id="btnRehTeleCam">📹 Start Clinician HD Video</button>
+            <button class="btn btn-sm" id="btnRehTeleSpec">👥 Add Co-Specialist Token</button>
           </div>
           <div class="chat-box" style="margin-bottom:10px;">
             ${msgs.map((m) => `
@@ -511,14 +511,14 @@
             `).join('')}
           </div>
           <div style="display:flex;gap:8px;">
-            <input type="text" id="uecTeleMsgIn" placeholder="Reply directly to patient’s Patient AI app..." />
-            <button class="btn btn-primary" id="btnUecSendTeleMsg">Send</button>
+            <input type="text" id="rehTeleMsgIn" placeholder="Reply directly to patient’s Patient AI app..." />
+            <button class="btn btn-primary" id="btnRehSendTeleMsg">Send</button>
           </div>
         </div>
       </div>
     `;
 
-    document.getElementById('uecPassSearch').addEventListener('input', (e) => {
+    document.getElementById('rehPassSearch').addEventListener('input', (e) => {
       cliRt.passSearch = e.target.value;
       renderClinicDoctorView(container);
     });
@@ -529,16 +529,16 @@
         V.emit();
       });
     });
-    document.getElementById('btnUecConsultSummary').addEventListener('click', () => {
+    document.getElementById('btnRehConsultSummary').addEventListener('click', () => {
       cliRt.consultNote = `Attending ${V.state.clinicStaffName} (${tenant.name}) reviewed ${prof.name} (${prof.visionPassId}). Current VA ${latest.acuityOd}/${latest.acuityOs}, IOP ${latest.iopOd}/${latest.iopOs} mmHg, Optic C/D ${latest.cdRatio}. Allergies verified (${(prof.allergies || []).join(', ')}). Plan: Continue prescribed ocular therapy & schedule 6-month OCT follow-up.`;
       V.logAudit(V.state.clinicStaffName, `Generated EHR Consultation Summary for ${prof.name}`);
       renderClinicDoctorView(container);
     });
-    document.getElementById('btnUecExportChart').addEventListener('click', () => V.exportDigitalTwinJSON());
+    document.getElementById('btnRehExportChart').addEventListener('click', () => V.exportDigitalTwinJSON());
 
-    document.getElementById('btnUecIssueErx').addEventListener('click', () => {
-      const drug = document.getElementById('uecErxDrug').value.trim();
-      const dose = document.getElementById('uecErxDose').value.trim();
+    document.getElementById('btnRehIssueErx').addEventListener('click', () => {
+      const drug = document.getElementById('rehErxDrug').value.trim();
+      const dose = document.getElementById('rehErxDose').value.trim();
       if (!drug || !dose) { V.toast('Enter both medication name and dosing Sig.'); return; }
       prof.medications.unshift({ id: 'erx-' + Date.now().toString(36), name: `${drug} (Signed e-Rx · ${V.state.clinicStaffName})`, dose, refillDays: 30, morning: false, afternoon: false, evening: false });
       V.logAudit(V.state.clinicStaffName, `Signed & synced e-Rx "${drug}" to ${prof.name}`);
@@ -546,19 +546,19 @@
       V.emit(`New signed e-Prescription from ${V.state.clinicStaffName}`);
     });
 
-    document.getElementById('btnUecUpdateRx').addEventListener('click', () => {
-      prof.rx.glasses.odSph = document.getElementById('uecOdSph').value.trim() || prof.rx.glasses.odSph;
-      prof.rx.glasses.osSph = document.getElementById('uecOsSph').value.trim() || prof.rx.glasses.osSph;
-      prof.rx.glasses.lensType = document.getElementById('uecLensType').value.trim() || prof.rx.glasses.lensType;
+    document.getElementById('btnRehUpdateRx').addEventListener('click', () => {
+      prof.rx.glasses.odSph = document.getElementById('rehOdSph').value.trim() || prof.rx.glasses.odSph;
+      prof.rx.glasses.osSph = document.getElementById('rehOsSph').value.trim() || prof.rx.glasses.osSph;
+      prof.rx.glasses.lensType = document.getElementById('rehLensType').value.trim() || prof.rx.glasses.lensType;
       prof.rx.glasses.issued = new Date().toISOString().slice(0, 10);
       V.logAudit(V.state.clinicStaffName, `Updated Optical Rx (${prof.rx.glasses.odSph}/${prof.rx.glasses.osSph}) for ${prof.name}`);
       V.toast(`✓ Optical Rx synced directly to ${prof.name}’s Digital Vision Passport!`);
       V.emit(`Updated Optical Rx from ${tenant.shortName}`);
     });
 
-    document.getElementById('btnUecTeleCam').addEventListener('click', async () => {
-      const vid = document.getElementById('uecTeleVideo');
-      const ph = document.getElementById('uecTelePh');
+    document.getElementById('btnRehTeleCam').addEventListener('click', async () => {
+      const vid = document.getElementById('rehTeleVideo');
+      const ph = document.getElementById('rehTelePh');
       if (cliRt.teleStream) {
         cliRt.teleStream.getTracks().forEach((tr) => tr.stop());
         cliRt.teleStream = null;
@@ -572,20 +572,20 @@
       } catch (_) { V.toast('Camera permission required for clinician HD video.'); }
     });
 
-    document.getElementById('btnUecTeleSpec').addEventListener('click', () => {
+    document.getElementById('btnRehTeleSpec').addEventListener('click', () => {
       V.state.telemedMessages.push({ tenantId: tenant.id, profileId: prof.id, sender: 'doctor', name: 'Multi-Specialist Bridge', time: 'Just now', text: 'Retinal & Glaucoma Co-Specialist invite token: REH-SPEC-' + Math.floor(1000 + Math.random() * 8999) });
       V.emit('Co-specialist conference bridge ready');
     });
 
     const sendDocMsg = () => {
-      const txt = document.getElementById('uecTeleMsgIn').value.trim();
+      const txt = document.getElementById('rehTeleMsgIn').value.trim();
       if (!txt) return;
       V.state.telemedMessages.push({ tenantId: tenant.id, profileId: prof.id, sender: 'doctor', name: V.state.clinicStaffName, time: 'Just now', text: txt });
       V.logAudit(V.state.clinicStaffName, `Sent telemed message to ${prof.name}`);
       V.emit(`New message from ${V.state.clinicStaffName}`);
     };
-    document.getElementById('btnUecSendTeleMsg').addEventListener('click', sendDocMsg);
-    document.getElementById('uecTeleMsgIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendDocMsg(); });
+    document.getElementById('btnRehSendTeleMsg').addEventListener('click', sendDocMsg);
+    document.getElementById('rehTeleMsgIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendDocMsg(); });
   }
 
   /* ------------------------------------------------------------------------
@@ -683,7 +683,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. KEELER OEM EQUIPMENT, OPTICAL STOCK & BIOMEDICAL ENGINEERING DESK
+     5. ROYAL EYE DIAGNOSTIC EQUIPMENT, OPTICAL STOCK & BIOMEDICAL ENGINEERING DESK
      ------------------------------------------------------------------------ */
   function renderClinicInventoryView(container) {
     const V = window.REHVision;
@@ -692,9 +692,9 @@
 
     container.innerHTML = `
       <section class="hero-banner">
-        <div class="eyebrow"><span class="pulse-dot"></span> KEELER UK AUTHORIZED DISTRIBUTOR · INVENTORY &amp; BIOMEDICAL DESK</div>
+        <div class="eyebrow"><span class="pulse-dot"></span> ROYAL EYE HOSPITAL ABUJA · DIAGNOSTIC INVENTORY &amp; BIOMEDICAL DESK</div>
         <h1 class="hero-title">Ophthalmic Equipment Stock &amp; Engineering Workbench</h1>
-        <p class="hero-lead">Live stock control across Canon OCT, Heine, Welch Allyn, iCare, Volk, Canon, Sonomed, Optical Frames, and Pharmacy drops — plus nationwide hospital calibration &amp; repair tickets.</p>
+        <p class="hero-lead">Live stock control across Canon Spectral-Domain OCT, Surgical Phaco-Laser Sets, Diagnostic Slit Lamps, Pachymetry/IOP, Optical Frames, and Pharmacy eye drops — plus nationwide hospital calibration &amp; repair tickets.</p>
       </section>
 
       <div class="card" style="margin-bottom:14px;">
@@ -908,14 +908,14 @@
               <div class="list-row"><div class="list-row-left"><div class="list-row-title">${V.esc(d.device)}</div><div class="list-row-sub">${V.esc(d.date)} · ${V.esc(d.patientName)}: ${V.esc(d.summary)}</div></div><span class="badge green">Synced</span></div>
             `).join('')}
           </div>
-          <button class="btn btn-sm btn-cyan" id="btnUecIngestOct">⬇ Ingest Canon OCT / Spectral-Domain OCT for ${V.esc(prof.name)}</button>
+          <button class="btn btn-sm btn-cyan" id="btnRehIngestOct">⬇ Ingest Canon OCT / Spectral-Domain OCT for ${V.esc(prof.name)}</button>
         </div>
 
         <div class="card">
           <div class="card-header"><h2 class="card-title">🔐 Zero-Trust Vault &amp; Audit Log</h2><span class="badge green">${V.state.auditLog.length} Events</span></div>
           <div class="list-row" style="margin-bottom:10px;">
             <div class="list-row-left"><div class="list-row-title">Workstation PIN Lock (PIN: <code>${V.esc(V.state.pinCode)}</code>)</div><div class="list-row-sub">Auto-lock clinical EHR charts between consultations.</div></div>
-            <button class="btn btn-sm ${V.state.pinLockEnabled ? 'btn-emerald' : 'btn-cyan'}" id="btnUecPinToggle">${V.state.pinLockEnabled ? 'Armed ✓' : 'Enable Lock'}</button>
+            <button class="btn btn-sm ${V.state.pinLockEnabled ? 'btn-emerald' : 'btn-cyan'}" id="btnRehPinToggle">${V.state.pinLockEnabled ? 'Armed ✓' : 'Enable Lock'}</button>
           </div>
           <div class="stack" style="gap:6px;max-height:240px;overflow-y:auto;">
             ${V.state.auditLog.slice(0, 14).map((a) => `<div class="list-row"><div class="list-row-left"><div class="list-row-title">${V.esc(a.actor)}</div><div class="list-row-sub">${V.esc(a.time)} · ${V.esc(a.action)}</div></div></div>`).join('')}
@@ -924,7 +924,7 @@
       </div>
     `;
 
-    document.getElementById('btnUecIngestOct').addEventListener('click', () => {
+    document.getElementById('btnRehIngestOct').addEventListener('click', () => {
       V.state.deviceImports.unshift({
         id: 'DEV-' + Date.now().toString().slice(-4),
         tenantId: 'reh-flagship',
@@ -939,7 +939,7 @@
       V.emit(`New OCT / Canon OCT diagnostic image synced`);
     });
 
-    document.getElementById('btnUecPinToggle').addEventListener('click', () => {
+    document.getElementById('btnRehPinToggle').addEventListener('click', () => {
       V.state.pinLockEnabled = !V.state.pinLockEnabled;
       V.toast(V.state.pinLockEnabled ? 'Workstation PIN lock enabled!' : 'Workstation PIN lock disabled.');
       V.emit();
@@ -1076,7 +1076,7 @@
     });
   }
 
-  window.UECClinicOS = {
+  window.REHClinicOS = {
     renderClinicCommandView,
     renderClinicInboxView,
     renderClinicDoctorView,

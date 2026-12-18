@@ -4,59 +4,353 @@
   <meta charset="utf-8">
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#04122B">
-  <title>Care Package &amp; Eyewear Detail — Royal Eye Hospital &amp; Medical Centre, Abuja</title>
-  <meta name="description" content="Detailed clinical specification and instant booking for Royal Eye Hospital & Medical Centre care packages and optical frames.">
+  <meta name="theme-color" content="#040D24">
+  <title>Product Specifications &amp; Clinical Details — Royal Eye Hospital & Medical Centre</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.1">
-  
+  <link rel="stylesheet" href="styles.css?v=2.0">
+  <style>
+    .pd-shell { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+    .pd-gallery-card { background: #ffffff; border: 1px solid var(--line); border-radius: 26px; padding: 26px; box-shadow: 0 20px 54px -26px rgba(4,13,36,0.16); position: sticky; top: 96px; }
+    .pd-stage { aspect-ratio: 4 / 3; background: #ffffff; border-radius: 18px; border: 1px solid rgba(4,13,36,0.07); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 18px; position: relative; cursor: zoom-in; }
+    .pd-stage img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .35s ease; }
+    .pd-stage.zoomed img { transform: scale(1.48); cursor: zoom-out; }
+    .pd-trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .pd-trust-pill { background: #f6f9fe; border: 1px solid #dce6f5; border-radius: 14px; padding: 11px 12px; font-size: 0.76rem; font-weight: 700; color: #0a1b44; line-height: 1.35; }
+    .pd-info-card { background: #ffffff; border: 1px solid var(--line); border-radius: 26px; padding: 28px; box-shadow: 0 16px 44px -24px rgba(4,13,36,0.12); }
+    .pd-price-box { background: linear-gradient(135deg, #040d24 0%, #0e245c 100%); color: #ffffff; border-radius: 20px; padding: 20px 22px; margin: 18px 0; }
+    .pd-qty-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 18px 0 12px; }
+    .pd-qty-box { display: inline-flex; align-items: center; border: 1.5px solid var(--line-strong); border-radius: 999px; overflow: hidden; background: #fff; }
+    .pd-qty-box button { width: 38px; height: 42px; border: 0; background: #f3f6fc; font-size: 1.1rem; font-weight: 900; color: #040d24; cursor: pointer; }
+    .pd-qty-box input { width: 56px; height: 42px; border: 0; text-align: center; font-weight: 900; font-size: 0.96rem; color: #040d24; }
+    .pd-spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 14px; }
+    .pd-spec-cell { background: #f8fafd; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+    .pd-spec-cell span { display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .pd-spec-cell strong { display: block; font-size: 0.88rem; color: #040d24; margin-top: 3px; }
+    .pd-ai-card { margin-top: 26px; background: linear-gradient(155deg, #06132f 0%, #0d255b 100%); color: #ffffff; border-radius: 24px; padding: 24px; border: 1px solid rgba(125,211,252,0.28); }
+    .pd-ai-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 14px; }
+    .pd-ai-chip { background: rgba(255,255,255,0.10); border: 1px solid rgba(148,194,255,0.32); color: #e2eeff; border-radius: 999px; padding: 7px 13px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all .18s; }
+    .pd-ai-chip:hover { background: rgba(56,189,248,0.24); border-color: #7dd3fc; color: #fff; }
+    .pd-ai-reply { margin-top: 14px; padding: 15px 17px; border-radius: 16px; background: rgba(4,11,29,0.55); border: 1px solid rgba(125,211,252,0.24); font-size: 0.88rem; line-height: 1.6; color: #e2eeff; white-space: pre-wrap; display: none; }
+    @media (max-width: 960px) { .pd-shell { grid-template-columns: 1fr; } .pd-gallery-card { position: static; } .pd-trust-strip { grid-template-columns: 1fr; } }
+  </style>
 </head>
-<body>
+<body class="co-page-bg">
   <div id="rehHeaderHost"></div>
+
   <main>
-    <section class="sec" style="padding:110px 0 74px;">
+    <section class="page-hero" style="padding:106px 0 40px;">
       <div class="wrap">
-        <div style="margin-bottom:18px;"><a href="shop" class="btn btn-outline btn-sm">← Back to Care &amp; Optical Store</a></div>
-        <div id="prodDetailHost"></div>
+        <div class="breadcrumb" id="pdBreadcrumb"><a href="./">Home</a> <span>/</span> <a href="shop">Live Stock Catalog</a> <span>/</span> <span>Product Details</span></div>
+        <div class="eyebrow"><i class="live-pulse-dot"></i><span>Factory-Serialized Authentic Stock · Real-Time Inventory &amp; Backorder Guarantee · AI Advisor</span></div>
+        <h1 id="pdHeroTitle" style="font-size:clamp(1.7rem,3.3vw,2.6rem);">Loading Product Specifications…</h1>
+      </div>
+    </section>
+
+    <section class="sec" style="padding:36px 0 80px;">
+      <div class="wrap">
+        <div id="pdLoading" class="co-section-card" style="text-align:center; padding:48px 24px;">
+          <div style="font-size:2rem; margin-bottom:8px;">🔬</div>
+          <strong>Fetching live clinical specifications &amp; studio photography…</strong>
+        </div>
+
+        <div id="pdMain" style="display:none;">
+          <div class="pd-shell">
+            <!-- LEFT: STUDIO GALLERY -->
+            <div class="pd-gallery-card">
+              <div class="pd-stage" id="pdStage" title="Click to toggle zoom">
+                <img id="pdMainImg" src="" alt="Product Photo">
+                <span class="prod-badge" id="pdBrandBadge">—</span>
+                <span class="prod-brand-pill" id="pdSkuBadge">—</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:0.78rem; color:var(--muted); font-weight:700;">
+                <span>🔍 Click studio image to zoom</span>
+                <span id="pdStockBadge" class="stock-pill">—</span>
+              </div>
+              <div class="pd-trust-strip">
+                <div class="pd-trust-pill">🛡️ Factory OEM Warranty &amp; Calibration</div>
+                <div class="pd-trust-pill">🚚 Insured 36-State &amp; DHL Air Freight</div>
+                <div class="pd-trust-pill">⏳ Guaranteed Backorder Scheduling</div>
+              </div>
+            </div>
+
+            <!-- RIGHT: DETAILS, PRICING, ACTIONS -->
+            <div class="pd-info-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="bento-pill" id="pdCatPill">—</span>
+                <span style="font-size:0.8rem; font-weight:800; color:var(--muted);" id="pdSerialLine">S/N #—</span>
+              </div>
+              <h2 id="pdTitle" style="font-size:clamp(1.45rem,2.4vw,1.95rem); margin:10px 0 8px; color:#040d24;">—</h2>
+              <p id="pdShortDesc" style="color:var(--ink-2); font-size:0.93rem; line-height:1.6; margin:0;"></p>
+
+              <div class="pd-price-box">
+                <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap;">
+                  <div>
+                    <div style="font-size:0.72rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#7dd3fc;">OFFICIAL CATALOG PRICE</div>
+                    <div id="pdPriceDisplay" style="font-family:var(--font-display); font-size:2rem; font-weight:900; color:#ffffff; margin-top:2px;">—</div>
+                  </div>
+                  <div style="text-align:right; font-size:0.8rem; color:#cbd5e1;">
+                    <div id="pdAvailLine" style="font-weight:800; color:#6ee7b7;">—</div>
+                    <div>Backorder Est: <strong id="pdLeadTime" style="color:#fde68a;">—</strong></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="pdSplitNotice" style="display:none; padding:11px 14px; border-radius:14px; background:#fffbeb; border:1px solid #fde68a; color:#92400e; font-size:0.82rem; font-weight:700; margin-bottom:14px;"></div>
+
+              <div class="pd-qty-row">
+                <div class="pd-qty-box">
+                  <button type="button" id="pdQtyMinus" aria-label="Decrease quantity">−</button>
+                  <input id="pdQtyInput" type="number" min="1" max="500" value="1" aria-label="Order quantity">
+                  <button type="button" id="pdQtyPlus" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" id="pdAddCartBtn" class="btn btn-primary btn-flash" style="flex:1 1 200px;">🛒 Add to Cart &amp; Preview</button>
+                <button type="button" id="pdBuyNowBtn" class="btn btn-navy" style="flex:1 1 170px;">⚡ Review Cart &amp; Checkout →</button>
+              </div>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;">
+                <button type="button" id="pdWishBtn" class="btn btn-outline btn-sm">❤️ Save to Account Wishlist</button>
+                <a id="pdDemoLink" href="book?type=demo" class="btn btn-outline btn-sm">📅 Book Showroom Demo / Fitting</a>
+                <a id="pdWaLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">💬 WhatsApp Quote</a>
+              </div>
+
+              <div style="border-top:1px solid var(--line); padding-top:18px;">
+                <h3 style="margin:0 0 6px; font-size:1.05rem;">Clinical &amp; Procurement Specifications</h3>
+                <div class="pd-spec-grid" id="pdSpecsGrid"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LIVE AI CLINICAL & PROCUREMENT ADVISOR -->
+          <div class="pd-ai-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+              <div>
+                <span style="display:inline-block; padding:4px 11px; border-radius:999px; background:rgba(56,189,248,0.2); border:1px solid rgba(125,211,252,0.45); color:#7dd3fc; font-size:0.72rem; font-weight:900; letter-spacing:0.06em;">🧠 LIVE WORKERS AI · PRODUCT SPECIALIST</span>
+                <h3 style="color:#fff; margin:8px 0 4px; font-size:1.3rem;">Ask Our Ophthalmic AI Advisor About This Equipment</h3>
+                <p style="margin:0; color:#cbd5e1; font-size:0.86rem;">Instant clinical compatibility, required consumables, hospital LPO guidance, and warranty answers backed by our live database.</p>
+              </div>
+            </div>
+            <div class="pd-ai-chips">
+              <button type="button" class="pd-ai-chip" data-q="What are the clinical uses, calibration requirements, and warranty coverage for this product?">📋 Clinical Uses &amp; Warranty</button>
+              <button type="button" class="pd-ai-chip" data-q="What essential consumables, accessories, or tables from Royal Eye Hospital pair best with this product?">🧩 Compatible Accessories</button>
+              <button type="button" class="pd-ai-chip" data-q="Explain hospital LPO procurement, biomedical installation, and delivery timeline for this item in Nigeria.">🏥 Hospital LPO &amp; Setup</button>
+              <button type="button" class="pd-ai-chip" data-q="If I order more than available stock, how does backorder split shipping work for this item?">⏳ Backorder Split Policy</button>
+            </div>
+            <form id="pdAiForm" style="display:flex; gap:10px; flex-wrap:wrap;">
+              <input id="pdAiInput" type="text" placeholder="Ask anything about this instrument, clinical specs, spares, or pricing…" style="flex:1 1 260px; padding:12px 16px; border-radius:999px; border:1px solid rgba(148,194,255,0.35); background:rgba(255,255,255,0.10); color:#fff; font-weight:600;">
+              <button type="submit" id="pdAiSubmit" class="btn btn-white-glow btn-sm">Ask AI Advisor →</button>
+            </form>
+            <div id="pdAiReply" class="pd-ai-reply"></div>
+          </div>
+
+          <!-- COMPLEMENTARY & RELATED PRODUCTS -->
+          <div style="margin-top:44px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-bottom:20px;">
+              <div>
+                <span class="bento-pill">AI-MATCHED CLINICAL PAIRINGS</span>
+                <h2 style="margin:6px 0 0; font-size:clamp(1.35rem,2.4vw,1.9rem);">Recommended Complementary Equipment &amp; Supplies</h2>
+              </div>
+              <a href="shop" class="btn btn-outline btn-sm">Browse All 20 Packages &amp; Frames →</a>
+            </div>
+            <div class="products-grid" id="pdRelatedGrid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));"></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
+
   <div id="rehFooterHost"></div>
-  <script src="tenant-config.js?v=1.0"></script>
-  <script src="core.js?v=1.1"></script>
+
+  <script src="tenant-config.js?v=2.0"></script>
+  <script src="core.js?v=2.0"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      REH.mountShell('shop', { darkHeroTop: false });
-      
-      const id = Number(new URLSearchParams(location.search).get('id') || 101);
-      const item = REH.getCatalog().find((x) => x.id === id) || REH.getCatalog()[0];
-      function draw() {
-        document.getElementById('prodDetailHost').innerHTML = `
-          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:30px; background:#fff; border:1px solid #dbe5f1; border-radius:26px; padding:28px; box-shadow:0 22px 54px -26px rgba(4,18,43,0.16);">
-            <div style="border-radius:18px; overflow:hidden; background:#f4f8fb;"><img src="${item.image_url}" alt="${item.description}" style="width:100%; height:100%; max-height:420px; object-fit:cover; display:block;"></div>
-            <div>
-              <span class="royal-gold-pill on-light">${item.brand} · ${item.sku}</span>
-              <h1 style="font-size:clamp(1.5rem,2.6vw,2.15rem); margin:12px 0 10px;">${item.description}</h1>
-              <div style="font-family:var(--font-display); font-size:2rem; font-weight:900; color:#0b3b8c; margin-bottom:14px;">${REH.formatMoney(item.unit_price)}</div>
-              <p style="color:#334155; line-height:1.68; margin:0 0 18px;">${item.short_desc}</p>
-              <div style="padding:14px 16px; border-radius:14px; background:#f4f8fb; border:1px solid #dbe5f1; font-size:0.84rem; margin-bottom:20px; line-height:1.6;">
-                <div>✓ <strong>Campus:</strong> Lifecamp / Jabi Flagship Complex, Abuja (Wheelchair &amp; Lift Accessible)</div>
-                <div>✓ <strong>Availability:</strong> ${item.backorder_lead_time || 'Same-Day / In Stock'}</div>
-                <div>✓ <strong>Payment:</strong> Cashless Card/NFC POS, Corporate Transfer, Paystack, PayPal &amp; 24+ HMOs</div>
+    let currentProduct = null;
+
+    function updateQtySplitHint() {
+      if (!currentProduct) return;
+      const qty = Math.max(1, Number(document.getElementById('pdQtyInput').value || 1));
+      const avail = Number(currentProduct.quantity || 0);
+      const box = document.getElementById('pdSplitNotice');
+      if (avail <= 0) {
+        box.style.display = 'block';
+        box.innerHTML = `⏳ <strong>Backorder Reservation:</strong> All <strong>${qty}</strong> unit(s) will be scheduled on guaranteed OEM backorder (Est. ${currentProduct.backorder_lead_time}).`;
+      } else if (qty > avail) {
+        box.style.display = 'block';
+        box.innerHTML = `⚡ <strong>Smart Split Fulfillment:</strong> <strong>${avail}</strong> unit(s) dispatch immediately from Lifecamp HQ + <strong>${qty - avail}</strong> unit(s) scheduled on backorder (Est. ${currentProduct.backorder_lead_time}).`;
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    function renderProductView(prod, specs, related) {
+      currentProduct = prod;
+      document.title = `${prod.description} — Royal Eye Hospital & Medical Centre`;
+      document.getElementById('pdHeroTitle').textContent = prod.description;
+      document.getElementById('pdBreadcrumb').innerHTML = `<a href="./">Home</a> <span>/</span> <a href="shop">Shop</a> <span>/</span> <a href="shop?cat=${encodeURIComponent(prod.category)}">${prod.catLabel || prod.category}</a> <span>/</span> <span>${prod.description}</span>`;
+
+      const imgEl = document.getElementById('pdMainImg');
+      imgEl.src = REH.resolveProductImage(prod.image_url, prod.description, prod.brand, prod.category, prod.sku);
+      imgEl.alt = prod.description;
+      imgEl.onerror = () => {
+        if (!imgEl.dataset.aiTried) {
+          imgEl.dataset.aiTried = '1';
+          imgEl.src = REH.resolveAutoProductPhotoUrl(prod.description, prod.brand, prod.category, prod.sku);
+        }
+      };
+
+      document.getElementById('pdBrandBadge').textContent = prod.brand;
+      document.getElementById('pdSkuBadge').textContent = prod.sku;
+      const isBo = Number(prod.quantity) <= 0;
+      const sb = document.getElementById('pdStockBadge');
+      sb.className = 'stock-pill ' + (isBo ? 'backorder' : (prod.quantity <= 2 ? 'low' : ''));
+      sb.textContent = isBo ? `⏳ Backorder Open · ${prod.backorder_lead_time}` : `✓ In Stock: ${prod.quantity} Available`;
+
+      document.getElementById('pdCatPill').textContent = (prod.catLabel || prod.category || '').toUpperCase();
+      document.getElementById('pdSerialLine').textContent = `S/N #${prod.sn} · ${prod.sku}`;
+      document.getElementById('pdTitle').textContent = prod.description;
+      document.getElementById('pdShortDesc').textContent = prod.short_desc || `Official Royal Eye Hospital & Medical Centre authentic clinical supply (${prod.brand}).`;
+      document.getElementById('pdPriceDisplay').textContent = Number(prod.unit_price) > 0 ? REH.formatMoney(prod.unit_price) : 'Request Quote / Call HQ';
+      document.getElementById('pdAvailLine').textContent = isBo ? 'Backorder Reservation Available' : `${prod.quantity} Unit(s) Ready at Lifecamp HQ`;
+      document.getElementById('pdLeadTime').textContent = prod.backorder_lead_time || '2–3 Weeks';
+
+      const isFrame = prod.category === 'optical_frames';
+      document.getElementById('pdDemoLink').href = isFrame ? `book?type=optical&frame=${encodeURIComponent(prod.sku)}` : `book?type=demo&item=${encodeURIComponent(prod.description)}`;
+      document.getElementById('pdDemoLink').textContent = isFrame ? '👓 Book Free Clinic Frame Fitting' : '📅 Book Live Showroom Demo';
+      document.getElementById('pdWaLink').href = `https://wa.me/${REH.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hello Royal Eye Hospital, I am viewing ${prod.description} (SKU: ${prod.sku}, Price: ${REH.formatMoney(prod.unit_price, 'NGN')}) and would like a formal quote / availability confirmation.`)}`;
+
+      document.getElementById('pdSpecsGrid').innerHTML = (specs || []).map((s) => `
+        <div class="pd-spec-cell">
+          <span>${s.label}</span>
+          <strong>${s.value}</strong>
+        </div>`).join('');
+
+      document.getElementById('pdRelatedGrid').innerHTML = (related || []).map((r) => {
+        const rImg = REH.resolveProductImage(r.image_url, r.description, r.brand, r.category, r.sku);
+        const rBo = Number(r.quantity) <= 0;
+        return `
+          <article class="product-card">
+            <a href="product?id=${r.id}&sku=${encodeURIComponent(r.sku)}" class="prod-img-wrap" style="display:block;">
+              <img src="${rImg}" alt="${r.description}" loading="lazy">
+              <span class="prod-badge">${r.brand}</span>
+              <span class="prod-brand-pill">S/N #${r.sn}</span>
+            </a>
+            <div class="prod-body">
+              <h3 class="prod-title"><a href="product?id=${r.id}&sku=${encodeURIComponent(r.sku)}" style="color:inherit;text-decoration:none;">${r.description}</a></h3>
+              <div class="prod-price-row">
+                <span class="prod-price">${Number(r.unit_price) > 0 ? REH.formatMoney(r.unit_price) : 'Quote'}</span>
+                <span class="stock-pill ${rBo ? 'backorder' : ''}">${rBo ? 'Backorder' : 'In Stock: ' + r.quantity}</span>
               </div>
-              <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary btn-lg" onclick="REH.addToCart(${item.id}, 1)">+ Add to Care Bag</button>
-                <a href="checkout" class="btn btn-navy btn-lg" onclick="REH.addToCart(${item.id}, 1)">Proceed to Checkout →</a>
+              <div style="display:flex;gap:8px;margin-top:8px;">
+                <a href="product?id=${r.id}&sku=${encodeURIComponent(r.sku)}" class="btn btn-outline btn-sm" style="flex:1;text-align:center;">View Details</a>
+                <button type="button" class="btn btn-primary btn-sm" onclick="REH.addToCart(${r.id}, 1)">+ Cart</button>
               </div>
             </div>
-          </div>`;
+          </article>`;
+      }).join('');
+
+      updateQtySplitHint();
+      document.getElementById('pdLoading').style.display = 'none';
+      document.getElementById('pdMain').style.display = 'block';
+    }
+
+    async function askProductAi(question) {
+      if (!currentProduct) return;
+      const box = document.getElementById('pdAiReply');
+      const btn = document.getElementById('pdAiSubmit');
+      box.style.display = 'block';
+      box.textContent = '🧠 Analyzing clinical specifications & live Royal Eye Hospital inventory…';
+      btn.disabled = true;
+      try {
+        const res = await REH.api('ai/assist', {
+          method: 'POST',
+          body: { mode: 'concierge', product_id: currentProduct.id, query: question }
+        });
+        box.textContent = res.answer || 'Please call Lifecamp / Jabi HQ at +234 813 883 2696 for detailed engineering specs.';
+      } catch (err) {
+        box.textContent = err.message || 'AI Advisor temporarily busy. Call +234 813 883 2696 or message WhatsApp.';
+      } finally {
+        btn.disabled = false;
       }
-      draw();
-      window.addEventListener('reh:currency-change', draw);
-    
+    }
+
+    async function loadProduct() {
+      const params = new URLSearchParams(window.location.search);
+      const id = Number(params.get('id') || 0);
+      const sku = params.get('sku') || '';
+      if (!id && !sku) { window.location.href = 'shop'; return; }
+      try {
+        const q = id ? `product?id=${id}` : `product?sku=${encodeURIComponent(sku)}`;
+        const res = await REH.api(q);
+        renderProductView(res.product, res.specs, res.related);
+      } catch {
+        await REH.ready;
+        const found = REH.getProducts().find((x) => (id && x.id === id) || (sku && x.sku === sku));
+        if (!found) {
+          document.getElementById('pdLoading').innerHTML = `<h3>Product not found</h3><p style="color:var(--muted);">Return to our 82-item live catalog.</p><a href="shop" class="btn btn-primary btn-sm">Browse Catalog →</a>`;
+          return;
+        }
+        renderProductView(found, [
+          { label: 'SKU', value: found.sku },
+          { label: 'Manufacturer', value: found.brand },
+          { label: 'Backorder Lead Time', value: found.backorder_lead_time }
+        ], REH.getProducts().filter((x) => x.id !== found.id && x.category === found.category).slice(0, 4));
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      REH.mountShell('shop', { darkHeroTop: true });
+      document.getElementById('pdStage').addEventListener('click', (e) => e.currentTarget.classList.toggle('zoomed'));
+      document.getElementById('pdQtyMinus').addEventListener('click', () => {
+        const inp = document.getElementById('pdQtyInput');
+        inp.value = Math.max(1, Number(inp.value || 1) - 1);
+        updateQtySplitHint();
+      });
+      document.getElementById('pdQtyPlus').addEventListener('click', () => {
+        const inp = document.getElementById('pdQtyInput');
+        inp.value = Math.min(500, Number(inp.value || 1) + 1);
+        updateQtySplitHint();
+      });
+      document.getElementById('pdQtyInput').addEventListener('input', updateQtySplitHint);
+
+      document.getElementById('pdAddCartBtn').addEventListener('click', () => {
+        if (!currentProduct) return;
+        const qty = Math.max(1, Number(document.getElementById('pdQtyInput').value || 1));
+        REH.addToCart(currentProduct.id, qty);
+      });
+      document.getElementById('pdBuyNowBtn').addEventListener('click', () => {
+        if (!currentProduct) return;
+        const qty = Math.max(1, Number(document.getElementById('pdQtyInput').value || 1));
+        REH.addToCart(currentProduct.id, qty, true);
+        window.location.href = 'cart';
+      });
+      document.getElementById('pdWishBtn').addEventListener('click', async () => {
+        if (!currentProduct) return;
+        if (!REH.getUser()) { REH.openLoginDrawer('login'); return; }
+        try {
+          const r = await REH.api('wishlist/toggle', { method: 'POST', body: { inventory_id: currentProduct.id } });
+          REH.showToast(r.saved ? '❤️ Saved to your account wishlist!' : 'Removed from wishlist.');
+          document.getElementById('pdWishBtn').textContent = r.saved ? '♥ Saved in Wishlist' : '❤️ Save to Account Wishlist';
+        } catch (err) { REH.showToast(err.message); }
+      });
+
+      document.querySelectorAll('.pd-ai-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('pdAiInput').value = btn.dataset.q;
+          askProductAi(btn.dataset.q);
+        });
+      });
+      document.getElementById('pdAiForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = document.getElementById('pdAiInput').value.trim();
+        if (q) askProductAi(q);
+      });
+
+      window.addEventListener('reh:currency-change', () => {
+        if (currentProduct) document.getElementById('pdPriceDisplay').textContent = Number(currentProduct.unit_price) > 0 ? REH.formatMoney(currentProduct.unit_price) : 'Request Quote';
+      });
+      loadProduct();
     });
   </script>
 </body>

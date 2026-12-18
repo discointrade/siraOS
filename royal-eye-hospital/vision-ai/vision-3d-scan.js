@@ -1103,7 +1103,7 @@
     });
   }
 
-  window.UEC3DScan = {
+  window.REH3DScan = {
     SCREENING_MODULES,
     renderTwinView,
     renderSmartScanView,

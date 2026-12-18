@@ -600,7 +600,7 @@
         <div class="grid-3" style="gap:10px;margin-bottom:12px;">
           <div class="field"><label>Clinic / Optometry Name *</label><input type="text" id="pobName" placeholder="e.g., Apex Vision Optical Clinic" /></div>
           <div class="field"><label>Lead Doctor / Optometrist *</label><input type="text" id="pobMd" placeholder="e.g., Dr. Tunde Adeyemi, OD" /></div>
-          <div class="field"><label>City &amp; Country *</label><input type="text" id="pobCity" placeholder="e.g., Ikeja, Abuja / London UK" /></div>
+          <div class="field"><label>City &amp; Country *</label><input type="text" id="pobCity" placeholder="e.g., Lifecamp, Abuja FCT / London UK" /></div>
           <div class="field"><label>Clinic Hotline / WhatsApp *</label><input type="tel" id="pobPhone" placeholder="e.g., 0803 555 0199" /></div>
           <div class="field"><label>Official Email *</label><input type="email" id="pobEmail" placeholder="care@apexvision.com" /></div>
           <div class="field"><label>ODORBN / MDCN License No.</label><input type="text" id="pobLic" placeholder="e.g., ODORBN-48210" /></div>
@@ -655,7 +655,7 @@
     });
   }
 
-  window.UECPartnerPro = {
+  window.REHPartnerPro = {
     renderPartnerDashboardView,
     renderPartnerInboxView,
     renderPartnerDoctorView,

@@ -4,129 +4,773 @@
   <meta charset="utf-8">
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#04122B">
-  <title>Book a Department Appointment Online — Royal Eye Hospital &amp; Medical Centre, Abuja</title>
-  <meta name="description" content="Book Ophthalmology, Phaco-Laser Cataract, Canon OCT, Dental, Pediatrics, OB/GYN, Cardiology, ENT, Physiotherapy, X-Ray or Lab visits at Royal Eye Hospital Abuja.">
+  <meta name="theme-color" content="#040D24">
+  <title>Book Medical Eye Checkup, Demo or Consultation — Royal Eye Hospital & Medical Centre</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.1">
-  
+  <link rel="stylesheet" href="styles.css?v=2.0">
 </head>
 <body>
   <div id="rehHeaderHost"></div>
+
   <main>
-    <section class="page-hero" style="padding:118px 0 58px; background:radial-gradient(880px 440px at 14% 12%, rgba(30,126,62,0.30), transparent 60%), radial-gradient(860px 460px at 90% 10%, rgba(11,59,140,0.44), transparent 62%), #04122b;">
+    <section class="page-hero">
       <div class="wrap">
-        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Book Appointment</span></div>
-        <div style="margin-bottom:10px;"><span class="royal-gold-pill">Lifecamp / Jabi, Abuja · Online Booking</span></div>
-        <h1 style="color:#fff;">Book Your <span style='color:#6ee7b7;'>Department Visit</span> Online.</h1>
-        <p style="color:rgba(226,238,255,0.88); max-width:64ch;">Clinic Hours: Mon 9:00 AM–5:30 PM · Tue–Fri 9:00 AM–5:00 PM · Sat 10:00 AM–4:00 PM · Online Service Desk: Mon–Fri 9:00 AM–5:00 PM.</p>
+        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Book Visit &amp; Calendar Scheduling</span></div>
+        <div class="eyebrow"><i class="live-pulse-dot"></i><span>4 Official Abuja Hubs · Live AI Clinical Triage · Royal Eye Hospital Abuja Calendar Sync · .ICS</span></div>
+        <h1>Schedule Your <span class="hl-crimson">Eye Checkup</span>, Demo or Consultation.</h1>
+        <p>Reserve a clinical eye examination, glaucoma IOP screening, bespoke frame fitting, Canon OCT equipment showroom demo, or specialist eye consultation across Lifecamp / Jabi HQ, Ophthalmic Laser Wing, Multi-Specialty Wing, and Online Tele-Care Desk.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-white-glow btn-flash" id="tabNewBookingBtn">📅 New Appointment</button>
+          <button type="button" class="btn btn-glass-light" id="tabLookupBtn">🔎 Lookup Existing Booking</button>
+        </div>
       </div>
     </section>
-    <section class="sec" style="padding:52px 0 78px;">
-      <div class="wrap" style="max-width:920px;">
-        <div id="bookFormCard" style="background:#fff; border:1px solid #dbe5f1; border-radius:26px; padding:30px; box-shadow:0 22px 54px -26px rgba(4,18,43,0.16);">
-          <form id="rehBookForm">
-            <div class="form-grid">
-              <div class="field"><label>Patient Full Name *</label><input id="bName" type="text" required placeholder="e.g. Ibrahim Musa"></div>
-              <div class="field"><label>Phone / WhatsApp *</label><input id="bPhone" type="tel" required placeholder="e.g. +234 813 883 2696"></div>
-              <div class="field"><label>Email Address *</label><input id="bEmail" type="email" required placeholder="patient@email.com"></div>
-              <div class="field">
-                <label>Clinical Department *</label>
-                <select id="bDept" required>
-                  <option>Ophthalmology &amp; General Eye Checkup</option>
-                  <option>Canon OCT, Glaucoma &amp; Diabetic Retina Screening</option>
-                  <option>Phaco-Laser / SICS Cataract Surgical Evaluation</option>
-                  <option>Paediatric Eye Clinic (Child Vision &amp; Squint)</option>
-                  <option>Optical Boutique &amp; Contact Lens Fitting</option>
-                  <option>Dental Clinic &amp; Oral Surgery</option>
-                  <option>Pediatrics &amp; Family Primary Care</option>
-                  <option>Obstetrics &amp; Gynecology (Pregnancy Clinic)</option>
-                  <option>Cardiology &amp; Hypertension Clinic</option>
-                  <option>Urology / ENT / Traumatology</option>
-                  <option>Physiotherapy &amp; Pain Management</option>
-                  <option>X-Ray, Ultrasonography &amp; Clinical Lab</option>
-                  <option>Emergency Eye / Medical Triage</option>
-                </select>
+
+    <section class="sec">
+      <div class="wrap">
+        <!-- NEW APPOINTMENT WORKSPACE -->
+        <div id="bookingNewWorkspace" style="display:flex; flex-direction:column; gap:26px;">
+          <!-- REAL CLASSIC OPTICAL FRAMES & EYEWEAR GALLERY FOR FREE CLINIC FITTING -->
+          <div id="opticalFittingShowcase" class="frames-boutique-sec" style="border-radius:28px; padding:clamp(22px,3vw,34px); margin-bottom:0; display:none; order:3; scroll-margin-top:92px;">
+            <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:22px;">
+              <div>
+                <span class="bento-pill" style="background:rgba(253,224,71,0.16); color:#fde68a; border:1px solid rgba(253,224,71,0.34);">👓 ROYAL EYE OPTICAL BOUTIQUE · REAL CLINIC EYEWEAR COLLECTION</span>
+                <h2 style="color:#ffffff; font-size:clamp(1.5rem,2.8vw,2.2rem); margin:10px 0 6px;">Select Classic Quality Frames to Try On at Your Fitting.</h2>
+                <p style="color:rgba(226,238,255,0.82); font-size:0.9rem; margin:0; max-width:740px;">Every frame below is genuinely stocked &amp; custom-dispensed with precision prescription lenses (1.67 Blue-Shield, Photochromic, Progressive, Polarized UV400, or Pediatric) at Lifecamp Flagship Complex &amp; 12+ Specialty Clinics in Abuja. Select up to <strong>3 frames</strong> for our opticians to prepare ahead of your visit, or order directly.</p>
               </div>
-              <div class="field"><label>Preferred Date *</label><input id="bDate" type="date" required></div>
-              <div class="field">
-                <label>Preferred Time Slot *</label>
-                <select id="bTime">
-                  <option>09:00 AM – 10:30 AM</option>
-                  <option>10:30 AM – 12:00 PM</option>
-                  <option>12:00 PM – 02:00 PM</option>
-                  <option>02:00 PM – 03:30 PM</option>
-                  <option>03:30 PM – 05:00 PM</option>
-                </select>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <div id="selectedTrayBadge" style="padding:10px 16px; border-radius:999px; background:rgba(16,185,129,0.18); border:1px solid rgba(52,211,153,0.42); color:#a7f3d0; font-size:0.82rem; font-weight:800; white-space:nowrap;">
+                  ✓ 0 / 3 Frames Selected for Try-On
+                </div>
+                <button type="button" class="btn btn-white-glow btn-sm" onclick="jumpToSection('appointmentFormSection')">📅 Jump to Booking Form ↓</button>
               </div>
-              <div class="field">
-                <label>Preferred Specialist (Optional)</label>
-                <select id="bDoctor">
-                  <option>First Available Specialist</option>
-                  <option>Dr. Omale Charles, MD (Managing Director &amp; Lead Surgeon)</option>
-                  <option>Dr. Fink Andrew, MD, FRCOphth (Laser Eye Specialist)</option>
-                  <option>Dr. Abuh Sunday (Paediatric Eye Specialist)</option>
-                  <option>Multi-Specialty Medical Consultant</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Payment / HMO Coverage</label>
-                <select id="bPay">
-                  <option>Self-Pay (Cashless Card / NFC / Bank Transfer)</option>
-                  <option>NHIA / NHIS Health Insurance</option>
-                  <option>Accredited HMO (Hygeia, Zenith, IHMS, AXA, Reliance…)</option>
-                  <option>Corporate / Embassy Retainership</option>
-                </select>
-              </div>
-              <div class="field full"><label>Symptoms or Visit Notes (Optional)</label><input id="bNotes" type="text" placeholder="e.g. Blurry vision, dry eyes, routine cataract follow-up, or dental scaling"></div>
             </div>
-            <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top:18px;">📅 Confirm Department Appointment →</button>
-          </form>
+
+            <div class="rack-shelf-grid" id="bookFramesGrid"></div>
+
+            <div id="selectedFramesSummaryBar" style="display:none; margin-top:18px; padding:14px 18px; border-radius:16px; background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.38); color:#ecfdf5; display:none; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+              <div id="selectedFramesText" style="font-size:0.86rem; font-weight:700;"></div>
+              <button type="button" class="btn btn-white-glow btn-sm" onclick="jumpToSection('appointmentFormSection')">Confirm Fitting Slot ↓</button>
+            </div>
+          </div>
+
+          <!-- AI SYMPTOM & CLINIC TRIAGE AUTO-FILL BAR -->
+          <div id="aiTriageBar" class="co-section-card" style="margin-bottom:0; order:2; scroll-margin-top:92px; background:linear-gradient(135deg,#071330 0%,#122b64 100%); color:#fff; border:1px solid rgba(125,211,252,0.3);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
+              <div>
+                <div style="font-size:0.7rem; font-weight:900; letter-spacing:0.08em; text-transform:uppercase; color:#7dd3fc;">🧠 AI CLINICAL &amp; EQUIPMENT TRIAGE AUTO-FILL</div>
+                <h2 style="color:#fff; font-size:1.22rem; margin:4px 0 0;">Describe your symptoms, eyewear needs, or equipment demo — AI auto-selects your service &amp; nearest branch.</h2>
+              </div>
+              <span class="bento-pill" style="background:rgba(56,189,248,0.2);color:#bae6fd;">LIVE AI TRIAGE</span>
+            </div>
+            <div style="display:flex; gap:9px; flex-wrap:wrap;">
+              <input id="aiTriageInput" type="text" placeholder="e.g. Blurry vision and eye pressure check near Jabi / Lifecamp / Online Tele-Care Desk — or Canon OCT slit lamp demo for our hospital..." style="flex:1 1 280px; padding:12px 16px; border-radius:14px; border:1px solid rgba(255,255,255,0.24); background:rgba(255,255,255,0.1); color:#fff; font-weight:600;">
+              <button type="button" id="runAiTriageBtn" class="btn btn-primary btn-flash">✨ AI Auto-Select Slot →</button>
+            </div>
+            <div id="aiTriageResult" style="display:none; margin-top:12px; padding:13px 16px; border-radius:14px; background:rgba(255,255,255,0.09); border:1px solid rgba(125,211,252,0.26); font-size:0.86rem; line-height:1.55;"></div>
+          </div>
+
+          <div class="apt-layout" id="appointmentFormSection" style="order:1; scroll-margin-top:92px;">
+            <div class="apt-panel">
+              <div style="margin-bottom:14px;">
+                <span class="bento-pill">STEP 1 · CHOOSE APPOINTMENT TYPE</span>
+                <h2 style="font-size:1.45rem; margin:8px 0 0;">What Would You Like to Schedule?</h2>
+              </div>
+
+              <div class="apt-type-grid" id="aptTypeGrid"></div>
+
+              <div style="margin-top:24px; margin-bottom:12px;">
+                <span class="bento-pill">STEP 2 · SELECT BRANCH, DATE &amp; TIME (WAT)</span>
+                <h3 style="font-size:1.28rem; margin:8px 0 12px;">Live Interactive Calendar</h3>
+              </div>
+
+              <div class="form-grid" style="margin-bottom:16px;">
+                <div class="field">
+                  <label for="aptBranch">Preferred Official Branch / Mode</label>
+                  <select id="aptBranch"></select>
+                </div>
+                <div class="field">
+                  <label for="aptMode">Visit Mode</label>
+                  <select id="aptMode">
+                    <option value="In-Clinic Medical Checkup">In-Clinic Medical / Optical Visit</option>
+                    <option value="In-Person Showroom Demo">In-Person Equipment Showroom Demo</option>
+                    <option value="Virtual Video Consultation">Virtual Video Consultation (WhatsApp / Zoom)</option>
+                    <option value="On-Site Hospital / Clinic Visit">On-Site Hospital / Clinic Engineer Visit</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="cal-shell">
+                <div class="cal-head">
+                  <button type="button" class="cal-nav-btn" id="calPrevBtn" aria-label="Previous Month">‹</button>
+                  <strong id="calMonthLabel">December 2026</strong>
+                  <button type="button" class="cal-nav-btn" id="calNextBtn" aria-label="Next Month">›</button>
+                </div>
+                <div class="cal-weekdays">
+                  <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div class="cal-days" id="calDaysGrid"></div>
+                <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; font-size:0.74rem; color:var(--muted); font-weight:700;">
+                  <span>🔴 Selected Date</span>
+                  <span>🔵 Today</span>
+                  <span>⬜ Closed / Past (Sundays closed)</span>
+                </div>
+              </div>
+
+              <div style="margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <strong style="font-size:0.9rem; color:#000;">Available WAT Time Slots for <span id="selectedDateReadable" style="color:var(--crimson);">—</span></strong>
+                <span style="font-size:0.75rem; color:var(--muted); font-weight:700;">West Africa Time (UTC+1)</span>
+              </div>
+              <div class="slot-grid" id="timeSlotsGrid"></div>
+            </div>
+
+            <div class="apt-panel" id="aptFormPanel">
+              <div id="aptFormView">
+                <span class="bento-pill">STEP 3 · PATIENT OR INSTITUTION DETAILS</span>
+                <h2 style="font-size:1.45rem; margin:8px 0 6px;">Confirm Your Reservation</h2>
+                <p style="font-size:0.86rem; color:var(--muted); margin:0 0 16px;">Your appointment saves directly to Royal Eye Hospital’s live Royal Eye Hospital Abuja clinic queue with instant Google, Apple, and Outlook calendar invites.</p>
+
+                <div class="receipt-box" style="margin:0 0 18px; background:#f2f6ff; border-color:#d4e2f9;">
+                  <div style="font-size:0.72rem; font-weight:900; color:var(--crimson); text-transform:uppercase; letter-spacing:0.06em;">Selected Reservation</div>
+                  <strong id="sumService" style="display:block; font-size:0.98rem; color:#000; margin:4px 0;">—</strong>
+                  <div id="sumWhen" style="font-size:0.84rem; color:var(--navy); font-weight:800;">—</div>
+                  <div id="sumBranch" style="font-size:0.8rem; color:var(--muted); margin-top:3px;">—</div>
+                </div>
+
+                <form id="bookingForm">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="bName">Full Name *</label>
+                      <input id="bName" type="text" required placeholder="e.g. Dr. Chinedu Okafor">
+                    </div>
+                    <div class="field">
+                      <label for="bPhone">Phone / WhatsApp *</label>
+                      <input id="bPhone" type="tel" required placeholder="e.g. +234 813 883 2696">
+                    </div>
+                    <div class="field">
+                      <label for="bEmail">Email for Calendar Invite *</label>
+                      <input id="bEmail" type="email" required placeholder="name@email.com">
+                    </div>
+                    <div class="field">
+                      <label for="bOrg">Hospital / Clinic / Patient Type</label>
+                      <input id="bOrg" type="text" placeholder="Individual Patient or Clinic Name">
+                    </div>
+                    <div class="field full">
+                      <label for="bHmo">HMO / Payment Preference (24+ NHIS &amp; Accredited HMOs Accepted)</label>
+                      <select id="bHmo">
+                        <option value="Self-Pay (Card / Transfer / Paystack)">Self-Pay (Card / Transfer / Paystack)</option>
+                        <option value="Corporate / Hospital Institutional Account">Corporate / Hospital Institutional Account</option>
+                        <option value="Complimentary Equipment Showroom Demo">Complimentary Equipment Showroom Demo</option>
+                      </select>
+                    </div>
+                    <div class="field full" id="bHmoIdWrap" style="display:none;">
+                      <label for="bHmoId">HMO Enrollee / Policy Number (Optional — Speeds Up Pre-Authorization)</label>
+                      <input id="bHmoId" type="text" placeholder="e.g. AXA/2026/004192 or HMO Member ID">
+                    </div>
+                    <div class="field full">
+                      <label for="bNotes">Clinical Symptoms, Prescription Info, or Equipment Models of Interest</label>
+                      <textarea id="bNotes" rows="3" placeholder="e.g. Glaucoma IOP check, luxury frame fitting, Canon OCT slit lamp demo, or Canon OCT &amp; IOP diagnostics..."></textarea>
+                    </div>
+                  </div>
+
+                  <div id="bookErrorBox" style="display:none; padding:11px 14px; border-radius:12px; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:0.83rem; font-weight:700; margin:12px 0;"></div>
+
+                  <button type="submit" id="bookSubmitBtn" class="btn btn-primary btn-flash btn-lg btn-block" style="margin-top:14px;">✓ Confirm Appointment &amp; Generate Calendar Sync</button>
+                </form>
+              </div>
+
+              <!-- CONFIRMATION & CALENDAR EXPORT VIEW -->
+              <div id="aptSuccessView" style="display:none;">
+                <div class="order-success-box">
+                  <div class="success-check">✓</div>
+                  <span class="invoice-stamp">SLOT RESERVED IN CLOUDFLARE D1</span>
+                  <h2 style="font-size:1.55rem; margin:12px 0 6px;">Appointment Confirmed!</h2>
+                  <p style="font-size:0.88rem; color:var(--muted); margin:0 0 14px;">Reference: <strong id="confRef" style="color:#000; font-family:var(--mono);"></strong></p>
+
+                  <div class="receipt-box" id="confDetailsBox"></div>
+
+                  <div style="text-align:left; margin-bottom:14px;">
+                    <strong style="font-size:0.84rem; color:#000; display:block; margin-bottom:8px;">📅 Add Directly to Your Calendar (1-Click Sync):</strong>
+                    <div class="cal-export-row" style="margin-top:0;">
+                      <button type="button" id="btnDlIcs" class="btn btn-navy btn-sm">⬇ Apple / Outlook (.ICS)</button>
+                      <a id="btnGoogleCal" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">📆 Google Calendar</a>
+                      <a id="btnOutlookCal" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📧 Outlook Web</a>
+                    </div>
+                  </div>
+
+                  <div style="display:grid; gap:9px; margin-top:16px;">
+                    <a id="btnWaConfirm" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-flash btn-block">💬 Send Instant Confirmation on WhatsApp</a>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                      <button type="button" onclick="window.print()" class="btn btn-outline btn-sm">🖨 Print Slip</button>
+                      <button type="button" id="btnBookAnother" class="btn btn-outline btn-sm">+ Book Another</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-grid" id="bookingTipsGrid" style="margin-top:12px; order:4;">
+            <article class="bento-card" data-reveal="up" data-delay="1">
+              <div class="bento-kicker">FOR MEDICAL EYE CHECKUPS</div>
+              <h3 style="font-size:1.15rem; margin-bottom:8px;">What to Bring</h3>
+              <p>Bring your current eyeglasses or contact lens box, any current eye drops, and a brief note on diabetes/hypertension history. Our non-contact IOP &amp; glaucoma pressure screening is fast and comfortable, with Canon OCT imaging available on the same visit.</p>
+            </article>
+            <article class="bento-card" data-reveal="up" data-delay="2">
+              <div class="bento-kicker">MULTI-SPECIALTY &amp; OPTICAL</div>
+              <h3 style="font-size:1.15rem; margin-bottom:8px;">12+ Clinics Under One Roof</h3>
+              <p>Combine your eye examination with Dental, Pediatrics, OB/GYN, Cardiology, Physiotherapy, Clinical Lab, X-Ray/Ultrasound, or Optical Frame Fitting at Plot 680 Jordan Close, Lifecamp / Jabi, Abuja.</p>
+            </article>
+            <article class="bento-card" data-reveal="up" data-delay="3">
+              <div class="bento-kicker">4 ABUJA CARE WINGS &amp; DESKS</div>
+              <h3 style="font-size:1.15rem; margin-bottom:8px;">Direct Branch Hotlines</h3>
+              <p>Lifecamp / Jabi HQ: <strong>+234 813 883 2696</strong> · Ophthalmic Laser Wing: <strong>+234 813 883 2696</strong> · Multi-Specialty Wing: <strong>0701 160 6064</strong> · Online Tele-Care Desk: <strong>+234 805 273 1162</strong>.</p>
+            </article>
+          </div>
         </div>
-        <div id="bookSuccessCard" style="display:none; background:#fff; border:2px solid #1e7e3e; border-radius:26px; padding:30px; text-align:center;">
-          <div style="font-size:2.4rem;">✅</div>
-          <h2 style="margin:8px 0;">Appointment Confirmed!</h2>
-          <p id="bookSuccessSummary" style="color:#334155; max-width:58ch; margin:0 auto 18px;"></p>
-          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <a id="bookWaLink" href="#" target="_blank" rel="noopener" class="btn btn-primary">💬 Send Booking Pass to Hospital WhatsApp →</a>
-            <a href="orders" class="btn btn-navy">View My Appointments</a>
+
+        <!-- LOOKUP EXISTING APPOINTMENT TAB -->
+        <div id="bookingLookupWorkspace" style="display:none; scroll-margin-top:92px;">
+          <div class="apt-panel" style="max-width:780px; margin:0 auto;">
+            <span class="bento-pill">LIVE CLOUDFLARE D1 APPOINTMENT LOOKUP</span>
+            <h2 style="font-size:1.55rem; margin:10px 0 8px;">Lookup &amp; Export Your Calendar Invite</h2>
+            <p style="font-size:0.9rem; color:var(--muted); margin:0 0 18px;">Enter your exact Booking Reference (e.g. <code>REH-APT-54821</code>) to retrieve your reservation directly from our live clinic database.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+              <input id="lookupQuery" type="text" placeholder="Enter Booking Ref (REH-APT-XXXXX)" style="flex:1 1 240px; padding:12px 16px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:700;">
+              <button type="button" id="runLookupBtn" class="btn btn-navy">Find Appointment</button>
+              <button type="button" id="backToNewBtn" class="btn btn-outline">← New Booking</button>
+            </div>
+            <div id="lookupResults"></div>
           </div>
         </div>
       </div>
     </section>
   </main>
+
   <div id="rehFooterHost"></div>
-  <script src="tenant-config.js?v=1.0"></script>
-  <script src="core.js?v=1.1"></script>
+
+  <script src="tenant-config.js?v=2.0"></script>
+  <script src="core.js?v=2.0"></script>
   <script>
+    const APT_TYPES = [
+      { id: 'eye-exam', title: 'Comprehensive Eye Checkup & IOP', desc: 'Autorefraction, slit-lamp exam, painless Painless IOP glaucoma screening & retinal check.', meta: '45 mins · ₦25,000', defaultMode: 'In-Clinic Medical Checkup' },
+      { id: 'optical', title: 'Optical Frame & Blue-Light Rx Fitting', desc: 'Executive titanium frames, UV400 anti-glare & photochromic lens dispensing.', meta: '30 mins · Free w/ Frame', defaultMode: 'In-Clinic Medical Checkup' },
+      { id: 'pediatric', title: 'Pediatric & Senior Vision Evaluation', desc: 'School-age eye exam, presbyopia reading care & macular Dry-Eye &amp; Macular guidance.', meta: '45 mins · ₦25,000', defaultMode: 'In-Clinic Medical Checkup' },
+      { id: 'demo', title: 'Canon OCT & OEM Equipment Showroom Demo', desc: 'Hands-on trial of Canon OCT, Royal Dental Clinic, Canon, A/B Ocular Scan & Painless IOP instruments + LPO quote.', meta: '60 mins · Complimentary', defaultMode: 'In-Person Showroom Demo' },
+      { id: 'biomed', title: 'Eye Surgery Consultation & Calibration', desc: 'Slit lamp alignment, LED/bulb replacement, tonometer calibration & clinic audit.', meta: '60 mins · Bench / On-Site', defaultMode: 'On-Site Hospital / Clinic Visit' },
+      { id: 'csr', title: 'Turnkey Clinic Setup / CSR Outreach', desc: 'New optometry lane planning, institutional tenders & corporate/alumni eye outreaches.', meta: '60 mins · Custom Proposal', defaultMode: 'Virtual Video Consultation' }
+    ];
+
+    const WEEKDAY_SLOTS = ['08:30 AM', '09:30 AM', '10:30 AM', '11:30 AM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM', '04:45 PM'];
+    const SATURDAY_SLOTS = ['09:30 AM', '10:30 AM', '11:30 AM', '12:30 PM', '01:30 PM', '02:30 PM'];
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    function toIsoDate(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function nextOpenDate(start) {
+      const d = new Date(start.getTime());
+      d.setDate(d.getDate() + 1);
+      while (d.getDay() === 0) d.setDate(d.getDate() + 1);
+      return d;
+    }
+
+    const defaultDateObj = nextOpenDate(today);
+    const state = {
+      typeId: 'eye-exam',
+      viewYear: defaultDateObj.getFullYear(),
+      viewMonth: defaultDateObj.getMonth(),
+      selectedDate: toIsoDate(defaultDateObj),
+      selectedSlot: '10:30 AM',
+      selectedFrames: [],
+      lastBooked: null
+    };
+
+    const CLINIC_CLASSIC_FRAMES = [
+      { id: 75, sku: 'FRM-TIT-01', description: 'Sovereign Pure Titanium Rimless Frame + 1.67 Blue-Shield', brand: 'Royal Eye Optical', unit_price: 125000, quantity: 18, backorder_lead_time: '5–7 Days', image_url: 'media/frames/frame-01-titanium-rimless.jpg', short_desc: 'Featherweight Japanese beta-titanium rimless architectural frame with blue-light anti-glare prescription lenses.' },
+      { id: 76, sku: 'FRM-ACE-02', description: 'Lifecamp / Jabi, Abuja Heritage Tortoise Acetate Frame', brand: 'Royal Eye Optical', unit_price: 95000, quantity: 24, backorder_lead_time: '5–7 Days', image_url: 'media/frames/frame-02-tortoise-acetate.jpg', short_desc: 'Hand-polished Italian Mazzucchelli cellulose acetate with five-barrel spring hinges & UV400 lenses.' },
+      { id: 77, sku: 'FRM-PRO-03', description: 'Executive Progressive Varifocal Photochromic Frame', brand: 'Royal Eye Optical', unit_price: 165000, quantity: 14, backorder_lead_time: '7–10 Days', image_url: 'media/frames/frame-03-progressive-gunmetal.jpg', short_desc: 'Seamless distance-to-reading progressive lens package in gunmetal titanium that darkens automatically outdoors.' },
+      { id: 78, sku: 'FRM-AVI-04', description: 'Gilded Matte-Gold Clinical Aviator + Polarized UV400', brand: 'Royal Eye Optical', unit_price: 110000, quantity: 11, backorder_lead_time: '5–7 Days', image_url: 'media/frames/frame-04-gold-aviator.jpg', short_desc: 'Precision brushed gold double-bridge eyewear engineered for prescription sun or clear anti-reflective wear.' },
+      { id: 79, sku: 'FRM-KID-05', description: 'Pediatric Myopia-Control Flexible Polycarbonate Frame', brand: 'Royal Eye Kids', unit_price: 68000, quantity: 22, backorder_lead_time: '5–7 Days', image_url: 'media/frames/frame-05-kids-flex-blue.jpg', short_desc: 'Impact-resistant ultra-bendable kids frame with soft silicone bridge for school-age vision protection.' },
+      { id: 80, sku: 'FRM-MIN-06', description: 'Obsidian Matte Carbon Fiber Slim Rectangular Frame', brand: 'Royal Eye Optical', unit_price: 138000, quantity: 9, backorder_lead_time: '7–10 Days', image_url: 'media/frames/frame-06-obsidian-carbon.jpg', short_desc: 'Aerospace carbon temples with matte obsidian finish — built for 12-hour digital executive comfort.' },
+      { id: 81, sku: 'FRM-GLD-07', description: 'Rose-Gold Cat-Eye Couture Optical Frame + Anti-Glare', brand: 'Royal Eye Optical', unit_price: 108000, quantity: 15, backorder_lead_time: '5–7 Days', image_url: 'media/frames/frame-07-rosegold-cateye.jpg', short_desc: 'Refined ultra-thin stainless rose-gold silhouette tailored for single-vision or bifocal prescription lenses.' },
+      { id: 82, sku: 'FRM-SEN-08', description: 'Senior Low-Vision Contrast-Boost Magnifying Frame', brand: 'Royal Eye Care', unit_price: 88000, quantity: 0, backorder_lead_time: '10–14 Days', image_url: 'media/frames/frame-08-senior-amber-reader.jpg', short_desc: 'High-contrast amber-filter comfort frame designed for post-cataract glare defense & effortless reading.' }
+    ];
+
+    function getClinicFrames() {
+      const live = (REH.loadData().inventory || []).filter((p) => p.category === 'optical_frames');
+      return live.length >= 4 ? live.slice(0, 8) : CLINIC_CLASSIC_FRAMES;
+    }
+
+    function syncSelectedFramesToNotes() {
+      const badge = document.getElementById('selectedTrayBadge');
+      const bar = document.getElementById('selectedFramesSummaryBar');
+      const txt = document.getElementById('selectedFramesText');
+      if (badge) badge.textContent = `✓ ${state.selectedFrames.length} / 3 Frames Selected for Try-On`;
+      const frames = getClinicFrames();
+      const chosen = state.selectedFrames.map((sku) => frames.find((f) => f.sku === sku)).filter(Boolean);
+      if (bar && txt) {
+        if (chosen.length) {
+          bar.style.display = 'flex';
+          txt.innerHTML = `👓 <strong>Prepared for your clinic fitting:</strong> ${chosen.map((f) => `${f.description} (<code>${f.sku}</code>)`).join(' · ')}`;
+        } else {
+          bar.style.display = 'none';
+        }
+      }
+      const notesEl = document.getElementById('bNotes');
+      if (notesEl) {
+        const cleanPrev = notesEl.value.replace(/\[Selected Frames for Fitting:[^\]]*\]\s*/g, '').trim();
+        if (chosen.length) {
+          const prefix = `[Selected Frames for Fitting: ${chosen.map((f) => `${f.description} (${f.sku})`).join(', ')}]`;
+          notesEl.value = cleanPrev ? `${prefix} ${cleanPrev}` : prefix;
+        } else {
+          notesEl.value = cleanPrev;
+        }
+      }
+    }
+
+    window.toggleFitFrame = function (sku) {
+      const idx = state.selectedFrames.indexOf(sku);
+      if (idx >= 0) {
+        state.selectedFrames.splice(idx, 1);
+      } else {
+        if (state.selectedFrames.length >= 3) {
+          REH.showToast('You can reserve up to 3 frames for a single clinic try-on session.');
+          return;
+        }
+        state.selectedFrames.push(sku);
+        REH.showToast('✓ Frame added to your clinic fitting tray!');
+      }
+      renderOpticalFittingShowcase();
+      syncSelectedFramesToNotes();
+    };
+
+    function renderOpticalFittingShowcase() {
+      const wrap = document.getElementById('opticalFittingShowcase');
+      const grid = document.getElementById('bookFramesGrid');
+      if (!wrap || !grid) return;
+      const shouldShow = state.typeId === 'optical' || state.typeId === 'eye-exam' || state.selectedFrames.length > 0;
+      wrap.style.display = shouldShow ? 'block' : 'none';
+      if (!shouldShow) return;
+
+      const frames = getClinicFrames();
+      grid.innerHTML = frames.map((f) => {
+        const isSel = state.selectedFrames.includes(f.sku);
+        const isBo = f.quantity <= 0;
+        const badge = isBo
+          ? `<span class="stock-pill backorder" style="font-size:0.68rem;">⏳ Backorder · ${f.backorder_lead_time}</span>`
+          : `<span class="stock-pill" style="font-size:0.68rem;background:rgba(16,185,129,0.2);color:#a7f3d0;">✓ ${f.quantity} in Clinic</span>`;
+        return `
+          <article class="rack-slot ${isSel ? 'selected-fit' : ''}">
+            <div class="rack-frame-stage">
+              <img src="${f.image_url}" alt="${f.description}" loading="lazy">
+              <span class="rack-stage-tag">${f.sku}</span>
+            </div>
+            <div class="rack-slot-details">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+                <span style="font-size:0.68rem;font-weight:800;color:#7dd3fc;text-transform:uppercase;letter-spacing:0.06em;">${f.brand}</span>
+                ${badge}
+              </div>
+              <h3>${f.description}</h3>
+              <p>${f.short_desc}</p>
+              <div class="rack-price-row">
+                <span class="rack-price">${REH.formatMoney(f.unit_price)}</span>
+                <span style="font-size:0.7rem;color:rgba(226,238,255,0.68);">Rx Fitting Free</span>
+              </div>
+              <div style="display:grid;gap:7px;">
+                <button type="button" class="btn ${isSel ? 'btn-whatsapp' : 'btn-white-glow'} btn-sm btn-block" onclick="toggleFitFrame('${f.sku}')">
+                  ${isSel ? '✓ Selected for Clinic Try-On' : '👓 Select for Free Fitting'}
+                </button>
+                <button type="button" class="btn ${isBo ? 'btn-glass-light' : 'btn-primary'} btn-sm btn-block" onclick="REH.addToCart(${f.id})">
+                  ${isBo ? `⏳ Backorder (${f.backorder_lead_time})` : '+ Order / Reserve Frame'}
+                </button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+      syncSelectedFramesToNotes();
+    }
+
+    function renderTypes() {
+      document.getElementById('aptTypeGrid').innerHTML = APT_TYPES.map((t) => `
+        <button type="button" class="apt-type-card ${state.typeId === t.id ? 'active' : ''}" data-apt-type="${t.id}">
+          <strong>${t.title}</strong>
+          <span>${t.desc}</span>
+          <em>${t.meta}</em>
+        </button>`).join('');
+      document.querySelectorAll('[data-apt-type]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.typeId = btn.dataset.aptType;
+          const obj = APT_TYPES.find((x) => x.id === state.typeId);
+          if (obj) document.getElementById('aptMode').value = obj.defaultMode;
+          renderTypes();
+          renderOpticalFittingShowcase();
+          updateLiveSummary();
+        });
+      });
+    }
+
+    function renderBranchesSelect() {
+      const branches = REH.loadData().branches || REH.OFFICIAL_4_BRANCHES;
+      const sel = document.getElementById('aptBranch');
+      const prev = sel.value;
+      const shortAddr = (b) => {
+        if (b.id === 'lifecamp-flagship') return 'Galeed Foundation Complex, Plot 680 Jordan Close, Lifecamp / Jabi, Abuja';
+        if (b.id === 'ophthalmic-surgical-wing') return 'Ophthalmic & Laser Surgery Wing, Plot 680 Jordan Close, Abuja';
+        if (b.id === 'multispecialty-medical-wing') return 'Multi-Specialty Medical & Dental Wing, Lifecamp, Abuja';
+        if (b.id === 'online-telecare-desk') return 'Online Tele-Care, HMO & Diaspora Desk (Mon–Fri 9AM–5PM)';
+        return b.state || 'Abuja';
+      };
+      sel.innerHTML = branches.map((b) => `<option value="${b.name}">${b.name} (${shortAddr(b)})</option>`).join('') +
+        `<option value="Virtual Video Consultation (Nationwide)">Virtual Video Consultation (Nationwide)</option>` +
+        `<option value="On-Site Hospital / Clinic Visit (36 States)">On-Site Hospital / Clinic Visit (36 States)</option>`;
+      if (prev && [...sel.options].some((o) => o.value === prev)) sel.value = prev;
+    }
+
+    function populateHmoSelect(preselectHmo = '') {
+      const sel = document.getElementById('bHmo');
+      if (!sel || sel.dataset.hmosLoaded) return;
+      const hmos = REH.ACCREDITED_HMOS || [];
+      if (hmos.length) {
+        const grp = document.createElement('optgroup');
+        grp.label = `24+ NHIS &amp; Accredited Eye Care HMOs Accepted`;
+        hmos.forEach((h) => {
+          const opt = document.createElement('option');
+          opt.value = `HMO — ${h.name}`;
+          opt.textContent = `${h.no}. ${h.name} (Accredited Eye Care HMO)`;
+          grp.appendChild(opt);
+        });
+        sel.appendChild(grp);
+        sel.dataset.hmosLoaded = '1';
+      }
+      const toggleIdField = () => {
+        const w = document.getElementById('bHmoIdWrap');
+        if (w) w.style.display = sel.value.startsWith('HMO — ') ? 'block' : 'none';
+      };
+      sel.addEventListener('change', toggleIdField);
+      if (preselectHmo) {
+        const target = `HMO — ${preselectHmo}`;
+        const found = [...sel.options].find((o) => o.value.toLowerCase() === target.toLowerCase() || o.value.toLowerCase().includes(preselectHmo.toLowerCase()));
+        if (found) sel.value = found.value;
+      }
+      toggleIdField();
+    }
+
+    function renderCalendar() {
+      const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      document.getElementById('calMonthLabel').textContent = `${monthNames[state.viewMonth]} ${state.viewYear}`;
+      const firstDay = new Date(state.viewYear, state.viewMonth, 1).getDay();
+      const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+      const todayIso = toIsoDate(today);
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) html += '<div></div>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(state.viewYear, state.viewMonth, d);
+        const iso = toIsoDate(dt);
+        const disabled = dt < today || dt.getDay() === 0;
+        const cls = ['cal-day'];
+        if (iso === todayIso) cls.push('today');
+        if (iso === state.selectedDate) cls.push('selected');
+        html += `<button type="button" class="${cls.join(' ')}" data-cal-date="${iso}" ${disabled ? 'disabled' : ''}>${d}</button>`;
+      }
+      document.getElementById('calDaysGrid').innerHTML = html;
+      document.querySelectorAll('[data-cal-date]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedDate = btn.dataset.calDate;
+          renderCalendar();
+          renderSlots();
+          updateLiveSummary();
+        });
+      });
+    }
+
+    function renderSlots() {
+      const [y, m, d] = state.selectedDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const slots = dt.getDay() === 6 ? SATURDAY_SLOTS : WEEKDAY_SLOTS;
+      if (!slots.includes(state.selectedSlot)) state.selectedSlot = slots[0];
+      document.getElementById('selectedDateReadable').textContent = dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      document.getElementById('timeSlotsGrid').innerHTML = slots.map((sl) =>
+        `<button type="button" class="slot-btn ${state.selectedSlot === sl ? 'active' : ''}" data-slot="${sl}">${sl}</button>`
+      ).join('');
+      document.querySelectorAll('[data-slot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedSlot = btn.dataset.slot;
+          renderSlots();
+          updateLiveSummary();
+        });
+      });
+    }
+
+    function updateLiveSummary() {
+      const obj = APT_TYPES.find((x) => x.id === state.typeId) || APT_TYPES[0];
+      const [y, m, d] = state.selectedDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const prettyDate = dt.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('sumService').textContent = `${obj.title} (${obj.meta})`;
+      document.getElementById('sumWhen').textContent = `📅 ${prettyDate} · 🕒 ${state.selectedSlot} WAT`;
+      const brName = document.getElementById('aptBranch').value;
+      const brObj = (REH.loadData().branches || REH.OFFICIAL_4_BRANCHES).find((b) => b.name === brName);
+      document.getElementById('sumBranch').textContent = brObj
+        ? `📍 ${brObj.name} · ${brObj.address} (${document.getElementById('aptMode').value})`
+        : `📍 ${brName} · ${document.getElementById('aptMode').value}`;
+    }
+
+    function showSuccess(apt) {
+      state.lastBooked = apt;
+      const cal = REH.buildCalendarLinks(apt);
+      const s = REH.SITE_CONFIG;
+      document.getElementById('aptFormView').style.display = 'none';
+      document.getElementById('aptSuccessView').style.display = 'block';
+      document.getElementById('confRef').textContent = apt.ref;
+      document.getElementById('confDetailsBox').innerHTML = `
+        <div style="display:grid; gap:6px;">
+          <div><strong>Service:</strong> ${apt.service}</div>
+          <div><strong>Date &amp; Time:</strong> ${apt.date} at ${apt.time} WAT</div>
+          <div><strong>Location:</strong> ${apt.branch} (${apt.mode})</div>
+          <div><strong>Patient / Contact:</strong> ${apt.name} (${apt.phone})</div>
+          <div><strong>Status:</strong> <span class="stock-pill">${apt.status}</span></div>
+        </div>`;
+      document.getElementById('btnGoogleCal').href = cal.googleUrl;
+      document.getElementById('btnOutlookCal').href = cal.outlookUrl;
+      const waText = `Hello ${s.companyName}, I booked an appointment online:\nRef: ${apt.ref}\nService: ${apt.service}\nDate: ${apt.date} at ${apt.time} WAT\nBranch: ${apt.branch}\nName: ${apt.name}\nPhone: ${apt.phone}\nNotes: ${apt.notes || 'None'}`;
+      document.getElementById('btnWaConfirm').href = `https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent(waText)}`;
+    }
+
+    async function runLookup() {
+      const q = document.getElementById('lookupQuery').value.trim();
+      const box = document.getElementById('lookupResults');
+      if (!q && !REH.getUser()) {
+        box.innerHTML = `<div class="receipt-box">Enter your Booking Reference (e.g. <code>REH-APT-54821</code>) or <button type="button" class="btn btn-outline btn-sm" onclick="REH.openLoginDrawer('login')">Sign In</button> to view your scheduled appointments.</div>`;
+        return;
+      }
+      box.innerHTML = `<div class="receipt-box">⏳ Checking live Royal Eye Hospital Abuja clinic queue...</div>`;
+      try {
+        const res = await REH.api(q ? 'appointments?ref=' + encodeURIComponent(q) : 'appointments');
+        const matches = res.appointments || [];
+        if (!matches.length) {
+          box.innerHTML = `<div class="receipt-box">No appointment found matching <strong>${q || 'your account'}</strong>. Call Lifecamp / Jabi, Abuja Front Desk: +234 813 883 2696.</div>`;
+          return;
+        }
+        box.innerHTML = matches.map((a) => {
+          const aptObj = { ref: a.booking_ref, service: a.service_name, branch: a.branch_name, date: a.visit_date, time: a.visit_time, name: a.full_name, phone: a.phone };
+          const cal = REH.buildCalendarLinks(aptObj);
+          return `
+            <div class="receipt-box" style="background:#fff; border-color:var(--line-strong);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+                <strong style="font-family:var(--mono); color:var(--navy); font-size:0.95rem;">${a.booking_ref}</strong>
+                <span class="stock-pill">${a.status}</span>
+              </div>
+              <div style="font-weight:800; color:#000; font-size:1rem; margin-bottom:4px;">${a.service_name}</div>
+              <div style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">📅 ${a.visit_date} · 🕒 ${a.visit_time} WAT · 📍 ${a.branch_name} · 👤 ${a.full_name}</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-navy btn-sm" onclick='REH.downloadIcs(${JSON.stringify(aptObj).replace(/'/g, "&#39;")})'>⬇ Download .ICS</button>
+                <a href="${cal.googleUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📆 Google Calendar</a>
+              </div>
+            </div>`;
+        }).join('');
+      } catch (err) {
+        box.innerHTML = `<div class="receipt-box" style="color:#991b1b;">${err.message}</div>`;
+      }
+    }
+
+    function jumpToSection(elId, behavior = 'smooth') {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const headerH = document.getElementById('siteHeader')?.offsetHeight || 78;
+      const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerH - 14);
+      window.scrollTo({ top, behavior });
+    }
+    window.jumpToSection = jumpToSection;
+
+    function prefillUser() {
+      const u = REH.getUser();
+      if (!u) return;
+      if (!document.getElementById('bName').value) document.getElementById('bName').value = u.full_name || '';
+      if (!document.getElementById('bPhone').value) document.getElementById('bPhone').value = u.phone || '';
+      if (!document.getElementById('bEmail').value) document.getElementById('bEmail').value = u.email || '';
+      if (!document.getElementById('bOrg').value) document.getElementById('bOrg').value = u.organization || '';
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
-      REH.mountShell('home', { darkHeroTop: true });
-      
-      const d = document.getElementById('bDate');
-      d.value = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
-      document.getElementById('rehBookForm').addEventListener('submit', (e) => {
+      REH.mountShell('book', { darkHeroTop: true, hideFab: true });
+      renderBranchesSelect();
+
+      const params = new URLSearchParams(window.location.search);
+      populateHmoSelect(params.get('hmo') || '');
+      const isOpticalGalleryLanding = params.get('type') === 'optical' && !params.get('frame');
+      if (params.get('type') && APT_TYPES.some((t) => t.id === params.get('type'))) state.typeId = params.get('type');
+      if (params.get('frame')) {
+        state.typeId = 'optical';
+        state.selectedFrames = [params.get('frame')];
+      }
+      if (isOpticalGalleryLanding) {
+        const showcase = document.getElementById('opticalFittingShowcase');
+        if (showcase) showcase.style.order = '0';
+      }
+      if (params.get('branch')) {
+        const bObj = REH.OFFICIAL_4_BRANCHES.find((b) => b.id === params.get('branch'));
+        if (bObj) document.getElementById('aptBranch').value = bObj.name;
+      }
+      if (params.get('notes')) document.getElementById('bNotes').value = params.get('notes');
+      const initObj = APT_TYPES.find((x) => x.id === state.typeId);
+      if (initObj) document.getElementById('aptMode').value = initObj.defaultMode;
+
+      renderTypes();
+      renderOpticalFittingShowcase();
+      renderCalendar();
+      renderSlots();
+      updateLiveSummary();
+
+      // Auto-jump directly to the booking form on load (or optical gallery when clicking "Book Free Frame Fitting")
+      const initialTarget = (window.location.hash === '#bookingForm')
+        ? 'bookingForm'
+        : (isOpticalGalleryLanding && window.location.hash !== '#appointmentFormSection')
+          ? 'opticalFittingShowcase'
+          : 'appointmentFormSection';
+      requestAnimationFrame(() => {
+        jumpToSection(initialTarget, 'auto');
+        setTimeout(() => jumpToSection(initialTarget, 'smooth'), 180);
+      });
+
+      REH.ready.then(() => { renderBranchesSelect(); renderOpticalFittingShowcase(); prefillUser(); updateLiveSummary(); });
+      REH.onChange(() => { renderOpticalFittingShowcase(); prefillUser(); });
+      window.addEventListener('reh:currency-change', renderOpticalFittingShowcase);
+
+      document.getElementById('calPrevBtn').addEventListener('click', () => {
+        state.viewMonth -= 1;
+        if (state.viewMonth < 0) { state.viewMonth = 11; state.viewYear -= 1; }
+        renderCalendar();
+      });
+      document.getElementById('calNextBtn').addEventListener('click', () => {
+        state.viewMonth += 1;
+        if (state.viewMonth > 11) { state.viewMonth = 0; state.viewYear += 1; }
+        renderCalendar();
+      });
+      document.getElementById('aptBranch').addEventListener('change', updateLiveSummary);
+      document.getElementById('aptMode').addEventListener('change', updateLiveSummary);
+
+      document.getElementById('bookingForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const rec = REH.bookAppointment({
-          patient_name: document.getElementById('bName').value.trim(),
+        const errBox = document.getElementById('bookErrorBox');
+        errBox.style.display = 'none';
+        const btn = document.getElementById('bookSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = '⏳ Saving Appointment to Clinic Queue...';
+
+        const typeObj = APT_TYPES.find((x) => x.id === state.typeId) || APT_TYPES[0];
+        const hmoVal = document.getElementById('bHmo').value;
+        const hmoId = (document.getElementById('bHmoId')?.value || '').trim();
+        const fullHmo = hmoId ? `${hmoVal} (Enrollee ID: ${hmoId})` : hmoVal;
+        const payload = {
+          name: document.getElementById('bName').value.trim(),
+          org: document.getElementById('bOrg').value.trim() || 'Individual Patient',
           phone: document.getElementById('bPhone').value.trim(),
           email: document.getElementById('bEmail').value.trim(),
-          department: document.getElementById('bDept').value,
-          date: document.getElementById('bDate').value,
-          time_slot: document.getElementById('bTime').value,
-          doctor: document.getElementById('bDoctor').value,
-          payment_mode: document.getElementById('bPay').value,
+          service: typeObj.title,
+          branch: document.getElementById('aptBranch').value,
+          date: state.selectedDate,
+          time: state.selectedSlot,
+          mode: document.getElementById('aptMode').value,
+          hmo: fullHmo,
           notes: document.getElementById('bNotes').value.trim()
-        });
-        document.getElementById('bookFormCard').style.display = 'none';
-        document.getElementById('bookSuccessCard').style.display = 'block';
-        document.getElementById('bookSuccessSummary').innerHTML = `Booking Reference <strong>${rec.booking_ref}</strong> for <strong>${rec.patient_name}</strong> — ${rec.department} on <strong>${rec.date} (${rec.time_slot})</strong> at Royal Eye Hospital, Lifecamp/Jabi, Abuja.`;
-        const wa = `Hello Royal Eye Hospital & Medical Centre,\nAppointment Ref: ${rec.booking_ref}\nPatient: ${rec.patient_name} (${rec.phone})\nDepartment: ${rec.department}\nDoctor: ${rec.doctor}\nDate/Time: ${rec.date} · ${rec.time_slot}\nBilling: ${rec.payment_mode}`;
-        document.getElementById('bookWaLink').href = `https://wa.me/${REH.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(wa)}`;
+        };
+
+        try {
+          const res = await REH.api('appointments', { method: 'POST', body: payload });
+          REH.showToast(`✓ Appointment ${res.booking_ref} confirmed!`);
+          showSuccess({ ...payload, ref: res.booking_ref, status: res.status || 'Confirmed' });
+        } catch (err) {
+          errBox.innerHTML = `⚠️ ${err.message}`;
+          errBox.style.display = 'block';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '✓ Confirm Appointment & Generate Calendar Sync';
+        }
       });
-    
+
+      document.getElementById('btnDlIcs').addEventListener('click', () => {
+        if (state.lastBooked) {
+          REH.downloadIcs(state.lastBooked);
+          REH.showToast('✓ Downloaded .ICS calendar file');
+        }
+      });
+      document.getElementById('btnBookAnother').addEventListener('click', () => {
+        document.getElementById('bookingForm').reset();
+        document.getElementById('aptSuccessView').style.display = 'none';
+        document.getElementById('aptFormView').style.display = 'block';
+      });
+
+      const showNew = () => {
+        document.getElementById('bookingNewWorkspace').style.display = 'flex';
+        document.getElementById('bookingLookupWorkspace').style.display = 'none';
+        jumpToSection('appointmentFormSection', 'smooth');
+      };
+      const showLookup = () => {
+        document.getElementById('bookingNewWorkspace').style.display = 'none';
+        document.getElementById('bookingLookupWorkspace').style.display = 'block';
+        runLookup();
+        jumpToSection('bookingLookupWorkspace', 'smooth');
+      };
+      document.getElementById('tabNewBookingBtn').addEventListener('click', showNew);
+      document.getElementById('backToNewBtn').addEventListener('click', showNew);
+      document.getElementById('tabLookupBtn').addEventListener('click', showLookup);
+      document.getElementById('runLookupBtn').addEventListener('click', runLookup);
+
+      // AI Symptom & Clinic Triage Auto-Fill Handler
+      async function runBookAiTriage() {
+        const q = document.getElementById('aiTriageInput').value.trim();
+        const out = document.getElementById('aiTriageResult');
+        const btn = document.getElementById('runAiTriageBtn');
+        if (!q) { REH.showToast('Describe your symptoms, eyewear need, or demo request first.'); return; }
+        btn.disabled = true; btn.textContent = '🧠 Analyzing...';
+        out.style.display = 'block';
+        out.innerHTML = '⏳ AI Clinical Triage is selecting the best service, urgency &amp; nearest Abuja hub...';
+        try {
+          const res = await REH.api('ai/assist', { method: 'POST', body: { mode: 'triage', query: q } });
+          const tr = res.triage || {};
+          const svc = (tr.recommended_service || '').toLowerCase();
+          let targetType = 'eye-exam';
+          if (svc.includes('frame') || svc.includes('fitting')) targetType = 'optical';
+          else if (svc.includes('demo') || svc.includes('oct') || svc.includes('cataract')) targetType = 'eye-exam';
+          else if (svc.includes('biomed') || svc.includes('repair')) targetType = 'biomed';
+          else if (svc.includes('pediatric') || svc.includes('family')) targetType = 'pediatric';
+          state.typeId = targetType;
+          renderTypes();
+          renderOpticalFittingShowcase();
+          const bSel = document.getElementById('aptBranch');
+          const bKey = (tr.recommended_branch || '').toLowerCase();
+          const matchedOpt = [...bSel.options].find((o) => o.value.toLowerCase().includes(bKey.split(' ')[0] || 'victoria'));
+          if (matchedOpt) bSel.value = matchedOpt.value;
+          const mSel = document.getElementById('aptMode');
+          if (tr.visit_mode && [...mSel.options].some((o) => o.value === tr.visit_mode)) mSel.value = tr.visit_mode;
+          const notesEl = document.getElementById('bNotes');
+          if (notesEl && !notesEl.value.includes(q)) notesEl.value = (notesEl.value ? notesEl.value + ' | ' : '') + 'AI Triage: ' + q;
+          updateLiveSummary();
+          out.innerHTML = `
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <strong style="color:#fde68a;">✓ Auto-Selected: ${tr.recommended_service || 'Eye Checkup'}</strong>
+              <span class="bento-pill" style="background:rgba(16,185,129,0.22);color:#a7f3d0;">Urgency: ${tr.urgency || 'Routine'}</span>
+              <span class="bento-pill" style="background:rgba(56,189,248,0.22);color:#bae6fd;">📍 ${tr.recommended_branch || 'Lifecamp / Jabi Flagship Complex'}</span>
+            </div>
+            <div>${tr.summary || ''}</div>
+            ${tr.preparation_tip ? `<div style="margin-top:6px;color:#bae6fd;font-size:0.8rem;">💡 <strong>Prep Tip:</strong> ${tr.preparation_tip}</div>` : ''}`;
+          REH.showToast('✓ AI auto-selected your appointment service & nearest hub!');
+          jumpToSection('appointmentFormSection', 'smooth');
+        } catch (err) {
+          out.innerHTML = `⚠️ ${err.message}`;
+        } finally {
+          btn.disabled = false; btn.textContent = '✨ AI Auto-Select Slot →';
+        }
+      }
+      document.getElementById('runAiTriageBtn').addEventListener('click', runBookAiTriage);
+      document.getElementById('aiTriageInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runBookAiTriage(); } });
     });
   </script>
 </body>

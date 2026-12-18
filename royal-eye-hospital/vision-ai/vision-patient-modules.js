@@ -668,7 +668,7 @@
     document.getElementById('patMsgIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMsg(); });
   }
 
-  window.UECPatientModules = {
+  window.REHPatientModules = {
     renderPatientProfileView,
     renderPatientClinicBridgeView
   };

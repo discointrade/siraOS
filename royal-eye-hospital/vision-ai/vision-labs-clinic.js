@@ -1383,7 +1383,7 @@
             <div class="card-header"><h2 class="card-title">📊 Financial & Optical Operations</h2><span class="badge green">Live Workspace</span></div>
             <div class="stack" style="gap:9px;">
               <div class="list-row"><div class="list-row-left"><div class="list-row-title">Remote Screening Conversion Rate</div><div class="list-row-sub">AI home screenings resulting in booked clinical consultations</div></div><strong>68%</strong></div>
-              <div class="list-row"><div class="list-row-left"><div class="list-row-title">Optical & Equipment Supply Link</div><div class="list-row-sub">Direct OEM restock for Canon OCT, Heine, iCare, Volk, Canon & Sonomed</div></div><a class="btn btn-sm btn-primary" href="../shop" target="_blank" rel="noopener">Restock Hub ↗</a></div>
+              <div class="list-row"><div class="list-row-left"><div class="list-row-title">Optical & Equipment Supply Link</div><div class="list-row-sub">Direct clinical restock for Canon Spectral-Domain OCT, Diagnostic Lenses, Optical Frames &amp; Pharmacy Drops</div></div><a class="btn btn-sm btn-primary" href="../shop" target="_blank" rel="noopener">Restock Hub ↗</a></div>
               <div class="list-row"><div class="list-row-left"><div class="list-row-title">Staff Role-Based Access Control (RBAC)</div><div class="list-row-sub">Managing Director · Ophthalmologists · Optometrists · Opticians · Biomedical Eng.</div></div><span class="badge cyan">Enforced</span></div>
             </div>
           </div>
@@ -1610,7 +1610,7 @@
         <div class="grid-3" style="gap:10px;margin-bottom:12px;">
           <div class="field"><label>Clinic / Optometry Practice Name *</label><input type="text" id="obName" placeholder="e.g., Apex Vision Optical & Eye Clinic" /></div>
           <div class="field"><label>Lead Doctor / Optometrist (MD / OD) *</label><input type="text" id="obMd" placeholder="e.g., Dr. Tunde Adeyemi, OD" /></div>
-          <div class="field"><label>City & State / Country *</label><input type="text" id="obCity" placeholder="e.g., Ikeja, Abuja / London UK" /></div>
+          <div class="field"><label>City & State / Country *</label><input type="text" id="obCity" placeholder="e.g., Lifecamp, Abuja FCT / London UK" /></div>
           <div class="field"><label>Clinic Hotline / WhatsApp *</label><input type="tel" id="obPhone" placeholder="e.g., 0803 555 0199" /></div>
           <div class="field"><label>Official Clinic Email *</label><input type="email" id="obEmail" placeholder="care@apexvision.com" /></div>
           <div class="field"><label>Medical / Optometry License No.</label><input type="text" id="obLic" placeholder="e.g., ODORBN / MDCN-48210" /></div>
@@ -1696,7 +1696,7 @@
     });
   }
 
-  window.UECLabsClinic = {
+  window.REHLabsClinic = {
     renderLabView,
     renderTriageView,
     renderMonitorView,

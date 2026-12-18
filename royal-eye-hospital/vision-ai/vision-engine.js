@@ -747,7 +747,7 @@
         { sku: 'KEL-VAN-LED', name: 'Canon OCT Vantage Plus LED Indirect Ophthalmoscope', category: 'Canon OCT & Laser Equipment', branch: 'Lifecamp / Jabi Flagship HQ', stock: 5, minStock: 2, priceNgn: 3150000 },
         { sku: 'ICR-IC200', name: 'iCare IC200 Rebound Tonometer (Finland)', category: 'Diagnostic Equipment', branch: 'Lifecamp / Jabi Flagship HQ', stock: 4, minStock: 2, priceNgn: 3450000 },
         { sku: 'HNE-B200', name: 'Heine Beta 200 LED Diagnostic Set (Germany)', category: 'Diagnostic Equipment', branch: 'Ophthalmic & Laser Surgery Wing', stock: 9, minStock: 4, priceNgn: 920000 },
-        { sku: 'VLK-90D-US', name: 'Volk 90D Double Aspheric Retinal Lens (USA)', category: 'Diagnostic Optics', branch: 'Multi-Specialty Medical Wing', stock: 12, minStock: 4, priceNgn: 385000 },
+        { sku: 'REH-OCT-90D', name: 'Aspheric 90D Retinal Slit-Lamp Lens Kit', category: 'Diagnostic Optics', branch: 'Multi-Specialty Medical Wing', stock: 12, minStock: 4, priceNgn: 385000 },
         { sku: 'OPT-TIT-BL', name: 'Executive Titanium Frame + 1.67 Blue-Shield Rx', category: 'Optical Retail', branch: 'Tele-Ophthalmology & HMO Desk', stock: 26, minStock: 8, priceNgn: 115000 },
         { sku: 'PHR-SH015', name: 'Sodium Hyaluronate 0.15% PF Eye Drops', category: 'Ophthalmic Pharmacy', branch: 'All 4 Abuja Branches', stock: 84, minStock: 25, priceNgn: 8500 },
         { sku: 'PHR-LAT005', name: 'Latanoprost 0.005% Glaucoma Drops', category: 'Ophthalmic Pharmacy', branch: 'Lifecamp / Jabi Flagship HQ', stock: 19, minStock: 20, priceNgn: 14500 }
@@ -766,7 +766,7 @@
         { name: 'Online Tele-Care Desk Clinical Lead', role: 'Branch Optometrist', branch: 'Tele-Ophthalmology & HMO Desk', phone: '+234 805 273 1162', clearance: 'Pediatric, Clinical EHR & Optical' }
       ],
       wholesaleRequests: [
-        { id: 'WHL-881', partnerName: 'ClearView Ophthalmic Associates', items: '2× Heine Beta 200 LED Sets + 1× Volk 90D Lens', amountNgn: 2225000, status: 'Approved · Dispatching to Abuja' }
+        { id: 'WHL-881', partnerName: 'ClearView Ophthalmic Associates', items: '2× Diagnostic Ophthalmoscope Sets + 1× 90D Retinal Lens Kit', amountNgn: 2225000, status: 'Approved · Dispatching to Abuja' }
       ]
     },
     auditLog: [

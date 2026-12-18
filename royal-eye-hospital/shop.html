@@ -4,95 +4,201 @@
   <meta charset="utf-8">
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#04122B">
-  <title>Care Packages, Diagnostics &amp; Optical Boutique — Royal Eye Hospital &amp; Medical Centre, Abuja</title>
-  <meta name="description" content="Book Canon OCT scans, glaucoma/diabetic screening bundles, Phaco cataract assessments, executive wellness packages, and prescription eyewear at Royal Eye Hospital Abuja.">
+  <meta name="theme-color" content="#040D24">
+  <title>Live Ophthalmic Shop &amp; Backorder Store (82+ Items) — Royal Eye Hospital & Medical Centre</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.1">
-  
+  <link rel="stylesheet" href="styles.css?v=2.0">
 </head>
 <body>
   <div id="rehHeaderHost"></div>
+
   <main>
-    <section class="page-hero" style="padding:118px 0 58px; background:radial-gradient(880px 440px at 14% 12%, rgba(30,126,62,0.30), transparent 60%), radial-gradient(860px 460px at 90% 10%, rgba(11,59,140,0.44), transparent 62%), #04122b;">
+    <section class="page-hero">
       <div class="wrap">
-        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Care &amp; Optical Store</span></div>
-        <div style="margin-bottom:10px;"><span class="royal-gold-pill">Lifecamp Optical Boutique &amp; Clinical Packages</span></div>
-        <h1 style="color:#fff;">Diagnostic Packages, Wellness &amp; <span style='color:#6ee7b7;'>Optical Boutique.</span></h1>
-        <p style="color:rgba(226,238,255,0.88); max-width:64ch;">Transparent NGN / USD / GBP / EUR pricing on Canon OCT scans, comprehensive eye checkups, designer prescription frames, and ophthalmologist-approved eye care kits.</p>
+        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Online Shop &amp; Live Stock</span></div>
+        <div class="eyebrow"><i class="live-pulse-dot"></i><span>Royal Eye Hospital Abuja Live Inventory · Dedicated Product Pages · AI Cart Preview &amp; Backorder Engine</span></div>
+        <h1>Online <span class="hl-crimson">Ophthalmic Equipment,</span> Frames &amp; Clinical Store.</h1>
+        <p>Browse our complete 74-item official Stock Inventory Report plus our Luxury Optical Frames Rack. Need an out-of-stock unit or quantities greater than current warehouse stock? Order directly online on <strong>Guaranteed Backorder</strong> with clear delivery lead times.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="cart" class="btn btn-white-glow btn-flash btn-lg">🛒 Preview Cart &amp; AI Bundle Check →</a>
+          <a href="orders" class="btn btn-primary btn-lg">👤 My Dashboard &amp; Orders</a>
+          <a href="checkout?mode=proforma" class="btn btn-glass-light btn-lg">📄 Hospital Pro-Forma / LPO</a>
+        </div>
       </div>
     </section>
-    <section class="sec" style="padding:46px 0 74px;">
-      <div class="wrap">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:22px;">
-          <div id="shopFilterPills" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
-          <input id="shopSearchInput" type="search" placeholder="Search OCT, cataract, frames, dental…" style="padding:10px 16px; border-radius:999px; border:1.5px solid #cbd5e1; min-width:250px; background:#fff; font-size:0.86rem;">
-        </div>
-        <div class="products-grid" id="shopProductsGrid"></div>
 
-        <!-- Inline AI Care Concierge -->
-        <div style="margin-top:38px; padding:24px; border-radius:22px; background:linear-gradient(135deg,#04122b,#0b3b8c); color:#fff;">
-          <div style="font-size:0.74rem; font-weight:900; color:#6ee7b7; text-transform:uppercase; letter-spacing:0.06em;">✦ Royal Eye Clinical AI Advisor</div>
-          <h3 style="color:#fff; margin:6px 0 10px;">Not sure which diagnostic scan, surgery check, or lens fits your needs?</h3>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <input id="shopAiInput" type="text" placeholder="Ask e.g. 'Which package checks glaucoma and diabetic retina?' or 'Do you accept Hygeia HMO?'" style="flex:1 1 260px; padding:11px 14px; border-radius:12px; border:0; font-size:0.88rem;">
-            <button type="button" id="shopAiBtn" class="btn btn-primary btn-sm">Ask Royal Eye AI →</button>
+    <section class="sec sec-alt">
+      <div class="wrap">
+        <div class="shop-controls">
+          <div class="shop-top-row">
+            <div class="search-box">
+              <span>🔍</span>
+              <input type="search" id="shopSearch" placeholder="Search Canon OCT, Cataract, Glaucoma, Wellness, Dental, Titanium Frames...">
+            </div>
+            <select class="filter-select" id="brandSelect" aria-label="Filter by Brand">
+              <option value="ALL">All Brands / OEMs</option>
+              <option value="Canon OCT">★ Canon OCT (UK)</option>
+              <option value="Painless IOP">Royal Eye Diagnostics</option>
+              <option value="SK Med">SK Med</option>
+              <option value="Royal Eye Surgery">Royal Eye Surgery</option>
+              <option value="Royal Medical Centre">Royal Medical Centre</option>
+              <option value="Royal Optical Boutique">Royal Optical Boutique</option>
+              <option value="Topcon">Topcon</option>
+              <option value="FreshKon">FreshKon</option>
+              <option value="Royal Eye Optical">Royal Eye Optical Frames</option>
+            </select>
+            <select class="filter-select" id="availSelect" aria-label="Filter by Availability">
+              <option value="ALL">All (In Stock + Backorder)</option>
+              <option value="instock">In Warehouse Stock Only</option>
+              <option value="backorder">Backorder Items (Qty 0)</option>
+            </select>
+            <select class="filter-select" id="sortSelect" aria-label="Sort Products">
+              <option value="sn-asc">Sort: Excel S/N Order</option>
+              <option value="featured">Sort: Featured First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="stock-desc">Highest Quantity First</option>
+            </select>
           </div>
-          <div id="shopAiOut" style="margin-top:12px; font-size:0.88rem; color:#d1fae5; line-height:1.55;"></div>
+
+          <div class="cat-tabs" id="catTabs" role="tablist">
+            <button type="button" class="cat-tab active" data-cat="ALL">All Inventory</button>
+            <button type="button" class="cat-tab" data-cat="diagnostics">Diagnostics &amp; Tonometers</button>
+            <button type="button" class="cat-tab" data-cat="imaging">Imaging, Scans &amp; OPM</button>
+            <button type="button" class="cat-tab" data-cat="surgical">Surgical Sets &amp; Kits</button>
+            <button type="button" class="cat-tab" data-cat="optical_frames">👓 Optical Frames Rack</button>
+            <button type="button" class="cat-tab" data-cat="optical_lab">Optical Lab &amp; Workshop</button>
+            <button type="button" class="cat-tab" data-cat="consumables">Charts, Strips &amp; Solutions</button>
+          </div>
         </div>
+
+        <div class="shop-status-bar">
+          <div id="shopResultCount">Loading live inventory...</div>
+          <div>⏳ <strong>Backorders Supported:</strong> Order out-of-stock units or quantities exceeding warehouse stock with guaranteed lead times.</div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
       </div>
     </section>
   </main>
+
   <div id="rehFooterHost"></div>
-  <script src="tenant-config.js?v=1.0"></script>
-  <script src="core.js?v=1.1"></script>
+
+  <script src="tenant-config.js?v=2.0"></script>
+  <script src="core.js?v=2.0"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      REH.mountShell('shop', { darkHeroTop: true });
-      
-      let curCat = 'all', curQ = '';
-      const cats = [
-        ['all', 'All Services & Frames'],
-        ['diagnostics', 'Canon OCT & Diagnostics'],
-        ['surgical_care', 'Cataract & Laser Surgery'],
-        ['general_medical', 'Multi-Specialty Wellness'],
-        ['optical_frames', 'Optical Boutique Frames'],
-        ['eye_pharmacy', 'Eye Pharmacy & Contact Lenses']
-      ];
-      function renderPills() {
-        document.getElementById('shopFilterPills').innerHTML = cats.map(([k, lbl]) => `
-          <button type="button" class="btn btn-sm ${curCat === k ? 'btn-primary' : 'btn-outline'}" onclick="setShopCat('${k}')">${lbl}</button>`).join('');
+    const shopState = { cat: 'ALL', brand: 'ALL', avail: 'ALL', search: '', sort: 'sn-asc' };
+
+    function renderShop() {
+      const data = REH.loadData();
+      const q = shopState.search.trim().toLowerCase();
+      let list = (data.inventory || []).filter((p) => {
+        if (!p.active) return false;
+        if (shopState.cat !== 'ALL' && p.category !== shopState.cat) return false;
+        if (shopState.brand !== 'ALL' && p.brand.toLowerCase() !== shopState.brand.toLowerCase()) return false;
+        if (shopState.avail === 'instock' && p.quantity <= 0) return false;
+        if (shopState.avail === 'backorder' && p.quantity > 0) return false;
+        if (q) {
+          const hay = `${p.sn} ${p.description} ${p.sku} ${p.brand} ${p.catLabel} ${p.short_desc} ${p.backorder_lead_time}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (shopState.sort === 'sn-asc') list.sort((a, b) => a.sn - b.sn);
+      else if (shopState.sort === 'featured') list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.sn - b.sn);
+      else if (shopState.sort === 'price-asc') list.sort((a, b) => a.unit_price - b.unit_price);
+      else if (shopState.sort === 'price-desc') list.sort((a, b) => b.unit_price - a.unit_price);
+      else if (shopState.sort === 'stock-desc') list.sort((a, b) => b.quantity - a.quantity);
+
+      const inStockCnt = list.filter((x) => x.quantity > 0).length;
+      const boCnt = list.length - inStockCnt;
+      document.getElementById('shopResultCount').innerHTML =
+        `Showing <strong>${list.length}</strong> live items (<strong>${inStockCnt}</strong> in stock · <strong>${boCnt}</strong> backorder-ready)`;
+
+      const grid = document.getElementById('productsGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:22px;padding:42px 24px;text-align:center;">
+          <h3>No matching inventory items found</h3>
+          <p style="color:var(--muted);margin:8px 0 16px;">Reset your filters or request a direct custom institutional procurement quote.</p>
+          <button type="button" class="btn btn-navy btn-sm" onclick="resetShopFilters()">Reset Filters</button>
+        </div>`;
+        return;
       }
-      function renderShop() {
-        const list = REH.getCatalog().filter((p) => (curCat === 'all' || p.category === curCat) && ((p.description + ' ' + p.brand + ' ' + p.short_desc).toLowerCase().includes(curQ.toLowerCase())));
-        document.getElementById('shopProductsGrid').innerHTML = list.length ? list.map((p) => `
-          <article class="product-card">
-            <a href="product?id=${p.id}" class="product-img-wrap">
-              <img src="${p.image_url}" alt="${p.description}" loading="lazy">
-              <span class="stock-pill in">${p.backorder_lead_time || 'Available'}</span>
+
+      grid.innerHTML = list.map((p) => {
+        const isBo = p.quantity <= 0;
+        const isFrame = p.category === 'optical_frames';
+        const stCls = isBo ? 'backorder' : (p.quantity <= 2 ? 'low' : '');
+        const stTxt = isBo ? `⏳ Backorder · ${p.backorder_lead_time}` : `In Stock: ${p.quantity}`;
+        const prodHref = `product?id=${p.id}&sku=${encodeURIComponent(p.sku)}`;
+        return `
+          <article class="product-card ${isFrame ? 'frame-card' : ''}" data-specular>
+            <a href="${prodHref}" class="prod-img-wrap" style="display:block; text-decoration:none;">
+              <img src="${p.image_url}" alt="${p.description}" loading="lazy" onerror="this.src=REH.generateProductImageDataUri('${p.description.replace(/'/g, '')}','${p.brand.replace(/'/g, '')}','${p.category}','${p.sku}')">
+              <span class="prod-badge">${p.brand}</span>
+              <span class="prod-brand-pill">${isFrame ? p.sku : 'S/N #' + p.sn}</span>
             </a>
-            <div class="product-body">
-              <div class="product-brand">${p.brand} · <code>${p.sku}</code></div>
-              <h3><a href="product?id=${p.id}">${p.description}</a></h3>
-              <p class="product-desc">${p.short_desc}</p>
-              <div class="product-foot">
-                <strong class="product-price">${REH.formatMoney(p.unit_price)}</strong>
-                <button type="button" class="btn btn-primary btn-sm" onclick="REH.addToCart(${p.id}, 1)">+ Add to Bag</button>
+            <div class="prod-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                <span class="prod-cat" style="margin:0;">${p.catLabel}</span>
+                <span class="stock-pill ${stCls}">${stTxt}</span>
+              </div>
+              <h3 class="prod-title"><a href="${prodHref}" style="color:inherit;text-decoration:none;">${p.description}</a></h3>
+              <p class="prod-desc">${p.short_desc}</p>
+              <div class="prod-price-row">
+                <span class="prod-price">${p.unit_price > 0 ? REH.formatMoney(p.unit_price) : 'Quote / Call'}</span>
+                <span class="prod-unit">${isFrame ? `<a href="book?type=optical&frame=${encodeURIComponent(p.sku)}" style="color:#fde68a;font-weight:800;text-decoration:underline;">👓 Free Clinic Fitting</a>` : `Backorder Est: <strong>${p.backorder_lead_time}</strong>`}</span>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
+                <a href="${prodHref}" class="btn btn-outline btn-sm" style="white-space:nowrap;">View Details</a>
+                <input type="number" min="1" max="500" value="1" id="qty-${p.id}" aria-label="Order quantity for ${p.description}" style="width:58px;padding:8px 6px;border-radius:10px;border:1.5px solid var(--line);font-weight:800;text-align:center;color:#040d24;background:#fff;">
+                <button type="button" class="btn ${isBo ? 'btn-navy' : 'btn-primary'} btn-sm" style="flex:1;" onclick="REH.addToCart(${p.id}, Number(document.getElementById('qty-${p.id}').value || 1))">
+                  ${isBo ? '⏳ Backorder' : '+ Add to Cart'}
+                </button>
               </div>
             </div>
-          </article>`).join('') : '<div style="grid-column:1/-1; padding:32px; text-align:center; color:#64748b;">No matching care packages or frames found.</div>';
+          </article>`;
+      }).join('');
+    }
+
+    function resetShopFilters() {
+      shopState.cat = 'ALL'; shopState.brand = 'ALL'; shopState.avail = 'ALL'; shopState.search = ''; shopState.sort = 'sn-asc';
+      document.getElementById('shopSearch').value = '';
+      document.getElementById('brandSelect').value = 'ALL';
+      document.getElementById('availSelect').value = 'ALL';
+      document.getElementById('sortSelect').value = 'sn-asc';
+      document.querySelectorAll('#catTabs .cat-tab').forEach((b) => b.classList.toggle('active', b.dataset.cat === 'ALL'));
+      renderShop();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      REH.mountShell('shop', { darkHeroTop: true });
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('cat')) {
+        shopState.cat = params.get('cat');
+        document.querySelectorAll('#catTabs .cat-tab').forEach((b) => b.classList.toggle('active', b.dataset.cat === shopState.cat));
       }
-      window.setShopCat = (c) => { curCat = c; renderPills(); renderShop(); };
-      renderPills(); renderShop();
-      document.getElementById('shopSearchInput').addEventListener('input', (e) => { curQ = e.target.value; renderShop(); });
+      renderShop();
+      REH.ready.then(renderShop);
+      REH.onChange(renderShop);
       window.addEventListener('reh:currency-change', renderShop);
-      document.getElementById('shopAiBtn').addEventListener('click', () => {
-        document.getElementById('shopAiOut').textContent = REH.askAiConcierge(document.getElementById('shopAiInput').value);
+
+      document.getElementById('shopSearch').addEventListener('input', (e) => { shopState.search = e.target.value; renderShop(); });
+      document.getElementById('brandSelect').addEventListener('change', (e) => { shopState.brand = e.target.value; renderShop(); });
+      document.getElementById('availSelect').addEventListener('change', (e) => { shopState.avail = e.target.value; renderShop(); });
+      document.getElementById('sortSelect').addEventListener('change', (e) => { shopState.sort = e.target.value; renderShop(); });
+      document.querySelectorAll('#catTabs .cat-tab').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#catTabs .cat-tab').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          shopState.cat = b.dataset.cat;
+          renderShop();
+        });
       });
-    
     });
   </script>
 </body>

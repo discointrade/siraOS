@@ -4,67 +4,898 @@
   <meta charset="utf-8">
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#04122B">
-  <title>Track Appointments, Orders &amp; Payment Proof — Royal Eye Hospital &amp; Medical Centre, Abuja</title>
-  <meta name="description" content="Track your Royal Eye Hospital & Medical Centre appointments, diagnostic orders, and submit offline bank transfer references.">
+  <meta name="theme-color" content="#040D24">
+  <title>My Account Dashboard, Orders, Wishlist &amp; Security — Royal Eye Hospital & Medical Centre</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.1">
-  
+  <link rel="stylesheet" href="styles.css?v=2.0">
+  <style>
+    .bank-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
+    @media (max-width: 560px) { .bank-detail-grid { grid-template-columns: 1fr; } }
+    .bank-detail-cell { background: #ffffff; border: 1px solid #dbe4f0; border-radius: 12px; padding: 9px 12px; }
+    .bank-detail-cell small { display: block; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 2px; }
+    .bank-detail-cell strong { font-size: 0.88rem; color: #0b1f4d; word-break: break-word; }
+  </style>
+  <style>
+    .acct-hero-banner {
+      background: linear-gradient(135deg, #040d24 0%, #0d255b 60%, #1c1033 100%);
+      color: #fff;
+      border: 1px solid rgba(125,211,252,0.22);
+      border-radius: 24px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 18px 42px rgba(4,13,36,0.16);
+    }
+    .acct-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .acct-kpi {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 16px;
+      padding: 13px 15px;
+    }
+    .acct-kpi span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+    .acct-kpi strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #fff;
+      margin-top: 3px;
+    }
+    .acct-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .wish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .wish-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 18px rgba(4,13,36,0.05);
+    }
+    .wish-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      background: #f1f5f9;
+    }
+    .wish-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .ai-advisor-card {
+      background: linear-gradient(145deg, #071330 0%, #112a63 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 22px;
+      border: 1px solid rgba(125,211,252,0.28);
+    }
+    .ai-advisor-out {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      margin-top: 12px;
+    }
+    .session-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f8fafd;
+      border: 1px solid var(--line);
+    }
+    .activity-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.84rem;
+    }
+    .activity-row:last-child { border-bottom: none; }
+  </style>
 </head>
-<body>
+<body class="co-page-bg">
   <div id="rehHeaderHost"></div>
+
   <main>
-    <section class="sec" style="padding:110px 0 74px;">
-      <div class="wrap" style="max-width:980px;">
-        <h1 style="margin:0 0 8px;">Patient Appointments &amp; Order Tracker</h1>
-        <p style="color:#475569; margin:0 0 24px;">View all booked Lifecamp appointments, diagnostic orders, and submit bank transfer references for instant verification.</p>
-        <div id="ordersHost" style="display:grid; gap:18px;"></div>
+    <section class="page-hero" style="padding:114px 0 56px;">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Account Dashboard &amp; Live Tracking</span></div>
+        <div class="eyebrow"><i class="live-pulse-dot"></i><span>Royal Eye Hospital Abuja Account Portal · AI Assistant · Wishlist · Active Device Sessions &amp; Activity Log</span></div>
+        <h1>Your <span class="hl-sky">Account Dashboard</span>, Orders &amp; Security Hub.</h1>
+        <p>Track any verified order reference live from Royal Eye Hospital Abuja, manage your orders, backorders, clinic visits, saved wishlist, default checkout address, active devices, and security settings — backed by live AI.</p>
+      </div>
+    </section>
+
+    <section class="sec" style="padding:46px 0 80px;">
+      <div class="wrap">
+        <!-- LIVE PUBLIC REFERENCE TRACKER -->
+        <div class="co-section-card" style="margin-bottom:28px;">
+          <div class="co-section-head">
+            <h2 class="co-section-title"><span class="co-section-num">📦</span>Live Order &amp; Backorder Reference Tracker</h2>
+            <span class="bento-pill">REAL-TIME CLOUDFLARE D1 LOOKUP</span>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+            <input id="trackInput" type="text" placeholder="Enter your Order Reference (e.g. REH-20261217-4821)" style="flex:1 1 260px; padding:12px 16px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:700; background:#f8fafd;">
+            <button type="button" id="runTrackBtn" class="btn btn-primary btn-flash">Track Order Live →</button>
+          </div>
+          <div id="trackOutput"></div>
+        </div>
+
+        <!-- ACCOUNT AUTH BANNER -->
+        <div id="acctSignedOutCard" class="co-section-card" style="text-align:center; padding:42px 24px;">
+          <div style="font-size:2.5rem; margin-bottom:10px;">🔐</div>
+          <h2 style="font-size:1.5rem; margin:0 0 8px;">Sign In to Open Your Full Account Dashboard</h2>
+          <p style="color:var(--muted); max-width:600px; margin:0 auto 22px; font-size:0.92rem;">
+            Every customer, partner clinic, sub-agent, and staff account gets a dedicated multi-tab dashboard with order history, 1-click reorder, wishlist, saved checkout delivery profile, active device session controls, security Q&amp;A, and live AI advice.
+          </p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-flash" onclick="REH.openLoginDrawer('login')">👤 Sign In to Dashboard</button>
+            <button type="button" class="btn btn-outline" onclick="REH.openLoginDrawer('register')">✨ Create Customer / Partner / Agent Account</button>
+            <button type="button" class="btn btn-navy" onclick="REH.openLoginDrawer('recover')">🔑 Recover Password (Security Q&amp;A)</button>
+          </div>
+        </div>
+
+        <!-- AUTHENTICATED MULTI-TAB DASHBOARD -->
+        <div id="acctSignedInArea" style="display:none;">
+          <div class="acct-hero-banner">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+              <div>
+                <div style="font-size:0.72rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#7dd3fc;" id="acctTierTag">VERIFIED ACCOUNT DASHBOARD</div>
+                <h2 id="acctWelcomeName" style="color:#fff; margin:4px 0 4px; font-size:1.48rem;">—</h2>
+                <div id="acctMetaLine" style="font-size:0.84rem; color:#cbd5e1;">—</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a id="acctAdminShortcut" href="admin" class="btn btn-primary btn-sm" style="display:none;">Open Operations Portal →</a>
+                <a href="cart" class="btn btn-white-glow btn-sm">🛒 Cart Preview</a>
+                <a href="shop" class="btn btn-glass-light btn-sm">🏪 Shop Catalog</a>
+                <a href="book" class="btn btn-glass-light btn-sm">📅 Book Visit</a>
+              </div>
+            </div>
+
+            <div class="acct-kpi-grid">
+              <div class="acct-kpi"><span>Total Orders</span><strong id="kpiOrders">0</strong></div>
+              <div class="acct-kpi"><span>Total Spend</span><strong id="kpiSpend">₦0</strong></div>
+              <div class="acct-kpi"><span>Backorder Orders</span><strong id="kpiBackorders">0</strong></div>
+              <div class="acct-kpi"><span>Appointments</span><strong id="kpiApts">0</strong></div>
+              <div class="acct-kpi"><span>Saved Wishlist</span><strong id="kpiWish">0</strong></div>
+              <div class="acct-kpi"><span>Active Devices</span><strong id="kpiDevices">1</strong></div>
+            </div>
+          </div>
+
+          <div id="acctSecWarnBanner" style="display:none; padding:14px 18px; border-radius:16px; background:#fffbeb; border:1.5px solid #f59e0b; color:#92400e; margin-bottom:18px; font-size:0.86rem; font-weight:700; display:none; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <span>🛡️ Boost account protection: set up your private Security Question &amp; 6-digit Recovery PIN so you can securely recover access anytime.</span>
+            <button type="button" class="btn btn-navy btn-sm" onclick="switchAcctTab('security')">Configure Security Now →</button>
+          </div>
+
+          <div class="cat-tabs" style="margin-bottom:22px;">
+            <button type="button" class="cat-tab active" data-otab="overview">📊 Overview &amp; AI Advisor</button>
+            <button type="button" class="cat-tab" data-otab="orders">🧾 Orders &amp; Backorders (<span id="cntOrders">0</span>)</button>
+            <button type="button" class="cat-tab" data-otab="apts">📅 Appointments (<span id="cntApts">0</span>)</button>
+            <button type="button" class="cat-tab" data-otab="wishlist">❤️ Wishlist (<span id="cntWish">0</span>)</button>
+            <button type="button" class="cat-tab" data-otab="profile">👤 Profile &amp; Delivery</button>
+            <button type="button" class="cat-tab" data-otab="security">🔐 Security, Devices &amp; Activity</button>
+          </div>
+
+          <!-- TAB 1: OVERVIEW & AI ADVISOR -->
+          <div id="pane-overview">
+            <div class="acct-grid-2">
+              <div class="ai-advisor-card">
+                <div style="font-size:0.72rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#7dd3fc;">🧠 LIVE AI ACCOUNT &amp; CLINICAL ADVISOR</div>
+                <h3 style="color:#fff; margin:6px 0 8px; font-size:1.25rem;">Ask About Products, Rx Frames, Backorders or Eye Care</h3>
+                <p style="font-size:0.84rem; color:#cbd5e1; margin:0 0 12px;">Connected directly to our live 82-SKU Cloudflare D1 inventory &amp; 4 Abuja clinical hubs.</p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                  <button type="button" class="btn btn-glass-light btn-sm" onclick="askDashAi('Recommend the best Canon OCT or Painless IOP diagnostic tools currently in stock')">🔬 Top Diagnostic Tools</button>
+                  <button type="button" class="btn btn-glass-light btn-sm" onclick="askDashAi('Which luxury titanium or blue-light optical frames are ready for pickup?')">👓 Luxury Frames</button>
+                  <button type="button" class="btn btn-glass-light btn-sm" onclick="askDashAi('How do Hospital LPO orders and backorder lead times work?')">📄 LPO &amp; Backorder Policy</button>
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <input id="dashAiInput" type="text" placeholder="Ask anything about equipment, frames, clinics, or pricing..." style="flex:1; padding:11px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.25); background:rgba(255,255,255,0.1); color:#fff; font-weight:600;">
+                  <button type="button" class="btn btn-primary btn-sm" id="dashAiSendBtn">Ask AI →</button>
+                </div>
+                <div id="dashAiOut" class="ai-advisor-out" style="display:none;"></div>
+                <div id="dashAiRecs" style="display:grid; gap:8px; margin-top:10px;"></div>
+              </div>
+
+              <div class="co-section-card" style="margin:0;">
+                <div class="co-section-head">
+                  <h3 class="co-section-title" style="font-size:1.1rem;">⚡ Quick Shortcuts &amp; Recent Activity</h3>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="switchAcctTab('security')">Full Log →</button>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:16px;">
+                  <a href="shop" class="btn btn-navy btn-sm">🏪 Browse 82 SKUs</a>
+                  <a href="cart" class="btn btn-primary btn-sm">🛒 Preview Cart</a>
+                  <a href="book" class="btn btn-outline btn-sm">📅 Book Eye Exam</a>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="switchAcctTab('profile')">📍 Edit Saved Address</button>
+                </div>
+                <div style="font-size:0.75rem; font-weight:900; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:8px;">Recent Account Events</div>
+                <div id="overviewRecentActivity" style="max-height:240px; overflow-y:auto;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: ORDERS & BACKORDERS -->
+          <div id="pane-orders" style="display:none;"></div>
+
+          <!-- TAB 3: APPOINTMENTS -->
+          <div id="pane-apts" style="display:none;"></div>
+
+          <!-- TAB 4: SAVED WISHLIST -->
+          <div id="pane-wishlist" style="display:none;"></div>
+
+          <!-- TAB 5: PROFILE & DEFAULT DELIVERY -->
+          <div id="pane-profile" style="display:none;">
+            <div class="co-section-card" style="max-width:780px;">
+              <div class="co-section-head">
+                <h3 class="co-section-title"><span class="co-section-num">👤</span>Profile &amp; 1-Click Auto-Fill Delivery Address</h3>
+                <span class="bento-pill">AUTO-SYNCED TO CHECKOUT &amp; BOOKING</span>
+              </div>
+              <p style="font-size:0.86rem; color:var(--muted); margin:0 0 16px;">Save your contact &amp; default shipping profile once — Executive Checkout and Appointment Booking will automatically pre-fill your details every time you order.</p>
+              <form id="acctProfileForm" class="form-grid">
+                <div class="field">
+                  <label for="profName">Full Name *</label>
+                  <input id="profName" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="profPhone">Phone / WhatsApp *</label>
+                  <input id="profPhone" type="tel" required>
+                </div>
+                <div class="field full">
+                  <label for="profOrg">Hospital / Clinic / Organization (Optional)</label>
+                  <input id="profOrg" type="text" placeholder="Individual Patient or Clinic Name">
+                </div>
+                <div class="field full">
+                  <label for="profState">Default Delivery Zone / Pickup Branch</label>
+                  <select id="profState">
+                    <option value="Self-Pickup — Lifecamp / Jabi Flagship Complex">Self-Pickup — Lifecamp / Jabi Flagship Complex (FREE)</option>
+                    <option value="Self-Pickup — Ophthalmic & Laser Surgery Wing (+234 813 883 2696)">Self-Pickup — Ophthalmic & Laser Surgery Wing (FREE)</option>
+                    <option value="Self-Pickup — Multi-Specialty Medical Wing (0701 160 6064)">Self-Pickup — Multi-Specialty Medical Wing (FREE)</option>
+                    <option value="Self-Pickup — Online Tele-Care & HMO Desk (+234 805 273 1162)">Self-Pickup — Online Tele-Care & HMO Desk (FREE)</option>
+                    <option value="Abuja Central Delivery (Lifecamp / Jabi / Wuse II / Maitama / Asokoro / Gwarinpa)">Abuja Central (Lifecamp / Jabi / Wuse II / Maitama / Gwarinpa) · ₦5,000</option>
+                    <option value="Abuja Satellite Delivery (Kubwa / Lugbe / Karu / Nyanya / Kuje / Airport Rd)">Abuja Satellite Towns (Kubwa / Lugbe / Karu / Airport Rd) · ₦7,500</option>
+                    <option value="South-West Insured Courier (Ogun, Oyo, Osun, Ondo, Ekiti)">South-West States (Ogun / Ibadan / Oyo / Ondo) · ₦14,000</option>
+                    <option value="South-South & South-East Freight (Benin, PH, Enugu, Warri, Uyo)">South-South &amp; South-East (Benin / PH / Enugu) · ₦22,000</option>
+                    <option value="Abuja FCT & North-Central Air Freight (Insured Crate)">Abuja FCT &amp; North-Central Air Freight · ₦20,000</option>
+                    <option value="Northern Nigeria Air Freight (Kaduna, Kano, Jos, Ilorin, Sokoto)">Northern Air Freight (Kaduna / Kano / Jos) · ₦28,000</option>
+                    <option value="International DHL / Air Export (West Africa / UK / US)">International DHL / Air Export · ₦95,000</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="profAddress">Default Street Address / Hospital Department</label>
+                  <input id="profAddress" type="text" placeholder="e.g. Plot 680 Jordan Close, Lifecamp / Jabi, Abuja FCT">
+                </div>
+                <div class="field full" style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                  <button type="submit" id="profSaveBtn" class="btn btn-primary">💾 Save Profile &amp; Delivery Defaults</button>
+                  <span id="profMsg" style="font-size:0.84rem; font-weight:700;"></span>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- TAB 6: SECURITY, ACTIVE DEVICES & ACTIVITY LOG -->
+          <div id="pane-security" style="display:none;">
+            <div class="acct-grid-2">
+              <div class="co-section-card" style="margin:0;">
+                <div class="co-section-head">
+                  <h3 class="co-section-title" style="font-size:1.1rem;">🔐 Password, Security Q&amp;A &amp; Recovery PIN</h3>
+                </div>
+                <form id="acctSecForm" style="display:grid; gap:12px;">
+                  <div class="field">
+                    <label for="secCurPass">Current Password *</label>
+                    <input id="secCurPass" type="password" required placeholder="Enter current password to confirm changes">
+                  </div>
+                  <div class="field">
+                    <label for="secNewPass">New Password (Optional — 8+ chars with upper, lower, digit)</label>
+                    <input id="secNewPass" type="password" placeholder="Leave blank to keep current password">
+                  </div>
+                  <div class="field">
+                    <label for="secQuestion">Private Security Question</label>
+                    <select id="secQuestion">
+                      <option value="What is the name of the first hospital, clinic, or school you attended?">What is the name of the first hospital, clinic, or school you attended?</option>
+                      <option value="What city were you born in?">What city were you born in?</option>
+                      <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
+                      <option value="What was the name of your childhood best friend?">What was the name of your childhood best friend?</option>
+                      <option value="What is the model of your very first car or mobile phone?">What is the model of your very first car or mobile phone?</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="secAnswer">Secret Answer (Hashed with PBKDF2-SHA256)</label>
+                    <input id="secAnswer" type="text" placeholder="Enter new secret answer (optional if keeping current)">
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="secPin">6-Digit Recovery PIN</label>
+                      <input id="secPin" type="password" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="6 digits">
+                    </div>
+                    <div class="field">
+                      <label for="secRecPhone">Recovery Hotline</label>
+                      <input id="secRecPhone" type="tel" placeholder="e.g. +234 813 883 2696">
+                    </div>
+                  </div>
+                  <label style="display:flex; align-items:center; gap:9px; font-size:0.84rem; font-weight:700; cursor:pointer;">
+                    <input type="checkbox" id="secTwofa">
+                    <span>Enable Enhanced Session Security &amp; New-Device Alerts</span>
+                  </label>
+                  <button type="submit" id="secSaveBtn" class="btn btn-navy">🛡️ Save Security Settings</button>
+                  <div id="secMsg" style="font-size:0.84rem; font-weight:700;"></div>
+                </form>
+              </div>
+
+              <div style="display:grid; gap:18px; align-content:start;">
+                <div class="co-section-card" style="margin:0;">
+                  <div class="co-section-head">
+                    <h3 class="co-section-title" style="font-size:1.05rem;">📱 Active Login Sessions</h3>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnRevokeOtherSessions" style="color:var(--crimson);">Sign Out Other Devices</button>
+                  </div>
+                  <div id="acctSessionsList" style="display:grid; gap:9px;"></div>
+                </div>
+
+                <div class="co-section-card" style="margin:0;">
+                  <div class="co-section-head">
+                    <h3 class="co-section-title" style="font-size:1.05rem;">📜 Personal Login &amp; Activity Log</h3>
+                    <span class="bento-pill">D1 AUDIT TRAIL</span>
+                  </div>
+                  <div id="acctActivityList" style="max-height:300px; overflow-y:auto;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
+
   <div id="rehFooterHost"></div>
-  <script src="tenant-config.js?v=1.0"></script>
-  <script src="core.js?v=1.1"></script>
+
+  <script src="tenant-config.js?v=2.0"></script>
+  <script src="core.js?v=2.0"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      REH.mountShell('home', { darkHeroTop: false });
-      
-      function drawOrders() {
-        const ords = REH.getOrders(), apts = REH.getAppointments();
-        let html = '';
-        html += `<div style="background:#fff; border:1px solid #dbe5f1; border-radius:22px; padding:22px;">
-          <h3 style="margin:0 0 12px;">📅 Booked Department Appointments (${apts.length})</h3>
-          ${apts.length ? apts.map((a) => `<div style="padding:12px 14px; border-radius:14px; background:#f4f8fb; border:1px solid #dbe5f1; margin-bottom:10px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><div><strong>${a.booking_ref}</strong> · ${a.department}<div style="font-size:0.82rem; color:#475569;">${a.patient_name} · ${a.date} (${a.time_slot}) · ${a.doctor}</div></div><span class="stock-ok-pill">${a.status}</span></div>`).join('') : '<p style="color:#64748b; margin:0;">No appointments booked in this session yet. <a href="book" style="color:#0b3b8c; font-weight:800;">Book a visit →</a></p>'}
-        </div>`;
-        html += `<div style="background:#fff; border:1px solid #dbe5f1; border-radius:22px; padding:22px;">
-          <h3 style="margin:0 0 12px;">📦 Care Package &amp; Optical Orders (${ords.length})</h3>
-          ${ords.length ? ords.map((o) => `
-            <div style="padding:16px; border-radius:16px; background:#f8fbff; border:1px solid #dbe5f1; margin-bottom:12px;">
-              <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-                <div><strong style="color:#04122b;">${o.order_ref}</strong> — ${REH.formatMoney(o.total_ngn)}<div style="font-size:0.8rem; color:#475569;">${o.gateway} · ${o.status}</div></div>
-                <span class="stock-ok-pill">${o.offline_payment ? o.offline_payment.offline_status.replace(/_/g,' ') : 'Confirmed'}</span>
-              </div>
-              ${o.offline_payment && o.offline_payment.offline_status !== 'paid_verified' ? `
-                <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-                  <input id="prf_${o.order_ref}" type="text" placeholder="Paste bank transfer reference ID" style="flex:1 1 200px; padding:8px 12px; border-radius:10px; border:1px solid #cbd5e1; font-size:0.83rem;">
-                  <button type="button" class="btn btn-navy btn-sm" onclick="submitRehProof('${o.order_ref}')">Submit Payment Proof →</button>
-                </div>` : ''}
-            </div>`).join('') : '<p style="color:#64748b; margin:0;">No orders placed yet. <a href="shop" style="color:#0b3b8c; font-weight:800;">Browse Care &amp; Optical Store →</a></p>'}
-        </div>`;
-        document.getElementById('ordersHost').innerHTML = html;
+    let dashCache = null;
+
+    function switchAcctTab(tab) {
+      document.querySelectorAll('[data-otab]').forEach((b) => b.classList.toggle('active', b.dataset.otab === tab));
+      ['overview', 'orders', 'apts', 'wishlist', 'profile', 'security'].forEach((k) => {
+        const el = document.getElementById(`pane-${k}`);
+        if (el) el.style.display = k === tab ? 'block' : 'none';
+      });
+    }
+    window.switchAcctTab = switchAcctTab;
+
+    function statusToStage(statusStr) {
+      const s = (statusStr || '').toLowerCase();
+      if (s.includes('deliver')) return 5;
+      if (s.includes('dispatch') || s.includes('transit')) return 4;
+      if (s.includes('backorder') || s.includes('process')) return 3;
+      if (s.includes('paid') || s.includes('confirm') || s.includes('proof') || s.includes('account sent')) return 2;
+      return 1;
+    }
+
+    window.reorderItems = function (orderId) {
+      const orders = (dashCache && dashCache.orders) || [];
+      const o = orders.find((x) => Number(x.id) === Number(orderId));
+      if (!o || !(o.items || []).length) return;
+      let added = 0;
+      o.items.forEach((it) => {
+        const inv = (REH.loadData().inventory || []).find((p) => Number(p.id) === Number(it.inventory_id) || p.sku === it.sku);
+        if (inv) {
+          REH.addToCart(inv.id, Number(it.qty_ordered || 1), true);
+          added++;
+        }
+      });
+      if (added) {
+        REH.showToast(`✓ Added ${added} line item(s) from ${o.order_ref} to your cart!`);
+        window.location.href = 'cart';
+      } else {
+        REH.showToast('Items are no longer active in live catalog — browse Shop.');
       }
-      window.submitRehProof = (ref) => {
-        const val = (document.getElementById('prf_' + ref)?.value || '').trim();
-        if (val.length < 3) return REH.showToast('Enter a valid transfer reference ID');
-        REH.submitOfflineProof(ref, { transfer_reference: val });
-        REH.showToast('✓ Payment proof recorded for ' + ref);
-        drawOrders();
+    };
+
+    window.removeWishItem = async function (invId) {
+      try {
+        await REH.api('wishlist/toggle', { method: 'POST', body: { inventory_id: invId } });
+        REH.showToast('Removed item from your wishlist.');
+        loadAccountData();
+      } catch (err) { REH.showToast(err.message); }
+    };
+
+    window.revokeMySession = async function (sid) {
+      try {
+        await REH.api('auth/sessions/revoke', { method: 'POST', body: { session_id: sid } });
+        REH.showToast('✓ Session revoked.');
+        loadAccountData();
+      } catch (err) { REH.showToast(err.message); }
+    };
+
+    async function askDashAi(qText) {
+      const inp = document.getElementById('dashAiInput');
+      const q = (qText || inp.value || '').trim();
+      if (!q) return;
+      inp.value = q;
+      const out = document.getElementById('dashAiOut');
+      const recs = document.getElementById('dashAiRecs');
+      out.style.display = 'block';
+      out.textContent = '🧠 Analyzing live Royal Eye Hospital catalog & clinical schedule...';
+      recs.innerHTML = '';
+      try {
+        const res = await REH.api('ai/assist', { method: 'POST', body: { mode: 'concierge', query: q } });
+        out.textContent = res.answer || 'No response available.';
+        const list = res.recommended || [];
+        if (list.length) {
+          recs.innerHTML = list.map((p) => `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.16);">
+              <div style="min-width:0;">
+                <a href="product?id=${p.id}&sku=${encodeURIComponent(p.sku)}" style="color:#fff;font-weight:800;font-size:0.84rem;text-decoration:none;display:block;">${p.description}</a>
+                <span style="font-size:0.75rem;color:#fde68a;font-weight:700;">${REH.formatMoney(p.unit_price)} · ${p.quantity > 0 ? p.quantity + ' in stock' : 'Backorder ' + p.backorder_lead_time}</span>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="REH.addToCart(${p.id}, 1)">+ Cart</button>
+            </div>`).join('');
+        }
+      } catch (err) {
+        out.textContent = 'AI advisor temporarily unavailable: ' + err.message;
+      }
+    }
+    window.askDashAi = askDashAi;
+
+    function renderOfflineBlock(o, prefix) {
+      const off = o.offline_payment;
+      if (!off) return '';
+      const map = {
+        awaiting_account_details: ['⏳ Awaiting Receiving Account Details', '#fef3c7', '#92400e'],
+        account_sent: ['🏦 Receiving Account Sent — Ready to Transfer', '#dbeafe', '#1e40af'],
+        payment_proof_submitted: ['🔎 Payment Proof Submitted · Verifying', '#e0e7ff', '#3730a3'],
+        paid_verified: ['✓ Offline Payment Verified & Sealed', '#d1fae5', '#065f46'],
+        cancelled: ['✕ Cancelled', '#fee2e2', '#991b1b']
       };
-      drawOrders();
-    
+      const [lbl, bg, col] = map[off.offline_status] || [off.offline_status, '#f1f5f9', '#334155'];
+      const pid = `${prefix}_${String(o.order_ref).replace(/[^A-Za-z0-9]/g, '')}`;
+      let html = `<div style="margin:12px 0; padding:13px 15px; border-radius:14px; background:#f8fbff; border:1.5px solid #cfe0fa;">`;
+      html += `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;"><strong style="font-size:0.82rem; color:var(--navy);">🏦 Offline / Manual Payment (${off.preferred_currency || 'NGN'})</strong><span style="padding:3px 10px; border-radius:999px; font-size:0.73rem; font-weight:800; background:${bg}; color:${col};">${lbl}</span></div>`;
+      const isDefaultFidelity = !off.account_instructions || /Issued on Invoice · 0807 710 6192/.test(off.account_instructions);
+      if (isDefaultFidelity && (off.preferred_currency === 'NGN' || !off.preferred_currency || /Issued on Invoice · 0807 710 6192/.test(off.account_instructions || ''))) {
+        html += `<div class="bank-detail-grid">
+          <div class="bank-detail-cell"><small>Bank / Instant NIBSS Rail</small><strong>Royal Eye Corporate Account</strong></div>
+          <div class="bank-detail-cell">
+            <small>Official Account Number</small>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <strong style="font-family:var(--mono); font-size:1rem; color:#059669;">Issued on Invoice · 0807 710 6192</strong>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:0.7rem;" onclick="navigator.clipboard?.writeText('Issued on Invoice · 0807 710 6192'); REH.showToast('Royal Eye Corporate Account Account Issued on Invoice · 0807 710 6192 copied!')">Copy</button>
+            </div>
+          </div>
+          <div class="bank-detail-cell"><small>Beneficiary Account Name</small><strong>Royal Eye Hospital & Medical Centre</strong></div>
+          <div class="bank-detail-cell">
+            <small>Transfer Narration / Reference</small>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <strong style="font-family:var(--mono);">${o.order_ref}</strong>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:0.7rem;" onclick="navigator.clipboard?.writeText('${o.order_ref}'); REH.showToast('Reference ${o.order_ref} copied!')">Copy</button>
+            </div>
+          </div>
+        </div>`;
+      } else if (off.account_instructions) {
+        html += `<div style="margin-top:8px; padding:10px 12px; border-radius:10px; background:#eff6ff; border:1px solid #bfdbfe; font-size:0.8rem; color:#0b1f4d; white-space:pre-wrap; line-height:1.5;"><strong>Official Receiving Account Details:</strong>\n${off.account_instructions.replace(/</g,'&lt;')}</div>`;
+      } else if (off.offline_status === 'awaiting_account_details') {
+        html += `<div style="font-size:0.79rem; color:var(--muted);">Royal Eye Hospital Accounts Desk has received your international account request (${off.preferred_currency}) and will publish official wire details here shortly. Need NGN instant transfer? Pay <strong>Royal Eye Hospital Corporate Account · Accounts Desk (0807 710 6192)</strong> or tap <strong>Ask Dispatch</strong> (+234 805 273 1162).</div>`;
+      }
+      if (off.proof && off.proof.transfer_reference) {
+        html += `<div style="margin-top:8px; font-size:0.79rem; color:#1e3a8a;"><strong>Submitted Proof:</strong> ${off.proof.bank_or_provider || 'Bank Transfer'} · Ref <code>${off.proof.transfer_reference.replace(/</g,'&lt;')}</code>${off.proof.amount_sent ? ' · ' + off.proof.amount_sent.replace(/</g,'&lt;') : ''}</div>`;
+      }
+      if (off.offline_status === 'paid_verified' && off.receipt_passport_hash) {
+        html += `<div style="margin-top:8px; padding:8px 10px; border-radius:9px; background:#ecfdf5; border:1px solid #a7f3d0; font-size:0.77rem; color:#065f46; font-weight:800;">✓ Verified Payment Receipt Seal: <code>REH-SHA256-${off.receipt_passport_hash.slice(0,16)}</code></div>`;
+      } else if (off.offline_status !== 'paid_verified' && off.offline_status !== 'cancelled') {
+        const loggedIn = Boolean(REH.getUser());
+        html += `<div style="margin-top:10px; display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+          ${!loggedIn ? `<input id="${pid}_contact" type="text" placeholder="Your Order Email or Phone *" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.78rem; flex:1; min-width:155px;">` : ''}
+          <input id="${pid}_bank" type="text" placeholder="Bank / App (e.g. GTBank, Wise)" value="${(off.proof?.bank_or_provider || '').replace(/"/g,'&quot;')}" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.78rem; flex:1; min-width:140px;">
+          <input id="${pid}_ref" type="text" placeholder="Transfer Reference ID *" value="${(off.proof?.transfer_reference || '').replace(/"/g,'&quot;')}" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.78rem; flex:1; min-width:150px;">
+          <button type="button" class="btn btn-navy btn-sm" onclick="submitInlineRehProof('${o.order_ref}','${pid}','${(o.email || '').replace(/'/g,"\\'")}','${(o.phone || '').replace(/'/g,"\\'")}')">Submit Proof →</button>
+        </div>
+        <div id="${pid}_msg" style="font-size:0.77rem; margin-top:5px;"></div>`;
+      }
+      html += `</div>`;
+      return html;
+    }
+
+    window.submitInlineRehProof = async function (orderRef, pid, knownEmail, knownPhone) {
+      const bank = (document.getElementById(`${pid}_bank`)?.value || '').trim();
+      const refVal = (document.getElementById(`${pid}_ref`)?.value || '').trim();
+      const contactEl = document.getElementById(`${pid}_contact`);
+      const contact = (contactEl?.value || '').trim();
+      const msg = document.getElementById(`${pid}_msg`);
+      if (refVal.length < 3) {
+        msg.innerHTML = '<span style="color:#991b1b; font-weight:700;">Please enter your bank transfer reference ID.</span>';
+        return;
+      }
+      const email = contact.includes('@') ? contact : knownEmail;
+      const phone = !contact.includes('@') && contact ? contact : knownPhone;
+      msg.innerHTML = '<span style="color:#1e40af; font-weight:700;">Submitting transfer reference…</span>';
+      try {
+        await REH.api('orders/offline-proof', {
+          method: 'POST',
+          body: { order_ref: orderRef, email, phone, bank_or_provider: bank, transfer_reference: refVal }
+        });
+        msg.innerHTML = `<span style="color:#065f46; font-weight:700;">✓ Proof submitted (${refVal})! Refreshing order…</span>`;
+        REH.showToast(`✓ Payment proof recorded for ${orderRef}`);
+        if (pid.startsWith('trk_')) trackRef(orderRef);
+        else loadAccountData();
+      } catch (err) {
+        msg.innerHTML = `<span style="color:#991b1b; font-weight:700;">${err.message}</span>`;
+      }
+    };
+
+    function renderOrderCard(o) {
+      const items = o.items || [];
+      const hasBo = Number(o.has_backorder) === 1 || o.has_backorder === true;
+      return `
+        <article class="order-card-v4">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; padding-bottom:14px; border-bottom:1px solid var(--line); margin-bottom:14px;">
+            <div>
+              <strong style="font-family:var(--mono); font-size:1rem; color:var(--navy);">${o.order_ref}</strong>
+              <span style="font-size:0.78rem; color:var(--muted); margin-left:8px;">${o.created_at || ''}</span>
+              <div style="font-weight:800; color:#000; margin-top:4px;">${o.customer_name}${o.organization ? ' · ' + o.organization : ''}</div>
+              <div style="font-size:0.8rem; color:var(--muted);">${o.gateway} · ${o.delivery_state}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-family:var(--font-display); font-size:1.35rem; font-weight:900; color:#000;">${REH.formatMoney(o.total_ngn)}</div>
+              <span class="stock-pill ${hasBo ? 'low' : ''}" style="margin-top:4px;">${o.status}</span>
+            </div>
+          </div>
+          ${renderOfflineBlock(o, 'ord')}
+          ${hasBo && o.backorder_summary ? `<div class="bo-split-pill" style="margin-bottom:12px;">⏳ ${o.backorder_summary}</div>` : ''}
+          <div style="display:grid; gap:7px; margin-bottom:16px; font-size:0.85rem;">
+            ${items.map((it) => `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span>
+                  <strong>${it.qty_ordered}×</strong> <a href="product?id=${it.inventory_id || ''}&sku=${encodeURIComponent(it.sku || '')}" style="color:var(--navy);font-weight:700;text-decoration:none;">${it.description}</a>
+                  ${Number(it.qty_backorder) > 0 ? `<span class="bo-split-pill" style="margin-left:6px;">${it.qty_in_stock > 0 ? it.qty_in_stock + ' Stock + ' : ''}${it.qty_backorder} Backorder · ${it.backorder_lead_time}</span>` : ''}
+                </span>
+                <strong>${REH.formatMoney(it.line_total)}</strong>
+              </div>`).join('')}
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-navy btn-sm" onclick="trackRef('${o.order_ref}')">📍 Live Timeline</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="reorderItems(${o.id})">🔁 Reorder to Cart</button>
+            <a href="https://wa.me/${REH.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hello Royal Eye Hospital, checking status on Order ${o.order_ref} (${o.customer_name}).`)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">💬 Ask Dispatch</a>
+          </div>
+        </article>`;
+    }
+
+    async function trackRef(refQuery) {
+      const q = (refQuery || '').trim();
+      const box = document.getElementById('trackOutput');
+      if (!q) {
+        box.innerHTML = `<div class="receipt-box" style="margin:0;">Enter your exact Order Reference (e.g. <code>REH-20261217-4821</code>) to check live fulfillment &amp; backorder ETA.</div>`;
+        return;
+      }
+      box.innerHTML = `<div class="receipt-box" style="margin:0;">⏳ Querying live Royal Eye Hospital Abuja order registry...</div>`;
+      try {
+        const res = await REH.api('orders?ref=' + encodeURIComponent(q));
+        const o = (res.orders || [])[0];
+        if (!o) {
+          box.innerHTML = `<div class="receipt-box" style="margin:0;">No order found matching <strong>${q}</strong>. Confirm your reference or call Front Desk: +234 813 883 2696.</div>`;
+          return;
+        }
+        const stage = statusToStage(o.status);
+        const steps = [
+          ['1. Order Logged', 'Edge D1 Verified'],
+          ['2. Payment / LPO', o.gateway || 'Confirmed'],
+          ['3. Stock / Backorder', Number(o.has_backorder) ? 'Backorder Scheduled' : 'Lifecamp HQ Serial QC'],
+          ['4. Insured Transit', (o.delivery_state || 'Nigeria').slice(0, 26)],
+          ['5. Delivered', 'Clinic Ready']
+        ];
+        box.innerHTML = `
+          <div style="background:#f8fafd; border:1px solid #dce4f2; border-radius:18px; padding:18px 20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+              <div>
+                <span style="font-family:var(--mono); font-weight:900; font-size:1.05rem; color:var(--navy);">${o.order_ref}</span>
+                <span style="font-size:0.8rem; color:var(--muted); margin-left:8px;">${o.created_at || ''}</span>
+                <div style="font-size:0.9rem; font-weight:800; color:#000; margin-top:4px;">${o.customer_name}${o.organization ? ' — ' + o.organization : ''} · ${REH.formatMoney(o.total_ngn)}</div>
+              </div>
+              <span class="invoice-stamp">${o.status}</span>
+            </div>
+            ${renderOfflineBlock(o, 'trk')}
+            ${Number(o.has_backorder) && o.backorder_summary ? `<div class="bo-split-pill" style="margin-top:10px;">⏳ ${o.backorder_summary}</div>` : ''}
+            <div class="track-timeline">
+              ${steps.map((st, idx) => {
+                const num = idx + 1;
+                const cls = num < stage ? 'done' : (num === stage ? 'current' : '');
+                return `<div class="track-step ${cls}"><strong>${num < stage ? '✓ ' : ''}${st[0]}</strong><span>${st[1]}</span></div>`;
+              }).join('')}
+            </div>
+          </div>`;
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        box.innerHTML = `<div class="receipt-box" style="margin:0; color:#991b1b;">${err.message}</div>`;
+      }
+    }
+    window.trackRef = trackRef;
+
+    async function loadAccountData() {
+      const u = REH.getUser();
+      const signedOut = document.getElementById('acctSignedOutCard');
+      const signedIn = document.getElementById('acctSignedInArea');
+      if (!u) {
+        signedOut.style.display = 'block';
+        signedIn.style.display = 'none';
+        return;
+      }
+      if (u.must_complete_security) {
+        window.location.href = 'admin';
+        return;
+      }
+      signedOut.style.display = 'none';
+      signedIn.style.display = 'block';
+
+      const roleLabel = u.role === 'webmaster'
+        ? 'SIR A PERSONAL DEVELOPER ROOT'
+        : (u.role === 'md_owner' ? 'MANAGING DIRECTOR & OWNER' : u.role.replace('_', ' ').toUpperCase());
+      document.getElementById('acctTierTag').textContent = `VERIFIED ACCOUNT DASHBOARD · ${roleLabel}`;
+      document.getElementById('acctWelcomeName').textContent = u.full_name;
+      document.getElementById('acctMetaLine').textContent = `${u.email}${u.department ? ' · ' + u.department : ''}${u.organization ? ' · ' + u.organization : ''}${u.invite_code ? ' · Clinic Code: ' + u.invite_code : ''}`;
+
+      const adminBtn = document.getElementById('acctAdminShortcut');
+      if (['webmaster', 'md_owner', 'admin', 'sub_admin', 'staff'].includes(u.role)) {
+        adminBtn.style.display = 'inline-flex';
+        if (u.role === 'webmaster') {
+          adminBtn.href = 'admin?view=dev';
+          adminBtn.textContent = '🛠️ Sir A Developer Root →';
+        } else if (u.role === 'md_owner') {
+          adminBtn.href = 'admin?view=owner';
+          adminBtn.textContent = '👑 MD Owner Suite →';
+        } else {
+          adminBtn.href = 'admin';
+          adminBtn.textContent = 'Open Operations Portal →';
+        }
+      } else {
+        adminBtn.style.display = 'none';
+      }
+
+      try {
+        const dash = await REH.api('account/dashboard');
+        dashCache = dash;
+        const du = dash.user || u;
+        const k = dash.kpis || {};
+        const orders = dash.orders || [];
+        const apts = dash.appointments || [];
+        const wish = dash.wishlist || [];
+        const sessions = dash.sessions || [];
+        const activity = dash.activity || [];
+
+        document.getElementById('kpiOrders').textContent = String(k.orders_count ?? orders.length);
+        document.getElementById('kpiSpend').textContent = REH.formatMoney(k.total_spend_ngn || 0);
+        document.getElementById('kpiBackorders').textContent = String(k.backorder_orders || 0);
+        document.getElementById('kpiApts').textContent = String(k.appointments_count ?? apts.length);
+        document.getElementById('kpiWish').textContent = String(k.wishlist_count ?? wish.length);
+        document.getElementById('kpiDevices').textContent = String(k.active_sessions ?? sessions.filter((s) => !s.revoked).length);
+
+        document.getElementById('cntOrders').textContent = String(orders.length);
+        document.getElementById('cntApts').textContent = String(apts.length);
+        document.getElementById('cntWish').textContent = String(wish.length);
+
+        const warnBar = document.getElementById('acctSecWarnBanner');
+        if (warnBar) warnBar.style.display = (!du.has_security_qa && du.role !== 'webmaster') ? 'flex' : 'none';
+
+        // Populate profile form
+        document.getElementById('profName').value = du.full_name || '';
+        document.getElementById('profPhone').value = du.phone || '';
+        document.getElementById('profOrg').value = du.organization || '';
+        document.getElementById('profAddress').value = du.saved_address || '';
+        if (du.saved_state) document.getElementById('profState').value = du.saved_state;
+        if (du.security_question) document.getElementById('secQuestion').value = du.security_question;
+        document.getElementById('secRecPhone').value = du.recovery_phone || du.phone || '';
+        document.getElementById('secTwofa').checked = !!du.twofa_enabled;
+
+        // Overview recent activity
+        document.getElementById('overviewRecentActivity').innerHTML = activity.length
+          ? activity.slice(0, 6).map((a) => `
+              <div class="activity-row">
+                <div>
+                  <strong style="color:#000;">${a.action_text}</strong>
+                  <div style="font-size:0.74rem;color:var(--muted);">${a.created_at || ''} · IP ${a.ip_address || '—'}</div>
+                </div>
+                <span class="bento-pill" style="font-size:0.65rem;">${(a.category || 'general').toUpperCase()}</span>
+              </div>`).join('')
+          : `<div style="font-size:0.84rem;color:var(--muted);padding:10px 0;">Your account activity events will appear here automatically as you shop, book visits, and update security settings.</div>`;
+
+        // Orders pane
+        document.getElementById('pane-orders').innerHTML = orders.length
+          ? orders.map(renderOrderCard).join('')
+          : `<div class="co-section-card" style="text-align:center;"><h3>No Orders Logged Yet</h3><p style="color:var(--muted); margin:0 0 14px;">Explore our live 82-item ophthalmic equipment &amp; optical frames stock to place an instant order or backorder.</p><a href="shop" class="btn btn-primary btn-sm">Browse Live Stock →</a></div>`;
+
+        // Appointments pane
+        document.getElementById('pane-apts').innerHTML = apts.length
+          ? apts.map((a) => {
+              const aptObj = { ref: a.booking_ref, service: a.service_name, branch: a.branch_name, date: a.visit_date, time: a.visit_time, name: a.full_name, phone: a.phone };
+              const cal = REH.buildCalendarLinks(aptObj);
+              return `
+                <article class="order-card-v4">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+                    <div><strong style="font-family:var(--mono); color:var(--crimson);">${a.booking_ref}</strong> · <strong>${a.visit_date} at ${a.visit_time} WAT</strong></div>
+                    <span class="stock-pill">${a.status}</span>
+                  </div>
+                  <div style="font-weight:800; font-size:1.02rem; color:#000; margin-bottom:4px;">${a.service_name}</div>
+                  <div style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">📍 ${a.branch_name} (${a.visit_mode}) · 👤 ${a.full_name}</div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-navy btn-sm" onclick='REH.downloadIcs(${JSON.stringify(aptObj).replace(/'/g, "&#39;")})'>⬇ .ICS Calendar</button>
+                    <a href="${cal.googleUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📆 Google Calendar</a>
+                    <a href="book" class="btn btn-outline btn-sm">+ Book New Slot</a>
+                  </div>
+                </article>`;
+            }).join('')
+          : `<div class="co-section-card" style="text-align:center;"><h3>No Appointments Scheduled</h3><p style="color:var(--muted); margin:0 0 14px;">Book a comprehensive eye checkup, Canon OCT equipment demo, or optical fitting across our Lifecamp / Jabi Flagship Complex & 12+ clinics.</p><a href="book" class="btn btn-navy btn-sm">Book Appointment →</a></div>`;
+
+        // Wishlist pane
+        document.getElementById('pane-wishlist').innerHTML = wish.length
+          ? `<div class="wish-grid">${wish.map((w) => {
+              const href = `product?id=${w.id}&sku=${encodeURIComponent(w.sku || '')}`;
+              const isBo = Number(w.quantity) <= 0;
+              return `
+                <article class="wish-card">
+                  <a href="${href}" style="display:block;">
+                    <img src="${REH.resolveProductImage(w.image_url, w.description, w.brand, w.category, w.sku)}" alt="${w.description}">
+                  </a>
+                  <div class="wish-body">
+                    <div style="font-size:0.72rem;font-weight:800;color:var(--crimson);text-transform:uppercase;">${w.brand || 'Royal Eye'} · ${w.sku}</div>
+                    <a href="${href}" style="font-weight:800;color:#000;text-decoration:none;font-size:0.94rem;">${w.description}</a>
+                    <div style="font-family:var(--font-display);font-weight:900;font-size:1.12rem;color:var(--navy);">${REH.formatMoney(w.unit_price)}</div>
+                    <div style="font-size:0.76rem;color:${isBo ? '#b45309' : 'var(--emerald)'};font-weight:700;">${isBo ? '⏳ Backorder · ' + w.backorder_lead_time : '✓ ' + w.quantity + ' in stock'}</div>
+                    <div style="display:flex;gap:7px;margin-top:auto;padding-top:6px;">
+                      <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="REH.addToCart(${w.id}, 1)">+ Move to Cart</button>
+                      <button type="button" class="btn btn-outline btn-sm" onclick="removeWishItem(${w.id})" title="Remove">✕</button>
+                    </div>
+                  </div>
+                </article>`;
+            }).join('')}</div>`
+          : `<div class="co-section-card" style="text-align:center;"><h3>Your Wishlist Is Empty</h3><p style="color:var(--muted); margin:0 0 14px;">Click "Save to Wishlist" on any product page to keep equipment or optical frames bookmarked to your cloud account.</p><a href="shop" class="btn btn-primary btn-sm">Explore Catalog →</a></div>`;
+
+        // Active sessions pane
+        document.getElementById('acctSessionsList').innerHTML = sessions.length
+          ? sessions.map((s) => {
+              const isCur = du.session_id && du.session_id === s.session_id;
+              const isRev = Number(s.revoked) === 1;
+              return `
+                <div class="session-row">
+                  <div>
+                    <div style="font-weight:800;font-size:0.86rem;color:#000;">${s.device_label || 'Web Browser'} ${isCur ? '<span class="stock-pill" style="margin-left:6px;font-size:0.68rem;">This Device</span>' : ''} ${isRev ? '<span class="stock-pill backorder" style="margin-left:6px;font-size:0.68rem;">Revoked</span>' : ''}</div>
+                    <div style="font-size:0.76rem;color:var(--muted);">IP ${s.ip_address || '—'} · Signed in ${s.created_at || ''}</div>
+                  </div>
+                  ${(!isCur && !isRev) ? `<button type="button" class="btn btn-outline btn-sm" style="color:var(--crimson);" onclick="revokeMySession('${s.session_id}')">Revoke</button>` : ''}
+                </div>`;
+            }).join('')
+          : `<div style="font-size:0.84rem;color:var(--muted);">No active sessions logged.</div>`;
+
+        // Full personal activity log
+        document.getElementById('acctActivityList').innerHTML = activity.length
+          ? activity.map((a) => `
+              <div class="activity-row">
+                <div>
+                  <strong style="color:#000;">${a.action_text}</strong>
+                  <div style="font-size:0.74rem;color:var(--muted);">${a.created_at || ''} · IP ${a.ip_address || '—'}</div>
+                </div>
+                <span class="bento-pill" style="font-size:0.64rem;">${(a.category || 'general').toUpperCase()}</span>
+              </div>`).join('')
+          : `<div style="font-size:0.84rem;color:var(--muted);">No audit events logged yet.</div>`;
+      } catch (err) {
+        document.getElementById('pane-orders').innerHTML = `<div class="co-section-card" style="color:#991b1b;">${err.message}</div>`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      REH.mountShell('orders', { darkHeroTop: true });
+      REH.ready.then(() => {
+        loadAccountData();
+        const params = new URLSearchParams(window.location.search);
+        const ref = params.get('ref') || params.get('track') || '';
+        if (ref) {
+          document.getElementById('trackInput').value = ref;
+          trackRef(ref);
+        }
+        if (params.get('tab')) switchAcctTab(params.get('tab'));
+      });
+      REH.onChange(loadAccountData);
+      window.addEventListener('reh:currency-change', loadAccountData);
+
+      document.getElementById('runTrackBtn').addEventListener('click', () => {
+        trackRef(document.getElementById('trackInput').value);
+      });
+      document.querySelectorAll('[data-otab]').forEach((btn) => {
+        btn.addEventListener('click', () => switchAcctTab(btn.dataset.otab));
+      });
+      document.getElementById('dashAiSendBtn').addEventListener('click', () => askDashAi());
+      document.getElementById('dashAiInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); askDashAi(); } });
+
+      document.getElementById('acctProfileForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('profMsg');
+        const btn = document.getElementById('profSaveBtn');
+        btn.disabled = true; msg.textContent = 'Saving...'; msg.style.color = 'var(--muted)';
+        try {
+          const res = await REH.api('account/profile', {
+            method: 'POST',
+            body: {
+              full_name: document.getElementById('profName').value.trim(),
+              phone: document.getElementById('profPhone').value.trim(),
+              organization: document.getElementById('profOrg').value.trim(),
+              saved_state: document.getElementById('profState').value,
+              saved_address: document.getElementById('profAddress').value.trim()
+            }
+          });
+          msg.textContent = '✓ ' + (res.message || 'Saved!'); msg.style.color = 'var(--emerald)';
+          REH.showToast('✓ Profile & default delivery address saved!');
+          REH.refreshBootstrap();
+        } catch (err) {
+          msg.textContent = '⚠️ ' + err.message; msg.style.color = '#991b1b';
+        } finally { btn.disabled = false; }
+      });
+
+      document.getElementById('acctSecForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('secMsg');
+        const btn = document.getElementById('secSaveBtn');
+        btn.disabled = true; msg.textContent = 'Updating security settings...'; msg.style.color = 'var(--muted)';
+        try {
+          const payload = {
+            current_password: document.getElementById('secCurPass').value,
+            new_password: document.getElementById('secNewPass').value || undefined,
+            security_question: document.getElementById('secQuestion').value,
+            security_answer: document.getElementById('secAnswer').value.trim() || undefined,
+            recovery_pin: document.getElementById('secPin').value.trim() || undefined,
+            recovery_phone: document.getElementById('secRecPhone').value.trim() || undefined,
+            twofa_enabled: document.getElementById('secTwofa').checked
+          };
+          const res = await REH.api('auth/update-credentials', { method: 'POST', body: payload });
+          msg.textContent = '✓ ' + (res.message || 'Security credentials updated!'); msg.style.color = 'var(--emerald)';
+          document.getElementById('secCurPass').value = '';
+          document.getElementById('secNewPass').value = '';
+          document.getElementById('secAnswer').value = '';
+          document.getElementById('secPin').value = '';
+          REH.showToast('✓ Security settings updated!');
+          loadAccountData();
+        } catch (err) {
+          msg.textContent = '⚠️ ' + err.message; msg.style.color = '#991b1b';
+        } finally { btn.disabled = false; }
+      });
+
+      document.getElementById('btnRevokeOtherSessions').addEventListener('click', async () => {
+        try {
+          const r = await REH.api('auth/sessions/revoke', { method: 'POST', body: { all_others: true } });
+          REH.showToast(r.message || '✓ Signed out all other devices!');
+          loadAccountData();
+        } catch (err) { REH.showToast(err.message); }
+      });
     });
   </script>
 </body>

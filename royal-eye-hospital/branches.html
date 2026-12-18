@@ -4,73 +4,289 @@
   <meta charset="utf-8">
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#04122B">
-  <title>Location, Facilities &amp; Wheelchair Access — Lifecamp / Jabi, Abuja — Royal Eye Hospital &amp; Medical Centre, Abuja</title>
-  <meta name="description" content="Directions, clinic hours, wheelchair accessibility, lift access, parking, and clinical wings at Royal Eye Hospital & Medical Centre, Plot 680 Jordan Close, Lifecamp/Jabi, Abuja.">
+  <meta name="theme-color" content="#040D24">
+  <title>Multi-State Branches &amp; Nationwide Delivery — Royal Eye Hospital & Medical Centre</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.1">
-  
+  <link rel="stylesheet" href="styles.css?v=2.0">
 </head>
 <body>
   <div id="rehHeaderHost"></div>
+
   <main>
-    <section class="page-hero" style="padding:118px 0 58px; background:radial-gradient(880px 440px at 14% 12%, rgba(30,126,62,0.30), transparent 60%), radial-gradient(860px 460px at 90% 10%, rgba(11,59,140,0.44), transparent 62%), #04122b;">
+    <section class="page-hero">
       <div class="wrap">
-        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Location &amp; Facilities</span></div>
-        <div style="margin-bottom:10px;"><span class="royal-gold-pill">Lifecamp / Jabi · FCT Abuja 900108</span></div>
-        <h1 style="color:#fff;">Visit Our <span style='color:#6ee7b7;'>Lifecamp / Jabi</span> Flagship Medical Complex.</h1>
-        <p style="color:rgba(226,238,255,0.88); max-width:64ch;">Galeed Foundation Complex, Plot 680 Jordan Close (off Susan Adoba St.), Olu Awotesu St., Jabi / Lifecamp, Abuja 900108 — near Lifecamp Secondary School &amp; Kenoli Plaza.</p>
+        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Multi-State Branches &amp; Logistics</span></div>
+        <div class="eyebrow"><i class="live-pulse-dot"></i><span id="liveStatusHero">Checking Lifecamp / Jabi, Abuja WAT Hours…</span></div>
+        <h1>Multi-State Branches &amp; <span class="hl-emerald">All-36-States</span> Logistics.</h1>
+        <p>From our Lifecamp / Jabi Flagship Complex at Galeed Foundation Complex to our active Abuja branches in Ophthalmic Laser Wing, Multi-Specialty Wing, and Online Tele-Care Desk—plus insured air and doorstep delivery to every state in Nigeria.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="book" class="btn btn-white-glow btn-flash btn-lg">Book Branch Visit →</a>
+          <a href="orders" class="btn btn-primary btn-lg">Track Live Shipment</a>
+          <a href="#freightCalculator" class="btn btn-glass-light btn-lg">36-State Cost Estimator</a>
+        </div>
       </div>
     </section>
-    <section class="sec" style="padding:58px 0;">
+
+    <!-- HIGH-CONTRAST DEEP NAVY MULTI-STATE BRANCH HUBS -->
+    <section class="sec sec-dark">
       <div class="wrap">
-        <div id="facGridHost" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:22px; margin-bottom:36px;"></div>
-        <div style="background:#fff; border:1px solid #dbe5f1; border-radius:24px; padding:26px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px;">
-          <div>
-            <h3 style="margin:0 0 10px;">Clinic &amp; Online Service Hours</h3>
-            <div style="font-size:0.88rem; color:#334155; line-height:1.8;">
-              <div><strong>Monday:</strong> 9:00 AM – 5:30 PM</div>
-              <div><strong>Tuesday – Friday:</strong> 9:00 AM – 5:00 PM</div>
-              <div><strong>Saturday:</strong> 10:00 AM – 4:00 PM</div>
-              <div><strong>Online Service Desk:</strong> Mon–Fri, 9:00 AM – 5:00 PM</div>
+        <div class="sec-head" data-reveal="up">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Verified Multi-State Network (Updated Live via Admin CMS)</span></div>
+          <h2>Our Active Locations &amp; Regional Hubs</h2>
+          <p>Filter by region below or call ahead before visiting to confirm whether your visit is for Canon OCT ophthalmic equipment, biomedical bench repair, or clinical optometry care.</p>
+        </div>
+
+        <div class="branch-filter-tabs" role="tablist" aria-label="Filter branches by state">
+          <button type="button" class="branch-tab active" data-bfilter="all">All Active Branches</button>
+          <button type="button" class="branch-tab" data-bfilter="flagship">Ophthalmic &amp; Flagship HQ (Lifecamp / Jabi)</button>
+          <button type="button" class="branch-tab" data-bfilter="medical">Multi-Specialty Medical &amp; Tele-Care Desk</button>
+        </div>
+
+        <!-- Direct Department & Executive Hotlines Bar -->
+        <div id="deptHotlinesStrip" style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:0 0 26px;"></div>
+
+        <div class="states-banner-grid" id="branchesGrid"></div>
+
+        <!-- Nationwide Regional Delivery Corridors -->
+        <div class="corridors-strip" style="margin-bottom:30px;" data-reveal="up">
+          <span class="corridor-pill">🇳🇬 Abuja · Same-Day</span>
+          <span class="corridor-pill">🏛 Nationwide Air Freight · 24–48 hrs</span>
+          <span class="corridor-pill">✈ Benin · Port Harcourt · Warri · 24–72 hrs</span>
+          <span class="corridor-pill">🚚 Ibadan · Abeokuta · Akure · 24–48 hrs</span>
+          <span class="corridor-pill">✈ Enugu · Awka · Owerri · Uyo · 24–72 hrs</span>
+          <span class="corridor-pill">✈ Kaduna · Kano · Jos · Ilorin · 48–72 hrs</span>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide royal-flagship" data-specular data-reveal="up" data-delay="1">
+            <div class="bento-top">
+              <span class="bento-pill">ALL 36 STATES + FCT</span>
+              <span class="bento-origin">Insured Shock-Protected Crating</span>
+            </div>
+            <h3>Nationwide Hospital &amp; Eye Clinic Freight</h3>
+            <p>Every Canon OCT slit lamp, Canon OCT / fundus camera, A/B Ocular Scan biometer, visual field perimeter, and motorized refraction lane ships in shock-monitored factory packaging across every Nigerian geopolitical zone:</p>
+            <ul class="bento-checks">
+              <li>South-West: Abuja (Same-Day), Ogun, Oyo/Ibadan, Osun, Ondo &amp; Ekiti</li>
+              <li>South-South &amp; South-East: Edo, Rivers, Delta, Akwa Ibom, Enugu, Anambra &amp; Imo</li>
+              <li>North-Central &amp; North: Direct Air Cargo from Abuja HQ to Abuja FCT, Kaduna, Kano, Jos, Kwara &amp; Borno</li>
+            </ul>
+            <a href="shop" class="btn btn-white-glow btn-sm">Shop Equipment for Nationwide Delivery →</a>
+          </article>
+
+          <article class="bento-card bento-wide royal-flagship" data-specular data-reveal="up" data-delay="2">
+            <div class="bento-top">
+              <span class="bento-pill">FIELD BIOMEDICAL ENGINEERS</span>
+              <span class="bento-origin">On-Site Installation &amp; Calibration</span>
+            </div>
+            <h3>Certified Engineers Dispatched to Your Hospital</h3>
+            <p>Upgrading a teaching hospital or launching a new private eye clinic outside Abuja? Our certified Lifecamp / Jabi HQ ophthalmic surgeons &amp; clinicians travel nationwide to assemble, calibrate optical alignment, and train your clinical staff on-site.</p>
+            <ul class="bento-checks">
+              <li>Full exam-lane assembly &amp; optical axis calibration on arrival</li>
+              <li>Hands-on doctor &amp; ophthalmic nurse operator workflow training</li>
+              <li>Annual Biomedical Preventive Maintenance Contracts (AMC) available</li>
+            </ul>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="book?type=biomed" class="btn btn-primary btn-sm">Schedule Field Engineer →</a>
+              <a href="checkout?mode=proforma" class="btn btn-glass-light btn-sm">Request LPO Freight Quote</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 36-STATE DELIVERY & FREIGHT ESTIMATOR -->
+    <section class="sec sec-alt" id="freightCalculator">
+      <div class="wrap">
+        <div class="sec-head" data-reveal="up">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Instant Nationwide Logistics Calculator</span></div>
+          <h2>Estimate Delivery Timeline &amp; Shipping Fee</h2>
+          <p>Select your state and equipment class to preview real-time dispatch timing, insured freight rate, and optional engineer installation before checkout.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="info-panel" data-reveal="left">
+            <h3 style="font-size:1.38rem; margin-bottom:16px; color:#000;">Configure Your Shipment</h3>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="calcState">Destination State / Zone</label>
+                <select id="calcState">
+                  <option value="abuja-central">Abuja Central — Lifecamp / Jabi / Wuse II / Maitama / Asokoro / Gwarinpa</option>
+                  <option value="abuja-satellite">Abuja Satellite — Kubwa / Lugbe / Karu / Nyanya / Kuje / Airport Road</option>
+                  <option value="abuja">Abuja FCT &amp; North-Central (Insured Air Freight from Abuja HQ)</option>
+                  <option value="sw">South-West (Ogun, Oyo/Ibadan, Osun, Ondo, Ekiti)</option>
+                  <option value="ss-se">South-South &amp; South-East (Benin City, Port Harcourt, Warri, Enugu, Awka, Uyo, Owerri)</option>
+                  <option value="north">Northern States (Kaduna, Kano, Jos, Ilorin, Minna, Sokoto, Maiduguri)</option>
+                  <option value="pickup">Self-Pickup at Lifecamp / Jabi Flagship Complex (Galeed Foundation Complex)</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="calcClass">Order / Equipment Class</label>
+                <select id="calcClass">
+                  <option value="consumables">Optical Frames, Supplements &amp; Consumables (Standard Courier)</option>
+                  <option value="handheld">Handheld Instruments (Canon OCT PSL, Painless IOP, Royal Dental Clinic, Digital Refraction, Canon OCT)</option>
+                  <option value="capital">Major Capital Equipment (Slit Lamp, OCT, Fundus Camera, Refraction Unit)</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="calcInsure">Biomedical Engineer On-Site Setup?</label>
+                <select id="calcInsure">
+                  <option value="no">Delivery Only (Factory-Sealed Insured Packaging)</option>
+                  <option value="yes">Include Certified Engineer Installation &amp; Staff Training</option>
+                </select>
+              </div>
             </div>
           </div>
-          <div>
-            <h3 style="margin:0 0 10px;">Accessibility &amp; Payments</h3>
-            <div style="font-size:0.88rem; color:#334155; line-height:1.8;">
-              <div>♿ Wheelchair-accessible hospital entrance &amp; dedicated parking</div>
-              <div>🛗 Elevator lift &amp; wide staircase to surgical &amp; diagnostic wings</div>
-              <div>💳 Cashless Card / NFC Tap, Bank Transfer &amp; NHIS/HMO accepted</div>
-              <div><a href="https://www.google.com/maps/search/?api=1&query=Royal+Eye+Hospital+Plot+680+Jordan+Close+Lifecamp+Abuja" target="_blank" rel="noopener" style="color:#0b3b8c; font-weight:800;">📍 Open Turn-by-Turn Google Maps Directions →</a></div>
+
+          <div class="booking-card" data-reveal="right" style="background:linear-gradient(155deg,#ffffff 0%,#f1f6ff 100%);">
+            <span class="bento-pill" style="margin-bottom:12px;">LIVE LOGISTICS ESTIMATE</span>
+            <h3 style="font-size:1.42rem; margin-bottom:14px; color:#000;">Estimated Dispatch Summary</h3>
+            <div class="receipt-box" style="margin:0 0 18px; background:#ffffff;">
+              <div style="display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--line);">
+                <span style="color:var(--muted); font-weight:700;">Dispatch Origin Hub</span>
+                <strong id="estOrigin" style="color:#000; text-align:right;">Lifecamp / Jabi HQ, Abuja</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--line);">
+                <span style="color:var(--muted); font-weight:700;">Estimated Transit Window</span>
+                <strong id="estEta" style="color:var(--emerald); text-align:right;">Same Day – 24 Hours</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--line);">
+                <span style="color:var(--muted); font-weight:700;">Logistics &amp; Handling Fee</span>
+                <strong id="estFee" style="color:#000; font-size:1.15rem;">₦6,500</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; gap:10px; padding:9px 0;">
+                <span style="color:var(--muted); font-weight:700;">Engineer Setup Add-On</span>
+                <strong id="estSetup" style="color:var(--navy); text-align:right;">Not Selected</strong>
+              </div>
+            </div>
+            <p style="font-size:0.83rem; color:var(--muted); margin:0 0 18px; line-height:1.55;">Orders above <strong>₦1,500,000</strong> inside Abuja qualify for <strong>FREE Lifecamp / Jabi, Abuja / Mainland courier dispatch</strong>. Institutional LPO freight is itemized on your stamped Pro-Forma Invoice.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="shop" class="btn btn-primary btn-flash">Shop Equipment Now →</a>
+              <a href="checkout" class="btn btn-navy">Go to Checkout</a>
             </div>
           </div>
         </div>
       </div>
     </section>
   </main>
+
   <div id="rehFooterHost"></div>
-  <script src="tenant-config.js?v=1.0"></script>
-  <script src="core.js?v=1.1"></script>
+
+  <script src="tenant-config.js?v=2.0"></script>
+  <script src="core.js?v=2.0"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      REH.mountShell('branches', { darkHeroTop: true });
-      
-      const T = window.TENANT_CONFIG;
-      document.getElementById('facGridHost').innerHTML = (T.facilities || []).map((f) => `
-        <article style="background:#fff; border:1px solid #dbe5f1; border-radius:22px; overflow:hidden; box-shadow:0 16px 38px -24px rgba(4,18,43,0.16);">
-          <img src="${f.photo}" alt="${f.name}" style="width:100%; height:200px; object-fit:cover; display:block;">
-          <div style="padding:20px;">
-            <span class="royal-gold-pill on-light">${f.badge}</span>
-            <h3 style="margin:10px 0 6px; font-size:1.12rem;">${f.name}</h3>
-            <p style="font-size:0.83rem; color:#475569; margin:0 0 10px;">${f.address}<br><strong>${f.landmark}</strong></p>
-            <div style="font-size:0.8rem; color:#0b3b8c; font-weight:800; margin-bottom:10px;">☎ ${f.phone} · 🕒 ${f.hours}</div>
-            <div style="display:flex; flex-wrap:wrap; gap:6px;">${f.services.map((s) => `<span style="font-size:0.72rem; font-weight:700; padding:4px 9px; border-radius:999px; background:#edf4ff; color:#0b3b8c;">${s}</span>`).join('')}</div>
+    let activeBranchFilter = 'all';
+
+    function getWatStatus() {
+      const now = new Date();
+      const wat = new Date(now.getTime() + (now.getTimezoneOffset() + 60) * 60000);
+      const day = wat.getDay();
+      const mins = wat.getHours() * 60 + wat.getMinutes();
+      const open = (day >= 1 && day <= 5 && mins >= 510 && mins < 1050) || (day === 6 && mins >= 570 && mins < 930);
+      const tStr = wat.toLocaleTimeString('en-NG', { hour: '2-digit', minute: '2-digit', hour12: true });
+      return open
+        ? `OPEN NOW · Abuja Time ${tStr} WAT · Multi-State Desks Active`
+        : `Showrooms Reopen Mon 8:30 AM · Online Store & Booking Open 24/7 (${tStr} WAT)`;
+    }
+
+    function renderBranches() {
+      const data = REH.loadData();
+      document.getElementById('liveStatusHero').textContent = getWatStatus();
+      const cleanDial = (ph) => '+234' + String(ph || '').replace(/\D/g, '').replace(/^0/, '');
+
+      const deptStrip = document.getElementById('deptHotlinesStrip');
+      if (deptStrip) {
+        const dir = (data.site.contactDirectory || []).filter((d) => d.category !== 'branch');
+        deptStrip.innerHTML = dir.map((d) => `
+          <a href="tel:${cleanDial(d.phone)}" style="display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:999px; background:rgba(255,255,255,0.09); border:1px solid rgba(147,197,253,0.28); color:#ffffff; font-size:0.8rem; font-weight:700; text-decoration:none;">
+            <span style="color:#fda4af;">☎</span>
+            <span style="color:#cbd5e1;">${d.label}:</span>
+            <strong style="color:#ffffff;">${d.phone}</strong>
+          </a>
+        `).join('');
+      }
+
+      const list = data.branches.filter((b) => {
+        if (activeBranchFilter === 'all') return true;
+        if (activeBranchFilter === 'flagship') return b.id === 'lifecamp-flagship' || b.id === 'ophthalmic-surgical-wing';
+        if (activeBranchFilter === 'medical') return b.id === 'multispecialty-medical-wing' || b.id === 'online-telecare-desk';
+        return true;
+      });
+      const grid = document.getElementById('branchesGrid');
+      grid.style.gridTemplateColumns = list.length === 1 ? 'minmax(280px, 520px)' : '';
+      grid.style.justifyContent = list.length === 1 ? 'center' : '';
+      grid.innerHTML = list.map((b) => {
+        const phoneChips = Array.isArray(b.directPhones) && b.directPhones.length
+          ? b.directPhones.map((dp) => `
+              <a href="tel:${cleanDial(dp.phone)}" style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:rgba(244,63,94,0.16); border:1px solid rgba(253,164,175,0.35); color:#ffe4e6; font-size:0.78rem; font-weight:800; text-decoration:none;">
+                ☎ <span style="opacity:0.88; font-weight:600;">${dp.label}:</span> ${dp.phone}
+              </a>
+            `).join('')
+          : `<a href="tel:${cleanDial(b.phone)}" style="color:#fda4af; font-weight:800; text-decoration:none;">☎ ${b.phone}</a>`;
+        return `
+        <article class="state-card ${b.isHq ? 'hq-star' : ''}" id="${b.id}">
+          <span class="state-tag">${b.tag || b.state}</span>
+          <h3>${b.name}</h3>
+          <div style="font-size:0.8rem; font-weight:800; color:#93c5fd; margin-bottom:8px;">📍 ${b.state}</div>
+          <p>${b.address}</p>
+          <div style="font-size:0.81rem; color:#e8f1ff; margin-bottom:8px;"><strong style="color:#ffffff;">Hours:</strong> ${b.hours}</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">${phoneChips}</div>
+          <ul style="list-style:none; padding:0; margin:0 0 18px; display:grid; gap:6px; font-size:0.8rem; color:#e2ecff; flex:1;">
+            ${(b.services || []).map((sv) => `<li><span style="color:#34d399; font-weight:900;">✓</span> ${sv}</li>`).join('')}
+          </ul>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
+            <a href="book?branch=${encodeURIComponent(b.id)}" class="btn btn-white-glow btn-sm">Book Branch Visit</a>
+            <a href="${b.mapsUrl || `https://maps.google.com/?q=${encodeURIComponent(b.address || b.name)}`}" target="_blank" rel="noopener" class="btn btn-glass-light btn-sm">Google Maps ↗</a>
           </div>
-        </article>`).join('');
-    
+        </article>
+      `;
+      }).join('');
+    }
+
+    function recalcFreight() {
+      const st = document.getElementById('calcState').value;
+      const cls = document.getElementById('calcClass').value;
+      const setup = document.getElementById('calcInsure').value === 'yes';
+
+      const baseMap = {
+        'pickup': { origin: 'Lifecamp / Jabi HQ (Self-Pickup)', eta: 'Ready in 2–4 Hours (Mon–Sat)', fee: 0 },
+        'abuja-central': { origin: 'Lifecamp / Jabi Flagship HQ, Abuja FCT', eta: 'Same Day (2–4 Hours)', fee: 5000 },
+        'abuja-satellite': { origin: 'Lifecamp Dispatch Desk, Abuja FCT', eta: 'Same Day – 24 Hours', fee: 7500 },
+        'abuja': { origin: 'Lifecamp / Jabi HQ · Insured Air Freight', eta: '24 – 48 Hours', fee: 18000 },
+        'sw': { origin: 'Lifecamp / Jabi HQ Dispatch', eta: '24 – 48 Hours', fee: 14000 },
+        'ss-se': { origin: 'Abuja Air & Insured Road Freight', eta: '24 – 72 Hours', fee: 22000 },
+        'north': { origin: 'Lifecamp / Jabi HQ · Air Cargo Express', eta: '48 – 72 Hours', fee: 28000 }
+      };
+      const mult = cls === 'capital' ? 2.8 : cls === 'handheld' ? 1.35 : 1;
+      const row = baseMap[st] || baseMap['abuja-central'];
+      const totalFee = Math.round(row.fee * mult);
+      const setupFee = setup ? (st.startsWith('abuja') || st === 'pickup' ? 50000 : 145000) : 0;
+
+      document.getElementById('estOrigin').textContent = row.origin;
+      document.getElementById('estEta').textContent = row.eta;
+      document.getElementById('estFee').textContent = totalFee === 0 ? 'FREE Pickup' : REH.formatMoney(totalFee);
+      document.getElementById('estSetup').textContent = setup ? REH.formatMoney(setupFee) + ' (Engineer Dispatch)' : 'Not Selected';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBranches();
+      recalcFreight();
+      document.querySelectorAll('[data-bfilter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeBranchFilter = btn.dataset.bfilter;
+          document.querySelectorAll('[data-bfilter]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderBranches();
+        });
+      });
+      ['calcState', 'calcClass', 'calcInsure'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', recalcFreight);
+      });
+      window.addEventListener('reh:currency-changed', recalcFreight);
+      REH.mountShell('branches', { darkHeroTop: true });
+      REH.ready.then(renderBranches);
+      REH.onChange(renderBranches);
     });
   </script>
 </body>
