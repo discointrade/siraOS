@@ -1038,7 +1038,7 @@
                 <a href="vision-ai/download" class="btn btn-navy btn-sm btn-block">📱 Vision AI Mobile Suite (3 Apps)</a>
                 <a href="book" class="btn btn-outline btn-sm btn-block">📅 Book Checkup / Equipment Demo</a>
                 <a href="orders" class="btn btn-outline btn-sm btn-block">📦 Track My Orders &amp; Backorders</a>
-                <a href="tel:+234${s.frontDeskPhone.replace(/\D/g, '').replace(/^0/, '')}" class="btn btn-outline btn-sm btn-block">☎ Front Desk: ${s.frontDeskPhone}</a>
+                <a href="tel:+234${s.frontDeskPhone.replace(/\D/g, '').replace(/^234/, '').replace(/^0/, '')}" class="btn btn-outline btn-sm btn-block">☎ Front Desk: ${s.frontDeskPhone}</a>
               </div>
             </nav>
 
@@ -1066,7 +1066,7 @@
 
     const footerHost = document.getElementById('rehFooterHost');
     if (footerHost) {
-      const cleanDial = (ph) => '+234' + ph.replace(/\D/g, '').replace(/^0/, '');
+      const cleanDial = (ph) => '+234' + ph.replace(/\D/g, '').replace(/^234/, '').replace(/^0/, '');
       footerHost.innerHTML = `
         <footer class="site-footer">
           <div class="footer-ambient-orb" aria-hidden="true"></div>
