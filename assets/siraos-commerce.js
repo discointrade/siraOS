@@ -85,6 +85,10 @@
     isp: '',
     org: '',
     timezone: '',
+    detectedCode: '',
+    detectedName: '',
+    detectedCity: '',
+    detectedIsp: '',
     detected: false,
     manual: false
   };
@@ -159,6 +163,10 @@
             isp: parsed.isp || '',
             org: parsed.org || '',
             timezone: parsed.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
+            detectedCode: matched,
+            detectedName: COUNTRY_MAP[matched].name,
+            detectedCity: parsed.city || '',
+            detectedIsp: parsed.isp || '',
             detected: true,
             manual: false
           };
@@ -179,12 +187,15 @@
     const cc = String(code || '').toUpperCase();
     if (!COUNTRY_MAP[cc]) return visitorGeo;
     const meta = COUNTRY_MAP[cc];
+    const isSameAsDetected = visitorGeo.detectedCode && visitorGeo.detectedCode === meta.code;
     visitorGeo = {
       ...visitorGeo,
       code: meta.code,
       name: meta.name,
+      city: isSameAsDetected ? (visitorGeo.detectedCity || visitorGeo.city || '') : '',
+      region: isSameAsDetected ? (visitorGeo.region || '') : '',
       detected: true,
-      manual: true
+      manual: !isSameAsDetected
     };
     try { sessionStorage.setItem('siraos_geo_v3', JSON.stringify(visitorGeo)); } catch (_) {}
     refreshAllPrices();
@@ -297,7 +308,7 @@
         flag: meta.flag,
         localCurrency: 'NGN',
         regionLabel: 'West Africa · Nigeria Sovereign Rail',
-        headline: 'Nigeria ISP Detected — Local Naira (₦), Instant NIBSS/Moniepoint & Global Rails Active',
+        headline: '🇳🇬 Nigeria ISP Detected — Local Naira (₦), Instant NIBSS/Moniepoint & Global Rails Active',
         settlementNote: 'Zero dollar-card declines: Pay locally in ₦ NGN via Instant Moniepoint/NIBSS Bank Transfer, OPay, Paystack/Flutterwave, or settle globally with USDT/USDC & International Cards.',
         defaultTab: 'regional',
         defaultRegionalKey: 'ng-instant',

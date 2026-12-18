@@ -133,9 +133,9 @@
         <a href="../">siraOS</a>
         <a href="../apps/">Apps</a>
         <a href="../pricing/" class="active">Store</a>
-        <a href="../cart/">Cart</a>
         <a href="../siraos/">Specs</a>
         <a href="../partners/">Partners</a>
+        <a href="../founder/">Founder</a>
       </nav>
       <div class="header-actions">
         <span class="geo-chip" data-geo-pill title="Auto-detected visitor region">🇺🇸 US</span>
@@ -204,7 +204,7 @@
           <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;">
             <div>
               <div class="p-price-row" style="margin:0;">
-                <span class="p-price" id="pdPriceValue" data-price-usd="39" style="font-size:2.1rem;">$39</span>
+                <span class="p-price" id="pdPriceValue" style="font-size:2.1rem;">$39</span>
                 <span class="p-unit" id="pdPriceUnit">one-time · 10.x LTS</span>
               </div>
               <div id="pdLocalPriceLine" style="font-size:0.8rem; font-weight:700; color:#475569; margin-top:4px;"></div>
@@ -340,7 +340,7 @@
     </div>
   </footer>
 
-  <script src="../assets/siraos-commerce.js?v=11.0"></script>
+  <script src="../assets/siraos-commerce.js?v=11.1"></script>
   <script>
     let currentProduct = null;
     let pdQty = 1;
@@ -372,7 +372,6 @@
       const hint = document.getElementById('pdVolumeHint');
       if (base <= 0) {
         priceEl.textContent = 'Free';
-        priceEl.setAttribute('data-price-usd', '0');
         localLine.textContent = '100% Free Direct Download · Zero subscription';
         return;
       }
@@ -381,7 +380,6 @@
       const net = Number((raw * (1 - pct / 100)).toFixed(2));
       const cur = SiraCommerce.getCurrency();
       priceEl.textContent = SiraCommerce.formatMoney(net, cur);
-      priceEl.setAttribute('data-price-usd', String(net));
 
       const localMeta = SiraCommerce.getDetectedLocalCurrencyMeta();
       const parts = [];
@@ -415,7 +413,7 @@
       }
       if (sel) sel.value = reg.countryCode;
 
-      const ispText = geo.isp ? ` · ISP: ${geo.isp}` : '';
+      const ispText = (!geo.manual && geo.isp) ? ` · ISP: ${geo.isp}` : '';
       document.getElementById('pdGeoHeadline').innerHTML = `${reg.flag} ${reg.countryName} Active Payment Gateways${ispText ? `<span style="font-weight:600; color:#64748b;">${ispText}</span>` : ''}`;
 
       const seen = new Set();
@@ -506,15 +504,19 @@
           <img src="../${imgPath}" alt="${item.name} gallery ${i + 1}" loading="lazy">
         </button>`).join('') : '';
 
-      // Quick Specs Cards
-      const specs = Array.isArray(item.specsTable) && item.specsTable.length
+      // Quick Specs Cards (supports both [key, val] tuples from siraos-db.json and {k, v} objects)
+      const rawSpecs = Array.isArray(item.specsTable) && item.specsTable.length
         ? item.specsTable
         : [
-            { k: 'Platform', v: 'siraOS 10.0.0 LTS · Universal x86_64 & ARM64' },
-            { k: 'License Tier', v: item.unit || 'Commercial Digital License' },
-            { k: 'Security Standard', v: 'NIST FIPS 203 ML-KEM-1024 + AES-256-GCM' },
-            { k: 'Delivery', v: 'Instant Digital Activation + SHA-256 Passport' }
+            ['Platform', 'siraOS 10.0.0 LTS · Universal x86_64 & ARM64'],
+            ['License Tier', item.unit || 'Commercial Digital License'],
+            ['Security Standard', 'NIST FIPS 203 ML-KEM-1024 + AES-256-GCM'],
+            ['Delivery', 'Instant Digital Activation + SHA-256 Passport']
           ];
+      const specs = rawSpecs.map(s => Array.isArray(s)
+        ? { k: String(s[0] || ''), v: String(s[1] || '') }
+        : { k: String(s.k || s.label || ''), v: String(s.v || s.value || '') }
+      ).filter(s => s.k && s.v);
       document.getElementById('pdQuickSpecs').innerHTML = specs.slice(0, 4).map(s => `
         <div class="pd-qspec-cell"><small>${s.k}</small><strong>${s.v}</strong></div>`).join('');
 
@@ -573,13 +575,14 @@
           ${delivs.map(d => `<div class="pd-deliv-card"><span class="pd-deliv-check">✓</span><span>${d}</span></div>`).join('')}
         </div>`;
 
-      // Tab 5: FAQs
-      const faqs = Array.isArray(item.faqs) && item.faqs.length
+      // Tab 5: FAQs (supports both [q, a] tuples and {q, a} objects)
+      const rawFaqs = Array.isArray(item.faqs) && item.faqs.length
         ? item.faqs
         : [
             { q: 'How quickly is my license delivered after payment?', a: 'Immediately on the confirmation page with a verifiable WebCrypto SHA-256 receipt, direct license key, and instant download links.' },
             { q: 'Which payment gateways work in my country?', a: 'Checkout automatically detects your ISP region and activates the highest-reliability gateways for your location — including Paystack/OPay/Moniepoint in Nigeria, Square/Apple Pay/PayPal in US/UK/EU, UPI in India, PIX in Brazil, and global Crypto.' }
           ];
+      const faqs = rawFaqs.map(f => Array.isArray(f) ? { q: String(f[0] || ''), a: String(f[1] || '') } : { q: String(f.q || f.question || ''), a: String(f.a || f.answer || '') }).filter(f => f.q);
       document.getElementById('pdTabFaqs').innerHTML = `
         <h2 style="font-size:1.35rem; margin:0 0 12px;">Frequently Asked Questions</h2>
         ${faqs.map(f => `<div class="pd-faq-item"><h4>${f.q}</h4><p>${f.a}</p></div>`).join('')}`;

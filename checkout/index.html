@@ -682,7 +682,7 @@
     <div id="receiptWorkspace" style="display:none;"></div>
   </main>
 
-  <script src="../assets/siraos-commerce.js?v=11.0"></script>
+  <script src="../assets/siraos-commerce.js?v=11.1"></script>
   <script>
     let paypalSdkLoaded = false, paypalSdkLoading = false, lastRenderedTotal = '';
     let squareSdkPromise = null, squarePayments = null, squareCard = null, squareMounted = false, squareMountPromise = null;
@@ -729,11 +729,16 @@
       const profile = SiraCommerce.getRegionalPaymentProfile(countryCode || geo.code);
       activeGeoProfile = profile;
 
-      // Update live telemetry banner
-      const ispPart = geo.isp ? ` · ISP: ${geo.isp}` : '';
-      const cityPart = (geo.city && geo.code === profile.countryCode) ? `${geo.city}, ` : '';
-      document.getElementById('coGeoTelemetryTitle').textContent = `${profile.flag} ${profile.headline}`;
-      document.getElementById('coGeoTelemetrySub').textContent = `${cityPart}${profile.countryName}${ispPart} — ${profile.settlementNote}`;
+      // Update live telemetry banner cleanly (zero duplicate flag & accurate region context on manual country switch)
+      const isManualDiff = geo.manual && geo.detectedCode && geo.detectedCode !== profile.countryCode;
+      const headlineText = isManualDiff
+        ? `${profile.flag} ${profile.countryName} Payment Region Selected — Local & Global Gateways Active`
+        : profile.headline;
+      const locPrefix = isManualDiff
+        ? `Selected Billing Region: ${profile.countryName}`
+        : `${(geo.city && geo.code === profile.countryCode) ? geo.city + ', ' : ''}${profile.countryName}${geo.isp ? ' · ISP: ' + geo.isp : ''}`;
+      document.getElementById('coGeoTelemetryTitle').textContent = headlineText;
+      document.getElementById('coGeoTelemetrySub').textContent = `${locPrefix} — ${profile.settlementNote}`;
       document.getElementById('coRegionLabelChip').textContent = `${profile.flag} ${profile.regionLabel}`;
       document.getElementById('coGatewaySubhead').textContent = `${profile.gateways.length} active payment gateways enabled for ${profile.countryName}. Recommended #1 rail highlighted.`;
 

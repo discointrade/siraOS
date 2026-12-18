@@ -144,9 +144,9 @@
         <a href="../">siraOS</a>
         <a href="../apps/">Apps</a>
         <a href="../pricing/">Store</a>
-        <a href="./" class="active">Cart</a>
         <a href="../siraos/">Specs</a>
         <a href="../partners/">Partners</a>
+        <a href="../founder/">Founder</a>
       </nav>
       <div class="header-actions">
         <span class="geo-chip" data-geo-pill title="Auto-detected visitor region">🇺🇸 US</span>
@@ -310,7 +310,7 @@
     </div>
   </footer>
 
-  <script src="../assets/siraos-commerce.js?v=11.0"></script>
+  <script src="../assets/siraos-commerce.js?v=11.1"></script>
   <script>
     let fxSeconds = 900;
 
@@ -370,9 +370,15 @@
       }
       if (sel) sel.value = reg.countryCode;
 
-      const isp = geo.isp ? ` · ISP: ${geo.isp}` : '';
-      document.getElementById('cartGeoTitle').innerHTML = `${reg.flag} ${reg.headline}`;
-      document.getElementById('cartGeoSub').textContent = `${geo.city ? geo.city + ', ' : ''}${reg.countryName}${isp} — ${reg.settlementNote}`;
+      const isManualDiff = geo.manual && geo.detectedCode && geo.detectedCode !== reg.countryCode;
+      const headlineClean = isManualDiff
+        ? `${reg.flag} ${reg.countryName} Payment Region Selected — Adaptive Local &amp; Global Rails Active`
+        : reg.headline;
+      const locPrefix = isManualDiff
+        ? `Selected Region: ${reg.countryName}`
+        : `${geo.city ? geo.city + ', ' : ''}${reg.countryName}${geo.isp ? ' · ISP: ' + geo.isp : ''}`;
+      document.getElementById('cartGeoTitle').innerHTML = headlineClean;
+      document.getElementById('cartGeoSub').textContent = `${locPrefix} — ${reg.settlementNote}`;
 
       document.getElementById('cartRailSummaryTitle').textContent = `${reg.flag} Active Payment Gateways for ${reg.countryName}:`;
       const seen = new Set();
