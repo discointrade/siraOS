@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="one-sovereign-runtime.js?v=484"></script>
+  <script src="one-sovereign-runtime.js?v=485"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="one-build" content="v484-20261218-media-masterclass">
-  <meta name="one-version" content="4.8.4">
+  <meta name="one-build" content="v485-20261218-media-masterclass-swfix">
+  <meta name="one-version" content="4.8.5">
   <title>ONE Passport — Sovereign Teams Communication &amp; Personal OS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@
   <script src="one-updater.js?v=49e75f1085" defer></script>
   <script src="one-upgrade.js?v=420" defer></script>
   <script src="qr.min.js?v=e259e455fb" defer></script>
-  <script src="one-polish.js?v=484" defer></script>
+  <script src="one-polish.js?v=485" defer></script>
   <script src="one-academy-content.js?v=b93d6caf96" defer></script>
   <script src="one-academy.js?v=064085f240" defer></script>
   <script src="one-ai-core.js?v=f0a70dd31e" defer></script>
@@ -1321,7 +1321,7 @@ header.top #topHomeBtn{background:var(--raise-3);color:var(--accent-t) !importan
 }
 </style>
 
-  <link rel="stylesheet" href="one-v3-polish.css?v=484">
+  <link rel="stylesheet" href="one-v3-polish.css?v=485">
 </head>
 <body class="one-dash-body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -18931,7 +18931,7 @@ setInterval(function(){
 }, 45000);
 </script>
 <script>/* hls.js lazy: fetched on first stream use so it never blocks first paint.
-   Shared promise (no duplicate script tags), local-first + 3-CDN fallback chain. */window.loadHls=function(){if(window.Hls)return Promise.resolve();if(window._hlsP)return window._hlsP;window._hlsP=new Promise(function(r){var urls=['./hls.min.js?v=484','https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.light.min.js','https://unpkg.com/hls.js@1.5.13/dist/hls.light.min.js','https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.light.min.js'];var i=0;function tryNext(){if(window.Hls)return r();if(i>=urls.length)return r();var s=document.createElement('script');s.src=urls[i++];var done=false;var fin=function(){if(done)return;done=true;if(window.Hls)return r();tryNext();};s.onload=fin;s.onerror=fin;setTimeout(fin,6000);document.head.appendChild(s);}tryNext();});return window._hlsP;};</script>
+   Shared promise (no duplicate script tags), local-first + 3-CDN fallback chain. */window.loadHls=function(){if(window.Hls)return Promise.resolve();if(window._hlsP)return window._hlsP;window._hlsP=new Promise(function(r){var urls=['./hls.min.js?v=485','https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.light.min.js','https://unpkg.com/hls.js@1.5.13/dist/hls.light.min.js','https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.light.min.js'];var i=0;function tryNext(){if(window.Hls)return r();if(i>=urls.length)return r();var s=document.createElement('script');s.src=urls[i++];var done=false;var fin=function(){if(done)return;done=true;if(window.Hls)return r();tryNext();};s.onload=fin;s.onerror=fin;setTimeout(fin,6000);document.head.appendChild(s);}tryNext();});return window._hlsP;};</script>
 <script>
 /* ONE Life+ features (inlined — immune to CDN JS caching) */
 /* ============================================================
@@ -19922,7 +19922,7 @@ setInterval(function(){
     }
     // Load verified pack immediately from relative path OR sovereign API interceptor (zero 10s retry stall!)
     const trySources = [
-      () => fetch('./tv-verified-pack.json?v=484', { signal: _tSig(6000) }),
+      () => fetch('./tv-verified-pack.json?v=485', { signal: _tSig(6000) }),
       () => fetch(API + '/tv/channels', { signal: _tSig(6000) })
     ];
     for (const fn of trySources) {
@@ -19956,7 +19956,7 @@ setInterval(function(){
     return tvState.channels;
   }
   function tvLoadRefresh() {
-    return fetch('./tv-verified-pack.json?v=484', { signal: _tSig(6000) }).then(r => r.ok ? r.json() : null).then(j => {
+    return fetch('./tv-verified-pack.json?v=485', { signal: _tSig(6000) }).then(r => r.ok ? r.json() : null).then(j => {
       const norm = ((j && j.channels) || []).map(oneNormalizeChannel).filter(Boolean);
       if (norm.length) {
         tvState.channels = norm;
@@ -20046,6 +20046,7 @@ setInterval(function(){
     if (!resolvedUrl) { if (window.toast) toast('Stream unavailable — tuning next live channel…', 'ok'); tvAutoNext(slug); return; }
     // Explicit user tap ALWAYS unmutes TV unless user manually muted via Sound button
     tvState.__policyMuted = false;
+    tvUnmutePrompt(false);
     try { ONE_STORE.setItem('one_tv_muted', '0'); } catch (e) {}
     tvState.now = { slug, name: name || (chObj && chObj.name) || 'Live TV', url: resolvedUrl, muted: false };
     tvState.failCount = 0;
@@ -20185,6 +20186,7 @@ setInterval(function(){
         tvState.everPlayed = tvState.everPlayed || {};
         tvState.everPlayed[slug0] = true;
         tvState.failCount = 0;
+        if (!v.muted) { tvState.__policyMuted = false; tvUnmutePrompt(false); }
         const pill = document.getElementById('tvLiveBadge');
         if (pill) pill.textContent = '● LIVE HD';
         tvSoundLabel();
@@ -20225,13 +20227,12 @@ setInterval(function(){
       if (window.Hls && Hls.isSupported() && isHlsUrl) {
         const q = tvState.quality;
         const hls = new Hls({
-          startLevel: -1,
-          abrEwmaDefaultEstimate: 1400000,
-          abrBandWidthFactor: 0.9, abrBandWidthUpFactor: 0.6,
-          maxBufferLength: 24, maxMaxBufferLength: 48,
+          startLevel: 0,
+          enableWorker: true,
+          maxBufferLength: 16,
+          maxMaxBufferLength: 32,
           capLevelToPlayerSize: true,
-          capLevelOnFPSDrop: false,
-          lowLatencyMode: true
+          capLevelOnFPSDrop: false
         });
         hls.loadSource(url); hls.attachMedia(v);
         hls.on(Hls.Events.MANIFEST_PARSED, () => {
@@ -20995,7 +20996,7 @@ setInterval(function(){
         </div>
       </div>
 
-      <section class="one-music-stage one-music-hero">
+      <section class="one-music-stage">
         <div class="one-music-stage-top">
           <div class="one-mode-pill-grp" role="group" aria-label="Audio or Music Video mode">
             <button type="button" onclick="window.oneMusicSetView&&oneMusicSetView('audio')" class="one-mode-pill${!isVideoMode ? ' on' : ''}">🎧 Audio Radio</button>
@@ -21437,7 +21438,7 @@ setInterval(function(){
     try {
       try { ONE_STORE.cache.removeItem('one_tv_chans_v484'); } catch (e) {}
       try { await api2('/tv/refresh', {}); } catch (e) {}
-      const r = await fetch('./tv-verified-pack.json?v=484&t=' + Date.now(), { cache: 'no-store', signal: _tSig(8000) });
+      const r = await fetch('./tv-verified-pack.json?v=485&t=' + Date.now(), { cache: 'no-store', signal: _tSig(8000) });
       const j = await r.json();
       const ch = ((j && j.channels) || []).map(oneNormalizeChannel).filter(Boolean);
       if (ch.length) {
@@ -23278,11 +23279,11 @@ function storeCancelCheckout() { storeCkTier = null; if (window.show) show('prem
         if (document.getElementById('onePushBar')) return;
         const bar = document.createElement('div');
         bar.id = 'onePushBar';
-        bar.style.cssText = 'position:fixed;top:calc(62px + env(safe-area-inset-top));left:12px;right:12px;max-width:460px;margin:0 auto;z-index:99998;transform:translateY(-16px);opacity:0;transition:transform .3s cubic-bezier(.34,1.3,.64,1),opacity .3s;background:linear-gradient(135deg,#5B5FC7,#464EB8);color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 14px 36px rgba(0,0,0,0.42)';
-        bar.innerHTML = '<span style="font-size:18px">🔔</span><div style="flex:1;font-size:12px;line-height:1.4"><b>Turn on Closed-App Call &amp; Message Wake</b><br>Tap Enable so calls ring &amp; messages wake your phone even when ONE is closed.</div><button id="pushYes" style="background:#fff;color:#464EB8;border:none;border-radius:100px;padding:8px 14px;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap">Enable</button><button id="pushNo" style="background:none;border:none;color:rgba(255,255,255,0.85);font-size:16px;cursor:pointer">✕</button>';
+        bar.style.cssText = 'position:fixed;bottom:calc(86px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:440px;margin:0 auto;z-index:970;transform:translateY(16px);opacity:0;transition:transform .28s ease,opacity .28s;background:linear-gradient(135deg,#5B5FC7,#464EB8);color:#fff;border-radius:16px;padding:10px 13px;display:flex;gap:9px;align-items:center;box-shadow:0 14px 36px rgba(0,0,0,0.42)';
+        bar.innerHTML = '<span style="font-size:17px">🔔</span><div style="flex:1;font-size:11.5px;line-height:1.35"><b>Enable Closed-App Wake</b><br>Ring calls &amp; alert messages even when ONE is closed.</div><button id="pushYes" style="background:#fff;color:#464EB8;border:none;border-radius:100px;padding:7px 13px;font-weight:800;font-size:11.5px;cursor:pointer;white-space:nowrap">Enable</button><button id="pushNo" style="background:none;border:none;color:rgba(255,255,255,0.88);font-size:16px;cursor:pointer;padding:2px 4px">✕</button>';
         document.body.appendChild(bar);
         requestAnimationFrame(()=>{ bar.style.transform='translateY(0)'; bar.style.opacity='1'; });
-        const hide = () => { bar.style.transform='translateY(-16px)'; bar.style.opacity='0'; setTimeout(()=>bar.remove(),320); };
+        const hide = () => { bar.style.transform='translateY(16px)'; bar.style.opacity='0'; setTimeout(()=>bar.remove(),300); };
         const close = () => { try{ sessionStorage.setItem('one_push_bar_dismissed', '1'); }catch(e){} hide(); };
         bar.querySelector('#pushYes').onclick = () => { close(); pushEnable(false); };
         bar.querySelector('#pushNo').onclick = close;

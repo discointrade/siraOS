@@ -1,7 +1,7 @@
-// ONE Passport Service Worker v4.8.4 — Zero-Jitter Landing + VoIP Clipboard Paste & Device Contacts Picker
+// ONE Passport Service Worker v4.8.5 — Zero Cross-Origin Stream Interception + Media Hub Masterclass
 const BUILD = (function () {
-  try { return new URL(self.location.href).searchParams.get('v') || 'v483_20261218'; }
-  catch (e) { return 'v483_20261218'; }
+  try { return new URL(self.location.href).searchParams.get('v') || 'v485_20261218'; }
+  catch (e) { return 'v485_20261218'; }
 })();
 const CACHE_NAME = 'one-' + BUILD;
 const STATIC_CACHE = 'one-static-' + BUILD;
@@ -13,9 +13,10 @@ const STATIC_ASSETS = [
   './login.html',
   './dashboard.html',
   './call.html',
-  './one-sovereign-runtime.js?v=483',
-  './one-v3-polish.css?v=483',
-  './one-polish.js?v=483',
+  './one-sovereign-runtime.js?v=485',
+  './one-v3-polish.css?v=485',
+  './one-polish.js?v=485',
+  './hls.min.js?v=485',
   './qr.min.js?v=e259e455fb',
   './downloads.html',
   './blog.html',
@@ -50,11 +51,15 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Fetch — NETWORK-FIRST for navigations, HTML, CSS, JS, and APIs; cache fallback offline
+// Fetch — NETWORK-FIRST for same-origin navigations, HTML, CSS, JS; NEVER intercept cross-origin live streams!
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  // CRITICAL: Never intercept cross-origin requests (Live TV HLS .m3u8/.ts, Radio audio streams, Worker API, CDNs)
+  if (url.origin !== self.location.origin) return;
+  // Never cache live media playlists or audio/video streams even if same-origin
+  if (/\.(m3u8|ts|mp3|aac|ogg|m4s|mp4)(\?|$)/i.test(url.pathname)) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(
