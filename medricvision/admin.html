@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#041628">
+  <meta name="theme-color" content="#002991">
   <title>Clinic Admin, CMS &amp; Sight Fund Console — MedricVision, Lekki</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2.0">
+  <link rel="stylesheet" href="styles.css?v=3.0">
 </head>
 <body>
   <div id="clinicHeaderHost"></div>
@@ -34,8 +34,8 @@
     </section>
   </main>
   <div id="clinicFooterHost"></div>
-  <script src="tenant-config.js?v=2.0"></script>
-  <script src="core.js?v=2.0"></script>
+  <script src="tenant-config.js?v=3.0"></script>
+  <script src="core.js?v=3.0"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       CLINIC.mountShell('admin', { darkHeroTop: false });
@@ -48,20 +48,20 @@
           ['Session Orders', ords.length],
           ['Session Order Revenue', CLINIC.formatMoney(rev)],
           ['Sight Fund Raised', CLINIC.formatUsd(dst.raisedUsd, null, true)]
-        ].map(([k, v]) => `<div style="background:#fff; border:1px solid #d4e6f0; border-radius:18px; padding:18px;"><div style="font-size:0.72rem; font-weight:800; color:#64748b; text-transform:uppercase;">${k}</div><strong style="font-family:var(--font-display); font-size:1.6rem; color:#008299;">${v}</strong></div>`).join('');
+        ].map(([k, v]) => `<div style="background:#fff; border:1px solid #cde0f5; border-radius:18px; padding:18px;"><div style="font-size:0.72rem; font-weight:800; color:#64748b; text-transform:uppercase;">${k}</div><strong style="font-family:var(--font-display); font-size:1.6rem; color:#002991;">${v}</strong></div>`).join('');
 
         document.getElementById('admBody').innerHTML = `
-          <div style="background:#fff; border:1px solid #d4e6f0; border-radius:22px; padding:22px;">
+          <div style="background:#fff; border:1px solid #cde0f5; border-radius:22px; padding:22px;">
             <h3 style="margin:0 0 12px;">Live Orders &amp; Offline Payment Approvals</h3>
             ${ords.length ? ords.map((o) => `<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 0; border-bottom:1px solid #edf4f8;"><div><strong>${o.order_ref}</strong> · ${o.customer_name} · ${CLINIC.formatMoney(o.total_ngn)}<div style="font-size:0.78rem; color:#64748b;">${o.gateway} · ${o.status}</div></div>${o.offline_payment && o.offline_payment.offline_status !== 'paid_verified' ? `<button class="btn btn-primary btn-sm" onclick="CLINIC.approveOfflineOrder('${o.order_ref}'); drawAdmin();">✓ Approve Settlement</button>` : '<span class="stock-ok-pill">✓ Verified</span>'}</div>`).join('') : '<p style="color:#64748b; margin:0;">No session orders yet — place a test order on Checkout to preview live settlement approval.</p>'}
           </div>
 
-          <div style="background:#fff; border:1px solid #d4e6f0; border-radius:22px; padding:22px;">
+          <div style="background:#fff; border:1px solid #cde0f5; border-radius:22px; padding:22px;">
             <h3 style="margin:0 0 12px;">Recent Sight-Restoration Donations (${dst.recentDonations.length} Session Gifts)</h3>
-            ${dst.recentDonations.length ? dst.recentDonations.map((d) => `<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 0; border-bottom:1px solid #edf4f8;"><div><strong>${d.donation_ref}</strong> · ${d.donor_legal_name} · <strong>${CLINIC.formatMoney(d.amount_ngn)}</strong><div style="font-size:0.78rem; color:#64748b;">${d.payment_rail} · Seal: <code>${d.verify_hash}</code></div></div><span class="stock-ok-pill">${d.frequency === 'monthly' ? 'Monthly Guardian' : 'Verified'}</span></div>`).join('') : '<p style="color:#64748b; margin:0;">No new session donations yet — visit <a href="outreach#donate-sight" style="color:#008299;font-weight:800;">Outreach &amp; Donation Platform →</a></p>'}
+            ${dst.recentDonations.length ? dst.recentDonations.map((d) => `<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 0; border-bottom:1px solid #edf4f8;"><div><strong>${d.donation_ref}</strong> · ${d.donor_legal_name} · <strong>${CLINIC.formatMoney(d.amount_ngn)}</strong><div style="font-size:0.78rem; color:#64748b;">${d.payment_rail} · Seal: <code>${d.verify_hash}</code></div></div><span class="stock-ok-pill">${d.frequency === 'monthly' ? 'Monthly Guardian' : 'Verified'}</span></div>`).join('') : '<p style="color:#64748b; margin:0;">No new session donations yet — visit <a href="outreach#donate-sight" style="color:#002991;font-weight:800;">Outreach &amp; Donation Platform →</a></p>'}
           </div>
 
-          <div style="background:#fff; border:1px solid #d4e6f0; border-radius:22px; padding:22px;">
+          <div style="background:#fff; border:1px solid #cde0f5; border-radius:22px; padding:22px;">
             <h3 style="margin:0 0 10px;">Quick Catalog Addition (Live Instant CMS)</h3>
             <form id="admAddSkuForm" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; align-items:end;">
               <div class="field"><label>Item / Service Name *</label><input id="aDesc" required placeholder="e.g. OCT + Retina Bundle"></div>
@@ -71,7 +71,7 @@
             </form>
           </div>
 
-          <div style="background:#f4fafc; border:1px solid #d4e6f0; border-radius:22px; padding:22px;">
+          <div style="background:#f4f8fd; border:1px solid #cde0f5; border-radius:22px; padding:22px;">
             <h3 style="margin:0 0 8px;">60-Second White-Label Proposal Swap Architecture</h3>
             <p style="margin:0; font-size:0.86rem; color:#475569; line-height:1.6;">This entire MedricVision website, Online Donation Platform, and 3-Edition Vision AI Suite are powered by a single modular config file (<code>tenant-config.js</code> · isolated storage prefix <code>${window.TENANT_CONFIG.storagePrefix}</code>). Duplicate this folder, update <code>tenant-config.js</code> + <code>media/real/</code>, and run <code>python3 rebrand-tenant.py</code> to generate a brand-new proposal site for your next clinic client.</p>
           </div>`;

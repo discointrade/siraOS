@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#041628">
+  <meta name="theme-color" content="#002991">
   <title>Track Appointments, Orders &amp; Donation Certificates — MedricVision, Lekki</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2.0">
+  <link rel="stylesheet" href="styles.css?v=3.0">
 </head>
 <body>
   <div id="clinicHeaderHost"></div>
@@ -24,30 +24,30 @@
     </section>
   </main>
   <div id="clinicFooterHost"></div>
-  <script src="tenant-config.js?v=2.0"></script>
-  <script src="core.js?v=2.0"></script>
+  <script src="tenant-config.js?v=3.0"></script>
+  <script src="core.js?v=3.0"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       CLINIC.mountShell('orders', { darkHeroTop: false });
       function drawAll() {
         const ords = CLINIC.getOrders(), apts = CLINIC.getAppointments(), dons = CLINIC.getDonations();
         let html = '';
-        html += `<div style="background:#fff; border:1px solid #d4e6f0; border-radius:22px; padding:22px;">
+        html += `<div style="background:#fff; border:1px solid #cde0f5; border-radius:22px; padding:22px;">
           <h3 style="margin:0 0 12px;">📅 Booked Lekki Appointments (${apts.length})</h3>
-          ${apts.length ? apts.map((a) => `<div style="padding:12px 14px; border-radius:14px; background:#f4fafc; border:1px solid #d4e6f0; margin-bottom:10px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><div><strong>${a.booking_ref}</strong> · ${a.department}<div style="font-size:0.82rem; color:#475569;">${a.patient_name} · ${a.date} (${a.time_slot}) · ${a.payment_mode}</div></div><span class="stock-ok-pill">${a.status}</span></div>`).join('') : '<p style="color:#64748b; margin:0;">No appointments booked in this session yet. <a href="book" style="color:#008299; font-weight:800;">Book a Lekki visit →</a></p>'}
+          ${apts.length ? apts.map((a) => `<div style="padding:12px 14px; border-radius:14px; background:#f4f8fd; border:1px solid #cde0f5; margin-bottom:10px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><div><strong>${a.booking_ref}</strong> · ${a.department}<div style="font-size:0.82rem; color:#475569;">${a.patient_name} · ${a.date} (${a.time_slot}) · ${a.payment_mode}</div></div><span class="stock-ok-pill">${a.status}</span></div>`).join('') : '<p style="color:#64748b; margin:0;">No appointments booked in this session yet. <a href="book" style="color:#002991; font-weight:800;">Book a Lekki visit →</a></p>'}
         </div>`;
 
-        html += `<div style="background:#fff; border:1px solid #d4e6f0; border-radius:22px; padding:22px;">
+        html += `<div style="background:#fff; border:1px solid #cde0f5; border-radius:22px; padding:22px;">
           <h3 style="margin:0 0 12px;">💝 Verified Free Eye Care Donations (${dons.length})</h3>
-          ${dons.length ? dons.map((d) => `<div style="padding:13px 15px; border-radius:14px; background:#f0fafe; border:1px solid rgba(0,163,186,0.32); margin-bottom:10px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center;"><div><strong>${d.donation_ref}</strong> — ${CLINIC.formatUsd(d.effective_usd || d.amount_usd || CLINIC.ngnToUsd(d.amount_ngn), null, false)} (${d.frequency}${d.employer_match ? ' · 2× Matched' : ''})<div style="font-size:0.8rem; color:#475569;">${d.flag || '🌍'} ${d.donor_legal_name} · Seal: <code>${d.verify_hash}</code> · ${d.payment_rail}</div></div><span class="stock-ok-pill">${d.status}</span></div>`).join('') : '<p style="color:#64748b; margin:0;">No sight sponsorships recorded in this session yet. <a href="outreach#donate-sight" style="color:#008299; font-weight:800;">Sponsor Free Eye Care in USD →</a></p>'}
+          ${dons.length ? dons.map((d) => `<div style="padding:13px 15px; border-radius:14px; background:#ebf5ff; border:1px solid rgba(0,163,186,0.32); margin-bottom:10px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center;"><div><strong>${d.donation_ref}</strong> — ${CLINIC.formatUsd(d.effective_usd || d.amount_usd || CLINIC.ngnToUsd(d.amount_ngn), null, false)} (${d.frequency}${d.employer_match ? ' · 2× Matched' : ''})<div style="font-size:0.8rem; color:#475569;">${d.flag || '🌍'} ${d.donor_legal_name} · Seal: <code>${d.verify_hash}</code> · ${d.payment_rail}</div></div><span class="stock-ok-pill">${d.status}</span></div>`).join('') : '<p style="color:#64748b; margin:0;">No sight sponsorships recorded in this session yet. <a href="outreach#donate-sight" style="color:#002991; font-weight:800;">Sponsor Free Eye Care in USD →</a></p>'}
         </div>`;
 
-        html += `<div style="background:#fff; border:1px solid #d4e6f0; border-radius:22px; padding:22px;">
+        html += `<div style="background:#fff; border:1px solid #cde0f5; border-radius:22px; padding:22px;">
           <h3 style="margin:0 0 12px;">📦 Care Package &amp; Optical Orders (${ords.length})</h3>
           ${ords.length ? ords.map((o) => `
-            <div style="padding:16px; border-radius:16px; background:#f8fcfd; border:1px solid #d4e6f0; margin-bottom:12px;">
+            <div style="padding:16px; border-radius:16px; background:#f8fcfd; border:1px solid #cde0f5; margin-bottom:12px;">
               <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-                <div><strong style="color:#041628;">${o.order_ref}</strong> — ${CLINIC.formatMoney(o.total_ngn)}<div style="font-size:0.8rem; color:#475569;">${o.gateway} · ${o.status}</div></div>
+                <div><strong style="color:#001435;">${o.order_ref}</strong> — ${CLINIC.formatMoney(o.total_ngn)}<div style="font-size:0.8rem; color:#475569;">${o.gateway} · ${o.status}</div></div>
                 <span class="stock-ok-pill">${o.offline_payment ? o.offline_payment.offline_status.replace(/_/g,' ') : 'Confirmed'}</span>
               </div>
               ${o.offline_payment && o.offline_payment.offline_status !== 'paid_verified' ? `
@@ -55,7 +55,7 @@
                   <input id="prf_${o.order_ref}" type="text" placeholder="Paste bank transfer reference ID" style="flex:1 1 200px; padding:8px 12px; border-radius:10px; border:1px solid #cbd5e1; font-size:0.83rem;">
                   <button type="button" class="btn btn-navy btn-sm" onclick="submitMvProof('${o.order_ref}')">Submit Payment Proof →</button>
                 </div>` : ''}
-            </div>`).join('') : '<p style="color:#64748b; margin:0;">No orders placed yet. <a href="shop" style="color:#008299; font-weight:800;">Browse Optical &amp; Care Store →</a></p>'}
+            </div>`).join('') : '<p style="color:#64748b; margin:0;">No orders placed yet. <a href="shop" style="color:#002991; font-weight:800;">Browse Optical &amp; Care Store →</a></p>'}
         </div>`;
         document.getElementById('ordersHost').innerHTML = html;
       }

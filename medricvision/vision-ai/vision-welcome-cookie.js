@@ -29,8 +29,8 @@
         partner: 'MedricVision Ophthalmic Practice & Diagnostic Medical Centre · Osapa London, Lekki, Lagos (Dr. Loretta O. Ekechukwu)',
         siteUrl: 'https://discointrade.github.io/siraOS/',
         email: 'nosa.telecom@msn.com',
-        accentA: '#00a3ba',
-        accentB: '#0ea5e9',
+        accentA: '#002991',
+        accentB: '#008cff',
         hasBottomDock: true
       };
     }
@@ -48,8 +48,8 @@
         partner: 'MedricVision Ophthalmic Practice & Diagnostic Medical Centre · Medical Director: Dr. Loretta O. Ekechukwu',
         siteUrl: 'https://discointrade.github.io/siraOS/',
         email: 'nosa.telecom@msn.com',
-        accentA: '#00a3ba',
-        accentB: '#0ea5e9',
+        accentA: '#002991',
+        accentB: '#008cff',
         hasBottomDock: false
       };
     }

@@ -37,25 +37,28 @@
     state: 'Lagos State',
     country: 'Nigeria',
 
-    /* ── 2. VISUAL THEME TOKENS (Extracted Directly from Official Logo) ───── */
-    /* Signature MedricVision Electric Sapphire (#1E78E8) + Ophthalmic Aqua-Teal
-       (#00B4CC) + Deep Ocean Midnight (#041628) + Champagne Medical Gold (#D4A13E) */
+    /* ── 2. VISUAL THEME TOKENS (Authentic PayPal.com 2024–2026 Palette) ──── */
+    /* Official PayPal Deep Blue (#002991 / #003087) + Electric Vivid Blue
+       (#008CFF / #0070E0) + Sky Cyan (#5FCDFD) + Midnight (#001435)
+       + Mint Success (#00CF92) + Sunshine Gold (#FFD140) + Crisp White */
     theme: {
-      primary: '#00A3BA',
-      primaryDark: '#007B8F',
-      primarySoft: '#E6F9FC',
-      sapphire: '#1E78E8',
-      sapphireDark: '#0F4FA8',
-      sapphireSoft: '#EAF3FF',
-      aqua: '#00B4CC',
-      cyanGlow: '#38E8F5',
-      emerald: '#059669',
-      emeraldSoft: '#ECFDF5',
-      gold: '#C4922B',
-      goldSoft: '#FFFBEB',
-      navy: '#06203B',
-      navyDeep: '#041628',
-      surface: '#F4FAFC'
+      primary: '#008CFF',
+      primaryDark: '#002991',
+      primarySoft: '#EBF5FF',
+      sapphire: '#0070E0',
+      sapphireDark: '#003087',
+      sapphireSoft: '#E8F3FF',
+      aqua: '#5FCDFD',
+      cyanGlow: '#60CDFF',
+      emerald: '#00CF92',
+      emeraldSoft: '#E6FBF4',
+      gold: '#FFD140',
+      goldSoft: '#FFF9E1',
+      violet: '#635BFF',
+      coral: '#FF3B7F',
+      navy: '#001C64',
+      navyDeep: '#001435',
+      surface: '#F4F8FD'
     },
 
     /* ── 3. BRAND LOGOS & CURATED CLINIC MEDIA ────────────────────────────── */

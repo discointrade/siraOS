@@ -73,13 +73,22 @@
     socials: T.socials || {}
   };
 
-  /* ── Crisp Vector Brand Social & Classic Envelope Icons ────────────────── */
+  /* ── Crisp Vector Brand Social, Natural Multi-Tone Clinical & UI Icons ─── */
   const ICONS = {
     facebook: '<svg class="ico-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94Z"/></svg>',
     instagram: '<svg class="ico-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/></svg>',
     linkedin: '<svg class="ico-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>',
     whatsapp: '<svg class="ico-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.57 14.87L2 22l5.28-1.38A9.92 9.92 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.4 1.3-1.94 1.38-.5.07-1.14.1-1.84-.12-.43-.13-.98-.32-1.69-.62-2.97-1.28-4.9-4.3-5.05-4.5-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.78-.37h.56c.18 0 .42-.07.66.5.24.59.83 2.04.9 2.19.08.15.13.32.03.52-.1.2-.15.32-.3.5-.14.17-.31.38-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.64-.08.17-.2.74-.86.94-1.15.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.5.22.57.34.07.13.07.72-.17 1.4Z"/></svg>',
-    mailEnvelope: '<svg class="ico-svg-lg" style="width:20px;height:17px;border-radius:2px;" viewBox="4 8 56 48" fill="none" aria-hidden="true"><rect x="5.5" y="11" width="53" height="42" rx="3.2" fill="#F0F9FC" stroke="#99D6E4" stroke-width="1.1"/><polygon points="5.5,11 12,11 9.5,14.5 5.5,14.5" fill="#00B4CC"/><polygon points="14,11 20.5,11 18,14.5 11.5,14.5" fill="#1E78E8"/><polygon points="22.5,11 29,11 26.5,14.5 20,14.5" fill="#00B4CC"/><polygon points="31,11 37.5,11 35,14.5 28.5,14.5" fill="#1E78E8"/><polygon points="39.5,11 46,11 43.5,14.5 37,14.5" fill="#00B4CC"/><polygon points="48,11 58.5,11 58.5,14.5 45.5,14.5" fill="#1E78E8"/><rect x="8.8" y="14.5" width="46.4" height="35" rx="1" fill="#F8FDFF"/><rect x="11" y="17" width="14.2" height="7.4" rx="1.2" fill="#1E78E8"/><rect x="42.4" y="16.5" width="10" height="11" fill="#FFFFFF" stroke="#B6DCE8" stroke-width="0.8"/><rect x="43.6" y="17.7" width="7.6" height="8.6" fill="#00B4CC"/></svg>'
+    mailEnvelope: '<svg class="ico-svg-lg" style="width:20px;height:17px;border-radius:2px;" viewBox="4 8 56 48" fill="none" aria-hidden="true"><rect x="5.5" y="11" width="53" height="42" rx="3.2" fill="#EBF5FF" stroke="#89C4FF" stroke-width="1.1"/><polygon points="5.5,11 12,11 9.5,14.5 5.5,14.5" fill="#008CFF"/><polygon points="14,11 20.5,11 18,14.5 11.5,14.5" fill="#002991"/><polygon points="22.5,11 29,11 26.5,14.5 20,14.5" fill="#008CFF"/><polygon points="31,11 37.5,11 35,14.5 28.5,14.5" fill="#002991"/><polygon points="39.5,11 46,11 43.5,14.5 37,14.5" fill="#5FCDFD"/><polygon points="48,11 58.5,11 58.5,14.5 45.5,14.5" fill="#002991"/><rect x="8.8" y="14.5" width="46.4" height="35" rx="1" fill="#FFFFFF"/><rect x="11" y="17" width="14.2" height="7.4" rx="1.2" fill="#002991"/><rect x="42.4" y="16.5" width="10" height="11" fill="#FFFFFF" stroke="#B5D8FF" stroke-width="0.8"/><rect x="43.6" y="17.7" width="7.6" height="8.6" fill="#008CFF"/></svg>',
+    eyeScan: '<svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2.5 14C5.2 8.8 9.2 6.2 14 6.2c4.8 0 8.8 2.6 11.5 7.8-2.7 5.2-6.7 7.8-11.5 7.8-4.8 0-8.8-2.6-11.5-7.8Z" fill="#008CFF" fill-opacity=".16" stroke="#002991" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="14" r="4.5" fill="#008CFF"/><circle cx="14" cy="14" r="2" fill="#001435"/><circle cx="15.4" cy="12.5" r=".9" fill="#5FCDFD"/><path d="M6 14h2.5M19.5 14H22" stroke="#5FCDFD" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    glaucomaLab: '<svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="3" y="4" width="22" height="16" rx="4" fill="#5FCDFD" fill-opacity=".2" stroke="#002991" stroke-width="2"/><path d="M6.5 14.5c2-4 3.5-5.5 5-1.5s2.8 3.2 4.5-2.5c1-3.2 2.2-1 5.5 3" stroke="#008CFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 23.5h9M14 20v3.5" stroke="#002991" stroke-width="2" stroke-linecap="round"/></svg>',
+    surgerySpark: '<svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="9.5" fill="#635BFF" fill-opacity=".14" stroke="#635BFF" stroke-width="2"/><path d="M14 7.5v13M7.5 14h13" stroke="#002991" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="14" r="3" fill="#008CFF"/><path d="M21.5 5l.9 2.1L24.5 8l-2.1.9-.9 2.1-.9-2.1L18.5 8l2.1-.9.9-2.1Z" fill="#FFD140"/></svg>',
+    framesBoutique: '<svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="2.5" y="10" width="9.5" height="7.5" rx="3.4" fill="#FFD140" fill-opacity=".28" stroke="#002991" stroke-width="2"/><rect x="16" y="10" width="9.5" height="7.5" rx="3.4" fill="#5FCDFD" fill-opacity=".28" stroke="#002991" stroke-width="2"/><path d="M12 13.4c.7-.8 3.3-.8 4 0" stroke="#002991" stroke-width="2" stroke-linecap="round"/><path d="M2.5 12.2l1.8-4.2M25.5 12.2l-1.8-4.2" stroke="#008CFF" stroke-width="2" stroke-linecap="round"/></svg>',
+    hmoShield: '<svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 3.2L22.5 6.8v6.4c0 5.5-3.6 9.5-8.5 11.6-4.9-2.1-8.5-6.1-8.5-11.6V6.8L14 3.2Z" fill="#00CF92" fill-opacity=".22" stroke="#007A57" stroke-width="2" stroke-linejoin="round"/><path d="M10.2 14.2l2.6 2.7 5.2-5.4" stroke="#002991" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    heartSight: '<svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 23.6S4.2 17.5 4.2 10.6c0-3.2 2.4-5.6 5.4-5.6 1.8 0 3.4.9 4.4 2.4 1-1.5 2.6-2.4 4.4-2.4 3 0 5.4 2.4 5.4 5.6 0 6.9-9.8 13-9.8 13Z" fill="#FF3B7F" fill-opacity=".18" stroke="#E11D62" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="12.6" r="2.7" fill="#FFD140" stroke="#002991" stroke-width="1.6"/></svg>',
+    mobileAi: '<svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="7" y="2.8" width="14" height="22.4" rx="3.4" fill="#008CFF" fill-opacity=".16" stroke="#002991" stroke-width="2"/><circle cx="14" cy="12.5" r="3.4" fill="#00CF92"/><circle cx="14" cy="12.5" r="1.4" fill="#001435"/><path d="M11.5 21h5" stroke="#008CFF" stroke-width="2" stroke-linecap="round"/></svg>',
+    calendarClock: '<svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="3.5" y="5.5" width="21" height="19" rx="4" fill="#008CFF" fill-opacity=".14" stroke="#002991" stroke-width="2"/><path d="M3.5 11.2h21M9.2 3.2v4.4M18.8 3.2v4.4" stroke="#002991" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="17.5" r="3.2" fill="#00CF92"/><path d="M14 16v1.6l1.2.8" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    globeUsd: '<svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="#5FCDFD" fill-opacity=".22" stroke="#002991" stroke-width="2"/><ellipse cx="14" cy="14" rx="4.6" ry="10" stroke="#008CFF" stroke-width="1.8"/><path d="M4.5 14h19M6.2 9.5h15.6M6.2 18.5h15.6" stroke="#008CFF" stroke-width="1.5"/></svg>'
   };
 
   function lsGet(k, fallback) {
@@ -751,7 +760,7 @@
     const headerHost = document.getElementById('clinicHeaderHost');
     if (headerHost) {
       headerHost.innerHTML = `
-        <header class="site-header ${isHeroDark ? '' : 'scrolled always-light'}" id="siteHeader">
+        <header class="site-header scrolled always-light pp-nav-shell" id="siteHeader">
           <div class="header-inner">
             <a href="./" class="brand" aria-label="${s.companyName} Home">
               <img src="${s.logoImg}" alt="${s.companyName} Official Logo" class="brand-logo">
@@ -764,12 +773,12 @@
             <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
               ${navItems.map((n) => `<a href="${n.href}" class="${activePage === n.id ? 'active' : ''}">${n.label}</a>`).join('')}
               <div class="mobile-nav-extras">
-                <button type="button" class="btn btn-primary btn-sm btn-block" onclick="CLINIC.openLoginDrawer()">👤 Sign In / Patient Portal</button>
-                <a href="outreach#donate-sight" class="btn btn-navy btn-sm btn-block">💝 Sponsor Free Eye Care (Donate)</a>
-                <a href="vision-ai/download" class="btn btn-outline btn-sm btn-block">📱 ${s.shortBrand} Vision AI Suite (3 Apps)</a>
-                <a href="book" class="btn btn-outline btn-sm btn-block">📅 Book Lekki Eye Appointment</a>
-                <a href="orders" class="btn btn-outline btn-sm btn-block">📦 Track Orders &amp; Donations</a>
-                <a href="tel:+234${s.primaryPhone.replace(/\D/g, '').replace(/^0/, '')}" class="btn btn-outline btn-sm btn-block">☎ Call: ${s.primaryPhone}</a>
+                <button type="button" class="btn btn-primary btn-sm btn-block" onclick="CLINIC.openLoginDrawer()">Sign In / Patient Portal</button>
+                <a href="outreach#donate-sight" class="btn btn-paypal btn-sm btn-block" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;"><span>Donate with</span><img src="${PAYPAL_LOGOS.full}" alt="PayPal" style="height:16px;width:auto;"></a>
+                <a href="vision-ai/download" class="btn btn-outline btn-sm btn-block">${s.shortBrand} Vision AI Suite (3 Apps)</a>
+                <a href="book" class="btn btn-navy btn-sm btn-block">Book Eye Appointment</a>
+                <a href="orders" class="btn btn-outline btn-sm btn-block">Track Orders &amp; Donations</a>
+                <a href="tel:+234${s.primaryPhone.replace(/\D/g, '').replace(/^0/, '')}" class="btn btn-outline btn-sm btn-block">Call: ${s.primaryPhone}</a>
               </div>
             </nav>
 
@@ -781,12 +790,12 @@
                 <option value="NGN" ${cur === 'NGN' ? 'selected' : ''}>₦ NGN</option>
               </select>
               <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Open Cart">
-                <span>🛒</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
                 <span class="cart-badge" id="headerCartCount">0</span>
               </button>
               <button type="button" class="login-trigger-pill" id="openLoginBtn" aria-label="Account Sign In">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                <span class="auth-btn-lbl">Login</span>
+                <span class="auth-btn-lbl">Log In</span>
               </button>
               <a href="book" class="nav-cta-pill ${activePage === 'book' ? 'active' : ''}">Book Visit</a>
               <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
@@ -1092,7 +1101,8 @@
       const sy = window.scrollY || 0;
       const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       if (progress) progress.style.transform = `scaleX(${Math.min(1, sy / maxS)})`;
-      if (header && isHeroDark) header.classList.toggle('scrolled', sy > 52);
+      if (header && !header.classList.contains('always-light') && isHeroDark) header.classList.toggle('scrolled', sy > 52);
+      if (header && header.classList.contains('pp-nav-shell')) header.classList.toggle('is-stuck', sy > 36);
       revealNow();
       ticking = false;
     }

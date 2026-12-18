@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#041628">
+  <meta name="theme-color" content="#002991">
   <title>Cart Preview &amp; Care Overview — MedricVision, Lekki</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2.0">
+  <link rel="stylesheet" href="styles.css?v=3.0">
 </head>
 <body>
   <div id="clinicHeaderHost"></div>
@@ -19,13 +19,13 @@
       <div class="wrap" style="max-width:960px;">
         <h1 style="margin:0 0 8px;">Care &amp; Optical Cart Preview</h1>
         <p style="color:#475569; margin:0 0 24px;">Review selected diagnostic bundles and optical frames in USD ($), GBP, EUR, or NGN and check out globally with PayPal Express or international cards.</p>
-        <div id="cartPageHost" style="background:#fff; border:1px solid #d4e6f0; border-radius:24px; padding:26px; box-shadow:0 20px 48px -24px rgba(4,22,40,0.14);"></div>
+        <div id="cartPageHost" style="background:#fff; border:1px solid #cde0f5; border-radius:24px; padding:26px; box-shadow:0 20px 48px -24px rgba(4,22,40,0.14);"></div>
       </div>
     </section>
   </main>
   <div id="clinicFooterHost"></div>
-  <script src="tenant-config.js?v=2.0"></script>
-  <script src="core.js?v=2.0"></script>
+  <script src="tenant-config.js?v=3.0"></script>
+  <script src="core.js?v=3.0"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       CLINIC.mountShell('shop', { darkHeroTop: false });
@@ -40,11 +40,11 @@
           <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding:14px 0; border-bottom:1px solid #e6f0f6;">
             <div style="display:flex; align-items:center; gap:12px;">
               <img src="${l.image_url}" alt="${l.description}" style="width:66px; height:66px; object-fit:${l.category==='optical_frames'?'contain':'cover'}; background:#fff; border-radius:12px; border:1px solid #e6f0f6;">
-              <div><strong style="display:block; color:#041628;">${l.description}</strong><span style="font-size:0.8rem; color:#64748b;">${l.sku} · ${CLINIC.formatMoney(l.unit_price)} each</span></div>
+              <div><strong style="display:block; color:#001435;">${l.description}</strong><span style="font-size:0.8rem; color:#64748b;">${l.sku} · ${CLINIC.formatMoney(l.unit_price)} each</span></div>
             </div>
             <div style="display:flex; align-items:center; gap:12px;">
               <div class="qty-bar"><button class="qty-btn" onclick="CLINIC.updateCartQty(${l.id},-1)">−</button><span style="min-width:24px;text-align:center;font-weight:800;">${l.qty}</span><button class="qty-btn" onclick="CLINIC.updateCartQty(${l.id},1)">+</button></div>
-              <strong style="min-width:96px; text-align:right; color:#041628;">${CLINIC.formatMoney(l.lineNgn)}</strong>
+              <strong style="min-width:96px; text-align:right; color:#001435;">${CLINIC.formatMoney(l.lineNgn)}</strong>
             </div>
           </div>`).join('') + `
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding-top:18px;">
@@ -58,7 +58,7 @@
               <a href="checkout" class="btn btn-paypal btn-flash btn-lg" style="display:inline-flex;align-items:center;gap:8px;"><span>Checkout with</span><img src="media/brand/paypal-full.svg" alt="PayPal" style="height:20px;width:auto;"><span>→</span></a>
             </div>
           </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px dashed #d4e6f0;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px dashed #cde0f5;">
             <span style="font-size:0.76rem; color:#475569; font-weight:700;">🛡️ Global USD Checkout Default · 200+ Countries Supported</span>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <img src="media/brand/paypal-pill.svg" alt="PayPal" style="height:22px;width:auto;">
