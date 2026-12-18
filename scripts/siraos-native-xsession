@@ -10,7 +10,27 @@ export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/1000/bus"
 export XCURSOR_THEME="macOS"
 export XCURSOR_SIZE="48"
 export GDK_BACKEND=x11
-export GSK_RENDERER=cairo
+# Auto-enable GPU hardware GTK4 (ngl/gl) on bare-metal Intel/AMD/NVIDIA GPUs, safe cairo on VirGL/VM GPUs
+_SIRA_VGPU=0
+for _vf in /sys/class/drm/card*/device/vendor; do
+  [ -r "$_vf" ] || continue
+  _vid="$(tr '[:upper:]' '[:lower:]' < "$_vf" 2>/dev/null || true)"
+  case "$_vid" in
+    0x1af4|0x15ad|0x80ee|0x1ab8) _SIRA_VGPU=1 ;;
+  esac
+done
+if [ "$_SIRA_VGPU" = "1" ]; then
+  export GSK_RENDERER=cairo
+else
+  export GSK_RENDERER=ngl
+fi
+# OS-wide Mesa GPU async GLThread + 1 GB persistent shader cache + DRI3 VA-API
+export mesa_glthread=true
+export MESA_SHADER_CACHE_DISABLE=false
+export MESA_SHADER_CACHE_MAX_SIZE=1G
+export MESA_GLSL_CACHE_MAX_SIZE=1G
+export MESA_DISK_CACHE_SINGLE_FILE=true
+export LIBVA_DRI3_DISABLE=0
 export WEBKIT_DISABLE_DMABUF_RENDERER=0
 unset WEBKIT_DISABLE_COMPOSITING_MODE
 export GDK_SCALE=2
