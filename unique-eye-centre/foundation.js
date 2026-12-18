@@ -150,8 +150,9 @@
   function usdToCur(usd, curr) {
     const c = curr || state.currency;
     const raw = Number(usd || 0) * (FX_FROM_USD[c] || 1);
+    if (raw <= 0) return 0;
     if (c === 'NGN') return Math.round(raw / 500) * 500;
-    return raw >= 10 ? Math.round(raw) : Math.max(1, Math.round(raw * 100) / 100);
+    return raw >= 10 ? Math.round(raw) : Math.round(raw * 100) / 100;
   }
 
   function curToUsd(amt, curr) {
