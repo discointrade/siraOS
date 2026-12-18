@@ -57,7 +57,7 @@
           <button class="btn btn-sm btn-primary" data-goto="p_subscription">+ Subscribe New Clinic</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <input type="text" id="partnerLoginCode" placeholder="Enter Partner Clinic Code (e.g., CLV-4021)" style="flex:1;min-width:200px;" />
+          <input type="text" id="partnerLoginCode" placeholder="Enter Partner Clinic Code (e.g., CLV-4021)" style="flex:1;min-width:min(100%, 200px);" />
           <button class="btn btn-cyan btn-sm" id="btnPartnerCodeLogin">Unlock Clinic Workspace</button>
         </div>
         <div class="tab-bar" style="margin-bottom:0;">

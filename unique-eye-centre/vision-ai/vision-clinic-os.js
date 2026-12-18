@@ -976,7 +976,7 @@
             ? `<div style="width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#7c3aed);display:grid;place-items:center;font-size:2rem;border:3px solid #38bdf8;">🛠️</div>`
             : `<img src="./dr-joe-owie.jpg" onerror="this.src='../media/dr-joe-owie.jpg'" alt="Dr. Joe Owie, OD, FNOA" style="width:74px;height:74px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #fbbf24;">`
           }
-          <div style="flex:1;min-width:220px;">
+          <div style="flex:1;min-width:min(100%, 220px);">
             <div class="eyebrow" style="color:${isDevRoot ? '#7dd3fc' : '#fde68a'};"><span class="pulse-dot"></span> ${isDevRoot ? 'SIR A PERSONAL DEVELOPER ROOT' : 'MD OWNER EXCLUSIVE'} · JWT VERIFIED (${V.esc(cliRt.authUser.email)})</div>
             <h1 class="hero-title" style="margin-bottom:4px;">${isDevRoot ? 'Sir A — Full Platform &amp; Executive Root View' : 'Managing Director — Multi-Business Ownership Suite'}</h1>
             <p class="hero-lead" style="margin:0;">Complete multi-division revenue, net profit, live ₦262.8M+ Cloudflare Edge D1 inventory valuation, and confidential audit command.</p>

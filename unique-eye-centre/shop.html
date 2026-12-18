@@ -92,7 +92,7 @@
             </div>
             <a href="checkout?mode=lpo" class="btn btn-primary btn-sm">🧾 Generate Stamped Hospital LPO →</a>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:end;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 220px),1fr));gap:16px;align-items:end;">
             <div class="field">
               <label for="roiTierSel" style="font-size:0.78rem;font-weight:800;color:#0848a0;">Facility Profile</label>
               <select id="roiTierSel" onchange="calcLpoRoi()" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid #b5e0fc;background:#fff;font-weight:700;">
@@ -180,7 +180,7 @@
       const items = compareIds.map((id) => inv.find((x) => x.id === id)).filter(Boolean);
       if (!items.length) return;
       const body = document.getElementById('compareModalBody');
-      body.innerHTML = `<table class="admin-table" style="width:100%;min-width:540px;">
+      body.innerHTML = `<div class="table-scroll-wrap"><table class="admin-table" style="width:100%;min-width:540px;">
         <thead><tr><th style="width:150px;">Specification</th>${items.map((p) => `<th><strong style="color:#0848a0;">${p.description}</strong></th>`).join('')}</tr></thead>
         <tbody>
           <tr><td><strong>Studio Photo</strong></td>${items.map((p) => `<td><img src="${p.image_url}" alt="${p.description}" style="height:82px;width:auto;object-fit:contain;background:#f2f9ff;padding:6px;border-radius:10px;"></td>`).join('')}</tr>
@@ -190,7 +190,7 @@
           <tr><td><strong>Live Stock</strong></td>${items.map((p) => `<td>${p.quantity > 0 ? `<strong style="color:#358345;">✓ ${p.quantity} In Stock</strong>` : `<strong style="color:#b45309;">⏳ Backorder (${p.backorder_lead_time})</strong>`}</td>`).join('')}</tr>
           <tr><td><strong>Unit Price</strong></td>${items.map((p) => `<td><strong style="font-size:1.05rem;color:#0848a0;">${p.unit_price > 0 ? UEC.formatMoney(p.unit_price) : 'Quote / Call'}</strong></td>`).join('')}</tr>
           <tr><td><strong>Action</strong></td>${items.map((p) => `<td><button type="button" class="btn btn-primary btn-sm" onclick="UEC.addToCart(${p.id}, 1); closeUecCompareModal();">+ Add to Cart</button></td>`).join('')}</tr>
-        </tbody></table>`;
+        </tbody></table></div>`;
       document.getElementById('uecCompareModal').classList.add('open');
     };
         window.openUecQuickView = function (id) {
