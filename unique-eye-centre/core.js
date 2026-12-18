@@ -1575,7 +1575,7 @@
   if (!document.getElementById('siraWelcomeCookieScript')) {
     const sws = document.createElement('script');
     sws.id = 'siraWelcomeCookieScript';
-    sws.src = 'vision-ai/vision-welcome-cookie.js?v=2.0';
+    sws.src = 'vision-ai/vision-welcome-cookie.js?v=2.1';
     sws.defer = true;
     document.head.appendChild(sws);
   }

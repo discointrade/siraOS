@@ -225,7 +225,7 @@
         left: 16px;
         bottom: 16px;
         z-index: 9500;
-        width: min(470px, calc(100vw - 32px));
+        width: min(470px, calc(100% - 32px));
         background: rgba(9, 19, 44, 0.92);
         backdrop-filter: blur(22px);
         -webkit-backdrop-filter: blur(22px);
@@ -238,12 +238,14 @@
         transform: translateY(20px);
         opacity: 0;
         visibility: hidden;
+        pointer-events: none;
         transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, visibility 0.35s ease;
       }
       #siraCookieBanner.open {
         transform: translateY(0);
         opacity: 1;
         visibility: visible;
+        pointer-events: auto;
       }
       @media (max-width: 960px) {
         #siraCookieBanner.dock-lift {

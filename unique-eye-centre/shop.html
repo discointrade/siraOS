@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8.8">
+  <link rel="stylesheet" href="styles.css?v=8.9">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -110,7 +110,7 @@
               <input id="roiPatientsRange" type="range" min="5" max="120" step="5" value="25" oninput="calcLpoRoi()" style="width:100%;accent-color:#358345;">
             </div>
           </div>
-          <div id="roiOutputGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-top:18px;"></div>
+          <div id="roiOutputGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 160px),1fr));gap:12px;margin-top:18px;"></div>
         </div>
       </div>
     </section>
@@ -151,7 +151,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=8.5"></script>
+  <script src="core.js?v=8.6"></script>
   <script>
         const shopState = { cat: 'ALL', brand: 'ALL', avail: 'ALL', search: '', sort: 'sn-asc' };
     let compareIds = [];
@@ -200,7 +200,7 @@
       const isBo = p.quantity <= 0;
       const niceCat = (UEC.CAT_LABELS && UEC.CAT_LABELS[p.category]) || p.catLabel || p.category;
       document.getElementById('qvBody').innerHTML = `
-        <div style="display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.15fr);gap:22px;align-items:center;">
+        <div class="uec-two-col-auto">
           <div style="background:linear-gradient(180deg,#ffffff,#e7f6ff);border:1.5px solid #bce2fb;border-radius:18px;padding:18px;text-align:center;">
             <img src="${p.image_url}" alt="${p.description}" style="max-height:220px;max-width:100%;object-fit:contain;">
           </div>
