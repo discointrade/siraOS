@@ -731,7 +731,7 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 <span class="auth-btn-lbl">Login</span>
               </button>
-              <a href="book" class="nav-cta-pill">Book Visit</a>
+              <a href="book" class="nav-cta-pill ${activePage === 'book' ? 'active' : ''}">Book Visit</a>
               <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
             </div>
           </div>
@@ -856,8 +856,8 @@
     if (!document.getElementById('mvAuthDrawer')) {
       const overlayRoot = document.createElement('div');
       const fabMarkup = opts.hideFab ? '' : `
-        <button type="button" id="mvAiFab" aria-label="Open ${s.companyName} AI Advisor" style="position:fixed;right:20px;bottom:78px;z-index:940;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid rgba(56,232,245,0.48);background:linear-gradient(135deg,#041628,#0b3c68);color:#fff;font-weight:800;font-size:0.82rem;cursor:pointer;box-shadow:0 14px 34px rgba(4,22,40,0.42);">
-          <span>🧠</span><span>Vision AI Advisor</span>
+        <button type="button" id="mvAiFab" class="mv-ai-fab" aria-label="Open ${s.companyName} AI Advisor" title="${s.companyName} Vision AI Advisor">
+          <span class="ai-fab-ico" aria-hidden="true">🧠</span><span class="ai-fab-lbl">AI Advisor</span>
         </button>
         <div id="mvAiPanel" style="display:none;position:fixed;right:20px;bottom:132px;z-index:960;width:min(380px,calc(100vw - 28px));max-height:72vh;background:#041628;color:#fff;border:1px solid rgba(56,232,245,0.38);border-radius:22px;box-shadow:0 28px 70px rgba(4,22,40,0.62);overflow:hidden;flex-direction:column;">
           <div style="padding:14px 16px;background:linear-gradient(135deg,#041628,#0d4a7a);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.12);">

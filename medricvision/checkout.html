@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.0">
+  <link rel="stylesheet" href="styles.css?v=1.1">
   <style>
     body.co-stage-body {
       background:
@@ -248,7 +248,7 @@
           </div>
           <div id="coCartList" style="display:grid; gap:10px; max-height:360px; overflow-y:auto; margin-bottom:14px;"></div>
           <div style="border-top:1px solid #e4f0f5; padding-top:14px; display:grid; gap:7px; font-size:0.86rem;">
-            <div class="summary-row" style="margin:0;"><span>Items Subtotal</span><strong id="coSub">₦0</strong></div>
+            <div class="summary-row" style="margin:0;"><span>Items Subtotal</span><strong id="coSub" style="font-family:system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;">₦0</strong></div>
             <div class="summary-row" style="margin:0;"><span>Collection / Courier</span><strong id="coShip">FREE</strong></div>
             <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:8px; padding-top:12px; border-top:1.5px solid #cbd5e1;">
               <div><strong style="font-size:1.02rem; color:#041628;">Total Due</strong><div id="coApproxAlt" style="font-size:0.73rem; color:#64748b; font-weight:700;"></div></div>
@@ -309,7 +309,7 @@
 
   <div id="clinicFooterHost"></div>
   <script src="tenant-config.js?v=1.0"></script>
-  <script src="core.js?v=1.0"></script>
+  <script src="core.js?v=1.1"></script>
   <script>
     const RAILS = [
       { key: 'bank', name: 'Corporate Bank Transfer & Lekki POS / NFC', badge: '0% Fee · Recommended', rec: true, sub: 'Pay via clinic bank transfer, contactless Card/NFC POS at Triangle Business Place, or request official invoice.', icons: ['../media/brand/bank_wire.svg', '../media/brand/opay.svg'] },
@@ -375,7 +375,12 @@
       document.getElementById('coItemCount').textContent = String(det.count);
       document.getElementById('emptyCartCard').style.display = det.lines.length ? 'none' : 'block';
       if (!det.lines.length) {
-        document.getElementById('quickAddRow').innerHTML = CLINIC.getCatalog().filter((p) => p.featured).slice(0, 4).map((p) => `<button type="button" class="btn btn-outline btn-sm" onclick="CLINIC.addToCart(${p.id}, 1, true)">+ ${p.description.slice(0, 32)}</button>`).join('');
+        const cleanShort = (txt) => {
+          const s = String(txt || '').trim();
+          if (s.length <= 28) return s.replace(/[+&–-]+$/, '').trim();
+          return s.slice(0, 28).replace(/\s+\S*$/, '').replace(/[+&–-]+$/, '').trim();
+        };
+        document.getElementById('quickAddRow').innerHTML = CLINIC.getCatalog().filter((p) => p.featured).slice(0, 4).map((p) => `<button type="button" class="btn btn-outline btn-sm" onclick="CLINIC.addToCart(${p.id}, 1, true)">+ ${cleanShort(p.description)}</button>`).join('');
       }
       document.getElementById('coCartList').innerHTML = det.lines.length
         ? det.lines.map((l) => `
