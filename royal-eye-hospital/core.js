@@ -1027,13 +1027,13 @@
             <div class="royal-top-left">
               <a href="tel:+2348138832696" class="royal-emg-link">
                 <img src="media/icons/emergency-cross.svg" alt="" style="width:18px;height:18px;border-radius:5px;">
-                <span>For Emergency Cases: <strong>+234 813 883 2696</strong></span>
+                <span><span class="emg-prefix">For Emergency Cases: </span><strong>+234 813 883 2696</strong></span>
               </a>
               <span class="royal-top-sep">·</span>
               <span class="royal-top-loc">Lifecamp / Jabi, Abuja · Mon–Sat Open</span>
             </div>
             <div class="royal-top-right">
-              <a href="outreach#donateSightFund" class="royal-top-donate">❤️ Donate Free Sight ($ USD)</a>
+              <a href="outreach#donateSightFund" class="royal-top-donate">❤️ Donate<span class="emg-prefix"> Free Sight ($ USD)</span></a>
               <span class="royal-top-paypal"><img src="media/brand/paypal-logo-white.svg" alt="PayPal" style="height:13px;width:auto;"> Global Default</span>
               <a href="${s.facebookUrl}" target="_blank" rel="noopener" class="royal-top-soc" aria-label="Facebook">${ICONS.facebook}</a>
               <a href="${s.instagramUrl}" target="_blank" rel="noopener" class="royal-top-soc" aria-label="Instagram">${ICONS.instagram}</a>
@@ -1268,6 +1268,15 @@
         </aside>`;
       document.body.appendChild(overlayRoot);
     }
+
+
+    // Smoothly collapse top emergency ribbon on scroll for spacious floating glass navbar
+    const _syncTopRibbon = () => {
+      const rib = document.getElementById('royalTopRibbon');
+      if (rib) rib.classList.toggle('collapsed', window.scrollY > 40);
+    };
+    window.addEventListener('scroll', _syncTopRibbon, { passive: true });
+    _syncTopRibbon();
 
     // Bind Controls
     document.getElementById('headerCurrSelect')?.addEventListener('change', (e) => {
