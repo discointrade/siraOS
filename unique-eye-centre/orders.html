@@ -393,7 +393,7 @@
       if (s.includes('deliver')) return 5;
       if (s.includes('dispatch') || s.includes('transit')) return 4;
       if (s.includes('backorder') || s.includes('process')) return 3;
-      if (s.includes('paid') || s.includes('confirm')) return 2;
+      if (s.includes('paid') || s.includes('confirm') || s.includes('proof') || s.includes('account sent')) return 2;
       return 1;
     }
 
@@ -463,6 +463,71 @@
     }
     window.askDashAi = askDashAi;
 
+    function renderOfflineBlock(o, prefix) {
+      const off = o.offline_payment;
+      if (!off) return '';
+      const map = {
+        awaiting_account_details: ['⏳ Awaiting Receiving Account Details', '#fef3c7', '#92400e'],
+        account_sent: ['🏦 Receiving Account Sent — Ready to Transfer', '#dbeafe', '#1e40af'],
+        payment_proof_submitted: ['🔎 Payment Proof Submitted · Verifying', '#e0e7ff', '#3730a3'],
+        paid_verified: ['✓ Offline Payment Verified & Sealed', '#d1fae5', '#065f46'],
+        cancelled: ['✕ Cancelled', '#fee2e2', '#991b1b']
+      };
+      const [lbl, bg, col] = map[off.offline_status] || [off.offline_status, '#f1f5f9', '#334155'];
+      const pid = `${prefix}_${String(o.order_ref).replace(/[^A-Za-z0-9]/g, '')}`;
+      let html = `<div style="margin:12px 0; padding:13px 15px; border-radius:14px; background:#f8fbff; border:1.5px solid #cfe0fa;">`;
+      html += `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;"><strong style="font-size:0.82rem; color:var(--navy);">🏦 Offline / Manual Payment (${off.preferred_currency || 'NGN'})</strong><span style="padding:3px 10px; border-radius:999px; font-size:0.73rem; font-weight:800; background:${bg}; color:${col};">${lbl}</span></div>`;
+      if (off.account_instructions) {
+        html += `<div style="margin-top:8px; padding:10px 12px; border-radius:10px; background:#eff6ff; border:1px solid #bfdbfe; font-size:0.8rem; color:#0b1f4d; white-space:pre-wrap; line-height:1.5;"><strong>Official Receiving Account Details:</strong>\n${off.account_instructions.replace(/</g,'&lt;')}</div>`;
+      } else if (off.offline_status === 'awaiting_account_details') {
+        html += `<div style="font-size:0.79rem; color:var(--muted);">Unique Eye Centre Accounts Desk has received your account request and will publish official receiving bank/transfer details here shortly. Need it faster? Tap <strong>Ask Dispatch</strong> on WhatsApp (0803 346 6876).</div>`;
+      }
+      if (off.proof && off.proof.transfer_reference) {
+        html += `<div style="margin-top:8px; font-size:0.79rem; color:#1e3a8a;"><strong>Submitted Proof:</strong> ${off.proof.bank_or_provider || 'Bank Transfer'} · Ref <code>${off.proof.transfer_reference.replace(/</g,'&lt;')}</code>${off.proof.amount_sent ? ' · ' + off.proof.amount_sent.replace(/</g,'&lt;') : ''}</div>`;
+      }
+      if (off.offline_status === 'paid_verified' && off.receipt_passport_hash) {
+        html += `<div style="margin-top:8px; padding:8px 10px; border-radius:9px; background:#ecfdf5; border:1px solid #a7f3d0; font-size:0.77rem; color:#065f46; font-weight:800;">✓ Verified Payment Receipt Seal: <code>UEC-SHA256-${off.receipt_passport_hash.slice(0,16)}</code></div>`;
+      } else if (off.offline_status !== 'paid_verified' && off.offline_status !== 'cancelled') {
+        const loggedIn = Boolean(UEC.getUser());
+        html += `<div style="margin-top:10px; display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+          ${!loggedIn ? `<input id="${pid}_contact" type="text" placeholder="Your Order Email or Phone *" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.78rem; flex:1; min-width:155px;">` : ''}
+          <input id="${pid}_bank" type="text" placeholder="Bank / App (e.g. GTBank, Wise)" value="${(off.proof?.bank_or_provider || '').replace(/"/g,'&quot;')}" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.78rem; flex:1; min-width:140px;">
+          <input id="${pid}_ref" type="text" placeholder="Transfer Reference ID *" value="${(off.proof?.transfer_reference || '').replace(/"/g,'&quot;')}" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.78rem; flex:1; min-width:150px;">
+          <button type="button" class="btn btn-navy btn-sm" onclick="submitInlineUecProof('${o.order_ref}','${pid}','${(o.email || '').replace(/'/g,"\\'")}','${(o.phone || '').replace(/'/g,"\\'")}')">Submit Proof →</button>
+        </div>
+        <div id="${pid}_msg" style="font-size:0.77rem; margin-top:5px;"></div>`;
+      }
+      html += `</div>`;
+      return html;
+    }
+
+    window.submitInlineUecProof = async function (orderRef, pid, knownEmail, knownPhone) {
+      const bank = (document.getElementById(`${pid}_bank`)?.value || '').trim();
+      const refVal = (document.getElementById(`${pid}_ref`)?.value || '').trim();
+      const contactEl = document.getElementById(`${pid}_contact`);
+      const contact = (contactEl?.value || '').trim();
+      const msg = document.getElementById(`${pid}_msg`);
+      if (refVal.length < 3) {
+        msg.innerHTML = '<span style="color:#991b1b; font-weight:700;">Please enter your bank transfer reference ID.</span>';
+        return;
+      }
+      const email = contact.includes('@') ? contact : knownEmail;
+      const phone = !contact.includes('@') && contact ? contact : knownPhone;
+      msg.innerHTML = '<span style="color:#1e40af; font-weight:700;">Submitting transfer reference…</span>';
+      try {
+        await UEC.api('orders/offline-proof', {
+          method: 'POST',
+          body: { order_ref: orderRef, email, phone, bank_or_provider: bank, transfer_reference: refVal }
+        });
+        msg.innerHTML = `<span style="color:#065f46; font-weight:700;">✓ Proof submitted (${refVal})! Refreshing order…</span>`;
+        UEC.showToast(`✓ Payment proof recorded for ${orderRef}`);
+        if (pid.startsWith('trk_')) trackRef(orderRef);
+        else loadAccountData();
+      } catch (err) {
+        msg.innerHTML = `<span style="color:#991b1b; font-weight:700;">${err.message}</span>`;
+      }
+    };
+
     function renderOrderCard(o) {
       const items = o.items || [];
       const hasBo = Number(o.has_backorder) === 1 || o.has_backorder === true;
@@ -480,6 +545,7 @@
               <span class="stock-pill ${hasBo ? 'low' : ''}" style="margin-top:4px;">${o.status}</span>
             </div>
           </div>
+          ${renderOfflineBlock(o, 'ord')}
           ${hasBo && o.backorder_summary ? `<div class="bo-split-pill" style="margin-bottom:12px;">⏳ ${o.backorder_summary}</div>` : ''}
           <div style="display:grid; gap:7px; margin-bottom:16px; font-size:0.85rem;">
             ${items.map((it) => `
@@ -532,6 +598,7 @@
               </div>
               <span class="invoice-stamp">${o.status}</span>
             </div>
+            ${renderOfflineBlock(o, 'trk')}
             ${Number(o.has_backorder) && o.backorder_summary ? `<div class="bo-split-pill" style="margin-top:10px;">⏳ ${o.backorder_summary}</div>` : ''}
             <div class="track-timeline">
               ${steps.map((st, idx) => {

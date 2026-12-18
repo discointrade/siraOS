@@ -124,6 +124,56 @@
 
                 <div class="gw-accordion" id="gatewayAccordion"></div>
 
+                <!-- OFFLINE / MANUAL PAYMENT PANEL (REQUEST RECEIVING ACCOUNT -> PAY -> SUBMIT PROOF) -->
+                <div id="coOfflinePanel" style="display:none; padding:16px 18px; border-radius:16px; background:linear-gradient(155deg,#f4f8ff 0%,#ffffff 100%); border:1.5px solid rgba(11,31,77,0.22); margin-bottom:16px;">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+                    <div>
+                      <div style="font-size:0.75rem; font-weight:900; color:var(--navy); text-transform:uppercase; letter-spacing:0.06em;">🏦 Offline &amp; Manual Payment — Request Official Receiving Account</div>
+                      <div style="font-size:0.79rem; color:var(--muted); margin-top:2px;">Reserve your warehouse stock &amp; order now, receive official Unique Eye Centre bank/transfer account details, pay manually, and submit your transfer reference for immediate dispatch.</div>
+                    </div>
+                  </div>
+                  <div style="font-size:0.78rem; font-weight:800; color:#0b1f4d; margin-bottom:8px;">1. Select Preferred Manual Settlement Option</div>
+                  <div id="coOfflineChannelGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:9px; margin-bottom:13px;">
+                    <button type="button" class="gw-item active" data-uec-off="bank_transfer" onclick="selectUecOfflineChannel('bank_transfer')" style="text-align:left; padding:11px 13px; cursor:pointer; margin:0;">
+                      <strong style="display:block; font-size:0.84rem; color:#000;">🏦 Corporate Bank Transfer</strong>
+                      <span style="display:block; font-size:0.73rem; color:var(--muted); margin-top:2px;">Request official NGN NIBSS, USD/GBP/EUR Domiciliary, or SWIFT account details</span>
+                    </button>
+                    <button type="button" class="gw-item" data-uec-off="zelle_wise" onclick="selectUecOfflineChannel('zelle_wise')" style="text-align:left; padding:11px 13px; cursor:pointer; margin:0;">
+                      <strong style="display:block; font-size:0.84rem; color:#000;">💸 OPay · Wise · Zelle · Diaspora</strong>
+                      <span style="display:block; font-size:0.73rem; color:var(--muted); margin-top:2px;">Instant local wallet or international diaspora remittance transfer instructions</span>
+                    </button>
+                    <button type="button" class="gw-item" data-uec-off="hospital_lpo_proforma" onclick="selectUecOfflineChannel('hospital_lpo_proforma')" style="text-align:left; padding:11px 13px; cursor:pointer; margin:0;">
+                      <strong style="display:block; font-size:0.84rem; color:#000;">🧾 Hospital LPO / Pro-Forma Wire</strong>
+                      <span style="display:block; font-size:0.73rem; color:var(--muted); margin-top:2px;">Official stamped Pro-Forma Invoice + corporate bank account for bursary sign-off</span>
+                    </button>
+                    <button type="button" class="gw-item" data-uec-off="whatsapp_assisted" onclick="selectUecOfflineChannel('whatsapp_assisted')" style="text-align:left; padding:11px 13px; cursor:pointer; margin:0;">
+                      <strong style="display:block; font-size:0.84rem; color:#000;">💬 Direct WhatsApp / VI HQ Desk</strong>
+                      <span style="display:block; font-size:0.73rem; color:var(--muted); margin-top:2px;">Fast manual account dispatch via Victoria Island HQ (0803 346 6876 / 0805 619 9083)</span>
+                    </button>
+                  </div>
+                  <div class="form-grid" style="margin-bottom:12px;">
+                    <div class="field">
+                      <label for="coOfflineCurrency">2. Preferred Receiving Account Currency</label>
+                      <select id="coOfflineCurrency">
+                        <option value="NGN">🇳🇬 NGN — Nigerian Corporate Bank (Instant NIBSS)</option>
+                        <option value="USD">🇺🇸 USD — Domiciliary / US Wire / ACH</option>
+                        <option value="GBP">🇬🇧 GBP — UK Faster Payments / Domiciliary</option>
+                        <option value="EUR">🇪🇺 EUR — Eurozone SEPA / IBAN Wire</option>
+                        <option value="INTL">🌍 Other Local Currency / International Wire</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="coOfflineNote">Account Request / Billing Note (Optional)</label>
+                      <input id="coOfflineNote" type="text" placeholder="e.g. Send GTBank/Zenith NGN or USD bank details to email">
+                    </div>
+                  </div>
+                  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; padding-top:10px; border-top:1px solid #dbe6f7; font-size:0.75rem; color:#1e293b;">
+                    <div style="background:#fff; padding:9px 10px; border-radius:10px; border:1px solid #e2e8f0;"><strong style="display:block; color:var(--navy);">1. Reserve Order</strong>Stock &amp; Order Ref (<code>UEC-…</code>) locked in D1 immediately.</div>
+                    <div style="background:#fff; padding:9px 10px; border-radius:10px; border:1px solid #e2e8f0;"><strong style="display:block; color:var(--navy);">2. Receive Account</strong>Official bank/transfer account sent via email, WhatsApp &amp; Dashboard.</div>
+                    <div style="background:#fff; padding:9px 10px; border-radius:10px; border:1px solid #e2e8f0;"><strong style="display:block; color:var(--navy);">3. Submit Proof</strong>Enter transfer ref for verified receipt &amp; immediate dispatch.</div>
+                  </div>
+                </div>
+
                 <div id="coHmoPanel" style="display:none; padding:14px 16px; border-radius:14px; background:#fff5f6; border:1.5px solid rgba(212,30,40,0.24); margin-bottom:16px;">
                   <div style="font-size:0.74rem; font-weight:900; color:var(--crimson); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">🛡️ Select Accredited Eye Care HMO (49 HMOs Accepted)</div>
                   <div class="form-grid">
@@ -249,6 +299,9 @@
             </div>
           </div>
 
+          <!-- OFFLINE ACCOUNT REQUEST & TRANSFER PROOF SUBMISSION PANEL (SHOWN FOR OFFLINE/MANUAL ORDERS) -->
+          <div id="invOfflineActionsBox" class="no-print" style="display:none; margin-top:20px;"></div>
+
           <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:22px;" class="no-print">
             <a id="invTrackLiveBtn" href="orders" class="btn btn-navy btn-lg">📦 Track Order Live →</a>
             <button type="button" onclick="window.print()" class="btn btn-outline btn-lg">🖨 Print / Save PDF</button>
@@ -262,9 +315,10 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=6.1"></script>
+  <script src="core.js?v=6.2"></script>
   <script>
     const GATEWAYS = [
+      { id: 'Offline / Manual Payment (Request Account · Bank Transfer · Wire · Invoice)', title: '🏦 Offline / Manual Payment (Request Account)', badge: 'Bank · Wire · Manual', badgeClass: 'lpo', desc: 'Complete your order now and request official Unique Eye Centre receiving bank/transfer account details (NGN, USD, GBP, EUR) — pay manually and submit your transfer reference for immediate dispatch.' },
       { id: 'Paystack Nigeria (Cards · Bank Transfer · USSD)', title: 'Paystack Nigeria', badge: 'NGN · Instant', badgeClass: 'ng', desc: 'Pay instantly with Nigerian Verve, Visa, Mastercard, GTBank/Zenith/Access Instant Transfer, or USSD.' },
       { id: 'Flutterwave Africa & Global (NGN/USD/GBP/EUR)', title: 'Flutterwave Multi-Currency', badge: 'NGN / USD / GBP', badgeClass: 'ng', desc: 'Supports Naira cards, USD/GBP/EUR international hospital cards, and mobile wallets across Africa.' },
       { id: 'OPay / Direct NIBSS Corporate Transfer', title: 'OPay & Direct NIBSS Transfer', badge: 'Zero Fee · Instant', badgeClass: 'ng', desc: 'Direct corporate bank settlement to Unique Eye Centre Limited — instant invoice clearance via Victoria Island HQ.' },
@@ -274,7 +328,27 @@
       { id: 'Accredited HMO Billing Authorization (49 HMOs)', title: 'Accredited HMO Eye Care Billing', badge: '49 HMOs Accepted', badgeClass: 'ng', desc: 'For optical frames, prescription lenses, and clinical eye care covered by any of our 49 accredited HMOs — select your HMO below for instant desk pre-authorization.' }
     ];
 
-    let selectedGateway = GATEWAYS[0].id;
+    const UEC_OFFLINE_LABELS = {
+      bank_transfer: 'Corporate Bank Transfer / Account Request',
+      zelle_wise: 'OPay · Wise · Zelle · Diaspora Transfer',
+      hospital_lpo_proforma: 'Hospital LPO / Pro-Forma Bank Wire',
+      whatsapp_assisted: 'Direct WhatsApp / Victoria Island HQ Desk'
+    };
+
+    let selectedGateway = GATEWAYS[1].id;
+    let selectedOfflineChannel = 'bank_transfer';
+
+    function selectUecOfflineChannel(ch) {
+      selectedOfflineChannel = ch;
+      document.querySelectorAll('#coOfflineChannelGrid [data-uec-off]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-uec-off') === ch);
+      });
+    }
+    window.selectUecOfflineChannel = selectUecOfflineChannel;
+
+    function isOfflineSelected() {
+      return selectedGateway.includes('Offline / Manual Payment');
+    }
 
     function populateCheckoutHmos() {
       const sel = document.getElementById('coHmoProvider');
@@ -301,6 +375,19 @@
 
       const hmoPanel = document.getElementById('coHmoPanel');
       if (hmoPanel) hmoPanel.style.display = selectedGateway.includes('Accredited HMO') ? 'block' : 'none';
+      const offPanel = document.getElementById('coOfflinePanel');
+      if (offPanel) offPanel.style.display = isOfflineSelected() ? 'block' : 'none';
+      const submitBtn = document.getElementById('placeOrderBtn');
+      if (submitBtn && !submitBtn.disabled) {
+        submitBtn.innerHTML = isOfflineSelected()
+          ? '🏦 Complete Order &amp; Request Payment Account →'
+          : '🔒 Confirm &amp; Place Order →';
+      }
+      const offCurrSel = document.getElementById('coOfflineCurrency');
+      if (offCurrSel && !offCurrSel.dataset.userChanged) {
+        const cur = UEC.getCurrency();
+        if (['NGN','USD','GBP','EUR'].includes(cur)) offCurrSel.value = cur;
+      }
 
       host.querySelectorAll('input[name="gateway"]').forEach((r) => {
         r.addEventListener('change', () => {
@@ -410,8 +497,11 @@
       document.getElementById('st4').classList.add('done');
 
       const ref = orderResult.order_ref;
+      const isOff = Boolean(orderResult.is_offline || formPayload.offline_payment);
       document.getElementById('invRef').textContent = ref;
-      document.getElementById('invStamp').textContent = orderResult.has_backorder ? 'CONFIRMED · BACKORDER INCLUDED' : 'VERIFIED ORDER RECEIPT';
+      document.getElementById('invStamp').textContent = isOff
+        ? 'OFFLINE ORDER RESERVED · ACCOUNT REQUESTED'
+        : (orderResult.has_backorder ? 'CONFIRMED · BACKORDER INCLUDED' : 'VERIFIED ORDER RECEIPT');
       document.getElementById('invDate').textContent = new Date().toLocaleString('en-GB', { hour12: false }) + ' WAT';
 
       document.getElementById('invBuyerBlock').innerHTML = `
@@ -422,8 +512,8 @@
 
       document.getElementById('invPayBlock').innerHTML = `
         <strong>Gateway:</strong> ${formPayload.gateway}<br>
-        <strong>Status:</strong> <span style="color:var(--emerald); font-weight:800;">${orderResult.status}</span><br>
-        <strong>Currency:</strong> ${formPayload.currency}${formPayload.notes ? `<br><strong>Note:</strong> ${formPayload.notes}` : ''}`;
+        <strong>Status:</strong> <span id="invStatusText" style="color:${isOff ? '#b45309' : 'var(--emerald)'}; font-weight:800;">${orderResult.status}</span><br>
+        <strong>Currency:</strong> ${isOff ? (formPayload.offline_currency || formPayload.currency) : formPayload.currency}${formPayload.notes ? `<br><strong>Note:</strong> ${formPayload.notes}` : ''}`;
 
       const boBanner = document.getElementById('invBackorderBanner');
       if (orderResult.has_backorder) {
@@ -455,14 +545,105 @@
         <div class="summary-row total" style="margin:6px 0 0; padding-top:10px; border-top:1.5px solid var(--line-strong);"><span>Total Due</span><span>${UEC.formatMoney(totals.grandNgn)}</span></div>`;
 
       document.getElementById('invTrackLiveBtn').href = `orders?ref=${encodeURIComponent(ref)}`;
-      const waMsg = `Hello Unique Eye Centre Limited,\nOfficial Order Reference: ${ref}\nCustomer: ${formPayload.customer}${formPayload.org ? ' (' + formPayload.org + ')' : ''}\nPhone: ${formPayload.phone}\nDelivery: ${formPayload.state}\nGateway: ${formPayload.gateway}\nTotal: ${UEC.formatMoney(totals.grandNgn)}\n${orderResult.has_backorder ? 'Backorder Schedule: ' + orderResult.backorder_summary + '\n' : ''}Items:\n${lines.map((l) => `- ${l.qty_ordered}x ${l.description} (${l.qty_backorder > 0 ? l.qty_backorder + ' Backorder · ' + l.backorder_lead_time : 'In Stock'})`).join('\n')}`;
+      const waMsg = isOff
+        ? `Hello Unique Eye Centre Limited,\nI just placed an OFFLINE / MANUAL PAYMENT Order: ${ref}\nCustomer: ${formPayload.customer}${formPayload.org ? ' (' + formPayload.org + ')' : ''}\nPhone: ${formPayload.phone} · Email: ${formPayload.email}\nDelivery: ${formPayload.state}\nRequested Method: ${UEC_OFFLINE_LABELS[formPayload.offline_channel] || formPayload.gateway} (${formPayload.offline_currency || formPayload.currency})\nTotal Due: ${UEC.formatMoney(totals.grandNgn)}\nItems:\n${lines.map((l) => `- ${l.qty_ordered}x ${l.description}`).join('\n')}\n\nKindly send Unique Eye Centre Limited's official receiving bank/payment account details so I can complete payment and receive my order.`
+        : `Hello Unique Eye Centre Limited,\nOfficial Order Reference: ${ref}\nCustomer: ${formPayload.customer}${formPayload.org ? ' (' + formPayload.org + ')' : ''}\nPhone: ${formPayload.phone}\nDelivery: ${formPayload.state}\nGateway: ${formPayload.gateway}\nTotal: ${UEC.formatMoney(totals.grandNgn)}\n${orderResult.has_backorder ? 'Backorder Schedule: ' + orderResult.backorder_summary + '\n' : ''}Items:\n${lines.map((l) => `- ${l.qty_ordered}x ${l.description} (${l.qty_backorder > 0 ? l.qty_backorder + ' Backorder · ' + l.backorder_lead_time : 'In Stock'})`).join('\n')}`;
       document.getElementById('invWaDispatch').href = `https://wa.me/${UEC.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
-      document.getElementById('invEmailCopy').href = `mailto:${UEC.SITE_CONFIG.email}?subject=${encodeURIComponent('Order Confirmation ' + ref)}&body=${encodeURIComponent(waMsg)}`;
+      document.getElementById('invEmailCopy').href = `mailto:${UEC.SITE_CONFIG.email}?subject=${encodeURIComponent((isOff ? 'Payment Account Request — Order ' : 'Order Confirmation ') + ref)}&body=${encodeURIComponent(waMsg)}`;
+
+      const offBox = document.getElementById('invOfflineActionsBox');
+      if (offBox) {
+        if (isOff) {
+          // Dispatch automatic email notice to Unique Eye Centre accounts desk
+          try {
+            fetch(`https://formsubmit.co/ajax/${encodeURIComponent(UEC.SITE_CONFIG.email)}`, {
+              method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({
+                _subject: `[OFFLINE ACCOUNT REQUEST] Unique Eye Order ${ref} — ${UEC.formatMoney(totals.grandNgn)} (${formPayload.offline_currency || 'NGN'})`,
+                _template: 'table', orderRef: ref, customer: formPayload.customer, organization: formPayload.org || 'Individual',
+                email: formPayload.email, phone: formPayload.phone, deliveryState: formPayload.state,
+                requestedChannel: UEC_OFFLINE_LABELS[formPayload.offline_channel] || formPayload.gateway,
+                preferredCurrency: formPayload.offline_currency || 'NGN',
+                totalDue: UEC.formatMoney(totals.grandNgn),
+                items: lines.map((l) => `${l.qty_ordered}x ${l.description}`).join(' | '),
+                note: formPayload.notes || 'Customer requesting official receiving bank/payment account details.'
+              })
+            }).catch(() => {});
+          } catch (_) {}
+
+          offBox.style.display = 'block';
+          offBox.innerHTML = `
+            <div style="background:#ecfdf5; border:1.5px solid #a7f3d0; border-radius:18px; padding:18px 20px; margin-bottom:16px;">
+              <div style="font-weight:900; font-size:0.95rem; color:#065f46; margin-bottom:6px;">🏦 Receiving Account Request Logged — Get Account Details Instantly</div>
+              <p style="margin:0 0 12px; font-size:0.84rem; color:#047857; line-height:1.5;">
+                Your order <code>${ref}</code> is reserved in our warehouse ERP. Unique Eye Centre Accounts Desk will publish official receiving account details directly to your <a href="orders?ref=${encodeURIComponent(ref)}" style="color:#065f46; font-weight:800; text-decoration:underline;">Live Order Tracker</a> and email <strong>${formPayload.email}</strong>. Want your receiving account immediately? Tap below:
+              </p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="https://wa.me/${UEC.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">💬 Request Account on WhatsApp (0803 346 6876) →</a>
+                <a href="mailto:${UEC.SITE_CONFIG.email}?subject=${encodeURIComponent('Payment Account Request — ' + ref)}&body=${encodeURIComponent(waMsg)}" class="btn btn-navy btn-sm">✉ Email Accounts Desk (${UEC.SITE_CONFIG.email})</a>
+              </div>
+            </div>
+            <div style="background:#f5f9ff; border:1.5px solid rgba(11,31,77,0.18); border-radius:18px; padding:18px 20px;">
+              <div style="font-weight:900; font-size:0.98rem; color:var(--navy); margin-bottom:4px;">Already Completed Your Bank / Manual Transfer? Submit Payment Proof</div>
+              <p style="margin:0 0 14px; font-size:0.82rem; color:var(--muted);">Enter your transfer reference / session ID below (or anytime later in <strong>Track Orders</strong>) so Unique Eye Centre Accounts Desk can verify your payment and dispatch immediately.</p>
+              <div class="form-grid">
+                <div class="field"><label for="uecProofSender">Sender / Account Name</label><input id="uecProofSender" type="text" value="${String(formPayload.customer).replace(/"/g,'&quot;')}"></div>
+                <div class="field"><label for="uecProofBank">Bank / Payment App Used</label><input id="uecProofBank" type="text" placeholder="e.g. GTBank, Zenith, Access, OPay, Wise, Zelle"></div>
+                <div class="field"><label for="uecProofRef">Transfer Reference / Session ID *</label><input id="uecProofRef" type="text" placeholder="Paste bank transaction reference"></div>
+                <div class="field"><label for="uecProofAmt">Amount Paid</label><input id="uecProofAmt" type="text" value="${UEC.formatMoney(totals.grandNgn)}"></div>
+                <div class="field full"><label for="uecProofNote">Payment / Delivery Note (Optional)</label><input id="uecProofNote" type="text" placeholder="Time sent or special branch pickup note"></div>
+              </div>
+              <button type="button" id="uecProofBtn" class="btn btn-navy btn-sm" style="margin-top:12px;" onclick="submitUecCheckoutProof('${ref}','${String(formPayload.email).replace(/'/g,"\\'")}','${String(formPayload.phone).replace(/'/g,"\\'")}')">✓ Submit Payment Proof for Verification →</button>
+              <div id="uecProofAlert" style="display:none; margin-top:10px; padding:11px 14px; border-radius:12px; font-size:0.83rem; font-weight:700;"></div>
+            </div>`;
+        } else {
+          offBox.style.display = 'none';
+          offBox.innerHTML = '';
+        }
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    window.submitUecCheckoutProof = async function (orderRef, email, phone) {
+      const refVal = (document.getElementById('uecProofRef')?.value || '').trim();
+      const sender = (document.getElementById('uecProofSender')?.value || '').trim();
+      const bank = (document.getElementById('uecProofBank')?.value || '').trim();
+      const amt = (document.getElementById('uecProofAmt')?.value || '').trim();
+      const note = (document.getElementById('uecProofNote')?.value || '').trim();
+      const alertEl = document.getElementById('uecProofAlert');
+      const btn = document.getElementById('uecProofBtn');
+      if (refVal.length < 3) {
+        alertEl.style.display = 'block'; alertEl.style.background = '#fef2f2'; alertEl.style.color = '#991b1b';
+        alertEl.textContent = 'Please enter a valid bank transfer reference or transaction ID.';
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Submitting payment proof…';
+      try {
+        const res = await UEC.api('orders/offline-proof', {
+          method: 'POST',
+          body: { order_ref: orderRef, email, phone, sender_name: sender, bank_or_provider: bank, transfer_reference: refVal, amount_sent: amt, proof_note: note }
+        });
+        document.getElementById('invStamp').textContent = 'PAYMENT PROOF SUBMITTED · VERIFYING';
+        const stEl = document.getElementById('invStatusText');
+        if (stEl) { stEl.textContent = res.status || 'Payment Proof Submitted · Verifying'; stEl.style.color = '#3730a3'; }
+        alertEl.style.display = 'block'; alertEl.style.background = '#ecfdf5'; alertEl.style.color = '#065f46';
+        alertEl.innerHTML = `✓ Transfer reference <code>${refVal}</code> recorded for <strong>${orderRef}</strong>! Unique Eye Centre Accounts Desk has been notified to verify settlement and dispatch your order.`;
+        btn.textContent = '✓ Payment Proof Submitted';
+        UEC.showToast(`✓ Payment proof saved for ${orderRef}`);
+      } catch (err) {
+        alertEl.style.display = 'block'; alertEl.style.background = '#fef2f2'; alertEl.style.color = '#991b1b';
+        alertEl.textContent = 'Could not submit proof: ' + err.message;
+        btn.disabled = false; btn.textContent = '✓ Submit Payment Proof for Verification →';
+      }
+    };
+
     document.addEventListener('DOMContentLoaded', () => {
       UEC.mountShell('shop', { darkHeroTop: true, hideFab: true });
+      const coParams = new URLSearchParams(location.search);
+      if (coParams.get('offline') === '1' || coParams.get('pay') === 'offline') {
+        selectedGateway = GATEWAYS[0].id;
+      }
+      document.getElementById('coOfflineCurrency')?.addEventListener('change', (e) => { e.target.dataset.userChanged = '1'; });
       renderGateways();
       renderCheckoutSummary();
 
@@ -512,7 +693,12 @@
         }
 
         let finalGateway = selectedGateway;
-        if (selectedGateway.includes('Accredited HMO')) {
+        const offlineSelected = isOfflineSelected();
+        const offCurr = document.getElementById('coOfflineCurrency')?.value || UEC.getCurrency();
+        const offNote = (document.getElementById('coOfflineNote')?.value || '').trim();
+        if (offlineSelected) {
+          finalGateway = `Offline / Manual Payment — ${UEC_OFFLINE_LABELS[selectedOfflineChannel] || 'Bank Transfer'} (${offCurr})`;
+        } else if (selectedGateway.includes('Accredited HMO')) {
           const hmoP = document.getElementById('coHmoProvider')?.value || '';
           const hmoE = (document.getElementById('coHmoEnrollee')?.value || '').trim();
           if (!hmoP) {
@@ -525,8 +711,11 @@
 
         const btn = document.getElementById('placeOrderBtn');
         btn.disabled = true;
-        btn.textContent = '⏳ Logging Order & Reserving Stock in Cloudflare Edge D1...';
+        btn.textContent = offlineSelected
+          ? '⏳ Reserving Stock & Requesting Receiving Payment Account...'
+          : '⏳ Logging Order & Reserving Stock in Cloudflare Edge D1...';
 
+        const combinedNotes = [document.getElementById('coNotes').value.trim(), offlineSelected ? offNote : ''].filter(Boolean).join(' · ');
         const payload = {
           customer: document.getElementById('coName').value.trim(),
           org: document.getElementById('coOrg').value.trim(),
@@ -536,9 +725,12 @@
           address: document.getElementById('coAddress').value.trim(),
           gateway: finalGateway,
           currency: UEC.getCurrency(),
+          offline_payment: offlineSelected,
+          offline_channel: offlineSelected ? selectedOfflineChannel : '',
+          offline_currency: offlineSelected ? offCurr : '',
           shipping_ngn: totals.shipFee + totals.installFee,
           vat_ngn: totals.vatNgn,
-          notes: document.getElementById('coNotes').value.trim(),
+          notes: combinedNotes,
           items: totals.det.lines.map((l) => ({
             id: l.id,
             sku: l.sku,

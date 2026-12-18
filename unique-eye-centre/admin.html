@@ -439,7 +439,7 @@
               <div class="admin-table-wrap">
                 <table class="admin-table">
                   <thead>
-                    <tr><th>Order Ref</th><th>Customer / Hospital</th><th>Delivery</th><th>Gateway</th><th>Backorder Schedule</th><th>Total</th><th>Status</th></tr>
+                    <tr><th>Order Ref</th><th>Customer / Hospital</th><th>Delivery</th><th>Gateway &amp; Offline Proof</th><th>Backorder Schedule</th><th>Total</th><th>Status &amp; Accounts Actions</th></tr>
                   </thead>
                   <tbody id="ordersTableBody"></tbody>
                 </table>
@@ -1070,16 +1070,51 @@
 
         const orders = ordRes.orders || [];
         document.getElementById('ordersTableBody').innerHTML = orders.length
-          ? orders.map((o) => `<tr>
-              <td><strong style="font-family:var(--mono); color:var(--navy);">${o.order_ref}</strong><div style="font-size:0.74rem; color:var(--muted);">${o.created_at || ''}</div></td>
-              <td><strong>${o.customer_name}</strong><div style="font-size:0.76rem; color:var(--muted);">${o.phone} · ${o.organization || 'Individual'}</div></td>
-              <td style="font-size:0.8rem;">${o.delivery_state}</td>
-              <td style="font-size:0.78rem;">${o.gateway}</td>
-              <td>${Number(o.has_backorder) ? `<span class="bo-split-pill">⏳ ${o.backorder_summary || 'Backorder Included'}</span>` : '<span class="stock-ok-pill">✓ Full Stock</span>'}</td>
-              <td><strong>${UEC.formatMoney(o.total_ngn, 'NGN')}</strong></td>
-              <td><span class="stock-pill">${o.status}</span></td>
-            </tr>`).join('')
+          ? orders.map((o) => {
+              const off = o.offline_payment;
+              const offMeta = off
+                ? `<div style="margin-top:4px; font-size:0.73rem; color:#1e3a8a; font-weight:700;">🏦 ${off.preferred_currency || 'NGN'} · ${off.offline_status.replace(/_/g,' ')}${off.proof && off.proof.transfer_reference ? `<br>🧾 Proof: ${off.proof.bank_or_provider || 'Bank'} · <code>${off.proof.transfer_reference}</code>` : ''}</div>`
+                : '';
+              const offBtns = (off || /offline|manual|lpo|nibss/i.test(o.gateway || ''))
+                ? `<div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;">
+                    <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:0.71rem;" onclick="adminSendOfflineAccount('${o.order_ref}','${(off?.preferred_currency || o.currency || 'NGN').replace(/'/g,'')}')">🏦 Send Account</button>
+                    ${off?.offline_status !== 'paid_verified' ? `<button type="button" class="btn btn-primary btn-sm" style="padding:4px 8px; font-size:0.71rem;" onclick="adminApproveOfflineOrder('${o.order_ref}')">✓ Approve Paid</button>` : '<span class="stock-ok-pill" style="font-size:0.7rem;">✓ Verified</span>'}
+                  </div>`
+                : '';
+              return `<tr>
+                <td><strong style="font-family:var(--mono); color:var(--navy);">${o.order_ref}</strong><div style="font-size:0.74rem; color:var(--muted);">${o.created_at || ''}</div></td>
+                <td><strong>${o.customer_name}</strong><div style="font-size:0.76rem; color:var(--muted);">${o.phone} · ${o.organization || 'Individual'}</div></td>
+                <td style="font-size:0.8rem;">${o.delivery_state}</td>
+                <td style="font-size:0.78rem;">${o.gateway}${offMeta}</td>
+                <td>${Number(o.has_backorder) ? `<span class="bo-split-pill">⏳ ${o.backorder_summary || 'Backorder Included'}</span>` : '<span class="stock-ok-pill">✓ Full Stock</span>'}</td>
+                <td><strong>${UEC.formatMoney(o.total_ngn, 'NGN')}</strong></td>
+                <td><span class="stock-pill">${o.status}</span>${offBtns}</td>
+              </tr>`;
+            }).join('')
           : '<tr><td colspan="7" style="text-align:center; padding:20px; color:var(--muted);">No online orders recorded yet.</td></tr>';
+
+        window.adminSendOfflineAccount = async function (orderRef, curr) {
+          const tpl = `Unique Eye Centre Limited — Official Receiving Account (${curr})\nBank Name: [Enter Bank Name]\nAccount Name: Unique Eye Centre Limited\nAccount Number: [Enter Account Number]\nPayment Reference: ${orderRef}\n\nAfter transfer, submit your transfer reference on Track Orders (${orderRef}) for immediate dispatch.`;
+          const txt = window.prompt(`Enter official receiving bank/payment account details to publish to customer for Order ${orderRef}:`, tpl);
+          if (!txt || !txt.trim()) return;
+          try {
+            await UEC.api('orders/offline-admin', { method: 'POST', body: { order_ref: orderRef, action: 'send_account', account_instructions: txt.trim() } });
+            UEC.showToast(`✓ Receiving account details published to ${orderRef}`);
+            loadAdminWorkspace();
+          } catch (err) {
+            UEC.showToast(`⚠️ ${err.message}`);
+          }
+        };
+        window.adminApproveOfflineOrder = async function (orderRef) {
+          if (!window.confirm(`Confirm manual payment received for Order ${orderRef} and issue Verified Receipt Seal?`)) return;
+          try {
+            await UEC.api('orders/offline-admin', { method: 'POST', body: { order_ref: orderRef, action: 'approve_payment' } });
+            UEC.showToast(`✓ Order ${orderRef} marked Paid & Verified for Dispatch!`);
+            loadAdminWorkspace();
+          } catch (err) {
+            UEC.showToast(`⚠️ ${err.message}`);
+          }
+        };
 
         const apts = aptRes.appointments || [];
         document.getElementById('aptsTableBody').innerHTML = apts.length
