@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.0">
+  <link rel="stylesheet" href="styles.css?v=3.1">
 </head>
 <body>
   <div id="clinicHeaderHost"></div>
@@ -244,9 +244,9 @@
 
                   <!-- PAYPAL GLOBAL PROTECTION NOTICE (VISIBLE BY DEFAULT) -->
                   <div id="donPaypalNoticeBox" style="padding:14px 16px; border-radius:16px; background:#f4f9ff; border:1.5px solid #c3dcf7; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-                    <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; flex:1 1 260px; min-width:0;">
                       <img src="media/brand/paypal-full.svg" alt="PayPal Official Logo" style="height:24px; width:auto; flex-shrink:0;">
-                      <div style="font-size:0.79rem; color:#1e3a5f; line-height:1.48;">
+                      <div style="font-size:0.79rem; color:#1e3a5f; line-height:1.48; flex:1 1 200px; min-width:0;">
                         <strong>PayPal Global Philanthropy Rail Active (USD):</strong> Protected across 200+ countries with instant email confirmation &amp; SHA-256 Verified Sight Certificate.
                       </div>
                     </div>
@@ -490,8 +490,8 @@
 
   <div id="clinicFooterHost"></div>
 
-  <script src="tenant-config.js?v=3.0"></script>
-  <script src="core.js?v=3.0"></script>
+  <script src="tenant-config.js?v=3.1"></script>
+  <script src="core.js?v=3.1"></script>
   <script>
     let donFreq = 'once';
     let donAmtUsd = 25;
@@ -614,7 +614,7 @@
         freq: d.frequency,
         matched: Boolean(d.employer_match),
         rail: d.payment_rail.includes('PayPal') ? 'PayPal Verified' : d.payment_rail.split('(')[0].trim(),
-        note: d.honoree_name ? `In honor of ${d.honoree_name}` : (d.dedication ? `“${d.dedication}”` : d.tier_label)
+        note: d.honoree_name ? (/^in\s+(loving\s+)?(honor|memory)/i.test(d.honoree_name) ? d.honoree_name : `In honor of ${d.honoree_name}`) : (d.dedication ? `“${d.dedication}”` : d.tier_label)
       }));
       let combined = [...liveItems, ...base];
       if (wallFilter === 'diaspora') combined = combined.filter((x) => x.flag !== '🇳🇬');

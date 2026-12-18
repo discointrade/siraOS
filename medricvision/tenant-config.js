@@ -96,9 +96,9 @@
     ratingText: '4.9 / 5.0',
 
     contactDirectory: [
-      { label: 'Lekki Reception & Booking', phone: '0705 565 9622', category: 'desk', primary: true },
-      { label: 'Appointments & Diagnostics', phone: '0706 831 1670', category: 'desk', primary: true },
-      { label: 'Ophthalmology & Emergency', phone: '0803 474 9972', category: 'clinical', primary: true }
+      { label: 'Lekki Reception', phone: '0705 565 9622', category: 'desk', primary: true },
+      { label: 'OCT & Booking', phone: '0706 831 1670', category: 'desk', primary: true },
+      { label: 'Clinical Hotline', phone: '0803 474 9972', category: 'clinical', primary: true }
     ],
 
     socials: {
