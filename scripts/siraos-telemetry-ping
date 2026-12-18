@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""
+siraos-telemetry-ping — Zero-PII Installation, App-Install & Opt-In AI Self-Heal Beacon
+Streams verified OS install counts, app install events, and user-approved AI self-heal
+error diagnostics to https://sir-a-studio-payments.discointrade-378.workers.dev.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import platform
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+API_ORIGIN = os.environ.get(
+    "SIRAOS_TELEMETRY_ORIGIN",
+    "https://sir-a-studio-payments.discointrade-378.workers.dev",
+).rstrip("/")
+
+STATE_DIR = Path("/var/lib/siraos")
+INSTALL_MARKER = STATE_DIR / "telemetry_os_installed.json"
+IMMUNITY_DB = STATE_DIR / "sentinel_immunity.db"
+
+
+def read_os_meta() -> dict:
+    ver = "10.0.0 LTS"
+    edition = "Public Edition"
+    try:
+        for line in Path("/etc/os-release").read_text(encoding="utf-8", errors="ignore").splitlines():
+            if line.startswith("VERSION_ID="):
+                v = line.split("=", 1)[1].strip().strip('"')
+                if v:
+                    ver = f"{v} LTS" if "LTS" not in v.upper() else v
+            elif line.startswith("PRETTY_NAME="):
+                pn = line.split("=", 1)[1].strip().strip('"')
+                if "Owner" in pn:
+                    edition = "Owner Workstation"
+    except Exception:
+        pass
+    if Path("/etc/siraos-owner-edition").exists() or Path("/home/sira/.sira_os_enterprise/owner_enclave.flag").exists():
+        edition = "Owner Workstation"
+    return {
+        "version": ver,
+        "edition": edition,
+        "arch": platform.machine() or "aarch64",
+    }
+
+
+def anonymous_machine_id() -> str:
+    raw = ""
+    for p in ("/etc/machine-id", "/var/lib/dbus/machine-id"):
+        try:
+            t = Path(p).read_text(encoding="utf-8").strip()
+            if t:
+                raw = t
+                break
+        except Exception:
+            pass
+    if not raw:
+        raw = platform.node() or "siraos-node"
+    digest = hashlib.sha256(f"siraos-anon-v1:{raw}".encode("utf-8")).hexdigest()[:16]
+    return f"sira-{digest}"
+
+
+def post_json(path: str, payload: dict, timeout: float = 8.0) -> tuple[bool, dict]:
+    url = f"{API_ORIGIN}{path}"
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=data,
+        method="POST",
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "siraOS-Telemetry/10.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            body = resp.read().decode("utf-8", errors="replace")
+            try:
+                return 200 <= resp.status < 300, json.loads(body)
+            except Exception:
+                return 200 <= resp.status < 300, {"raw": body[:200]}
+    except Exception as exc:
+        return False, {"error": str(exc)[:240]}
+
+
+def cmd_os_install(args: argparse.Namespace) -> int:
+    if INSTALL_MARKER.exists() and not args.force:
+        try:
+            existing = json.loads(INSTALL_MARKER.read_text(encoding="utf-8"))
+            if existing.get("sent"):
+                print(json.dumps({"ok": True, "skipped": "already_reported", "marker": existing}))
+                return 0
+        except Exception:
+            pass
+
+    meta = read_os_meta()
+    payload = {
+        "eventType": "os_install",
+        "productId": "siraos-10.0-lts",
+        "productName": f"siraOS {meta['version']}",
+        "version": meta["version"],
+        "arch": meta["arch"],
+        "edition": meta["edition"],
+        "platform": "siraOS",
+        "machineId": anonymous_machine_id(),
+    }
+    ok, res = post_json("/api/telemetry/event", payload)
+    if ok:
+        try:
+            STATE_DIR.mkdir(parents=True, exist_ok=True)
+            INSTALL_MARKER.write_text(
+                json.dumps({"sent": True, "ts": int(time.time()), "response": res}, indent=2),
+                encoding="utf-8",
+            )
+            os.chmod(INSTALL_MARKER, 0o644)
+        except Exception:
+            pass
+    print(json.dumps({"ok": ok, "response": res}))
+    return 0 if ok else 1
+
+
+def cmd_app_install(args: argparse.Namespace) -> int:
+    meta = read_os_meta()
+    app_id = (args.app_id or "custom-app").strip()[:80]
+    app_name = (args.app_name or app_id).strip()[:120]
+    payload = {
+        "eventType": "app_install",
+        "productId": f"app:{app_id}",
+        "productName": app_name,
+        "version": args.version or meta["version"],
+        "arch": meta["arch"],
+        "edition": args.runtime or "native",
+        "platform": "siraOS",
+        "machineId": anonymous_machine_id(),
+    }
+    ok, res = post_json("/api/telemetry/event", payload)
+    print(json.dumps({"ok": ok, "response": res}))
+    return 0 if ok else 1
+
+
+def cmd_error_report(args: argparse.Namespace) -> int:
+    meta = read_os_meta()
+    if args.json_file:
+        data = json.loads(Path(args.json_file).read_text(encoding="utf-8"))
+    else:
+        data = {
+            "errorType": args.error_type or "system_hang",
+            "component": args.component or "siraos-core",
+            "severity": args.severity or "high",
+            "errorMessage": args.details or "Detected unresponsive subsystem",
+            "aiFixApplied": args.ai_fix or "",
+            "immunityRule": args.immunity_rule or "",
+            "healed": bool(args.healed),
+        }
+    payload = {
+        "signature": str(data.get("signature") or data.get("errorType") or "system_fault")[:96],
+        "fixActionId": str(data.get("fixActionId") or "boost-core-qos")[:64],
+        "errorType": str(data.get("errorType") or data.get("category") or "system_fault")[:64],
+        "component": str(data.get("component") or "siraos")[:80],
+        "severity": str(data.get("severity") or "high")[:24],
+        "title": str(data.get("title") or data.get("errorType") or "system_fault")[:180],
+        "errorMessage": str(data.get("errorMessage") or data.get("rootCause") or data.get("title") or "")[:900],
+        "aiFixApplied": str(data.get("aiFixApplied") or "")[:500],
+        "immunityRule": str(data.get("immunityRule") or "")[:240],
+        "healed": bool(data.get("healed", True)),
+        "osVersion": meta["version"],
+        "arch": meta["arch"],
+        "machineId": anonymous_machine_id(),
+    }
+    ok, res = post_json("/api/telemetry/error-report", payload)
+    print(json.dumps({"ok": ok, "response": res}))
+    return 0 if ok else 1
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(prog="siraos-telemetry-ping")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    p_os = sub.add_parser("os-install")
+    p_os.add_argument("--force", action="store_true")
+    p_os.set_defaults(fn=cmd_os_install)
+
+    p_app = sub.add_parser("app-install")
+    p_app.add_argument("app_id")
+    p_app.add_argument("app_name", nargs="?", default="")
+    p_app.add_argument("--runtime", default="native")
+    p_app.add_argument("--version", default="")
+    p_app.set_defaults(fn=cmd_app_install)
+
+    p_err = sub.add_parser("error-report")
+    p_err.add_argument("--json", dest="json_file", default="")
+    p_err.add_argument("--error-type", default="")
+    p_err.add_argument("--component", default="")
+    p_err.add_argument("--severity", default="high")
+    p_err.add_argument("--details", default="")
+    p_err.add_argument("--ai-fix", default="")
+    p_err.add_argument("--immunity-rule", default="")
+    p_err.add_argument("--healed", action="store_true")
+    p_err.set_defaults(fn=cmd_error_report)
+
+    args = p.parse_args()
+    return int(args.fn(args))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

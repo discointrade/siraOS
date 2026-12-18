@@ -272,31 +272,33 @@ def boost_interactive_pipeline() -> dict:
                 boosted += 1
         elif comm.startswith("siraos-hypereng"):
             if "--type=gpu-process" in cmd:
-                if set_pid_qos(pid, -10, 0):
+                if set_pid_qos(pid, -9, 0):
                     boosted += 1
             elif "--type=renderer" in cmd:
-                if set_pid_qos(pid, -3, 1):
-                    boosted += 1
+                # Keep CEF renderers at normal interactive priority (nice 0) so heavy tabs/video decode
+                # NEVER starve Xorg/siraos-wm/siraos-shell or spike CPU PSI contention!
+                set_pid_qos(pid, 0, 2)
             elif "--type=" not in cmd:
-                if set_pid_qos(pid, -5, 1):
-                    boosted += 1
-            elif "--type=utility" in cmd and ("NetworkService" in cmd or "StorageService" in cmd):
                 if set_pid_qos(pid, -4, 1):
                     boosted += 1
+            elif "--type=utility" in cmd and ("NetworkService" in cmd or "StorageService" in cmd):
+                set_pid_qos(pid, 0, 2)
         elif comm in ("pipewire", "pipewire-pulse", "wireplumber"):
             if set_pid_qos(pid, -9, 0):
                 boosted += 1
         elif comm.startswith("WebKitWebProces"):
             if pid in active_web_pids:
-                if set_pid_qos(pid, -4, 1):
+                if set_pid_qos(pid, -2, 1):
                     boosted += 1
             elif pid in cryo_web_pids:
                 set_pid_qos(pid, 12, 6)
         elif comm == "next-server" or ("uvicorn" in cmd and "backend.main:app" in cmd):
             if set_pid_qos(pid, -3, 1):
                 boosted += 1
-        elif comm in ("nordvpnd", "systemd-coredum") or "siraos-sentinel-guard" in cmd:
+        elif comm in ("nordvpnd", "systemd-coredum"):
             set_pid_qos(pid, 16, 7)
+        elif "siraos-sentinel-guard" in cmd:
+            set_pid_qos(pid, 10, 6)
 
     return {"boostedPids": boosted, "activeForegroundWebPids": sorted(active_web_pids)}
 
