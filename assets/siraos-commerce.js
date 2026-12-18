@@ -983,26 +983,44 @@
       const vh = window.innerHeight || 900;
       const vw = window.innerWidth || 1280;
       const max = Math.max(1, document.documentElement.scrollHeight - vh);
+
+      // PHASE 1: FASTDOM READ-ONLY PASS (Zero interleaved read/write layout thrashing!)
+      const pRects = [];
+      const eRects = [];
+      const sRects = [];
+      const zRects = [];
+      const cRects = [];
+      if (!reducedMotion) {
+        for (let i = 0; i < parallaxEls.length; i++) pRects.push(parallaxEls[i].getBoundingClientRect());
+        for (let i = 0; i < expandEls.length; i++) eRects.push(expandEls[i].getBoundingClientRect());
+        for (let i = 0; i < splitEls.length; i++) sRects.push(splitEls[i].getBoundingClientRect());
+        for (let i = 0; i < zoomBandEls.length; i++) zRects.push(zoomBandEls[i].getBoundingClientRect());
+        if (stackCards.length && vw > 900) {
+          for (let i = 0; i < stackCards.length; i++) cRects.push(stackCards[i].getBoundingClientRect());
+        }
+      }
+
+      // PHASE 2: FASTDOM WRITE-ONLY GPU COMPOSITOR PASS
       if (progBar) progBar.style.transform = `scaleX(${Math.min(1, y / max)})`;
       if (header) header.classList.toggle('scrolled', y > 20);
       if (reducedMotion) return;
 
       // 1. GPU Parallax Elements
       for (let i = 0; i < parallaxEls.length; i++) {
-        const el = parallaxEls[i];
-        const rect = el.getBoundingClientRect();
+        const rect = pRects[i];
         if (rect.bottom < -100 || rect.top > vh + 100) continue;
+        const el = parallaxEls[i];
         const speed = Number(el.getAttribute('data-parallax')) || 16;
         const progress = ((rect.top + rect.height * 0.5) / vh) - 0.5;
         const shift = Math.max(-speed, Math.min(speed, progress * speed * -1.4));
         el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`;
       }
 
-      // 2. PayPal.com Signature Center-to-Full-Width Scroll-Expanding Live Media (Pure GPU Transform — Zero clip-path Repaint!)
+      // 2. PayPal.com Signature Center-to-Full-Width Scroll-Expanding Live Media (Pure GPU Transform — Zero Continuous border-radius Repaint!)
       for (let i = 0; i < expandEls.length; i++) {
-        const el = expandEls[i];
-        const rect = el.getBoundingClientRect();
+        const rect = eRects[i];
         if (rect.bottom < -120 || rect.top > vh + 120) continue;
+        const el = expandEls[i];
         if (vw <= 768) {
           el.style.setProperty('--expand-card-scale', '1');
           el.style.setProperty('--expand-radius', '0');
@@ -1014,33 +1032,32 @@
         const p = Math.max(0, Math.min(1, raw));
         const eased = 1 - Math.pow(1 - p, 2.15);
         const cardScale = 0.88 + eased * 0.12;
-        const radius = (1 - eased) * 28;
+        const radiusBucket = eased >= 0.92 ? 0 : (eased >= 0.45 ? 14 : 28);
         const scale = 1.10 - eased * 0.10;
         const cap = Math.max(0, Math.min(1, (eased - 0.25) / 0.75));
         el.style.setProperty('--expand-card-scale', cardScale.toFixed(4));
-        el.style.setProperty('--expand-radius', radius.toFixed(1));
+        if (el.dataset._lastExpR !== String(radiusBucket)) {
+          el.dataset._lastExpR = String(radiusBucket);
+          el.style.setProperty('--expand-radius', String(radiusBucket));
+        }
         el.style.setProperty('--expand-scale', scale.toFixed(4));
         el.style.setProperty('--expand-caption', cap.toFixed(3));
       }
 
       // 3. PayPal.com "Transfer Quickly" CONTINUOUS Edge-to-Edge Simultaneous Slide (Viewport-Gated!)
       for (let i = 0; i < splitEls.length; i++) {
-        const el = splitEls[i];
-        const rect = el.getBoundingClientRect();
+        const rect = sRects[i];
         if (rect.bottom < -140 || rect.top > vh + 140) continue;
+        const el = splitEls[i];
         const travel = vw <= 768 ? 42 : 56;
-
         const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
         const distFromCenter = Math.min(1, Math.abs(progress - 0.5) / 0.44);
         const easedEdge = Math.pow(distFromCenter, 1.35);
-
         const leftShift = -easedEdge * travel;
         const rightShift = easedEdge * travel;
         const centerPresence = 1 - easedEdge;
-
         const zoom = 1.08 - centerPresence * 0.08;
         const fade = Math.max(0.18, Math.min(1, centerPresence * 1.25));
-
         el.style.setProperty('--split-left', leftShift.toFixed(3));
         el.style.setProperty('--split-right', rightShift.toFixed(3));
         el.style.setProperty('--split-zoom', zoom.toFixed(4));
@@ -1049,27 +1066,24 @@
 
       // 4. Continuous Scroll-Linked Zoom In / Zoom Out Band (Viewport-Gated!)
       for (let i = 0; i < zoomBandEls.length; i++) {
-        const el = zoomBandEls[i];
-        const rect = el.getBoundingClientRect();
+        const rect = zRects[i];
         if (rect.bottom < -120 || rect.top > vh + 120) continue;
         const p = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
         const zoom = 1.00 + p * 0.22;
-        el.style.setProperty('--hw-zoom', zoom.toFixed(4));
+        zoomBandEls[i].style.setProperty('--hw-zoom', zoom.toFixed(4));
       }
 
       // 5. Curved-Edge PayPal Sticky Zoom-Stacking Cards (Viewport-Gated + Zero CSS Filter Thrash!)
-      if (stackCards.length && vw > 900) {
+      if (cRects.length) {
         for (let i = 0; i < stackCards.length; i++) {
-          const card = stackCards[i];
-          const rect = card.getBoundingClientRect();
+          const rect = cRects[i];
           if (rect.bottom < -160 || rect.top > vh + 160) continue;
+          const card = stackCards[i];
           const enter = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.85)));
           const imgZoom = 1.08 - enter * 0.08;
           card.style.setProperty('--stack-img-zoom', imgZoom.toFixed(4));
-
-          const nextCard = stackCards[i + 1];
-          if (nextCard) {
-            const nRect = nextCard.getBoundingClientRect();
+          if (i + 1 < cRects.length) {
+            const nRect = cRects[i + 1];
             const overlap = Math.max(0, Math.min(1, (rect.bottom - nRect.top) / Math.max(1, rect.height)));
             const scale = 1 - overlap * 0.068;
             card.style.setProperty('--stack-scale', scale.toFixed(4));
@@ -1080,10 +1094,12 @@
       }
     }
 
-    // 6. Viewport-Gated Zero-Control Silent Auto-Play (ONLY Plays On-Screen Videos, Pauses Off-Screen!)
+    // 6. Viewport-Gated Zero-Control Silent Auto-Play (Scroll-Priority: Holds Frame During Fast Scroll, Resumes Smoothly!)
     const bgVideos = Array.from(document.querySelectorAll('video.live-bg-video'));
     if (bgVideos.length) {
       const visibleVideos = new Set();
+      let bgScrollYield = false;
+      let bgScrollTimer = 0;
       bgVideos.forEach(v => {
         v.muted = true;
         v.defaultMuted = true;
@@ -1092,14 +1108,30 @@
         v.controls = false;
         v.removeAttribute('controls');
       });
+      const onBgScroll = () => {
+        if (!bgScrollYield) {
+          bgScrollYield = true;
+          visibleVideos.forEach(v => { if (!v.paused) { try { v.pause(); } catch (_) {} } });
+        }
+        clearTimeout(bgScrollTimer);
+        bgScrollTimer = setTimeout(() => {
+          bgScrollYield = false;
+          if (!document.hidden) {
+            visibleVideos.forEach(v => { v.muted = true; v.play().catch(() => {}); });
+          }
+        }, 150);
+      };
+      window.addEventListener('scroll', onBgScroll, { passive: true });
       if ('IntersectionObserver' in window) {
         const vio = new IntersectionObserver((entries) => {
           entries.forEach(en => {
             const v = en.target;
             if (en.isIntersecting && !document.hidden) {
               visibleVideos.add(v);
-              v.muted = true;
-              v.play().catch(() => {});
+              if (!bgScrollYield) {
+                v.muted = true;
+                v.play().catch(() => {});
+              }
             } else {
               visibleVideos.delete(v);
               try { v.pause(); } catch (_) {}
@@ -1113,7 +1145,7 @@
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           bgVideos.forEach(v => { try { v.pause(); } catch (_) {} });
-        } else {
+        } else if (!bgScrollYield) {
           visibleVideos.forEach(v => { v.muted = true; v.play().catch(() => {}); });
         }
       });
