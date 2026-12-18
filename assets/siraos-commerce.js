@@ -1299,7 +1299,7 @@
       { ic: '🎬', title: 'PulseStudio 4K Mobile Pro (Signed APK & Desktop)', sub: 'Cinema 4K multi-track editing & native hardware acceleration', tag: 'App', href: root + 'pulse-mobile/' },
       { ic: '📈', title: 'siraTrade — 13-Agent Institutional Quant AI Suite', sub: 'Autonomous multi-agent market analytics & risk guardrails', tag: 'Suite', href: root + 'pricing/#suites' },
       { ic: '🛡️', title: 'SQOV-1024 Post-Quantum Cryptography Vault', sub: 'NIST FIPS 203 ML-KEM-1024 + X25519 + Shamir 3-of-5 recovery', tag: 'Security', href: root + 'siraos/#security' },
-      { ic: '💿', title: 'Download Free siraOS 10.0.0 LTS Signed ISO (231.5 MB)', sub: 'Direct GitHub Releases UEFI Secure Boot universal ISO (x86_64 & ARM64)', tag: 'Download', href: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso' },
+      { ic: '💿', title: 'Download Free siraOS 10.0.0 LTS Signed ISO (233.5 MB)', sub: 'Direct GitHub Releases UEFI Secure Boot universal ISO (x86_64 & ARM64)', tag: 'Download', href: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso' },
       { ic: '🏁', title: 'Interactive Live OS Benchmark Comparator & Hardware Fit', sub: 'Compare siraOS vs Windows 11, macOS 15 & Ubuntu 25 live', tag: 'Tools', href: root + '#verified' },
       { ic: '🧮', title: 'Windows-to-siraOS 5-Year Enterprise Cost Savings Calculator', sub: 'Estimate 60%–85% licensing & hardware TCO savings instantly', tag: 'Tools', href: root + '#roi' },
       { ic: '💬', title: 'Direct Contact & Live WhatsApp Support (Sir A)', sub: 'Email nosa.telecom@msn.com or open WhatsApp +234 803 448 4045', tag: 'Support', action: 'whatsapp' }
@@ -1446,9 +1446,9 @@
           ]
         },
         iso: {
-          note: 'Lower is better · Complete UEFI Secure Boot OS with 94 native apps in a single signed 231.5 MB download.',
+          note: 'Lower is better · Complete UEFI Secure Boot OS with 94 native apps in a single signed 233.5 MB download.',
           rows: [
-            { name: 'siraOS 10.0 LTS Universal ISO', val: '231.5 MB', pct: 5, sira: true },
+            { name: 'siraOS 10.0 LTS Universal ISO', val: '233.5 MB', pct: 5, sira: true },
             { name: 'Ubuntu 25 Desktop ISO', val: '5,900 MB', pct: 78 },
             { name: 'Windows 11 24H2 Official ISO', val: '6,400 MB', pct: 86 },
             { name: 'macOS 15 Full Installer', val: '14,800 MB', pct: 100 }
@@ -1517,7 +1517,7 @@
           ? { ed: 'siraOS 10.0 LTS Pro + Sovereign AI Suite', sku: 'siraos-pro' }
           : ramGb >= 8
           ? { ed: 'siraOS 10.0 LTS Pro Edition ($39 One-Time)', sku: 'siraos-pro' }
-          : { ed: 'siraOS 10.0 LTS Community Edition (Free 231.5 MB ISO)', sku: '' };
+          : { ed: 'siraOS 10.0 LTS Community Edition (Free 233.5 MB ISO)', sku: '' };
         const isoUrl = 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso';
         if (out) {
           out.innerHTML = `
@@ -1526,7 +1526,7 @@
             <div style="margin-top:6px;color:#CBD5E1;">${osMap[state.os]}</div>
             <div style="margin-top:7px;color:#BAE6FD;"><b>Recommended:</b> ${rec.ed}</div>
             <div class="sira-fit-actions">
-              <a class="btn btn-white-glow btn-sm" href="${isoUrl}">⬇ Download Free ISO (231.5 MB)</a>
+              <a class="btn btn-white-glow btn-sm" href="${isoUrl}">⬇ Download Free ISO (233.5 MB)</a>
               ${rec.sku ? `<button type="button" class="btn btn-sm" style="background:linear-gradient(135deg,#10B981,#0EA5E9);color:#04150C;border:none;font-weight:800;" onclick="SiraCommerce.buyNow('${rec.sku}')">Order Pro ($39) →</button>` : '<a class="btn btn-glass-light btn-sm" href="./pricing/">Explore Store →</a>'}
             </div>`;
         }
