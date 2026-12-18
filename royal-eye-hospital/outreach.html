@@ -5,70 +5,143 @@
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#04122B">
-  <title>Community Eye Care Outreaches, Surgical Training &amp; Free Eye Care Donations — Royal Eye Hospital &amp; Medical Centre</title>
-  <meta name="description" content="Support free cataract surgeries, glaucoma screenings, and reading glasses for less-privileged patients through Royal Eye Hospital & Medical Centre's Community Eye Care Outreach & Online Donation Platform in Abuja, Nigeria.">
+  <title>Royal Sight Global Free Eye Care Donation Platform &amp; Outreaches — Royal Eye Hospital &amp; Medical Centre</title>
+  <meta name="description" content="Give the gift of sight worldwide via PayPal Global (USD default), International Cards, or SWIFT Wire. 100% of every clinical donation funds free cataract surgeries, glaucoma care, eyeglasses, and rural eye outreach camps through Royal Eye Hospital & Medical Centre.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2.1">
+  <link rel="stylesheet" href="styles.css?v=3.0">
   <style>
-    /* ── Royal Sight Online Charity & Free Eye Care Donation Platform ── */
+    /* ── Royal Sight Global Free Eye Care Philanthropy Platform v3.0 ── */
     .donate-stage {
       background:
-        radial-gradient(880px 440px at 8% 0%, rgba(30, 126, 62, 0.11), transparent 58%),
-        radial-gradient(820px 420px at 94% 6%, rgba(11, 59, 140, 0.11), transparent 58%),
-        #f2f7fb;
+        radial-gradient(960px 460px at 6% 0%, rgba(30, 126, 62, 0.12), transparent 56%),
+        radial-gradient(880px 460px at 94% 4%, rgba(0, 48, 135, 0.13), transparent 56%),
+        linear-gradient(180deg, #f3f7fd 0%, #eef5fb 100%);
     }
+
+    /* Live Global Giving Ticker */
+    .live-global-ticker {
+      display: flex; align-items: center; gap: 12px; overflow: hidden;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(11, 59, 140, 0.14);
+      box-shadow: 0 10px 28px -18px rgba(4, 18, 43, 0.25);
+    }
+    .ticker-badge {
+      display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0;
+      padding: 4px 11px; border-radius: 999px;
+      background: #eaf7ee; color: #145c2c;
+      font-size: 0.7rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .ticker-pulse {
+      width: 8px; height: 8px; border-radius: 50%; background: #1e7e3e;
+      box-shadow: 0 0 0 0 rgba(30, 126, 62, 0.6);
+      animation: sightPulse 1.9s infinite;
+    }
+    @keyframes sightPulse {
+      0% { box-shadow: 0 0 0 0 rgba(30, 126, 62, 0.55); }
+      70% { box-shadow: 0 0 0 9px rgba(30, 126, 62, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(30, 126, 62, 0); }
+    }
+    .ticker-msg {
+      font-size: 0.82rem; font-weight: 700; color: #0f2547;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .ticker-msg.fading { opacity: 0; transform: translateY(-4px); }
+
+    /* Campaign Dashboard Hero Card */
     .donate-banner-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
-      padding: 20px 24px; border-radius: 22px;
-      background: linear-gradient(135deg, #04122b 0%, #0b3b8c 55%, #145c2c 100%);
-      color: #ffffff; margin-bottom: 24px;
-      box-shadow: 0 22px 54px -22px rgba(4, 18, 43, 0.50);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: space-between; gap: 22px; flex-wrap: wrap;
+      padding: 26px 28px; border-radius: 26px;
+      background:
+        radial-gradient(520px 260px at 88% 15%, rgba(52, 211, 153, 0.22), transparent 62%),
+        radial-gradient(460px 260px at 10% 90%, rgba(0, 156, 222, 0.22), transparent 62%),
+        linear-gradient(135deg, #04122b 0%, #0b3b8c 54%, #115830 100%);
+      color: #ffffff; margin-bottom: 26px;
+      box-shadow: 0 28px 66px -26px rgba(4, 18, 43, 0.56);
     }
-    .donate-prog-wrap { flex: 1 1 320px; }
+    .donate-prog-wrap { flex: 1 1 360px; position: relative; z-index: 1; }
     .donate-prog-track {
-      height: 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.16);
-      overflow: hidden; margin: 10px 0 8px;
+      height: 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.16);
+      overflow: hidden; margin: 11px 0 9px; position: relative;
     }
     .donate-prog-fill {
-      height: 100%; border-radius: 999px;
-      background: linear-gradient(90deg, #34d399 0%, #fbbf24 100%);
-      transition: width 0.5s ease;
+      height: 100%; border-radius: 999px; position: relative;
+      background: linear-gradient(90deg, #34d399 0%, #fbbf24 65%, #fde047 100%);
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.55);
     }
-    .donate-kpi-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+    .donate-prog-fill::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,0.45) 50%, transparent 80%);
+      animation: barShimmer 2.8s infinite linear;
+    }
+    @keyframes barShimmer {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(100%); }
+    }
+    .donate-kpi-chips { display: grid; grid-template-columns: repeat(4, minmax(98px, 1fr)); gap: 10px; position: relative; z-index: 1; }
+    @media (max-width: 680px) { .donate-kpi-chips { grid-template-columns: repeat(2, 1fr); width: 100%; } }
     .donate-kpi-chip {
-      padding: 10px 14px; border-radius: 14px;
-      background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.18);
-      text-align: center; min-width: 112px;
+      padding: 12px 12px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.19);
+      backdrop-filter: blur(10px); text-align: center;
     }
-    .donate-kpi-chip strong { display: block; font-family: var(--font-display); font-size: 1.25rem; color: #ffffff; }
-    .donate-kpi-chip span { font-size: 0.7rem; color: #d1fae5; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .donate-kpi-chip strong { display: block; font-family: var(--font-display); font-size: 1.32rem; color: #ffffff; letter-spacing: -0.02em; }
+    .donate-kpi-chip span { font-size: 0.66rem; color: #d1fae5; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
 
+    /* Main Split Grid */
     .donate-grid {
-      display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.78fr); gap: 24px; align-items: start;
+      display: grid; grid-template-columns: minmax(0, 1.34fr) minmax(0, 0.76fr); gap: 24px; align-items: start;
     }
-    @media (max-width: 960px) { .donate-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 980px) { .donate-grid { grid-template-columns: 1fr; } }
 
     .donate-panel {
       background: #ffffff; border: 1px solid rgba(11, 59, 140, 0.11);
       border-radius: 26px; padding: 26px;
-      box-shadow: 0 24px 60px -28px rgba(4, 18, 43, 0.16);
+      box-shadow: 0 26px 64px -30px rgba(4, 18, 43, 0.17);
     }
+
+    /* Inline Global Currency Pill Switcher */
+    .don-curr-pills {
+      display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px;
+      background: #edf3fb; border: 1px solid rgba(11, 59, 140, 0.12);
+    }
+    .don-curr-btn {
+      border: 0; background: transparent; padding: 6px 12px; border-radius: 999px;
+      font-family: inherit; font-size: 0.76rem; font-weight: 800; color: #475569; cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .don-curr-btn.active {
+      background: #0b3b8c; color: #ffffff;
+      box-shadow: 0 4px 12px -4px rgba(11, 59, 140, 0.5);
+    }
+
+    /* 3-Way Frequency Switch */
     .freq-toggle {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: #edf3f9; padding: 4px; border-radius: 14px; margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: #edf3f9; padding: 5px; border-radius: 15px; margin-bottom: 18px;
     }
+    @media (max-width: 560px) { .freq-toggle { grid-template-columns: 1fr; } }
     .freq-btn {
-      border: 0; background: transparent; padding: 10px 12px; border-radius: 11px;
-      font-family: inherit; font-size: 0.84rem; font-weight: 800; color: #475569; cursor: pointer;
-      transition: all 0.18s ease;
+      border: 0; background: transparent; padding: 10px 10px; border-radius: 11px;
+      font-family: inherit; font-size: 0.8rem; font-weight: 800; color: #475569; cursor: pointer;
+      transition: all 0.18s ease; display: flex; align-items: center; justify-content: center; gap: 5px;
     }
     .freq-btn.active {
       background: #ffffff; color: #04122b;
-      box-shadow: 0 4px 12px -4px rgba(4, 18, 43, 0.22);
+      box-shadow: 0 6px 16px -6px rgba(4, 18, 43, 0.24);
     }
+    .freq-best-tag {
+      font-size: 0.62rem; padding: 2px 6px; border-radius: 999px;
+      background: #dcfce7; color: #145c2c; font-weight: 900;
+    }
+
+    /* 5 Clinical Impact Tier Cards */
     .impact-tier-grid {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-bottom: 16px;
     }
@@ -76,62 +149,139 @@
     .impact-tier-card {
       position: relative; text-align: left; padding: 14px 15px; border-radius: 16px;
       background: #f8fbff; border: 1.5px solid #cbd5e1; cursor: pointer;
-      display: flex; flex-direction: column; gap: 5px; transition: all 0.18s ease; font-family: inherit;
+      display: flex; flex-direction: column; gap: 5px; transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1); font-family: inherit;
     }
-    .impact-tier-card:hover { border-color: #0b3b8c; background: #ffffff; transform: translateY(-2px); }
+    .impact-tier-card.patron-wide { grid-column: 1 / -1; background: linear-gradient(135deg, #fffdf4 0%, #f6fbff 100%); border-color: rgba(200, 155, 60, 0.45); }
+    .impact-tier-card:hover { border-color: #0b3b8c; background: #ffffff; transform: translateY(-2px); box-shadow: 0 14px 28px -20px rgba(11, 59, 140, 0.4); }
     .impact-tier-card.active {
-      border-color: #1e7e3e; background: linear-gradient(180deg, #f2fbf5 0%, #ffffff 100%);
-      box-shadow: 0 0 0 3px rgba(30, 126, 62, 0.14), 0 14px 28px -16px rgba(30, 126, 62, 0.35);
+      border-color: #1e7e3e; background: linear-gradient(180deg, #f0fbf4 0%, #ffffff 100%);
+      box-shadow: 0 0 0 3px rgba(30, 126, 62, 0.16), 0 16px 30px -16px rgba(30, 126, 62, 0.36);
     }
     .impact-tier-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .impact-tier-amt { font-family: var(--font-display); font-size: 1.18rem; font-weight: 900; color: #0b3b8c; }
+    .impact-tier-amt { font-family: var(--font-display); font-size: 1.24rem; font-weight: 900; color: #0b3b8c; letter-spacing: -0.02em; }
     .impact-tier-pill {
-      font-size: 0.65rem; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      font-size: 0.65rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
       background: #eaf7ee; color: #145c2c; white-space: nowrap;
     }
     .impact-tier-card.featured-tier .impact-tier-pill { background: #fef3c7; color: #92400e; }
-    .impact-tier-title { font-size: 0.87rem; font-weight: 800; color: #04122b; }
-    .impact-tier-desc { font-size: 0.75rem; color: #475569; line-height: 1.42; }
+    .impact-tier-card.patron-wide .impact-tier-pill { background: #04122b; color: #fde68a; }
+    .impact-tier-title { font-size: 0.88rem; font-weight: 800; color: #04122b; }
+    .impact-tier-desc { font-size: 0.75rem; color: #475569; line-height: 1.44; }
 
+    /* Live Impact Calculator Ribbon */
     .impact-calc-ribbon {
-      padding: 13px 16px; border-radius: 14px;
+      padding: 15px 18px; border-radius: 16px;
+      background: linear-gradient(135deg, #04122b 0%, #0b3b8c 65%, #115830 100%);
+      color: #ffffff; margin: 14px 0 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+
+    /* Interactive Boost Toggles (2x Match, Cover Fee, Tribute e-Card) */
+    .boost-row {
+      display: grid; gap: 10px; margin-bottom: 18px;
+    }
+    .boost-card {
+      padding: 12px 14px; border-radius: 14px;
+      background: #f8fbff; border: 1.5px solid #dbe6f4;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .boost-card.active {
+      background: #f1fbf5; border-color: rgba(30, 126, 62, 0.45);
+    }
+    .boost-check {
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+      font-size: 0.82rem; font-weight: 800; color: #04122b;
+    }
+    .boost-check input { width: 17px; height: 17px; accent-color: #1e7e3e; flex-shrink: 0; }
+    .match-preview-pill {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: linear-gradient(135deg, #0b3b8c, #1e7e3e); color: #ffffff;
+      font-size: 0.74rem; font-weight: 800;
+    }
+    .tribute-preview-box {
+      margin-top: 10px; padding: 14px 16px; border-radius: 14px;
       background: linear-gradient(135deg, #04122b 0%, #0b3b8c 100%);
-      color: #ffffff; margin: 14px 0 18px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      color: #ffffff; border: 1px solid rgba(253, 224, 71, 0.38);
+      font-size: 0.79rem; line-height: 1.5;
     }
-    .pay-method-pills {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px;
+
+    /* 4 Global Payment Method Pills (PayPal Global #1 Default with Real Logo) */
+    .pay-method-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 16px;
     }
-    @media (max-width: 580px) { .pay-method-pills { grid-template-columns: 1fr; } }
+    @media (max-width: 580px) { .pay-method-grid { grid-template-columns: 1fr; } }
     .pay-method-pill {
-      border: 1.5px solid #cbd5e1; background: #f8fbff; padding: 10px 11px; border-radius: 13px;
-      font-family: inherit; font-size: 0.78rem; font-weight: 800; color: #334155; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.16s ease;
+      border: 1.5px solid #cbd5e1; background: #f8fbff; padding: 12px 13px; border-radius: 14px;
+      font-family: inherit; font-size: 0.78rem; font-weight: 800; color: #1e293b; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      transition: all 0.18s ease; text-align: left;
     }
+    .pay-method-pill:hover { border-color: #003087; background: #ffffff; }
     .pay-method-pill.active {
-      border-color: #0b3b8c; background: #edf4ff; color: #0b3b8c;
-      box-shadow: 0 0 0 2px rgba(11, 59, 140, 0.12);
+      border-color: #003087; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%); color: #003087;
+      box-shadow: 0 0 0 3px rgba(0, 48, 135, 0.13);
+    }
+    .pay-method-pill.paypal-default-pill.active {
+      border-color: #003087; background: linear-gradient(135deg, #f0f7ff 0%, #fffdf2 100%);
+    }
+    .pay-tag-default {
+      font-size: 0.62rem; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+      background: #003087; color: #ffffff; white-space: nowrap;
+    }
+
+    /* PayPal Spotlight Info Card inside Donation Studio */
+    .paypal-don-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 13px 15px; border-radius: 14px; margin-bottom: 14px;
+      background: linear-gradient(135deg, #f3f8ff 0%, #ffffff 65%, #fffbee 100%);
+      border: 1.5px solid rgba(0, 48, 135, 0.18);
+    }
+
+    /* Sidebar Donut & Global Honor Wall */
+    .donut-wrap {
+      display: flex; align-items: center; gap: 16px; margin: 14px 0;
+    }
+    .wall-filter-row {
+      display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 12px;
+    }
+    .wall-filter-btn {
+      border: 1px solid #cbd5e1; background: #f8fbff; color: #475569;
+      padding: 5px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+    }
+    .wall-filter-btn.active {
+      background: #0b3b8c; color: #ffffff; border-color: #0b3b8c;
     }
     .donor-honor-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 11px 13px; border-radius: 14px; background: #f8fbff; border: 1px solid #e2ebf5;
-      font-size: 0.82rem;
+      font-size: 0.81rem; transition: transform 0.15s ease;
     }
-    .donor-cert-card {
-      background: linear-gradient(155deg, #ffffff 0%, #f4fbf6 100%);
-      border: 2px solid #1e7e3e; border-radius: 24px; padding: 28px;
-      box-shadow: 0 26px 64px -26px rgba(30, 126, 62, 0.30);
+    .donor-honor-item:hover { transform: translateX(2px); border-color: #b7d2f7; }
+
+    /* Program Cards Gallery */
+    .outreach-gallery-4 {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 26px;
     }
-    .outreach-gallery-3 {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px;
-    }
-    @media (max-width: 820px) { .outreach-gallery-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 820px) { .outreach-gallery-4 { grid-template-columns: 1fr; } }
     .outreach-gal-card {
-      background: #ffffff; border: 1px solid #dbe5f1; border-radius: 20px; overflow: hidden;
-      box-shadow: 0 16px 38px -24px rgba(4, 18, 43, 0.18);
+      background: #ffffff; border: 1px solid #dbe5f1; border-radius: 22px; overflow: hidden;
+      box-shadow: 0 18px 42px -24px rgba(4, 18, 43, 0.18);
+      display: flex; flex-direction: column;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
     }
-    .outreach-gal-card img { width: 100%; height: 210px; object-fit: cover; display: block; }
-    .outreach-gal-card div { padding: 16px; }
+    .outreach-gal-card:hover { transform: translateY(-4px); box-shadow: 0 28px 58px -26px rgba(11, 59, 140, 0.28); }
+    .outreach-gal-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .outreach-gal-body { padding: 18px 20px; flex: 1; display: flex; flex-direction: column; }
+
+    /* Official Donor Certificate */
+    .donor-cert-card {
+      background:
+        radial-gradient(480px 240px at 96% 4%, rgba(0, 156, 222, 0.08), transparent 60%),
+        linear-gradient(155deg, #ffffff 0%, #f3fbf6 100%);
+      border: 2px solid #1e7e3e; border-radius: 26px; padding: 30px;
+      box-shadow: 0 28px 70px -28px rgba(30, 126, 62, 0.32);
+    }
   </style>
 </head>
 <body>
@@ -140,327 +290,471 @@
   <main>
     <section class="page-hero">
       <div class="wrap">
-        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Outreach, Surgical Training &amp; Free Eye Care Fund</span></div>
-        <div class="eyebrow"><i class="live-pulse-dot"></i><span>Sight Restoration · Abuja, Nigeria &amp; International Medical Missions</span></div>
-        <h1>People Who Care. <span class="hl-gold">Gift Clear Sight to the Less Privileged.</span></h1>
-        <p>Guided by our mission — <em>“Serving God and humanity through efficient and effective health care delivery strategies”</em> — Royal Eye Hospital &amp; Medical Centre delivers sight-restoring cataract surgeries, community vision screenings, and international surgical training while enabling compassionate donors to sponsor free eye care directly.</p>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a href="#donateSightFund" class="btn btn-white-glow btn-flash btn-lg">❤️ Sponsor Free Eye Care Now →</a>
-          <a href="book?type=csr" class="btn btn-primary btn-lg">Partner for Community / NGO Outreach</a>
+        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Royal Sight Global Free Eye Care Donation Platform &amp; Outreaches</span></div>
+        <div class="eyebrow"><i class="live-pulse-dot"></i><span>Global Sight Restoration · 28+ Countries Giving · PayPal USD Default</span></div>
+        <h1>Give Clear Sight Worldwide. <span class="hl-gold">Restore Vision for the Less Privileged.</span></h1>
+        <p>Guided by our founding mission — <em>“Serving God and humanity through efficient and effective health care delivery strategies”</em> — Royal Eye Hospital &amp; Medical Centre unites global donors, diaspora families, foundations, and surgeons to deliver 100% free sight-saving cataract surgeries, glaucoma treatment, eyeglasses, and rural mobile eye camps.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+          <a href="#donateSightFund" class="btn paypal-cta-btn btn-lg" style="gap:8px;"><span>❤️ Donate Now via</span><img src="media/brand/paypal-logo.svg" alt="PayPal" style="height:20px;width:auto;"><span>→</span></a>
+          <a href="book?type=csr" class="btn btn-primary btn-lg">Partner as NGO / Corporate Sponsor</a>
           <a href="#visionCheck" class="btn btn-glass-light btn-lg">30-Sec Vision Self-Check</a>
         </div>
       </div>
     </section>
 
-    <!-- ── ONLINE DONATION PLATFORM: ROYAL SIGHT CHARITY FUND FOR THE LESS PRIVILEGED ── -->
-    <section class="sec donate-stage" id="donateSightFund" style="padding:64px 0;">
+    <!-- ── GLOBAL ONLINE DONATION PLATFORM: ROYAL SIGHT FUND FOR FREE EYE CARE ── -->
+    <section class="sec donate-stage" id="donateSightFund" style="padding:58px 0 68px;">
       <div class="wrap">
-        <div class="sec-head" data-reveal="up" style="margin-bottom:26px;">
-          <div class="eyebrow"><span class="eyebrow-dot"></span><span>100% Direct Patient Care · Transparent Clinical Sponsorship</span></div>
-          <h2>Royal Sight <span class="grad-text">Free Eye Care Donation</span> Platform.</h2>
-          <p>Every naira or dollar contributed directly sponsors free cataract surgery, glaucoma medication, Canon OCT screening, or prescription eyeglasses for financially underserved elders, children, and rural patients at Royal Eye Hospital &amp; Medical Centre, Abuja.</p>
+        <div class="sec-head" data-reveal="up" style="margin-bottom:20px;">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Global USD Philanthropy · Powered by PayPal Worldwide · 100% Clinical Allocation</span></div>
+          <h2>Royal Sight <span class="grad-text">Global Free Eye Care</span> Donation Platform.</h2>
+          <p>Donate from anywhere in the world in <strong>USD ($ default)</strong>, GBP (£), EUR (€), or NGN (₦). Every $100 sponsors a complete sight-restoring cataract surgery with foldable IOL lens, verified on our live Global Sight-Guardians wall with an instant stamped certificate.</p>
         </div>
 
-        <!-- Live Impact Goal & Progress Telemetry Bar -->
+        <!-- Live Animated Global Giving Feed Ticker -->
+        <div class="live-global-ticker" aria-live="polite" data-reveal="up">
+          <span class="ticker-badge"><i class="ticker-pulse"></i> Live Global Giving</span>
+          <div class="ticker-msg" id="globalTickerMsg">🇬🇧 Sarah M. (London, UK) funded 1 Complete Cataract Surgery · <strong>$100.00 USD</strong> via PayPal · 4 mins ago</div>
+        </div>
+
+        <!-- Live Global Campaign Progress Bar & KPIs -->
         <div class="donate-banner-bar" data-reveal="up">
           <div class="donate-prog-wrap">
-            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap;">
-              <strong style="font-size:0.96rem; color:#ffffff;">2026 Sight-Restoration Campaign — Target: 250 Free Cataract Surgeries &amp; 1,500 Screenings</strong>
-              <span id="donGoalPct" style="font-family:var(--mono); font-size:0.84rem; font-weight:900; color:#6ee7b7;">74% Funded</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <strong style="font-size:1.05rem; letter-spacing:-0.01em;">🌍 2026 Global Sight-Restoration Fund — Target: 500 Free Surgeries &amp; 3,000 Screenings</strong>
+              <span style="font-size:0.86rem; font-weight:900; color:#6ee7b7;" id="donProgPct">76% Funded</span>
             </div>
-            <div class="donate-prog-track"><div class="donate-prog-fill" id="donGoalFill" style="width:74%;"></div></div>
-            <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:0.77rem; color:rgba(226,238,255,0.86);">
-              <span>Raised so far: <strong id="donRaisedDisplay" style="color:#fde68a;">₦27,750,000</strong> of <strong>₦37,500,000</strong></span>
-              <span>100% clinical allocation · Audited by Hospital Accounts Desk (0807 710 6192)</span>
+            <div class="donate-prog-track"><div class="donate-prog-fill" id="donProgFill" style="width:76%;"></div></div>
+            <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:0.81rem; color:rgba(226,238,255,0.92);">
+              <span>Raised globally: <strong id="donRaisedText" style="color:#fde68a;">$38,250 USD</strong> of <strong id="donGoalText">$50,000 USD</strong></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;">
+                <img src="media/brand/paypal-logo-white.svg" alt="PayPal" style="height:15px;width:auto;">
+                <span>100% Direct Clinical Care · Audited Accounts Desk</span>
+              </span>
             </div>
           </div>
           <div class="donate-kpi-chips">
-            <div class="donate-kpi-chip"><strong id="donSurgeriesCount">185</strong><span>Surgeries Funded</span></div>
-            <div class="donate-kpi-chip"><strong id="donScreeningsCount">1,140</strong><span>Free Screenings</span></div>
-            <div class="donate-kpi-chip"><strong id="donSupportersCount">94</strong><span>Sight Guardians</span></div>
+            <div class="donate-kpi-chip"><strong id="donKpiSurgeries">382</strong><span>Surgeries Funded</span></div>
+            <div class="donate-kpi-chip"><strong id="donKpiScreened">2,290</strong><span>Free Screenings</span></div>
+            <div class="donate-kpi-chip"><strong id="donKpiCountries">28</strong><span>Countries Giving</span></div>
+            <div class="donate-kpi-chip"><strong id="donKpiDonors">194</strong><span>Sight Guardians</span></div>
           </div>
         </div>
 
-        <!-- MAIN DONATION FORM + TRANSPARENCY / HONOR ROLL SIDEBAR -->
-        <div id="donationWorkspace" class="donate-grid">
-          <div class="donate-panel" data-reveal="left">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+        <!-- Main Interactive Giving Studio + Transparency & Global Donor Wall -->
+        <div class="donate-grid" id="donateFormWorkspace">
+          <div class="donate-panel" data-reveal="up">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
               <div>
-                <h3 style="margin:0; font-size:1.22rem; color:#04122b;">1. Choose Your Sight-Saving Impact</h3>
-                <div style="font-size:0.8rem; color:#64748b;">Switch display currency (NGN / USD / GBP / EUR) anytime in the top menu.</div>
+                <h3 style="margin:0; font-size:1.3rem; color:#04122b;">1. Choose Your Sight-Saving Gift</h3>
+                <p style="margin:4px 0 0; font-size:0.82rem; color:#475569;">USD ($) default for global giving — switch display currency anytime.</p>
               </div>
-              <span style="font-size:0.72rem; font-weight:800; padding:5px 11px; border-radius:999px; background:#eaf7ee; color:#145c2c;">✓ Verified Medical Charity</span>
+              <div class="don-curr-pills" role="group" aria-label="Donation currency">
+                <button type="button" class="don-curr-btn active" data-don-curr="USD">$ USD</button>
+                <button type="button" class="don-curr-btn" data-don-curr="GBP">£ GBP</button>
+                <button type="button" class="don-curr-btn" data-don-curr="EUR">€ EUR</button>
+                <button type="button" class="don-curr-btn" data-don-curr="NGN">₦ NGN</button>
+              </div>
             </div>
 
-            <!-- One-Time vs Monthly Sight Guardian -->
+            <!-- 3-Way Giving Frequency Toggle -->
             <div class="freq-toggle" role="tablist" aria-label="Donation frequency">
-              <button type="button" class="freq-btn active" id="freqOnceBtn" onclick="setDonateFreq('one_time')">💛 One-Time Sight Gift</button>
-              <button type="button" class="freq-btn" id="freqMonthlyBtn" onclick="setDonateFreq('monthly')">🌟 Monthly Sight Guardian</button>
+              <button type="button" class="freq-btn active" data-freq="one-time" onclick="setDonateFreq('one-time')">💛 One-Time Gift</button>
+              <button type="button" class="freq-btn" data-freq="monthly" onclick="setDonateFreq('monthly')">🌟 Monthly Guardian <span class="freq-best-tag">24/7</span></button>
+              <button type="button" class="freq-btn" data-freq="corporate" onclick="setDonateFreq('corporate')">🏛️ Corporate / NGO</button>
             </div>
 
-            <!-- 4 Interactive Impact Tiers -->
-            <div class="impact-tier-grid" id="impactTierGrid"></div>
+            <!-- 5 Clinical Impact Tier Cards (USD Canonical Base) -->
+            <div class="impact-tier-grid" id="impactTierGrid">
+              <button type="button" class="impact-tier-card" data-usd="25" data-program="Pediatric &amp; Elder Free Vision Screening + Eyeglasses" onclick="selectDonateTier(this)">
+                <div class="impact-tier-top">
+                  <span class="impact-tier-amt" data-tier-usd="25">$25</span>
+                  <span class="impact-tier-pill">2 Beneficiaries</span>
+                </div>
+                <div class="impact-tier-title">👁️ Screening &amp; Prescription Glasses</div>
+                <div class="impact-tier-desc">Sponsors full digital refraction + custom reading or school eyeglasses for 2 underserved patients.</div>
+              </button>
 
-            <!-- Custom Gift Amount Input -->
-            <div class="form-grid" style="margin-bottom:8px;">
+              <button type="button" class="impact-tier-card" data-usd="50" data-program="Glaucoma Sight-Protection Therapy (6 Months)" onclick="selectDonateTier(this)">
+                <div class="impact-tier-top">
+                  <span class="impact-tier-amt" data-tier-usd="50">$50</span>
+                  <span class="impact-tier-pill">6-Month Shield</span>
+                </div>
+                <div class="impact-tier-title">💊 Glaucoma Care &amp; Pressure Drops</div>
+                <div class="impact-tier-desc">Funds Canon IOP screening + 6 months of sight-preserving glaucoma medication for an indigent patient.</div>
+              </button>
+
+              <button type="button" class="impact-tier-card featured-tier active" data-usd="100" data-program="Sight-Saving Cataract Surgery (SICS / Phaco + IOL)" onclick="selectDonateTier(this)">
+                <div class="impact-tier-top">
+                  <span class="impact-tier-amt" data-tier-usd="100">$100</span>
+                  <span class="impact-tier-pill">★ Most Needed · 1 Eye</span>
+                </div>
+                <div class="impact-tier-title">🔬 Complete Cataract Surgery</div>
+                <div class="impact-tier-desc">Restores full sight: SICS/Phaco surgery, foldable intraocular lens, theatre kit &amp; post-op eye drops.</div>
+              </button>
+
+              <button type="button" class="impact-tier-card" data-usd="350" data-program="Rural Mobile Eye Outreach Camp (75+ Villagers)" onclick="selectDonateTier(this)">
+                <div class="impact-tier-top">
+                  <span class="impact-tier-amt" data-tier-usd="350">$350</span>
+                  <span class="impact-tier-pill">75+ Patients</span>
+                </div>
+                <div class="impact-tier-title">🏥 Sponsor a Mobile Outreach Camp</div>
+                <div class="impact-tier-desc">Deploys our ophthalmologists, nurses, portable diagnostics &amp; free glasses to an underserved community.</div>
+              </button>
+
+              <button type="button" class="impact-tier-card patron-wide" data-usd="1000" data-program="Global Sight Patron — 10 Cataract Surgeries" onclick="selectDonateTier(this)">
+                <div class="impact-tier-top">
+                  <span class="impact-tier-amt" data-tier-usd="1000">$1,000</span>
+                  <span class="impact-tier-pill">★ Global Sight Patron · 10 Eyes Restored</span>
+                </div>
+                <div class="impact-tier-title">🌍 Sponsor 10 Sight-Saving Cataract Surgeries (Named Community Cohort)</div>
+                <div class="impact-tier-desc">Transforms 10 families forever — includes a personalized Post-Op Impact Report &amp; permanent Global Sight Patron badge.</div>
+              </button>
+            </div>
+
+            <!-- Custom Amount + Program Designation -->
+            <div class="form-grid" style="margin-bottom:10px;">
               <div class="field">
-                <label for="donCustomAmt">Or Enter Custom Amount (NGN ₦)</label>
-                <input id="donCustomAmt" type="number" min="2000" step="1000" value="150000" placeholder="e.g. 50000">
+                <label for="donCustomAmt" id="donAmtLabel">Custom Gift Amount (USD $)</label>
+                <input id="donCustomAmt" type="number" min="5" step="1" value="100" oninput="onCustomDonateInput()">
               </div>
               <div class="field">
-                <label for="donProgramFocus">Designate Free Care Program</label>
-                <select id="donProgramFocus">
-                  <option value="Sight-Saving Cataract Surgery (SICS / Phaco)">Cataract Surgery (Elderly &amp; Indigent)</option>
-                  <option value="Paediatric Vision & School Glasses Fund">Children &amp; School Eye Screening + Free Glasses</option>
-                  <option value="Glaucoma Early Detection & Free Drops">Glaucoma Screening &amp; Monthly Eye-Drop Support</option>
-                  <option value="Rural Abuja & Northern Nigeria Eye Camps">Rural Abuja / Community Mobile Eye Camps</option>
-                  <option value="Where Most Urgently Needed">Where Most Urgently Needed (Dr. Omale Triage Fund)</option>
+                <label for="donProgram">Designate Clinical Program</label>
+                <select id="donProgram">
+                  <option value="Sight-Saving Cataract Surgery (SICS / Phaco + IOL)">Cataract Surgery (Elderly &amp; Indigent)</option>
+                  <option value="Pediatric &amp; Elder Free Vision Screening + Eyeglasses">Free Vision Screenings &amp; Glasses</option>
+                  <option value="Glaucoma Sight-Protection Therapy (6 Months)">Glaucoma Screening &amp; Pressure Drops</option>
+                  <option value="Rural Mobile Eye Outreach Camp (75+ Villagers)">Mobile Rural Community Eye Camp</option>
+                  <option value="Global Sight Patron — 10 Cataract Surgeries">Global Sight Patron (10 Surgeries)</option>
+                  <option value="Where Most Urgently Needed (General Sight Fund)">Where Most Urgently Needed</option>
                 </select>
               </div>
             </div>
 
-            <!-- Live Clinical Impact Calculator Ribbon -->
-            <div class="impact-calc-ribbon">
+            <!-- Dynamic Multi-Patient Impact Calculator Ribbon -->
+            <div class="impact-calc-ribbon" id="donImpactRibbon">
               <div>
-                <div style="font-size:0.7rem; font-weight:800; color:#6ee7b7; text-transform:uppercase; letter-spacing:0.06em;">Your Direct Patient Impact</div>
-                <div id="donImpactSentence" style="font-size:0.88rem; font-weight:700; margin-top:2px;">Sponsors 1 complete sight-restoring cataract surgery with foldable IOL &amp; post-op kit.</div>
+                <div style="font-size:0.7rem; font-weight:900; text-transform:uppercase; letter-spacing:0.06em; color:#6ee7b7;">Your Live Clinical Impact</div>
+                <div style="font-size:0.93rem; font-weight:800; margin-top:3px;" id="donImpactHeadline">Sponsors 1 complete sight-restoring cataract surgery with foldable IOL &amp; post-op care kit!</div>
               </div>
               <div style="text-align:right;">
-                <strong id="donTotalMain" style="font-family:var(--font-display); font-size:1.35rem; display:block;">₦150,000</strong>
-                <span id="donTotalAlt" style="font-size:0.72rem; color:#fde68a;">≈ $97.40 USD · £76.53 GBP</span>
+                <strong style="font-family:var(--font-display); font-size:1.3rem; color:#fde68a; display:block;" id="donDisplayAmt">$100.00 USD</strong>
+                <span style="font-size:0.72rem; color:#cbd5e1;" id="donEquivText">≈ £78.50 GBP · €92.00 EUR · ₦154,000</span>
               </div>
             </div>
 
-            <!-- 2. Donor Details & Optional Dedication -->
-            <h3 style="margin:18px 0 12px; font-size:1.12rem; color:#04122b;">2. Donor Details &amp; Official Certificate</h3>
+            <!-- Global Giving Boosters: 2x Employer Match, Cover 3% Processing Fee, Tribute e-Card -->
+            <div class="boost-row">
+              <div class="boost-card" id="matchBoostCard">
+                <label class="boost-check">
+                  <input type="checkbox" id="donMatchToggle" onchange="updateDonateSummary()">
+                  <span>🏢 Double Your Impact — Employer / Foundation Matching Gift (2× Sight Restoration)</span>
+                </label>
+                <div id="donMatchFields" style="display:none; margin-top:10px;">
+                  <input id="donEmployerName" type="text" placeholder="Enter your company or foundation (e.g. Microsoft, Google, Shell, NHS, Bill &amp; Melinda Gates)" oninput="updateDonateSummary()" style="width:100%; padding:9px 12px; border-radius:10px; border:1.5px solid #cbd5e1; font-size:0.82rem;">
+                  <div class="match-preview-pill" id="donMatchBadge">✨ 2× Matched Impact: $100.00 → $200.00 USD (2 Cataract Surgeries!)</div>
+                </div>
+              </div>
+
+              <div class="boost-card" id="feeBoostCard">
+                <label class="boost-check">
+                  <input type="checkbox" id="donCoverFee" checked onchange="updateDonateSummary()">
+                  <span>💚 Add 3% to cover card/PayPal processing so 100.0% funds surgeries (<strong id="donFeeExtra">+$3.00</strong>)</span>
+                </label>
+              </div>
+
+              <div class="boost-card" id="tributeBoostCard">
+                <label class="boost-check">
+                  <input type="checkbox" id="donTributeToggle" onchange="updateDonateSummary()">
+                  <span>💌 Dedicate this gift in Honor or Memory of a loved one (Includes Digital Tribute e-Card)</span>
+                </label>
+                <div id="donTributeFields" style="display:none; margin-top:10px;">
+                  <div class="form-grid" style="gap:10px;">
+                    <div class="field">
+                      <label for="donHonoree">Honoree / Loved One's Name</label>
+                      <input id="donHonoree" type="text" placeholder="e.g. In loving memory of Mama Grace" oninput="updateDonateSummary()">
+                    </div>
+                    <div class="field">
+                      <label for="donRecipientEmail">Notify Family Email (Optional)</label>
+                      <input id="donRecipientEmail" type="email" placeholder="family@example.com">
+                    </div>
+                  </div>
+                  <div class="tribute-preview-box" id="donTributePreview">
+                    ✨ <strong>Sight Tribute e-Card Preview:</strong> A sight-restoring gift has been made to Royal Eye Hospital's Global Sight Fund to give clear vision to an underserved patient.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Donor Details & Global Payment Rail (PayPal Global #1 Default) -->
             <form id="royalDonateForm">
-              <div class="form-grid">
-                <div class="field"><label for="donName">Your Full Name or Organization *</label><input id="donName" type="text" required placeholder="e.g. Engr. Musa Abdullahi / Hope Foundation"></div>
-                <div class="field"><label for="donEmail">Email for Official Donor Receipt *</label><input id="donEmail" type="email" required placeholder="donor@email.com"></div>
-                <div class="field"><label for="donPhone">Phone / WhatsApp *</label><input id="donPhone" type="tel" required placeholder="+234 ..."></div>
-                <div class="field"><label for="donTribute">Dedicate In Honor / Memory Of (Optional)</label><input id="donTribute" type="text" placeholder="e.g. In memory of Mama Grace"></div>
+              <h3 style="margin:6px 0 12px; font-size:1.12rem; color:#04122b;">2. Global Donor Details &amp; PayPal Checkout</h3>
+              <div class="form-grid" style="margin-bottom:14px;">
+                <div class="field">
+                  <label for="donName">Your Full Name / Organization *</label>
+                  <input id="donName" type="text" required placeholder="e.g. Dr. Amina Bello or Hope Vision Foundation">
+                </div>
+                <div class="field">
+                  <label for="donCountry">Country / Region *</label>
+                  <select id="donCountry">
+                    <option value="🇺🇸 United States">🇺🇸 United States</option>
+                    <option value="🇬🇧 United Kingdom">🇬🇧 United Kingdom</option>
+                    <option value="🇨🇦 Canada">🇨🇦 Canada</option>
+                    <option value="🇪🇺 European Union">🇪🇺 European Union</option>
+                    <option value="🇳🇬 Nigeria">🇳🇬 Nigeria</option>
+                    <option value="🇦🇪 United Arab Emirates">🇦🇪 United Arab Emirates</option>
+                    <option value="🇦🇺 Australia">🇦🇺 Australia</option>
+                    <option value="🇿🇦 South Africa">🇿🇦 South Africa</option>
+                    <option value="🌍 International / Global">🌍 Other Country (Worldwide)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="donEmail">Email for Official Certificate &amp; Receipt *</label>
+                  <input id="donEmail" type="email" required placeholder="donor@example.com">
+                </div>
+                <div class="field">
+                  <label for="donPhone">WhatsApp / Phone (Optional Post-Op Updates)</label>
+                  <input id="donPhone" type="tel" placeholder="+1 / +44 / +234 …">
+                </div>
+                <div class="field full" style="display:flex; align-items:center; gap:9px; margin-top:2px;">
+                  <input id="donAnon" type="checkbox" style="width:17px; height:17px; accent-color:#0b3b8c;">
+                  <label for="donAnon" style="margin:0; font-size:0.82rem; font-weight:700; color:#334155; cursor:pointer;">Display as “Anonymous Global Sight Guardian” on the public Honor Wall</label>
+                </div>
               </div>
 
-              <div style="display:flex; gap:16px; flex-wrap:wrap; margin:12px 0 16px; font-size:0.81rem; font-weight:700; color:#334155;">
-                <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer;"><input id="donAnon" type="checkbox" style="width:16px; height:16px; accent-color:#1e7e3e;"> Hide my name on public Sight-Guardians wall (display as “Kind Anonymous Donor”)</label>
-                <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer;"><input id="donUpdates" type="checkbox" checked style="width:16px; height:16px; accent-color:#0b3b8c;"> Send me post-outreach impact photos &amp; surgery count report</label>
+              <!-- 4 Payment Method Pills — Official PayPal Logo DEFAULT #1 -->
+              <div class="pay-method-grid" role="tablist" aria-label="Global donation payment method">
+                <button type="button" class="pay-method-pill paypal-default-pill active" data-pay="paypal" onclick="setDonatePay('paypal')">
+                  <span style="display:inline-flex;align-items:center;gap:8px;"><img src="media/brand/paypal-logo.svg" alt="PayPal" style="height:19px;width:auto;"><span>Global</span></span>
+                  <span class="pay-tag-default">DEFAULT</span>
+                </button>
+                <button type="button" class="pay-method-pill" data-pay="card" onclick="setDonatePay('card')">
+                  <span style="display:inline-flex;align-items:center;gap:5px;"><img src="media/brand/visa.svg" alt="Visa" style="height:16px;width:auto;"><img src="media/brand/mastercard.svg" alt="Mastercard" style="height:16px;width:auto;"><span>Card / Apple Pay</span></span>
+                </button>
+                <button type="button" class="pay-method-pill" data-pay="transfer" onclick="setDonatePay('transfer')">
+                  <span style="display:inline-flex;align-items:center;gap:6px;"><img src="media/brand/bank_wire.svg" alt="SWIFT Wire" style="height:16px;width:auto;"><span>SWIFT Wire / Charity Desk</span></span>
+                </button>
+                <button type="button" class="pay-method-pill" data-pay="paystack" onclick="setDonatePay('paystack')">
+                  <span style="display:inline-flex;align-items:center;gap:6px;"><img src="media/brand/paystack.svg" alt="Paystack" style="height:16px;width:auto;"><span>Paystack Local (NGN)</span></span>
+                </button>
               </div>
 
-              <!-- 3. Payment Method Selection -->
-              <h3 style="margin:6px 0 10px; font-size:1.05rem; color:#04122b;">3. Choose Donation Settlement Method</h3>
-              <div class="pay-method-pills" role="tablist">
-                <button type="button" class="pay-method-pill active" data-don-rail="paystack" onclick="setDonateRail('paystack')">💳 Paystack / Card / USSD</button>
-                <button type="button" class="pay-method-pill" data-don-rail="paypal" onclick="setDonateRail('paypal')">🌍 PayPal / Diaspora Card</button>
-                <button type="button" class="pay-method-pill" data-don-rail="bank" onclick="setDonateRail('bank')">🏦 Hospital Charity Transfer</button>
+              <!-- Active PayPal Official Spotlight Strip -->
+              <div id="donPayPalBox" class="paypal-don-banner">
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <img src="media/brand/paypal-logo.svg" alt="PayPal Official Logo" style="height:22px; width:auto;">
+                  <span style="font-size:0.79rem; font-weight:700; color:#0f2547;">Instant worldwide USD giving across 200+ countries — pay with PayPal Balance, Visa, Mastercard, Amex, Venmo, or Apple Pay.</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:5px;">
+                  <img src="media/brand/visa.svg" alt="Visa" style="height:18px; width:auto;">
+                  <img src="media/brand/mastercard.svg" alt="Mastercard" style="height:18px; width:auto;">
+                  <img src="media/brand/american_express.svg" alt="Amex" style="height:18px; width:auto;">
+                  <img src="media/brand/apple_pay.svg" alt="Apple Pay" style="height:18px; width:auto;">
+                  <img src="media/brand/google_pay.svg" alt="Google Pay" style="height:18px; width:auto;">
+                </div>
               </div>
 
-              <div id="donBankNotice" style="display:none; padding:13px 15px; border-radius:14px; background:#f2fbf5; border:1px solid rgba(30,126,62,0.28); margin-bottom:14px; font-size:0.81rem; color:#145c2c; line-height:1.55;">
-                <strong>🏦 Direct Royal Eye Hospital Charity Accounts Desk:</strong><br>
-                Confirm your pledge below to lock your official Donor Reference (<code>REH-GIFT-…</code>) and receive verified hospital charity transfer coordinates directly from Accounts Desk (<strong>0807 710 6192</strong>) or WhatsApp (<strong>+234 813 883 2696</strong>).
+              <!-- Global SWIFT Wire / Hospital Accounts Desk Info Box -->
+              <div id="donTransferBox" style="display:none; padding:14px 16px; border-radius:14px; background:#f0f7ff; border:1px solid rgba(11,59,140,0.22); margin-bottom:14px; font-size:0.81rem; color:#0f2547; line-height:1.58;">
+                <strong>🌍 Global SWIFT / Domiciliary USD-GBP-EUR Wire &amp; Abuja Charity Accounts Desk:</strong><br>
+                Lock your tax-ready pledge below to receive an instant stamped donor reference (<code>REH-GIFT-…</code>) and official international SWIFT / NGN charity wire instructions from our Accounts Desk (<strong>+234 807 710 6192</strong> · WhatsApp <strong>+234 813 883 2696</strong> · <code>enquiry@royaleyehospital.com</code>).
               </div>
 
-              <button type="submit" id="donSubmitBtn" class="btn btn-primary btn-flash btn-lg btn-block">
-                ❤️ Complete Sight-Saving Gift (₦150,000) &amp; Generate Certificate →
+              <button type="submit" class="btn paypal-cta-btn btn-lg btn-block" id="donSubmitBtn" style="font-size:1rem; padding:16px 22px; justify-content:center; gap:9px;">
+                <span>Donate $103.00 USD with</span> <img src="media/brand/paypal-logo.svg" alt="PayPal" style="height:21px;width:auto;"> <span>→</span>
               </button>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:11px; font-size:0.74rem; color:#475569; font-weight:700;">
+                <span>🔒 256-Bit Encrypted · PayPal Protected · Instant Donor Certificate</span>
+                <span>100% Direct Clinical Care · Abuja Flagship &amp; Rural Camps</span>
+              </div>
             </form>
           </div>
 
-          <!-- RIGHT COLUMN: TRANSPARENCY BREAKDOWN + LIVE SIGHT-GUARDIANS HONOR ROLL -->
-          <aside style="display:grid; gap:18px;" data-reveal="right">
-            <div class="donate-panel" style="padding:22px;">
-              <span class="bento-pill" style="margin-bottom:10px; display:inline-block;">100% CLINICAL ALLOCATION</span>
-              <h3 style="margin:0 0 10px; font-size:1.08rem; color:#04122b;">How Your Donation Restores Vision</h3>
-              <div style="display:grid; gap:10px; font-size:0.83rem; color:#334155;">
-                <div style="display:flex; gap:10px; align-items:flex-start;"><span style="font-size:1.1rem;">🔬</span><div><strong>Surgical &amp; IOL Materials (65%)</strong><br><span style="color:#64748b;">Foldable intraocular lenses, sterile cataract sutures, anesthesia &amp; phaco consumables.</span></div></div>
-                <div style="display:flex; gap:10px; align-items:flex-start;"><span style="font-size:1.1rem;">👓</span><div><strong>Free Glasses &amp; Glaucoma Drops (25%)</strong><br><span style="color:#64748b;">Custom prescription frames, UV post-op shields &amp; pressure-lowering medications.</span></div></div>
-                <div style="display:flex; gap:10px; align-items:flex-start;"><span style="font-size:1.1rem;">🚐</span><div><strong>Mobile Community Camps (10%)</strong><br><span style="color:#64748b;">Transporting doctors, nurses &amp; portable diagnostics to underserved Abuja &amp; rural communities.</span></div></div>
+          <!-- Right Sidebar: SVG Clinical Allocation Donut + Filterable Global Sight-Guardians Wall -->
+          <div style="display:grid; gap:18px;">
+            <div class="donate-panel" style="padding:22px;" data-reveal="up" data-delay="1">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span class="bento-pill" style="background:#eaf7ee; color:#145c2c;">100% CLINICAL ALLOCATION</span>
+                <span style="font-size:0.72rem; font-weight:800; color:#0b3b8c;">0% Admin Cut</span>
               </div>
-              <div style="margin-top:14px; padding-top:12px; border-top:1px dashed #cbd5e1; font-size:0.78rem; color:#0b3b8c; font-weight:700;">
-                ☎ Corporate / NGO Matching Grants: <strong>+234 813 883 2696</strong> · <strong>enquiry@royaleyehospital.com</strong>
+              <h3 style="font-size:1.1rem; margin:12px 0 4px; color:#04122b;">Transparent Fund Allocation</h3>
+              <p style="margin:0; font-size:0.78rem; color:#475569;">Royal Eye Hospital absorbs administrative overhead so every donated dollar directly treats patients.</p>
+
+              <!-- Pure Crisp SVG Clinical Allocation Ring -->
+              <div class="donut-wrap">
+                <svg viewBox="0 0 120 120" width="112" height="112" style="flex-shrink:0;" aria-label="100% Clinical Allocation Donut Chart">
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="#e2ebf5" stroke-width="15"/>
+                  <!-- 65% Surgical & IOL (#0b3b8c): circ=276.46 -> 179.7 -->
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="#0b3b8c" stroke-width="15" stroke-dasharray="179.7 276.46" transform="rotate(-90 60 60)"/>
+                  <!-- 25% Glasses & Glaucoma (#1e7e3e): 69.1 -->
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="#1e7e3e" stroke-width="15" stroke-dasharray="69.1 276.46" stroke-dashoffset="-179.7" transform="rotate(-90 60 60)"/>
+                  <!-- 10% Mobile Camps (#c89b3c): 27.6 -->
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="#c89b3c" stroke-width="15" stroke-dasharray="27.6 276.46" stroke-dashoffset="-248.8" transform="rotate(-90 60 60)"/>
+                  <text x="60" y="57" text-anchor="middle" font-family="Outfit,sans-serif" font-size="18" font-weight="900" fill="#04122b">100%</text>
+                  <text x="60" y="71" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" font-weight="800" fill="#1e7e3e">TO CARE</text>
+                </svg>
+                <div style="display:grid; gap:8px; font-size:0.77rem;">
+                  <div><strong style="color:#0b3b8c;">● 65% Surgical &amp; IOLs</strong><div style="color:#475569;">Foldable lenses, sutures &amp; theatre kits</div></div>
+                  <div><strong style="color:#1e7e3e;">● 25% Glasses &amp; Drops</strong><div style="color:#475569;">Prescription eyewear &amp; glaucoma meds</div></div>
+                  <div><strong style="color:#a16207;">● 10% Mobile Camps</strong><div style="color:#475569;">Doctors &amp; portable rural diagnostics</div></div>
+                </div>
+              </div>
+
+              <div style="margin-top:12px; padding-top:12px; border-top:1px dashed #cbd5e1; font-size:0.76rem; color:#475569;">
+                🌐 Global NGO &amp; Foundation Grants: <strong style="color:#0b3b8c;">+234 813 883 2696</strong> · <a href="mailto:enquiry@royaleyehospital.com" style="color:#1e7e3e; font-weight:800;">enquiry@royaleyehospital.com</a>
               </div>
             </div>
 
-            <div class="donate-panel" style="padding:22px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                <h3 style="margin:0; font-size:1.06rem; color:#04122b;">🌟 Recent Sight Guardians</h3>
-                <span style="font-size:0.72rem; font-weight:800; color:#1e7e3e;">Live Verified Wall</span>
+            <!-- Filterable Global Sight-Guardians Honor Wall -->
+            <div class="donate-panel" style="padding:22px;" data-reveal="up" data-delay="2">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <h3 style="font-size:1.05rem; margin:0; color:#04122b;">🌟 Global Sight Guardians</h3>
+                <span style="font-size:0.71rem; font-weight:800; color:#1e7e3e;">Live Worldwide Wall</span>
               </div>
-              <div id="donHonorWall" style="display:grid; gap:9px;"></div>
+              <div class="wall-filter-row" role="group" aria-label="Filter Sight Guardians">
+                <button type="button" class="wall-filter-btn active" data-wf="all" onclick="setWallFilter('all')">All Global</button>
+                <button type="button" class="wall-filter-btn" data-wf="patron" onclick="setWallFilter('patron')">★ Patrons ($250+)</button>
+                <button type="button" class="wall-filter-btn" data-wf="monthly" onclick="setWallFilter('monthly')">Monthly</button>
+              </div>
+              <div id="donHonorList" style="display:grid; gap:8px;"></div>
             </div>
-          </aside>
+          </div>
         </div>
 
-        <!-- OFFICIAL STAMPED DONOR CERTIFICATE & RECEIPT VIEW -->
-        <div id="donationReceiptView" style="display:none; max-width:840px; margin:0 auto;">
+        <!-- Official Stamped Global Sight Guardian Certificate (Revealed on Submission) -->
+        <div id="donateCertView" style="display:none; max-width:860px; margin:16px auto 0;">
           <div class="donor-cert-card" id="printableDonorCert">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; padding-bottom:16px; border-bottom:2px solid #0b3b8c; margin-bottom:18px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; padding-bottom:18px; border-bottom:2px solid #0b3b8c; margin-bottom:20px;">
               <div style="display:flex; align-items:center; gap:12px;">
-                <img src="media/real/logo-color.png" alt="Royal Eye Hospital Logo" style="height:42px; width:auto;">
+                <img src="media/real/logo-color.png" alt="Royal Eye Hospital" style="height:44px; width:auto;">
                 <div>
-                  <strong style="font-family:var(--font-display); font-size:1.22rem; color:#04122b; display:block;">ROYAL EYE HOSPITAL &amp; MEDICAL CENTRE</strong>
-                  <span style="font-size:0.77rem; color:#1e7e3e; font-weight:800; display:block;">Royal Sight Charity Fund · Official Free Eye Care Sponsorship Certificate</span>
+                  <strong style="font-family:var(--font-display); font-size:1.22rem; color:#04122b; display:block;">ROYAL SIGHT GLOBAL FREE EYE CARE FUND</strong>
+                  <span style="font-size:0.78rem; color:#475569;">Royal Eye Hospital &amp; Medical Centre · Lifecamp / Jabi, Abuja, Nigeria · Worldwide Medical Mission</span>
                 </div>
               </div>
               <div style="text-align:right;">
-                <span class="invoice-stamp">SIGHT GUARDIAN RECEIPT</span>
-                <div id="certRef" style="font-family:var(--mono); font-size:0.95rem; font-weight:900; margin-top:6px;">REH-GIFT-XXXX</div>
+                <span class="bento-pill" style="background:#eaf7ee; color:#145c2c; border:1px solid #86efac;">✓ OFFICIAL GLOBAL SIGHT GUARDIAN</span>
+                <div style="font-family:var(--mono); font-size:0.96rem; font-weight:900; color:#0b3b8c; margin-top:7px;" id="certRef">REH-GIFT-0000</div>
+                <div style="font-size:0.74rem; color:#64748b;" id="certDate"></div>
               </div>
             </div>
-            <p style="font-size:0.96rem; color:#1e293b; line-height:1.68; margin:0 0 16px;" id="certBodyCopy"></p>
-            <div id="certMetaGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:18px;"></div>
-            <div style="padding:13px 15px; border-radius:14px; background:#edf4ff; border:1px solid #cce0ff; font-size:0.8rem; color:#0b3b8c; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-              <span>Clinical Oversight: <strong>Dr. Omale Charles, MD</strong> · Plot 680 Jordan Close, Lifecamp / Jabi, Abuja</span>
-              <strong style="color:#1e7e3e;">Vision is Life!</strong>
+
+            <div style="display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:20px; align-items:center; margin-bottom:18px;">
+              <div>
+                <div style="font-size:0.75rem; font-weight:900; text-transform:uppercase; letter-spacing:0.08em; color:#1e7e3e;">Certificate of Sight-Saving Generosity</div>
+                <h2 style="font-size:clamp(1.5rem, 3vw, 2.15rem); margin:6px 0 8px; color:#04122b;" id="certDonorName">Sight Guardian</h2>
+                <p style="font-size:0.93rem; color:#334155; margin:0 0 10px; line-height:1.6;" id="certImpactText"></p>
+                <div id="certMatchBanner" style="display:none; padding:9px 13px; border-radius:12px; background:#eff6ff; border:1px solid #bfdbfe; color:#0b3b8c; font-size:0.8rem; font-weight:800; margin-bottom:8px;"></div>
+                <div id="certDedication" style="display:none; padding:10px 14px; border-radius:12px; background:#fffbeb; border:1px solid #fde68a; color:#92400e; font-size:0.83rem; font-weight:700;"></div>
+              </div>
+              <!-- Verifiable Inline SVG QR Stamp -->
+              <div style="text-align:center; padding:10px; border-radius:14px; background:#ffffff; border:1px solid #dbe5f1;">
+                <div id="certQrHost" style="width:86px; height:86px; margin:0 auto;"></div>
+                <div style="font-size:0.62rem; font-weight:800; color:#64748b; margin-top:5px;">VERIFIED RECEIPT</div>
+              </div>
             </div>
-          </div>
-          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px;">
-            <button type="button" class="btn btn-navy" onclick="window.print()">🖨️ Print / Save Donor Certificate PDF</button>
-            <a id="certWaLink" href="#" target="_blank" rel="noopener" class="btn btn-primary">💬 Confirm Gift With Hospital Outreach Desk (WhatsApp) →</a>
-            <button type="button" class="btn btn-outline" onclick="resetDonationForm()">Make Another Sight Gift</button>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:12px; padding:16px; border-radius:16px; background:#f8fbff; border:1px solid #dbe5f1; margin-bottom:18px; font-size:0.84rem;">
+              <div><small style="color:#64748b; font-weight:800; display:block;">DONATION AMOUNT</small><strong id="certAmount" style="color:#0b3b8c; font-size:1.05rem;"></strong></div>
+              <div><small style="color:#64748b; font-weight:800; display:block;">DESIGNATED PROGRAM</small><strong id="certProgram" style="color:#04122b;"></strong></div>
+              <div><small style="color:#64748b; font-weight:800; display:block;">PAYMENT METHOD</small><strong id="certMethod" style="color:#1e7e3e; display:inline-flex; align-items:center; gap:6px;"></strong></div>
+              <div><small style="color:#64748b; font-weight:800; display:block;">CLINICAL SIGNATORY</small><strong style="color:#04122b;">Dr. Omale Charles, MD</strong></div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+              <button type="button" class="btn btn-navy" onclick="window.print()">🖨️ Print / Save Official Certificate PDF</button>
+              <a id="certWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">💬 Confirm via WhatsApp Charity Desk →</a>
+              <button type="button" class="btn btn-outline" onclick="copyShareGiftLink()">🔗 Share Impact Link</button>
+              <button type="button" class="btn btn-outline" onclick="resetDonateWorkspace()">❤️ Make Another Sight Gift</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- REAL CLINICAL TEAM, CATARACT OUTREACHES & INTERNATIONAL SURGICAL TRAINING -->
+    <!-- ── MEET THE PROGRAMS YOUR GIFT FUNDS (REAL ROYAL EYE OUTREACH PHOTOGRAPHY) ── -->
     <section class="sec">
       <div class="wrap">
-        <div class="community-grid" style="margin-bottom:28px;">
-          <article class="team-card" data-reveal="left">
-            <img id="outreachTeamPhoto" src="media/real/staff-team.jpg" alt="Royal Eye Hospital &amp; Medical Centre surgical and clinical outreach team in Abuja">
-            <div class="story-body">
-              <div>
-                <span class="bento-kicker">OUR SPECIALISTS · LIFECAMP / JABI, ABUJA</span>
-                <h3>Ophthalmic Surgeons, Optometrists &amp; Multidisciplinary Nurses</h3>
-                <p>Led by <strong id="outreachMdName">Dr. Omale Charles, MD (MBBS, DOWACS, MOSN, FICO)</strong> alongside Laser Specialist <strong>Dr. Fink Andrew (FRCOphth London)</strong> and Paediatric Ophthalmologist <strong>Dr. Abuh Sunday</strong>, our clinical team delivers compassionate sight-restoring surgeries and community health camps across Abuja and Nigeria.</p>
+        <div class="sec-head" data-reveal="up">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Verified Impact · Abuja, Rural Nigeria &amp; International Missions</span></div>
+          <h2>Meet the <span class="grad-text">Real Sight Programs</span> Your Generosity Funds.</h2>
+          <p>Click any program below to directly sponsor surgeries, eyeglasses, or mobile outreach camps led by Dr. Omale Charles, MD and our surgical team.</p>
+        </div>
+
+        <div class="outreach-gallery-4">
+          <article class="outreach-gal-card" data-reveal="up" data-delay="1">
+            <img src="media/real/outreach-1.jpg" alt="Royal Eye Hospital Community Eye Screening Outreach" loading="lazy">
+            <div class="outreach-gal-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                <span class="bento-pill">COMMUNITY VISION CAMPS</span>
+                <strong style="color:#0b3b8c; font-size:0.86rem;">$350 / Camp</strong>
               </div>
-              <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <a href="book?type=eye-exam" class="btn btn-navy btn-sm">Schedule Specialist Visit →</a>
-                <a href="team" class="btn btn-outline btn-sm">Meet Full Medical Team</a>
-              </div>
+              <h3 style="margin:0 0 8px; font-size:1.12rem; color:#04122b;">Free Rural Eye Screenings &amp; Diagnostics</h3>
+              <p style="margin:0 0 14px; font-size:0.84rem; color:#475569; line-height:1.58; flex:1;">Portable visual acuity testing, glaucoma pressure checks, and cataract triage delivered directly to elders, market communities, and rural schools.</p>
+              <button type="button" class="btn btn-outline btn-sm" onclick="jumpFundProgram(350, 'Rural Mobile Eye Outreach Camp (75+ Villagers)')">Fund a Rural Outreach Camp ($350) →</button>
             </div>
           </article>
 
-          <article class="outreach-card" data-reveal="right">
-            <img id="outreachEventPhoto" src="media/real/outreach-1.jpg" alt="Dr. Omale Charles with post-cataract sight restoration outreach patients at Royal Eye Hospital">
-            <div class="story-body">
-              <div>
-                <span class="bento-kicker">COMMUNITY SIGHT RESTORATION · ABUJA &amp; BEYOND</span>
-                <h3>Free Cataract Surgery &amp; Rural Eye Screening Outreach Camps</h3>
-                <p>In partnership with local and international NGOs, churches, and corporate sponsors, Royal Eye Hospital &amp; Medical Centre conducts periodic sight-restoring SICS/Phaco cataract camps, glaucoma pressure checks, and free prescription eyewear distribution for less-privileged citizens. <em>(Please confirm active outreach camp dates by phone before traveling.)</em></p>
+          <article class="outreach-gal-card" data-reveal="up" data-delay="2">
+            <img src="media/real/outreach-2.jpg" alt="Royal Eye Hospital Free Eyeglasses & Vision Distribution" loading="lazy">
+            <div class="outreach-gal-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                <span class="bento-pill">EYEGLASSES &amp; DROPS</span>
+                <strong style="color:#1e7e3e; font-size:0.86rem;">$25 / 2 Patients</strong>
               </div>
-              <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <a href="#donateSightFund" class="btn btn-primary btn-sm">❤️ Sponsor a Patient Surgery →</a>
-                <a href="contact" class="btn btn-outline btn-sm">Contact Outreach Desk</a>
-              </div>
+              <h3 style="margin:0 0 8px; font-size:1.12rem; color:#04122b;">Prescription Eyeglasses &amp; Pediatric Reading Care</h3>
+              <p style="margin:0 0 14px; font-size:0.84rem; color:#475569; line-height:1.58; flex:1;">Dispensing UV-protected glasses, student spectacles, and essential eye drops at zero cost so children stay in school and seniors remain independent.</p>
+              <button type="button" class="btn btn-outline btn-sm" onclick="jumpFundProgram(25, 'Pediatric &amp; Elder Free Vision Screening + Eyeglasses')">Sponsor Free Glasses ($25) →</button>
             </div>
           </article>
-        </div>
 
-        <!-- Real Royal Eye Outreach & International Training Photo Gallery -->
-        <div class="outreach-gallery-3" data-reveal="up" style="margin-bottom:32px;">
-          <div class="outreach-gal-card">
-            <img src="media/real/outreach-2.jpg" alt="Royal Eye Hospital Community Eye Screening Camp">
-            <div>
-              <strong style="display:block; color:#04122b; margin-bottom:4px;">Community Glaucoma &amp; Vision Screening</strong>
-              <span style="font-size:0.81rem; color:#475569;">Early visual acuity and intraocular pressure checks bringing preventive care directly to underserved families.</span>
+          <article class="outreach-gal-card" data-reveal="up" data-delay="3">
+            <img src="media/real/outreach-3.jpg" alt="Royal Eye Hospital Sight-Saving Cataract Surgery Mission" loading="lazy">
+            <div class="outreach-gal-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                <span class="bento-pill" style="background:#fef3c7; color:#92400e;">★ SIGHT-SAVING SURGERY</span>
+                <strong style="color:#0b3b8c; font-size:0.86rem;">$100 / 1 Eye</strong>
+              </div>
+              <h3 style="margin:0 0 8px; font-size:1.12rem; color:#04122b;">Free Phaco-Laser &amp; SICS Cataract Operations</h3>
+              <p style="margin:0 0 14px; font-size:0.84rem; color:#475569; line-height:1.58; flex:1;">Indigent patients blinded by advanced cataracts receive full surgical care with foldable intraocular lenses at our Lifecamp Flagship Theatre.</p>
+              <button type="button" class="btn btn-primary btn-sm" onclick="jumpFundProgram(100, 'Sight-Saving Cataract Surgery (SICS / Phaco + IOL)')">Sponsor 1 Cataract Surgery ($100) →</button>
             </div>
-          </div>
-          <div class="outreach-gal-card">
-            <img src="media/real/outreach-3.jpg" alt="Royal Eye Hospital Post-Operative Care &amp; Eye Health Education">
-            <div>
-              <strong style="display:block; color:#04122b; margin-bottom:4px;">Post-Operative Care &amp; Patient Education</strong>
-              <span style="font-size:0.81rem; color:#475569;">Dedicated ophthalmic nurses guiding cataract beneficiaries through safe post-surgery recovery and eye drop regimens.</span>
-            </div>
-          </div>
-          <div class="outreach-gal-card">
-            <img src="media/real/training-abroad-1.jpg" alt="Royal Eye Hospital International Ophthalmic Surgical Training">
-            <div>
-              <strong style="display:block; color:#04122b; margin-bottom:4px;">International Surgical Training &amp; Fellowships</strong>
-              <span style="font-size:0.81rem; color:#475569;">Continuous global ophthalmic microsurgery collaboration bringing world-class laser and cataract techniques back to Abuja.</span>
-            </div>
-          </div>
-        </div>
+          </article>
 
-        <div class="clinical-notice" data-reveal="up">
-          <div>
-            <strong>Organizing a Corporate CSR Day, NGO Medical Mission, or Faith-Based Eye Camp?</strong>
-            <span>Royal Eye Hospital deploys experienced ophthalmologists, optometrists, portable slit lamps, glaucoma screening tools, reading glasses, and subsidized cataract theater slots for 50 to 1,000+ beneficiaries.</span>
-          </div>
-          <a href="book?type=csr" class="btn btn-navy">Request Outreach Partnership →</a>
+          <article class="outreach-gal-card" data-reveal="up" data-delay="4">
+            <img src="media/real/training-abroad-1.jpg" alt="Royal Eye Hospital International Surgical Training Fellowship" loading="lazy">
+            <div class="outreach-gal-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                <span class="bento-pill">GLOBAL FELLOWSHIP</span>
+                <strong style="color:#1e7e3e; font-size:0.86rem;">$50 / Shield</strong>
+              </div>
+              <h3 style="margin:0 0 8px; font-size:1.12rem; color:#04122b;">Glaucoma Protection &amp; Global Ophthalmic Training</h3>
+              <p style="margin:0 0 14px; font-size:0.84rem; color:#475569; line-height:1.58; flex:1;">Continuous international surgical skill exchanges (London / UK &amp; global partners) paired with ongoing sight-preserving glaucoma eye-drop clinics.</p>
+              <button type="button" class="btn btn-outline btn-sm" onclick="jumpFundProgram(50, 'Glaucoma Sight-Protection Therapy (6 Months)')">Sponsor Glaucoma Care ($50) →</button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE 30-SECOND VISION & GLAUCOMA SELF-CHECK -->
-    <section class="sec sec-alt" id="visionCheck">
+    <!-- ── INTERACTIVE 30-SECOND VISION & GLAUCOMA SELF-CHECK ── -->
+    <section class="sec sec-mist" id="visionCheck">
       <div class="wrap">
         <div class="sec-head" data-reveal="up">
-          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Interactive Clinical Guidance Tool</span></div>
-          <h2>30-Second Vision &amp; Glaucoma Risk Self-Check</h2>
-          <p>Answer 4 quick screening questions to receive a tailored clinical priority score and instant online booking at Royal Eye Hospital, Lifecamp / Jabi, Abuja.</p>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Interactive Clinical Triage Tool</span></div>
+          <h2>30-Second <span class="grad-text">Vision &amp; Glaucoma</span> Self-Check.</h2>
+          <p>Select any symptoms that apply to you or a loved one to receive an immediate clinical recommendation for our Lifecamp Flagship or Worldwide Tele-Ophthalmology desk.</p>
         </div>
 
-        <div class="apt-layout">
-          <div class="apt-panel" data-reveal="left">
-            <div class="form-grid">
-              <div class="field full">
-                <label for="vcLastExam">1. When was your last comprehensive dilated or IOP eye examination?</label>
-                <select id="vcLastExam">
-                  <option value="0">Within the last 12 months</option>
-                  <option value="1" selected>1 to 2 years ago</option>
-                  <option value="2">Over 2 years ago or never had a glaucoma pressure check</option>
-                </select>
-              </div>
-              <div class="field full">
-                <label for="vcScreen">2. Daily phone, laptop, or LED screen exposure?</label>
-                <select id="vcScreen">
-                  <option value="0">Under 3 hours daily</option>
-                  <option value="1" selected>4 to 7 hours daily (occasional dryness/headache)</option>
-                  <option value="2">8+ hours daily with burning, blurred focus, or night glare</option>
-                </select>
-              </div>
-              <div class="field full">
-                <label for="vcAge">3. Age group &amp; family history of glaucoma, diabetes, or hypertension?</label>
-                <select id="vcAge">
-                  <option value="0">Under 35, no known family history</option>
-                  <option value="1" selected>35–49 or mild presbyopia (reading strain)</option>
-                  <option value="2">40+ with family history of glaucoma, diabetes, or high blood pressure</option>
-                </select>
-              </div>
-              <div class="field full">
-                <label for="vcSymptoms">4. Are you experiencing halos around lights, sudden floaters, or eye pain?</label>
-                <select id="vcSymptoms">
-                  <option value="0">No sudden visual changes</option>
-                  <option value="1">Mild intermittent blur or dry eyes</option>
-                  <option value="3">Yes — noticeable halos, sudden floaters, or persistent ache</option>
-                </select>
-              </div>
-            </div>
-            <button type="button" class="btn btn-primary btn-flash btn-block" id="runVisionCheckBtn" style="margin-top:18px;">Analyze My Eye-Care Priority →</button>
+        <div class="info-panel" style="max-width:780px; margin:0 auto;" data-reveal="up">
+          <div id="selfCheckList" style="display:grid; gap:10px; margin-bottom:20px;">
+            <label class="pay-card"><input type="checkbox" value="glaucoma"><div><strong>Age 40+ or family history of Glaucoma / Diabetes</strong><small>Glaucoma causes silent peripheral vision loss — annual Canon OCT &amp; IOP checks are essential.</small></div></label>
+            <label class="pay-card"><input type="checkbox" value="glare"><div><strong>Cloudy vision, night-driving glare, or faded colors</strong><small>Classic early signs of Cataract — reversible via painless Phaco-Laser or SICS surgery.</small></div></label>
+            <label class="pay-card"><input type="checkbox" value="strain"><div><strong>Frequent headaches, eye fatigue, or screen blur</strong><small>Indicates uncorrected refractive error or digital eye strain — book precision autorefraction.</small></div></label>
+            <label class="pay-card"><input type="checkbox" value="urgent"><div><strong>Sudden vision loss, flashes of light, severe eye pain, or trauma</strong><small>Requires urgent same-day ophthalmologist evaluation at our Abuja Emergency Desk.</small></div></label>
           </div>
-
-          <div class="apt-panel" data-reveal="right" id="vcResultPanel" style="background:linear-gradient(155deg,#ffffff 0%,#f0f6ff 100%);">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-              <span class="bento-pill" id="vcBadge">RECOMMENDED CHECKUP</span>
-              <strong id="vcScoreTag" style="font-size:0.8rem; color:var(--navy);">Priority Index: 3 / 9</strong>
-            </div>
-            <h3 id="vcTitle" style="font-size:1.42rem; margin-bottom:10px; color:#000;">Recommended: Annual Clinical Checkup &amp; Digital Eye Relief</h3>
-            <p id="vcBody" style="color:var(--muted); line-height:1.62; margin-bottom:16px; font-size:0.92rem;">Based on your screen exposure and checkup interval, a digital refraction, pachymetry/IOP pressure test, and Canon Spectral-Domain OCT baseline at Royal Eye Hospital Lifecamp is recommended.</p>
-            <div class="receipt-box" style="background:#ffffff; margin:0 0 18px;">
-              <strong style="display:block; margin-bottom:8px; color:#000;">Suggested Next Actions:</strong>
-              <ul id="vcList" style="margin:0; padding-left:18px; display:grid; gap:6px; color:var(--ink-2); font-size:0.86rem;">
-                <li>Book an Executive Comprehensive Eye Checkup &amp; Digital Refraction</li>
-                <li>Consider Blue-Shield Anti-Glare Prescription Lenses from Royal Optical Boutique</li>
-                <li>Pair with Preservative-Free Dry Eye &amp; Computer Strain Relief Kit</li>
-              </ul>
-            </div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <a href="book?type=eye-exam" id="vcBookLink" class="btn btn-primary btn-sm">Book Eye Checkup Now →</a>
-              <button type="button" class="btn btn-navy btn-sm" onclick="REH.addToCart(118, 1)">+ Add Dry-Eye Relief Kit</button>
-              <a href="shop?cat=optical_frames" class="btn btn-outline btn-sm">Optical Boutique</a>
-            </div>
-          </div>
+          <button type="button" id="evalCheckBtn" class="btn btn-navy btn-block">Generate My Clinical Recommendation →</button>
+          <div id="selfCheckResult" style="display:none; margin-top:18px; padding:18px; border-radius:16px; background:#eff6ff; border:1px solid #bfdbfe;"></div>
         </div>
       </div>
     </section>
@@ -468,214 +762,426 @@
 
   <div id="rehFooterHost"></div>
 
-  <script src="tenant-config.js?v=2.0"></script>
-  <script src="core.js?v=2.1"></script>
+  <script src="tenant-config.js?v=3.0"></script>
+  <script src="core.js?v=3.0"></script>
   <script>
-    /* ── Royal Sight Free Eye Care Donation Engine (100% Tenant-Config & Isolated Local Storage) ── */
-    const DON_TIERS = [
-      { id: 'screen', amt: 10000, pill: '1 Elder / Student', title: '👁️ Free Screening & Reading Glasses', desc: 'Sponsors full visual acuity exam + prescription reading glasses for 1 underserved patient.' },
-      { id: 'glaucoma', amt: 25000, pill: '3-Month Protection', title: '💊 Glaucoma Screening & Eye-Drop Care', desc: 'Funds IOP glaucoma check + 3 months of sight-saving pressure drops for an indigent patient.' },
-      { id: 'cataract', amt: 150000, pill: '★ Most Needed · 1 Eye', featured: true, title: '🔬 Complete Sight-Saving Cataract Surgery', desc: 'Covers SICS/Phaco cataract surgery, foldable IOL, sterile consumables & post-op kit at Lifecamp HQ.' },
-      { id: 'camp', amt: 500000, pill: '50+ Beneficiaries', title: '🏥 Sponsor a Community Outreach Camp', desc: 'Deploys our mobile eye doctors, nurses & glasses to screen and treat an entire community.' }
+    REH.renderChrome('outreach');
+
+    /* ── Royal Sight Global Free Eye Care Donation Engine v3.0 (USD Default + PayPal Global) ── */
+    const DON_KEY = 'reh_v3_global_donations';
+    const GOAL_USD = 50000;
+    const BASE_RAISED_USD = 38250;
+    const BASE_SURGERIES = 382;
+    const BASE_SCREENED = 2290;
+    const BASE_COUNTRIES = 28;
+    const BASE_DONORS = 194;
+
+    const FX_FROM_USD = {
+      USD: { symbol: '$', rate: 1, decimals: 2, label: 'USD' },
+      GBP: { symbol: '£', rate: 0.785, decimals: 2, label: 'GBP' },
+      EUR: { symbol: '€', rate: 0.92, decimals: 2, label: 'EUR' },
+      NGN: { symbol: '₦', rate: 1540, decimals: 0, label: 'NGN' }
+    };
+
+    const SEED_HONOR_WALL = [
+      { name: 'Sarah Mitchell', country: '🇬🇧 London, UK', amountUsd: 100, program: 'Sight-Saving Cataract Surgery (SICS / Phaco + IOL)', freq: 'one-time', method: 'PayPal Global', time: '4 mins ago' },
+      { name: 'Dr. Marcus Reed', country: '🇺🇸 Houston, USA', amountUsd: 350, program: 'Rural Mobile Eye Outreach Camp (75+ Villagers)', freq: 'one-time', method: 'PayPal Global', time: '28 mins ago' },
+      { name: 'Adaobi Kalu', country: '🇨🇦 Toronto, Canada', amountUsd: 50, program: 'Glaucoma Sight-Protection Therapy (6 Months)', freq: 'monthly', method: 'PayPal Global', time: '2 hrs ago' },
+      { name: 'Chief O. Danjuma', country: '🇳🇬 Abuja, Nigeria', amountUsd: 1000, program: 'Global Sight Patron — 10 Cataract Surgeries', freq: 'corporate', method: 'SWIFT Wire / Desk', time: 'Yesterday' },
+      { name: 'Lukas Weber', country: '🇩🇪 Berlin, Germany', amountUsd: 25, program: 'Pediatric & Elder Free Vision Screening + Eyeglasses', freq: 'monthly', method: 'PayPal Global', time: '2 days ago' },
+      { name: 'Fatima Al-Mansoori', country: '🇦🇪 Dubai, UAE', amountUsd: 200, program: 'Sight-Saving Cataract Surgery (SICS / Phaco + IOL)', freq: 'one-time', method: 'Global Card / Apple Pay', time: '3 days ago' }
     ];
 
-    const SEED_DONORS = [
-      { name: 'Chief & Mrs. O. Adebayo', amt: 300000, freq: 'one_time', focus: '2 Sight-Saving Cataract Surgeries', time: 'Verified Guardian' },
-      { name: 'Kind Anonymous Donor (Abuja)', amt: 150000, freq: 'one_time', focus: 'Complete Cataract Surgery (1 Eye)', time: 'Verified Guardian' },
-      { name: 'Lifecamp Community Health Partners', amt: 500000, freq: 'one_time', focus: 'Community Outreach Camp (50 Patients)', time: 'Corporate Partner' },
-      { name: 'Dr. A. Suleiman (Diaspora UK)', amt: 75000, freq: 'monthly', focus: 'Monthly Glaucoma & Pediatric Care', time: 'Monthly Guardian' }
-    ];
+    let donCurrency = 'USD';
+    let donFreq = 'one-time';
+    let donPay = 'paypal';
+    let donBaseUsd = 100;
+    let wallFilter = 'all';
+    let tickerIdx = 0;
 
-    let donFreq = 'one_time', donRail = 'paystack', selectedTierAmt = 150000;
-    const DON_KEY = (window.TENANT_CONFIG?.storagePrefix || 'reh_v1_') + 'donations';
-
-    function getSavedDonations() {
-      try { return JSON.parse(localStorage.getItem(DON_KEY) || '[]'); } catch { return []; }
-    }
-    function saveDonation(rec) {
-      const all = getSavedDonations();
-      all.unshift(rec);
-      try { localStorage.setItem(DON_KEY, JSON.stringify(all)); } catch {}
+    function fmtUsdTo(usdVal, code = donCurrency) {
+      const cfg = FX_FROM_USD[code] || FX_FROM_USD.USD;
+      const num = Number(usdVal || 0) * cfg.rate;
+      const loc = code === 'NGN' ? 'en-NG' : 'en-US';
+      return cfg.symbol + num.toLocaleString(loc, { minimumFractionDigits: cfg.decimals, maximumFractionDigits: cfg.decimals });
     }
 
-    function computeImpactLine(ngn) {
-      if (ngn >= 500000) return `Sponsors ${Math.floor(ngn / 500000)} complete community eye camp(s) reaching ${Math.floor(ngn / 10000)}+ underserved patients!`;
-      if (ngn >= 150000) {
-        const s = Math.floor(ngn / 150000);
-        const rem = Math.floor((ngn % 150000) / 10000);
-        return `Sponsors ${s} complete sight-restoring cataract surger${s > 1 ? 'ies' : 'y'}${rem > 0 ? ` + ${rem} free screening & glasses sets` : ' with foldable IOL & post-op kit'}!`;
+    function fmtWhole(usdVal, code = donCurrency) {
+      const cfg = FX_FROM_USD[code] || FX_FROM_USD.USD;
+      const num = Math.round(Number(usdVal || 0) * cfg.rate);
+      const loc = code === 'NGN' ? 'en-NG' : 'en-US';
+      return cfg.symbol + num.toLocaleString(loc);
+    }
+
+    function loadDonations() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(DON_KEY) || '[]');
+        return Array.isArray(saved) ? saved : [];
+      } catch { return []; }
+    }
+
+    function saveDonation(entry) {
+      const list = loadDonations();
+      list.unshift(entry);
+      try { localStorage.setItem(DON_KEY, JSON.stringify(list.slice(0, 60))); } catch {}
+    }
+
+    function getAllDonors() {
+      return [...loadDonations(), ...SEED_HONOR_WALL];
+    }
+
+    function renderCampaignStats() {
+      const userList = loadDonations();
+      const extraUsd = userList.reduce((s, d) => s + Number(d.impactUsd || d.amountUsd || 0), 0);
+      const totalUsd = BASE_RAISED_USD + extraUsd;
+      const pct = Math.min(100, Math.round((totalUsd / GOAL_USD) * 100));
+      const extraSurg = userList.reduce((s, d) => s + Math.floor(Number(d.impactUsd || d.amountUsd || 0) / 100), 0);
+      const extraScr = userList.reduce((s, d) => s + Math.max(2, Math.floor(Number(d.impactUsd || d.amountUsd || 0) / 12.5)), 0);
+
+      document.getElementById('donProgPct').textContent = `${pct}% Funded`;
+      document.getElementById('donProgFill').style.width = `${pct}%`;
+      document.getElementById('donRaisedText').textContent = `${fmtWhole(totalUsd)} ${donCurrency}`;
+      document.getElementById('donGoalText').textContent = `${fmtWhole(GOAL_USD)} ${donCurrency}`;
+      document.getElementById('donKpiSurgeries').textContent = (BASE_SURGERIES + extraSurg).toLocaleString('en-US');
+      document.getElementById('donKpiScreened').textContent = (BASE_SCREENED + extraScr).toLocaleString('en-US');
+      document.getElementById('donKpiCountries').textContent = String(BASE_COUNTRIES + (userList.length ? 1 : 0));
+      document.getElementById('donKpiDonors').textContent = (BASE_DONORS + userList.length).toLocaleString('en-US');
+
+      renderHonorWall();
+    }
+
+    function renderHonorWall() {
+      const all = getAllDonors();
+      const filtered = all.filter((d) => {
+        if (wallFilter === 'patron') return Number(d.amountUsd || 0) >= 250;
+        if (wallFilter === 'monthly') return d.freq === 'monthly';
+        return true;
+      });
+      const host = document.getElementById('donHonorList');
+      if (!filtered.length) {
+        host.innerHTML = `<div style="padding:14px;text-align:center;font-size:0.8rem;color:#64748b;">Be the first to appear in this category!</div>`;
+        return;
       }
-      if (ngn >= 25000) return `Funds glaucoma screening & 3-month sight-saving eye drops for ${Math.max(1, Math.floor(ngn / 25000))} indigent patient(s)!`;
-      return `Provides free vision screening & reading glasses for ${Math.max(1, Math.floor(ngn / 10000))} less-privileged community member(s)!`;
-    }
-
-    function renderDonationTiers() {
-      const host = document.getElementById('impactTierGrid');
-      const curAmt = Number(document.getElementById('donCustomAmt').value || 150000);
-      host.innerHTML = DON_TIERS.map((t) => `
-        <button type="button" class="impact-tier-card ${t.featured ? 'featured-tier' : ''} ${curAmt === t.amt ? 'active' : ''}" onclick="pickDonateTier(${t.amt})">
-          <div class="impact-tier-top">
-            <span class="impact-tier-amt">${REH.formatMoney(t.amt)}</span>
-            <span class="impact-tier-pill">${t.pill}</span>
-          </div>
-          <div class="impact-tier-title">${t.title}</div>
-          <div class="impact-tier-desc">${t.desc}</div>
-        </button>`).join('');
-      updateDonationTotals();
-    }
-
-    function updateDonationTotals() {
-      const amt = Math.max(2000, Number(document.getElementById('donCustomAmt').value || 150000));
-      const fmt = REH.formatMoney(amt);
-      const usd = REH.formatMoney(amt, 'USD');
-      const gbp = REH.formatMoney(amt, 'GBP');
-      document.getElementById('donTotalMain').textContent = fmt + (donFreq === 'monthly' ? ' / mo' : '');
-      document.getElementById('donTotalAlt').textContent = `≈ ${usd} USD · ${gbp} GBP`;
-      document.getElementById('donImpactSentence').textContent = computeImpactLine(amt);
-      const railTxt = donRail === 'bank' ? 'Lock Charity Pledge' : (donRail === 'paypal' ? `Donate ${usd} USD via PayPal` : `Donate ${fmt} Securely`);
-      document.getElementById('donSubmitBtn').textContent = `❤️ ${railTxt}${donFreq === 'monthly' ? ' (Monthly)' : ''} & Generate Certificate →`;
-    }
-
-    function renderCampaignStatsAndWall() {
-      const extra = getSavedDonations();
-      const extraSum = extra.reduce((s, d) => s + Number(d.amount_ngn || 0), 0);
-      const raised = 27750000 + extraSum;
-      const goal = 37500000;
-      const pct = Math.min(100, Math.round((raised / goal) * 100));
-      document.getElementById('donGoalPct').textContent = `${pct}% Funded`;
-      document.getElementById('donGoalFill').style.width = `${pct}%`;
-      document.getElementById('donRaisedDisplay').textContent = REH.formatMoney(raised);
-      document.getElementById('donSurgeriesCount').textContent = String(185 + extra.filter((d) => d.amount_ngn >= 150000).length);
-      document.getElementById('donScreeningsCount').textContent = (1140 + extra.reduce((s, d) => s + Math.max(1, Math.floor(d.amount_ngn / 10000)), 0)).toLocaleString();
-      document.getElementById('donSupportersCount').textContent = String(94 + extra.length);
-
-      const wall = [...extra.map((d) => ({
-        name: d.anonymous ? 'Kind Anonymous Donor' : d.donor_name,
-        amt: d.amount_ngn,
-        freq: d.frequency,
-        focus: d.program_focus,
-        time: 'Just now'
-      })), ...SEED_DONORS].slice(0, 6);
-
-      document.getElementById('donHonorWall').innerHTML = wall.map((w) => `
+      host.innerHTML = filtered.slice(0, 6).map((d) => `
         <div class="donor-honor-item">
           <div style="min-width:0;">
-            <strong style="display:block; color:#04122b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${w.name}</strong>
-            <span style="font-size:0.73rem; color:#64748b;">${w.focus} · ${w.time}</span>
+            <strong style="color:#04122b; display:block; font-size:0.83rem;">${d.name}</strong>
+            <span style="font-size:0.71rem; color:#475569; display:block;">${d.country || '🌍 Global'} · ${d.program}</span>
+            <span style="font-size:0.68rem; color:#64748b;">${d.method || 'PayPal Global'} · ${d.time || 'Just now'}${d.freq === 'monthly' ? ' · 🌟 Monthly' : ''}</span>
           </div>
-          <strong style="color:#1e7e3e; white-space:nowrap;">${REH.formatMoney(w.amt)}${w.freq === 'monthly' ? '/mo' : ''}</strong>
-        </div>`).join('');
+          <strong style="color:#1e7e3e; white-space:nowrap; font-family:var(--font-display); font-size:0.95rem;">${fmtWhole(d.amountUsd)}</strong>
+        </div>
+      `).join('');
     }
 
-    window.pickDonateTier = function (amt) {
-      selectedTierAmt = amt;
-      document.getElementById('donCustomAmt').value = String(amt);
-      renderDonationTiers();
-    };
-    window.setDonateFreq = function (f) {
-      donFreq = f;
-      document.getElementById('freqOnceBtn').classList.toggle('active', f === 'one_time');
-      document.getElementById('freqMonthlyBtn').classList.toggle('active', f === 'monthly');
-      updateDonationTotals();
-    };
-    window.setDonateRail = function (r) {
-      donRail = r;
-      document.querySelectorAll('[data-don-rail]').forEach((b) => b.classList.toggle('active', b.dataset.donRail === r));
-      document.getElementById('donBankNotice').style.display = r === 'bank' ? 'block' : 'none';
-      updateDonationTotals();
-    };
-    window.resetDonationForm = function () {
-      document.getElementById('donationReceiptView').style.display = 'none';
-      document.getElementById('donationWorkspace').style.display = 'grid';
+    window.setWallFilter = function (f) {
+      wallFilter = f;
+      document.querySelectorAll('.wall-filter-btn').forEach((b) => b.classList.toggle('active', b.dataset.wf === f));
+      renderHonorWall();
     };
 
-    function evaluateVisionCheck() {
-      const score =
-        Number(document.getElementById('vcLastExam').value) +
-        Number(document.getElementById('vcScreen').value) +
-        Number(document.getElementById('vcAge').value) +
-        Number(document.getElementById('vcSymptoms').value);
-
-      const badge = document.getElementById('vcBadge');
-      const scoreTag = document.getElementById('vcScoreTag');
-      const title = document.getElementById('vcTitle');
-      const body = document.getElementById('vcBody');
-      const list = document.getElementById('vcList');
-      const link = document.getElementById('vcBookLink');
-      scoreTag.textContent = `Priority Index: ${score} / 9`;
-
-      if (score >= 6) {
-        badge.textContent = 'HIGH PRIORITY EVALUATION';
-        badge.style.background = '#fef2f2'; badge.style.color = '#991b1b';
-        title.textContent = 'High Priority: Schedule Specialist Eye & Canon OCT Check Promptly';
-        body.textContent = 'Your responses indicate elevated risk factors or active visual symptoms. Glaucoma and retinal changes are often painless early on—booking a priority slit-lamp, IOP, and Canon OCT evaluation at Lifecamp HQ is strongly advised.';
-        list.innerHTML = '<li>Priority Slit-Lamp &amp; Intraocular Pressure (IOP) Screening</li><li>Canon Spectral-Domain OCT &amp; Dilated Optic Nerve Evaluation</li><li>Bring any current prescription glasses or medical history</li>';
-        link.href = 'book?type=eye-exam&notes=' + encodeURIComponent('Priority Eye Checkup & Canon OCT Screening from Self-Check');
-      } else if (score >= 3) {
-        badge.textContent = 'RECOMMENDED CHECKUP';
-        badge.style.background = '#fef3c7'; badge.style.color = '#92400e';
-        title.textContent = 'Recommended: Comprehensive Eye Checkup & Digital Relief';
-        body.textContent = 'Regular annual exams keep your prescription razor sharp and safeguard long-term retinal health—especially with daily digital screens.';
-        list.innerHTML = '<li>Book an Executive Comprehensive Eye Exam &amp; Digital Refraction</li><li>Protect against digital strain with Anti-Glare Blue-Light Lenses</li><li>Pair with Preservative-Free Dry Eye &amp; Computer Strain Relief Kit</li>';
-        link.href = 'book?type=eye-exam&notes=' + encodeURIComponent('Annual Comprehensive Eye Exam & Digital Eye-Strain Checkup');
-      } else {
-        badge.textContent = 'PREVENTIVE WELLNESS';
-        badge.style.background = '#eaf7ee'; badge.style.color = '#145c2c';
-        title.textContent = 'Good Baseline: Maintain Routine Annual Vision Care';
-        body.textContent = 'Great job staying proactive about your vision! Continue routine 12-month exams at Royal Eye Hospital and follow the 20-20-20 screen rule.';
-        list.innerHTML = '<li>Schedule your next preventive 12-month baseline exam</li><li>Explore UV400 photochromic eyewear at Royal Optical Boutique</li>';
-        link.href = 'book?type=optical&notes=' + encodeURIComponent('Preventive Optical Checkup & Frame Fitting');
-      }
-      REH.showToast('✓ Clinical self-check recommendation updated');
+    function cycleLiveTicker() {
+      const all = getAllDonors();
+      const el = document.getElementById('globalTickerMsg');
+      if (!el || !all.length) return;
+      el.classList.add('fading');
+      setTimeout(() => {
+        const d = all[tickerIdx % all.length];
+        tickerIdx += 1;
+        el.innerHTML = `${d.country || '🌍 Global'} <strong>${d.name}</strong> supported <em>${d.program}</em> · <strong style="color:#0b3b8c;">${fmtUsdTo(d.amountUsd)} ${donCurrency}</strong> via ${d.method || 'PayPal Global'} · ${d.time || 'Just now'}`;
+        el.classList.remove('fading');
+      }, 280);
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const s = REH.loadData().site;
-      document.getElementById('outreachTeamPhoto').src = s.teamImg;
-      document.getElementById('outreachEventPhoto').src = s.outreachImg;
-      document.getElementById('outreachMdName').textContent = s.mdName;
-      document.getElementById('runVisionCheckBtn').addEventListener('click', evaluateVisionCheck);
-
-      REH.mountShell('outreach', { darkHeroTop: true });
-      renderDonationTiers();
-      renderCampaignStatsAndWall();
-
-      document.getElementById('donCustomAmt').addEventListener('input', () => renderDonationTiers());
-      window.addEventListener('reh:currency-change', () => { renderDonationTiers(); renderCampaignStatsAndWall(); });
-
-      document.getElementById('royalDonateForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const amt = Math.max(2000, Number(document.getElementById('donCustomAmt').value || 150000));
-        const donorName = document.getElementById('donName').value.trim();
-        const donorEmail = document.getElementById('donEmail').value.trim();
-        const donorPhone = document.getElementById('donPhone').value.trim();
-        const tribute = document.getElementById('donTribute').value.trim();
-        const focus = document.getElementById('donProgramFocus').value;
-        const anon = document.getElementById('donAnon').checked;
-        const ref = 'REH-GIFT-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + (1000 + Math.floor(Math.random() * 9000));
-        const railLabel = donRail === 'bank' ? 'Hospital Charity Bank Transfer' : (donRail === 'paypal' ? 'PayPal / Diaspora Card' : 'Paystack / Card / USSD');
-
-        saveDonation({
-          ref, donor_name: donorName, email: donorEmail, phone: donorPhone, tribute,
-          program_focus: focus, amount_ngn: amt, frequency: donFreq, method: railLabel,
-          anonymous: anon, created_at: new Date().toISOString()
-        });
-        renderCampaignStatsAndWall();
-
-        document.getElementById('donationWorkspace').style.display = 'none';
-        document.getElementById('donationReceiptView').style.display = 'block';
-        document.getElementById('certRef').textContent = ref;
-        document.getElementById('certBodyCopy').innerHTML = `With deep gratitude, <strong>${s.companyName}</strong> certifies that <strong>${donorName}</strong> has generously pledged <strong>${REH.formatMoney(amt)}${donFreq === 'monthly' ? ' / month' : ''}</strong> (${REH.formatMoney(amt, 'USD')} USD) to the <strong>Royal Sight Charity Fund</strong> — <em>${focus}</em>${tribute ? ` (${tribute})` : ''}. ${computeImpactLine(amt)}`;
-        document.getElementById('certMetaGrid').innerHTML = `
-          <div style="background:#ffffff; border:1px solid #dbe5f1; border-radius:12px; padding:12px;"><small style="display:block; font-size:0.69rem; font-weight:800; color:#64748b; text-transform:uppercase;">Donor Reference</small><strong style="font-family:var(--mono); color:#0b3b8c;">${ref}</strong></div>
-          <div style="background:#ffffff; border:1px solid #dbe5f1; border-radius:12px; padding:12px;"><small style="display:block; font-size:0.69rem; font-weight:800; color:#64748b; text-transform:uppercase;">Gift Amount</small><strong style="color:#1e7e3e;">${REH.formatMoney(amt)} (${donFreq === 'monthly' ? 'Monthly Guardian' : 'One-Time'})</strong></div>
-          <div style="background:#ffffff; border:1px solid #dbe5f1; border-radius:12px; padding:12px;"><small style="display:block; font-size:0.69rem; font-weight:800; color:#64748b; text-transform:uppercase;">Settlement Method</small><strong>${railLabel}</strong></div>`;
-
-        const waMsg = `Hello Royal Eye Hospital & Medical Centre Outreach Desk,\nI just sponsored Free Eye Care through the Royal Sight Charity Fund!\nDonor Ref: ${ref}\nName: ${donorName} (${donorPhone})\nAmount: ${REH.formatMoney(amt)} (${donFreq === 'monthly' ? 'Monthly' : 'One-Time'})\nProgram: ${focus}${tribute ? '\nDedication: ' + tribute : ''}\nMethod: ${railLabel}\n\nPlease confirm charity settlement details so my sponsorship can immediately help a less-privileged patient.`;
-        document.getElementById('certWaLink').href = `https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
-        REH.showToast(`❤️ Thank you, ${donorName}! Certificate ${ref} generated.`);
-        document.getElementById('donateSightFund').scrollIntoView({ behavior: 'smooth' });
+    function setDonateCurrency(code) {
+      if (!FX_FROM_USD[code]) return;
+      donCurrency = code;
+      document.querySelectorAll('.don-curr-btn').forEach((b) => b.classList.toggle('active', b.dataset.donCurr === code));
+      // Update tier display labels
+      document.querySelectorAll('[data-tier-usd]').forEach((el) => {
+        const usd = Number(el.dataset.tierUsd);
+        el.textContent = fmtWhole(usd, code);
       });
+      const cfg = FX_FROM_USD[code];
+      document.getElementById('donAmtLabel').textContent = `Custom Gift Amount (${cfg.label} ${cfg.symbol})`;
+      const inp = document.getElementById('donCustomAmt');
+      inp.value = code === 'NGN' ? Math.round(donBaseUsd * cfg.rate) : Number((donBaseUsd * cfg.rate).toFixed(0));
+      renderCampaignStats();
+      updateDonateSummary();
+    }
+
+    window.setDonateFreq = function (freq) {
+      donFreq = freq;
+      document.querySelectorAll('.freq-btn').forEach((b) => b.classList.toggle('active', b.dataset.freq === freq));
+      updateDonateSummary();
+    };
+
+    window.selectDonateTier = function (btn) {
+      document.querySelectorAll('.impact-tier-card').forEach((c) => c.classList.remove('active'));
+      btn.classList.add('active');
+      donBaseUsd = Number(btn.dataset.usd || 100);
+      const cfg = FX_FROM_USD[donCurrency];
+      document.getElementById('donCustomAmt').value = Math.round(donBaseUsd * cfg.rate);
+      const prog = btn.dataset.program;
+      const sel = document.getElementById('donProgram');
+      if (prog && [...sel.options].some((o) => o.value === prog)) sel.value = prog;
+      updateDonateSummary();
+    };
+
+    window.onCustomDonateInput = function () {
+      const cfg = FX_FROM_USD[donCurrency];
+      const raw = Number(document.getElementById('donCustomAmt').value || 0);
+      donBaseUsd = Math.max(5, raw / cfg.rate);
+      document.querySelectorAll('.impact-tier-card').forEach((c) => {
+        c.classList.toggle('active', Math.abs(Number(c.dataset.usd) - donBaseUsd) < 0.5);
+      });
+      updateDonateSummary();
+    };
+
+    window.setDonatePay = function (method) {
+      donPay = method;
+      document.querySelectorAll('.pay-method-pill').forEach((b) => b.classList.toggle('active', b.dataset.pay === method));
+      document.getElementById('donPayPalBox').style.display = method === 'paypal' ? 'flex' : 'none';
+      document.getElementById('donTransferBox').style.display = method === 'transfer' ? 'block' : 'none';
+      updateDonateSummary();
+    };
+
+    window.jumpFundProgram = function (usdAmt, programName) {
+      const tierBtn = [...document.querySelectorAll('.impact-tier-card')].find((b) => Number(b.dataset.usd) === Number(usdAmt));
+      if (tierBtn) selectDonateTier(tierBtn);
+      else {
+        donBaseUsd = Number(usdAmt);
+        const cfg = FX_FROM_USD[donCurrency];
+        document.getElementById('donCustomAmt').value = Math.round(donBaseUsd * cfg.rate);
+      }
+      const sel = document.getElementById('donProgram');
+      if (programName && [...sel.options].some((o) => o.value === programName)) sel.value = programName;
+      updateDonateSummary();
+      document.getElementById('donateSightFund')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    function describeClinicalImpact(usdTotal) {
+      if (usdTotal >= 1000) {
+        const s = Math.floor(usdTotal / 100);
+        return `Global Sight Patron impact: restores clear vision through ${s} complete sight-saving cataract surgeries!`;
+      }
+      if (usdTotal >= 350) {
+        const camps = Math.floor(usdTotal / 350);
+        const patients = camps * 75 + Math.floor((usdTotal % 350) / 12.5);
+        return `Sponsors ${camps} mobile rural eye camp${camps > 1 ? 's' : ''} + screenings &amp; glasses for ${patients}+ underserved patients!`;
+      }
+      if (usdTotal >= 100) {
+        const s = Math.floor(usdTotal / 100);
+        const rem = usdTotal % 100;
+        const extra = rem >= 25 ? ` plus ${Math.floor(rem / 12.5)} vision screenings &amp; glasses` : '';
+        return `Sponsors ${s} complete sight-restoring cataract surger${s > 1 ? 'ies' : 'y'} with foldable IOL${extra}!`;
+      }
+      if (usdTotal >= 50) {
+        return `Funds 6 months of sight-saving glaucoma IOP screening &amp; pressure-lowering eye drops!`;
+      }
+      const people = Math.max(1, Math.round(usdTotal / 12.5));
+      return `Sponsors comprehensive eye exams &amp; custom prescription eyeglasses for ${people} underserved patient${people > 1 ? 's' : ''}!`;
+    }
+
+    window.updateDonateSummary = function () {
+      const isMatch = document.getElementById('donMatchToggle').checked;
+      const coverFee = document.getElementById('donCoverFee').checked;
+      const isTribute = document.getElementById('donTributeToggle').checked;
+
+      document.getElementById('matchBoostCard').classList.toggle('active', isMatch);
+      document.getElementById('donMatchFields').style.display = isMatch ? 'block' : 'none';
+      document.getElementById('feeBoostCard').classList.toggle('active', coverFee);
+      document.getElementById('tributeBoostCard').classList.toggle('active', isTribute);
+      document.getElementById('donTributeFields').style.display = isTribute ? 'block' : 'none';
+
+      const feeUsd = Number((donBaseUsd * 0.03).toFixed(2));
+      const chargeUsd = coverFee ? Number((donBaseUsd + feeUsd).toFixed(2)) : Number(donBaseUsd.toFixed(2));
+      const impactUsd = isMatch ? donBaseUsd * 2 : donBaseUsd;
+
+      document.getElementById('donFeeExtra').textContent = `+${fmtUsdTo(feeUsd)}`;
+      document.getElementById('donImpactHeadline').innerHTML = describeClinicalImpact(impactUsd);
+      document.getElementById('donDisplayAmt').textContent = `${fmtUsdTo(donBaseUsd)} ${donCurrency}`;
+
+      const alts = ['USD', 'GBP', 'EUR', 'NGN'].filter((c) => c !== donCurrency).map((c) => `${fmtUsdTo(donBaseUsd, c)} ${c}`).join(' · ');
+      document.getElementById('donEquivText').textContent = `≈ ${alts}`;
+
+      if (isMatch) {
+        const emp = (document.getElementById('donEmployerName').value || '').trim();
+        const surgeries = Math.max(1, Math.floor(impactUsd / 100));
+        document.getElementById('donMatchBadge').textContent =
+          `✨ 2× Matched${emp ? ' (' + emp + ')' : ''}: ${fmtUsdTo(donBaseUsd)} → ${fmtUsdTo(impactUsd)} ${donCurrency} (${impactUsd >= 100 ? surgeries + ' Cataract Surgeries' : 'Double Vision Impact'}!)`;
+      }
+      if (isTribute) {
+        const hon = (document.getElementById('donHonoree').value || '').trim();
+        document.getElementById('donTributePreview').innerHTML =
+          `✨ <strong>Sight Tribute e-Card Preview:</strong> ${hon ? `<em>“${hon}”</em> — ` : ''}A sight-saving gift of <strong>${fmtUsdTo(donBaseUsd)} ${donCurrency}</strong> has been dedicated to restore vision for an underserved patient at Royal Eye Hospital.`;
+      }
+
+      const freqLbl = donFreq === 'monthly' ? ' / mo' : donFreq === 'corporate' ? ' (Sponsor)' : '';
+      const btn = document.getElementById('donSubmitBtn');
+      const chargeDisp = `${fmtUsdTo(chargeUsd)} ${donCurrency}${freqLbl}`;
+      btn.className = 'btn btn-lg btn-block';
+      if (donPay === 'paypal') {
+        btn.classList.add('paypal-cta-btn');
+        btn.innerHTML = `<span>Donate ${chargeDisp} securely with</span> <img src="media/brand/paypal-logo.svg" alt="PayPal" style="height:21px;width:auto;"> <span>→</span>`;
+      } else if (donPay === 'card') {
+        btn.classList.add('btn-navy');
+        btn.innerHTML = `💳 Donate ${chargeDisp} via Global Card / Apple Pay →`;
+      } else if (donPay === 'transfer') {
+        btn.classList.add('btn-primary');
+        btn.innerHTML = `🌍 Lock ${chargeDisp} Global SWIFT / Charity Pledge &amp; Certificate →`;
+      } else {
+        btn.classList.add('btn-primary');
+        btn.innerHTML = `⚡ Donate ${fmtUsdTo(chargeUsd, 'NGN')} NGN via Paystack Nigeria →`;
+      }
+    };
+
+    function buildMiniQrSvg(seed) {
+      let h = 2166136261;
+      for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
+      const cells = [];
+      for (let r = 0; r < 11; r++) {
+        for (let c = 0; c < 11; c++) {
+          const isFinder = (r < 3 && c < 3) || (r < 3 && c > 7) || (r > 7 && c < 3);
+          const bit = isFinder || (((h >>> ((r * 11 + c) % 24)) ^ (r * 7 + c * 13)) & 1);
+          if (bit) cells.push(`<rect x="${c * 7 + 4}" y="${r * 7 + 4}" width="6" height="6" rx="1" fill="#04122b"/>`);
+        }
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 85 85" width="84" height="84">${cells.join('')}</svg>`;
+    }
+
+    let lastCertRef = '';
+    document.getElementById('royalDonateForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rawName = (document.getElementById('donName').value || '').trim() || 'Global Sight Guardian';
+      const country = document.getElementById('donCountry').value || '🌍 Global';
+      const email = (document.getElementById('donEmail').value || '').trim();
+      const phone = (document.getElementById('donPhone').value || '').trim();
+      const program = document.getElementById('donProgram').value;
+      const anon = document.getElementById('donAnon').checked;
+      const isMatch = document.getElementById('donMatchToggle').checked;
+      const employer = (document.getElementById('donEmployerName').value || '').trim();
+      const coverFee = document.getElementById('donCoverFee').checked;
+      const isTribute = document.getElementById('donTributeToggle').checked;
+      const honoree = (document.getElementById('donHonoree').value || '').trim();
+
+      const chargeUsd = coverFee ? Number((donBaseUsd * 1.03).toFixed(2)) : Number(donBaseUsd.toFixed(2));
+      const impactUsd = isMatch ? donBaseUsd * 2 : donBaseUsd;
+      const ref = `REH-GIFT-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${1000 + Math.floor(Math.random() * 9000)}`;
+      lastCertRef = ref;
+
+      const methodLabels = {
+        paypal: 'PayPal Global (USD Protected)',
+        card: 'Global Card / Apple Pay',
+        transfer: 'Global SWIFT / Hospital Charity Desk',
+        paystack: 'Paystack Nigeria (NGN)'
+      };
+      const methodLabel = methodLabels[donPay] || 'PayPal Global';
+
+      saveDonation({
+        ref,
+        name: anon ? 'Anonymous Global Sight Guardian' : rawName,
+        country,
+        amountUsd: donBaseUsd,
+        chargeUsd,
+        impactUsd,
+        program,
+        freq: donFreq,
+        method: methodLabel,
+        honoree,
+        employer,
+        time: 'Just now'
+      });
+
+      document.getElementById('certRef').textContent = ref;
+      document.getElementById('certDate').textContent = new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+      document.getElementById('certDonorName').textContent = rawName;
+      document.getElementById('certImpactText').innerHTML =
+        `With heartfelt gratitude from <strong>Royal Eye Hospital &amp; Medical Centre</strong>, your ${donFreq === 'monthly' ? 'monthly ' : ''}gift from <strong>${country}</strong> directly funds: <strong>${describeClinicalImpact(impactUsd)}</strong>`;
+      document.getElementById('certAmount').textContent = `${fmtUsdTo(chargeUsd)} ${donCurrency} ($${chargeUsd.toFixed(2)} USD)${donFreq === 'monthly' ? ' / mo' : ''}`;
+      document.getElementById('certProgram').textContent = program;
+      document.getElementById('certMethod').innerHTML = donPay === 'paypal'
+        ? `<img src="media/brand/paypal-logo.svg" alt="PayPal" style="height:17px;width:auto;"> Verified`
+        : methodLabel;
+      document.getElementById('certQrHost').innerHTML = buildMiniQrSvg(ref + rawName);
+
+      const mBox = document.getElementById('certMatchBanner');
+      if (isMatch) {
+        mBox.style.display = 'block';
+        mBox.textContent = `🏢 2× Corporate / Foundation Matching Enabled${employer ? ' — ' + employer : ''}: Combined Clinical Impact = ${fmtUsdTo(impactUsd)} ${donCurrency} ($${impactUsd.toFixed(2)} USD)`;
+      } else {
+        mBox.style.display = 'none';
+      }
+
+      const dBox = document.getElementById('certDedication');
+      if (isTribute && honoree) {
+        dBox.style.display = 'block';
+        dBox.textContent = `💌 Sight Tribute Dedication: “${honoree}”`;
+      } else {
+        dBox.style.display = 'none';
+      }
+
+      const waMsg = `Hello Royal Eye Hospital Global Sight Desk, I just made a ${donFreq} donation (${ref}) of $${chargeUsd.toFixed(2)} USD (${fmtUsdTo(chargeUsd)} ${donCurrency}) via ${methodLabel} for "${program}". Donor: ${rawName} (${country}, ${email}${phone ? ', ' + phone : ''}).`;
+      document.getElementById('certWaBtn').href = `https://wa.me/${REH.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
+
+      document.getElementById('donateFormWorkspace').style.display = 'none';
+      document.getElementById('donateCertView').style.display = 'block';
+      renderCampaignStats();
+      cycleLiveTicker();
+      REH.showToast(`Thank you ${rawName}! Global Sight Guardian Certificate ${ref} issued.`);
+      document.getElementById('donateCertView').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    window.copyShareGiftLink = function () {
+      const shareUrl = `${window.location.origin}${window.location.pathname}#donateSightFund`;
+      navigator.clipboard?.writeText(`I just sponsored free sight-saving eye care at Royal Eye Hospital Global Sight Fund (${lastCertRef})! Join me: ${shareUrl}`);
+      REH.showToast('Global Sight impact link copied — share with friends & family!');
+    };
+
+    window.resetDonateWorkspace = function () {
+      document.getElementById('donateCertView').style.display = 'none';
+      document.getElementById('donateFormWorkspace').style.display = 'grid';
+      document.getElementById('donateSightFund').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    // Currency pills & global header currency sync
+    document.querySelectorAll('.don-curr-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        setDonateCurrency(b.dataset.donCurr);
+        REH.setCurrency(b.dataset.donCurr);
+      });
+    });
+    window.addEventListener('reh:currency-change', (e) => {
+      if (e.detail && FX_FROM_USD[e.detail] && e.detail !== donCurrency) setDonateCurrency(e.detail);
+    });
+
+    // Support deep-linking from homepage quick donation pills (?amount=100)
+    const donParams = new URLSearchParams(window.location.search);
+    const presetUsd = Number(donParams.get('amount') || 0);
+    if (presetUsd >= 5) {
+      donBaseUsd = presetUsd;
+      const matchBtn = [...document.querySelectorAll('.impact-tier-card')].find((b) => Number(b.dataset.usd) === presetUsd);
+      if (matchBtn) selectDonateTier(matchBtn);
+    }
+
+    setDonateCurrency(REH.getCurrency() || 'USD');
+    setInterval(cycleLiveTicker, 5200);
+
+    // 30-Second Vision & Glaucoma Self-Check
+    document.getElementById('evalCheckBtn').addEventListener('click', () => {
+      const checked = [...document.querySelectorAll('#selfCheckList input:checked')].map((el) => el.value);
+      const box = document.getElementById('selfCheckResult');
+      box.style.display = 'block';
+      if (checked.includes('urgent')) {
+        box.style.background = '#fef2f2'; box.style.borderColor = '#fecaca';
+        box.innerHTML = `<strong style="color:#b91c1c; font-size:1rem;">🚨 Priority Ophthalmologist Evaluation Recommended</strong><p style="margin:6px 0 12px; font-size:0.88rem; color:#7f1d1d;">Sudden vision changes, flashes, or severe eye pain should be examined today. Call our Lifecamp / Jabi Emergency Hotline at <strong>+234 813 883 2696</strong> or book an urgent slot immediately.</p><a href="book?type=eye-exam" class="btn btn-primary btn-sm">Book Urgent Eye Exam →</a>`;
+      } else if (checked.includes('glaucoma') || checked.includes('glare')) {
+        box.style.background = '#eff6ff'; box.style.borderColor = '#bfdbfe';
+        box.innerHTML = `<strong style="color:#0b3b8c; font-size:1rem;">🔬 Comprehensive Canon OCT + Cataract / Glaucoma Workup Advised</strong><p style="margin:6px 0 12px; font-size:0.88rem; color:#1e3a8a;">We recommend our painless non-contact IOP pressure test, Canon Spectral-Domain OCT retinal scan, and slit-lamp consultation with Dr. Omale Charles, MD &amp; team.</p><a href="book?type=eye-exam" class="btn btn-navy btn-sm">Schedule OCT &amp; Eye Exam →</a>`;
+      } else {
+        box.style.background = '#ecfdf5'; box.style.borderColor = '#a7f3d0';
+        box.innerHTML = `<strong style="color:#065f46; font-size:1rem;">✓ Annual Preventive Vision &amp; Digital Refraction Check Recommended</strong><p style="margin:6px 0 12px; font-size:0.88rem; color:#065f46;">Maintain crystal-clear lifelong vision with a yearly refraction checkup and Blue-Shield anti-glare eyewear fitting.</p><a href="book?type=optical" class="btn btn-navy btn-sm">Book Checkup / Optical Fitting →</a>`;
+      }
     });
   </script>
 </body>

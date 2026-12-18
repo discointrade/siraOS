@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2.1">
+  <link rel="stylesheet" href="styles.css?v=3.0">
   <style>
     .pd-shell { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: start; }
     .pd-gallery-card { background: #ffffff; border: 1px solid var(--line); border-radius: 26px; padding: 26px; box-shadow: 0 20px 54px -26px rgba(4,13,36,0.16); position: sticky; top: 96px; }
@@ -114,6 +114,7 @@
                 <button type="button" id="pdWishBtn" class="btn btn-outline btn-sm">❤️ Save to Account Wishlist</button>
                 <a id="pdDemoLink" href="book?type=demo" class="btn btn-outline btn-sm">📅 Book Showroom Demo / Fitting</a>
                 <a id="pdWaLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">💬 WhatsApp Quote</a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:10px 14px;border-radius:14px;background:#f4f8ff;border:1px solid #d7e4fb;"><img src="media/brand/paypal-logo.svg" alt="PayPal" style="height:19px;width:auto;"><img src="media/brand/visa.svg" alt="Visa" style="height:18px;width:auto;"><img src="media/brand/mastercard.svg" alt="Mastercard" style="height:18px;width:auto;"><img src="media/brand/apple_pay.svg" alt="Apple Pay" style="height:18px;width:auto;"><span style="font-size:0.75rem;font-weight:800;color:#0b3b8c;">Global USD Checkout via PayPal · Buyer Protection · 200+ Countries</span></div>
               </div>
 
               <div style="border-top:1px solid var(--line); padding-top:18px;">
@@ -163,8 +164,8 @@
 
   <div id="rehFooterHost"></div>
 
-  <script src="tenant-config.js?v=2.0"></script>
-  <script src="core.js?v=2.1"></script>
+  <script src="tenant-config.js?v=3.0"></script>
+  <script src="core.js?v=3.0"></script>
   <script>
     let currentProduct = null;
 
@@ -218,7 +219,7 @@
       const isFrame = prod.category === 'optical_frames';
       document.getElementById('pdDemoLink').href = isFrame ? `book?type=optical&frame=${encodeURIComponent(prod.sku)}` : `book?type=demo&item=${encodeURIComponent(prod.description)}`;
       document.getElementById('pdDemoLink').textContent = isFrame ? '👓 Book Free Clinic Frame Fitting' : '📅 Book Live Showroom Demo';
-      document.getElementById('pdWaLink').href = `https://wa.me/${REH.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hello Royal Eye Hospital, I am viewing ${prod.description} (SKU: ${prod.sku}, Price: ${REH.formatMoney(prod.unit_price, 'NGN')}) and would like a formal quote / availability confirmation.`)}`;
+      document.getElementById('pdWaLink').href = `https://wa.me/${REH.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hello Royal Eye Hospital, I am viewing ${prod.description} (SKU: ${prod.sku}, Price: ${REH.formatMoney(prod.unit_price, 'USD')}) and would like a formal quote / availability confirmation.`)}`;
 
       document.getElementById('pdSpecsGrid').innerHTML = (specs || []).map((s) => `
         <div class="pd-spec-cell">

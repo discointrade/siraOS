@@ -24,6 +24,8 @@
     motto: 'Vision is Life!',
     mdQuote: 'Delivering Services at People’s Point of Need.',
     estYear: '2014',
+    defaultCurrency: 'USD',
+    defaultPaymentGateway: 'PayPal Global (USD)',
     commissionedDate: 'October 4, 2007',
     accreditation: 'FCTA Private Health Establishment Accredited · MDCN Licensed',
     city: 'Abuja',

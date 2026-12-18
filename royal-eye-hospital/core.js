@@ -273,7 +273,7 @@
       return { ok: true, user: runtime.user, branches: runtime.branches, departments: runtime.departments, inventory: runtime.inventory, directory: runtime.directory };
     }
     if (route === 'geo') {
-      return { ok: true, country: 'NG', city: 'Abuja', region: 'FCT', suggested_currency: 'NGN', suggested_shipping: 'In-Hospital Collection — Lifecamp / Jabi Flagship HQ (Plot 680 Jordan Close)' };
+      return { ok: true, country: 'GLOBAL', city: 'Worldwide', region: 'USD Global', suggested_currency: 'USD', suggested_shipping: 'Self-Pickup — Lifecamp / Jabi Flagship Complex' };
     }
     if (route === 'product') {
       const id = Number(params.get('id') || 0), sku = (params.get('sku') || '').trim();
@@ -286,7 +286,7 @@
           ['Facility Campus', 'Lifecamp / Jabi Flagship Complex, Abuja (Wheelchair & Lift Access)'],
           ['Clinical Standard', 'FCTA Accredited · MDCN Licensed Ophthalmic & Medical Centre'],
           ['Lead Time / Slot', prod.backorder_lead_time || 'Same-Day / Scheduled'],
-          ['Accepted Payments', 'Card / NFC POS, Bank Transfer, Paystack, PayPal & 24+ NHIS/HMOs']
+          ['Accepted Payments', 'PayPal Global (USD Default), Visa / Mastercard / Apple Pay, SWIFT Wire, Paystack NG & 24+ NHIS/HMOs']
         ],
         related: all.filter((x) => x.id !== prod.id).slice(0, 4)
       };
@@ -435,7 +435,7 @@
 
   /* ---------- Currency & Money Formatting ---------- */
   function getCurrency() {
-    try { return sessionStorage.getItem(CURR_KEY) || 'NGN'; } catch { return 'NGN'; }
+    try { return sessionStorage.getItem(CURR_KEY) || T.defaultCurrency || 'USD'; } catch { return 'USD'; }
   }
   function setCurrency(code) {
     if (!CURRENCY_RATES[code]) return;
@@ -444,10 +444,11 @@
   }
   function formatMoney(amountNgn, currCode) {
     const code = currCode || getCurrency();
-    const cfg = CURRENCY_RATES[code] || CURRENCY_RATES.NGN;
+    const cfg = CURRENCY_RATES[code] || CURRENCY_RATES.USD;
     const val = Number(amountNgn || 0) * cfg.rate;
     const decimals = code === 'NGN' ? 0 : 2;
-    return cfg.symbol + val.toLocaleString('en-NG', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    const locale = code === 'NGN' ? 'en-NG' : 'en-US';
+    return cfg.symbol + val.toLocaleString(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   }
 
   /* ---------- Toast Feedback ---------- */
@@ -596,7 +597,7 @@
         listEl.innerHTML = `<div class="cart-empty-state">
           <div style="font-size:2.2rem;margin-bottom:8px;">🛒</div>
           <strong style="color:#0a1633;">Your order cart is empty</strong>
-          <p style="font-size:0.84rem;color:var(--muted);margin:6px 0 14px;">Browse our live Live Clinic inventory (74+ ophthalmic instruments &amp; designer frames). Out-of-stock &amp; bulk backorders supported!</p>
+          <p style="font-size:0.84rem;color:var(--muted);margin:6px 0 14px;">Explore transparent USD clinical packages, Canon OCT diagnostics, cataract &amp; laser procedures, and luxury optical frames — settled globally via PayPal or cards.</p>
           <a href="shop" class="btn btn-primary btn-sm" onclick="REH.closeCartSheet()">Browse Live Stock →</a>
         </div>`;
       } else {
@@ -1044,10 +1045,10 @@
 
             <div class="header-actions">
               <select class="curr-select" id="headerCurrSelect" aria-label="Currency">
-                <option value="NGN" ${cur === 'NGN' ? 'selected' : ''}>₦ NGN</option>
                 <option value="USD" ${cur === 'USD' ? 'selected' : ''}>$ USD</option>
                 <option value="GBP" ${cur === 'GBP' ? 'selected' : ''}>£ GBP</option>
                 <option value="EUR" ${cur === 'EUR' ? 'selected' : ''}>€ EUR</option>
+                <option value="NGN" ${cur === 'NGN' ? 'selected' : ''}>₦ NGN</option>
               </select>
               <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Open Cart">
                 <span>🛒</span>
@@ -1151,17 +1152,16 @@
             </div>
 
             <div class="footer-trust-ribbon">
-              <span class="trust-label">Verified Payments &amp; Standards</span>
+              <span class="trust-label">Global Payments (USD Default) &amp; Accreditation</span>
               <div class="trust-pills">
-                <span class="trust-pill ng">Paystack NG</span>
-                <span class="trust-pill ng">Flutterwave</span>
-                <span class="trust-pill ng">OPay / NIBSS</span>
-                <span class="trust-pill">PayPal Global</span>
-                <span class="trust-pill">Stripe 3DS</span>
-                <span class="trust-pill">Hospital LPO</span>
-                <span class="trust-pill ng">49 Accredited HMOs</span>
-                <span class="trust-pill oem">★ Canon OCT UK Authorized</span>
-                <span class="trust-pill oem">4 Abuja Hubs · 36-State Shipping</span>
+                <span class="trust-pill paypal-pill"><img src="media/brand/paypal-logo.svg" alt="PayPal" style="height:17px;width:auto;display:block;"></span>
+                <span class="trust-pill card-pill"><img src="media/brand/visa.svg" alt="Visa" style="height:16px;width:auto;display:block;"><img src="media/brand/mastercard.svg" alt="Mastercard" style="height:16px;width:auto;display:block;"><img src="media/brand/apple_pay.svg" alt="Apple Pay" style="height:16px;width:auto;display:block;"></span>
+                <span class="trust-pill">USD · GBP · EUR · NGN</span>
+                <span class="trust-pill">SWIFT Global Wire</span>
+                <span class="trust-pill ng">Paystack · Flutterwave</span>
+                <span class="trust-pill ng">24+ NHIS &amp; HMOs</span>
+                <span class="trust-pill oem">★ FCTA Accredited · MDCN Licensed</span>
+                <span class="trust-pill oem">Abuja Flagship · Worldwide Care</span>
               </div>
             </div>
 
@@ -1189,16 +1189,16 @@
     if (!document.getElementById('rehAuthDrawer')) {
       const overlayRoot = document.createElement('div');
       const waMarkup = opts.hideFab ? '' : `
-        <button type="button" id="rehAiFab" aria-label="Open Royal Eye AI Concierge" style="position:fixed;right:20px;bottom:78px;z-index:940;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid rgba(125,211,252,0.45);background:linear-gradient(135deg,#040d24,#0e245c);color:#fff;font-weight:800;font-size:0.82rem;cursor:pointer;box-shadow:0 14px 34px rgba(4,13,36,0.36);">
+        <button type="button" id="rehAiFab" class="ai-fab" aria-label="Open Royal Eye AI Concierge">
           <span>🧠</span><span>AI Advisor</span>
         </button>
         <div id="rehAiPanel" style="display:none;position:fixed;right:20px;bottom:132px;z-index:960;width:min(380px,calc(100vw - 28px));max-height:72vh;background:#07122b;color:#fff;border:1px solid rgba(125,211,252,0.34);border-radius:22px;box-shadow:0 28px 70px rgba(4,13,36,0.55);overflow:hidden;flex-direction:column;">
           <div style="padding:14px 16px;background:linear-gradient(135deg,#040d24,#122b68);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.12);">
-            <div><strong style="font-size:0.92rem;display:block;">🧠 Royal Eye AI Concierge</strong><small style="color:#93c5fd;font-size:0.72rem;">Live 82-Item Catalog · Clinical &amp; LPO Assistant</small></div>
+            <div><strong style="font-size:0.92rem;display:block;">🧠 Royal Eye AI Concierge</strong><small style="color:#93c5fd;font-size:0.72rem;">Global USD Care · Clinical &amp; Optical Assistant</small></div>
             <button type="button" id="rehAiClose" style="background:rgba(255,255,255,0.12);border:0;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:800;">✕</button>
           </div>
           <div id="rehAiChatLog" style="padding:14px;overflow-y:auto;flex:1;display:grid;gap:10px;font-size:0.83rem;line-height:1.5;max-height:340px;">
-            <div style="background:rgba(255,255,255,0.08);border-radius:14px;padding:10px 12px;color:#e2eeff;">Hello! Ask me to recommend Canon OCT/iCare/Zeiss equipment, check live stock or backorder timelines, or guide you to the closest Abuja clinic branch.</div>
+            <div style="background:rgba(255,255,255,0.08);border-radius:14px;padding:10px 12px;color:#e2eeff;">Hello! Ask me about Canon Spectral-Domain OCT exams, Phaco-Laser cataract surgery, designer optical frames (USD / PayPal Global), booking a visit, or sponsoring free eye care.</div>
           </div>
           <form id="rehAiChatForm" style="display:flex;gap:8px;padding:10px 12px;background:#040b1d;border-top:1px solid rgba(255,255,255,0.10);">
             <input id="rehAiChatInput" type="text" required placeholder="Ask about equipment, prices, eye exams…" style="flex:1;min-width:0;padding:9px 12px;border-radius:999px;border:1px solid rgba(148,194,255,0.3);background:rgba(255,255,255,0.08);color:#fff;font-size:0.82rem;">
@@ -1235,11 +1235,15 @@
           </div>
           <div class="drawer-items" id="cartItemsList"></div>
           <div class="drawer-foot">
-            <div class="summary-row"><span>Items Subtotal</span><strong id="cartSubtotal">₦0</strong></div>
-            <div class="summary-row total"><span>Estimated Total</span><span id="cartTotal">₦0</span></div>
+            <div class="summary-row"><span>Items Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+            <div class="summary-row total"><span>Estimated Total</span><span id="cartTotal">$0.00</span></div>
+            <div class="paypal-mini-strip" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 10px;border-radius:10px;background:#f4f8ff;border:1px solid #d7e4fb;margin-bottom:10px;">
+              <img src="media/brand/paypal-logo.svg" alt="PayPal" style="height:17px;width:auto;">
+              <span style="font-size:0.71rem;font-weight:800;color:#0b3b8c;">Default Global USD Checkout · Cards &amp; Apple Pay</span>
+            </div>
             <div style="display:grid;gap:8px;">
-              <a href="cart" class="btn btn-primary btn-flash btn-block">🔍 Review Cart &amp; AI Bundle Check →</a>
-              <a href="checkout" class="btn btn-navy btn-sm btn-block">🔒 Express Checkout →</a>
+              <a href="checkout?pay=paypal" class="btn paypal-cta-btn btn-block" style="justify-content:center;gap:8px;"><span>Checkout with</span><img src="media/brand/paypal-logo.svg" alt="PayPal" style="height:18px;width:auto;"><span>→</span></a>
+              <a href="cart" class="btn btn-navy btn-sm btn-block">🔍 Review Full Cart Overview</a>
               <a href="orders" class="btn btn-outline btn-sm btn-block">📦 Account Dashboard &amp; Orders</a>
             </div>
           </div>
