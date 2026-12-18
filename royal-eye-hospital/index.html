@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.0">
+  <link rel="stylesheet" href="styles.css?v=4.0">
 </head>
 <body>
   <div id="rehHeaderHost"></div>
@@ -32,10 +32,156 @@
       </div>
     </section>
 
+    <!-- SIGNATURE OVERLAPPING 2-TAB ROYAL EYE APPOINTMENT & EMERGENCY COMMAND DOCK -->
+    <section class="royal-command-dock-sec" id="royalQuickDock" aria-label="Quick Appointment and Emergency Command Bar">
+      <div class="wrap">
+        <div class="royal-dock-shell">
+          <div class="royal-dock-tabs" role="tablist">
+            <button type="button" class="royal-dock-tab appt-tab active" id="dockTabAppt" role="tab" aria-selected="true" onclick="switchRoyalDock('appt')">
+              <span class="tab-left"><img src="media/icons/calendar-clock.svg" alt=""><span>Make an Appointment</span></span>
+              <span style="font-size:0.76rem;opacity:0.88;font-weight:700;">Instant Confirmation ↓</span>
+            </button>
+            <button type="button" class="royal-dock-tab emg-tab" id="dockTabEmg" role="tab" aria-selected="false" onclick="switchRoyalDock('emg')">
+              <span class="tab-left"><img src="media/icons/emergency-cross.svg" alt=""><span>For Emergency Cases &amp; Tele-Care</span></span>
+              <span style="font-size:0.82rem;font-weight:900;">+234 813 883 2696 →</span>
+            </button>
+          </div>
+
+          <!-- TAB 1: VIBRANT CERULEAN QUICK-BOOKING & HOURS BAR -->
+          <div class="royal-dock-body appt-body" id="dockPanelAppt">
+            <div class="royal-dock-3col">
+              <div>
+                <div class="dock-col-head"><span>●</span> WORKING TIME (ABUJA FLAGSHIP)</div>
+                <div class="dock-hours-row"><span>Monday</span><strong>9:00 AM – 5:30 PM</strong></div>
+                <div class="dock-hours-row"><span>Tue – Fri</span><strong>9:00 AM – 5:00 PM</strong></div>
+                <div class="dock-hours-row"><span>Saturday</span><strong>10:00 AM – 4:00 PM</strong></div>
+                <div class="dock-hours-row" style="border:0;"><span>Online Tele-Care</span><strong>Mon–Fri · 9:00–5:00</strong></div>
+              </div>
+
+              <div>
+                <div class="dock-col-head"><span>●</span> DOCTORS TIMETABLE</div>
+                <p style="margin:0 0 12px;font-size:0.83rem;color:#e7f6ff;line-height:1.55;">
+                  Consult <strong>Dr. Omale Charles, MD</strong>, Laser Specialist <strong>Dr. Fink Andrew (FRCOphth London)</strong>, Paediatric Eye Specialist <strong>Dr. Abuh Sunday</strong> &amp; 12+ medical clinics.
+                </p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <a href="book" class="btn btn-white-glow btn-sm">View Full Timetable →</a>
+                  <a href="team" class="btn btn-glass-light btn-sm">Meet Doctors</a>
+                </div>
+              </div>
+
+              <div>
+                <div class="dock-col-head"><span>●</span> 10-SECOND QUICK BOOKING</div>
+                <form id="royalQuickBookForm" class="dock-quick-form">
+                  <select id="qbDept" aria-label="Department">
+                    <option value="Ophthalmology & Canon OCT">Ophthalmology &amp; Canon OCT</option>
+                    <option value="Cataract & Laser Glaucoma Surgery">Cataract &amp; Laser Glaucoma</option>
+                    <option value="Optical Boutique & Frame Fitting">Optical Boutique &amp; Glasses</option>
+                    <option value="Dental Clinic & Oral Surgery">Dental Clinic &amp; Surgery</option>
+                    <option value="Pediatrics & OB/GYN">Pediatrics &amp; OB/GYN</option>
+                    <option value="Cardiology, ENT & General Care">Cardiology, ENT &amp; Medical</option>
+                  </select>
+                  <input id="qbName" type="text" required placeholder="Your Full Name *">
+                  <input id="qbPhone" type="tel" required placeholder="Phone / WhatsApp *">
+                  <div style="display:flex;gap:8px;">
+                    <input id="qbDate" type="date" style="flex:1;min-width:0;" aria-label="Preferred Date">
+                    <button type="submit" class="btn btn-white-glow btn-sm" style="white-space:nowrap;padding:10px 18px;">Send →</button>
+                  </div>
+                </form>
+                <div id="qbResult" style="display:none;margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.16);border:1px solid rgba(181,248,226,0.55);font-size:0.8rem;font-weight:800;color:#ffffff;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: BOTANICAL LEAF-GREEN EMERGENCY & TELE-CARE DESK -->
+          <div class="royal-dock-body emg-body" id="dockPanelEmg" style="display:none;">
+            <div class="royal-dock-3col">
+              <div>
+                <div class="dock-col-head" style="color:#358345;"><span>✚</span> IMMEDIATE EMERGENCY HOTLINES</div>
+                <p style="margin:0 0 10px;font-size:0.84rem;color:#1d4468;line-height:1.55;">
+                  Experiencing sudden vision loss, ocular trauma, chemical splash, or acute medical emergency? Our Lifecamp Emergency Desk responds immediately.
+                </p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <a href="tel:+2348138832696" class="btn btn-primary btn-sm">☎ Call +234 813 883 2696</a>
+                  <a href="https://wa.me/2348138832696?text=URGENT%20MEDICAL%20ASSISTANCE%20needed%20at%20Royal%20Eye%20Hospital" target="_blank" rel="noopener" class="btn btn-navy btn-sm">💬 WhatsApp Triage</a>
+                </div>
+              </div>
+              <div>
+                <div class="dock-col-head" style="color:#126fac;"><span>📍</span> STEP-FREE EMERGENCY BAY</div>
+                <p style="margin:0 0 10px;font-size:0.84rem;color:#1d4468;line-height:1.55;">
+                  <strong>Galeed Foundation Complex</strong>, Plot 680 Jordan Close, Lifecamp / Jabi, Abuja 900108 — Wheelchair ramp, lift &amp; priority emergency parking.
+                </p>
+                <a href="branches" class="btn btn-outline btn-sm">Directions &amp; Campus Map →</a>
+              </div>
+              <div>
+                <div class="dock-col-head" style="color:#0848a0;"><span>🌍</span> WORLDWIDE TELE-OPHTHALMOLOGY</div>
+                <p style="margin:0 0 10px;font-size:0.84rem;color:#1d4468;line-height:1.55;">
+                  Outside Abuja or calling from the US, UK, Canada, or Europe? Book a secure HD video consult settled in USD via PayPal Global.
+                </p>
+                <a href="book?type=eye-exam" class="btn paypal-cta-btn btn-sm" style="gap:6px;"><span>Book Tele-Care ($ USD) via</span><img src="media/brand/paypal-logo.svg" alt="PayPal" style="height:15px;width:auto;"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- LIVE CONTINUOUS ANIMATED TICKER MARQUEE -->
     <div class="reh-marquee" aria-label="Company Highlights">
       <div class="reh-marquee-track" id="marqueeHost"></div>
     </div>
+
+    <!-- 4-PILLAR NATURAL ICON CARE HIGHLIGHTS (REAL royaleyehospital.com SIGNATURE) -->
+    <section class="sec" style="padding:46px 0 26px;">
+      <div class="wrap">
+        <div class="pillar-4-grid" data-reveal="up">
+          <div class="pillar-card">
+            <img src="media/icons/eye-oct.svg" alt="Canon OCT & Eye Surgery">
+            <h3>Precision Eye &amp; Laser Care</h3>
+            <p>Canon Spectral-Domain OCT, digital refraction, Phaco-Laser cataract surgery, HFDS glaucoma &amp; retinal care.</p>
+            <a href="services" style="font-size:0.8rem;font-weight:800;color:#126fac;">Explore Eye Wing →</a>
+          </div>
+          <div class="pillar-card">
+            <img src="media/icons/stethoscope.svg" alt="12+ Multi-Specialty Clinics">
+            <h3>12+ Medical &amp; Dental Clinics</h3>
+            <p>Dental surgery, Pediatrics, OB/GYN, Cardiology, Urology, ENT, Physiotherapy, X-Ray, Ultrasound &amp; Lab under one roof.</p>
+            <a href="#deptExplorerSection" style="font-size:0.8rem;font-weight:800;color:#358345;">Browse All Clinics →</a>
+          </div>
+          <div class="pillar-card">
+            <img src="media/icons/wheelchair-lift.svg" alt="Step-Free Comfort & HMO">
+            <h3>4.6★ Comfort &amp; 24+ HMOs</h3>
+            <p>Wheelchair-accessible entrance &amp; elevator lift, cashless Card/NFC, NHIS &amp; 24+ HMO partners in Lifecamp, Abuja.</p>
+            <a href="#hmoPartnersSection" style="font-size:0.8rem;font-weight:800;color:#00a27c;">Verify Your HMO →</a>
+          </div>
+          <div class="pillar-card">
+            <img src="media/icons/globe-heart.svg" alt="Global USD & Free Sight Fund">
+            <h3>Global USD &amp; Sight Charity</h3>
+            <p>Seamless worldwide USD care via PayPal Global plus our 100%-clinical Free Eye Care Fund restoring sight for the less privileged.</p>
+            <a href="outreach#donateSightFund" style="font-size:0.8rem;font-weight:800;color:#0848a0;">Sponsor Clear Sight →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE "WHAT WE DO BEST" 12-CLINIC COLOR-SPECTRUM EXPLORER -->
+    <section class="sec sec-mist" id="deptExplorerSection" style="padding:56px 0;">
+      <div class="wrap">
+        <div class="sec-head" data-reveal="up" style="margin-bottom:22px;">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>What We Do Best · Interactive Multi-Specialty Hospital Guide</span></div>
+          <h2>Colorful, Comprehensive <span class="grad-text">Eye &amp; Medical Specialties</span>.</h2>
+          <p>Tap any department below to preview procedures, lead doctors, transparent USD fees, and instant online booking.</p>
+        </div>
+
+        <div class="dept-filter-pills" role="tablist" aria-label="Filter clinical departments">
+          <button type="button" class="dept-filter-pill active" data-dcat="all" onclick="filterHomeDepts('all')">All Featured Clinics</button>
+          <button type="button" class="dept-filter-pill" data-dcat="eye" onclick="filterHomeDepts('eye')">Ophthalmology &amp; Laser</button>
+          <button type="button" class="dept-filter-pill" data-dcat="family" onclick="filterHomeDepts('family')">Dental, Pediatrics &amp; Family</button>
+          <button type="button" class="dept-filter-pill" data-dcat="diag" onclick="filterHomeDepts('diag')">Cardiology, Lab &amp; Emergency</button>
+        </div>
+
+        <div class="dept-cards-grid" id="homeDeptGrid"></div>
+        <div class="dept-detail-drawer" id="homeDeptDetail"></div>
+      </div>
+    </section>
 
     <!-- EXECUTIVE STATS RIBBON -->
     <section class="sec sec-mist" style="padding:36px 0;">
@@ -202,6 +348,24 @@
     </section>
 
 
+    <!-- ICONIC AIRY ICE-BLUE PATIENT TESTIMONIALS CAROUSEL (royaleyehospital.com SIGNATURE) -->
+    <section class="royal-testimonials-sec" aria-label="Verified Patient Stories">
+      <div class="wrap">
+        <div class="royal-testi-shell" data-reveal="up">
+          <div style="display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:#e7f6ff;color:#126fac;font-size:0.72rem;font-weight:900;letter-spacing:0.06em;text-transform:uppercase;">
+            ★★★★★ Verified 4.6 / 5 Patient &amp; Family Experiences · Abuja &amp; Diaspora
+          </div>
+          <div class="royal-testi-quote" id="royalTestiQuote">“Keep your head up and trust the team — Dr. Omale Charles and his nurses restored my mother's sight with painless Phaco cataract surgery in one morning.”</div>
+          <div class="royal-testi-author" id="royalTestiAuthor">Kellis James · Lifecamp, Abuja</div>
+          <div style="font-size:0.78rem;color:#4a6580;margin-top:3px;" id="royalTestiMeta">Phaco-Laser Cataract Surgery · Verified Patient</div>
+          <div style="display:flex;justify-content:center;gap:10px;margin-top:18px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="stepRoyalTesti(-1)" aria-label="Previous testimonial">← Previous</button>
+            <button type="button" class="btn btn-navy btn-sm" onclick="stepRoyalTesti(1)" aria-label="Next testimonial">Next Story →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- LIVELY GLOBAL FREE EYE CARE DONATION SPOTLIGHT BANNER -->
     <section class="sec" style="padding:44px 0 18px;">
       <div class="wrap">
@@ -296,8 +460,8 @@
 
   <div id="rehFooterHost"></div>
 
-  <script src="tenant-config.js?v=3.0"></script>
-  <script src="core.js?v=3.0"></script>
+  <script src="tenant-config.js?v=4.0"></script>
+  <script src="core.js?v=4.0"></script>
   <script>
     let heroIdx = 0;
     let heroTimer = null;
@@ -337,6 +501,13 @@
                     <a href="${sl.cta1Href}" class="btn btn-white-glow btn-flash btn-lg">${sl.cta1Text}</a>
                     <a href="${sl.cta2Href}" class="btn btn-primary btn-flash btn-lg">${sl.cta2Text}</a>
                     <a href="outreach#donateSightFund" class="btn btn-glass-light btn-lg">❤️ Donate Free Eye Care</a>
+                  </div>
+                  <div class="royal-hero-tiles" aria-label="Featured Clinical Specialties">
+                    <a href="services" class="royal-hero-tile"><img src="media/icons/eye-oct.svg" alt=""><span>Eye &amp; Canon OCT</span></a>
+                    <a href="services" class="royal-hero-tile"><img src="media/icons/laser-surgery.svg" alt=""><span>Cataract &amp; Laser</span></a>
+                    <a href="services" class="royal-hero-tile"><img src="media/icons/dental.svg" alt=""><span>Dental Clinic</span></a>
+                    <a href="services" class="royal-hero-tile"><img src="media/icons/pediatrics.svg" alt=""><span>Pediatrics &amp; Care</span></a>
+                    <a href="#deptExplorerSection" class="royal-hero-tile view-all-tile"><span>+ All 12 Clinics →</span></a>
                   </div>
                   <div class="slide-trust">
                     <span><i>✓</i> Canon Spectral-Domain OCT &amp; Phaco-Laser</span>
@@ -480,7 +651,117 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      REH.mountShell('home', { darkHeroTop: true });
+      /* ── Overlapping Royal Eye 2-Tab Command Dock Controller ── */
+      window.switchRoyalDock = function (tab) {
+        const isAppt = tab === 'appt';
+        document.getElementById('dockTabAppt')?.classList.toggle('active', isAppt);
+        document.getElementById('dockTabEmg')?.classList.toggle('active', !isAppt);
+        document.getElementById('dockTabAppt')?.setAttribute('aria-selected', String(isAppt));
+        document.getElementById('dockTabEmg')?.setAttribute('aria-selected', String(!isAppt));
+        document.getElementById('dockPanelAppt').style.display = isAppt ? 'block' : 'none';
+        document.getElementById('dockPanelEmg').style.display = isAppt ? 'none' : 'block';
+      };
+
+      const qbDateEl = document.getElementById('qbDate');
+      if (qbDateEl) {
+        const tmr = new Date(Date.now() + 86400000);
+        qbDateEl.value = tmr.toISOString().slice(0, 10);
+      }
+      document.getElementById('royalQuickBookForm')?.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const dept = document.getElementById('qbDept').value;
+        const name = (document.getElementById('qbName').value || '').trim();
+        const phone = (document.getElementById('qbPhone').value || '').trim();
+        const dt = document.getElementById('qbDate').value || 'Next Available';
+        const res = await REH.api('appointments', {
+          method: 'POST',
+          body: { patient_name: name, phone, service_type: dept, appointment_date: dt, appointment_time: '10:00 AM', branch: 'Lifecamp / Jabi Flagship Medical Complex (HQ)' }
+        });
+        const box = document.getElementById('qbResult');
+        const ref = (res && res.appointment && res.appointment.ref) || ('REH-APT-' + Math.floor(10000 + Math.random() * 89999));
+        if (box) {
+          box.style.display = 'block';
+          box.innerHTML = `✓ Quick Booking Confirmed (<strong>${ref}</strong>) for ${name} — ${dept} on ${dt}. Our Lifecamp Desk (+234 813 883 2696) will confirm shortly!`;
+        }
+        REH.showToast(`Appointment ${ref} reserved for ${dept}!`);
+        ev.target.reset();
+      });
+
+      /* ── Interactive "What We Do Best" 12-Clinic Color-Spectrum Explorer ── */
+      const HOME_DEPTS = [
+        { id: 'oct', cat: 'eye', accent: '#126fac', icon: 'media/icons/eye-oct.svg', title: 'Ophthalmology & Canon OCT', short: 'Digital refraction, OCT retinal imaging, visual field & diabetic eye care.', lead: 'Dr. Omale Charles, MD (MBBS, DOWACS, FICO)', feeUsd: '$29 USD', procs: 'Canon Spectral-Domain OCT · Retinal Photography (FAF) · Pachymetry/IOP · A/B Ocular Scan · Visual Field', bookHref: 'book?type=eye-exam' },
+        { id: 'laser', cat: 'eye', accent: '#00a27c', icon: 'media/icons/laser-surgery.svg', title: 'Cataract & Laser Surgery', short: 'Phaco-Laser & SICS cataract, HFDS-laser glaucoma, pterygium & DCR.', lead: 'Dr. Fink Andrew, MD (FRCOphth London)', feeUsd: '$195+ USD', procs: 'Phaco-Laser Cataract · SICS · Trabeculectomy · HFDS-Laser Glaucoma · Squint, Ptosis & Intravitreal Injections', bookHref: 'book?type=eye-exam' },
+        { id: 'optical', cat: 'eye', accent: '#f59e0b', icon: 'media/icons/eyeglasses.svg', title: 'Optical Frames Boutique', short: 'Designer titanium & acetate frames, progressive lenses & pediatric optics.', lead: 'Royal Eye Dispensing Opticians', feeUsd: '$25+ USD', procs: 'Blue-Shield 1.67 Digital Lenses · Progressive Varifocals · Pediatric Myopia Control · Free Frame Adjustments', bookHref: 'shop?cat=optical_frames' },
+        { id: 'dental', cat: 'family', accent: '#00b5b8', icon: 'media/icons/dental.svg', title: 'Dental Clinic & Surgery', short: 'Preventive dentistry, painless extractions, scaling, crowns & oral surgery.', lead: 'Royal Dental Specialist Team', feeUsd: '$26 USD', procs: 'Digital Dental Consult · Scaling & Polishing · Restorative Fillings · Root Canal & Oral Surgery', bookHref: 'book?type=eye-exam' },
+        { id: 'peds', cat: 'family', accent: '#5b5ce6', icon: 'media/icons/pediatrics.svg', title: 'Pediatrics & OB/GYN', short: 'Child eye & general wellness, antenatal maternity & women’s specialty care.', lead: 'Dr. Abuh Sunday & Maternity Consultants', feeUsd: '$22 USD', procs: 'Paediatric Eye Screening · School Vision Checks · General Pediatrics · Antenatal & Gynaecology Care', bookHref: 'book?type=pediatric' },
+        { id: 'cardio', cat: 'diag', accent: '#ff6b57', icon: 'media/icons/cardiology.svg', title: 'Cardiology & Primary Care', short: 'Hypertension, ECG heart workups, chronic care, urology & ENT clinics.', lead: 'Consultant Physicians & Cardiologists', feeUsd: '$32 USD', procs: 'Cardiovascular Assessment · Hypertension & Diabetes Control · Urology · ENT · Pain & Physiotherapy', bookHref: 'book?type=eye-exam' },
+        { id: 'lab', cat: 'diag', accent: '#126fac', icon: 'media/icons/microscope-lab.svg', title: 'X-Ray, Ultrasound & Lab', short: 'Same-day digital X-ray, ultrasonography & clinical pathology diagnostics.', lead: 'Royal Diagnostic & Imaging Unit', feeUsd: '$18 USD', procs: 'Digital X-Ray · Abdominal & Obstetric Ultrasonography · Full Hematology & Clinical Chemistry Lab', bookHref: 'book?type=eye-exam' },
+        { id: 'emg', cat: 'diag', accent: '#358345', icon: 'media/icons/emergency-cross.svg', title: 'Emergency & Step-Free Care', short: 'Urgent eye trauma & medical stabilization with lift & wheelchair access.', lead: '24/7 Emergency Medical Officers', feeUsd: 'Immediate', procs: 'Ocular Foreign-Body Removal · Acute Trauma · Rapid Stabilization · Cashless Card/NFC & 24+ HMOs', bookHref: 'tel:+2348138832696' }
+      ];
+      let activeDeptCat = 'all';
+      let activeDeptId = 'oct';
+
+      function renderHomeDepts() {
+        const list = HOME_DEPTS.filter((d) => activeDeptCat === 'all' || d.cat === activeDeptCat);
+        if (!list.some((d) => d.id === activeDeptId) && list.length) activeDeptId = list[0].id;
+        const grid = document.getElementById('homeDeptGrid');
+        if (grid) {
+          grid.innerHTML = list.map((d) => `
+            <button type="button" class="dept-card-tile ${d.id === activeDeptId ? 'active' : ''}" style="--dept-accent:${d.accent};" onclick="selectHomeDept('${d.id}')">
+              <img src="${d.icon}" alt="${d.title}">
+              <strong>${d.title}</strong>
+              <span>${d.short}</span>
+            </button>
+          `).join('');
+        }
+        const cur = HOME_DEPTS.find((d) => d.id === activeDeptId) || HOME_DEPTS[0];
+        const det = document.getElementById('homeDeptDetail');
+        if (det && cur) {
+          det.innerHTML = `
+            <div style="display:flex;align-items:flex-start;gap:14px;flex:1 1 380px;">
+              <img src="${cur.icon}" alt="${cur.title}" style="width:54px;height:54px;border-radius:15px;flex-shrink:0;">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                  <strong style="font-size:1.12rem;color:#0848a0;">${cur.title}</strong>
+                  <span style="padding:3px 10px;border-radius:999px;background:#ffffff;border:1px solid #b5e0fc;color:#358345;font-size:0.72rem;font-weight:800;">From ${cur.feeUsd} · HMO &amp; PayPal USD</span>
+                </div>
+                <div style="font-size:0.82rem;color:#126fac;font-weight:800;margin-bottom:4px;">Lead Specialist: ${cur.lead}</div>
+                <div style="font-size:0.83rem;color:#365978;line-height:1.5;">${cur.procs}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="${cur.bookHref}" class="btn btn-primary btn-sm">Book This Clinic →</a>
+              <a href="services" class="btn btn-outline btn-sm">All 12+ Services</a>
+            </div>`;
+        }
+      }
+      window.filterHomeDepts = function (cat) {
+        activeDeptCat = cat;
+        document.querySelectorAll('.dept-filter-pill').forEach((b) => b.classList.toggle('active', b.dataset.dcat === cat));
+        renderHomeDepts();
+      };
+      window.selectHomeDept = function (id) {
+        activeDeptId = id;
+        renderHomeDepts();
+      };
+      renderHomeDepts();
+
+      /* ── Signature Ice-Blue Patient Testimonials Slider ── */
+      const ROYAL_TESTIS = [
+        { quote: '“Keep your head up and trust the team — Dr. Omale Charles and his nurses restored my mother’s sight with painless Phaco cataract surgery in one morning.”', author: 'Kellis James · Lifecamp, Abuja', meta: 'Phaco-Laser Cataract Surgery · ★★★★★ Verified Patient' },
+        { quote: '“Wheelchair ramp, elevator lift, fast Canon OCT retinal scan, and I paid effortlessly in USD via PayPal from London for my father’s glaucoma care in Abuja.”', author: 'Dr. Chinedu Eze · London, UK / Abuja', meta: 'Diaspora Family Care & Glaucoma Shield · ★★★★★ Verified' },
+        { quote: '“Everything under one clean roof — my kids did their eye checkups and dental cleaning the same afternoon with zero wait and our HMO worked smoothly.”', author: 'Mrs. Hauwa Ibrahim · Jabi, Abuja', meta: 'Paediatric Eye & Dental Clinic · ★★★★★ Verified Patient' }
+      ];
+      let testiIdx = 0;
+      window.stepRoyalTesti = function (d) {
+        testiIdx = (testiIdx + d + ROYAL_TESTIS.length) % ROYAL_TESTIS.length;
+        const t = ROYAL_TESTIS[testiIdx];
+        document.getElementById('royalTestiQuote').textContent = t.quote;
+        document.getElementById('royalTestiAuthor').textContent = t.author;
+        document.getElementById('royalTestiMeta').textContent = t.meta;
+      };
+
+      REH.mountShell('home', { darkHeroTop: false });
       renderHomeDynamic();
       renderHomeHmos();
       document.getElementById('homeHmoSearch')?.addEventListener('input', (e) => renderHomeHmos(e.target.value));

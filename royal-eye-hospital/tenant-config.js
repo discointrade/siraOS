@@ -36,15 +36,15 @@
     /* Distinct Royal Cobalt + Clinical Emerald + Imperial Gold palette matching
        Royal Eye Hospital's interlocking emerald & royal-blue eye logo */
     theme: {
-      primary: '#0B3B8C',
+      primary: '#126FAC',
       primaryDark: '#062458',
       primarySoft: '#EDF4FF',
-      accent: '#1E7E3E',
+      accent: '#358345',
       accentDark: '#145C2C',
       accentSoft: '#EAF7EE',
-      gold: '#C89B3C',
+      gold: '#1AD2D0',
       goldSoft: '#FDF7E7',
-      navy: '#04122B',
+      navy: '#0848A0',
       navyMid: '#0A2558',
       surface: '#F4F8FB'
     },

@@ -11,25 +11,25 @@
 
 :root {
   --bg: #ffffff;
-  --bg-soft: #f5f7fb;
-  --bg-ice: #eef4ff;
-  --bg-warm: #faf7f4;
+  --bg-soft: #f2f9ff;
+  --bg-ice: #e7f6ff;
+  --bg-warm: #effbf5;
   --surface: #ffffff;
-  --ink: #061b42;
+  --ink: #0b2c52;
   --ink-black: #000000;
-  --ink-2: #1a2947;
+  --ink-2: #1d4468;
   --muted: #4b5a73;
   --muted-2: #687791;
   --line: rgba(7, 20, 48, 0.09);
   --line-strong: rgba(7, 20, 48, 0.16);
-  --navy: var(--reh-primary, #0b3b8c);
-  --navy-deep: var(--reh-navy, #04122b);
-  --navy-royal: #003087;
-  --sky: #0070e0;
-  --crimson: var(--reh-accent, #1e7e3e);
-  --crimson-dark: #145c2c;
-  --crimson-soft: #eaf7ee;
-  --emerald: #059669;
+  --navy: var(--reh-primary, #126fac);
+  --navy-deep: var(--reh-navy, #0848a0);
+  --navy-royal: #0c479d;
+  --sky: #1ad2d0;
+  --crimson: var(--reh-accent, #358345);
+  --crimson-dark: #256433;
+  --crimson-soft: #e9f8ee;
+  --emerald: #00a27c;
   --emerald-soft: #ecfdf5;
   --gold: #b47d24;
   --gold-soft: #fffbeb;
@@ -2605,4 +2605,645 @@ a.paypal-cta-btn:hover {
   width: auto;
   object-fit: contain;
   display: inline-block;
+}
+
+
+/* ==========================================================================
+   ROYAL EYE HOSPITAL v4.0 — AUTHENTIC royaleyehospital.com LIVELY THEME
+   Signature Palette extracted live from https://royaleyehospital.com:
+   - Cerulean Medical Blue:  #126FAC / #076AAB
+   - Royal Cobalt Blue:      #0848A0 / #0C479D
+   - Botanical Leaf Green:   #358345 / #308840
+   - Luminous Turquoise:     #1AD2D0 / #00B5B8 / #00A27C
+   - Airy Sky-Ice Pastels:   #E7F6FF / #C4E4F9 / #B5E0FC
+   ========================================================================== */
+
+:root {
+  --royal-cerulean: #126fac;
+  --royal-cobalt: #0848a0;
+  --royal-leaf: #358345;
+  --royal-aqua: #1ad2d0;
+  --royal-teal: #00a27c;
+  --royal-ice: #e7f6ff;
+  --royal-sky-border: #b5e0fc;
+  --royal-coral: #ff6b57;
+  --royal-indigo: #5b5ce6;
+  --royal-amber: #f59e0b;
+}
+
+/* ── 1. AUTHENTIC TWO-TIER ROYAL EYE HEADER (Slim Cobalt Emergency Bar + Bright Frosted Pill) ── */
+.royal-top-ribbon {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1002;
+  height: 36px;
+  background: linear-gradient(90deg, #0848a0 0%, #126fac 52%, #0e7c7b 100%);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+  box-shadow: 0 2px 12px rgba(8, 72, 160, 0.24);
+}
+.royal-top-ribbon.collapsed {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+.royal-top-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.royal-top-left, .royal-top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.royal-emg-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.royal-emg-link strong { color: #b5f8e2; letter-spacing: 0.01em; }
+.royal-top-sep { opacity: 0.45; }
+.royal-top-loc { color: #d8f1ff; white-space: nowrap; }
+.royal-top-donate {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff6c2;
+  text-decoration: none;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background 0.16s ease;
+}
+.royal-top-donate:hover { background: rgba(255, 255, 255, 0.28); }
+.royal-top-paypal {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #e7f6ff;
+  font-size: 0.71rem;
+  white-space: nowrap;
+}
+.royal-top-soc {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.16s ease;
+}
+.royal-top-soc svg { width: 11px; height: 11px; }
+.royal-top-soc:hover { background: rgba(255, 255, 255, 0.24); }
+
+/* Bright Airy Royal Eye Floating Navbar Positioned Below Ribbon */
+.site-header.royal-light-bar {
+  top: 44px !important;
+  transition: top 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.royal-top-ribbon.collapsed + .site-header.royal-light-bar {
+  top: 10px !important;
+}
+.site-header.royal-light-bar .header-inner {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1.5px solid rgba(18, 111, 172, 0.18) !important;
+  box-shadow: 0 14px 36px -18px rgba(8, 72, 160, 0.28) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+}
+.site-header.royal-light-bar .nav-links a {
+  color: #153e66 !important;
+}
+.site-header.royal-light-bar .nav-links a:hover {
+  background: #e7f6ff !important;
+  color: #126fac !important;
+}
+.site-header.royal-light-bar .nav-links a.active {
+  background: linear-gradient(135deg, #e7f6ff 0%, #e9f8ee 100%) !important;
+  color: #126fac !important;
+  box-shadow: inset 0 0 0 1px rgba(18, 111, 172, 0.22);
+}
+.site-header.royal-light-bar .nav-cta-pill {
+  background: linear-gradient(135deg, #126fac 0%, #358345 100%) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  box-shadow: 0 8px 20px -8px rgba(18, 111, 172, 0.52);
+}
+.site-header.royal-light-bar .nav-cta-pill:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+.site-header.royal-light-bar .cart-badge {
+  background: #358345 !important;
+}
+.site-header.royal-light-bar .curr-select {
+  background: #f0f9ff !important;
+  border-color: rgba(18, 111, 172, 0.26) !important;
+  color: #0848a0 !important;
+}
+@media (max-width: 900px) {
+  .royal-top-loc, .royal-top-sep, .royal-top-paypal, .royal-top-soc { display: none; }
+}
+@media (max-width: 560px) {
+  .royal-top-ribbon { height: 32px; font-size: 0.68rem; }
+  .royal-top-inner { padding: 0 12px; }
+  .royal-top-donate { padding: 2px 8px; font-size: 0.65rem; }
+  .site-header.royal-light-bar { top: 38px !important; }
+  .royal-top-ribbon.collapsed + .site-header.royal-light-bar { top: 8px !important; }
+}
+
+/* ── 2. SUNLIT VIBRANT CERULEAN-TURQUOISE HERO SLIDER (Bright, Lively, Bright, Lively & Sunlit!) ── */
+.hero-slider-wrap {
+  min-height: 760px !important;
+  padding-top: 40px;
+  background: linear-gradient(135deg, #0848a0 0%, #126fac 58%, #00a27c 100%) !important;
+}
+.hero-slide::after {
+  background: linear-gradient(108deg, rgba(8, 56, 128, 0.85) 0%, rgba(18, 111, 172, 0.72) 52%, rgba(0, 162, 124, 0.34) 100%) !important;
+}
+.hero-slide-content {
+  padding-top: 108px !important;
+  padding-bottom: 112px !important;
+}
+.hero-ambient-flash {
+  background:
+    radial-gradient(560px 320px at 82% 20%, rgba(26, 210, 208, 0.28), transparent 62%),
+    radial-gradient(520px 300px at 14% 85%, rgba(53, 131, 69, 0.26), transparent 62%) !important;
+}
+.hero-eyebrow {
+  background: rgba(231, 246, 255, 0.18) !important;
+  border-color: rgba(181, 224, 252, 0.45) !important;
+  color: #e7f6ff !important;
+}
+.hl-emerald {
+  background: linear-gradient(95deg, #6ef3e8 0%, #a7f3d0 55%, #fde68a 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.hero-live-glass {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1.5px solid rgba(181, 224, 252, 0.42) !important;
+  box-shadow: 0 28px 66px -22px rgba(4, 38, 86, 0.48) !important;
+}
+.hero-slider-controls {
+  bottom: 66px !important;
+}
+
+/* Signature Turquoise Hero Specialty Quick-Tiles (Inspired directly by royaleyehospital.com!) */
+.royal-hero-tiles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0 22px;
+}
+.royal-hero-tile {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 13px 8px 9px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid rgba(26, 210, 208, 0.55);
+  color: #0848a0;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 12px 28px -14px rgba(4, 38, 86, 0.45);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.royal-hero-tile img {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+.royal-hero-tile:hover {
+  transform: translateY(-3px);
+  border-color: #1ad2d0;
+  box-shadow: 0 18px 34px -14px rgba(26, 210, 208, 0.55);
+}
+.royal-hero-tile.view-all-tile {
+  background: linear-gradient(135deg, #1ad2d0 0%, #00a27c 100%);
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+  padding: 10px 15px;
+}
+
+/* ── 3. SIGNATURE OVERLAPPING 2-TAB ROYAL EYE APPOINTMENT & EMERGENCY COMMAND DOCK ── */
+.royal-command-dock-sec {
+  position: relative;
+  z-index: 15;
+  margin-top: -54px;
+  padding: 0 0 36px;
+}
+.royal-dock-shell {
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 30px 72px -28px rgba(8, 72, 160, 0.38);
+  border: 1.5px solid rgba(181, 224, 252, 0.65);
+  background: #ffffff;
+}
+.royal-dock-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 640px) { .royal-dock-tabs { grid-template-columns: 1fr; } }
+.royal-dock-tab {
+  border: 0;
+  padding: 18px 26px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: all 0.2s ease;
+}
+.royal-dock-tab .tab-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+.royal-dock-tab img {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+.royal-dock-tab.appt-tab {
+  background: #e7f6ff;
+  color: #0848a0;
+}
+.royal-dock-tab.appt-tab.active {
+  background: linear-gradient(135deg, #126fac 0%, #0d629c 100%);
+  color: #ffffff;
+}
+.royal-dock-tab.emg-tab {
+  background: #ffffff;
+  color: #358345;
+  border-left: 1px solid #d9edf9;
+}
+.royal-dock-tab.emg-tab.active {
+  background: linear-gradient(135deg, #2d7d40 0%, #1c8c6c 100%);
+  color: #ffffff;
+}
+
+.royal-dock-body.appt-body {
+  background: linear-gradient(135deg, #126fac 0%, #0d5e96 60%, #0b4f82 100%);
+  color: #ffffff;
+  padding: 26px 28px;
+}
+.royal-dock-body.emg-body {
+  background: linear-gradient(135deg, #f1fbf5 0%, #e7f6ff 100%);
+  color: #0b2c52;
+  padding: 26px 28px;
+}
+.royal-dock-3col {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 0.85fr) minmax(0, 1.4fr);
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 960px) { .royal-dock-3col { grid-template-columns: 1fr; } }
+.dock-col-head {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9beeff;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.dock-hours-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px dashed rgba(181, 224, 252, 0.30);
+  font-size: 0.83rem;
+}
+.dock-quick-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 560px) { .dock-quick-form { grid-template-columns: 1fr; } }
+.dock-quick-form input,
+.dock-quick-form select {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(181, 224, 252, 0.55);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.dock-quick-form select option { color: #0848a0; background: #ffffff; }
+.dock-quick-form input::placeholder { color: rgba(231, 246, 255, 0.78); }
+.dock-quick-form input:focus,
+.dock-quick-form select:focus {
+  outline: none;
+  border-color: #1ad2d0;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ── 4. LIVELY CERULEAN-AQUA MARQUEE & 4-PILLAR NATURAL ICON STRIP ── */
+.reh-marquee {
+  background: linear-gradient(90deg, #0848a0 0%, #126fac 45%, #00a27c 80%, #358345 100%) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+.pillar-4-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 960px) { .pillar-4-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .pillar-4-grid { grid-template-columns: 1fr; } }
+.pillar-card {
+  background: #ffffff;
+  border: 1.5px solid #d5ecfc;
+  border-radius: 22px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 16px 38px -24px rgba(18, 111, 172, 0.24);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.24s ease;
+}
+.pillar-card:hover {
+  transform: translateY(-4px);
+  border-color: #1ad2d0;
+  box-shadow: 0 24px 48px -24px rgba(18, 111, 172, 0.34);
+}
+.pillar-card img { width: 46px; height: 46px; border-radius: 13px; }
+.pillar-card h3 { margin: 0; font-size: 1.02rem; color: #0848a0; }
+.pillar-card p { margin: 0; font-size: 0.82rem; color: #47627d; line-height: 1.52; flex: 1; }
+
+/* ── 5. INTERACTIVE "WHAT WE DO BEST" 12-CLINIC COLOR-SPECTRUM EXPLORER ── */
+.dept-filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.dept-filter-pill {
+  border: 1.5px solid #b5e0fc;
+  background: #ffffff;
+  color: #0848a0;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.dept-filter-pill:hover { border-color: #126fac; background: #e7f6ff; }
+.dept-filter-pill.active {
+  background: linear-gradient(135deg, #126fac 0%, #00a27c 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 10px 24px -10px rgba(18, 111, 172, 0.5);
+}
+.dept-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+@media (max-width: 1020px) { .dept-cards-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .dept-cards-grid { grid-template-columns: 1fr; } }
+.dept-card-tile {
+  text-align: left;
+  font-family: inherit;
+  background: #ffffff;
+  border: 1.5px solid #d7ecfc;
+  border-radius: 20px;
+  padding: 18px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dept-card-tile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--dept-accent, #126fac);
+}
+.dept-card-tile:hover,
+.dept-card-tile.active {
+  transform: translateY(-3px);
+  border-color: var(--dept-accent, #126fac);
+  box-shadow: 0 20px 44px -24px rgba(18, 111, 172, 0.36);
+  background: linear-gradient(180deg, #ffffff 0%, #f3fbff 100%);
+}
+.dept-card-tile img { width: 44px; height: 44px; border-radius: 12px; }
+.dept-card-tile strong { font-size: 0.96rem; color: #0848a0; }
+.dept-card-tile span { font-size: 0.77rem; color: #4a6580; line-height: 1.45; }
+.dept-detail-drawer {
+  margin-top: 18px;
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #e7f6ff 0%, #eefbf4 100%);
+  border: 1.5px solid #9fd4f8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* ── 6. SUNLIT CERULEAN-AQUA OPTICAL FRAMES ATRIUM (Bright Illuminated Eyewear Atrium!) ── */
+.frames-boutique-sec {
+  background:
+    radial-gradient(640px 300px at 12% 10%, rgba(26, 210, 208, 0.16), transparent 60%),
+    radial-gradient(640px 300px at 88% 90%, rgba(53, 131, 69, 0.14), transparent 60%),
+    linear-gradient(180deg, #e7f6ff 0%, #f4fbff 100%) !important;
+  color: #0b2c52 !important;
+}
+.frames-boutique-sec .sec-head h2 { color: #0848a0 !important; }
+.frames-boutique-sec .sec-head p { color: #365978 !important; }
+.frames-boutique-sec .eyebrow {
+  background: #ffffff !important;
+  color: #126fac !important;
+  border-color: #b5e0fc !important;
+}
+.frames-boutique-sec .hl-gold {
+  background: linear-gradient(95deg, #126fac 0%, #00a27c 55%, #358345 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.frames-rack-cabinet {
+  background:
+    radial-gradient(520px 260px at 86% 6%, rgba(26, 210, 208, 0.26), transparent 62%),
+    linear-gradient(145deg, #0a5296 0%, #126fac 50%, #0e7c7b 100%) !important;
+  border: 1.5px solid rgba(181, 224, 252, 0.52) !important;
+  box-shadow: 0 30px 72px -30px rgba(8, 72, 160, 0.44) !important;
+}
+.rack-item {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1.5px solid rgba(181, 224, 252, 0.72) !important;
+  color: #0b2c52 !important;
+}
+.rack-item h4, .rack-item .rack-title { color: #0848a0 !important; }
+.rack-item .rack-price { color: #358345 !important; }
+.rack-item .rack-sub, .rack-item .rack-brand { color: #47627d !important; }
+
+/* ── 7. AIRY ICE-BLUE TESTIMONIALS CAROUSEL (Iconic royaleyehospital.com Signature!) ── */
+.royal-testimonials-sec {
+  background:
+    radial-gradient(620px 260px at 85% 20%, rgba(26, 210, 208, 0.18), transparent 60%),
+    linear-gradient(180deg, #e7f6ff 0%, #d8f0ff 100%);
+  padding: 64px 0;
+  border-top: 1px solid #c4e4f9;
+  border-bottom: 1px solid #c4e4f9;
+}
+.royal-testi-shell {
+  max-width: 920px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 34px 38px;
+  border: 1.5px solid #b5e0fc;
+  box-shadow: 0 26px 64px -32px rgba(18, 111, 172, 0.30);
+  text-align: center;
+}
+@media (max-width: 640px) { .royal-testi-shell { padding: 24px 20px; } }
+.royal-testi-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 2.3vw, 1.55rem);
+  font-weight: 800;
+  color: #0848a0;
+  line-height: 1.42;
+  margin: 14px 0 18px;
+}
+.royal-testi-author {
+  font-weight: 900;
+  color: #358345;
+  font-size: 0.96rem;
+}
+
+/* ── 8. VIBRANT BUTTONS, CARDS, BENTO, MD SPOTLIGHT & ROYAL CERULEAN FOOTER ── */
+.btn-primary {
+  background: linear-gradient(135deg, #358345 0%, #00a27c 55%, #126fac 100%) !important;
+  box-shadow: 0 12px 28px -12px rgba(18, 111, 172, 0.52) !important;
+}
+.btn-navy {
+  background: linear-gradient(135deg, #0848a0 0%, #126fac 100%) !important;
+}
+.bento-card.royal-flagship {
+  background: linear-gradient(135deg, #0848a0 0%, #126fac 54%, #1f8a5b 100%) !important;
+}
+.md-hero-card {
+  background:
+    radial-gradient(520px 260px at 88% 12%, rgba(26, 210, 208, 0.24), transparent 60%),
+    linear-gradient(135deg, #0848a0 0%, #126fac 56%, #2b7d4b 100%) !important;
+  border: 1.5px solid rgba(181, 224, 252, 0.42) !important;
+}
+.global-sight-home-banner {
+  background:
+    radial-gradient(560px 280px at 90% 10%, rgba(26, 210, 208, 0.30), transparent 62%),
+    radial-gradient(480px 260px at 8% 92%, rgba(53, 131, 69, 0.34), transparent 62%),
+    linear-gradient(135deg, #0848a0 0%, #126fac 54%, #257a49 100%) !important;
+}
+.page-hero {
+  padding-top: 138px !important;
+  background:
+    radial-gradient(640px 320px at 88% 12%, rgba(26, 210, 208, 0.28), transparent 62%),
+    radial-gradient(580px 300px at 10% 88%, rgba(53, 131, 69, 0.28), transparent 62%),
+    linear-gradient(135deg, #0848a0 0%, #126fac 58%, #0e7c7b 100%) !important;
+}
+.sec-mist {
+  background: linear-gradient(180deg, #e7f6ff 0%, #f4fbff 100%) !important;
+}
+.sec-warm {
+  background: linear-gradient(180deg, #effbf5 0%, #e7f6ff 100%) !important;
+}
+.grad-text {
+  background: linear-gradient(95deg, #0848a0 0%, #126fac 48%, #00a27c 80%, #358345 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.metric-tile.accent {
+  background: linear-gradient(135deg, #126fac 0%, #00a27c 100%) !important;
+}
+
+/* Signature Vibrant Royal Cerulean Footer (Direct homage to royaleyehospital.com!) */
+.site-footer {
+  background:
+    radial-gradient(580px 320px at 90% 10%, rgba(26, 210, 208, 0.20), transparent 60%),
+    radial-gradient(520px 300px at 8% 85%, rgba(53, 131, 69, 0.20), transparent 60%),
+    linear-gradient(155deg, #0848a0 0%, #1064a0 52%, #0a4a82 100%) !important;
+}
+.footer-cta-deck {
+  background: rgba(255, 255, 255, 0.11) !important;
+  border-color: rgba(181, 224, 252, 0.34) !important;
+}
+.footer-hq-card {
+  background: rgba(4, 38, 86, 0.36) !important;
+  border-color: rgba(181, 224, 252, 0.30) !important;
+}
+.ai-fab {
+  background: linear-gradient(135deg, #0848a0 0%, #126fac 65%, #00a27c 100%) !important;
+}
+
+/* v4.0 Hero Scrim Radiant Cerulean-Aqua Overlay */
+.hero-scrim {
+  background: linear-gradient(108deg, rgba(8, 60, 132, 0.85) 0%, rgba(18, 111, 172, 0.68) 54%, rgba(0, 162, 124, 0.28) 100%) !important;
+}
+.hero-slide-bg img {
+  filter: saturate(1.12) contrast(1.03);
+}
+.slide-eyebrow {
+  background: rgba(231, 246, 255, 0.18) !important;
+  border-color: rgba(181, 224, 252, 0.48) !important;
+  color: #e7f6ff !important;
+}
+.slide-trust span i {
+  background: #1ad2d0 !important;
+  color: #0848a0 !important;
+}
+.slider-dock {
+  background: rgba(8, 56, 128, 0.52) !important;
+  border-color: rgba(181, 224, 252, 0.38) !important;
+}
+.slider-pill.active {
+  background: #ffffff !important;
+  color: #0848a0 !important;
+}
+.rack-top-bar {
+  border-bottom: 1px solid rgba(181, 224, 252, 0.25);
+  padding-bottom: 14px;
+}
+.bento-pill {
+  background: #e7f6ff;
+  color: #0848a0;
 }
