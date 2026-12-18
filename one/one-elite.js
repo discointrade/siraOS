@@ -765,7 +765,7 @@
      hero — calls, ONE Music's now-playing card, ONE TV's stage, the SelfDev hub
      and the dashboard all qualify. */
   function ownHeroPresent(C) {
-    if (C.querySelector('#tvStage') || C.querySelector('#radioStage') || C.querySelector('.one-music-hero') || C.querySelector('.one-dashboard') || C.querySelector('.waFill') || C.querySelector('.one-calls-hero') || C.querySelector('.oneContactsHero') || C.querySelector('.os-hero') || C.querySelector('.op-wrap')) return true;
+    if (C.querySelector('#tvStage') || C.querySelector('#radioStage') || C.querySelector('.one-music-hero') || C.querySelector('.one-dashboard') || C.querySelector('.waFill') || C.querySelector('.one-calls-hero') || C.querySelector('.teams-phone-header') || C.querySelector('.oneContactsHero') || C.querySelector('.os-hero') || C.querySelector('.op-wrap')) return true;
     if (C.querySelector(':scope > .onex-sd-hero')) return true;
     return $$(':scope > div, :scope > section, :scope > article', C).slice(0, 3).some(function (d) {
       var st = d.getAttribute('style') || '';

@@ -214,8 +214,8 @@
     cacheVaultSave(val ? { token: val, deviceId: did, savedAt: Date.now() } : null);
   }
   let _restoreVaultPromise = null;
-  function restoreAuthVault() {
-    if (_restoreVaultPromise) return _restoreVaultPromise;
+  function restoreAuthVault(force) {
+    if (_restoreVaultPromise && !force && getSessionToken()) return _restoreVaultPromise;
     _restoreVaultPromise = (async () => {
       try {
         let tok = getSessionToken();
@@ -231,6 +231,11 @@
             setTimeout(connectRealtimeRelay, 150);
             setTimeout(startIdleCallPoller, 1200);
           }
+        } else {
+          // Proactively mirror existing session into all 4 durable iPhone vault layers!
+          idbSet('token', tok);
+          idbSet('deviceId', did);
+          cacheVaultSave({ token: tok, deviceId: did, savedAt: Date.now() });
         }
         return { token: tok, deviceId: did };
       } catch (e) {
@@ -243,6 +248,7 @@
   restoreAuthVault();
   window.ONE_GET_TOKEN = getSessionToken;
   window.ONE_SET_TOKEN = setSessionToken;
+  window.ONE_SAVE_TOKEN = setSessionToken;
   window.ONE_GET_DEVICE_ID = getPersistentDeviceId;
   window.ONE_SET_DEVICE_ID = setPersistentDeviceId;
   window.ONE_RESTORE_AUTH_VAULT = restoreAuthVault;
