@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.6">
+  <link rel="stylesheet" href="styles.css?v=4.7">
   <style>
     /* ── siraOS-Grade Light Ambient Checkout Stage (Tuned for Royal Eye Hospital & Medical Centre) ── */
     body.co-stage-body {
@@ -1286,7 +1286,7 @@
 
   <div id="rehFooterHost"></div>
   <script src="tenant-config.js?v=4.6"></script>
-  <script src="core.js?v=4.6"></script>
+  <script src="core.js?v=4.7"></script>
   <script>
     /* ── Payment Rail Matrix Definitions (siraOS Geo-Smart Pattern) ── */
     const RAIL_DEFS = [
@@ -1375,14 +1375,14 @@
     const initialGeo = (window.REH && REH.getDetectedGeo) ? REH.getDetectedGeo() : { country: 'NG', currency: 'NGN' };
     let detectedCountry = initialGeo.country || 'NG';
     let userPickedRail = false;
-    let activeRail = (detectedCountry === 'NG' || (window.REH && REH.getCurrency() === 'NGN')) ? 'fidelity' : 'global_pay';
+    let activeRail = ((window.REH ? REH.getCurrency() : 'NGN') === 'NGN') ? 'fidelity' : 'global_pay';
     let activeOfflineSubTab = activeRail === 'fidelity' ? 'bank_transfer' : 'zelle_wise';
     let activeLocalSubTab = 'paystack';
     let activeGlobalSubTab = 'stripe';
     let fxLockSeconds = 15 * 60;
 
     function isNigeriaSession() {
-      return detectedCountry === 'NG' || (window.REH && REH.getCurrency() === 'NGN');
+      return (window.REH ? REH.getCurrency() : 'NGN') === 'NGN';
     }
 
     function isOfflineRailActive() {
@@ -1464,7 +1464,7 @@
     function syncActiveTerminal() {
       const def = RAIL_DEFS.find((r) => r.key === activeRail) || RAIL_DEFS[0];
       const box = document.getElementById('rehActiveTerminal');
-      if (box) { box.classList.toggle('emerald-rail', Boolean(def.emeraldTheme)); box.classList.toggle('paypal-rail', activeRail === 'global_pay'); }
+      if (box) { box.classList.toggle('emerald-rail', Boolean(def.emeraldTheme)); box.classList.toggle('paypal-rail', activeRail === 'global_pay' && activeGlobalSubTab === 'paypal'); }
 
       document.getElementById('termTitle').textContent = def.termTitle;
       document.getElementById('termSub').textContent = def.termSub;
@@ -1587,6 +1587,8 @@
       document.querySelectorAll('#railPanelGlobalPay [data-global-tab]').forEach((b) => {
         b.classList.toggle('active', b.getAttribute('data-global-tab') === tab);
       });
+      const box = document.getElementById('rehActiveTerminal');
+      if (box) box.classList.toggle('paypal-rail', activeRail === 'global_pay' && tab === 'paypal');
       const headEl = document.getElementById('globalShowcaseHead');
       if (headEl) {
         headEl.innerHTML = tab === 'paypal'
@@ -1982,12 +1984,7 @@
       REH.onChange(() => { syncUserPrefill(); renderCheckoutSummary(); });
       window.addEventListener('reh:cart-change', renderCheckoutSummary);
       window.addEventListener('reh:currency-change', () => {
-        updateDeliveryOptionLabels();
-        if (!userPickedRail) {
-          activeRail = isNigeriaSession() ? 'fidelity' : 'global_pay';
-        }
-        renderRailGrid();
-        renderCheckoutSummary();
+        applyGeoCheckoutUi(REH.getDetectedGeo());
       });
       document.getElementById('coState').addEventListener('change', (e) => { e.target.dataset.userChanged = '1'; renderCheckoutSummary(); });
       document.getElementById('coInstall').addEventListener('change', renderCheckoutSummary);

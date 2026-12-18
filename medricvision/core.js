@@ -861,10 +861,10 @@
     const navItems = [
       { id: 'home', href: './', label: 'Home' },
       { id: 'services', href: 'services', label: 'Services' },
-      { id: 'shop', href: 'shop', label: 'Optical & Care' },
+      { id: 'shop', href: 'shop', label: 'Shop' },
       { id: 'team', href: 'team', label: 'Team' },
-      { id: 'branches', href: 'branches', label: 'Lekki Clinic' },
-      { id: 'outreach', href: 'outreach', label: 'Outreach & Donate' },
+      { id: 'branches', href: 'branches', label: 'Clinic' },
+      { id: 'outreach', href: 'outreach', label: 'Outreach' },
       { id: 'contact', href: 'contact', label: 'Contact' }
     ];
 
@@ -973,7 +973,7 @@
                       <li><a href="./#framesRackSection">Optical Boutique Gallery</a></li>
                       <li><a href="./#visionSimulator">Live Eye Vision Simulator</a></li>
                       <li><a href="./#hmoPartnersSection">Over 32 Accredited HMOs</a></li>
-                      <li><a href="checkout">Global USD PayPal Checkout</a></li>
+                      <li><a href="checkout">Geo-Smart Secure Checkout</a></li>
                     </ul>
                   </div>
                   <div>

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8.4">
+  <link rel="stylesheet" href="styles.css?v=8.5">
   <style>
     /* ── siraOS-Grade Light Ambient Checkout Stage (Tuned for Unique Eye Centre Ltd) ── */
     body.co-stage-body {
@@ -1384,7 +1384,7 @@
   </main>
 
   <div id="uecFooterHost"></div>
-  <script src="core.js?v=8.4"></script>
+  <script src="core.js?v=8.5"></script>
   <script>
     /* ── Payment Rail Matrix Definitions (Geo-Adaptive Regional Default — PayPal Exclusive Default Is For Donations Only) ── */
     const RAIL_DEFS = [
@@ -1479,14 +1479,14 @@
     const initialGeo = (window.UEC && UEC.getDetectedGeo) ? UEC.getDetectedGeo() : { country: 'NG', currency: 'NGN' };
     let detectedCountry = initialGeo.country || 'NG';
     let userPickedRail = false;
-    let activeRail = (detectedCountry === 'NG' || (window.UEC && UEC.getCurrency() === 'NGN')) ? 'fidelity' : 'global_pay';
+    let activeRail = ((window.UEC ? UEC.getCurrency() : 'NGN') === 'NGN') ? 'fidelity' : 'global_pay';
     let activeOfflineSubTab = activeRail === 'fidelity' ? 'bank_transfer' : 'zelle_wise';
     let activeLocalSubTab = 'paystack';
     let activeGlobalSubTab = 'stripe';
     let fxLockSeconds = 15 * 60;
 
     function isNigeriaSession() {
-      return detectedCountry === 'NG' || (window.UEC && UEC.getCurrency() === 'NGN');
+      return (window.UEC ? UEC.getCurrency() : 'NGN') === 'NGN';
     }
 
     function isOfflineRailActive() {
@@ -1568,7 +1568,7 @@
       const box = document.getElementById('uecActiveTerminal');
       if (box) {
         box.classList.toggle('emerald-rail', Boolean(def.emeraldTheme));
-        box.classList.toggle('paypal-rail', Boolean(def.paypalTheme));
+        box.classList.toggle('paypal-rail', activeRail === 'global_pay' && activeGlobalSubTab === 'paypal');
       }
 
       document.getElementById('termTitle').textContent = def.termTitle;
@@ -1693,6 +1693,8 @@
       document.querySelectorAll('#railPanelGlobalPay [data-global-tab]').forEach((b) => {
         b.classList.toggle('active', b.getAttribute('data-global-tab') === tab);
       });
+      const box = document.getElementById('uecActiveTerminal');
+      if (box) box.classList.toggle('paypal-rail', activeRail === 'global_pay' && tab === 'paypal');
       const logoEl = document.getElementById('globalShowcaseLogo');
       if (logoEl) {
         logoEl.innerHTML = tab === 'paypal'
@@ -2090,12 +2092,7 @@
       UEC.onChange(() => { syncUserPrefill(); renderCheckoutSummary(); });
       window.addEventListener('uec:cart-change', renderCheckoutSummary);
       window.addEventListener('uec:currency-change', () => {
-        updateDeliveryOptionLabels();
-        if (!userPickedRail) {
-          activeRail = isNigeriaSession() ? 'fidelity' : 'global_pay';
-        }
-        renderRailGrid();
-        renderCheckoutSummary();
+        applyGeoCheckoutUi(UEC.getDetectedGeo());
       });
       document.getElementById('coState').addEventListener('change', (e) => { e.target.dataset.userChanged = '1'; renderCheckoutSummary(); });
       document.getElementById('coInstall').addEventListener('change', renderCheckoutSummary);

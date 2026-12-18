@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.2">
+  <link rel="stylesheet" href="styles.css?v=3.3">
   <style>
     body.co-stage-body {
       background:
@@ -369,7 +369,7 @@
 
   <div id="clinicFooterHost"></div>
   <script src="tenant-config.js?v=3.2"></script>
-  <script src="core.js?v=3.2"></script>
+  <script src="core.js?v=3.3"></script>
   <script>
     const DELIVERY_ZONES = [
       { label: 'In-Clinic Service / Pickup — Triangle Business Place, Lekki', feeNgn: 0 },
@@ -442,7 +442,7 @@
     const mvInitGeo = (window.CLINIC && CLINIC.getDetectedGeo) ? CLINIC.getDetectedGeo() : { country: 'NG', currency: 'NGN' };
     let detectedCountry = mvInitGeo.country || 'NG';
     let userPickedRail = false;
-    function isNigeriaMode() { return detectedCountry === 'NG' || (window.CLINIC && CLINIC.getCurrency() === 'NGN'); }
+    function isNigeriaMode() { return (window.CLINIC ? CLINIC.getCurrency() : 'NGN') === 'NGN'; }
     let activeRail = isNigeriaMode() ? 'local' : 'card';
     let ppTab = 'paypal_express', crdTab = 'stripe_card', locTab = 'paystack', offTab = 'bank_transfer', hmoTab = 'hmo_plan', fxSecs = 900;
 
@@ -638,9 +638,7 @@
       window.addEventListener('clinic:geo-ready', (e) => applyGeoCheckout(e.detail));
       window.addEventListener('clinic:cart-change', updateSummaryAndCta);
       window.addEventListener('clinic:currency-change', () => {
-        populateDeliveryZones();
-        if (!userPickedRail) activeRail = isNigeriaMode() ? 'local' : 'card';
-        renderRails();
+        applyGeoCheckout(CLINIC.getDetectedGeo());
       });
       document.getElementById('coState').addEventListener('change', updateSummaryAndCta);
 
