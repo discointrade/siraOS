@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#041628">
+  <title>Optical Boutique, OCT Diagnostics &amp; Eye Care Packages — MedricVision, Lekki</title>
+  <meta name="description" content="Shop curated optical frames, polarized sunglasses, contact lens kits, computerized OCT/CVF glaucoma workups, and surgical consultations at MedricVision Lekki, Lagos.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.0">
+</head>
+<body>
+  <div id="clinicHeaderHost"></div>
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Optical Boutique &amp; Care Packages</span></div>
+        <div class="eyebrow"><i class="live-pulse-dot"></i><span>MedricVision Lekki · Transparent NGN / USD / GBP / EUR Pricing</span></div>
+        <h1>Optical Boutique &amp; <span class="hl-aqua">Diagnostic Packages.</span></h1>
+        <p>Reserve computerized glaucoma workups (OCT, CVF, pachymetry), cataract &amp; vitreoretinal evaluations, designer prescription eyewear, and contact lens kits online.</p>
+      </div>
+    </section>
+
+    <section class="sec" style="padding:46px 0 74px;">
+      <div class="wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:24px;">
+          <div id="shopFilterPills" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+          <input id="shopSearchInput" type="search" placeholder="Search OCT, glaucoma, cataract, frames, contact lenses…" style="padding:10px 16px; border-radius:999px; border:1.5px solid #cbd5e1; min-width:260px; background:#fff; font-size:0.86rem;">
+        </div>
+        <div class="products-grid" id="shopProductsGrid"></div>
+
+        <!-- Inline Clinical AI Advisor -->
+        <div style="margin-top:40px; padding:26px; border-radius:24px; background:linear-gradient(135deg,#041628 0%,#0b325c 58%,#006d80 100%); color:#fff;">
+          <div style="font-size:0.74rem; font-weight:900; color:#67e8f9; text-transform:uppercase; letter-spacing:0.06em;">✦ MedricVision Clinical AI Advisor</div>
+          <h3 style="color:#fff; margin:6px 0 10px;">Not sure which diagnostic test, lens coating, or surgical review fits your eyes?</h3>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <input id="shopAiInput" type="text" placeholder="Ask e.g. 'What is included in your glaucoma workup?' or 'Do you accept Hygeia HMO?'" style="flex:1 1 260px; padding:11px 14px; border-radius:12px; border:0; font-size:0.88rem;">
+            <button type="button" id="shopAiBtn" class="btn btn-primary btn-sm">Ask MedricVision AI →</button>
+          </div>
+          <div id="shopAiOut" style="margin-top:12px; font-size:0.88rem; color:#cffafe; line-height:1.58;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="clinicFooterHost"></div>
+  <script src="tenant-config.js?v=1.0"></script>
+  <script src="core.js?v=1.0"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      CLINIC.mountShell('shop', { darkHeroTop: true });
+      const qp = new URLSearchParams(location.search);
+      let curCat = qp.get('cat') || 'all';
+      let curQ = '';
+      const cats = [
+        ['all', 'All Packages & Frames'],
+        ['optical_frames', 'Optical Boutique Frames'],
+        ['diagnostics', 'OCT & Glaucoma Diagnostics'],
+        ['surgical_care', 'Cataract & Vitreoretinal'],
+        ['clinical_care', 'Paediatric Eye Care'],
+        ['eye_pharmacy', 'Contact Lenses & Eye Care']
+      ];
+      function renderPills() {
+        document.getElementById('shopFilterPills').innerHTML = cats.map(([k, lbl]) => `
+          <button type="button" class="btn btn-sm ${curCat === k ? 'btn-primary' : 'btn-outline'}" onclick="setShopCat('${k}')">${lbl}</button>`).join('');
+      }
+      function renderShop() {
+        const list = CLINIC.getCatalog().filter((p) => (curCat === 'all' || p.category === curCat) && ((p.description + ' ' + p.brand + ' ' + p.short_desc + ' ' + p.sku).toLowerCase().includes(curQ.toLowerCase())));
+        document.getElementById('shopProductsGrid').innerHTML = list.length ? list.map((p) => {
+          const isFrame = p.category === 'optical_frames';
+          return `
+            <article class="product-card" data-specular>
+              <a href="product?id=${p.id}" class="prod-img-wrap" style="display:block;text-decoration:none;background:${isFrame?'#ffffff':'#f4fafc'};">
+                <img src="${p.image_url}" alt="${p.description}" loading="lazy" style="object-fit:${isFrame?'contain':'cover'};padding:${isFrame?'12px':'0'};">
+                <span class="prod-badge">${p.brand}</span>
+                <span class="prod-brand-pill">${p.sku}</span>
+              </a>
+              <div class="prod-body">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                  <span class="prod-cat" style="margin:0;">${p.catLabel}</span>
+                  <span class="stock-pill ${p.quantity<=0?'backorder':''}">${p.quantity<=0?'Custom Order · '+p.backorder_lead_time:p.backorder_lead_time}</span>
+                </div>
+                <h3 class="prod-title"><a href="product?id=${p.id}" style="color:inherit;text-decoration:none;">${p.description}</a></h3>
+                <p class="prod-desc">${p.short_desc}</p>
+                <div class="prod-price-row">
+                  <span class="prod-price">${CLINIC.formatMoney(p.unit_price)}</span>
+                  <span class="prod-unit">Lekki Clinic</span>
+                </div>
+                <div class="prod-actions">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="CLINIC.addToCart(${p.id}, 1)">+ Add to Cart</button>
+                  <a href="product?id=${p.id}" class="btn btn-outline btn-sm">Details →</a>
+                </div>
+              </div>
+            </article>`;
+        }).join('') : '<div style="grid-column:1/-1; padding:32px; text-align:center; color:#64748b;">No matching diagnostic packages or optical frames found.</div>';
+      }
+      window.setShopCat = (c) => { curCat = c; renderPills(); renderShop(); };
+      renderPills(); renderShop();
+      document.getElementById('shopSearchInput').addEventListener('input', (e) => { curQ = e.target.value; renderShop(); });
+      window.addEventListener('clinic:currency-change', renderShop);
+      document.getElementById('shopAiBtn').addEventListener('click', () => {
+        document.getElementById('shopAiOut').textContent = CLINIC.askAiConcierge(document.getElementById('shopAiInput').value);
+      });
+    });
+  </script>
+</body>
+</html>

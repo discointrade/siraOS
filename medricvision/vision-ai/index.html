@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MedricVision AI v2.0 — 3-Edition Clinical &amp; Patient Ecosystem</title>
+  <meta name="description" content="Choose your isolated MedricVision AI Edition: (1) Patient AI for Patients & Families, (2) MedricVision Clinic OS for Flagship 4-Branch Operations & MD Owner Suite, or (3) Partner Clinic Pro for Subscribed 3rd-Party Opticians & Eye Hospitals." />
+  <meta name="author" content="Nosakhare Alex Usiomoifo (Sir A) — Sir A Studios & NT Network Solutions" />
+  <meta name="theme-color" content="#041628" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <link rel="stylesheet" href="./vision-app.css?v=2.0.0" />
+  <script>
+    // Smart legacy deep-link forwarder so existing links route cleanly to the exact isolated edition
+    (function () {
+      const p = new URLSearchParams(window.location.search);
+      const tab = (p.get('tab') || '').toLowerCase();
+      const code = p.get('code');
+      if (tab === 'saas' || tab === 'partner') {
+        window.location.replace('./partner?tab=p_subscription' + (code ? '&code=' + encodeURIComponent(code) : ''));
+      } else if (tab === 'clinic' || tab === 'doctor') {
+        window.location.replace('./clinic?tab=' + encodeURIComponent(tab === 'doctor' ? 'doctor' : 'command'));
+      } else if (code) {
+        window.location.replace('./patient?code=' + encodeURIComponent(code));
+      }
+    })();
+  </script>
+  <style>
+    .suite-wrap {
+      width: min(1180px, calc(100% - clamp(32px, 12.4vw, 192px)));
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+    .suite-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    .edition-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 22px 0 26px;
+    }
+    .edition-card {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 24px; padding: 22px;
+      display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow-card);
+    }
+    .edition-card:hover { transform: translateY(-4px); }
+    .edition-card.patient { border-color: rgba(14, 165, 233, 0.42); }
+    .edition-card.clinic  { border-color: rgba(0, 180, 204, 0.48); }
+    .edition-card.partner { border-color: rgba(16, 185, 129, 0.45); }
+    .edition-head { display: flex; align-items: center; gap: 14px; }
+    .edition-head img { width: 64px; height: 64px; border-radius: 16px; flex-shrink: 0; box-shadow: 0 10px 24px rgba(0,0,0,0.4); }
+    .edition-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 0.8rem; color: var(--text-muted); flex: 1; }
+    .edition-list li::before { content: "✓ "; font-weight: 900; color: #34d399; }
+    .wire-strip {
+      display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 12px; align-items: center;
+      padding: 18px; border-radius: 20px; background: var(--surface-2); border: 1px solid var(--border);
+      text-align: center; font-size: 0.82rem;
+    }
+    @media (max-width: 960px) {
+      .edition-grid { grid-template-columns: 1fr; }
+      .wire-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script src="../tenant-config.js?v=1.0"></script>
+</head>
+<body>
+  <main class="suite-wrap">
+    <header class="suite-topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="./icon-192.png" alt="MedricVision AI" style="width:40px;height:40px;border-radius:11px;" />
+        <div>
+          <strong style="display:block;font-size:1rem;">MedricVision AI Suite · v2.0</strong>
+          <small style="color:var(--text-muted);">3 Strictly Isolated Editions · Wired Live Together</small>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-sm" href="../">← MedricVision Website</a>
+        <a class="btn btn-sm btn-primary" href="./download">📲 Download All 3 Android APKs &amp; iOS Apps</a>
+      </div>
+    </header>
+
+    <section class="hero-banner">
+      <div class="eyebrow"><span class="pulse-dot"></span> STRICT CLINICAL SEPARATION · ZERO ROLE LEAKAGE</div>
+      <h1 class="hero-title">Three Dedicated Apps. One Intelligent Vision Ecosystem.</h1>
+      <p class="hero-lead">
+        Patients, MedricVision clinical staff, and subscribed 3rd-party partner opticians now each operate inside their own <strong>completely isolated native Android APK, iOS App, and Web App</strong> — securely interconnected via Clinic Invite Codes and real-time encrypted sync.
+      </p>
+    </section>
+
+    <section class="edition-grid">
+      <!-- 1. PATIENT AI -->
+      <article class="edition-card patient">
+        <span class="badge cyan" style="align-self:flex-start;">CATEGORY 1 · PATIENTS &amp; FAMILIES</span>
+        <div class="edition-head">
+          <img src="./icon-patient-192.png" alt="Patient AI" />
+          <div>
+            <h2 style="margin:0;font-size:1.15rem;">MedricVision Care — Patient AI</h2>
+            <div class="card-sub">com.medricvision.visionai.patient</div>
+          </div>
+        </div>
+        <p class="card-sub">Personal lifelong eye health companion wired live to MedricVision or any subscribed partner optician — zero clinic admin clutter.</p>
+        <ul class="edition-list">
+          <li>Complete Medical Profile, Allergies, HMO &amp; Scannable Vision Pass QR</li>
+          <li>Longitudinal Medical &amp; Vision History Timeline + FHIR Export</li>
+          <li>AI Vision Digital Twin™ &amp; Interactive 3D Eye Model</li>
+          <li>Live Camera AI Smart Eye Scan (18 Modules) &amp; Digital Eye Lab</li>
+          <li>AI Emergency Triage, Vision Monitor, Smart Rx &amp; Surgery Tracker</li>
+          <li>Book Clinic Visits, HD Patient Telemedicine &amp; Family Vault</li>
+        </ul>
+        <div style="display:grid;gap:8px;margin-top:6px;">
+          <a class="btn btn-cyan btn-block" href="./patient">⚡ Open Patient AI Web App →</a>
+          <a class="btn btn-sm btn-block" href="././patient" download>⬇ Download Patient AI APK (Android)</a>
+        </div>
+      </article>
+
+      <!-- 2. MEDRICVISION CLINIC OS -->
+      <article class="edition-card clinic">
+        <span class="badge red" style="align-self:flex-start;">CATEGORY 2 · MEDRICVISION HQ</span>
+        <div class="edition-head">
+          <img src="./icon-clinic-192.png" alt="Clinic OS" />
+          <div>
+            <h2 style="margin:0;font-size:1.15rem;">MedricVision — Clinic OS</h2>
+            <div class="card-sub">com.medricvision.visionai.clinic</div>
+          </div>
+        </div>
+        <p class="card-sub">Flagship Lekki, Lagos clinical &amp; enterprise operations platform strictly for MedricVision Ophthalmic Practice & Diagnostic Medical Centre (Osapa London, Lekki, Lagos · Dr. Loretta O. Ekechukwu).</p>
+        <ul class="edition-list">
+          <li>Live Lekki, Lagos Hospital Command (Osapa London, Lekki Flagship HQ, Surgical & Laser Wing, Multi-Specialty Wing & Tele-Care Desk)</li>
+          <li>MD Owner Exclusive Multi-Business Revenue Suite (JWT Account Gated)</li>
+          <li>Remote AI Smart Eye Scan &amp; 5-Tier Emergency Triage Sign-Off Inbox</li>
+          <li>Doctor EHR, Pre-Visit AI Clinical Brief, e-Rx &amp; HD Tele-Ophthalmology</li>
+          <li>Multi-Branch Appointments &amp; Patient Vision Pass Check-In</li>
+          <li>Computerized OCT & Phaco-Laser Theatre Stock, Optical Inventory &amp; Biomedical Tickets</li>
+          <li>Staff RBAC Governance &amp; HQ Partner Clinics SaaS Oversight</li>
+        </ul>
+        <div style="display:grid;gap:8px;margin-top:6px;">
+          <a class="btn btn-primary btn-block" href="./clinic">🏛️ Open MedricVision Clinic OS →</a>
+          <a class="btn btn-sm btn-block" href="././clinic" download>⬇ Download Clinic OS APK (Android)</a>
+        </div>
+      </article>
+
+      <!-- 3. PARTNER CLINIC PRO -->
+      <article class="edition-card partner">
+        <span class="badge green" style="align-self:flex-start;">CATEGORY 3 · SUBSCRIBED 3RD-PARTY CLINICS</span>
+        <div class="edition-head">
+          <img src="./icon-partner-192.png" alt="Partner Clinic Pro" />
+          <div>
+            <h2 style="margin:0;font-size:1.15rem;">MedricVision AI — Partner Clinic Pro</h2>
+            <div class="card-sub">com.medricvision.visionai.partner</div>
+          </div>
+        </div>
+        <p class="card-sub">100% tenant-isolated white-label SaaS app for independent opticians, optometrists &amp; hospitals subscribed to MedricVision AI.</p>
+        <ul class="edition-list">
+          <li>Private Tenant Isolation — zero overlap with MedricVision Lekki Flagship or other clinics</li>
+          <li>Branded Patient Invite Code &amp; Scannable Reception QR Poster</li>
+          <li>Receive Remote AI Scans &amp; Triage strictly from your own paired patients</li>
+          <li>Optometrist EHR, Add Walk-In Patients &amp; Branded e-Rx Delivery</li>
+          <li>Optical Frame/Lens Stock, Appointments &amp; Live White-Label Colors</li>
+          <li>Instant Subscription Tiers + Wholesale Surgical Referral & Computerized OCT Hub</li>
+        </ul>
+        <div style="display:grid;gap:8px;margin-top:6px;">
+          <a class="btn btn-emerald btn-block" href="./partner">🏥 Open Partner Clinic Pro →</a>
+          <a class="btn btn-sm btn-block" href="././partner" download>⬇ Download Partner Clinic Pro APK (Android)</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="wire-strip" aria-label="Ecosystem Real-Time Wiring">
+      <div>
+        <strong style="color:#38bdf8;">👤 Patient AI App</strong><br />
+        <small style="color:var(--text-muted);">Medical Profile · AI Scans · Eye Lab · Bookings</small>
+      </div>
+      <div style="font-size:1.3rem;color:#34d399;font-weight:900;">⇄ Code <code>MV-LEKKI</code> ⇄</div>
+      <div>
+        <strong style="color:#fca5a5;">🏛️ MedricVision Clinic OS</strong><br />
+        <small style="color:var(--text-muted);">Specialist Eye & 12+ Medical Clinics (Lekki, Lagos) · MD Owner Suite · e-Rx · Computerized OCT & Laser</small>
+      </div>
+      <div style="font-size:1.3rem;color:#a78bfa;font-weight:900;">⇄ SaaS License ⇄</div>
+      <div>
+        <strong style="color:#6ee7b7;">🏥 Partner Clinic Pro</strong><br />
+        <small style="color:var(--text-muted);">Subscribed 3rd-Party Opticians (e.g. <code>CLV-4021</code>)</small>
+      </div>
+    </section>
+
+    <footer style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border);text-align:center;font-size:0.78rem;color:var(--text-muted);">
+      Engineered by <strong style="color:var(--text);">Nosakhare Alex Usiomoifo (Sir A)</strong> · <strong style="color:var(--text);">Sir A Studios &amp; NT Network Solutions</strong> · Clinical Flagship: <strong style="color:var(--text);">MedricVision Ophthalmic Practice & Diagnostic Medical Centre (Osapa London, Lekki, Lagos · Dr. Loretta O. Ekechukwu)</strong>
+    </footer>
+  </main>
+  <script src="../../assets/sira-cmdk.js?v=10.19" defer></script>
+</body>
+</html>

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#041628">
+  <title>Community Eye Care Outreaches &amp; Surgical Training — MedricVision Free Eye Care Donation Platform</title>
+  <meta name="description" content="MedricVision Community Eye Care Outreaches, Ophthalmic Surgical Training & Online Free Eye Care Donation Platform. Sponsor free First-Friday screenings, prescription glasses, glaucoma treatment & cataract surgeries for the less privileged in Lagos.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.0">
+</head>
+<body>
+  <div id="clinicHeaderHost"></div>
+
+  <main>
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>Community Eye Care Outreaches &amp; Surgical Training</span></div>
+        <div class="eyebrow"><i class="live-pulse-dot"></i><span>First-Friday Free Eye Screening · Sight-Restoration Fund · Surgical Training</span></div>
+        <h1>Community Eye Care Outreaches &amp; <span class="hl-aqua">Surgical Training.</span></h1>
+        <p>We are passionate about the prevention of avoidable blindness and are determined to ensure that no one goes needlessly blind in our community. Support free eye care for the less privileged online, join our First-Friday screenings in Lekki, or partner for ophthalmic training &amp; CSR outreach.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#donate-sight" class="btn btn-white-glow btn-flash btn-lg">💝 Donate to Free Eye Care →</a>
+          <a href="book?type=outreach" class="btn btn-primary btn-lg">Register for First-Friday Screening</a>
+          <a href="#visionCheck" class="btn btn-glass-light btn-lg">30-Sec Vision Self-Check</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FLAGSHIP ONLINE DONATION PLATFORM FOR FREE EYE CARE
+         ==================================================================== -->
+    <section class="sec" id="donate-sight" style="background:linear-gradient(180deg,#f0f9fc 0%,#ffffff 100%);">
+      <div class="wrap">
+        <div class="sec-head" data-reveal="up">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>100% Direct Clinical Impact · Cryptographically Verified Donation Certificates</span></div>
+          <h2>MedricVision <span class="grad-text">Free Eye Care Donation</span> Platform.</h2>
+          <p>Directly sponsor underprivileged children, elderly patients, and underserved Lagos families to receive free eye screenings, prescription eyeglasses, glaucoma OCT &amp; medication, and sight-restoring SICS cataract surgeries at MedricVision.</p>
+        </div>
+
+        <!-- LIVE CAMPAIGN PROGRESS BAR -->
+        <div class="mv-donate-banner" data-reveal="up" style="margin-bottom:26px; padding:24px 28px;">
+          <div style="position:relative; z-index:2; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr); gap:20px; align-items:center;">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="mv-donate-badge"><span class="mv-heart-pulse">💝</span> Live Monthly Sight-Restoration Campaign</span>
+                <strong id="donPctLabel" style="color:#fde68a; font-size:0.86rem;">62% of Monthly Goal</strong>
+              </div>
+              <div style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-top:10px;">
+                <strong id="donRaisedVal" style="font-family:var(--font-display); font-size:clamp(1.6rem,3vw,2.25rem); color:#ffffff;">₦2,180,000</strong>
+                <span style="font-size:0.88rem; color:rgba(226,242,255,0.82);">raised toward <strong id="donGoalVal" style="color:#ffffff;">₦3,500,000</strong> goal (<span id="donCountLbl">184</span> Sight Guardians)</span>
+              </div>
+              <div class="mv-progress-track" style="margin-bottom:6px;">
+                <div class="mv-progress-fill" id="donProgressBar" style="width:62%;"></div>
+              </div>
+            </div>
+            <div class="mv-donate-mini-stats" style="margin:0;">
+              <div class="mv-donate-mini-stat"><strong id="donScreened">1,420+</strong><span>Free Screenings</span></div>
+              <div class="mv-donate-mini-stat"><strong id="donGlasses">486+</strong><span>Glasses Gifted</span></div>
+              <div class="mv-donate-mini-stat"><strong id="donSurgeries">64+</strong><span>Surgeries Funded</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE DONATION FORM & IMPACT RECEIPT ENGINE -->
+        <div class="donate-platform-shell" data-reveal="up">
+          <div id="donationFormWrap">
+            <div class="donate-grid-layout">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+                  <div>
+                    <h3 style="margin:0; font-size:1.35rem; color:#041628;">1. Choose Your Sight-Saving Gift</h3>
+                    <p style="margin:3px 0 0; font-size:0.83rem; color:#475569;">Select a clinical impact tier or enter any custom donation amount.</p>
+                  </div>
+                  <div class="donate-freq-toggle" role="tablist" aria-label="Donation frequency">
+                    <button type="button" class="donate-freq-btn active" data-freq="once">One-Time Gift</button>
+                    <button type="button" class="donate-freq-btn" data-freq="monthly">Monthly Guardian ✦</button>
+                  </div>
+                </div>
+
+                <!-- 5 IMPACT TIER CARDS -->
+                <div class="donate-tier-grid" id="donateTierGrid"></div>
+
+                <!-- CUSTOM AMOUNT INPUT -->
+                <div class="form-grid" style="margin-bottom:16px;">
+                  <div class="field">
+                    <label for="donCustomAmt">Custom Sponsorship Amount (NGN ₦)</label>
+                    <input id="donCustomAmt" type="number" min="1000" step="1000" value="15000" placeholder="Enter amount in Naira">
+                  </div>
+                  <div class="field">
+                    <label for="donDisplayCurr">Display Currency Equivalent</label>
+                    <input id="donDisplayCurr" type="text" readonly value="₦15,000" style="background:#f0f9fc; font-weight:900; color:#0f4fa8;">
+                  </div>
+                </div>
+
+                <!-- REAL-TIME HUMAN IMPACT TRANSLATOR -->
+                <div class="donate-impact-live">
+                  <div style="font-size:0.72rem; font-weight:900; text-transform:uppercase; letter-spacing:0.06em; color:#67e8f9; margin-bottom:5px;">✦ Your Real-Time Clinical Sight Impact</div>
+                  <div id="donImpactText" style="font-size:0.95rem; font-weight:700; line-height:1.52; color:#ffffff;"></div>
+                </div>
+
+                <h3 style="margin:20px 0 12px; font-size:1.25rem; color:#041628;">2. Donor Details &amp; Dedication</h3>
+                <form id="mvDonationForm">
+                  <div class="form-grid">
+                    <div class="field"><label for="dName">Full Name / Organization *</label><input id="dName" type="text" required placeholder="e.g. Dr. Tunde Bakare or Foundation Name"></div>
+                    <div class="field"><label for="dEmail">Email for Verified Receipt &amp; Certificate *</label><input id="dEmail" type="email" required placeholder="donor@email.com"></div>
+                    <div class="field"><label for="dPhone">Phone / WhatsApp *</label><input id="dPhone" type="tel" required placeholder="e.g. 0803 000 0000"></div>
+                    <div class="field"><label for="dOrg">Company / Foundation (Optional for CSR)</label><input id="dOrg" type="text" placeholder="Optional corporate or alumni body"></div>
+                    <div class="field full"><label for="dDedication">Dedication / In Honor or Memory Of (Optional)</label><input id="dDedication" type="text" placeholder="e.g. In loving memory of Grandma Grace — Gift of Sight"></div>
+                  </div>
+
+                  <div style="display:flex; gap:16px; flex-wrap:wrap; margin:14px 0 18px; font-size:0.83rem; font-weight:700; color:#334155;">
+                    <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer;"><input type="checkbox" id="dAnon"> List me as Anonymous Sight Guardian on public wall</label>
+                    <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer;"><input type="checkbox" id="dCsr" checked> Generate Printable Corporate / Donor Impact Certificate</label>
+                  </div>
+
+                  <h3 style="margin:18px 0 10px; font-size:1.25rem; color:#041628;">3. Select Secure Payment Rail</h3>
+                  <div class="donate-rail-pills" id="donateRailPills">
+                    <button type="button" class="donate-rail-btn active" data-rail="Paystack NG (Cards / Transfer / USSD)">🇳🇬 Paystack NG</button>
+                    <button type="button" class="donate-rail-btn" data-rail="Flutterwave (Naira & Global Cards)">⚡ Flutterwave</button>
+                    <button type="button" class="donate-rail-btn" data-rail="OPay / Direct Clinic Bank Transfer">🏦 OPay / Bank Transfer</button>
+                    <button type="button" class="donate-rail-btn" data-rail="PayPal Global (USD / GBP / EUR)">🌐 PayPal Global</button>
+                    <button type="button" class="donate-rail-btn" data-rail="Stripe 3DS International Card">💳 Stripe Card</button>
+                  </div>
+
+                  <div id="donBankTransferBox" style="display:none; padding:14px 16px; border-radius:16px; background:#f0f9fc; border:1.5px solid rgba(0,163,186,0.32); margin-bottom:16px;">
+                    <strong style="display:block; color:#041628; font-size:0.88rem; margin-bottom:4px;">Direct Bank Transfer / OPay Outreach Settlement</strong>
+                    <div style="font-size:0.81rem; color:#334155; line-height:1.55;">
+                      Account Name: <strong>MedricVision Ophthalmic Practice &amp; Diagnostic Medical Centre</strong><br>
+                      Outreach Donation Desk Confirmation: <strong>0705 565 9622</strong> · <strong>info@medricvision.com</strong>
+                    </div>
+                    <div class="field" style="margin-top:10px;">
+                      <label for="dTransferRef">Bank / OPay Transfer Reference (Optional now — can confirm via WhatsApp)</label>
+                      <input id="dTransferRef" type="text" placeholder="e.g. OPAY-84920194 or NIP Transfer Ref">
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary btn-flash btn-lg btn-block" id="donSubmitBtn">
+                    💝 Complete Sight-Restoration Sponsorship (₦15,000) →
+                  </button>
+                  <div style="text-align:center; margin-top:10px; font-size:0.76rem; color:#64748b; font-weight:700;">
+                    🔒 100% Transparency · Instant SHA-256 Verified Certificate · Managed by MedricVision Outreach Desk, Lekki
+                  </div>
+                </form>
+              </div>
+
+              <!-- RIGHT COLUMN: TRANSPARENCY ALLOCATION & LIVE DONOR WALL -->
+              <aside style="display:grid; gap:18px;">
+                <div style="background:#f4fafc; border:1px solid #d4e8f0; border-radius:22px; padding:22px;">
+                  <span style="font-size:0.72rem; font-weight:900; text-transform:uppercase; letter-spacing:0.06em; color:#008299;">100% Sight Allocation Guarantee</span>
+                  <h4 style="margin:6px 0 10px; font-size:1.12rem; color:#041628;">Where Every Naira Goes</h4>
+                  <div style="display:grid; gap:10px; font-size:0.82rem; color:#334155;">
+                    <div>
+                      <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:4px;"><span>Cataract Surgeries (SICS + IOL)</span><strong style="color:#0f4fa8;">45%</strong></div>
+                      <div style="height:7px; border-radius:999px; background:#dceef5;"><div style="width:45%; height:100%; border-radius:999px; background:linear-gradient(90deg,#00a3ba,#1e78e8);"></div></div>
+                    </div>
+                    <div>
+                      <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:4px;"><span>Free Prescription Eyeglasses &amp; Drops</span><strong style="color:#008299;">30%</strong></div>
+                      <div style="height:7px; border-radius:999px; background:#dceef5;"><div style="width:30%; height:100%; border-radius:999px; background:#00b4cc;"></div></div>
+                    </div>
+                    <div>
+                      <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:4px;"><span>First-Friday Glaucoma OCT &amp; Screenings</span><strong style="color:#059669;">15%</strong></div>
+                      <div style="height:7px; border-radius:999px; background:#dceef5;"><div style="width:15%; height:100%; border-radius:999px; background:#10b981;"></div></div>
+                    </div>
+                    <div>
+                      <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:4px;"><span>Ophthalmic Surgical Training &amp; Outreach Logistics</span><strong style="color:#c4922b;">10%</strong></div>
+                      <div style="height:7px; border-radius:999px; background:#dceef5;"><div style="width:10%; height:100%; border-radius:999px; background:#d4a13e;"></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="background:#ffffff; border:1px solid #d4e8f0; border-radius:22px; padding:22px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <h4 style="margin:0; font-size:1.05rem; color:#041628;">🌟 Recent Sight Guardians</h4>
+                    <span style="font-size:0.72rem; font-weight:800; color:#008299;">Live Ledger</span>
+                  </div>
+                  <div id="donorWallHost" style="display:grid; gap:9px;"></div>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- INSTANT VERIFIED DONATION CERTIFICATE & RECEIPT -->
+          <div id="donationSuccessWrap" style="display:none;">
+            <div class="donate-cert-box" id="printableCertArea">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; border-bottom:1.5px solid #d4e8f0; padding-bottom:16px; margin-bottom:18px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <img src="media/real/logo-color.png" alt="MedricVision" style="height:34px; width:auto;">
+                  <div>
+                    <div style="font-size:0.7rem; font-weight:900; text-transform:uppercase; letter-spacing:0.07em; color:#008299;">Official Sight-Restoration Impact Certificate</div>
+                    <strong style="font-size:1.08rem; color:#041628;">MedricVision Free Eye Care &amp; Outreach Fund</strong>
+                  </div>
+                </div>
+                <span class="stock-ok-pill" id="certRefPill">MV-GIFT-2026</span>
+              </div>
+              <div style="text-align:center; padding:8px 0 18px;">
+                <div style="font-size:2.4rem; margin-bottom:6px;">💝</div>
+                <h2 style="margin:0 0 8px; color:#041628;">Thank You, <span id="certDonorName" style="color:#008299;">Sight Guardian</span>!</h2>
+                <p id="certImpactLine" style="margin:0 auto; max-width:62ch; color:#334155; font-size:0.96rem; line-height:1.6;"></p>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; background:#ffffff; border:1px solid #d4e8f0; border-radius:16px; padding:16px; margin-bottom:18px; font-size:0.84rem;">
+                <div><small style="display:block;color:#64748b;font-weight:800;text-transform:uppercase;font-size:0.68rem;">Sponsorship Amount</small><strong id="certAmt" style="font-size:1.15rem;color:#0f4fa8;">₦0</strong></div>
+                <div><small style="display:block;color:#64748b;font-weight:800;text-transform:uppercase;font-size:0.68rem;">Frequency &amp; Rail</small><strong id="certRail" style="color:#041628;">—</strong></div>
+                <div><small style="display:block;color:#64748b;font-weight:800;text-transform:uppercase;font-size:0.68rem;">SHA-256 Verification Seal</small><code id="certHash" style="font-weight:900;color:#00768a;">—</code></div>
+                <div><small style="display:block;color:#64748b;font-weight:800;text-transform:uppercase;font-size:0.68rem;">Dedication / Organization</small><strong id="certDed" style="color:#041628;">General Sight Fund</strong></div>
+              </div>
+              <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                <button type="button" class="btn btn-navy" onclick="window.print()">🖨️ Print / Save PDF Certificate</button>
+                <a id="certWaLink" href="#" target="_blank" rel="noopener" class="btn btn-primary">💬 Confirm Donation on MedricVision WhatsApp →</a>
+                <button type="button" class="btn btn-outline" onclick="resetDonationForm()">+ Make Another Gift</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY OUTREACH & OPHTHALMIC SURGICAL TRAINING PROGRAMS -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head" data-reveal="up">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>MedricVision Lekki &amp; Lagos Impact Programs</span></div>
+          <h2>First-Friday Screenings, Cataract Camps &amp; <span class="grad-text">Surgical Training.</span></h2>
+          <p>Beyond daily specialist clinic care at Triangle Business Place, MedricVision delivers preventive eye health and microsurgical education across Lagos communities.</p>
+        </div>
+
+        <div class="community-grid" style="margin-bottom:32px;">
+          <article class="team-card" data-reveal="left">
+            <img src="media/real/mv-clinician-refraction.jpg" alt="MedricVision First-Friday Free Community Eye Screening in Lekki">
+            <div class="story-body">
+              <div>
+                <span class="bento-kicker">HELD MONTHLY · FIRST FRIDAY OF EVERY MONTH</span>
+                <h3>MedricVision First-Friday Free Community Eye Screening</h3>
+                <p>On the <strong>FIRST FRIDAY of every month</strong>, MedricVision opens its doors and community screening stations in Osapa London / Lekki to provide free visual acuity assessments, glaucoma pressure checks, refraction guidance, and eye-health education—catching silent eye disease before irreversible blindness occurs.</p>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="book?type=outreach" class="btn btn-navy btn-sm">Reserve Free Screening Slot →</a>
+                <a href="#donate-sight" class="btn btn-outline btn-sm">Sponsor a Patient (₦5,000)</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="outreach-card" data-reveal="right">
+            <img src="media/real/mv-ophthalmic-surgery.jpg" alt="MedricVision Ophthalmic Microsurgery and Surgical Training Program">
+            <div class="story-body">
+              <div>
+                <span class="bento-kicker">MICROSURGERY EXCELLENCE · TRAINING &amp; CAPACITY BUILDING</span>
+                <h3>Ophthalmic Surgical Training, Cataract SICS Camps &amp; Clinical Workshops</h3>
+                <p>Under Medical Director <strong>Dr. Loretta O. Ekechukwu</strong>, MedricVision advances continuous ophthalmic education—covering computerized glaucoma interpretation (OCT, CVF, pachymetry), Small Incision Cataract Surgery (SICS + IOL), vitreoretinal referral protocols, and subsidized sight-restoring surgeries for indigent patients.</p>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="#donate-sight" class="btn btn-primary btn-sm">Fund a Cataract Surgery →</a>
+                <a href="contact" class="btn btn-outline btn-sm">Partner With Our CSR Team</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="clinical-notice" data-reveal="up">
+          <div>
+            <strong>Organizing a Corporate Wellness Day, School Vision Screening, or NGO Sight Camp in Lagos?</strong>
+            <span>MedricVision deploys certified ophthalmologists, optometrists, portable diagnostic screening tools, reading glasses, and subsidized cataract referral pipelines for churches, estates, schools, and corporations across Lekki, Victoria Island, Ikoyi, and Lagos Mainland.</span>
+          </div>
+          <a href="contact" class="btn btn-navy">Request Outreach Partnership →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 30-SECOND VISION & GLAUCOMA RISK SELF-CHECK -->
+    <section class="sec sec-alt" id="visionCheck">
+      <div class="wrap">
+        <div class="sec-head" data-reveal="up">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Interactive Preventive Screening Guide</span></div>
+          <h2>30-Second Vision &amp; Glaucoma Risk Self-Check</h2>
+          <p>Answer 4 quick clinical questions to receive a tailored MedricVision screening recommendation and 1-click booking link.</p>
+        </div>
+
+        <div class="apt-layout">
+          <div class="apt-panel" data-reveal="left">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="vcLastExam">1. When was your last comprehensive eye exam &amp; glaucoma pressure check?</label>
+                <select id="vcLastExam">
+                  <option value="0">Within the last 12 months</option>
+                  <option value="1" selected>1 to 2 years ago</option>
+                  <option value="2">Over 2 years ago or never had OCT / IOP check</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="vcScreen">2. Daily phone, laptop, or LED screen exposure?</label>
+                <select id="vcScreen">
+                  <option value="0">Under 3 hours daily</option>
+                  <option value="1" selected>4 to 7 hours daily (occasional eye strain)</option>
+                  <option value="2">8+ hours daily with dryness, blur, or night glare</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="vcAge">3. Age group &amp; family history of glaucoma, diabetes, or hypertension?</label>
+                <select id="vcAge">
+                  <option value="0">Under 35, no known family history</option>
+                  <option value="1" selected>35–49 or mild reading strain (presbyopia)</option>
+                  <option value="2">40+ with family history of glaucoma, diabetes, or hypertension</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="vcSymptoms">4. Are you experiencing halos around lights, sudden floaters, or eye ache?</label>
+                <select id="vcSymptoms">
+                  <option value="0">No sudden visual changes</option>
+                  <option value="1">Mild intermittent blur or dry eyes</option>
+                  <option value="3">Yes — noticeable halos, floaters, or persistent eye discomfort</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-flash btn-block" id="runVisionCheckBtn" style="margin-top:18px;">Analyze My Eye-Care Priority →</button>
+          </div>
+
+          <div class="apt-panel" data-reveal="right" style="background:linear-gradient(155deg,#ffffff 0%,#eef9fc 100%);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+              <span class="bento-pill" id="vcBadge">RECOMMENDED CHECKUP</span>
+              <strong id="vcScoreTag" style="font-size:0.8rem; color:var(--navy);">Priority Index: 3 / 9</strong>
+            </div>
+            <h3 id="vcTitle" style="font-size:1.38rem; margin-bottom:10px; color:#041628;">Recommended: Comprehensive Eye Exam &amp; Computerized Screening</h3>
+            <p id="vcBody" style="color:var(--muted); line-height:1.62; margin-bottom:16px; font-size:0.92rem;">An in-clinic digital refraction, slit-lamp check, and glaucoma pressure screening at MedricVision Lekki is advised to keep your prescription crisp and detect silent optic nerve changes early.</p>
+            <div class="receipt-box" style="background:#ffffff; margin:0 0 18px;">
+              <strong style="display:block; margin-bottom:8px; color:#041628;">Suggested Next Actions:</strong>
+              <ul id="vcList" style="margin:0; padding-left:18px; display:grid; gap:6px; color:var(--ink-2); font-size:0.86rem;">
+                <li>Book a Comprehensive Eye Exam &amp; Digital Refraction at Triangle Business Place</li>
+                <li>Consider OCT + Central Visual Field (CVF) baseline if 40+ or family history of glaucoma</li>
+                <li>Protect daily screen comfort with 1.67 Blue-Shield Anti-Glare lenses</li>
+              </ul>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="book?type=eye-exam" id="vcBookLink" class="btn btn-primary btn-sm">Book Lekki Eye Exam →</a>
+              <a href="shop?cat=diagnostics" class="btn btn-navy btn-sm">View OCT &amp; Glaucoma Bundles</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="clinicFooterHost"></div>
+
+  <script src="tenant-config.js?v=1.0"></script>
+  <script src="core.js?v=1.0"></script>
+  <script>
+    let donFreq = 'once';
+    let donAmtNgn = 15000;
+    let donTierLabel = 'Gift Prescription Eyeglasses';
+    let donRail = 'Paystack NG (Cards / Transfer / USSD)';
+
+    const BASELINE_GUARDIANS = [
+      { name: 'Lekki Peninsula Sight Friends', amt: 500000, freq: 'once', note: 'Co-sponsored First-Friday Community Eye Camp' },
+      { name: 'Engr. & Mrs. Adebowale O.', amt: 120000, freq: 'once', note: 'Sponsored 1 Full Cataract Surgery (SICS + IOL)' },
+      { name: 'Anonymous Sight Guardian', amt: 45000, freq: 'monthly', note: 'Monthly Glaucoma OCT & Drops Patron' },
+      { name: 'Dr. Chinelo M. (Alumni CSR)', amt: 30000, freq: 'once', note: '2 Pairs of Schoolchildren Prescription Glasses' }
+    ];
+
+    function renderDonationTiers() {
+      const tiers = (window.TENANT_CONFIG.donationConfig && window.TENANT_CONFIG.donationConfig.tiers) || [];
+      document.getElementById('donateTierGrid').innerHTML = tiers.map((t) => `
+        <button type="button" class="donate-tier-card ${Number(t.amountNgn) === Number(donAmtNgn) ? 'active' : ''}" onclick="selectDonateTier(${t.amountNgn}, '${t.title.replace(/'/g, '')}')">
+          <span class="donate-tier-tag">${t.badge}</span>
+          <span class="donate-tier-amt">${CLINIC.formatMoney(t.amountNgn)}</span>
+          <span class="donate-tier-title">${t.title}</span>
+          <span class="donate-tier-desc">${t.impact}</span>
+        </button>`).join('');
+    }
+
+    function updateDonationImpactUI() {
+      const imp = CLINIC.computeImpactBreakdown(donAmtNgn);
+      document.getElementById('donDisplayCurr').value = CLINIC.formatMoney(donAmtNgn) + (donFreq === 'monthly' ? ' / month' : ' (One-Time)');
+      document.getElementById('donImpactText').textContent = imp.headline;
+      document.getElementById('donSubmitBtn').textContent = `💝 Complete ${donFreq === 'monthly' ? 'Monthly ' : ''}Sight Sponsorship (${CLINIC.formatMoney(donAmtNgn)}) →`;
+    }
+
+    window.selectDonateTier = function (amt, label) {
+      donAmtNgn = Number(amt);
+      donTierLabel = label;
+      document.getElementById('donCustomAmt').value = String(donAmtNgn);
+      renderDonationTiers();
+      updateDonationImpactUI();
+    };
+
+    function renderCampaignProgressAndWall() {
+      const st = CLINIC.getDonationStats();
+      document.getElementById('donPctLabel').textContent = `${st.pct}% of Monthly Goal`;
+      document.getElementById('donRaisedVal').textContent = CLINIC.formatMoney(st.raisedNgn);
+      document.getElementById('donGoalVal').textContent = CLINIC.formatMoney(st.goalNgn);
+      document.getElementById('donCountLbl').textContent = String(st.donorCount);
+      document.getElementById('donProgressBar').style.width = `${st.pct}%`;
+      document.getElementById('donScreened').textContent = st.patientsScreened.toLocaleString() + '+';
+      document.getElementById('donGlasses').textContent = st.glassesDispensed.toLocaleString() + '+';
+      document.getElementById('donSurgeries').textContent = st.surgeriesFunded.toLocaleString() + '+';
+
+      const liveItems = st.recentDonations.map((d) => ({
+        name: d.donor_name,
+        amt: d.amount_ngn,
+        freq: d.frequency,
+        note: d.dedication ? `“${d.dedication}”` : d.tier_label
+      }));
+      const combined = [...liveItems, ...BASELINE_GUARDIANS].slice(0, 6);
+      document.getElementById('donorWallHost').innerHTML = combined.map((g) => `
+        <div class="donor-wall-item">
+          <div style="min-width:0;">
+            <strong style="display:block; color:#041628;">${g.name}</strong>
+            <span style="font-size:0.74rem; color:#475569;">${g.note}</span>
+          </div>
+          <div style="text-align:right; flex-shrink:0;">
+            <strong style="color:#008299; display:block;">${CLINIC.formatMoney(g.amt)}</strong>
+            <span style="font-size:0.68rem; color:#64748b; font-weight:800;">${g.freq === 'monthly' ? 'Monthly ✦' : 'Verified ✓'}</span>
+          </div>
+        </div>`).join('');
+    }
+
+    window.resetDonationForm = function () {
+      document.getElementById('donationSuccessWrap').style.display = 'none';
+      document.getElementById('donationFormWrap').style.display = 'block';
+    };
+
+    function evaluateVisionCheck() {
+      const score =
+        Number(document.getElementById('vcLastExam').value) +
+        Number(document.getElementById('vcScreen').value) +
+        Number(document.getElementById('vcAge').value) +
+        Number(document.getElementById('vcSymptoms').value);
+      const badge = document.getElementById('vcBadge');
+      const title = document.getElementById('vcTitle');
+      const body = document.getElementById('vcBody');
+      const list = document.getElementById('vcList');
+      const link = document.getElementById('vcBookLink');
+      document.getElementById('vcScoreTag').textContent = `Priority Index: ${score} / 9`;
+
+      if (score >= 6) {
+        badge.textContent = 'HIGH PRIORITY OPHTHALMIC REVIEW';
+        title.textContent = 'Priority Recommended: Computerized Glaucoma & Retinal OCT Workup';
+        body.textContent = 'Your responses suggest elevated risk factors or active visual symptoms. Glaucoma and retinal disease are often painless early on—scheduling a prompt OCT, CVF, and pachymetry workup at MedricVision Lekki is strongly recommended.';
+        list.innerHTML = '<li>Priority Glaucoma Workup (OCT + Central Visual Field + Pachymetry + Gonioscopy)</li><li>Specialist Consultant Ophthalmologist Evaluation with Dr. Loretta O. Ekechukwu’s Team</li><li>Bring current spectacles, eye drops, or HMO card</li>';
+        link.href = 'book?type=glaucoma&notes=' + encodeURIComponent('High-priority Glaucoma & OCT screening from Vision Self-Check');
+      } else if (score >= 3) {
+        badge.textContent = 'RECOMMENDED ANNUAL CHECKUP';
+        title.textContent = 'Recommended: Comprehensive Eye Exam & Digital Eye-Strain Relief';
+        body.textContent = 'Annual computerized eye examinations keep your prescription accurate and safeguard long-term macular and optic nerve health.';
+        list.innerHTML = '<li>Book a Comprehensive Eye Exam &amp; Digital Refraction at Triangle Business Place</li><li>Upgrade to 1.67 Blue-Shield Anti-Glare lenses for daily screen comfort</li><li>Pair with preservative-free lubricating eye drops if eyes feel dry</li>';
+        link.href = 'book?type=eye-exam&notes=' + encodeURIComponent('Annual Comprehensive Eye Exam & Digital Refraction');
+      } else {
+        badge.textContent = 'PREVENTIVE WELLNESS';
+        title.textContent = 'Healthy Baseline: Maintain Annual Vision Care';
+        body.textContent = 'Great job staying proactive! Keep your annual exam schedule, follow the 20-20-20 screen rule, and wear UV400 protection outdoors.';
+        list.innerHTML = '<li>Schedule your routine annual baseline checkup at MedricVision Lekki</li><li>Explore UV400 sunglasses &amp; designer optical frames</li>';
+        link.href = 'book?type=optical&notes=' + encodeURIComponent('Routine preventive exam & optical frame fitting');
+      }
+      CLINIC.showToast('✓ Clinical self-check recommendation updated');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      CLINIC.mountShell('outreach', { darkHeroTop: true });
+      renderDonationTiers();
+      updateDonationImpactUI();
+      renderCampaignProgressAndWall();
+
+      document.querySelectorAll('.donate-freq-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          donFreq = btn.dataset.freq;
+          document.querySelectorAll('.donate-freq-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          updateDonationImpactUI();
+        });
+      });
+
+      document.getElementById('donCustomAmt').addEventListener('input', (e) => {
+        donAmtNgn = Math.max(1000, Number(e.target.value || 1000));
+        donTierLabel = 'Custom Sight-Restoration Sponsorship';
+        renderDonationTiers();
+        updateDonationImpactUI();
+      });
+
+      document.querySelectorAll('.donate-rail-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          donRail = btn.dataset.rail;
+          document.querySelectorAll('.donate-rail-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          document.getElementById('donBankTransferBox').style.display = donRail.includes('Bank Transfer') ? 'block' : 'none';
+        });
+      });
+
+      document.getElementById('mvDonationForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const rec = await CLINIC.recordDonation({
+          donor_name: document.getElementById('dName').value.trim(),
+          email: document.getElementById('dEmail').value.trim(),
+          phone: document.getElementById('dPhone').value.trim(),
+          organization: document.getElementById('dOrg').value.trim(),
+          dedication: document.getElementById('dDedication').value.trim(),
+          anonymous: document.getElementById('dAnon').checked,
+          csr_certificate: document.getElementById('dCsr').checked,
+          amount_ngn: donAmtNgn,
+          frequency: donFreq,
+          tier_label: donTierLabel,
+          payment_rail: donRail,
+          transfer_ref: (document.getElementById('dTransferRef')?.value || '').trim()
+        });
+
+        document.getElementById('certRefPill').textContent = rec.donation_ref;
+        document.getElementById('certDonorName').textContent = rec.donor_legal_name;
+        document.getElementById('certImpactLine').textContent = rec.impact_summary;
+        document.getElementById('certAmt').textContent = CLINIC.formatMoney(rec.amount_ngn);
+        document.getElementById('certRail').textContent = `${rec.frequency === 'monthly' ? 'Monthly Sight Guardian' : 'One-Time Gift'} · ${rec.payment_rail}`;
+        document.getElementById('certHash').textContent = rec.verify_hash;
+        document.getElementById('certDed').textContent = rec.dedication || rec.organization || 'MedricVision General Free Eye Care Fund';
+        const waMsg = `Hello MedricVision Outreach Desk,\nI just sponsored Free Eye Care via your Online Donation Platform!\nDonation Ref: ${rec.donation_ref}\nDonor: ${rec.donor_legal_name} (${rec.phone})\nAmount: ${CLINIC.formatMoney(rec.amount_ngn)} (${rec.frequency})\nRail: ${rec.payment_rail}\nVerification Seal: ${rec.verify_hash}`;
+        document.getElementById('certWaLink').href = `https://wa.me/${CLINIC.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
+
+        document.getElementById('donationFormWrap').style.display = 'none';
+        document.getElementById('donationSuccessWrap').style.display = 'block';
+        renderCampaignProgressAndWall();
+        CLINIC.showToast(`💝 Thank you! Donation Certificate ${rec.donation_ref} generated.`);
+        document.getElementById('donate-sight').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('runVisionCheckBtn').addEventListener('click', evaluateVisionCheck);
+      window.addEventListener('clinic:currency-change', () => { renderDonationTiers(); updateDonationImpactUI(); renderCampaignProgressAndWall(); });
+    });
+  </script>
+</body>
+</html>

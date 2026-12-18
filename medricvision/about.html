@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#041628">
+  <title>About MedricVision — Redefining Eye Care Delivery in Lekki, Lagos</title>
+  <meta name="description" content="Learn about MedricVision Ophthalmic Practice & Diagnostic Medical Centre in Lekki, Lagos — our vision, mission, core values, computerized diagnostic technology, and commitment to preventing avoidable blindness.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.0">
+</head>
+<body>
+  <div id="clinicHeaderHost"></div>
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="./">Home</a> <span>/</span> <span>About MedricVision</span></div>
+        <div class="eyebrow"><i class="live-pulse-dot"></i><span>MedricVision · Ophthalmic Practice &amp; Diagnostic Medical Centre</span></div>
+        <h1>Redefining <span class="hl-aqua">Eye Care Delivery</span> in a Warm, Peaceful Environment.</h1>
+        <p>Passionate about preventing avoidable blindness—delivering personalized ophthalmic, diagnostic, surgical, and optical excellence in Lekki, Lagos.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:28px; align-items:center; margin-bottom:44px;">
+          <div>
+            <span class="bento-pill">WHO WE ARE</span>
+            <h2 style="margin:12px 0 14px;">Personalized Patient Care Meets Computerized Ophthalmology.</h2>
+            <p style="color:#334155; line-height:1.72;">MedricVision is an ophthalmic practice and diagnostic medical centre located at <strong>G06–08, Triangle Business Place (Beside Circle Mall), 58 Lekki-Epe Expressway, Osapa London, Lekki, Lagos</strong> that offers personalized, patient-care solutions to individuals with visual disturbances and ocular pathologies, in a warm and peaceful environment.</p>
+            <p style="color:#334155; line-height:1.72;">We provide comprehensive eye examinations and manage disorders of the eye and visual system with computerized technology—including Optical Coherence Tomography (OCT), Central Visual Field Analysis (CVF), corneal pachymetry, and gonioscopy. We are passionate about the prevention of avoidable blindness and are determined to ensure that no one goes needlessly blind in our community.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+              <a href="services" class="btn btn-primary btn-sm">Explore Our Services →</a>
+              <a href="outreach#donate-sight" class="btn btn-navy btn-sm">💝 Support Free Eye Care</a>
+            </div>
+          </div>
+          <div style="border-radius:26px; overflow:hidden; box-shadow:0 26px 64px -24px rgba(4,22,40,0.34);">
+            <img src="media/real/mv-lekki-clinic-interior.jpg" alt="MedricVision Serene Lekki Ophthalmic Reception & Optical Lounge" style="width:100%; display:block;">
+          </div>
+        </div>
+
+        <div class="mv-pillar-grid" style="margin-bottom:36px;">
+          <div class="mv-pillar-card">
+            <span style="font-size:0.72rem; font-weight:900; color:#008299; text-transform:uppercase; letter-spacing:0.06em;">Our Vision</span>
+            <h3 style="margin:0;">Redefining Eye Care Delivery</h3>
+            <p style="color:#475569; margin:0; line-height:1.65;">“To redefine eye care delivery and provide personalized patient care in a warm environment.”</p>
+          </div>
+          <div class="mv-pillar-card sapphire">
+            <span style="font-size:0.72rem; font-weight:900; color:#0f4fa8; text-transform:uppercase; letter-spacing:0.06em;">Our Mission</span>
+            <h3 style="margin:0;">Unparalleled Care &amp; Modern Tech</h3>
+            <p style="color:#475569; margin:0; line-height:1.65;">“To provide impeccable and unparalleled eye care services at an affordable cost, using advanced technology and current best practices.”</p>
+          </div>
+          <div class="mv-pillar-card gold">
+            <span style="font-size:0.72rem; font-weight:900; color:#9a6f18; text-transform:uppercase; letter-spacing:0.06em;">Community Purpose</span>
+            <h3 style="margin:0;">Zero Avoidable Blindness</h3>
+            <p style="color:#475569; margin:0; line-height:1.65;">Hosting FREE community eye screenings on the <strong>FIRST FRIDAY</strong> of every month and operating our Online Sight-Restoration Fund for underserved families.</p>
+          </div>
+        </div>
+
+        <div class="sec-head" style="margin-bottom:24px;">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>MedricVision Core Values</span></div>
+          <h2>Three Pillars Guiding Every Patient Visit.</h2>
+        </div>
+        <div id="coreValuesHost" class="mv-pillar-grid"></div>
+      </div>
+    </section>
+  </main>
+  <div id="clinicFooterHost"></div>
+  <script src="tenant-config.js?v=1.0"></script>
+  <script src="core.js?v=1.0"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      CLINIC.mountShell('about', { darkHeroTop: true });
+      const vals = window.TENANT_CONFIG.coreValues || [];
+      document.getElementById('coreValuesHost').innerHTML = vals.map((v, i) => `
+        <div class="mv-pillar-card ${i===1?'sapphire':(i===2?'gold':'')}">
+          <span style="font-family:var(--mono); font-size:0.74rem; font-weight:900; color:#008299;">VALUE 0${i+1}</span>
+          <h3 style="margin:0;">${v.title}</h3>
+          <p style="margin:0; color:#475569; line-height:1.62;">${v.desc}</p>
+        </div>`).join('');
+    });
+  </script>
+</body>
+</html>
