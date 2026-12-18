@@ -281,7 +281,7 @@
         shortName: 'Royal Eye Hospital',
         tagline: '...Your Vision, Our Priority · Lifecamp / Jabi, Abuja',
         md: 'Dr. Omale Charles, MD (MBBS, DOWACS, MOSN, FICO)',
-        city: 'Lifecamp / Jabi Flagship HQ, Abuja (+ Ophthalmic Laser Wing, Multi-Specialty Wing & Tele-Ophthalmology & HMO Deskes)',
+        city: 'Lifecamp / Jabi Flagship HQ, Abuja (+ Ophthalmic Laser Wing, Multi-Specialty Wing & Tele-Ophthalmology & HMO Desk)',
         phone: '+234 805 273 1162',
         frontDeskPhone: '+234 813 883 2696',
         branchDirectory: [

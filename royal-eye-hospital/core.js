@@ -438,7 +438,7 @@
     const navItems = [
       { id: 'home', href: './', label: 'Home' },
       { id: 'services', href: 'services', label: 'Services' },
-      { id: 'shop', href: 'shop', label: 'Care & Optical' },
+      { id: 'shop', href: 'shop', label: 'Shop' },
       { id: 'team', href: 'team', label: 'Doctors' },
       { id: 'branches', href: 'branches', label: 'Location' },
       { id: 'outreach', href: 'outreach', label: 'Outreach' },
@@ -451,10 +451,9 @@
         <header class="site-header ${isHeroDark ? '' : 'scrolled always-light'}" id="siteHeader">
           <div class="header-inner">
             <a href="./" class="brand" aria-label="${s.companyName} Home">
-              <img src="${s.logoImg}" alt="${s.companyName} Logo" class="brand-logo">
+              <img src="favicon.svg" alt="${s.companyName} Emblem" class="brand-logo" style="width:32px !important; height:32px !important; padding:0 !important; background:transparent !important;">
               <span class="brand-text-wrap">
                 <span class="brand-name">${s.shortBrand}</span>
-                <span class="brand-est">Abuja · 4.6★</span>
               </span>
             </a>
 
