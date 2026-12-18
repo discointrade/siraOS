@@ -446,8 +446,9 @@
           <p class="muted">Activate your own white-label workspace, get a custom Patient Invite Code, and unlock wholesale Keeler &amp; global OEM supply from Unique Eye Centre Limited.</p>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <img src="../media/brand/paypal-pill.svg" alt="PayPal" style="height:26px;width:auto;">
           <select id="dlCurrency" style="padding:8px 12px;border-radius:11px;border:1px solid rgba(148,184,255,0.26);background:#071330;color:#fff;font:inherit;font-size:0.82rem;font-weight:700;">
-            <option value="NGN">₦ NGN</option><option value="USD">$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option>
+            <option value="USD" selected>$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option><option value="NGN">₦ NGN</option>
           </select>
           <a class="chip-link emerald" href="./partner?tab=p_subscription">Onboard My Clinic Now →</a>
         </div>
@@ -457,7 +458,7 @@
         <div class="plan-card" data-ngn="25000">
           <span class="badge">Independent Practice</span>
           <strong>Solo Optometrist</strong>
-          <div class="plan-price" data-price-el>₦25,000<span style="font-size:0.75rem;color:#9eb3d9;font-weight:600;"> / mo</span></div>
+          <div class="plan-price" data-price-el>$16<span style="font-size:0.75rem;color:#9eb3d9;font-weight:600;"> / mo</span></div>
           <ul class="plan-list">
             <li>1 Location · 2 Staff Seats · 300 Digital Twins</li>
             <li>Dedicated Partner Clinic Pro Workspace</li>
@@ -470,7 +471,7 @@
         <div class="plan-card featured" data-ngn="75000">
           <span class="badge green">★ Most Popular</span>
           <strong>Multi-Branch Eye Clinic</strong>
-          <div class="plan-price" data-price-el>₦75,000<span style="font-size:0.75rem;color:#9eb3d9;font-weight:600;"> / mo</span></div>
+          <div class="plan-price" data-price-el>$49<span style="font-size:0.75rem;color:#9eb3d9;font-weight:600;"> / mo</span></div>
           <ul class="plan-list">
             <li>Up to 5 Branches · 15 Staff · 3,000 Digital Twins</li>
             <li>Live White-Label Colors &amp; Branded e-Rx</li>
@@ -483,7 +484,7 @@
         <div class="plan-card" data-ngn="220000">
           <span class="badge cyan">Hospital Network Scale</span>
           <strong>Enterprise Eye Hospital</strong>
-          <div class="plan-price" data-price-el>₦220,000<span style="font-size:0.75rem;color:#9eb3d9;font-weight:600;"> / mo</span></div>
+          <div class="plan-price" data-price-el>$143<span style="font-size:0.75rem;color:#9eb3d9;font-weight:600;"> / mo</span></div>
           <ul class="plan-list">
             <li>Unlimited Branches, Clinicians &amp; Digital Twins</li>
             <li>DICOM / FHIR R4 Bridge (Keeler, Canon OCT, iCare)</li>
@@ -594,12 +595,12 @@
         });
       });
 
-      // Multi-currency switcher
+      // Multi-currency switcher (USD Global Default)
       document.getElementById('dlCurrency').addEventListener('change', function () {
-        const c = RATES[this.value] || RATES.NGN;
+        const c = RATES[this.value] || RATES.USD;
         document.querySelectorAll('#dlPlanGrid .plan-card').forEach((card) => {
           const ngn = Number(card.dataset.ngn || 0);
-          const val = Math.round(ngn * c.r).toLocaleString();
+          const val = Math.round(ngn * c.r).toLocaleString('en-US');
           const el = card.querySelector('[data-price-el]');
           if (el) el.innerHTML = `${c.s}${val}<span style="font-size:0.75rem;color:#9eb3d9;font-weight:600;"> / mo</span>`;
         });

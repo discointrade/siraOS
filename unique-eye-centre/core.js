@@ -20,7 +20,7 @@
 
   const TOKEN_KEY = 'uec_jwt_ephemeral_v5';
   const CART_KEY  = 'uec_session_cart_v5';
-  const CURR_KEY  = 'uec_session_curr_v5';
+  const CURR_KEY  = 'uec_session_curr_v6_usd';
 
   // Auto-resolve live production Cloudflare Edge D1 + Workers AI API URL (always-on everywhere)
   const CLOUDFLARE_EDGE_API = 'https://unique-eye-api.discointrade-378.workers.dev/api/index.php';
@@ -30,10 +30,11 @@
   const API_BASE = resolveApiBase();
 
   const CURRENCY_RATES = {
-    NGN: { symbol: '₦', rate: 1, label: 'NGN (₦)' },
-    USD: { symbol: '$', rate: 1 / 1540, label: 'USD ($)' },
-    GBP: { symbol: '£', rate: 1 / 1960, label: 'GBP (£)' },
-    EUR: { symbol: '€', rate: 1 / 1680, label: 'EUR (€)' }
+    USD: { symbol: '$', rate: 1 / 1540, label: 'USD ($)', locale: 'en-US' },
+    GBP: { symbol: '£', rate: 1 / 1960, label: 'GBP (£)', locale: 'en-GB' },
+    EUR: { symbol: '€', rate: 1 / 1680, label: 'EUR (€)', locale: 'en-IE' },
+    CAD: { symbol: 'CA$', rate: 1 / 1120, label: 'CAD (CA$)', locale: 'en-CA' },
+    NGN: { symbol: '₦', rate: 1, label: 'NGN (₦)', locale: 'en-NG' }
   };
 
   // Static Company Identity & Exact 4 Official Branches (Palm Groove & Abuja REMOVED)
@@ -75,23 +76,21 @@
       { label: 'Ajah Branch', phone: '0805 619 9077', category: 'branch' }
     ],
     announcementMarquee: [
-      'UNIQUE EYE CENTRE LIMITED · EST. 1987 (39+ YEARS)',
-      'MAJOR AUTHORIZED DISTRIBUTOR FOR KEELER (UK)',
-      'HEINE · WELCH ALLYN · ICARE · VOLK · CANON · SONOMED · GRAFTON OPTICAL · G-MEDICS · LABOMED · ZEISS',
-      'UNIQUE SIGHT & HOPE FOUNDATION — GIVING SIGHT. RESTORING HOPE. TRANSFORMING LIVES. DONATE FREE EYE CARE TODAY',
-      '4 OFFICIAL LAGOS BRANCHES: VICTORIA ISLAND HQ · FOLA AGORO · SHOMOLU · AJAH',
-      '49 ACCREDITED HMOs ACCEPTED FOR CLINICAL EYE CARE & OPTICAL DISPENSING',
-      'FRONT DESK: 0805 619 9083 · MARKETING: 0805 619 9086 / 0805 619 9078 · MD: 0803 346 6876',
-      'LIVE MYSQL INVENTORY · BACKORDER FULFILLMENT · NATIONWIDE 36-STATE INSURED DELIVERY',
-      'PAYSTACK · FLUTTERWAVE · OPAY · FIDELITY BANK (4011143531) · PAYPAL · STRIPE · HOSPITAL LPO · 49 HMOs'
+      'UNIQUE EYE CENTRE LIMITED · EST. 1987 (39+ YEARS) · GLOBAL USD PRICING & WORLDWIDE DELIVERY',
+      'PAYPAL GLOBAL EXPRESS · VISA · MASTERCARD · AMEX · APPLE PAY · GOOGLE PAY · SWIFT WIRE · PAYSTACK',
+      'UNIQUE SIGHT & HOPE FOUNDATION — GIVING SIGHT. RESTORING HOPE. TRANSFORMING LIVES. DONATE WORLDWIDE IN USD VIA PAYPAL',
+      'MAJOR AUTHORIZED DISTRIBUTOR FOR KEELER (UK) · HEINE · WELCH ALLYN · ICARE · VOLK · CANON · SONOMED · LABOMED · ZEISS',
+      'WORLDWIDE DHL AIR EXPORT + 4 OFFICIAL LAGOS CLINICAL HUBS (VICTORIA ISLAND HQ · FOLA AGORO · SHOMOLU · AJAH)',
+      '49 ACCREDITED HMOs ACCEPTED · LIVE CLOUDFLARE EDGE STOCK & GUARANTEED OEM BACKORDER FULFILLMENT',
+      'GLOBAL CONCIERGE & FRONT DESK: +234 805 619 9083 · MARKETING: +234 805 619 9086 · MD: +234 803 346 6876'
     ],
     heroSlides: [
       {
-        eyebrow: 'Est. 1987 · Major Authorized Distributor for Keeler (UK) & Global OEMs',
+        eyebrow: 'Est. 1987 · Global USD Pricing · Authorized Distributor for Keeler (UK) & Worldwide OEMs',
         title: 'Precision Ophthalmic Instruments & Clinical Vision Care.',
         highlight: 'Ophthalmic Instruments',
         highlightClass: 'hl-crimson',
-        lead: 'Equipping Nigeria’s teaching hospitals, private eye clinics, and optometry practices with factory-authentic Keeler UK, iCare, Labomed, SK Med, Heine, Volk, Zeiss & G-Medics instruments — backed by live warehouse stock and guaranteed backorder fulfillment.',
+        lead: 'Equipping eye hospitals, private optometry practices, and global vision missions with factory-authentic Keeler UK, iCare, Labomed, SK Med, Heine, Volk, Zeiss & G-Medics systems — billed transparently in USD with PayPal Global Express & worldwide DHL fulfillment.',
         img: 'media/hero-showroom.jpg',
         cta1Text: 'Shop Live Inventory →',
         cta1Href: 'shop',
@@ -100,11 +99,11 @@
         pillLabel: 'Keeler & OEM Equipment'
       },
       {
-        eyebrow: 'Live Stock Valuation ₦262.8M+ · Instant Ordering & Guaranteed Backorder Lead Times',
-        title: 'Turnkey Eye Clinic Setup, Biomedical Repairs & Backorder Supply.',
+        eyebrow: 'Live Global Stock ($170K+ Valuation) · Worldwide DHL Export & Guaranteed OEM Backorders',
+        title: 'Turnkey Eye Clinic Setup, Biomedical Repairs & Global Supply.',
         highlight: 'Biomedical Repairs',
         highlightClass: 'hl-cyan',
-        lead: 'Need quantities beyond current warehouse stock or specialized capital units like Keeler IntelliPuff, Labomed OPM, or Zeiss Autorefractors? Order directly online with transparent backorder delivery schedules.',
+        lead: 'Order capital ophthalmic systems like Keeler IntelliPuff, Labomed OPM, and Zeiss Autorefractors in USD via PayPal, Global Cards, SWIFT Wire, or Hospital LPO — with transparent global delivery and backorder lead times.',
         img: 'media/equip-imaging.jpg',
         cta1Text: 'Explore Optical Frames Rack',
         cta1Href: '#framesRackSection',
@@ -113,11 +112,11 @@
         pillLabel: 'Backorders & Biomed'
       },
       {
-        eyebrow: '4 Active Lagos Branches · 49 Accredited HMOs Accepted Across Lagos',
-        title: 'Leadership Since 1987 & Bespoke Luxury Eyewear Boutique.',
+        eyebrow: 'Unique Sight & Hope Foundation · 4 Flagship Clinical Hubs · 49 Accredited HMOs',
+        title: 'Clinical Excellence Since 1987 & Bespoke Luxury Eyewear Boutique.',
         highlight: 'Luxury Eyewear',
         highlightClass: 'hl-gold',
-        lead: 'Led by Dr. Joe Owie, OD, FNOA (Past President of the Nigerian Optometric Association), delivering comprehensive glaucoma & retinal eye checkups, 49 accredited HMOs, designer titanium frames, and Vision AI mobile care across Nigeria.',
+        lead: 'Led by Dr. Joe Owie, OD, FNOA, delivering comprehensive glaucoma & retinal diagnostics, designer titanium eyewear, Vision AI mobile telemedicine, and global charitable free eye care through Unique Sight & Hope Foundation.',
         img: 'media/optical-boutique.jpg',
         cta1Text: 'Meet Leadership & Team →',
         cta1Href: 'team',
@@ -450,21 +449,27 @@
 
   const readyPromise = refreshBootstrap();
 
-  /* ---------- Currency & Money Formatting ---------- */
+  /* ---------- Currency & Money Formatting (USD Global Default) ---------- */
   function getCurrency() {
-    try { return sessionStorage.getItem(CURR_KEY) || 'NGN'; } catch { return 'NGN'; }
+    try {
+      const saved = sessionStorage.getItem(CURR_KEY);
+      if (saved && CURRENCY_RATES[saved]) return saved;
+      return 'USD';
+    } catch { return 'USD'; }
   }
   function setCurrency(code) {
     if (!CURRENCY_RATES[code]) return;
     try { sessionStorage.setItem(CURR_KEY, code); } catch {}
+    const sel = document.getElementById('headerCurrSelect');
+    if (sel && sel.value !== code) sel.value = code;
     window.dispatchEvent(new CustomEvent('uec:currency-change', { detail: code }));
   }
   function formatMoney(amountNgn, currCode) {
     const code = currCode || getCurrency();
-    const cfg = CURRENCY_RATES[code] || CURRENCY_RATES.NGN;
+    const cfg = CURRENCY_RATES[code] || CURRENCY_RATES.USD;
     const val = Number(amountNgn || 0) * cfg.rate;
     const decimals = code === 'NGN' ? 0 : 2;
-    return cfg.symbol + val.toLocaleString('en-NG', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    return cfg.symbol + val.toLocaleString(cfg.locale || 'en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   }
 
   /* ---------- Toast Feedback ---------- */
@@ -1061,10 +1066,11 @@
 
             <div class="header-actions">
               <select class="curr-select" id="headerCurrSelect" aria-label="Currency">
-                <option value="NGN" ${cur === 'NGN' ? 'selected' : ''}>₦ NGN</option>
                 <option value="USD" ${cur === 'USD' ? 'selected' : ''}>$ USD</option>
                 <option value="GBP" ${cur === 'GBP' ? 'selected' : ''}>£ GBP</option>
                 <option value="EUR" ${cur === 'EUR' ? 'selected' : ''}>€ EUR</option>
+                <option value="CAD" ${cur === 'CAD' ? 'selected' : ''}>CA$ CAD</option>
+                <option value="NGN" ${cur === 'NGN' ? 'selected' : ''}>₦ NGN</option>
               </select>
               <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Open Cart">
                 <span>🛒</span>
@@ -1090,14 +1096,14 @@
           <div class="wrap" style="position:relative; z-index:2;">
             <div class="footer-cta-deck">
               <div class="footer-cta-copy">
-                <span class="footer-live-pill"><i class="live-pulse-dot"></i> Victoria Island HQ · 4 Official Lagos Branches · Nationwide Delivery</span>
-                <h3>Equipping Nigeria’s Eye Hospitals &amp; Protecting Your Family’s Vision.</h3>
-                <p>Order directly from our live MySQL equipment &amp; optical frames stock, place guaranteed backorders for specialized OEM systems, or book a clinical eye exam.</p>
+                <span class="footer-live-pill"><i class="live-pulse-dot"></i> Global USD Commerce · Worldwide DHL Export · 4 Flagship Clinical Hubs</span>
+                <h3>Equipping Eye Hospitals Worldwide &amp; Protecting Your Family’s Vision.</h3>
+                <p>Order authentic Keeler UK &amp; global ophthalmic instruments in USD with PayPal Global Express, support free eye care via Unique Sight &amp; Hope Foundation, or book a specialist exam.</p>
               </div>
               <div class="footer-cta-actions">
-                <a href="vision-ai/download" class="btn btn-white-glow btn-flash">📱 Vision AI Suite (3 Apps) →</a>
-                <a href="book" class="btn btn-glass-light">📅 Book Calendar Visit</a>
-                <a href="https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent(`Hello ${s.companyName}, I would like assistance from your Victoria Island HQ desk.`)}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.whatsapp} WhatsApp HQ</a>
+                <a href="outreach#sight-hope-foundation" class="btn btn-primary btn-flash">❤️ Donate Free Eye Care →</a>
+                <a href="vision-ai/download" class="btn btn-white-glow">📱 Vision AI Suite</a>
+                <a href="https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent(`Hello ${s.companyName}, I would like assistance from your Global Concierge & Victoria Island HQ desk.`)}" target="_blank" rel="noopener" class="btn btn-glass-light">${ICONS.whatsapp} WhatsApp Desk</a>
               </div>
             </div>
 
@@ -1169,17 +1175,20 @@
             </div>
 
             <div class="footer-trust-ribbon">
-              <span class="trust-label">Verified Payments &amp; Standards</span>
-              <div class="trust-pills">
-                <span class="trust-pill ng">Paystack NG</span>
-                <span class="trust-pill ng">Flutterwave</span>
-                <span class="trust-pill ng">OPay / NIBSS</span>
-                <span class="trust-pill">PayPal Global</span>
-                <span class="trust-pill">Stripe 3DS</span>
-                <span class="trust-pill">Hospital LPO</span>
+              <span class="trust-label">Global Verified Payments &amp; Clinical Standards</span>
+              <div class="trust-pills" style="align-items:center;">
+                <span class="trust-pill trust-pill-paypal" title="PayPal — Default Global Checkout">
+                  <img src="media/brand/paypal-full.svg" alt="PayPal" style="height:17px;width:auto;display:block;">
+                </span>
+                <span class="trust-pill trust-pill-brand"><img src="media/brand/visa.svg" alt="Visa" style="height:18px;width:auto;display:block;border-radius:3px;"></span>
+                <span class="trust-pill trust-pill-brand"><img src="media/brand/mastercard.svg" alt="Mastercard" style="height:18px;width:auto;display:block;border-radius:3px;"></span>
+                <span class="trust-pill trust-pill-brand"><img src="media/brand/apple_pay.svg" alt="Apple Pay" style="height:18px;width:auto;display:block;border-radius:3px;"></span>
+                <span class="trust-pill trust-pill-brand"><img src="media/brand/google_pay.svg" alt="Google Pay" style="height:18px;width:auto;display:block;border-radius:3px;"></span>
+                <span class="trust-pill">USD Global Default</span>
+                <span class="trust-pill">SWIFT Intl Wire</span>
+                <span class="trust-pill ng">Paystack · Flutterwave · NIBSS</span>
                 <span class="trust-pill ng">49 Accredited HMOs</span>
                 <span class="trust-pill oem">★ Keeler UK Authorized</span>
-                <span class="trust-pill oem">4 Lagos Hubs · 36-State Shipping</span>
               </div>
             </div>
 
@@ -1253,11 +1262,14 @@
           </div>
           <div class="drawer-items" id="cartItemsList"></div>
           <div class="drawer-foot">
-            <div class="summary-row"><span>Items Subtotal</span><strong id="cartSubtotal">₦0</strong></div>
-            <div class="summary-row total"><span>Estimated Total</span><span id="cartTotal">₦0</span></div>
+            <div class="summary-row"><span>Items Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+            <div class="summary-row total"><span>Estimated Total</span><span id="cartTotal">$0.00</span></div>
             <div style="display:grid;gap:8px;">
-              <a href="cart" class="btn btn-primary btn-flash btn-block">🔍 Review Cart &amp; AI Bundle Check →</a>
-              <a href="checkout" class="btn btn-navy btn-sm btn-block">🔒 Express Checkout →</a>
+              <a href="checkout?pay=paypal" class="btn btn-paypal-gold btn-block" style="display:flex;align-items:center;justify-content:center;gap:8px;">
+                <span>Express Checkout with</span>
+                <img src="media/brand/paypal-full.svg" alt="PayPal" style="height:18px;width:auto;">
+              </a>
+              <a href="cart" class="btn btn-primary btn-sm btn-block">🔍 Review Cart &amp; AI Bundle Check →</a>
               <a href="orders" class="btn btn-outline btn-sm btn-block">📦 Account Dashboard &amp; Orders</a>
             </div>
           </div>

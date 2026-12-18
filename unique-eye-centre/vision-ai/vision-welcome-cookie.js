@@ -42,7 +42,7 @@
         eyebrow: 'UNIQUE EYE CENTRE LIMITED · EST. 1987',
         title: 'Unique Eye Centre Limited',
         intro:
-          'Welcome to Nigeria’s premier authorized Keeler & global ophthalmic equipment distributor, clinical eye-care flagship (Victoria Island HQ & Multi-State Hubs), and home of the Unique Eye Vision AI mobile ecosystem.',
+          'Welcome to Unique Eye Centre Limited — global USD ophthalmic equipment flagship (authorized Keeler UK & global OEM distributor), clinical eye-care hubs, Unique Sight & Hope Foundation, and the Vision AI mobile ecosystem.',
         devName: 'Nosakhare Alex Usiomoifo (Sir A)',
         company: 'Sir A Studios & NT Network Solutions',
         partner: 'Unique Eye Centre Limited · Managing Director: Dr. Joe Owie, MD',

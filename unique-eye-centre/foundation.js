@@ -1,136 +1,174 @@
 /* ==========================================================================
-   UNIQUE SIGHT & HOPE FOUNDATION — Registered & Established NGO
+   UNIQUE SIGHT & HOPE FOUNDATION — Registered & Established Global NGO
    Giving Sight. Restoring Hope. Transforming Lives.
-   Interactive Online Donation Platform, Live Impact Engine & Patient Triage
-   Backed by Unique Eye Centre Limited Cloudflare Edge D1 API
+   Global USD Default · PayPal Express Default · Interactive Vision Simulator
+   Live Impact Multiplier Slider · 2x Employer Match · Cloudflare D1 Ledger
    ========================================================================== */
 (function () {
   'use strict';
 
-  const FX_TO_NGN = { NGN: 1, USD: 1540, GBP: 1960, EUR: 1680 };
-  const SYM = { NGN: '₦', USD: '$', GBP: '£', EUR: '€' };
+  // Rates relative to USD (Global Default)
+  const FX_FROM_USD = { USD: 1, GBP: 0.79, EUR: 0.92, CAD: 1.37, NGN: 1540 };
+  const SYM = { USD: '$', GBP: '£', EUR: '€', CAD: 'CA$', NGN: '₦' };
 
   const CAUSES = [
     {
       id: 'comprehensive_exam',
       icon: '👁️',
       title: 'Free Eye Exam & Glaucoma Screening',
-      desc: 'Funds a full dilated optometry evaluation, autorefraction & painless iCare glaucoma pressure check for 1 less-privileged patient.',
-      ngn: 10000,
+      desc: 'Funds a full dilated optometry evaluation, autorefraction & painless iCare glaucoma pressure check for 1 underserved patient.',
+      usd: 10,
       badge: '1 Full Clinical Screening'
     },
     {
       id: 'reading_glasses',
       icon: '👓',
       title: 'Complete Prescription Eyeglasses',
-      desc: 'Provides an eye exam, durable optical frame, and custom anti-glare prescription lenses for an underserved adult.',
-      ngn: 25000,
-      badge: 'Exam + Rx Frame & Lenses'
+      desc: 'Provides a clinical refraction, durable optical frame, and custom anti-glare prescription lenses for an adult in need.',
+      usd: 25,
+      badge: 'Exam + Custom Rx Glasses'
     },
     {
       id: 'child_glasses',
       icon: '🎒',
       title: 'Schoolchild Clear-Vision Kit',
       desc: 'Restores classroom sight for a child from a low-income family with a pediatric exam & impact-resistant flexible myopia frame.',
-      ngn: 35000,
-      badge: '1 Student Clear-Sight Pack'
+      usd: 35,
+      badge: '1 Child Back to Learning'
     },
     {
       id: 'glaucoma_care',
       icon: '💧',
       title: '6-Month Silent Glaucoma Rescue',
-      desc: 'Protects optic nerve sight with ongoing IOP monitoring, optic nerve checkups, and 6 months of sight-preserving eye drops.',
-      ngn: 75000,
+      desc: 'Protects optic nerve sight with ongoing IOP monitoring, specialist follow-ups, and 6 months of sight-preserving eye drops.',
+      usd: 75,
       badge: '6 Months Sight Protection'
     },
     {
       id: 'cataract_surgery',
       icon: '✨',
-      title: 'Sight-Restoring Cataract Sponsorship',
-      desc: 'Sponsors full pre-op biometry, intraocular lens (IOL), surgical consumables, and post-op care for 1 indigent senior.',
-      ngn: 250000,
+      title: 'Sight-Restoring Cataract Surgery',
+      desc: 'Sponsors full pre-op biometry, foldable intraocular lens (IOL), surgical consumables, and post-op care for 1 blind senior.',
+      usd: 180,
       badge: 'Restores 1 Blindness Case'
     },
     {
       id: 'community_outreach',
-      icon: '🚐',
-      title: 'Community Free Eye-Care Outreach Camp',
-      desc: 'Deploys our mobile optometry team, Keeler slit lamps, iCare tonometers & 40+ glasses to an underserved Nigerian community.',
-      ngn: 500000,
+      icon: '🌍',
+      title: 'Global Mobile Eye Outreach Camp',
+      desc: 'Deploys certified optometrists, Keeler handheld slit lamps, iCare tonometers & 40+ glasses to an underserved community.',
+      usd: 500,
       badge: '80+ Screenings · 40+ Glasses'
     }
   ];
 
   const RAILS = [
     {
-      id: 'Fidelity Bank Transfer (4011143531 · Unique Eye Centre Ltd)',
-      key: 'fidelity',
-      title: 'Fidelity Bank / NIBSS Transfer',
-      badge: '0% Fee · Instant',
-      zero: true,
-      sub: 'Direct bank transfer to Fidelity Bank 4011143531 (Unique Eye Centre Ltd) — 100% reaches patient care.'
+      id: 'PayPal Global Express (USD Default · 200+ Countries)',
+      key: 'paypal',
+      title: 'PayPal Global Giving',
+      badge: 'Global Default · 200+ Countries',
+      badgeType: 'paypal',
+      isPaypal: true,
+      logos: [
+        { src: 'media/brand/paypal-pill.svg', alt: 'PayPal' },
+        { src: 'media/brand/visa.svg', alt: 'Visa' },
+        { src: 'media/brand/mastercard.svg', alt: 'Mastercard' }
+      ],
+      sub: 'Instant global donation in USD, GBP, EUR, or CAD via PayPal Balance, Pay Later, or any Debit/Credit card — no PayPal account needed.'
     },
     {
-      id: 'Paystack / Flutterwave / OPay (Nigeria Instant)',
-      key: 'local',
+      id: 'Stripe 3DS Global Cards · Apple Pay · Google Pay',
+      key: 'stripe',
+      title: 'Global Cards & Apple / Google Pay',
+      badge: 'Instant · Worldwide',
+      badgeType: '',
+      logos: [
+        { src: 'media/brand/stripe.svg', alt: 'Stripe' },
+        { src: 'media/brand/apple_pay.svg', alt: 'Apple Pay' },
+        { src: 'media/brand/google_pay.svg', alt: 'Google Pay' },
+        { src: 'media/brand/american_express.svg', alt: 'Amex' }
+      ],
+      sub: 'Visa, Mastercard, American Express, Discover, Apple Pay & Google Pay with 256-bit 3D-Secure verification.'
+    },
+    {
+      id: 'International SWIFT Wire & Fidelity Bank (4011143531 · 0% Fee)',
+      key: 'wire',
+      title: 'SWIFT Wire & Direct Bank (0% Fee)',
+      badge: '0% Fee · 100% Net',
+      badgeType: 'zero',
+      logos: [
+        { src: 'media/brand/bank_wire.svg', alt: 'Bank Wire' },
+        { src: 'media/brand/sepa.svg', alt: 'SEPA / SWIFT' }
+      ],
+      sub: 'USD/GBP/EUR international wire or direct 0%-fee NIBSS transfer to Fidelity Bank 4011143531 (Unique Eye Centre Ltd).'
+    },
+    {
+      id: 'Paystack & Flutterwave (Africa Instant Cards · Mobile Money)',
+      key: 'africa',
       title: 'Paystack · Flutterwave · OPay',
-      badge: 'NGN Cards & USSD',
-      zero: false,
-      sub: 'Instant Verve, Visa, Mastercard, Apple Pay, USSD, or OPay wallet settlement in Nigeria.'
+      badge: 'Africa Instant',
+      badgeType: '',
+      logos: [
+        { src: 'media/brand/paystack.svg', alt: 'Paystack' },
+        { src: 'media/brand/flutterwave.svg', alt: 'Flutterwave' },
+        { src: 'media/brand/opay.svg', alt: 'OPay' }
+      ],
+      sub: 'Instant pan-African Visa, Mastercard, Verve, Mobile Money, USSD & OPay local settlement.'
     },
     {
-      id: 'PayPal & Stripe Global (Diaspora USD/GBP/EUR)',
-      key: 'global',
-      title: 'PayPal & Stripe Global Cards',
-      badge: 'Diaspora · Global',
-      zero: false,
-      sub: 'For UK, US, Canada, and EU diaspora donors sponsoring free eye care in Nigeria.'
-    },
-    {
-      id: 'Corporate CSR / Alumni / Church Sponsorship Pledge',
+      id: 'Corporate CSR / NGO / Church / Alumni Grant Pledge',
       key: 'csr',
-      title: 'Corporate / Alumni CSR Pledge',
+      title: 'Corporate / Foundation CSR Grant',
       badge: 'Stamped Letter',
-      zero: true,
-      sub: 'Generates an official Foundation Sponsorship Acknowledgement & Invoice for organizational approval.'
+      badgeType: 'zero',
+      logos: [],
+      sub: 'Generates an official Foundation Sponsorship Letter & Tax-Ready Acknowledgment for corporate, church, or NGO approval.'
     }
   ];
 
   const QUICK_AMOUNTS = {
-    NGN: [10000, 25000, 50000, 100000, 250000, 500000],
-    USD: [10, 25, 50, 100, 200, 500],
-    GBP: [10, 20, 50, 100, 200, 500],
-    EUR: [10, 25, 50, 100, 200, 500]
+    USD: [10, 25, 50, 100, 180, 500],
+    GBP: [10, 20, 40, 80, 150, 400],
+    EUR: [10, 25, 50, 100, 170, 450],
+    CAD: [15, 35, 70, 140, 250, 680],
+    NGN: [15000, 38500, 75000, 150000, 275000, 750000]
   };
 
   const state = {
-    currency: 'NGN',
+    currency: 'USD',
     frequency: 'once',
     causeId: 'reading_glasses',
-    amountInput: 25000,
-    railKey: 'fidelity',
+    amountInput: 25,
+    coverFees: false,
+    railKey: 'paypal',
+    programRegion: 'Global Relief Pool (Where Most Needed)',
     summary: null,
     lastDonation: null
   };
 
+  function usdToCur(usd, curr) {
+    const c = curr || state.currency;
+    const raw = Number(usd || 0) * (FX_FROM_USD[c] || 1);
+    if (c === 'NGN') return Math.round(raw / 500) * 500;
+    return raw >= 10 ? Math.round(raw) : Math.max(1, Math.round(raw * 100) / 100);
+  }
+
+  function curToUsd(amt, curr) {
+    const c = curr || state.currency;
+    return Number(amt || 0) / (FX_FROM_USD[c] || 1);
+  }
+
   function fmtCur(amount, curr) {
     const c = curr || state.currency;
     const n = Number(amount || 0);
-    const sym = SYM[c] || '₦';
+    const sym = SYM[c] || '$';
     if (c === 'NGN') return sym + Math.round(n).toLocaleString('en-US');
-    return sym + (n >= 100 ? Math.round(n).toLocaleString('en-US') : n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }));
-  }
-
-  function ngnToCur(ngn, curr) {
-    const c = curr || state.currency;
-    const rate = FX_TO_NGN[c] || 1;
-    const val = Number(ngn || 0) / rate;
-    return c === 'NGN' ? Math.round(val) : Math.max(5, Math.round(val));
-  }
-
-  function curToNgn(amt, curr) {
-    const c = curr || state.currency;
-    return Math.round(Number(amt || 0) * (FX_TO_NGN[c] || 1));
+    const hasCents = Math.abs(n % 1) > 0.005;
+    return sym + n.toLocaleString('en-US', {
+      minimumFractionDigits: hasCents ? 2 : 0,
+      maximumFractionDigits: 2
+    });
   }
 
   function escHtml(s) {
@@ -141,39 +179,39 @@
       .replace(/"/g, '&quot;');
   }
 
-  function computeImpactPreview(amountNgn, causeId) {
-    const n = Math.max(0, Number(amountNgn || 0));
-    if (causeId === 'cataract_surgery' && n >= 250000) {
-      const s = Math.floor(n / 250000);
-      const rem = n - s * 250000;
+  function effectiveAmountInput() {
+    const base = Math.max(0, Number(state.amountInput || 0));
+    if (!state.coverFees) return base;
+    return state.currency === 'NGN' ? Math.round(base * 1.03) : Math.round(base * 1.03 * 100) / 100;
+  }
+
+  function computeImpactPreview(amountUsd, causeId) {
+    const u = Math.max(0, Number(amountUsd || 0));
+    if (causeId === 'cataract_surgery' && u >= 180) {
+      const s = Math.floor(u / 180);
+      const rem = u - s * 180;
       return {
-        exams: s * 2 + Math.floor(rem / 10000),
-        glasses: s + Math.floor(rem / 25000),
-        surgeries: s,
-        headline: `${s} Sight-Restoring Cataract ${s === 1 ? 'Surgery' : 'Surgeries'}`
+        exams: s * 2 + Math.floor(rem / 10),
+        glasses: s + Math.floor(rem / 25),
+        children: Math.floor(u / 35),
+        surgeries: s
       };
     }
-    if (causeId === 'community_outreach' && n >= 500000) {
-      const c = Math.floor(n / 500000);
+    if (causeId === 'community_outreach' && u >= 500) {
+      const c = Math.floor(u / 500);
       return {
         exams: c * 80,
         glasses: c * 40,
-        surgeries: c,
-        headline: `${c} Full Community Outreach ${c === 1 ? 'Camp' : 'Camps'} (80+ patients each)`
+        children: c * 25,
+        surgeries: c
       };
     }
-    const exams = Math.max(1, Math.floor(n / 10000));
-    const glasses = Math.floor(n / 25000);
-    const schoolKits = Math.floor(n / 35000);
-    const surgeries = Math.floor(n / 250000);
-    let headline = `${exams} Free Comprehensive Eye ${exams === 1 ? 'Exam' : 'Exams'}`;
-    if (causeId === 'child_glasses' && schoolKits >= 1) headline = `${schoolKits} Schoolchild Clear-Vision ${schoolKits === 1 ? 'Kit' : 'Kits'}`;
-    else if (causeId === 'reading_glasses' && glasses >= 1) headline = `${glasses} Complete Prescription ${glasses === 1 ? 'Pair' : 'Pairs'} of Glasses`;
-    else if (causeId === 'glaucoma_care' && n >= 75000) {
-      const g = Math.floor(n / 75000);
-      headline = `${g} Six-Month Glaucoma Rescue ${g === 1 ? 'Pack' : 'Packs'}`;
-    }
-    return { exams, glasses, schoolKits, surgeries, headline };
+    return {
+      exams: Math.max(1, Math.floor(u / 10)),
+      glasses: Math.floor(u / 25),
+      children: Math.floor(u / 35),
+      surgeries: Math.floor(u / 180)
+    };
   }
 
   async function apiCall(route, opts = {}) {
@@ -198,7 +236,7 @@
   }
 
   /* ========================================================================
-     LANDING PAGE ANIMATED BANNER INITIALIZER (index.html)
+     1. ANIMATED LANDING PAGE BANNER INITIALIZER (index.html)
      ======================================================================== */
   function initLandingBanner() {
     const banner = document.getElementById('ushfLandingBanner');
@@ -206,11 +244,11 @@
 
     const rotEl = document.getElementById('ushfRotatorText');
     const msgs = [
-      '₦10,000 funds a full dilated eye exam & painless glaucoma pressure screening',
-      '₦25,000 provides custom prescription eyeglasses for a less-privileged adult',
-      '₦35,000 restores clear classroom vision for a child from a low-income family',
-      '₦250,000 sponsors sight-restoring cataract surgery for an indigent senior',
-      '100% Direct Clinical Allocation — Optometrists & Equipment Co-Funded by Unique Eye Centre'
+      '$10 USD funds a full dilated eye exam & painless glaucoma screening for a patient in need',
+      '$25 USD provides custom prescription eyeglasses to restore daily work & independence',
+      '$35 USD equips a schoolchild with a clear-vision kit to see the classroom board again',
+      '$180 USD sponsors complete sight-restoring cataract surgery for an indigent senior',
+      'Give from 200+ countries in USD, GBP, EUR, CAD or NGN via PayPal Global Express'
     ];
     let idx = 0;
     if (rotEl) {
@@ -227,19 +265,20 @@
     function paintBannerStats(payload) {
       if (!payload || !payload.summary) return;
       const s = payload.summary;
-      const goal = Number(payload.campaign_goal_ngn || 25000000);
-      const curr = (window.UEC && UEC.getCurrency) ? UEC.getCurrency() : 'NGN';
+      const goalUsd = Number(payload.campaign_goal_usd || 50000);
+      const raisedUsd = Number(s.total_raised_usd ?? (Number(s.total_raised_ngn || 0) / 1540));
+      const curr = (window.UEC && UEC.getCurrency) ? UEC.getCurrency() : 'USD';
       const raisedEl = document.getElementById('ushfBannerRaised');
       const benEl = document.getElementById('ushfBannerBeneficiaries');
       const pctEl = document.getElementById('ushfBannerPct');
       const fillEl = document.getElementById('ushfBannerFill');
       const goalEl = document.getElementById('ushfBannerGoal');
-      const pct = Math.min(100, Math.max(0, Math.round((s.total_raised_ngn / goal) * 100)));
-      if (raisedEl) raisedEl.textContent = window.UEC ? UEC.formatMoney(s.total_raised_ngn, curr) : fmtCur(s.total_raised_ngn, 'NGN');
-      if (benEl) benEl.textContent = String(Math.max(0, s.exams_funded + s.glasses_funded + s.surgeries_funded));
-      if (pctEl) pctEl.textContent = pct + '% of 2026 Goal';
-      if (goalEl) goalEl.textContent = 'Target: ' + (window.UEC ? UEC.formatMoney(goal, curr) : fmtCur(goal, 'NGN'));
-      if (fillEl) fillEl.style.width = Math.max(8, pct) + '%';
+      const pct = Math.min(100, Math.max(0, Math.round((raisedUsd / goalUsd) * 100)));
+      if (raisedEl) raisedEl.textContent = fmtCur(usdToCur(raisedUsd, curr), curr);
+      if (benEl) benEl.textContent = String(Math.max(0, Number(s.exams_funded || 0) + Number(s.glasses_funded || 0) + Number(s.surgeries_funded || 0)));
+      if (pctEl) pctEl.textContent = pct + '% of 2026 Global Goal';
+      if (goalEl) goalEl.textContent = 'Target: ' + fmtCur(usdToCur(goalUsd, curr), curr);
+      if (fillEl) fillEl.style.width = Math.max(10, pct) + '%';
     }
 
     apiCall('foundation/summary').then((data) => {
@@ -253,22 +292,80 @@
   }
 
   /* ========================================================================
-     FULL ONLINE DONATION PLATFORM INITIALIZER (outreach.html)
+     2. INTERACTIVE VISION CLARITY SIMULATOR ("See What Your Gift Restores")
+     ======================================================================== */
+  function initVisionClaritySimulator() {
+    const stage = document.getElementById('ushfVisionSimStage');
+    const range = document.getElementById('ushfVisionSimRange');
+    const impaired = document.getElementById('ushfVisionImpaired');
+    const divider = document.getElementById('ushfVisionDivider');
+    const leftLbl = document.getElementById('ushfVsimLeftLbl');
+    if (!stage || !range || !impaired || !divider) return;
+
+    const modeLabels = {
+      cataract: 'Untreated Cataract Cloudiness',
+      myopia: 'Uncorrected Severe Myopia (-5.50D)',
+      glaucoma: 'Silent Glaucoma Tunnel Loss'
+    };
+
+    function applyPos(val) {
+      const pct = Math.max(4, Math.min(96, Number(val)));
+      impaired.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      divider.style.left = pct + '%';
+    }
+
+    range.addEventListener('input', () => applyPos(range.value));
+    applyPos(50);
+
+    document.querySelectorAll('[data-vsim-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const m = btn.getAttribute('data-vsim-mode');
+        stage.setAttribute('data-mode', m);
+        document.querySelectorAll('[data-vsim-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+        if (leftLbl) leftLbl.textContent = modeLabels[m] || modeLabels.cataract;
+      });
+    });
+  }
+
+  /* ========================================================================
+     3. FULL GLOBAL ONLINE DONATION PLATFORM (outreach.html)
      ======================================================================== */
   function initDonationPlatform() {
     const root = document.getElementById('sight-hope-foundation');
     if (!root) return;
 
+    initVisionClaritySimulator();
+
+    // Sync initial currency from UEC (USD default) & read URL quick-give query (?donate=25&cause=...)
     if (window.UEC && typeof UEC.getCurrency === 'function') {
-      state.currency = UEC.getCurrency() || 'NGN';
-      state.amountInput = ngnToCur(25000, state.currency);
+      state.currency = FX_FROM_USD[UEC.getCurrency()] ? UEC.getCurrency() : 'USD';
+    }
+    const urlParams = new URLSearchParams(window.location.search);
+    const presetUsd = Number(urlParams.get('donate') || 0);
+    const presetCause = urlParams.get('cause') || '';
+    if (presetCause && CAUSES.some((c) => c.id === presetCause)) {
+      state.causeId = presetCause;
+    }
+    if (presetUsd >= 5) {
+      state.amountInput = usdToCur(presetUsd, state.currency);
+      const matchCause = CAUSES.find((c) => c.usd === presetUsd);
+      if (matchCause) state.causeId = matchCause.id;
+    } else {
+      const cObj = CAUSES.find((c) => c.id === state.causeId) || CAUSES[1];
+      state.amountInput = usdToCur(cObj.usd, state.currency);
+    }
+
+    function syncCurrencyPillsUI() {
+      document.querySelectorAll('[data-ushf-curr]').forEach((x) => {
+        x.classList.toggle('active', x.getAttribute('data-ushf-curr') === state.currency);
+      });
     }
 
     function renderCauses() {
       const host = document.getElementById('ushfCauseGrid');
       if (!host) return;
       host.innerHTML = CAUSES.map((c) => {
-        const displayPrice = fmtCur(ngnToCur(c.ngn, state.currency), state.currency);
+        const displayPrice = fmtCur(usdToCur(c.usd, state.currency), state.currency);
         return `
           <button type="button" class="ushf-cause-card ${state.causeId === c.id ? 'active' : ''}" data-cause-id="${c.id}">
             <div class="ushf-cause-top">
@@ -286,9 +383,8 @@
           const c = CAUSES.find((x) => x.id === cid);
           if (!c) return;
           state.causeId = cid;
-          state.amountInput = ngnToCur(c.ngn, state.currency);
-          const inp = document.getElementById('ushfAmountInput');
-          if (inp) inp.value = String(state.amountInput);
+          state.amountInput = usdToCur(c.usd, state.currency);
+          syncAmountControls();
           renderCauses();
           renderAmountChips();
           renderImpactPanel();
@@ -296,21 +392,32 @@
       });
     }
 
+    function syncAmountControls() {
+      const inp = document.getElementById('ushfAmountInput');
+      if (inp) inp.value = String(state.amountInput);
+      const slider = document.getElementById('ushfImpactSlider');
+      if (slider) {
+        const usdVal = Math.max(10, Math.min(2500, Math.round(curToUsd(state.amountInput, state.currency))));
+        slider.value = String(usdVal);
+      }
+      const sliderReadout = document.getElementById('ushfSliderReadout');
+      if (sliderReadout) sliderReadout.textContent = fmtCur(state.amountInput, state.currency);
+    }
+
     function renderAmountChips() {
       const host = document.getElementById('ushfAmountChips');
       const symEl = document.getElementById('ushfCurrencySym');
-      if (symEl) symEl.textContent = SYM[state.currency] || '₦';
+      if (symEl) symEl.textContent = SYM[state.currency] || '$';
       if (!host) return;
-      const list = QUICK_AMOUNTS[state.currency] || QUICK_AMOUNTS.NGN;
+      const list = QUICK_AMOUNTS[state.currency] || QUICK_AMOUNTS.USD;
       host.innerHTML = list.map((v) => `
-        <button type="button" class="ushf-amt-chip ${Number(state.amountInput) === v ? 'active' : ''}" data-amt="${v}">
+        <button type="button" class="ushf-amt-chip ${Math.abs(Number(state.amountInput) - v) < 0.01 ? 'active' : ''}" data-amt="${v}">
           ${fmtCur(v, state.currency)}
         </button>`).join('');
       host.querySelectorAll('[data-amt]').forEach((b) => {
         b.addEventListener('click', () => {
           state.amountInput = Number(b.getAttribute('data-amt'));
-          const inp = document.getElementById('ushfAmountInput');
-          if (inp) inp.value = String(state.amountInput);
+          syncAmountControls();
           renderAmountChips();
           renderImpactPanel();
         });
@@ -319,60 +426,104 @@
 
     function renderRails() {
       const host = document.getElementById('ushfRailGrid');
+      const ppBox = document.getElementById('ushfPaypalShowcaseBox');
       const bankBox = document.getElementById('ushfBankDetailsBox');
       const submitBtn = document.getElementById('ushfSubmitBtn');
       if (!host) return;
-      host.innerHTML = RAILS.map((r) => `
-        <button type="button" class="ushf-rail-opt ${state.railKey === r.key ? 'active' : ''}" data-rail-key="${r.key}">
-          <div class="ushf-rail-opt-head">
+
+      host.innerHTML = RAILS.map((r) => {
+        const logosHtml = r.logos && r.logos.length
+          ? `<div class="ushf-rail-logos">${r.logos.map((l) => `<img src="${l.src}" alt="${l.alt}">`).join('')}</div>`
+          : `<span style="font-size:1.1rem;">🏛️</span>`;
+        return `
+          <button type="button" class="ushf-rail-opt ${r.isPaypal ? 'paypal-opt' : ''} ${state.railKey === r.key ? 'active' : ''}" data-rail-key="${r.key}">
+            <div class="ushf-rail-opt-head">
+              ${logosHtml}
+              <span class="ushf-rail-badge ${r.badgeType || ''}">${r.badge}</span>
+            </div>
             <strong>${r.title}</strong>
-            <span class="ushf-rail-badge ${r.zero ? 'zero' : ''}">${r.badge}</span>
-          </div>
-          <span class="sub">${r.sub}</span>
-        </button>`).join('');
+            <span class="sub">${r.sub}</span>
+          </button>`;
+      }).join('');
+
       host.querySelectorAll('[data-rail-key]').forEach((b) => {
         b.addEventListener('click', () => {
           state.railKey = b.getAttribute('data-rail-key');
           renderRails();
         });
       });
-      if (bankBox) {
-        bankBox.style.display = (state.railKey === 'fidelity' || state.railKey === 'csr') ? 'block' : 'none';
-      }
+
+      if (ppBox) ppBox.style.display = state.railKey === 'paypal' ? 'block' : 'none';
+      if (bankBox) bankBox.style.display = (state.railKey === 'wire' || state.railKey === 'csr') ? 'block' : 'none';
+
       if (submitBtn) {
-        const amtStr = fmtCur(state.amountInput, state.currency);
+        const effAmt = effectiveAmountInput();
+        const amtStr = fmtCur(effAmt, state.currency);
         const freqLbl = state.frequency === 'once' ? '' : ` / ${state.frequency}`;
-        if (state.railKey === 'fidelity') submitBtn.textContent = `🏦 Lock ${amtStr}${freqLbl} Gift & Generate Certificate →`;
-        else if (state.railKey === 'csr') submitBtn.textContent = `🏛️ Confirm ${amtStr}${freqLbl} CSR Pledge & Official Letter →`;
-        else submitBtn.textContent = `❤️ Complete ${amtStr}${freqLbl} Sight-Saving Donation →`;
+        submitBtn.classList.toggle('paypal-mode', state.railKey === 'paypal');
+
+        if (state.railKey === 'paypal') {
+          submitBtn.innerHTML = `<span>Donate ${amtStr} ${state.currency}${freqLbl} with</span><img src="media/brand/paypal-full.svg" alt="PayPal" style="height:21px;width:auto;"><span>→</span>`;
+        } else if (state.railKey === 'wire') {
+          submitBtn.textContent = `🏦 Lock ${amtStr} ${state.currency}${freqLbl} Wire / Bank Gift & Certificate →`;
+        } else if (state.railKey === 'csr') {
+          submitBtn.textContent = `🏛️ Confirm ${amtStr} ${state.currency}${freqLbl} Corporate CSR Grant →`;
+        } else if (state.railKey === 'stripe') {
+          submitBtn.textContent = `💳 Donate ${amtStr} ${state.currency}${freqLbl} via Global Card / Apple Pay →`;
+        } else {
+          submitBtn.textContent = `❤️ Complete ${amtStr} ${state.currency}${freqLbl} Sight-Saving Gift →`;
+        }
       }
     }
 
     function renderImpactPanel() {
-      const ngn = curToNgn(state.amountInput, state.currency);
-      const imp = computeImpactPreview(ngn, state.causeId);
-      const causeObj = CAUSES.find((c) => c.id === state.causeId) || CAUSES[0];
-      const freqText = {
-        once: 'One-Time Philanthropic Gift',
-        monthly: 'Monthly Sight Guardian Commitment',
-        quarterly: 'Quarterly Outreach Sponsorship',
-        annual: 'Annual Foundation Patron Gift'
-      }[state.frequency] || 'One-Time Gift';
+      const baseInput = Math.max(0, Number(state.amountInput || 0));
+      const effInput = effectiveAmountInput();
+      const baseUsd = curToUsd(baseInput, state.currency);
+      const imp = computeImpactPreview(baseUsd, state.causeId);
+      const causeObj = CAUSES.find((c) => c.id === state.causeId) || CAUSES[1];
+      const freqMeta = {
+        once: { label: 'One-Time Global Philanthropic Gift', mult: 1 },
+        monthly: { label: 'Monthly Sight Guardian Membership', mult: 12 },
+        quarterly: { label: 'Quarterly Global Outreach Sponsorship', mult: 4 },
+        annual: { label: 'Annual Foundation Patron Gift', mult: 1 }
+      }[state.frequency] || { label: 'One-Time Gift', mult: 1 };
 
       const amtBig = document.getElementById('ushfImpactAmt');
       const eqEl = document.getElementById('ushfImpactEquiv');
       const freqEl = document.getElementById('ushfImpactFreq');
       const causeEl = document.getElementById('ushfImpactCause');
+      const annEl = document.getElementById('ushfAnnualImpactPill');
       const listEl = document.getElementById('ushfImpactBreakdown');
+      const feeNoteEl = document.getElementById('ushfFeeCalcLabel');
 
-      if (amtBig) amtBig.textContent = fmtCur(state.amountInput, state.currency);
+      if (amtBig) amtBig.textContent = fmtCur(effInput, state.currency);
       if (eqEl) {
-        eqEl.textContent = state.currency === 'NGN'
-          ? `≈ ${fmtCur(ngnToCur(ngn, 'USD'), 'USD')} USD · ${fmtCur(ngnToCur(ngn, 'GBP'), 'GBP')} GBP`
-          : `Direct Nigerian Clinical Value: ₦${ngn.toLocaleString('en-US')}`;
+        const feeTag = state.coverFees ? ' (incl. +3% fee coverage)' : '';
+        eqEl.textContent = state.currency === 'USD'
+          ? `≈ ${fmtCur(usdToCur(curToUsd(effInput, 'USD'), 'GBP'), 'GBP')} GBP · ${fmtCur(usdToCur(curToUsd(effInput, 'USD'), 'EUR'), 'EUR')} EUR${feeTag}`
+          : `≈ ${fmtCur(curToUsd(effInput, state.currency), 'USD')} USD${feeTag}`;
       }
-      if (freqEl) freqEl.textContent = freqText;
+      if (feeNoteEl) {
+        const feeDiff = Math.max(0, effInput - baseInput);
+        feeNoteEl.textContent = state.coverFees
+          ? `Added ${fmtCur(feeDiff, state.currency)} so 100.0% of your ${fmtCur(baseInput, state.currency)} reaches free eye care`
+          : `Add +3% (${fmtCur(state.currency === 'NGN' ? Math.round(baseInput * 0.03) : Math.round(baseInput * 3) / 100, state.currency)}) to cover gateway processing fees`;
+      }
+      if (freqEl) freqEl.textContent = freqMeta.label;
       if (causeEl) causeEl.textContent = `${causeObj.icon} ${causeObj.title}`;
+
+      if (annEl) {
+        if (freqMeta.mult > 1) {
+          const annUsd = baseUsd * freqMeta.mult;
+          const annImp = computeImpactPreview(annUsd, state.causeId);
+          annEl.style.display = 'block';
+          annEl.innerHTML = `✨ <strong>12-Month Impact:</strong> ${fmtCur(baseInput * freqMeta.mult, state.currency)}/yr funds <strong>${annImp.exams} exams</strong> &amp; <strong>${Math.max(annImp.glasses, Math.floor(annUsd / 25))} prescription glasses</strong>!`;
+        } else {
+          annEl.style.display = 'none';
+        }
+      }
+
       if (listEl) {
         listEl.innerHTML = `
           <div class="ushf-impact-row">
@@ -383,17 +534,17 @@
             </div>
           </div>
           <div class="ushf-impact-row">
-            <span class="ushf-impact-num">${Math.max(imp.glasses, Math.floor(ngn / 25000))}</span>
+            <span class="ushf-impact-num">${Math.max(imp.glasses, Math.floor(baseUsd / 25))}</span>
             <div>
-              <strong>Complete Prescription Glasses Funded</strong>
-              <small>Custom prescription lenses + durable frames for indigent patients</small>
+              <strong>Custom Prescription Eyeglasses</strong>
+              <small>Durable optical frames + anti-glare Rx lenses for patients in need</small>
             </div>
           </div>
           <div class="ushf-impact-row">
-            <span class="ushf-impact-num">${imp.surgeries > 0 ? imp.surgeries : Math.max(1, Math.round((ngn / 250000) * 100)) + '%'}</span>
+            <span class="ushf-impact-num">${imp.surgeries > 0 ? imp.surgeries : Math.min(99, Math.max(1, Math.round((baseUsd / 180) * 100))) + '%'}</span>
             <div>
               <strong>${imp.surgeries > 0 ? 'Sight-Restoring Cataract Surgeries' : 'Toward 1 Indigent Cataract Surgery'}</strong>
-              <small>${imp.surgeries > 0 ? 'Full pre-op biometry, IOL lens & surgical care' : 'Pooled directly into the Cataract Restoration Reserve'}</small>
+              <small>${imp.surgeries > 0 ? 'Full pre-op biometry, foldable IOL lens & surgical care' : 'Pooled directly into the Global Cataract Restoration Reserve'}</small>
             </div>
           </div>`;
       }
@@ -404,28 +555,29 @@
       if (!data || !data.summary) return;
       state.summary = data;
       const s = data.summary;
-      const goal = Number(data.campaign_goal_ngn || 25000000);
-      const pct = Math.min(100, Math.max(0, Math.round((s.total_raised_ngn / goal) * 100)));
+      const goalUsd = Number(data.campaign_goal_usd || 50000);
+      const raisedUsd = Number(s.total_raised_usd ?? (Number(s.total_raised_ngn || 0) / 1540));
+      const pct = Math.min(100, Math.max(0, Math.round((raisedUsd / goalUsd) * 100)));
 
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      setTxt('ushfStatRaised', fmtCur(ngnToCur(s.total_raised_ngn, state.currency), state.currency));
-      setTxt('ushfStatGoal', '2026 Goal: ' + fmtCur(ngnToCur(goal, state.currency), state.currency) + ` (${pct}%)`);
+      setTxt('ushfStatRaised', fmtCur(usdToCur(raisedUsd, state.currency), state.currency));
+      setTxt('ushfStatGoal', '2026 Global Goal: ' + fmtCur(usdToCur(goalUsd, state.currency), state.currency) + ` (${pct}%)`);
       const fill = document.getElementById('ushfStatFill');
-      if (fill) fill.style.width = Math.max(6, pct) + '%';
+      if (fill) fill.style.width = Math.max(8, pct) + '%';
 
-      setTxt('ushfKpiDonations', String(s.total_donations));
-      setTxt('ushfKpiExams', String(s.exams_funded));
-      setTxt('ushfKpiGlasses', String(s.glasses_funded));
-      setTxt('ushfKpiNominations', String(s.patients_nominated));
+      setTxt('ushfKpiDonations', String(s.total_donations || 0));
+      setTxt('ushfKpiExams', String(s.exams_funded || 0));
+      setTxt('ushfKpiGlasses', String(s.glasses_funded || 0));
+      setTxt('ushfKpiNominations', String(s.patients_nominated || 0));
 
       const wall = document.getElementById('ushfSupportersWall');
       if (wall) {
         const list = data.supporters || [];
         if (!list.length) {
           wall.innerHTML = `
-            <div style="grid-column:1/-1; padding:26px 20px; text-align:center; border-radius:18px; background:linear-gradient(145deg,#fff5f5,#f8fafd); border:1.5px dashed rgba(200,30,37,0.28);">
-              <strong style="display:block; font-family:var(--font-display); font-size:1.05rem; color:#071430; margin-bottom:6px;">Be Among the Founding Online Sight Guardians of 2026</strong>
-              <p style="margin:0; font-size:0.84rem; color:#4b5a73;">Every verified donation logged on this platform appears here in real time (or privately as Anonymous Sight Guardian) with a cryptographic Cloudflare D1 audit seal.</p>
+            <div style="grid-column:1/-1; padding:28px 20px; text-align:center; border-radius:18px; background:linear-gradient(145deg,#fff5f5,#eef6ff); border:1.5px dashed rgba(0,112,186,0.3);">
+              <strong style="display:block; font-family:var(--font-display); font-size:1.08rem; color:#071430; margin-bottom:6px;">Be Among the Founding 2026 Global Sight Guardians</strong>
+              <p style="margin:0; font-size:0.84rem; color:#4b5a73;">Every verified PayPal, Global Card, SWIFT Wire, or CSR donation logged on this platform appears here in real time (or privately as Anonymous Sight Guardian) with a cryptographic Cloudflare D1 audit seal.</p>
             </div>`;
         } else {
           wall.innerHTML = list.map((d) => `
@@ -435,9 +587,10 @@
                 <span class="ushf-supporter-amt">${fmtCur(d.amount_input, d.currency)}</span>
               </div>
               <div style="font-size:0.76rem; color:#475569;">${escHtml(d.cause_title)}</div>
+              ${d.employer_match ? `<div style="font-size:0.73rem; color:#003087; font-weight:800;">🏢 2× Match Requested: ${escHtml(d.employer_match)}</div>` : ''}
               ${d.tribute_name ? `<div style="font-size:0.74rem; color:#9f1219; font-weight:700;">🎗️ ${d.tribute_type === 'in_memory' ? 'In Loving Memory of' : 'In Honor of'} ${escHtml(d.tribute_name)}</div>` : ''}
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:0.7rem; color:#64748b; margin-top:2px;">
-                <span>${escHtml(d.country)} · ${d.exams_funded} exam${d.exams_funded === 1 ? '' : 's'} funded</span>
+                <span>🌍 ${escHtml(d.country)} · ${d.exams_funded} exam${d.exams_funded === 1 ? '' : 's'} funded</span>
                 <code style="font-size:0.68rem;">${escHtml(d.donation_ref)}</code>
               </div>
             </div>`).join('');
@@ -459,14 +612,28 @@
       const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
       setTxt('certRef', don.donation_ref);
       setTxt('certDonorName', don.donor_name + (don.organization ? ` (${don.organization})` : ''));
-      setTxt('certAmount', `${fmtCur(don.amount_input, don.currency)}${don.currency !== 'NGN' ? ' (₦' + Number(don.amount_ngn).toLocaleString('en-US') + ')' : ''}`);
-      setTxt('certCause', don.cause_title);
-      setTxt('certFreq', don.frequency.toUpperCase());
+      const usdStr = don.amount_usd ? ` ($${Number(don.amount_usd).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })} USD)` : '';
+      setTxt('certAmount', `${fmtCur(don.amount_input, don.currency)}${don.currency !== 'USD' ? usdStr : ' USD'}`);
+      setTxt('certCause', don.cause_title + (don.program_region ? ` · ${don.program_region}` : ''));
+      setTxt('certFreq', (don.frequency || 'once').toUpperCase());
       setTxt('certRail', don.payment_rail);
       setTxt('certStatus', don.status);
       setTxt('certSeal', don.receipt_hash || 'VERIFIED-USHF-D1');
-      setTxt('certDate', new Date(don.created_at || Date.now()).toLocaleString('en-GB', { hour12: false }) + ' WAT');
+      setTxt('certDate', new Date(don.created_at || Date.now()).toUTCString());
       setTxt('certImpactLine', `${don.exams_funded} Free Eye Exam(s) · ${don.glasses_funded} Prescription Glasses · ${don.surgeries_funded} Cataract Surgery Allocation`);
+
+      const ppBadge = document.getElementById('certPaypalLogoWrap');
+      if (ppBadge) ppBadge.style.display = /paypal/i.test(don.payment_rail || '') ? 'inline-flex' : 'none';
+
+      const matchBox = document.getElementById('certMatchBox');
+      if (matchBox) {
+        if (don.employer_match) {
+          matchBox.style.display = 'block';
+          matchBox.innerHTML = `🏢 <strong>2× Corporate Employer Gift Match Requested:</strong> ${escHtml(don.employer_match)} — Present this sealed receipt to your HR / Benevity / YourCause portal to double your sight-saving impact!`;
+        } else {
+          matchBox.style.display = 'none';
+        }
+      }
 
       const tribBox = document.getElementById('certTributeBox');
       if (tribBox) {
@@ -480,13 +647,13 @@
 
       const proofCard = document.getElementById('certBankProofCard');
       if (proofCard) {
-        proofCard.style.display = /fidelity|bank|transfer|wire|pledge|csr/i.test(don.payment_rail || '') ? 'block' : 'none';
+        proofCard.style.display = /fidelity|bank|transfer|wire|pledge|csr|swift/i.test(don.payment_rail || '') ? 'block' : 'none';
         const pRef = document.getElementById('certProofRefInput');
         if (pRef) pRef.value = '';
       }
 
       const waNum = (window.UEC && UEC.SITE_CONFIG && UEC.SITE_CONFIG.whatsappNumber) ? UEC.SITE_CONFIG.whatsappNumber : '2348033466876';
-      const waText = `Hello Unique Sight & Hope Foundation (Unique Eye Centre Ltd),\nOfficial Donation Reference: ${don.donation_ref}\nDonor: ${don.donor_name}\nAmount: ${fmtCur(don.amount_input, don.currency)} (${don.frequency})\nProgram: ${don.cause_title}\nPayment Rail: ${don.payment_rail}\nVerification Seal: ${don.receipt_hash}`;
+      const waText = `Hello Unique Sight & Hope Foundation,\nOfficial Donation Reference: ${don.donation_ref}\nDonor: ${don.donor_name} (${don.country})\nAmount: ${fmtCur(don.amount_input, don.currency)} (${don.frequency})\nProgram: ${don.cause_title}\nRegion: ${don.program_region || 'Global Relief Pool'}\nPayment Method: ${don.payment_rail}\nVerification Seal: ${don.receipt_hash}`;
       const waBtn = document.getElementById('certWaBtn');
       if (waBtn) waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(waText)}`;
 
@@ -504,13 +671,12 @@
 
     // Bind Currency pills
     function syncCurrency(newCurr) {
-      if (!FX_TO_NGN[newCurr]) return;
-      const oldNgn = curToNgn(state.amountInput, state.currency);
+      if (!FX_FROM_USD[newCurr]) return;
+      const oldUsd = curToUsd(state.amountInput, state.currency);
       state.currency = newCurr;
-      state.amountInput = ngnToCur(oldNgn, newCurr);
-      const inp = document.getElementById('ushfAmountInput');
-      if (inp) inp.value = String(state.amountInput);
-      document.querySelectorAll('[data-ushf-curr]').forEach((x) => x.classList.toggle('active', x.getAttribute('data-ushf-curr') === newCurr));
+      state.amountInput = usdToCur(oldUsd, newCurr);
+      syncCurrencyPillsUI();
+      syncAmountControls();
       renderCauses();
       renderAmountChips();
       renderImpactPanel();
@@ -518,24 +684,69 @@
     }
 
     document.querySelectorAll('[data-ushf-curr]').forEach((b) => {
-      b.addEventListener('click', () => syncCurrency(b.getAttribute('data-ushf-curr')));
+      b.addEventListener('click', () => {
+        const c = b.getAttribute('data-ushf-curr');
+        if (window.UEC && typeof UEC.setCurrency === 'function') UEC.setCurrency(c);
+        syncCurrency(c);
+      });
     });
 
     window.addEventListener('uec:currency-change', () => {
       if (window.UEC && UEC.getCurrency) syncCurrency(UEC.getCurrency());
     });
 
-    // Custom amount input
-    const amtInput = document.getElementById('ushfAmountInput');
-    if (amtInput) {
-      amtInput.value = String(state.amountInput);
-      amtInput.addEventListener('input', () => {
-        const val = Math.max(0, Number(amtInput.value || 0));
-        state.amountInput = val;
+    // Interactive Impact Multiplier Slider
+    const sliderEl = document.getElementById('ushfImpactSlider');
+    if (sliderEl) {
+      sliderEl.addEventListener('input', () => {
+        const usdVal = Number(sliderEl.value || 25);
+        state.amountInput = usdToCur(usdVal, state.currency);
+        const inp = document.getElementById('ushfAmountInput');
+        if (inp) inp.value = String(state.amountInput);
+        const readout = document.getElementById('ushfSliderReadout');
+        if (readout) readout.textContent = fmtCur(state.amountInput, state.currency);
         renderAmountChips();
         renderImpactPanel();
       });
     }
+
+    // Custom amount input
+    const amtInput = document.getElementById('ushfAmountInput');
+    if (amtInput) {
+      amtInput.addEventListener('input', () => {
+        state.amountInput = Math.max(0, Number(amtInput.value || 0));
+        const readout = document.getElementById('ushfSliderReadout');
+        if (readout) readout.textContent = fmtCur(state.amountInput, state.currency);
+        renderAmountChips();
+        renderImpactPanel();
+      });
+    }
+
+    // Cover +3% Processing Fee Toggle
+    document.getElementById('ushfCoverFeeToggle')?.addEventListener('change', (e) => {
+      state.coverFees = Boolean(e.target.checked);
+      renderImpactPanel();
+    });
+
+    // Global Region Allocation Select
+    document.getElementById('ushfProgramRegion')?.addEventListener('change', (e) => {
+      state.programRegion = e.target.value;
+    });
+
+    // Employer Corporate Gift Match Toggle + Quick Chips
+    const matchToggle = document.getElementById('ushfMatchToggle');
+    const matchFields = document.getElementById('ushfMatchFields');
+    if (matchToggle && matchFields) {
+      matchToggle.addEventListener('change', () => {
+        matchFields.style.display = matchToggle.checked ? 'block' : 'none';
+      });
+    }
+    document.querySelectorAll('[data-emp-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const empInp = document.getElementById('ushfEmployerName');
+        if (empInp) empInp.value = btn.getAttribute('data-emp-pick');
+      });
+    });
 
     // Tribute toggle
     const tribCheck = document.getElementById('ushfTributeToggle');
@@ -553,37 +764,54 @@
       }).catch(() => toast('Fidelity Bank: 4011143531 · Unique Eye Centre Ltd'));
     });
 
+    // Social Share & Copy Giving Link
+    const shareUrl = window.location.origin + window.location.pathname + '#sight-hope-foundation';
+    const shareMsg = 'Join me in giving free eye care to less-privileged children & adults worldwide through the Unique Sight & Hope Foundation (Giving Sight. Restoring Hope. Transforming Lives.): ';
+    const setHref = (id, href) => { const el = document.getElementById(id); if (el) el.href = href; };
+    setHref('ushfShareWa', `https://wa.me/?text=${encodeURIComponent(shareMsg + shareUrl)}`);
+    setHref('ushfShareX', `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareMsg)}&url=${encodeURIComponent(shareUrl)}`);
+    setHref('ushfShareLi', `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`);
+    setHref('ushfShareFb', `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`);
+    document.getElementById('ushfCopyShareLink')?.addEventListener('click', () => {
+      navigator.clipboard?.writeText(shareUrl).then(() => toast('✓ Foundation Giving Link copied to clipboard!')).catch(() => {});
+    });
+
     // Main Donation Form Submit
     document.getElementById('ushfDonationForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const errBox = document.getElementById('ushfFormError');
       if (errBox) errBox.style.display = 'none';
 
-      const ngn = curToNgn(state.amountInput, state.currency);
-      if (!ngn || ngn < 1000) {
+      const effAmt = effectiveAmountInput();
+      const usdAmt = curToUsd(effAmt, state.currency);
+      if (!usdAmt || usdAmt < 1) {
         if (errBox) {
-          errBox.textContent = 'Please enter a donation of at least ₦1,000 (or equivalent in USD/GBP/EUR).';
+          errBox.textContent = 'Please enter a donation of at least $1 USD (or equivalent in GBP/EUR/CAD/NGN).';
           errBox.style.display = 'block';
         }
         return;
       }
 
-      const causeObj = CAUSES.find((c) => c.id === state.causeId) || CAUSES[0];
+      const causeObj = CAUSES.find((c) => c.id === state.causeId) || CAUSES[1];
       const railObj = RAILS.find((r) => r.key === state.railKey) || RAILS[0];
       const tribOn = Boolean(document.getElementById('ushfTributeToggle')?.checked);
+      const matchOn = Boolean(document.getElementById('ushfMatchToggle')?.checked);
 
       const payload = {
         donor_name: document.getElementById('ushfDonorName').value.trim(),
         organization: document.getElementById('ushfDonorOrg').value.trim(),
         email: document.getElementById('ushfDonorEmail').value.trim(),
         phone: document.getElementById('ushfDonorPhone').value.trim(),
-        country: document.getElementById('ushfDonorCountry').value.trim() || 'Nigeria',
+        country: document.getElementById('ushfDonorCountry').value.trim() || 'United States',
         is_anonymous: Boolean(document.getElementById('ushfAnonToggle')?.checked),
         frequency: state.frequency,
         cause_id: causeObj.id,
         cause_title: causeObj.title,
+        program_region: state.programRegion,
+        employer_match: matchOn ? (document.getElementById('ushfEmployerName')?.value.trim() || '') : '',
+        cover_fees: state.coverFees,
         currency: state.currency,
-        amount_input: Number(state.amountInput),
+        amount_input: effAmt,
         payment_rail: railObj.id,
         tribute_type: tribOn ? (document.getElementById('ushfTributeType').value || 'in_honor') : 'none',
         tribute_name: tribOn ? document.getElementById('ushfTributeName').value.trim() : '',
@@ -592,9 +820,11 @@
       };
 
       const btn = document.getElementById('ushfSubmitBtn');
-      const prevLabel = btn.textContent;
+      const prevHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.textContent = '⏳ Logging Gift & Sealing Certificate in Cloudflare D1...';
+      btn.textContent = state.railKey === 'paypal'
+        ? '⏳ Securing PayPal Global Gift & Sealing Certificate in Cloudflare D1...'
+        : '⏳ Logging Global Gift & Sealing Certificate in Cloudflare D1...';
 
       try {
         const res = await apiCall('foundation/donations', { method: 'POST', body: payload });
@@ -603,16 +833,16 @@
         refreshLiveSummary();
       } catch (err) {
         if (errBox) {
-          errBox.textContent = '⚠️ ' + (err.message || 'Could not log donation right now. Please check your details and try again.');
+          errBox.textContent = '⚠️ ' + (err.message || 'Could not log donation right now. Please verify your details and try again.');
           errBox.style.display = 'block';
         }
       } finally {
         btn.disabled = false;
-        btn.textContent = prevLabel;
+        btn.innerHTML = prevHtml;
       }
     });
 
-    // Submit Bank Transfer Proof inside Certificate View
+    // Submit Bank/Wire Proof inside Certificate View
     document.getElementById('certProofForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!state.lastDonation) return;
@@ -628,7 +858,7 @@
           body: {
             donation_ref: state.lastDonation.donation_ref,
             proof_reference: refInput.value.trim(),
-            proof_bank: bankInput.value.trim() || 'Fidelity Bank Transfer',
+            proof_bank: bankInput.value.trim() || 'International Wire / Fidelity Bank',
             proof_sender: state.lastDonation.donor_name
           }
         });
@@ -637,7 +867,7 @@
           msgEl.style.display = 'block';
           msgEl.textContent = '✓ ' + (r.message || 'Transfer reference logged!');
         }
-        toast('✓ Bank transfer reference verified and logged!');
+        toast('✓ Transfer reference verified and logged!');
         refreshLiveSummary();
       } catch (err) {
         if (msgEl) {
@@ -654,7 +884,7 @@
     // Make another donation button
     document.getElementById('certNewGiftBtn')?.addEventListener('click', () => {
       document.getElementById('ushfCertificateView').style.display = 'none';
-      document.getElementById('ushfDonationStudioWrap').style.display = 'block';
+      document.getElementById('ushfDonationStudioWrap').style.display = 'grid';
       document.getElementById('sight-hope-foundation')?.scrollIntoView({ behavior: 'smooth' });
     });
 
@@ -669,7 +899,6 @@
       b.addEventListener('click', () => activateHubTab(b.getAttribute('data-ushf-hub')));
     });
 
-    // If URL hash is #nominate-care, auto-switch to Nominate tab and scroll cleanly!
     function handleHash() {
       if (window.location.hash === '#nominate-care') {
         activateHubTab('nominate');
@@ -685,7 +914,7 @@
       const q = document.getElementById('ushfVerifyInput').value.trim().toUpperCase();
       const out = document.getElementById('ushfVerifyResult');
       if (!q || !out) return;
-      out.innerHTML = '<span style="color:#475569;">Checking Cloudflare Edge D1 Foundation Ledger…</span>';
+      out.innerHTML = '<span style="color:#475569;">Checking Cloudflare Edge D1 Global Foundation Ledger…</span>';
       try {
         const res = await apiCall('foundation/donations?ref=' + encodeURIComponent(q));
         const d = res.donation;
@@ -700,48 +929,48 @@
       }
     });
 
-    // Beneficiary Nomination Form Submit
+    // Global Beneficiary Nomination Form
     document.getElementById('ushfNominationForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const msg = document.getElementById('ushfNomMsg');
       const btn = document.getElementById('ushfNomSubmitBtn');
+      const msg = document.getElementById('ushfNomMsg');
       btn.disabled = true;
-      btn.textContent = '⏳ Logging Patient Nomination...';
+      btn.textContent = 'Submitting Global Care Nomination...';
       if (msg) msg.style.display = 'none';
-
-      const payload = {
-        patient_name: document.getElementById('nomPatientName').value.trim(),
-        patient_age: document.getElementById('nomPatientAge').value.trim(),
-        patient_location: document.getElementById('nomPatientLoc').value.trim(),
-        branch_pref: document.getElementById('nomBranchPref').value,
-        care_needed: document.getElementById('nomCareNeeded').value,
-        urgency: document.getElementById('nomUrgency').value,
-        condition_summary: document.getElementById('nomSummary').value.trim(),
-        nominator_name: document.getElementById('nomYourName').value.trim(),
-        nominator_phone: document.getElementById('nomYourPhone').value.trim(),
-        nominator_email: document.getElementById('nomYourEmail').value.trim(),
-        relationship: document.getElementById('nomRelation').value
-      };
-
       try {
-        const res = await apiCall('foundation/nominations', { method: 'POST', body: payload });
+        const res = await apiCall('foundation/nominations', {
+          method: 'POST',
+          body: {
+            patient_name: document.getElementById('nomPatientName').value.trim(),
+            patient_age: document.getElementById('nomPatientAge').value.trim(),
+            patient_location: document.getElementById('nomPatientLoc').value.trim(),
+            branch_pref: document.getElementById('nomBranchPref').value,
+            care_needed: document.getElementById('nomCareNeeded').value,
+            urgency: document.getElementById('nomUrgency').value,
+            condition_summary: document.getElementById('nomSummary').value.trim(),
+            nominator_name: document.getElementById('nomYourName').value.trim(),
+            nominator_phone: document.getElementById('nomYourPhone').value.trim(),
+            nominator_email: document.getElementById('nomYourEmail').value.trim(),
+            relationship: document.getElementById('nomRelation').value
+          }
+        });
         if (msg) {
           msg.style.display = 'block';
           msg.style.background = '#ecfdf5';
-          msg.style.borderColor = 'rgba(5,150,105,0.32)';
           msg.style.color = '#065f46';
-          msg.innerHTML = `✓ <strong>Nomination Logged (${escHtml(res.nomination_ref)})</strong> — Our clinical triage team at <strong>${escHtml(payload.branch_pref)}</strong> has received the free eye-care referral for <strong>${escHtml(payload.patient_name)}</strong> and will reach out on <strong>${escHtml(payload.nominator_phone)}</strong>.`;
+          msg.style.borderColor = 'rgba(5,150,105,0.3)';
+          msg.innerHTML = `✓ <strong>Nomination Logged · Ref: <code>${escHtml(res.nomination_ref)}</code></strong> — Our Global Clinical Triage Desk has received this referral and will coordinate free care promptly.`;
         }
         e.target.reset();
-        toast(`✓ Free eye-care nomination ${res.nomination_ref} submitted!`);
+        toast(`✓ Free eye-care nomination ${res.nomination_ref} logged!`);
         refreshLiveSummary();
       } catch (err) {
         if (msg) {
           msg.style.display = 'block';
           msg.style.background = '#fef2f2';
-          msg.style.borderColor = '#fecaca';
           msg.style.color = '#991b1b';
-          msg.textContent = '⚠️ ' + err.message;
+          msg.style.borderColor = '#fecaca';
+          msg.textContent = '⚠️ ' + (err.message || 'Could not submit nomination.');
         }
       } finally {
         btn.disabled = false;
@@ -749,25 +978,13 @@
       }
     });
 
-    // Prefill signed-in user info if available
-    function prefillUser() {
-      if (!window.UEC || typeof UEC.getUser !== 'function') return;
-      const u = UEC.getUser();
-      if (!u) return;
-      const setIfEmpty = (id, v) => { const el = document.getElementById(id); if (el && !el.value && v) el.value = v; };
-      setIfEmpty('ushfDonorName', u.full_name);
-      setIfEmpty('ushfDonorEmail', u.email);
-      setIfEmpty('ushfDonorPhone', u.phone);
-      setIfEmpty('ushfDonorOrg', u.organization);
-    }
-
     // Initial render
-    document.querySelectorAll('[data-ushf-curr]').forEach((x) => x.classList.toggle('active', x.getAttribute('data-ushf-curr') === state.currency));
+    syncCurrencyPillsUI();
+    syncAmountControls();
     renderCauses();
     renderAmountChips();
     renderImpactPanel();
     refreshLiveSummary();
-    if (window.UEC && UEC.ready) UEC.ready.then(prefillUser);
   }
 
   document.addEventListener('DOMContentLoaded', () => {

@@ -607,15 +607,24 @@
           <div class="field"><label>Brand Tagline</label><input type="text" id="pobTag" placeholder="Precision Eye & Optical Care" /></div>
           <div class="field"><label>Branches Count</label><input type="number" id="pobBranches" min="1" max="50" value="1" /></div>
           <div class="field">
-            <label>Billing Gateway</label>
+            <label>Billing Gateway (PayPal Global Default)</label>
             <select id="pobGateway">
-              <option>Paystack (NGN Cards / Bank / USSD)</option>
+              <option selected>PayPal Global Business Subscription (USD Default)</option>
+              <option>Stripe (Global Cards / Apple Pay / Google Pay)</option>
+              <option>Paystack (Africa Cards / Bank / USSD)</option>
               <option>Flutterwave (Africa Multi-Currency)</option>
-              <option>Stripe (Global Cards / Apple Pay)</option>
-              <option>PayPal Business Subscription</option>
-              <option>Corporate Hospital LPO / Invoice</option>
+              <option>Corporate Hospital LPO / SWIFT Wire Invoice</option>
             </select>
           </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(125,211,252,0.22);margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <img src="../media/brand/paypal-pill.svg" alt="PayPal" style="height:24px;width:auto;">
+            <img src="../media/brand/visa.svg" alt="Visa" style="height:20px;width:auto;border-radius:3px;">
+            <img src="../media/brand/mastercard.svg" alt="Mastercard" style="height:20px;width:auto;border-radius:3px;">
+            <img src="../media/brand/apple_pay.svg" alt="Apple Pay" style="height:20px;width:auto;border-radius:3px;">
+          </div>
+          <span style="font-size:0.75rem;color:#93c5fd;font-weight:700;">Global USD Default · Instant Activation Worldwide</span>
         </div>
         <div class="grid-2" style="gap:10px;margin-bottom:14px;">
           <div class="field"><label>Primary Brand Accent</label><input type="color" id="pobAcc1" value="#0d9488" style="height:40px;padding:3px;" /></div>

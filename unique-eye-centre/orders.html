@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6.5">
+  <link rel="stylesheet" href="styles.css?v=7.0">
   <style>
     .bank-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
     @media (max-width: 560px) { .bank-detail-grid { grid-template-columns: 1fr; } }
@@ -382,7 +382,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=6.1"></script>
+  <script src="core.js?v=7.0"></script>
   <script>
     let dashCache = null;
 
@@ -565,7 +565,7 @@
               <strong style="font-family:var(--mono); font-size:1rem; color:var(--navy);">${o.order_ref}</strong>
               <span style="font-size:0.78rem; color:var(--muted); margin-left:8px;">${o.created_at || ''}</span>
               <div style="font-weight:800; color:#000; margin-top:4px;">${o.customer_name}${o.organization ? ' · ' + o.organization : ''}</div>
-              <div style="font-size:0.8rem; color:var(--muted);">${o.gateway} · ${o.delivery_state}</div>
+              <div style="font-size:0.8rem; color:var(--muted); display:flex; align-items:center; gap:6px; flex-wrap:wrap;">${/paypal/i.test(o.gateway || '') ? '<img src="media/brand/paypal-pill.svg" alt="PayPal" style="height:18px;width:auto;">' : ''}<span>${o.gateway} · ${o.delivery_state}</span></div>
             </div>
             <div style="text-align:right;">
               <div style="font-family:var(--font-display); font-size:1.35rem; font-weight:900; color:#000;">${UEC.formatMoney(o.total_ngn)}</div>

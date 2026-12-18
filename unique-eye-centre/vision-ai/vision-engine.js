@@ -251,7 +251,7 @@
     a11yLarge: false,
     voiceNav: false,
     lang: 'EN',
-    currency: 'NGN',
+    currency: 'USD',
     role: EDITION === 'clinic' ? 'clinic' : EDITION === 'partner' ? 'partner' : 'patient',
     activeTab: EDITION_META[EDITION].defaultTab,
     editionTabs: { patient: 'profile', clinic: 'command', partner: 'p_dashboard' },
@@ -1043,7 +1043,7 @@
   }
 
   function t(key) { const pack = I18N[state.lang] || I18N.EN; return pack[key] || I18N.EN[key] || key; }
-  function formatMoney(ngnAmount) { const c = CURRENCIES[state.currency] || CURRENCIES.NGN; return `${c.symbol}${Math.round(ngnAmount * c.rate).toLocaleString()}`; }
+  function formatMoney(ngnAmount) { const c = CURRENCIES[state.currency] || CURRENCIES.USD; return `${c.symbol}${Math.round(ngnAmount * c.rate).toLocaleString('en-US')}`; }
   function logAudit(actor, action) {
     state.auditLog.unshift({ time: new Date().toISOString().slice(0, 16).replace('T', ' '), actor, action });
     if (state.auditLog.length > 60) state.auditLog.length = 60;
