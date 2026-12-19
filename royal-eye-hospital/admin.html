@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+    <script src="sira-shield.js?v=1.0"></script>
+<meta charset="utf-8">
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#040D24">
@@ -10,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.7">
+  <link rel="stylesheet" href="styles.css?v=4.8">
   <style>
     .ops-gate-wrap { min-height: 76vh; display: flex; align-items: center; justify-content: center; padding: 120px 20px 60px; background: radial-gradient(circle at 20% 20%, #0d255b 0%, #040d24 68%); }
     .ops-gate-card { width: min(520px, 100%); background: #fff; border-radius: 26px; padding: 34px 30px; box-shadow: 0 30px 70px rgba(0,0,0,0.45); }
@@ -22,12 +23,12 @@
     .ops-tab.md-gold.active { background: linear-gradient(135deg,#b45309,#d97706); color: #fff; border-color: #b45309; box-shadow: 0 8px 20px rgba(217,119,6,0.35); }
     .ops-tab.dev-cyan { border-color: rgba(14,165,233,0.5); background: linear-gradient(135deg,#f0f9ff,#e0f2fe); color: #0369a1; }
     .ops-tab.dev-cyan.active { background: linear-gradient(135deg,#0284c7,#4f46e5); color: #fff; border-color: #0284c7; box-shadow: 0 8px 20px rgba(2,132,199,0.38); }
-    .perm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 8px; margin-top: 8px; padding: 12px; background: #f8fafd; border: 1px solid var(--line); border-radius: 14px; }
+    .perm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 195px), 1fr)); gap: 8px; margin-top: 8px; padding: 12px; background: #f8fafd; border: 1px solid var(--line); border-radius: 14px; }
     .perm-item { display: flex; align-items: center; gap: 7px; font-size: 0.78rem; font-weight: 700; color: #0a1b44; cursor: pointer; }
     .pw-rules { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.72rem; font-weight: 800; margin-top: 6px; }
     .pw-rule { padding: 3px 9px; border-radius: 999px; background: #f1f5f9; color: #64748b; }
     .pw-rule.pass { background: #dcfce7; color: #166534; }
-    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; margin-bottom: 24px; }
     .kpi-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: 0 6px 20px rgba(4,13,36,0.05); }
     .kpi-card span { display: block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
     .kpi-card strong { display: block; font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; color: #040d24; margin-top: 6px; }
@@ -283,7 +284,7 @@
               </div>
             </div>
 
-            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 300px), 1fr)); gap:20px;">
               <div class="ops-card">
                 <h3 style="margin:0 0 12px;">Platform Accounts by Role</h3>
                 <div id="mdRoleBreakdown" style="display:grid; gap:8px;"></div>
@@ -404,7 +405,7 @@
             <!-- LIVE EXCEL-FORMAT TABLE -->
             <div class="ops-card">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
-                <input id="invSearch" type="search" placeholder="Search S/N, DESCRIPTION, Brand..." style="flex:1 1 240px; padding:10px 16px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:600;">
+                <input id="invSearch" type="search" placeholder="Search S/N, DESCRIPTION, Brand..." style="flex:1 1 min(100%, 240px); padding:10px 16px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:600;">
                 <select id="invFilter" style="padding:10px 14px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:700;">
                   <option value="all">All Stock Items</option>
                   <option value="instock">In Stock Only (Qty &gt; 0)</option>
@@ -524,7 +525,7 @@
                 </div>
                 <button type="submit" class="btn btn-navy btn-sm" style="margin-top:10px;">Save Department</button>
               </form>
-              <div id="deptCardsGrid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px;"></div>
+              <div id="deptCardsGrid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%, 230px), 1fr)); gap:10px;"></div>
             </div>
 
             <!-- EDIT / RESET ANY VISIBLE STAFF OR ADMIN ACCOUNT -->

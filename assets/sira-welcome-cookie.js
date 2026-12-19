@@ -225,7 +225,7 @@
         left: 16px;
         bottom: 16px;
         z-index: 9500;
-        width: min(470px, calc(100vw - 32px));
+        width: min(470px, calc(100% - 32px));
         background: rgba(9, 19, 44, 0.92);
         backdrop-filter: blur(22px);
         -webkit-backdrop-filter: blur(22px);

@@ -947,7 +947,7 @@ body.dark .one-stage-pillar p { color: #CBD5E1; }
 /* Login Page Polish */
 body.one-login-v3 .helper, body.one-login-v3 .footer, body.one-login-v3 .footer a, body.one-login-v3 .muted, body.one-login-v3 .sub, body.one-login-v3 label { color: #CBD5E1 !important; }
 body.one-login-v3 input[type="date"] { color-scheme: dark !important; color: #F8FAFC !important; background: rgba(15, 23, 42, 0.72) !important; }
-.one-v3-back-home { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 100px; background: #0F172A; border: 1px solid rgba(148, 163, 184, 0.35); color: #E2E8F0; text-decoration: none; font-size: 12.5px; font-weight: 700; position: fixed; top: 18px; left: max(var(--one-pp-min), calc((100vw - 1120px) / 2)) !important; z-index: 40; }
+.one-v3-back-home { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 100px; background: #0F172A; border: 1px solid rgba(148, 163, 184, 0.35); color: #E2E8F0; text-decoration: none; font-size: 12.5px; font-weight: 700; position: fixed; top: 18px; left: max(var(--one-pp-min), calc((100% - 1120px) / 2)) !important; z-index: 40; }
 
 /* ============================================================================
  * PART B: DASHBOARD SHELL v4.1.2 — WHATSAPP iOS 26 TRANSPARENT LIQUID GLASS,
@@ -1546,8 +1546,8 @@ html body.one-dash-body.side-open #mTabbar#mTabbar {
 @media (min-width: 821px) {
   html body.one-dash-body:not(.chat-open) #mTabbar#mTabbar,
   html body.one-dash-body.chatlist-open #mTabbar#mTabbar {
-    left: calc(240px + max(var(--one-edge), calc((100vw - 240px - var(--one-app-rail)) / 2))) !important;
-    right: max(var(--one-edge), calc((100vw - 240px - var(--one-app-rail)) / 2)) !important;
+    left: calc(240px + max(var(--one-edge), calc((100% - 240px - var(--one-app-rail)) / 2))) !important;
+    right: max(var(--one-edge), calc((100% - 240px - var(--one-app-rail)) / 2)) !important;
     bottom: 10px !important;
   }
 }
@@ -3749,7 +3749,7 @@ html[data-theme="teams_light"] .one-tr-btn.sm {
 }
 .one-mv-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(200px, 1fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(min(100%, 200px), 1fr);
   gap: 16px;
   align-items: center;
 }
@@ -4311,3 +4311,142 @@ html body.one-dash-body .stTile:hover {
   border-color: #7B83EB !important;
 }
 
+
+
+/* v488 ONE PASSPORT — ZERO-SIDEWAYS-SLIDING & PAYPAL.COM SYMMETRICAL MARGIN RAIL */
+:root {
+  --pp-max-w: 1120px;
+  --pp-gutter: clamp(24px, 6.2vw, 96px);
+  --pp-rail: min(var(--pp-max-w), calc(100% - (var(--pp-gutter) * 2)));
+}
+@media (max-width: 1024px) { :root { --pp-gutter: 28px; } }
+@media (max-width: 768px)  { :root { --pp-gutter: 20px; } }
+@media (max-width: 480px)  { :root { --pp-gutter: 18px; } }
+@media (max-width: 360px)  { :root { --pp-gutter: 14px; } }
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  overscroll-behavior-x: none !important;
+  touch-action: pan-y pinch-zoom;
+}
+body { position: relative !important; }
+img, video, svg, canvas, iframe { max-width: 100%; }
+
+/* Public ONE Passport pages (Landing, Blog, Downloads, Legal, Login, Verify) — Exact PayPal Symmetrical Side Rail */
+body:not(.one-dash-body) section,
+body:not(.one-dash-body) main,
+body:not(.one-dash-body) footer {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  overflow-x: clip !important;
+}
+body:not(.one-dash-body) .nav {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: max(var(--pp-gutter), calc((100% - var(--pp-max-w)) / 2)) !important;
+  padding-right: max(var(--pp-gutter), calc((100% - var(--pp-max-w)) / 2)) !important;
+  box-sizing: border-box !important;
+}
+body:not(.one-dash-body) .showcase-inner,
+body:not(.one-dash-body) .features-grid,
+body:not(.one-dash-body) .deep-dive,
+body:not(.one-dash-body) .footer-grid,
+body:not(.one-dash-body) .footer-bottom,
+body:not(.one-dash-body) .one-band-inner,
+body:not(.one-dash-body) .pin-content,
+body:not(.one-dash-body) .live-demo-stage,
+body:not(.one-dash-body) .connector-grid,
+body:not(.one-dash-body) .use-cases-grid,
+body:not(.one-dash-body) .wrap,
+body:not(.one-dash-body) .main,
+body:not(.one-dash-body) .nav-in,
+body:not(.one-dash-body) .footer-inner {
+  width: var(--pp-rail) !important;
+  max-width: var(--pp-max-w) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+body:not(.one-dash-body) .hero,
+body:not(.one-dash-body) .showcase-section,
+body:not(.one-dash-body) .features-section,
+body:not(.one-dash-body) .live-demo-section,
+body:not(.one-dash-body) .mobile-connector-section,
+body:not(.one-dash-body) .video-section,
+body:not(.one-dash-body) .footer {
+  padding-left: var(--pp-gutter) !important;
+  padding-right: var(--pp-gutter) !important;
+}
+body:not(.one-dash-body) .showcase-section > .showcase-inner,
+body:not(.one-dash-body) .footer > .footer-grid,
+body:not(.one-dash-body) .footer > .footer-bottom {
+  width: min(var(--pp-max-w), 100%) !important;
+}
+body:not(.one-dash-body) [class*="-grid"],
+body:not(.one-dash-body) [class*="-grid"] > *,
+body:not(.one-dash-body) [class*="-card"],
+body:not(.one-dash-body) .phone-mockup,
+body:not(.one-dash-body) .video-player-wrapper {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+body:not(.one-dash-body) h1,
+body:not(.one-dash-body) h2,
+body:not(.one-dash-body) h3,
+body:not(.one-dash-body) p,
+body:not(.one-dash-body) a,
+body:not(.one-dash-body) li,
+body:not(.one-dash-body) code {
+  overflow-wrap: break-word;
+}
+body:not(.one-dash-body) .versions-table,
+body:not(.one-dash-body) table {
+  max-width: 100%;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 768px) {
+  body:not(.one-dash-body) .deep-dive,
+  body:not(.one-dash-body) .connector-grid,
+  body:not(.one-dash-body) .features-grid,
+  body:not(.one-dash-body) .showcase-grid,
+  body:not(.one-dash-body) .use-cases-grid,
+  body:not(.one-dash-body) .platforms-grid,
+  body:not(.one-dash-body) .download-grid,
+  body:not(.one-dash-body) .footer-grid,
+  body:not(.one-dash-body) .live-demo-stage {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body:not(.one-dash-body) .hero-buttons,
+  body:not(.one-dash-body) .hero-features-row {
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
+  }
+  body:not(.one-dash-body) .btn,
+  body:not(.one-dash-body) .btn-primary,
+  body:not(.one-dash-body) .btn-secondary,
+  body:not(.one-dash-body) .show-cta {
+    max-width: 100% !important;
+    white-space: normal !important;
+    text-align: center;
+  }
+}
+@media (max-width: 420px) {
+  body:not(.one-dash-body) .nav { gap: 6px !important; }
+  body:not(.one-dash-body) .nav-logo { font-size: 15px !important; letter-spacing: 2px !important; }
+  body:not(.one-dash-body) .nav-cta { padding: 6px 12px !important; font-size: 11.5px !important; white-space: nowrap; }
+  body:not(.one-dash-body) .phone-mockup { width: 100% !important; max-width: 100% !important; }
+}
+/* ONE Dashboard ultra-narrow phone safety (<= 340px) */
+@media (max-width: 340px) {
+  html body.one-dash-body .one-dashboard #homeTiles {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html body.one-dash-body .one-day-summary {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

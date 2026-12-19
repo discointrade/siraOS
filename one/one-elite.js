@@ -442,7 +442,7 @@
          the glyph is drawn, the words keep their weight and size. */
       '.onex-shelf-title svg{width:19px;height:19px;stroke-width:2.25;color:var(--accent-t);flex-shrink:0}',
       '#oneMini{z-index:9770!important;border-radius:18px!important;border:1px solid var(--line-2,rgba(255,255,255,.16))!important}',
-      '@media (max-width:820px){#oneMini{bottom:calc(var(--onex-dock-h,74px) + 14px + var(--onex-lift,0px))!important;max-width:calc(100vw - 28px)!important}}',
+      '@media (max-width:820px){#oneMini{bottom:calc(var(--onex-dock-h,74px) + 14px + var(--onex-lift,0px))!important;max-width:calc(100% - 28px)!important}}',
       /* ── MUSIC: the station finder (Spotify's search, same job) ──────────── */
       '.onex-mu-find{position:relative;display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--line-2,var(--bg4));',
       '  border-radius:100px;padding:11px 16px;margin:0 0 14px}',

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+    <script src="sira-shield.js?v=1.0"></script>
+<meta charset="utf-8">
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#040D24">
@@ -11,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.7">
+  <link rel="stylesheet" href="styles.css?v=4.8">
 </head>
 <body>
   <div id="rehHeaderHost"></div>
@@ -586,7 +587,7 @@
                 <span class="rack-price">${REH.formatMoney(f.unit_price)}</span>
                 <a href="book?type=optical&frame=${encodeURIComponent(f.sku)}" style="font-size:0.74rem;font-weight:800;color:#fde68a;text-decoration:underline;">👓 Try in Clinic</a>
               </div>
-              <div style="display:grid;grid-template-columns:auto 1fr;gap:7px;">
+              <div class="rack-slot-cta-row">
                 <a href="${prodHref}" class="btn btn-glass-light btn-sm">Details</a>
                 <button type="button" class="btn ${isBo ? 'btn-glass-light' : 'btn-primary'} btn-sm btn-block" onclick="REH.addToCart(${f.id})">
                   ${isBo ? `⏳ Backorder` : '+ Add to Cart'}
@@ -722,7 +723,7 @@
         const det = document.getElementById('homeDeptDetail');
         if (det && cur) {
           det.innerHTML = `
-            <div style="display:flex;align-items:flex-start;gap:14px;flex:1 1 380px;">
+            <div style="display:flex;align-items:flex-start;gap:14px;flex:1 1 min(100%, 380px);">
               <img src="${cur.icon}" alt="${cur.title}" style="width:54px;height:54px;border-radius:15px;flex-shrink:0;">
               <div>
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+    <script src="sira-shield.js?v=1.0"></script>
+<meta charset="utf-8">
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#040D24">
@@ -10,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.7">
+  <link rel="stylesheet" href="styles.css?v=4.8">
   <style>
     .pd-shell { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: start; }
     .pd-gallery-card { background: linear-gradient(180deg, #ffffff 0%, #f2f9ff 100%); border: 1.5px solid #c4e4f9; box-shadow: 0 24px 54px -24px rgba(18, 111, 172, 0.26), 0 8px 20px -10px rgba(0, 162, 124, 0.12); border-radius: 26px; padding: 26px; box-shadow: 0 20px 54px -26px rgba(4,13,36,0.16); position: sticky; top: 96px; }
@@ -25,7 +26,7 @@
     .pd-qty-box { display: inline-flex; align-items: center; border: 1.5px solid var(--line-strong); border-radius: 999px; overflow: hidden; background: #fff; }
     .pd-qty-box button { width: 38px; height: 42px; border: 0; background: #f3f6fc; font-size: 1.1rem; font-weight: 900; color: #040d24; cursor: pointer; }
     .pd-qty-box input { width: 56px; height: 42px; border: 0; text-align: center; font-weight: 900; font-size: 0.96rem; color: #040d24; }
-    .pd-spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 14px; }
+    .pd-spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; margin-top: 14px; }
     .pd-spec-cell { background: linear-gradient(180deg, #f2f9ff 0%, #e7f6ff 100%); border: 1px solid #c4e4f9; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
     .pd-spec-cell span { display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
     .pd-spec-cell strong { display: block; font-size: 0.88rem; color: #040d24; margin-top: 3px; }
@@ -140,7 +141,7 @@
               <button type="button" class="pd-ai-chip" data-q="If I order more than available stock, how does backorder split shipping work for this item?">⏳ Backorder Split Policy</button>
             </div>
             <form id="pdAiForm" style="display:flex; gap:10px; flex-wrap:wrap;">
-              <input id="pdAiInput" type="text" placeholder="Ask anything about this instrument, clinical specs, spares, or pricing…" style="flex:1 1 260px; padding:12px 16px; border-radius:999px; border:1px solid rgba(148,194,255,0.35); background:rgba(255,255,255,0.10); color:#fff; font-weight:600;">
+              <input id="pdAiInput" type="text" placeholder="Ask anything about this instrument, clinical specs, spares, or pricing…" style="flex:1 1 min(100%, 260px); padding:12px 16px; border-radius:999px; border:1px solid rgba(148,194,255,0.35); background:rgba(255,255,255,0.10); color:#fff; font-weight:600;">
               <button type="submit" id="pdAiSubmit" class="btn btn-white-glow btn-sm">Ask AI Advisor →</button>
             </form>
             <div id="pdAiReply" class="pd-ai-reply"></div>
@@ -155,7 +156,7 @@
               </div>
               <a href="shop" class="btn btn-outline btn-sm">Browse All 20 Packages &amp; Frames →</a>
             </div>
-            <div class="products-grid" id="pdRelatedGrid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));"></div>
+            <div class="products-grid" id="pdRelatedGrid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%, 260px), 1fr));"></div>
           </div>
         </div>
       </div>
