@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=8.9">
-  <link rel="stylesheet" href="foundation.css?v=2.5">
+  <link rel="stylesheet" href="foundation.css?v=2.6">
 </head>
 <body>
   <div id="uecHeaderHost"></div>
@@ -74,18 +74,24 @@
             </div>
 
             <div class="ushf-campaign-box">
-              <div style="font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:#fde68a; margin-bottom:8px;">
-                ✦ 2026 Global Free Sight Campaign · Live D1 Ledger
+              <div style="font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:#a7f3d0; margin-bottom:8px;">
+                ✦ 2026–2027 Global Free Sight Campaign · Live D1 Ledger
               </div>
               <div class="ushf-camp-head">
-                <span class="ushf-camp-raised" id="ushfStatRaised">$0</span>
-                <span class="ushf-camp-goal" id="ushfStatGoal">2026 Global Goal: $50,000 (0%)</span>
+                <div class="ushf-camp-raised" id="ushfStatRaised">
+                  <span>$0 USD</span>
+                  <small class="ushf-camp-sub">≈ £0 GBP · €0 EUR</small>
+                </div>
+                <div class="ushf-camp-goal" id="ushfStatGoal">
+                  <span>2026-2027 Global Goal: $1,000,000 USD (0%)</span>
+                  <small class="ushf-camp-goal-sub">≈ £790,000 GBP · €920,000 EUR</small>
+                </div>
               </div>
               <div class="ushf-camp-bar">
                 <div class="ushf-camp-fill" id="ushfStatFill" style="width:10%;"></div>
               </div>
-              <div style="font-size:0.76rem; color:rgba(226,238,255,0.84); line-height:1.48; margin-bottom:10px;">
-                Global Target: <strong>5,000+ less-privileged children, adults &amp; seniors</strong> receiving free exams, custom glasses, glaucoma drops &amp; cataract restorations worldwide.
+              <div style="font-size:0.76rem; color:rgba(226,238,255,0.88); line-height:1.48; margin-bottom:10px;">
+                2026–2027 Global Target: <strong>50,000+ less-privileged children, adults &amp; seniors</strong> receiving free exams, custom glasses, glaucoma drops &amp; cataract restorations worldwide.
               </div>
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding-top:8px; border-top:1px solid rgba(255,255,255,0.12);">
                 <img src="media/brand/paypal-pill.svg" alt="PayPal" style="height:21px; width:auto;">
@@ -126,9 +132,9 @@
               <p>Experience how preventable cataract cloudiness, severe myopia, or silent glaucoma blurs everyday life — and how a single sponsored exam, pair of glasses, or surgery brings the world back into focus.</p>
             </div>
             <div class="ushf-vsim-modes" role="group" aria-label="Eye condition simulator mode">
-              <button type="button" class="ushf-vsim-mode-btn active" data-vsim-mode="cataract">Dense Cataract ($180)</button>
-              <button type="button" class="ushf-vsim-mode-btn" data-vsim-mode="myopia">Severe Myopia ($25)</button>
-              <button type="button" class="ushf-vsim-mode-btn" data-vsim-mode="glaucoma">Silent Glaucoma ($75)</button>
+              <button type="button" class="ushf-vsim-mode-btn active" data-vsim-mode="cataract" data-vsim-usd="180" data-vsim-label="Dense Cataract"><span>Dense Cataract · <strong>$180 USD</strong></span><small class="ushf-vsim-equiv">≈ £142 GBP</small></button>
+              <button type="button" class="ushf-vsim-mode-btn" data-vsim-mode="myopia" data-vsim-usd="25" data-vsim-label="Severe Myopia"><span>Severe Myopia · <strong>$25 USD</strong></span><small class="ushf-vsim-equiv">≈ £20 GBP</small></button>
+              <button type="button" class="ushf-vsim-mode-btn" data-vsim-mode="glaucoma" data-vsim-usd="75" data-vsim-label="Silent Glaucoma"><span>Silent Glaucoma · <strong>$75 USD</strong></span><small class="ushf-vsim-equiv">≈ £59 GBP</small></button>
             </div>
           </div>
 
@@ -218,15 +224,15 @@
               <div class="ushf-slider-box">
                 <div class="ushf-slider-top">
                   <span>✨ Slide to Scale Your Sight-Saving Impact</span>
-                  <strong id="ushfSliderReadout" style="color:var(--ushf-red); font-family:var(--font-display); font-size:0.96rem;">$25</strong>
+                  <strong id="ushfSliderReadout" class="ushf-slider-readout"><span class="ushf-sr-main">$25 USD</span><small class="ushf-sr-sub">≈ £20 GBP</small></strong>
                 </div>
                 <input type="range" id="ushfImpactSlider" class="ushf-impact-slider" min="10" max="2500" step="5" value="25" aria-label="Slide to choose donation amount">
-                <div class="ushf-slider-ticks">
-                  <span>$10 Exam</span>
-                  <span>$25 Glasses</span>
-                  <span>$180 Cataract</span>
-                  <span>$500 Eye Camp</span>
-                  <span>$2,500 Global Mission</span>
+                <div class="ushf-slider-ticks" id="ushfSliderTicks">
+                  <span data-tick-usd="10" data-tick-lbl="Exam"><strong>$10 USD</strong> Exam<small class="ushf-tick-equiv">≈ £8 GBP</small></span>
+                  <span data-tick-usd="25" data-tick-lbl="Glasses"><strong>$25 USD</strong> Glasses<small class="ushf-tick-equiv">≈ £20 GBP</small></span>
+                  <span data-tick-usd="180" data-tick-lbl="Cataract"><strong>$180 USD</strong> Cataract<small class="ushf-tick-equiv">≈ £142 GBP</small></span>
+                  <span data-tick-usd="500" data-tick-lbl="Eye Camp"><strong>$500 USD</strong> Eye Camp<small class="ushf-tick-equiv">≈ £395 GBP</small></span>
+                  <span data-tick-usd="2500" data-tick-lbl="Mission"><strong>$2,500 USD</strong> Mission<small class="ushf-tick-equiv">≈ £1,975 GBP</small></span>
                 </div>
               </div>
 
@@ -427,20 +433,25 @@
 
           <!-- Right Column: Sticky Live Global Impact Visualizer -->
           <aside class="ushf-impact-card ushf-sticky">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px;">
-              <span style="font-size:0.71rem; font-weight:900; letter-spacing:0.06em; text-transform:uppercase; color:#fde68a;">✦ Live Global Impact</span>
-              <span style="font-size:0.71rem; font-weight:800; padding:3px 9px; border-radius:999px; background:rgba(16,185,129,0.2); color:#a7f3d0;">100% Direct Care</span>
+            <div class="ushf-impact-top-bar">
+              <span class="ushf-impact-kicker">✦ Live Global Impact</span>
+              <span class="ushf-impact-direct-badge"><i class="ushf-live-dot" aria-hidden="true"></i>100% Direct Care</span>
             </div>
-            <div class="ushf-impact-amount-big" id="ushfImpactAmt">$25</div>
-            <div class="ushf-impact-equiv" id="ushfImpactEquiv">≈ £20 GBP · €23 EUR</div>
-            <div style="margin-top:10px; font-size:0.79rem; font-weight:800; color:#bae6fd;" id="ushfImpactFreq">One-Time Global Philanthropic Gift</div>
-            <div style="margin-top:4px; font-size:0.83rem; font-weight:700; color:#ffffff;" id="ushfImpactCause">👓 Complete Prescription Eyeglasses</div>
-            <div class="ushf-annual-pill" id="ushfAnnualImpactPill"></div>
 
+            <div class="ushf-impact-hero-box">
+              <div class="ushf-impact-amount-big" id="ushfImpactAmt">$25 USD</div>
+              <div class="ushf-impact-equiv" id="ushfImpactEquiv">≈ £20 GBP · €23 EUR</div>
+              <div class="ushf-impact-meta-divider"></div>
+              <div class="ushf-impact-freq" id="ushfImpactFreq">One-Time Global Philanthropic Gift</div>
+              <div class="ushf-impact-cause" id="ushfImpactCause">👓 Complete Prescription Eyeglasses</div>
+              <div class="ushf-annual-pill" id="ushfAnnualImpactPill"></div>
+            </div>
+
+            <div class="ushf-impact-section-lbl">Your Gift Funds Directly</div>
             <div class="ushf-impact-list" id="ushfImpactBreakdown"></div>
 
             <div class="ushf-100-promise">
-              <strong>Our 100% Sight-First Guarantee</strong>
+              <strong>🛡️ Our 100% Sight-First Guarantee</strong>
               Unique Eye Centre Limited co-funds optometrists, Keeler/iCare diagnostic instruments, and clinical hubs — ensuring <strong>100% of every dollar, pound, euro, or naira</strong> funds lenses, glaucoma drops, surgical packs, and mobile outreach camps for underserved patients worldwide.
             </div>
 
@@ -456,9 +467,15 @@
               </div>
             </div>
 
-            <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.12); font-size:0.75rem; color:rgba(226,238,255,0.84); display:grid; gap:4px;">
-              <span>☎ Global Donor Desk: <strong style="color:#fff;">+234 805 619 9086</strong> / <strong style="color:#fff;">+234 803 346 6876</strong></span>
-              <span>🌍 Flagship Hubs + Mobile International Outreach Missions</span>
+            <div class="ushf-donor-desk-foot">
+              <div class="ushf-desk-row">
+                <span class="ushf-desk-ico" aria-hidden="true">☎</span>
+                <span>Global Donor Desk: <a href="tel:+2348056199086">+234 805 619 9086</a> · <a href="tel:+2348033466876">+234 803 346 6876</a></span>
+              </div>
+              <div class="ushf-desk-row">
+                <span class="ushf-desk-ico" aria-hidden="true">🌍</span>
+                <span>Flagship Clinical Hubs + Mobile International Outreach Missions</span>
+              </div>
             </div>
           </aside>
         </div>
@@ -788,7 +805,7 @@
   <div id="uecFooterHost"></div>
 
   <script src="core.js?v=8.6"></script>
-  <script src="foundation.js?v=2.3"></script>
+  <script src="foundation.js?v=2.6"></script></script>
   <script>
     function evaluateVisionCheck() {
       const score =

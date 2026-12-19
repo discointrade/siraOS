@@ -8,6 +8,7 @@
   'use strict';
 
   // Rates relative to USD (Global Default)
+  const CAMPAIGN_GOAL_USD = 1000000;
   const FX_FROM_USD = { USD: 1, GBP: 0.79, EUR: 0.92, CAD: 1.37, NGN: 1540 };
   const SYM = { USD: '$', GBP: '£', EUR: '€', CAD: 'CA$', NGN: '₦' };
 
@@ -151,7 +152,7 @@
     const c = curr || state.currency;
     const raw = Number(usd || 0) * (FX_FROM_USD[c] || 1);
     if (raw <= 0) return 0;
-    if (c === 'NGN') return Math.round(raw / 500) * 500;
+    if (c === 'NGN') return raw >= 10000 ? Math.round(raw / 500) * 500 : Math.round(raw / 50) * 50;
     return raw >= 10 ? Math.round(raw) : Math.round(raw * 100) / 100;
   }
 
@@ -270,27 +271,37 @@
     if (!banner) return;
 
     const rotEl = document.getElementById('ushfRotatorText');
-    const msgs = [
-      '$10 USD funds a full dilated eye exam & painless glaucoma screening for a patient in need',
-      '$25 USD provides custom prescription eyeglasses to restore daily work & independence',
-      '$35 USD equips a schoolchild with a clear-vision kit to see the classroom board again',
-      '$180 USD sponsors complete sight-restoring cataract surgery for an indigent senior',
-      'Give from 200+ countries in USD, GBP, EUR, CAD or NGN via PayPal Global Express'
+    const rotItems = [
+      { usd: 10, text: 'funds a full dilated eye exam & painless glaucoma screening for a patient in need' },
+      { usd: 25, text: 'provides custom prescription eyeglasses to restore daily work & independence' },
+      { usd: 35, text: 'equips a schoolchild with a clear-vision kit to see the classroom board again' },
+      { usd: 180, text: 'sponsors complete sight-restoring cataract surgery for an indigent senior' },
+      { usd: 0, text: 'Give from 200+ countries in USD (with live local currency equivalent) via PayPal Global Express' }
     ];
     let idx = 0;
+    function renderRotator() {
+      if (!rotEl) return;
+      const item = rotItems[idx];
+      if (item.usd > 0) {
+        rotEl.innerHTML = `<strong>$${item.usd} USD</strong> <small style="opacity:0.86;font-weight:700;">(${formatEquivSub(item.usd, false)})</small> ${item.text}`;
+      } else {
+        rotEl.textContent = item.text;
+      }
+    }
     if (rotEl) {
+      renderRotator();
       setInterval(() => {
         rotEl.classList.add('fading');
         setTimeout(() => {
-          idx = (idx + 1) % msgs.length;
-          rotEl.textContent = msgs[idx];
+          idx = (idx + 1) % rotItems.length;
+          renderRotator();
           rotEl.classList.remove('fading');
         }, 320);
       }, 4200);
     }
 
     function paintBannerStats(payload) {
-      const goalUsd = Number((payload && payload.campaign_goal_usd) || 50000);
+      const goalUsd = Math.max(CAMPAIGN_GOAL_USD, Number((payload && payload.campaign_goal_usd) || 0));
       const s = (payload && payload.summary) || {};
       const raisedUsd = Number(s.total_raised_usd ?? (Number(s.total_raised_ngn || 0) / 1540));
       const raisedEl = document.getElementById('ushfBannerRaised');
@@ -300,19 +311,20 @@
       const goalEl = document.getElementById('ushfBannerGoal');
       const pct = Math.min(100, Math.max(0, Math.round((raisedUsd / goalUsd) * 100)));
       const local = getLocalCurr();
-      const raisedSub = local !== 'USD' ? ` (≈ ${fmtCur(usdToCur(raisedUsd, local), local)})` : '';
-      const goalSub = local !== 'USD' ? ` · ≈ ${fmtCur(usdToCur(goalUsd, local), local)}` : '';
-      if (raisedEl) raisedEl.innerHTML = `${fmtCur(raisedUsd, 'USD')} <small style="font-size:0.55em;opacity:0.86;display:block;font-weight:700;">USD${raisedSub}</small>`;
+      const raisedEq = formatEquivSub(raisedUsd, false);
+      const goalEq = formatEquivSub(goalUsd, false);
+      if (raisedEl) raisedEl.innerHTML = `${fmtCur(raisedUsd, 'USD')} USD<small class="ushf-bm-equiv">${raisedEq}</small>`;
       if (benEl && payload && payload.summary) benEl.textContent = String(Math.max(0, Number(s.exams_funded || 0) + Number(s.glasses_funded || 0) + Number(s.surgeries_funded || 0)));
-      if (pctEl && payload && payload.summary) pctEl.textContent = pct + '% of 2026 Global Goal';
-      if (goalEl) goalEl.textContent = `Target: ${fmtCur(goalUsd, 'USD')} USD${goalSub}`;
+      if (pctEl) pctEl.textContent = `2026-2027 Global Goal (${pct}%)`;
+      if (goalEl) goalEl.innerHTML = `<span>${fmtCur(goalUsd, 'USD')} USD</span><small class="ushf-banner-goal-sub">${goalEq}</small>`;
       if (fillEl && payload && payload.summary) fillEl.style.width = Math.max(10, pct) + '%';
+      renderRotator();
 
       // Update homepage quick-give pills with USD primary + local equivalent sub-text
       document.querySelectorAll('.ushf-qg-chip[data-qg-usd]').forEach((chip) => {
         const u = Number(chip.getAttribute('data-qg-usd') || 0);
         const lbl = chip.getAttribute('data-qg-lbl') || '';
-        const eq = local !== 'USD' ? `≈ ${fmtCur(usdToCur(u, local), local)}` : `≈ ${fmtCur(usdToCur(u, 'GBP'), 'GBP')}`;
+        const eq = local !== 'USD' ? `≈ ${fmtCur(usdToCur(u, local), local)} ${local}` : `≈ ${fmtCur(usdToCur(u, 'GBP'), 'GBP')} GBP`;
         chip.innerHTML = `<span><strong>$${u} USD</strong> <small>${lbl}</small></span><span class="ushf-qg-equiv">${eq}</span>`;
       });
     }
@@ -431,6 +443,24 @@
       });
     }
 
+    function renderVisionSimPrices() {
+      document.querySelectorAll('[data-vsim-mode][data-vsim-usd]').forEach((btn) => {
+        const u = Number(btn.getAttribute('data-vsim-usd') || 0);
+        const lbl = btn.getAttribute('data-vsim-label') || '';
+        const mainAmt = fmtCur(usdToCur(u, state.currency), state.currency);
+        btn.innerHTML = `<span>${lbl} · <strong>${mainAmt} ${state.currency}</strong></span><small class="ushf-vsim-equiv">${formatEquivSub(u, false)}</small>`;
+      });
+    }
+
+    function renderSliderTicks() {
+      document.querySelectorAll('#ushfSliderTicks [data-tick-usd]').forEach((el) => {
+        const u = Number(el.getAttribute('data-tick-usd') || 0);
+        const lbl = el.getAttribute('data-tick-lbl') || '';
+        const mainAmt = fmtCur(usdToCur(u, state.currency), state.currency);
+        el.innerHTML = `<strong>${mainAmt} ${state.currency}</strong> <span>${lbl}</span><small class="ushf-tick-equiv">${formatEquivSub(u, false)}</small>`;
+      });
+    }
+
     function syncAmountControls() {
       const inp = document.getElementById('ushfAmountInput');
       if (inp) inp.value = String(state.amountInput);
@@ -441,9 +471,11 @@
       }
       const sliderReadout = document.getElementById('ushfSliderReadout');
       const usdValEq = curToUsd(state.amountInput, state.currency);
-      if (sliderReadout) sliderReadout.innerHTML = `${fmtCur(state.amountInput, state.currency)} ${state.currency} <small style="font-size:0.74rem;font-weight:700;color:#475569;margin-left:5px;">(${formatEquivSub(usdValEq, false)})</small>`;
+      if (sliderReadout) sliderReadout.innerHTML = `<span class="ushf-sr-main">${fmtCur(state.amountInput, state.currency)} ${state.currency}</span><small class="ushf-sr-sub">${formatEquivSub(usdValEq, false)}</small>`;
       const customEq = document.getElementById('ushfCustomEquivLine');
       if (customEq) customEq.textContent = `Local equivalent: ${formatEquivSub(usdValEq, true)}`;
+      renderSliderTicks();
+      renderVisionSimPrices();
     }
 
     function renderAmountChips() {
@@ -456,7 +488,7 @@
         const vUsd = curToUsd(v, state.currency);
         return `
         <button type="button" class="ushf-amt-chip ${Math.abs(Number(state.amountInput) - v) < 0.01 ? 'active' : ''}" data-amt="${v}">
-          <span>${fmtCur(v, state.currency)}</span>
+          <span>${fmtCur(v, state.currency)} <em class="ushf-chip-code">${state.currency}</em></span>
           <small class="ushf-chip-equiv">${formatEquivSub(vUsd, false)}</small>
         </button>`;
       }).join('');
@@ -563,9 +595,12 @@
       if (customEq) customEq.textContent = `Local equivalent: ${formatEquivSub(effUsd, true)}`;
       if (feeNoteEl) {
         const feeDiff = Math.max(0, effInput - baseInput);
-        feeNoteEl.textContent = state.coverFees
-          ? `Added ${fmtCur(feeDiff, state.currency)} so 100.0% of your ${fmtCur(baseInput, state.currency)} reaches free eye care`
-          : `Add +3% (${fmtCur(state.currency === 'NGN' ? Math.round(baseInput * 0.03) : Math.round(baseInput * 3) / 100, state.currency)}) to cover gateway processing fees`;
+        const estFee = state.currency === 'NGN' ? Math.round(baseInput * 0.03) : Math.round(baseInput * 3) / 100;
+        const feeUsd = curToUsd(state.coverFees ? feeDiff : estFee, state.currency);
+        const feeEq = formatEquivSub(feeUsd, false);
+        feeNoteEl.innerHTML = state.coverFees
+          ? `Added <strong>${fmtCur(feeDiff, state.currency)} ${state.currency}</strong> <small style="color:#047857;font-weight:800;">(${feeEq})</small> so 100.0% of your ${fmtCur(baseInput, state.currency)} ${state.currency} reaches free eye care`
+          : `Add +3% (<strong>${fmtCur(estFee, state.currency)} ${state.currency}</strong> <small style="color:#126fac;font-weight:800;">${feeEq}</small>) to cover gateway processing fees`;
       }
       if (freqEl) freqEl.textContent = freqMeta.label;
       if (causeEl) causeEl.textContent = `${causeObj.icon} ${causeObj.title}`;
@@ -575,33 +610,39 @@
           const annUsd = baseUsd * freqMeta.mult;
           const annImp = computeImpactPreview(annUsd, state.causeId);
           annEl.style.display = 'block';
-          annEl.innerHTML = `✨ <strong>12-Month Impact:</strong> ${fmtCur(baseInput * freqMeta.mult, state.currency)}/yr funds <strong>${annImp.exams} exams</strong> &amp; <strong>${Math.max(annImp.glasses, Math.floor(annUsd / 25))} prescription glasses</strong>!`;
+          annEl.innerHTML = `✨ <strong>12-Month Impact:</strong> ${fmtCur(baseInput * freqMeta.mult, state.currency)} ${state.currency}/yr <small style="opacity:0.9;">(${formatEquivSub(annUsd, false)}/yr)</small> funds <strong>${annImp.exams} exams</strong> &amp; <strong>${Math.max(annImp.glasses, Math.floor(annUsd / 25))} prescription glasses</strong>!`;
         } else {
           annEl.style.display = 'none';
         }
       }
 
       if (listEl) {
+        const examUnit = `${fmtCur(usdToCur(10, state.currency), state.currency)} ${state.currency} · ${formatEquivSub(10, false)}`;
+        const glassUnit = `${fmtCur(usdToCur(25, state.currency), state.currency)} ${state.currency} · ${formatEquivSub(25, false)}`;
+        const surgUnit = `${fmtCur(usdToCur(180, state.currency), state.currency)} ${state.currency} · ${formatEquivSub(180, false)}`;
         listEl.innerHTML = `
           <div class="ushf-impact-row">
             <span class="ushf-impact-num">${imp.exams}</span>
-            <div>
+            <div class="ushf-impact-row-body">
               <strong>Free Comprehensive Eye Exams</strong>
               <small>Dilated optometry &amp; painless iCare glaucoma IOP screenings</small>
+              <span class="ushf-impact-unit-tag">${examUnit} / exam</span>
             </div>
           </div>
           <div class="ushf-impact-row">
             <span class="ushf-impact-num">${Math.max(imp.glasses, Math.floor(baseUsd / 25))}</span>
-            <div>
+            <div class="ushf-impact-row-body">
               <strong>Custom Prescription Eyeglasses</strong>
               <small>Durable optical frames + anti-glare Rx lenses for patients in need</small>
+              <span class="ushf-impact-unit-tag">${glassUnit} / pair</span>
             </div>
           </div>
           <div class="ushf-impact-row">
             <span class="ushf-impact-num">${imp.surgeries > 0 ? imp.surgeries : Math.min(99, Math.max(1, Math.round((baseUsd / 180) * 100))) + '%'}</span>
-            <div>
+            <div class="ushf-impact-row-body">
               <strong>${imp.surgeries > 0 ? 'Sight-Restoring Cataract Surgeries' : 'Toward 1 Indigent Cataract Surgery'}</strong>
               <small>${imp.surgeries > 0 ? 'Full pre-op biometry, foldable IOL lens & surgical care' : 'Pooled directly into the Global Cataract Restoration Reserve'}</small>
+              <span class="ushf-impact-unit-tag">${surgUnit} / surgery</span>
             </div>
           </div>`;
       }
@@ -609,19 +650,21 @@
     }
 
     function renderSummaryStats(data) {
-      if (!data || !data.summary) return;
-      state.summary = data;
-      const s = data.summary;
-      const goalUsd = Number(data.campaign_goal_usd || 50000);
+      if (data && data.summary) state.summary = data;
+      const s = (state.summary && state.summary.summary) || {};
+      const goalUsd = Math.max(CAMPAIGN_GOAL_USD, Number((state.summary && state.summary.campaign_goal_usd) || 0));
       const raisedUsd = Number(s.total_raised_usd ?? (Number(s.total_raised_ngn || 0) / 1540));
       const pct = Math.min(100, Math.max(0, Math.round((raisedUsd / goalUsd) * 100)));
 
-      const local = getLocalCurr();
-      const raisedSub = local !== 'USD' ? ` (≈ ${fmtCur(usdToCur(raisedUsd, local), local)})` : '';
-      const goalSub = local !== 'USD' ? ` · ≈ ${fmtCur(usdToCur(goalUsd, local), local)}` : '';
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      setTxt('ushfStatRaised', `${fmtCur(usdToCur(raisedUsd, state.currency), state.currency)} ${state.currency}${state.currency === 'USD' ? raisedSub : ''}`);
-      setTxt('ushfStatGoal', '2026 Global Goal: ' + fmtCur(usdToCur(goalUsd, state.currency), state.currency) + ` ${state.currency}${state.currency === 'USD' ? goalSub : ''} (${pct}%)`);
+      const raisedEl = document.getElementById('ushfStatRaised');
+      const goalEl = document.getElementById('ushfStatGoal');
+      const raisedMain = `${fmtCur(usdToCur(raisedUsd, state.currency), state.currency)} ${state.currency}`;
+      const goalMain = `2026-2027 Global Goal: ${fmtCur(usdToCur(goalUsd, state.currency), state.currency)} ${state.currency} (${pct}%)`;
+      const raisedEq = formatEquivSub(raisedUsd, false);
+      const goalEq = formatEquivSub(goalUsd, false);
+      if (raisedEl) raisedEl.innerHTML = `<span>${raisedMain}</span><small class="ushf-camp-sub">${raisedEq}</small>`;
+      if (goalEl) goalEl.innerHTML = `<span>${goalMain}</span><small class="ushf-camp-goal-sub">${goalEq}</small>`;
       const fill = document.getElementById('ushfStatFill');
       if (fill) fill.style.width = Math.max(8, pct) + '%';
 
@@ -631,20 +674,22 @@
       setTxt('ushfKpiNominations', String(s.patients_nominated || 0));
 
       const wall = document.getElementById('ushfSupportersWall');
-      if (wall) {
-        const list = data.supporters || [];
+      if (wall && state.summary) {
+        const list = state.summary.supporters || [];
         if (!list.length) {
           wall.innerHTML = `
-            <div style="grid-column:1/-1; padding:28px 20px; text-align:center; border-radius:18px; background:linear-gradient(145deg,#fff5f5,#eef6ff); border:1.5px dashed rgba(0,112,186,0.3);">
-              <strong style="display:block; font-family:var(--font-display); font-size:1.08rem; color:#071430; margin-bottom:6px;">Be Among the Founding 2026 Global Sight Guardians</strong>
+            <div style="grid-column:1/-1; padding:28px 20px; text-align:center; border-radius:18px; background:linear-gradient(145deg,#f0f9ff,#eef6ff); border:1.5px dashed rgba(18,111,172,0.34);">
+              <strong style="display:block; font-family:var(--font-display); font-size:1.08rem; color:#071430; margin-bottom:6px;">Be Among the Founding 2026–2027 Global Sight Guardians</strong>
               <p style="margin:0; font-size:0.84rem; color:#4b5a73;">Every verified PayPal, Global Card, SWIFT Wire, or CSR donation logged on this platform appears here in real time (or privately as Anonymous Sight Guardian) with a cryptographic Cloudflare D1 audit seal.</p>
             </div>`;
         } else {
-          wall.innerHTML = list.map((d) => `
+          wall.innerHTML = list.map((d) => {
+            const dUsd = Number(d.amount_usd || curToUsd(d.amount_input, d.currency));
+            return `
             <div class="ushf-supporter-item">
               <div class="ushf-supporter-top">
                 <strong>${escHtml(d.display_name)}${d.organization ? ` · <span style="font-weight:600;color:#475569;">${escHtml(d.organization)}</span>` : ''}</strong>
-                <span class="ushf-supporter-amt">${fmtCur(d.amount_input, d.currency)}</span>
+                <span class="ushf-supporter-amt"><span>${fmtCur(dUsd, 'USD')} USD</span><small style="display:block;font-size:0.68rem;font-weight:700;color:#047857;">${formatEquivSub(dUsd, false)}</small></span>
               </div>
               <div style="font-size:0.76rem; color:#475569;">${escHtml(d.cause_title)}</div>
               ${d.employer_match ? `<div style="font-size:0.73rem; color:#003087; font-weight:800;">🏢 2× Match Requested: ${escHtml(d.employer_match)}</div>` : ''}
@@ -653,7 +698,8 @@
                 <span>🌍 ${escHtml(d.country)} · ${d.exams_funded} exam${d.exams_funded === 1 ? '' : 's'} funded</span>
                 <code style="font-size:0.68rem;">${escHtml(d.donation_ref)}</code>
               </div>
-            </div>`).join('');
+            </div>`;
+          }).join('');
         }
       }
     }
@@ -756,7 +802,7 @@
       renderCauses();
       renderAmountChips();
       renderImpactPanel();
-      if (state.summary) renderSummaryStats(state.summary);
+      renderSummaryStats(state.summary);
     }
 
     // Keep Donations in USD by default — update local equivalent sub-text whenever header currency or geo resolves!
@@ -773,7 +819,7 @@
         const inp = document.getElementById('ushfAmountInput');
         if (inp) inp.value = String(state.amountInput);
         const readout = document.getElementById('ushfSliderReadout');
-        if (readout) readout.innerHTML = `${fmtCur(state.amountInput, state.currency)} ${state.currency} <small style="font-size:0.74rem;font-weight:700;color:#475569;margin-left:5px;">(${formatEquivSub(usdVal, false)})</small>`;
+        if (readout) readout.innerHTML = `<span class="ushf-sr-main">${fmtCur(state.amountInput, state.currency)} ${state.currency}</span><small class="ushf-sr-sub">${formatEquivSub(usdVal, false)}</small>`;
         renderAmountChips();
         renderImpactPanel();
       });
@@ -786,7 +832,7 @@
         state.amountInput = Math.max(0, Number(amtInput.value || 0));
         const readout = document.getElementById('ushfSliderReadout');
         const usdEq = curToUsd(state.amountInput, state.currency);
-        if (readout) readout.innerHTML = `${fmtCur(state.amountInput, state.currency)} ${state.currency} <small style="font-size:0.74rem;font-weight:700;color:#475569;margin-left:5px;">(${formatEquivSub(usdEq, false)})</small>`;
+        if (readout) readout.innerHTML = `<span class="ushf-sr-main">${fmtCur(state.amountInput, state.currency)} ${state.currency}</span><small class="ushf-sr-sub">${formatEquivSub(usdEq, false)}</small>`;
         renderAmountChips();
         renderImpactPanel();
       });
@@ -1054,6 +1100,7 @@
     renderCauses();
     renderAmountChips();
     renderImpactPanel();
+    renderSummaryStats(null);
     refreshLiveSummary();
   }
 
