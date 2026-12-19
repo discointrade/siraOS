@@ -1980,34 +1980,51 @@
 
     const header = document.querySelector('.site-header');
     const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
-    const expandEls = Array.from(document.querySelectorAll('[data-scroll-expand]'));
-    const splitEls = Array.from(document.querySelectorAll('[data-paypal-split]'));
-    const zoomBandEls = Array.from(document.querySelectorAll('[data-scroll-zoom]'));
-    const stackCards = Array.from(document.querySelectorAll('[data-paypal-stack] .stack-card'));
+    const expandEntries = Array.from(document.querySelectorAll('[data-scroll-expand]')).map(el => ({
+      el,
+      frame: el.querySelector('.zoom-expand-frame'),
+      media: el.querySelector('.zoom-expand-frame img, .zoom-expand-frame video'),
+      scrim: el.querySelector('.zoom-expand-scrim'),
+      caption: el.querySelector('.zoom-expand-caption')
+    }));
+    const splitEntries = Array.from(document.querySelectorAll('[data-paypal-split]')).map(el => ({
+      el,
+      leftWord: el.querySelector('.paypal-split-word.from-left'),
+      rightWord: el.querySelector('.paypal-split-word.from-right'),
+      bg: el.querySelector('.paypal-split-bg'),
+      center: el.querySelector('.paypal-split-center')
+    }));
+    const zoomBandEntries = Array.from(document.querySelectorAll('[data-scroll-zoom]')).map(el => ({
+      el,
+      media: el.querySelector(':scope > video, :scope > img')
+    }));
+    const stackEntries = Array.from(document.querySelectorAll('[data-paypal-stack] .stack-card')).map(el => ({
+      el,
+      inner: el.querySelector('.stack-card-inner'),
+      media: el.querySelector('.stack-bg-img')
+    }));
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lastHeaderScrolled = null;
 
     function runScrollChoreography() {
       const y = window.scrollY || 0;
       const vh = window.innerHeight || 900;
       const vw = window.innerWidth || 1280;
 
-      const pRects = [];
-      const eRects = [];
-      const sRects = [];
-      const zRects = [];
-      const cRects = [];
-      if (!reducedMotion && !document.documentElement.classList.contains('sira-a11y-calm')) {
-        for (let i = 0; i < parallaxEls.length; i++) pRects.push(parallaxEls[i].getBoundingClientRect());
-        for (let i = 0; i < expandEls.length; i++) eRects.push(expandEls[i].getBoundingClientRect());
-        for (let i = 0; i < splitEls.length; i++) sRects.push(splitEls[i].getBoundingClientRect());
-        for (let i = 0; i < zoomBandEls.length; i++) zRects.push(zoomBandEls[i].getBoundingClientRect());
-        if (stackCards.length && vw > 900) {
-          for (let i = 0; i < stackCards.length; i++) cRects.push(stackCards[i].getBoundingClientRect());
-        }
+      const isScrolled = y > 20;
+      if (header && isScrolled !== lastHeaderScrolled) {
+        lastHeaderScrolled = isScrolled;
+        header.classList.toggle('scrolled', isScrolled);
       }
-
-      if (header) header.classList.toggle('scrolled', y > 20);
       if (reducedMotion || document.documentElement.classList.contains('sira-a11y-calm')) return;
+
+      // Batch all layout reads BEFORE any writes (zero layout thrash!) and write direct
+      // compositor-only transform/opacity on leaf GPU nodes (zero parent CSS-var subtree recalc!).
+      const pRects = parallaxEls.map(el => el.getBoundingClientRect());
+      const eRects = expandEntries.map(x => x.el.getBoundingClientRect());
+      const sRects = splitEntries.map(x => x.el.getBoundingClientRect());
+      const zRects = zoomBandEntries.map(x => x.el.getBoundingClientRect());
+      const cRects = (stackEntries.length && vw > 900) ? stackEntries.map(x => x.el.getBoundingClientRect()) : [];
 
       for (let i = 0; i < parallaxEls.length; i++) {
         const rect = pRects[i];
@@ -2019,15 +2036,15 @@
         el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`;
       }
 
-      for (let i = 0; i < expandEls.length; i++) {
+      for (let i = 0; i < expandEntries.length; i++) {
         const rect = eRects[i];
         if (!rect || rect.bottom < -120 || rect.top > vh + 120) continue;
-        const el = expandEls[i];
+        const item = expandEntries[i];
         if (vw <= 768) {
-          el.style.setProperty('--expand-card-scale', '1');
-          el.style.setProperty('--expand-radius', '0');
-          el.style.setProperty('--expand-scale', '1');
-          el.style.setProperty('--expand-caption', '1');
+          if (item.frame) { item.frame.style.transform = 'none'; item.frame.style.borderRadius = '0px'; }
+          if (item.media) item.media.style.transform = 'scale(1)';
+          if (item.scrim) item.scrim.style.opacity = '1';
+          if (item.caption) { item.caption.style.opacity = '1'; item.caption.style.transform = 'translate3d(0,0,0)'; }
           continue;
         }
         const raw = (vh * 0.90 - rect.top) / (vh * 0.72);
@@ -2037,19 +2054,25 @@
         const radiusBucket = eased >= 0.92 ? 0 : (eased >= 0.45 ? 14 : 28);
         const scale = 1.10 - eased * 0.10;
         const cap = Math.max(0, Math.min(1, (eased - 0.25) / 0.75));
-        el.style.setProperty('--expand-card-scale', cardScale.toFixed(4));
-        if (el.dataset._lastExpR !== String(radiusBucket)) {
-          el.dataset._lastExpR = String(radiusBucket);
-          el.style.setProperty('--expand-radius', String(radiusBucket));
+        if (item.frame) {
+          item.frame.style.transform = `scale(${cardScale.toFixed(4)})`;
+          if (item.el.dataset._lastExpR !== String(radiusBucket)) {
+            item.el.dataset._lastExpR = String(radiusBucket);
+            item.frame.style.borderRadius = `${radiusBucket}px`;
+          }
         }
-        el.style.setProperty('--expand-scale', scale.toFixed(4));
-        el.style.setProperty('--expand-caption', cap.toFixed(3));
+        if (item.media) item.media.style.transform = `scale(${scale.toFixed(4)})`;
+        if (item.scrim) item.scrim.style.opacity = cap.toFixed(3);
+        if (item.caption) {
+          item.caption.style.opacity = cap.toFixed(3);
+          item.caption.style.transform = `translate3d(0, ${((1 - cap) * 22).toFixed(1)}px, 0)`;
+        }
       }
 
-      for (let i = 0; i < splitEls.length; i++) {
+      for (let i = 0; i < splitEntries.length; i++) {
         const rect = sRects[i];
         if (!rect || rect.bottom < -140 || rect.top > vh + 140) continue;
-        const el = splitEls[i];
+        const item = splitEntries[i];
         const travel = vw <= 768 ? 42 : 56;
         const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
         const distFromCenter = Math.min(1, Math.abs(progress - 0.5) / 0.44);
@@ -2059,35 +2082,42 @@
         const centerPresence = 1 - easedEdge;
         const zoom = 1.08 - centerPresence * 0.08;
         const fade = Math.max(0.18, Math.min(1, centerPresence * 1.25));
-        el.style.setProperty('--split-left', leftShift.toFixed(3));
-        el.style.setProperty('--split-right', rightShift.toFixed(3));
-        el.style.setProperty('--split-zoom', zoom.toFixed(4));
-        el.style.setProperty('--split-fade', fade.toFixed(3));
+        if (item.leftWord) item.leftWord.style.transform = `translate3d(${leftShift.toFixed(2)}vw, 0, 0)`;
+        if (item.rightWord) item.rightWord.style.transform = `translate3d(${rightShift.toFixed(2)}vw, 0, 0)`;
+        if (item.bg) item.bg.style.transform = `translate3d(0, 0, 0) scale(${zoom.toFixed(4)})`;
+        if (item.center) {
+          item.center.style.opacity = fade.toFixed(3);
+          item.center.style.transform = `translate3d(0, ${((1 - fade) * 22).toFixed(1)}px, 0)`;
+        }
       }
 
-      for (let i = 0; i < zoomBandEls.length; i++) {
+      for (let i = 0; i < zoomBandEntries.length; i++) {
         const rect = zRects[i];
         if (!rect || rect.bottom < -120 || rect.top > vh + 120) continue;
         const p = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
-        const zoom = 1.00 + p * 0.22;
-        zoomBandEls[i].style.setProperty('--hw-zoom', zoom.toFixed(4));
+        const zoom = 1.00 + p * 0.16;
+        if (zoomBandEntries[i].media) {
+          zoomBandEntries[i].media.style.transform = `translate3d(0, 0, 0) scale(${zoom.toFixed(4)})`;
+        }
       }
 
       if (cRects.length) {
-        for (let i = 0; i < stackCards.length; i++) {
+        for (let i = 0; i < stackEntries.length; i++) {
           const rect = cRects[i];
           if (!rect || rect.bottom < -160 || rect.top > vh + 160) continue;
-          const card = stackCards[i];
+          const item = stackEntries[i];
           const enter = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.85)));
           const imgZoom = 1.08 - enter * 0.08;
-          card.style.setProperty('--stack-img-zoom', imgZoom.toFixed(4));
-          if (i + 1 < cRects.length) {
-            const nRect = cRects[i + 1];
-            const overlap = Math.max(0, Math.min(1, (rect.bottom - nRect.top) / Math.max(1, rect.height)));
-            const scale = 1 - overlap * 0.068;
-            card.style.setProperty('--stack-scale', scale.toFixed(4));
-          } else {
-            card.style.setProperty('--stack-scale', '1');
+          if (item.media) item.media.style.transform = `translate3d(0, 0, 0) scale(${imgZoom.toFixed(4)})`;
+          if (item.inner) {
+            if (i + 1 < cRects.length) {
+              const nRect = cRects[i + 1];
+              const overlap = Math.max(0, Math.min(1, (rect.bottom - nRect.top) / Math.max(1, rect.height)));
+              const scale = 1 - overlap * 0.068;
+              item.inner.style.transform = `scale(${scale.toFixed(4)})`;
+            } else {
+              item.inner.style.transform = 'scale(1)';
+            }
           }
         }
       }
@@ -2102,28 +2132,30 @@
         if (typeof v.requestVideoFrameCallback === 'function') v.requestVideoFrameCallback(() => finish());
         else requestAnimationFrame(() => requestAnimationFrame(finish));
       };
-      bgVideos.forEach(v => {
-        v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.controls = false; v.preload = 'auto';
+      bgVideos.forEach((v, idx) => {
+        v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.controls = false;
+        // Preload ONLY the Hero video eagerly; below-the-fold ambient videos load lazily when scrolled near!
+        v.preload = (idx === 0 || v.closest('#heroSlider')) ? 'auto' : 'metadata';
         v.removeAttribute('controls');
         const poster = v.getAttribute('poster');
         if (poster && v.parentElement && !v.parentElement.style.backgroundImage) {
           v.parentElement.style.backgroundImage = `url("${poster}")`;
         }
-        const checkReady = () => { if (v.readyState >= 3 && !v.paused && v.currentTime > 0.02) markVideoReady(v); };
+        const checkReady = () => { if (v.readyState >= 2 && !v.paused && v.currentTime > 0.02) markVideoReady(v); };
         v.addEventListener('playing', checkReady, { passive: true });
         v.addEventListener('canplaythrough', checkReady, { passive: true });
         v.addEventListener('timeupdate', function onTu() {
-          if (v.readyState >= 3 && v.currentTime > 0.03) { markVideoReady(v); v.removeEventListener('timeupdate', onTu); }
+          if (v.readyState >= 2 && v.currentTime > 0.03) { markVideoReady(v); v.removeEventListener('timeupdate', onTu); }
         }, { passive: true });
       });
       const safePlay = (v) => {
         if (!v || document.hidden) return;
         v.muted = true;
-        if (v.readyState === 0) { try { v.load(); } catch (_) {} }
+        if (v.readyState === 0) { try { v.preload = 'auto'; v.load(); } catch (_) {} }
         if (v.paused) {
           const p = v.play();
-          if (p && typeof p.then === 'function') p.then(() => { if (v.readyState >= 3) markVideoReady(v); }).catch(() => {});
-        } else if (v.readyState >= 3) markVideoReady(v);
+          if (p && typeof p.then === 'function') p.then(() => { if (v.readyState >= 2) markVideoReady(v); }).catch(() => {});
+        } else if (v.readyState >= 2) markVideoReady(v);
       };
       if ('IntersectionObserver' in window) {
         const vio = new IntersectionObserver((entries) => {
@@ -2132,7 +2164,7 @@
             if (en.isIntersecting && !document.hidden) { visibleVideos.add(v); safePlay(v); }
             else { visibleVideos.delete(v); if (!v.paused) { try { v.pause(); } catch (_) {} } }
           });
-        }, { rootMargin: '360px 0px', threshold: 0.01 });
+        }, { rootMargin: '220px 0px', threshold: 0.01 });
         bgVideos.forEach(v => vio.observe(v));
       } else safePlay(bgVideos[0]);
       document.addEventListener('visibilitychange', () => {

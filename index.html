@@ -10,11 +10,11 @@
   <meta name="keywords" content="siraOS, siraOS 10.0.0 LTS, Sovereign Living Quartz, siraTrade, PulseStudio, SoundBooster 6ch, SQOV-1024, SiraEngine 1.0, SiraCore, Sir A Studios, NT Network Solutions, Nosakhare Alex Usiomoifo, Offline AI Linux OS, Sovereign Software Suites">
   <link rel="canonical" href="https://discointrade.github.io/siraOS/">
   <link rel="icon" href="./favicon.svg?v=10.16" type="image/svg+xml" sizes="any">
-  <link rel="preload" as="image" href="./images/video-posters/hero-live-reel-frame0.jpg?v=12.3" fetchpriority="high">
+  <link rel="preload" as="image" href="./images/video-posters/hero-live-reel-frame0.jpg?v=12.5" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/siraos-bright.css?v=12.4">
+  <link rel="stylesheet" href="./assets/siraos-bright.css?v=12.5">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="siraOS · Sir A Studios">
   <meta property="og:title" content="siraOS 10.0.0 LTS — Sovereign Bare-Metal OS, siraTrade, PulseStudio &amp; Offline AI">
@@ -113,10 +113,10 @@
   <main>
     <!-- v9.0 CONTINUOUS SEAMLESS LIVE-VIDEO HERO SLIDER (ZERO PAUSE · ZERO CONTROLS · SOFT CINEMA BLUR) -->
     <section class="hero-slider-wrap" id="heroSlider" aria-label="Featured Sir A Studios flagship products">
-      <div class="hero-live-video-layer" aria-hidden="true" style="background-image:url('./images/video-posters/hero-live-reel-frame0.jpg?v=12.3');">
-        <video class="live-bg-video" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="./images/video-posters/hero-live-reel-frame0.jpg?v=12.3">
-          <source src="./videos/hero-live-reel.mp4?v=12.3" type="video/mp4">
-          <source src="./videos/hero-live-reel.webm?v=12.3" type="video/webm">
+      <div class="hero-live-video-layer" aria-hidden="true" style="background-image:url('./images/video-posters/hero-live-reel-frame0.jpg?v=12.5');">
+        <video class="live-bg-video" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="./images/video-posters/hero-live-reel-frame0.jpg?v=12.5">
+          <source src="./videos/hero-live-reel.mp4?v=12.5" type="video/mp4">
+          <source src="./videos/hero-live-reel.webm?v=12.5" type="video/webm">
         </video>
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
@@ -346,7 +346,7 @@
               </div>
             </div>
 
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px;min-width:0;">
+            <div class="uec-mini-grid">
               <div style="padding:16px;border-radius:18px;background:rgba(255,255,255,0.11);border:1px solid rgba(125,211,252,0.28);">
                 <div style="font-size:1.35rem;margin-bottom:5px;">🧬🌐</div>
                 <strong style="display:block;font-size:0.88rem;color:#fff;margin-bottom:3px;">AI Digital Twin &amp; 3D Eye</strong>
@@ -377,11 +377,12 @@
     <section class="everyday-editorial-sec" id="zoom-everyday">
       <div class="wrap">
         <div class="everyday-ed-grid">
-          <div class="everyday-ed-portrait everyday-ed-video-card" data-reveal="up">
+          <div class="everyday-ed-portrait everyday-ed-video-card" id="everydayVideoCard" data-reveal="up">
             <video id="everydayFounderVideo" class="everyday-founder-video" autoplay muted playsinline webkit-playsinline preload="metadata" poster="./images/video-posters/everyday-founder-talking-frame0.jpg?v=12.0" aria-label="Founder Sir A speaking about siraOS">
-              <source src="./videos/everyday-founder-talking.mp4?v=12.0" type="video/mp4">
-              <source src="./videos/everyday-founder-talking.webm?v=12.0" type="video/webm">
+              <source src="./videos/everyday-founder-talking.mp4?v=12.5" type="video/mp4">
+              <source src="./videos/everyday-founder-talking.webm?v=12.5" type="video/webm">
             </video>
+            <img id="everydayEndStill" class="everyday-end-still" src="./images/video-posters/everyday-founder-talking-end.jpg?v=12.5" alt="" aria-hidden="true" decoding="async">
             <div class="everyday-video-controls" role="group" aria-label="Founder video playback controls">
               <button type="button" class="evc-btn evc-play" id="everydayPlayBtn" aria-label="Pause video" title="Play / Pause">
                 <span class="evc-play-ico" aria-hidden="true">⏸</span>
@@ -1241,7 +1242,7 @@
     </div>
   </footer>
 
-  <script src="./assets/siraos-commerce.js?v=11.1"></script>
+  <script src="./assets/siraos-commerce.js?v=12.5"></script>
   <script>
     // 0. PAYPAL-STYLE INTERACTIVE BOOT / MIGRATE MODE SWITCHER
     function setTransferMode(mode, btn) {
@@ -1291,8 +1292,17 @@
     }
 
     let storyTick = false;
+    let storyInView = false;
+    const storySectionEl = document.getElementById('story');
+    if (storySectionEl && 'IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        storyInView = Boolean(entries[0] && entries[0].isIntersecting);
+      }, { rootMargin: '120px 0px' }).observe(storySectionEl);
+    } else {
+      storyInView = true;
+    }
     window.addEventListener('scroll', () => {
-      if (storyTick || !storySteps.length) return;
+      if (storyTick || !storySteps.length || !storyInView) return;
       storyTick = true;
       requestAnimationFrame(() => {
         const targetY = window.innerHeight * 0.42;
@@ -1344,8 +1354,9 @@
     }
     calcRoi();
 
-    // 5. Everyday Computing Founder Talking Video — Play/Pause, Stop-on-End, Seek & Sound Controls
+    // 5. Everyday Computing Founder Talking Video — Play/Pause, Frozen Smiling End-Frame (Never Blank!), Seek & Sound Controls
     (function initEverydayFounderVideo() {
+      const card = document.getElementById('everydayVideoCard');
       const vid = document.getElementById('everydayFounderVideo');
       const playBtn = document.getElementById('everydayPlayBtn');
       const soundBtn = document.getElementById('everydaySoundBtn');
@@ -1353,11 +1364,19 @@
       const progFill = document.getElementById('everydayProgressFill');
       if (!vid || !playBtn || !soundBtn) return;
       let hasUnmutedOnce = false;
+      let isFinished = false;
+
+      function setFinishedVisual(endedState) {
+        isFinished = endedState;
+        if (card) card.classList.toggle('is-ended', endedState);
+        if (endedState) vid.setAttribute('data-sira-ended', '1');
+        else vid.removeAttribute('data-sira-ended');
+      }
 
       function syncPlayUi() {
         const ico = playBtn.querySelector('.evc-play-ico');
         const lbl = playBtn.querySelector('.evc-play-lbl');
-        if (vid.ended) {
+        if (isFinished || vid.ended) {
           if (ico) ico.textContent = '↻';
           if (lbl) lbl.textContent = 'Replay';
           playBtn.setAttribute('aria-label', 'Replay video');
@@ -1385,26 +1404,40 @@
         if (lbl) lbl.textContent = isLiveSound ? 'Live' : 'Sound';
       }
 
-      function togglePlayPause() {
-        if (vid.ended) {
-          vid.currentTime = 0;
-          vid.play().catch(() => {});
-        } else if (vid.paused) {
-          vid.play().catch(() => {});
-        } else {
-          vid.pause();
-        }
+      function restartFromStart() {
+        setFinishedVisual(false);
+        vid.removeAttribute('data-user-paused');
+        try { vid.currentTime = 0; } catch (_) {}
+        if (progFill) progFill.style.width = '0%';
+        vid.play().catch(() => {});
         syncPlayUi();
+      }
+
+      function togglePlayPause() {
+        if (isFinished || vid.ended) {
+          restartFromStart();
+        } else if (vid.paused) {
+          setFinishedVisual(false);
+          vid.removeAttribute('data-user-paused');
+          vid.play().catch(() => {});
+          syncPlayUi();
+        } else {
+          vid.setAttribute('data-user-paused', '1');
+          vid.pause();
+          syncPlayUi();
+        }
       }
 
       function toggleFounderSound() {
         if (vid.muted) {
-          if (!hasUnmutedOnce || vid.ended) {
-            try { vid.currentTime = 0; } catch (_) {}
-            hasUnmutedOnce = true;
-          }
           vid.muted = false;
           vid.volume = 1.0;
+          vid.removeAttribute('data-user-paused');
+          if (!hasUnmutedOnce || isFinished || vid.ended) {
+            hasUnmutedOnce = true;
+            setFinishedVisual(false);
+            try { vid.currentTime = 0; } catch (_) {}
+          }
           vid.play().catch(() => {});
         } else {
           vid.muted = true;
@@ -1416,25 +1449,45 @@
       playBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlayPause(); });
       soundBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleFounderSound(); });
       vid.addEventListener('click', togglePlayPause);
+      if (card) {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.everyday-video-controls')) return;
+          if (e.target === vid) return;
+          togglePlayPause();
+        });
+      }
       if (progWrap) {
         progWrap.addEventListener('click', (e) => {
           e.stopPropagation();
           if (!vid.duration) return;
           const rect = progWrap.getBoundingClientRect();
-          const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          const frac = Math.max(0, Math.min(0.99, (e.clientX - rect.left) / rect.width));
+          setFinishedVisual(false);
+          vid.removeAttribute('data-user-paused');
           vid.currentTime = frac * vid.duration;
+          if (vid.paused) vid.play().catch(() => {});
+          syncPlayUi();
         });
       }
       vid.addEventListener('timeupdate', () => {
-        if (!vid.duration || !progFill) return;
+        if (!vid.duration || !progFill || isFinished) return;
         const pct = Math.min(100, (vid.currentTime / vid.duration) * 100);
         progFill.style.width = pct.toFixed(2) + '%';
         if (progWrap) progWrap.setAttribute('aria-valuenow', String(Math.round(pct)));
       });
-      vid.addEventListener('play', syncPlayUi);
+      vid.addEventListener('play', () => { setFinishedVisual(false); syncPlayUi(); });
       vid.addEventListener('pause', syncPlayUi);
       vid.addEventListener('ended', () => {
+        // Keep Sir A's sharp smiling final portrait permanently visible (never blank on Safari/WebKit/Blink!)
+        // until the visitor clicks Replay or reloads the page.
+        setFinishedVisual(true);
         if (progFill) progFill.style.width = '100%';
+        if (progWrap) progWrap.setAttribute('aria-valuenow', '100');
+        try {
+          if (vid.duration && vid.duration > 0.3) {
+            vid.pause();
+          }
+        } catch (_) {}
         syncPlayUi();
       });
 

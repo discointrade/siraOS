@@ -1808,10 +1808,11 @@ iframe.goog-te-banner-frame, iframe.skiptranslate, body > .skiptranslate,
 }
 .sira-wa-btn:hover { background: #15803d; transform: translateY(-1px); }
 
-/* ---------- v12.3 Velvety Cool-Calm Full HD Hero Film Polish (Matches Unique Eye & MedricVision) ---------- */
+/* ---------- v12.5 Zero-CSS-Blur Velvety FHD Hero Film Polish (Softness Baked at Encode = 0% Runtime Filter Cost!) ---------- */
 .hero-live-video-layer video {
-  filter: saturate(1.15) contrast(1.02) blur(0.42px) !important;
-  transform: scale(1.015);
+  filter: none !important;
+  transform: translate3d(0, 0, 0) scale(1.015);
+  will-change: auto;
 }
 .hero-scrim {
   background:
@@ -1894,10 +1895,27 @@ main, section, .wrap, .wrap-narrow, .grid-2, .grid-3, .grid-4, .grid-2 > *, .gri
   width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
 }
 .everyday-ed-video-card {
-  background: #0d172a;
+  background: #0d172a url('../images/video-posters/everyday-founder-talking-end.jpg?v=12.5') center top / cover no-repeat;
 }
 .everyday-founder-video {
+  position: relative;
+  z-index: 1;
   cursor: pointer;
+}
+.everyday-end-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.12s ease;
+}
+.everyday-ed-video-card.is-ended .everyday-end-still {
+  opacity: 1;
 }
 .everyday-video-controls {
   position: absolute;
@@ -1911,9 +1929,7 @@ main, section, .wrap, .wrap-narrow, .grid-2, .grid-3, .grid-4, .grid-2 > *, .gri
   padding: 8px 10px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(6, 17, 43, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: linear-gradient(135deg, rgba(6, 17, 43, 0.90) 0%, rgba(12, 30, 68, 0.88) 100%);
   box-shadow: 0 12px 32px -8px rgba(0, 12, 36, 0.58);
 }
 .evc-btn {
@@ -3447,11 +3463,9 @@ body.home-float-header .site-header:not(.scrolled) .cart-trigger {
   gap: 7px;
   padding: 9px 14px;
   border-radius: 999px;
-  background: rgba(6, 17, 43, 0.88);
+  background: linear-gradient(135deg, rgba(6, 17, 43, 0.94), rgba(14, 34, 76, 0.92));
   color: #ffffff;
   border: 1px solid rgba(125, 211, 252, 0.35);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   font-size: 0.76rem;
   font-weight: 800;
   cursor: pointer;
@@ -3801,4 +3815,14 @@ html.sira-a11y-calm *, html.sira-a11y-calm *::before, html.sira-a11y-calm *::aft
 .everyday-ed-card {
   background: linear-gradient(135deg, #f0f7ff 0%, #f5f3ff 55%, #ecfdf5 100%);
   border: 1.5px solid rgba(0, 82, 255, 0.14);
+}
+/* Symmetrical 2x2 Grid for Unique Eye Vision AI Feature Cards (Never 3+1 Orphan!) */
+.uec-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+@media (max-width: 440px) {
+  .uec-mini-grid { grid-template-columns: 1fr; }
 }
