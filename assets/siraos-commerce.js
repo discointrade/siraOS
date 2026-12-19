@@ -2154,8 +2154,8 @@
       };
       bgVideos.forEach((v, idx) => {
         v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.controls = false;
-        // Preload ONLY the Hero video eagerly; below-the-fold ambient videos load lazily when scrolled near!
-        v.preload = (idx === 0 || v.closest('#heroSlider')) ? 'auto' : 'metadata';
+        // Preload ONLY the Hero video eagerly; below-the-fold ambient videos load strictly on scroll (and from persistent machine cache)!
+        v.preload = (idx === 0 || v.closest('#heroSlider')) ? 'auto' : 'none';
         v.removeAttribute('controls');
         const poster = v.getAttribute('poster');
         if (poster && v.parentElement && !v.parentElement.style.backgroundImage) {
