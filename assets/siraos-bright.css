@@ -3551,13 +3551,33 @@ html.sira-a11y-calm *, html.sira-a11y-calm *::before, html.sira-a11y-calm *::aft
 .paypal-marquee-item:nth-child(6n+5) i { background: #a78bfa; box-shadow: 0 0 8px rgba(167, 139, 250, 0.7); }
 .paypal-marquee-item:nth-child(6n)   i { background: #22d3ee; box-shadow: 0 0 8px rgba(34, 211, 238, 0.7); }
 
-/* Vibrant Multi-Hue Prism KPI Cards (#kpi-band) */
+/* Vibrant Multi-Hue Prism KPI Cards (#kpi-band) — Symmetrical 6-Col / 3x2 / 2x3 */
+#kpi-band .kpi-strip {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 1020px) {
+  #kpi-band .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  #kpi-band .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
 #kpi-band .kpi-card {
   position: relative;
   overflow: hidden;
   border-top: none;
-  padding-top: 23px;
+  padding: 21px 15px 18px;
   background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+}
+#kpi-band .kpi-card strong {
+  font-size: clamp(1.22rem, 1.55vw, 1.46rem);
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+#kpi-band .kpi-card span {
+  font-size: 0.79rem;
+  line-height: 1.38;
+  display: block;
 }
 #kpi-band .kpi-card::before {
   content: "";
