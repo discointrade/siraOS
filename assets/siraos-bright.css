@@ -731,8 +731,9 @@ video.live-bg-video::-webkit-media-controls-start-playback-button {
   position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
 }
 .hero-live-video-layer video {
-  object-position: 58% center;
-  filter: none;
+  object-position: 56% 18%;
+  filter: saturate(1.08) contrast(1.02) blur(0.45px);
+  transform: scale(1.015);
 }
 .hero-slides {
   position: relative; width: 100%; z-index: 2;
@@ -755,8 +756,8 @@ video.live-bg-video::-webkit-media-controls-start-playback-button {
 .hero-scrim {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    linear-gradient(96deg, rgba(2, 9, 24, 0.78) 0%, rgba(2, 9, 24, 0.46) 36%, rgba(2, 9, 24, 0.12) 64%, rgba(2, 9, 24, 0.05) 100%),
-    linear-gradient(180deg, rgba(2, 9, 24, 0.28) 0%, transparent 22%, transparent 74%, rgba(2, 9, 24, 0.62) 100%);
+    linear-gradient(98deg, rgba(2, 12, 36, 0.84) 0%, rgba(5, 30, 86, 0.56) 38%, rgba(8, 76, 162, 0.20) 70%, rgba(2, 12, 36, 0.26) 100%),
+    linear-gradient(180deg, rgba(2, 12, 36, 0.36) 0%, transparent 24%, transparent 72%, rgba(2, 12, 36, 0.72) 100%);
 }
 .hero-slide-content {
   position: relative; z-index: 3; width: 100%;
@@ -1807,9 +1808,10 @@ iframe.goog-te-banner-frame, iframe.skiptranslate, body > .skiptranslate,
 }
 .sira-wa-btn:hover { background: #15803d; transform: translateY(-1px); }
 
-/* ---------- v10.10 Ultra-Smooth Zero-Blur-Lag Polish & Crisp Single-Line Payment Strip ---------- */
+/* ---------- v12.1 Velvety Cool-Calm Hero Film Polish (Matches Unique Eye & MedricVision) ---------- */
 .hero-live-video-layer video {
-  filter: none !important;
+  filter: saturate(1.08) contrast(1.02) blur(0.45px) !important;
+  transform: scale(1.015);
 }
 .pay-strip {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -1892,49 +1894,77 @@ main, section, .wrap, .wrap-narrow, .grid-2, .grid-3, .grid-4, .grid-2 > *, .gri
 .everyday-founder-video {
   cursor: pointer;
 }
-.everyday-sound-btn {
+.everyday-video-controls {
   position: absolute;
-  left: 16px;
-  bottom: 16px;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
   z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(6, 17, 43, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px -8px rgba(0, 12, 36, 0.58);
+}
+.evc-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
+  gap: 6px;
+  padding: 7px 13px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  background: rgba(6, 17, 43, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 750;
   letter-spacing: 0.01em;
   cursor: pointer;
-  box-shadow: 0 10px 28px -8px rgba(0, 12, 36, 0.55);
-  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform .16s ease, background .16s ease, border-color .16s ease;
 }
-.everyday-sound-btn:hover {
-  transform: translateY(-2px);
-  background: rgba(11, 59, 140, 0.92);
+.evc-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(14, 116, 224, 0.85);
   border-color: rgba(125, 211, 252, 0.65);
 }
-.everyday-sound-btn.is-unmuted {
-  background: rgba(5, 150, 105, 0.90);
-  border-color: rgba(167, 243, 208, 0.7);
+.evc-sound.is-unmuted {
+  background: rgba(5, 150, 105, 0.92);
+  border-color: rgba(167, 243, 208, 0.75);
 }
-.everyday-sound-btn .esb-dot {
-  width: 8px;
-  height: 8px;
+.evc-sound .esb-dot {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #38bdf8;
   box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
   flex-shrink: 0;
 }
-.everyday-sound-btn.is-unmuted .esb-dot {
+.evc-sound.is-unmuted .esb-dot {
   background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.30);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.30);
+}
+.evc-progress-wrap {
+  flex: 1;
+  min-width: 44px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  cursor: pointer;
+}
+.evc-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #34d399);
+  transition: width 0.14s linear;
 }
 .everyday-ed-copy h2 {
   font-size: clamp(2.1rem, 4.1vw, 3.45rem);
