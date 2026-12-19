@@ -731,7 +731,7 @@ video.live-bg-video::-webkit-media-controls-start-playback-button {
   position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
 }
 .hero-live-video-layer video {
-  object-position: 60% center;
+  object-position: 58% center;
   filter: none;
 }
 .hero-slides {
@@ -1882,8 +1882,59 @@ main, section, .wrap, .wrap-narrow, .grid-2, .grid-3, .grid-4, .grid-2 > *, .gri
   box-shadow: 0 30px 72px -24px rgba(0, 20, 53, 0.24);
   background: #eef3fb;
 }
-.everyday-ed-portrait img {
+.everyday-ed-portrait img,
+.everyday-ed-portrait video {
   width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
+}
+.everyday-ed-video-card {
+  background: #0d172a;
+}
+.everyday-founder-video {
+  cursor: pointer;
+}
+.everyday-sound-btn {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(6, 17, 43, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 10px 28px -8px rgba(0, 12, 36, 0.55);
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.everyday-sound-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(11, 59, 140, 0.92);
+  border-color: rgba(125, 211, 252, 0.65);
+}
+.everyday-sound-btn.is-unmuted {
+  background: rgba(5, 150, 105, 0.90);
+  border-color: rgba(167, 243, 208, 0.7);
+}
+.everyday-sound-btn .esb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
+  flex-shrink: 0;
+}
+.everyday-sound-btn.is-unmuted .esb-dot {
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.30);
 }
 .everyday-ed-copy h2 {
   font-size: clamp(2.1rem, 4.1vw, 3.45rem);
@@ -1904,7 +1955,7 @@ main, section, .wrap, .wrap-narrow, .grid-2, .grid-3, .grid-4, .grid-2 > *, .gri
 .everyday-ed-card p { font-size: 0.92rem; margin: 0 0 14px; color: var(--muted); }
 @media (max-width: 880px) {
   .everyday-ed-grid { grid-template-columns: 1fr; }
-  .everyday-ed-portrait { aspect-ratio: 4 / 3; border-radius: 26px; }
+  .everyday-ed-portrait { aspect-ratio: 4 / 5; max-width: 460px; width: 100%; margin-inline: auto; border-radius: 26px; }
 }
 
 /* Checkout 15-Day Free Trial Anti-Fraud Sovereign Activation Banner */
