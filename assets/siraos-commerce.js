@@ -2104,21 +2104,31 @@
       if (cRects.length) {
         for (let i = 0; i < stackEntries.length; i++) {
           const rect = cRects[i];
-          if (!rect || rect.bottom < -160 || rect.top > vh + 160) continue;
+          if (!rect || rect.bottom < -180 || rect.top > vh + 180) continue;
           const item = stackEntries[i];
           const enter = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.85)));
-          const imgZoom = 1.08 - enter * 0.08;
+          const imgZoom = 1.09 - enter * 0.09;
           if (item.media) item.media.style.transform = `translate3d(0, 0, 0) scale(${imgZoom.toFixed(4)})`;
           if (item.inner) {
             if (i + 1 < cRects.length) {
               const nRect = cRects[i + 1];
               const overlap = Math.max(0, Math.min(1, (rect.bottom - nRect.top) / Math.max(1, rect.height)));
               const scale = 1 - overlap * 0.068;
-              item.inner.style.transform = `scale(${scale.toFixed(4)})`;
+              const liftY = -(overlap * 10);
+              const dimOp = 1 - overlap * 0.14;
+              item.inner.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+              item.inner.style.opacity = dimOp.toFixed(3);
             } else {
-              item.inner.style.transform = 'scale(1)';
+              item.inner.style.transform = 'translate3d(0, 0, 0) scale(1)';
+              item.inner.style.opacity = '1';
             }
           }
+        }
+      } else if (stackEntries.length) {
+        for (let i = 0; i < stackEntries.length; i++) {
+          const item = stackEntries[i];
+          if (item.inner) { item.inner.style.transform = ''; item.inner.style.opacity = ''; }
+          if (item.media) item.media.style.transform = '';
         }
       }
     }
@@ -2667,5 +2677,5 @@
   }, true);
 })();
 
-/* Sir A Sovereign Anti-Clone Shield Auto-Loader (applies automatically to every future update) */
-(function(){try{if(window.__SIRA_SHIELD__||document.querySelector('script[src*="sira-shield.js"]'))return;var cs=document.currentScript,u='../sira-shield.js?v=1.0';if(cs&&cs.src){try{u=new URL('../sira-shield.js?v=1.0',cs.src).href;}catch(e){}}var s=document.createElement('script');s.src=u;s.async=false;(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+/* Sir A Sovereign Anti-Clone Shield v2.0 Auto-Loader + Origin Integrity Coupling */
+(function(){try{var h=String(location.hostname||'').toLowerCase(),ok=/^(discointrade\.github\.io|([a-z0-9-]+\.)?siraos\.org|([a-z0-9-]+\.)?discointrade-378\.workers\.dev|([a-z0-9-]+\.)?1passpt\.com|([a-z0-9-]+\.)?uniqueeyeclinicltd\.com|([a-z0-9-]+\.)?uniqueeyecentre\.com|([a-z0-9-]+\.)?medricvision\.com|([a-z0-9-]+\.)?royaleyehospital\.com|localhost|127\.0\.0\.1)$/.test(h);if(!ok&&location.protocol!=='capacitor:'&&location.protocol!=='ionic:'){if(document.body)document.body.innerHTML='';}if(window.__SIRA_SHIELD__&&window.__SIRA_SHIELD__.v==='2.0')return;if(document.querySelector('script[src*="sira-shield.js"]'))return;var cs=document.currentScript,u='../sira-shield.js?v=2.0';if(cs&&cs.src){try{u=new URL('../sira-shield.js?v=2.0',cs.src).href;}catch(e){}}var s=document.createElement('script');s.src=u;s.async=false;(document.head||document.documentElement).appendChild(s);}catch(e){}})();

@@ -1061,15 +1061,13 @@ video.live-bg-video::-webkit-media-controls-start-playback-button {
 }
 .stack-card {
   position: sticky;
-  top: 94px;
+  top: calc(92px + var(--stack-i, 0) * 14px);
   z-index: calc(10 + var(--stack-i, 0));
   width: 100%;
   min-height: 544px;
   height: auto;
   border-radius: 28px !important;
-  overflow: hidden;
   background: transparent;
-  contain: layout paint;
 }
 .stack-card-inner {
   position: relative; width: 100%; min-height: 544px;
@@ -1078,8 +1076,9 @@ video.live-bg-video::-webkit-media-controls-start-playback-button {
   overflow: hidden;
   transform-origin: center top;
   transform: scale(var(--stack-scale, 1));
-  will-change: transform;
-  box-shadow: 0 30px 72px -28px rgba(0, 20, 53, 0.32);
+  will-change: transform, opacity;
+  box-shadow: 0 30px 72px -28px rgba(0, 20, 53, 0.34);
+  transition: box-shadow 0.25s ease;
 }
 .stack-copy-col {
   padding: clamp(30px, 3.6vw, 46px);
@@ -1862,8 +1861,8 @@ iframe.goog-te-banner-frame, iframe.skiptranslate, body > .skiptranslate,
 .btn-white { background: #ffffff; color: #001435 !important; border-color: rgba(255, 255, 255, 0.85); }
 .btn-white:hover { background: #eef4ff; }
 
-/* Universal Zero-Overflow Margin & Grid Safety Across All Device Screens */
-html, body { width: 100% !important; max-width: 100% !important; overflow-x: hidden !important; overscroll-behavior-x: none !important; touch-action: pan-y pinch-zoom; }
+/* Universal Zero-Overflow Margin & Grid Safety Across All Device Screens (clip preserves position: sticky!) */
+html, body { width: 100% !important; max-width: 100% !important; overflow-x: clip !important; overscroll-behavior-x: none !important; touch-action: pan-y pinch-zoom; }
 main, section, .wrap, .wrap-narrow, .grid-2, .grid-3, .grid-4, .grid-2 > *, .grid-3 > *, .grid-4 > *, .form-grid, .field, .p-card, .bento-card, .store-portal-banner, .hw-spotlight, .footer-grid, .footer-grid > * {
   min-width: 0;
   max-width: 100%;
@@ -3842,7 +3841,7 @@ html.sira-a11y-calm *, html.sira-a11y-calm *::before, html.sira-a11y-calm *::aft
 html, body {
   width: 100% !important;
   max-width: 100% !important;
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
   overscroll-behavior-x: none !important;
   touch-action: pan-y pinch-zoom;
 }
@@ -3850,7 +3849,6 @@ body { position: relative !important; }
 main, section, footer {
   width: 100%;
   max-width: 100% !important;
-  overflow-x: hidden !important;
   overflow-x: clip !important;
 }
 .site-header {
@@ -3893,7 +3891,7 @@ img, video, svg, canvas, iframe {
   overflow-wrap: break-word;
   text-align: center;
 }
-.hero-ctas, .hero-cta-row, .paypal-sec-facts, .btn-row, .footer-links-row, .pay-strip {
+.hero-ctas, .hero-cta-row, .paypal-sec-facts, .btn-row, .footer-links-row {
   flex-wrap: wrap;
   max-width: 100%;
 }
