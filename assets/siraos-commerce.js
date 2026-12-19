@@ -1848,7 +1848,7 @@
               sharedRevealIo.unobserve(en.target);
             }
           });
-        }, { threshold: 0.01, rootMargin: '90px 0px 90px 0px' });
+        }, { threshold: 0.01, rootMargin: '240px 0px 240px 0px' });
       }
       els.forEach(el => sharedRevealIo.observe(el));
       window.setTimeout(() => {
@@ -2101,6 +2101,16 @@
         }
       }
 
+      // Guarantee no [data-reveal] section ever stays hidden even after instant jump-scrolls
+      document.querySelectorAll('.reveal:not(.in), [data-reveal]:not(.in)').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * 1.25 && r.bottom > -200) {
+          el.classList.add('in');
+          el.querySelectorAll('[data-count-to]').forEach(animateCounter);
+          if (el.hasAttribute('data-count-to')) animateCounter(el);
+        }
+      });
+
       if (cRects.length) {
         for (let i = 0; i < stackEntries.length; i++) {
           const rect = cRects[i];
@@ -2115,19 +2125,19 @@
               const overlap = Math.max(0, Math.min(1, (rect.bottom - nRect.top) / Math.max(1, rect.height)));
               const scale = 1 - overlap * 0.068;
               const liftY = -(overlap * 10);
-              const dimOp = 1 - overlap * 0.14;
+              const bright = 1 - overlap * 0.14;
               item.inner.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-              item.inner.style.opacity = dimOp.toFixed(3);
+              item.inner.style.filter = `brightness(${bright.toFixed(3)})`;
             } else {
               item.inner.style.transform = 'translate3d(0, 0, 0) scale(1)';
-              item.inner.style.opacity = '1';
+              item.inner.style.filter = 'brightness(1)';
             }
           }
         }
       } else if (stackEntries.length) {
         for (let i = 0; i < stackEntries.length; i++) {
           const item = stackEntries[i];
-          if (item.inner) { item.inner.style.transform = ''; item.inner.style.opacity = ''; }
+          if (item.inner) { item.inner.style.transform = ''; item.inner.style.filter = ''; }
           if (item.media) item.media.style.transform = '';
         }
       }
