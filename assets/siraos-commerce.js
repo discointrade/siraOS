@@ -2284,13 +2284,9 @@
               const scale = 1 - overlap * 0.068;
               const liftY = -(overlap * 10);
               item.inner.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-              // Keep card video playing smoothly while visible; pause only when completely buried (>=96%) behind next card
-              if (item.media && item.media.tagName === 'VIDEO') {
-                if (overlap >= 0.96 && !item.media.paused) {
-                  try { item.media.pause(); } catch (_) {}
-                } else if (overlap < 0.85 && item.media.paused && !document.hidden) {
-                  try { const p = item.media.play(); if (p && p.catch) p.catch(() => {}); } catch (_) {}
-                }
+              // Keep card videos playing continuously without pausing during scroll transitions
+              if (item.media && item.media.tagName === 'VIDEO' && item.media.paused && !document.hidden) {
+                try { const p = item.media.play(); if (p && p.catch) p.catch(() => {}); } catch (_) {}
               }
             } else {
               item.inner.style.transform = 'translate3d(0, 0, 0) scale(1)';
@@ -2306,124 +2302,184 @@
       }
     }
 
+    // Universal Continuous Infinite-Loop Engine for EVERY background video (excludes #everydayFounderVideo!)
     const bgVideos = Array.from(document.querySelectorAll('video.live-bg-video'));
     if (bgVideos.length) {
       const visibleVideos = new Set();
+      const videoStallState = new WeakMap();
+
       const markVideoReady = (v) => {
         if (!v || v.classList.contains('v-ready')) return;
-        const finish = () => { if (v.videoWidth > 0 && v.readyState >= 2) v.classList.add('v-ready'); };
-        if (typeof v.requestVideoFrameCallback === 'function') v.requestVideoFrameCallback(() => finish());
-        else requestAnimationFrame(() => requestAnimationFrame(finish));
+        v.classList.add('v-ready');
       };
+
       const safePlay = (v) => {
         if (!v || document.hidden) return;
         v.muted = true;
         v.defaultMuted = true;
         v.loop = true;
-        if (v.readyState === 0) { try { v.preload = 'auto'; v.load(); } catch (_) {} }
-        if (v.ended) { try { v.currentTime = 0; } catch (_) {} }
+        v.autoplay = true;
+        v.playsInline = true;
+        v.controls = false;
+        // Only call load() if metadata hasn't started fetching yet (NEVER reload buffered/cached video!)
+        if (v.readyState === 0 && v.networkState === 0) {
+          try { v.preload = 'auto'; v.load(); } catch (_) {}
+        }
+        if (v.ended) {
+          try { v.currentTime = 0.02; } catch (_) {}
+        }
         if (v.paused) {
           const p = v.play();
-          if (p && typeof p.then === 'function') p.then(() => { if (v.readyState >= 2) markVideoReady(v); }).catch(() => {});
-        } else if (v.readyState >= 2) markVideoReady(v);
+          if (p && typeof p.then === 'function') {
+            p.then(() => { markVideoReady(v); }).catch(() => {});
+          }
+        } else {
+          markVideoReady(v);
+        }
       };
-      bgVideos.forEach((v, idx) => {
-        const isHeroVid = idx === 0 || Boolean(v.closest('#heroSlider'));
-        v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.controls = false;
+
+      bgVideos.forEach((v) => {
+        v.muted = true;
+        v.defaultMuted = true;
+        v.loop = true;
+        v.autoplay = true;
+        v.playsInline = true;
+        v.controls = false;
+        v.preload = 'auto';
+        v.setAttribute('autoplay', '');
         v.setAttribute('loop', '');
         v.setAttribute('muted', '');
         v.setAttribute('playsinline', '');
-        v.preload = isHeroVid ? 'auto' : 'metadata';
         v.removeAttribute('controls');
+
         const poster = v.getAttribute('poster');
         if (poster && v.parentElement && !v.parentElement.style.backgroundImage) {
           v.parentElement.style.backgroundImage = `url("${poster}")`;
         }
-        const checkReady = () => { if (v.readyState >= 2 && !v.paused && v.currentTime > 0.01) markVideoReady(v); };
-        v.addEventListener('playing', checkReady, { passive: true });
-        v.addEventListener('canplay', () => { if (isHeroVid || visibleVideos.has(v)) safePlay(v); }, { passive: true });
-        v.addEventListener('canplaythrough', checkReady, { passive: true });
-        // Continuous infinite loop guard: never stall or freeze at EOF across SW 206 Range / WebM / Safari / CEF
+
+        const onReady = () => {
+          markVideoReady(v);
+          if (visibleVideos.has(v)) safePlay(v);
+        };
+        v.addEventListener('loadedmetadata', onReady, { passive: true });
+        v.addEventListener('loadeddata', onReady, { passive: true });
+        v.addEventListener('canplay', onReady, { passive: true });
+        v.addEventListener('canplaythrough', onReady, { passive: true });
+        v.addEventListener('playing', () => { markVideoReady(v); }, { passive: true });
+
+        // Continuous seamless infinite-loop guard for EVERY background video (zero stall at EOF!)
         v.addEventListener('ended', () => {
-          try { v.currentTime = 0.01; } catch (_) {}
+          try { v.currentTime = 0.02; } catch (_) {}
           safePlay(v);
         }, { passive: true });
+
         v.addEventListener('timeupdate', () => {
-          if (v.readyState >= 2 && v.currentTime > 0.02) markVideoReady(v);
-          if (v.duration && isFinite(v.duration) && v.duration > 1.5 && (v.duration - v.currentTime) <= 0.26) {
+          markVideoReady(v);
+          if (v.duration && isFinite(v.duration) && v.duration > 1.2 && (v.duration - v.currentTime) <= 0.28) {
             try { v.currentTime = 0.02; } catch (_) {}
             if (v.paused) safePlay(v);
           }
         }, { passive: true });
+
         v.addEventListener('stalled', () => {
-          if (isHeroVid || visibleVideos.has(v)) setTimeout(() => safePlay(v), 250);
+          if (visibleVideos.has(v) && !document.hidden) setTimeout(() => safePlay(v), 220);
         }, { passive: true });
-        if (isHeroVid) {
-          visibleVideos.add(v);
-          safePlay(v);
-          // Hero background video MUST keep playing continuously in infinite loop whenever visible
-          v.addEventListener('pause', () => {
-            if (!document.hidden && visibleVideos.has(v)) {
-              setTimeout(() => { if (!document.hidden && visibleVideos.has(v) && v.paused) safePlay(v); }, 180);
-            }
-          }, { passive: true });
-          // Lightweight watchdog guarantees infinite loop even if a browser drops timeupdate/ended at EOF
-          let lastHeroTime = -1;
-          let stalledTicks = 0;
-          setInterval(() => {
-            if (document.hidden || !visibleVideos.has(v)) return;
-            if (v.duration && isFinite(v.duration) && v.duration > 1.5 && (v.ended || (v.duration - v.currentTime) <= 0.30)) {
-              try { v.currentTime = 0.02; } catch (_) {}
-              safePlay(v);
-              stalledTicks = 0;
-              return;
-            }
-            if (v.paused) {
-              safePlay(v);
-              return;
-            }
-            if (v.readyState >= 2 && Math.abs(v.currentTime - lastHeroTime) < 0.01) {
-              stalledTicks++;
-              if (stalledTicks >= 3) {
-                stalledTicks = 0;
-                try { v.currentTime = (v.currentTime + 0.08 >= (v.duration || 40)) ? 0.02 : v.currentTime + 0.05; } catch (_) {}
+
+        v.addEventListener('waiting', () => {
+          if (visibleVideos.has(v) && !document.hidden && v.paused) setTimeout(() => safePlay(v), 250);
+        }, { passive: true });
+
+        // Auto-resume ANY background video if browser power-saver or loop boundary unexpectedly pauses it while active
+        v.addEventListener('pause', () => {
+          if (!document.hidden && visibleVideos.has(v)) {
+            setTimeout(() => {
+              if (!document.hidden && visibleVideos.has(v) && v.paused) safePlay(v);
+            }, 160);
+          }
+        }, { passive: true });
+
+        visibleVideos.add(v);
+        safePlay(v);
+      });
+
+      // Single lightweight shared watchdog (1400ms) keeps ALL active background videos looping smoothly forever
+      setInterval(() => {
+        if (document.hidden) return;
+        visibleVideos.forEach((v) => {
+          if (!v || !v.isConnected) return;
+          if (v.duration && isFinite(v.duration) && v.duration > 1.2 && (v.ended || (v.duration - v.currentTime) <= 0.30)) {
+            try { v.currentTime = 0.02; } catch (_) {}
+            safePlay(v);
+            videoStallState.set(v, { t: 0.02, stuck: 0 });
+            return;
+          }
+          if (v.paused) {
+            safePlay(v);
+            return;
+          }
+          if (v.readyState >= 2) {
+            const st = videoStallState.get(v) || { t: -1, stuck: 0 };
+            if (Math.abs(v.currentTime - st.t) < 0.01) {
+              st.stuck += 1;
+              if (st.stuck >= 2) {
+                st.stuck = 0;
+                const dur = (v.duration && isFinite(v.duration)) ? v.duration : 8;
+                try { v.currentTime = (v.currentTime + 0.12 >= dur) ? 0.02 : (v.currentTime + 0.06); } catch (_) {}
                 safePlay(v);
               }
             } else {
-              stalledTicks = 0;
+              st.stuck = 0;
             }
-            lastHeroTime = v.currentTime;
-          }, 1800);
-        }
-      });
-      // First-gesture autoplay guarantee for strict browsers
-      const unlockHeroOnGesture = () => {
+            st.t = v.currentTime;
+            videoStallState.set(v, st);
+          }
+        });
+      }, 1400);
+
+      // Resume all active videos on first user gesture (for strict Safari/iOS autoplay policies)
+      const unlockVideosOnGesture = () => {
         visibleVideos.forEach(v => safePlay(v));
       };
       ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
-        window.addEventListener(ev, unlockHeroOnGesture, { once: true, passive: true });
+        window.addEventListener(ev, unlockVideosOnGesture, { once: true, passive: true });
       });
-      // Continuous Apple.com-style playback: videos NEVER pause on scroll while in view!
+
+      // Observe each video's stable parent container with generous 1100px pre-roll margin so videos
+      // are ALREADY playing before entering view and NEVER pause anywhere near the viewport!
       if ('IntersectionObserver' in window) {
+        const containerToVideo = new Map();
         const vio = new IntersectionObserver((entries) => {
           entries.forEach(en => {
-            const v = en.target;
-            if (en.isIntersecting && !document.hidden) {
-              visibleVideos.add(v);
-              safePlay(v);
-            } else {
-              visibleVideos.delete(v);
-              if (!v.paused) { try { v.pause(); } catch (_) {} }
-            }
+            const list = containerToVideo.get(en.target) || [];
+            list.forEach((v) => {
+              if (en.isIntersecting && !document.hidden) {
+                visibleVideos.add(v);
+                safePlay(v);
+              } else {
+                visibleVideos.delete(v);
+                if (!v.paused) { try { v.pause(); } catch (_) {} }
+              }
+            });
           });
-        }, { rootMargin: '480px 0px 480px 0px', threshold: 0.01 });
-        bgVideos.forEach(v => vio.observe(v));
+        }, { rootMargin: '1100px 0px 1100px 0px', threshold: 0.001 });
+        bgVideos.forEach((v) => {
+          const hostEl = v.closest('section, .stack-card, .hero-slider-wrap') || v.parentElement || v;
+          if (!containerToVideo.has(hostEl)) {
+            containerToVideo.set(hostEl, []);
+            vio.observe(hostEl);
+          }
+          containerToVideo.get(hostEl).push(v);
+        });
       } else {
         bgVideos.forEach(safePlay);
       }
+
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) bgVideos.forEach(v => { try { v.pause(); } catch (_) {} });
         else visibleVideos.forEach(v => safePlay(v));
+      });
+      window.addEventListener('pageshow', () => {
+        if (!document.hidden) visibleVideos.forEach(v => safePlay(v));
       });
     }
 

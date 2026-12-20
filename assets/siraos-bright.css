@@ -706,8 +706,7 @@ video.live-bg-video {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; pointer-events: none;
   user-select: none; -webkit-user-select: none;
-  opacity: 0;
-  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 1;
   transform: translate3d(0, 0, 0);
   -webkit-transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
@@ -866,8 +865,8 @@ video.live-bg-video::-webkit-media-controls-start-playback-button {
   display: flex; align-items: center; gap: 42px;
   width: max-content;
   animation: siraMarquee 32s linear infinite;
+  will-change: transform;
 }
-.paypal-marquee:hover .paypal-marquee-track { animation-play-state: paused; }
 /* Apple.com-grade section paint & layout containment (isolated GPU layers — zero cross-section repaint during scroll!) */
 .hero-slider-wrap,
 .paypal-marquee,

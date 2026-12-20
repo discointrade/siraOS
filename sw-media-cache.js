@@ -7,10 +7,10 @@
  * ============================================================================ */
 'use strict';
 
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v4';
 const MEDIA_CACHE = `siraos-machine-media-${CACHE_VERSION}`;
-const STATIC_CACHE = `siraos-machine-static-v13-7`;
-const PAGE_CACHE = `siraos-machine-pages-v13-7`;
+const STATIC_CACHE = `siraos-machine-static-v13-8`;
+const PAGE_CACHE = `siraos-machine-pages-v13-8`;
 const ACTIVE_CACHES = new Set([MEDIA_CACHE, STATIC_CACHE, PAGE_CACHE]);
 
 const STREAM_MEDIA_RE = /\.(?:mp4|webm|m4v|mov|ogv|mp3|wav|ogg|m4a|aac|flac)$/i;
@@ -62,8 +62,21 @@ const MIME_MAP = {
 
 // Deduplicate parallel first-time media fetches (e.g. concurrent Range probes)
 const inFlightMedia = new Map();
+// Lightweight disk-backed Blob handle cache for zero-copy HTTP 206 slicing (0 MB full-file RAM copy!)
+const mediaBlobLru = new Map();
+const MAX_BLOB_LRU = 24;
 // Auto-detected when siraOS native C++ disk cache (siraos-hyperengine) is serving media directly from NVMe
 let nativeDiskCacheActive = false;
+
+function rememberMediaBlob(keyUrl, blob, mime) {
+  if (!blob) return;
+  if (mediaBlobLru.has(keyUrl)) mediaBlobLru.delete(keyUrl);
+  mediaBlobLru.set(keyUrl, { blob, mime });
+  if (mediaBlobLru.size > MAX_BLOB_LRU) {
+    const oldest = mediaBlobLru.keys().next().value;
+    if (oldest) mediaBlobLru.delete(oldest);
+  }
+}
 
 function guessMime(pathname) {
   const m = /\.([a-z0-9]+)$/i.exec(pathname || '');
@@ -130,8 +143,8 @@ function parseByteRange(rangeHeader, totalSize) {
   return { start, end, invalid: false };
 }
 
-function buildRangeOrFullResponse(arrayBuf, contentType, rangeHeader, cacheTag) {
-  const total = arrayBuf.byteLength;
+function buildRangeOrFullResponse(blob, contentType, rangeHeader, cacheTag) {
+  const total = blob.size;
   const baseHeaders = {
     'Content-Type': contentType,
     'Accept-Ranges': 'bytes',
@@ -152,19 +165,19 @@ function buildRangeOrFullResponse(arrayBuf, contentType, rangeHeader, cacheTag) 
         },
       });
     }
-    const chunk = arrayBuf.slice(parsed.start, parsed.end + 1);
+    const chunk = blob.slice(parsed.start, parsed.end + 1, contentType);
     return new Response(chunk, {
       status: 206,
       statusText: 'Partial Content',
       headers: {
         ...baseHeaders,
         'Content-Range': `bytes ${parsed.start}-${parsed.end}/${total}`,
-        'Content-Length': String(chunk.byteLength),
+        'Content-Length': String(chunk.size),
       },
     });
   }
 
-  return new Response(arrayBuf, {
+  return new Response(blob, {
     status: 200,
     statusText: 'OK',
     headers: {
@@ -186,14 +199,23 @@ async function handleStreamMedia(request, urlObj) {
 
   const keyUrl = canonicalKeyUrl(urlObj);
   const rangeHeader = request.headers.get('Range');
+
+  // 0. Instant zero-copy Blob LRU HIT -> 0 network bytes & 0 full-file RAM copy!
+  const lruHit = mediaBlobLru.get(keyUrl);
+  if (lruHit && lruHit.blob && lruHit.blob.size > 0) {
+    rememberMediaBlob(keyUrl, lruHit.blob, lruHit.mime);
+    return buildRangeOrFullResponse(lruHit.blob, lruHit.mime, rangeHeader, rangeHeader ? 'SW-RANGE-HIT' : 'SW-HIT');
+  }
+
   const cache = await caches.open(MEDIA_CACHE);
 
-  // 1. Machine Cache HIT -> 0 bytes of internet data!
+  // 1. Persistent Machine CacheStorage HIT -> 0 bytes of internet data across reloads & reboots!
   const cached = await cache.match(keyUrl);
   if (cached && cached.status === 200) {
     const mime = cached.headers.get('Content-Type') || guessMime(urlObj.pathname);
-    const buf = await cached.arrayBuffer();
-    return buildRangeOrFullResponse(buf, mime, rangeHeader, rangeHeader ? 'SW-RANGE-HIT' : 'SW-HIT');
+    const blob = await cached.blob();
+    rememberMediaBlob(keyUrl, blob, mime);
+    return buildRangeOrFullResponse(blob, mime, rangeHeader, rangeHeader ? 'SW-RANGE-HIT' : 'SW-HIT');
   }
 
   // 2. First-time MISS -> single deduplicated full download, stored permanently on machine
@@ -206,29 +228,30 @@ async function handleStreamMedia(request, urlObj) {
         credentials: 'same-origin',
       });
       if (!resp || !resp.ok || resp.status !== 200) {
-        return { nativeHit: false, response: resp, buf: null, mime: guessMime(urlObj.pathname) };
+        return { nativeHit: false, response: resp, blob: null, mime: guessMime(urlObj.pathname) };
       }
       const nativeTag = resp.headers.get('X-Sira-Machine-Cache') || '';
       const isNative = nativeTag.includes('NATIVE-DISK');
       if (isNative) nativeDiskCacheActive = true;
       const mime = resp.headers.get('Content-Type') || guessMime(urlObj.pathname);
-      const buf = await resp.arrayBuffer();
+      const blob = await resp.blob();
       // If siraOS native C++ machine disk cache already served it locally, avoid duplicating into CacheStorage!
-      if (!isNative) {
-        const toStore = new Response(buf.slice(0), {
+      if (!isNative && blob.size > 0) {
+        const toStore = new Response(blob, {
           status: 200,
           statusText: 'OK',
           headers: {
             'Content-Type': mime,
-            'Content-Length': String(buf.byteLength),
+            'Content-Length': String(blob.size),
             'Accept-Ranges': 'bytes',
             'Cache-Control': 'public, max-age=31536000, immutable',
           },
         });
         await cache.put(keyUrl, toStore);
+        rememberMediaBlob(keyUrl, blob, mime);
         void pruneOlderVersions(cache, urlObj.pathname, keyUrl);
       }
-      return { nativeHit: isNative, response: null, buf, mime };
+      return { nativeHit: isNative, response: null, blob, mime };
     })().finally(() => {
       inFlightMedia.delete(keyUrl);
     });
@@ -237,11 +260,11 @@ async function handleStreamMedia(request, urlObj) {
 
   try {
     const res = await fetchPromise;
-    if (res && res.buf) {
+    if (res && res.blob) {
       const tag = res.nativeHit
         ? (rangeHeader ? 'NATIVE-DISK-RANGE-HIT' : 'NATIVE-DISK-HIT')
         : (rangeHeader ? 'SW-RANGE-SEEDED' : 'SW-SEEDED');
-      return buildRangeOrFullResponse(res.buf, res.mime, rangeHeader, tag);
+      return buildRangeOrFullResponse(res.blob, res.mime, rangeHeader, tag);
     }
     if (res && res.response) return res.response;
   } catch (_) {}
@@ -408,12 +431,19 @@ self.addEventListener('message', (event) => {
             if (!STREAM_MEDIA_RE.test(u.pathname) && !ASSET_MEDIA_RE.test(u.pathname)) continue;
             const keyUrl = canonicalKeyUrl(u);
             if (await cache.match(keyUrl)) continue;
-            const resp = await fetch(keyUrl, {
+            let resp = await fetch(keyUrl, {
               method: 'GET',
               mode: 'cors',
               credentials: 'same-origin',
               cache: 'force-cache',
-            });
+            }).catch(() => null);
+            if (!resp || !resp.ok || resp.status !== 200) {
+              resp = await fetch(keyUrl, {
+                method: 'GET',
+                mode: 'cors',
+                credentials: 'same-origin',
+              }).catch(() => null);
+            }
             if (!resp || !resp.ok || resp.status !== 200) continue;
             const nativeTag = resp.headers.get('X-Sira-Machine-Cache') || '';
             if (nativeTag.includes('NATIVE-DISK')) continue;

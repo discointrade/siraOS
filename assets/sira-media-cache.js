@@ -19,7 +19,9 @@
   }
 
   const SITE_BASE = resolveSiteBase();
-  const SW_URL = SITE_BASE + 'sw-media-cache.js?v=13.7';
+  const SW_URL = SITE_BASE + 'sw-media-cache.js?v=13.8';
+  const sealedUrls = new Set();
+  let swRegRef = null;
 
   function requestPersistentMachineStorage() {
     try {
@@ -48,15 +50,44 @@
     return Array.from(urls);
   }
 
-  function sealVisibleMediaIntoMachineCache(reg) {
+  function sealUrlsIntoMachineCache(urls, reg) {
     try {
-      const worker = (reg && reg.active) || navigator.serviceWorker.controller;
-      if (!worker) return;
-      const urls = collectActiveLoadedMediaUrls();
-      if (urls.length > 0) {
-        worker.postMessage({ type: 'SEAL_ACTIVE_MEDIA', urls: urls });
+      const worker = (reg && reg.active) || (swRegRef && swRegRef.active) || navigator.serviceWorker.controller;
+      if (!worker || !urls || !urls.length) return;
+      const fresh = urls.filter(function (u) {
+        if (!u || sealedUrls.has(u)) return false;
+        sealedUrls.add(u);
+        return true;
+      });
+      if (fresh.length > 0) {
+        worker.postMessage({ type: 'SEAL_ACTIVE_MEDIA', urls: fresh });
       }
     } catch (_) {}
+  }
+
+  function sealVisibleMediaIntoMachineCache(reg) {
+    sealUrlsIntoMachineCache(collectActiveLoadedMediaUrls(), reg);
+  }
+
+  function bindFirstPlayAutoCache() {
+    if (window.__SIRA_FIRST_PLAY_BOUND__) return;
+    window.__SIRA_FIRST_PLAY_BOUND__ = true;
+    const sealVideo = function (v) {
+      if (!v) return;
+      const list = [];
+      if (v.currentSrc) list.push(v.currentSrc);
+      const poster = v.getAttribute('poster');
+      if (poster) {
+        try { list.push(new URL(poster, window.location.href).href); } catch (_) {}
+      }
+      if (list.length) sealUrlsIntoMachineCache(list);
+    };
+    document.querySelectorAll('video').forEach(function (v) {
+      if (v.currentSrc && v.readyState >= 2) sealVideo(v);
+      ['loadeddata', 'playing', 'canplaythrough'].forEach(function (ev) {
+        v.addEventListener(ev, function () { sealVideo(v); }, { once: true, passive: true });
+      });
+    });
   }
 
   async function detectNativeMachineDiskCache() {
@@ -95,20 +126,22 @@
         scope: SITE_BASE,
         updateViaCache: 'none',
       });
+      swRegRef = reg;
       window.SiraMachineMediaCache.mode = 'service-worker-cache';
       await navigator.serviceWorker.ready;
+      bindFirstPlayAutoCache();
       // Gently seal already-loaded visible media after initial paint (pulls from browser HTTP cache, 0 extra bytes)
-      const schedule = window.requestIdleCallback || function (cb) { setTimeout(cb, 1200); };
+      const schedule = window.requestIdleCallback || function (cb) { setTimeout(cb, 900); };
       schedule(function () {
         sealVisibleMediaIntoMachineCache(reg);
       });
     } catch (_) {}
   }
 
-  if (document.readyState === 'complete') {
-    boot();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
   } else {
-    window.addEventListener('load', boot, { once: true });
+    boot();
   }
 
   window.SiraMachineMediaCache = {
