@@ -2179,26 +2179,26 @@
           safePlay(v);
         });
       };
-      // Yield 1080p software video decode briefly during rapid wheel scroll so scroll stays locked at 55-60 FPS,
-      // then seamlessly resume the visible video 140ms after scroll settles!
-      const onScrollVideoYield = () => {
-        if (!isFastScrolling) {
-          isFastScrolling = true;
-          const yNow = window.scrollY || 0;
-          bgVideos.forEach(v => {
-            if (!v.paused && (yNow > 120 || !v.closest('#heroSlider'))) {
-              try { v.pause(); } catch (_) {}
-            }
-          });
+      // Yield 1080p software video decode immediately during active wheel/scroll momentum so scroll stays locked
+      // at 50-60 FPS even right off the Hero section, then seamlessly resume the visible video 140ms after scroll stops!
+      const pauseVideosForScroll = () => {
+        isFastScrolling = true;
+        const yNow = window.scrollY || 0;
+        for (let i = 0; i < bgVideos.length; i++) {
+          const v = bgVideos[i];
+          if (!v.paused && (yNow > 24 || !v.closest('#heroSlider'))) {
+            try { v.pause(); } catch (_) {}
+          }
         }
         if (scrollSettleTimer) clearTimeout(scrollSettleTimer);
         scrollSettleTimer = setTimeout(() => {
           isFastScrolling = false;
           scrollSettleTimer = 0;
           resumeVisibleVideos();
-        }, 150);
+        }, 145);
       };
-      window.addEventListener('scroll', onScrollVideoYield, { passive: true });
+      window.addEventListener('scroll', pauseVideosForScroll, { passive: true });
+      window.addEventListener('wheel', pauseVideosForScroll, { passive: true });
       if ('IntersectionObserver' in window) {
         let playDebounceTimers = new WeakMap();
         const vio = new IntersectionObserver((entries) => {
