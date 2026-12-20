@@ -731,8 +731,9 @@ video.live-bg-video::-webkit-media-controls-start-playback-button {
 }
 .hero-live-video-layer video {
   object-position: 56% 18%;
-  filter: saturate(1.08) contrast(1.02) blur(0.45px);
-  transform: scale(1.015);
+  filter: none;
+  transform: translate3d(0, 0, 0) scale(1.015);
+  will-change: transform;
 }
 .hero-slides {
   position: relative; width: 100%; z-index: 2;
@@ -3717,7 +3718,16 @@ html.sira-a11y-calm *, html.sira-a11y-calm *::before, html.sira-a11y-calm *::aft
 .zoom-expand-frame img,
 .device-screen img {
   image-rendering: -webkit-optimize-contrast;
-  filter: saturate(1.06) contrast(1.02);
+  filter: none;
+}
+.zoom-expand-frame,
+.paypal-split-bg,
+.paypal-split-word,
+.hw-zoom-video,
+.stack-card-inner {
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 /* Vibrant 2K Retina Real-Life Ecosystem Showcase Band (#real-life-showcase) */
@@ -3753,7 +3763,7 @@ html.sira-a11y-calm *, html.sira-a11y-calm *::before, html.sira-a11y-calm *::aft
 }
 .life-card.life-vibrant .life-photo img {
   image-rendering: -webkit-optimize-contrast;
-  filter: saturate(1.09) contrast(1.02);
+  filter: none;
 }
 .life-tag {
   position: absolute;

@@ -2075,15 +2075,10 @@
         const p = Math.max(0, Math.min(1, raw));
         const eased = 1 - Math.pow(1 - p, 2.15);
         const cardScale = 0.88 + eased * 0.12;
-        const radiusBucket = eased >= 0.92 ? 0 : (eased >= 0.45 ? 14 : 28);
         const scale = 1.10 - eased * 0.10;
         const cap = Math.max(0, Math.min(1, (eased - 0.25) / 0.75));
         if (item.frame) {
-          item.frame.style.transform = `scale(${cardScale.toFixed(4)})`;
-          if (item.el.dataset._lastExpR !== String(radiusBucket)) {
-            item.el.dataset._lastExpR = String(radiusBucket);
-            item.frame.style.borderRadius = `${radiusBucket}px`;
-          }
+          item.frame.style.transform = `translate3d(0, 0, 0) scale(${cardScale.toFixed(4)})`;
         }
         if (item.media) item.media.style.transform = `scale(${scale.toFixed(4)})`;
         if (item.scrim) item.scrim.style.opacity = cap.toFixed(3);
@@ -2197,13 +2192,30 @@
         } else if (v.readyState >= 2) markVideoReady(v);
       };
       if ('IntersectionObserver' in window) {
+        let playDebounceTimers = new WeakMap();
         const vio = new IntersectionObserver((entries) => {
           entries.forEach(en => {
             const v = en.target;
-            if (en.isIntersecting && !document.hidden) { visibleVideos.add(v); safePlay(v); }
-            else { visibleVideos.delete(v); if (!v.paused) { try { v.pause(); } catch (_) {} } }
+            const prevT = playDebounceTimers.get(v);
+            if (prevT) { clearTimeout(prevT); playDebounceTimers.delete(v); }
+            if (en.isIntersecting && !document.hidden) {
+              visibleVideos.add(v);
+              const isHero = Boolean(v.closest('#heroSlider'));
+              if (isHero) {
+                safePlay(v);
+              } else {
+                // Debounce below-fold video decode by 160ms so fast scrolling stays 60fps with zero VP9 decode churn!
+                playDebounceTimers.set(v, setTimeout(() => {
+                  playDebounceTimers.delete(v);
+                  if (visibleVideos.has(v) && !document.hidden) safePlay(v);
+                }, 160));
+              }
+            } else {
+              visibleVideos.delete(v);
+              if (!v.paused) { try { v.pause(); } catch (_) {} }
+            }
           });
-        }, { rootMargin: '80px 0px', threshold: 0.02 });
+        }, { rootMargin: '60px 0px', threshold: 0.04 });
         bgVideos.forEach(v => vio.observe(v));
       } else safePlay(bgVideos[0]);
       document.addEventListener('visibilitychange', () => {
@@ -2703,7 +2715,7 @@
   if (!document.getElementById('siraWelcomeCookieScript')) {
     const sws = document.createElement('script');
     sws.id = 'siraWelcomeCookieScript';
-    sws.src = getSiteRoot() + 'assets/sira-welcome-cookie.js?v=1.0';
+    sws.src = getSiteRoot() + 'assets/sira-welcome-cookie.js?v=1.1';
     sws.defer = true;
     document.head.appendChild(sws);
   }

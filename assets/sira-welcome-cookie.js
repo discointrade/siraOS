@@ -226,9 +226,7 @@
         bottom: 16px;
         z-index: 9500;
         width: min(470px, calc(100% - 32px));
-        background: rgba(9, 19, 44, 0.92);
-        backdrop-filter: blur(22px);
-        -webkit-backdrop-filter: blur(22px);
+        background: rgba(9, 19, 44, 0.96);
         border: 1px solid rgba(148, 194, 255, 0.24);
         border-radius: 22px;
         padding: 18px 18px 16px;
