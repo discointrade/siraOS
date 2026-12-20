@@ -1870,8 +1870,9 @@
   // ---------- FAR-FUTURE INNOVATION 4: ADAPTIVE CLARITY & VOICE COMPANION DOCK ----------
   function initAdaptiveAccessibilityDock() {
     if (document.getElementById('siraClarityDock')) return;
-    let prefs = { largeText: false, highContrast: false, reduceMotion: false };
+    let prefs = { largeText: false, highContrast: false, reduceMotion: false, voiceRate: 1.0 };
     try { prefs = { ...prefs, ...JSON.parse(localStorage.getItem('siraos_a11y_v1') || '{}') }; } catch (_) {}
+    if (![0.85, 1.0, 1.2].includes(Number(prefs.voiceRate))) prefs.voiceRate = 1.0;
 
     function applyPrefs() {
       document.documentElement.classList.toggle('sira-a11y-large', !!prefs.largeText);
@@ -1889,16 +1890,69 @@
         <span class="sira-clarity-dot">✦</span>
         <span>Clarity &amp; Voice</span>
       </button>
-      <div class="sira-clarity-panel" id="siraClarityPanel" role="dialog" aria-label="Adaptive Accessibility Controls">
+      <div class="sira-clarity-panel" id="siraClarityPanel" role="dialog" aria-label="Clarity and Voice Controls">
         <div class="sira-clarity-head">
-          <strong>Adaptive Universal Experience</strong>
-          <button type="button" id="siraClarityClose" aria-label="Close">×</button>
+          <div class="sira-clarity-title-wrap">
+            <div class="sira-clarity-emblem" aria-hidden="true">✦</div>
+            <div>
+              <strong>Clarity &amp; Voice</strong>
+              <span>Display Comfort &amp; Audio Reader</span>
+            </div>
+          </div>
+          <button type="button" class="sira-clarity-close" id="siraClarityClose" aria-label="Close Clarity and Voice">×</button>
         </div>
         <div class="sira-clarity-grid">
-          <button type="button" class="sira-clarity-opt" data-a11y="largeText"><span>Aa+</span><small>115% Text</small></button>
-          <button type="button" class="sira-clarity-opt" data-a11y="highContrast"><span>◐</span><small>High Contrast</small></button>
-          <button type="button" class="sira-clarity-opt" data-a11y="reduceMotion"><span>◎</span><small>Calm Motion</small></button>
-          <button type="button" class="sira-clarity-opt" id="siraVoiceReadBtn"><span>🔊</span><small>Read Summary</small></button>
+          <button type="button" class="sira-clarity-opt" data-a11y="largeText">
+            <div class="sira-clarity-opt-top">
+              <span class="sira-clarity-ico">Aa+</span>
+              <span class="sira-clarity-state" data-state-for="largeText">Off</span>
+            </div>
+            <div class="sira-clarity-opt-meta">
+              <b>Larger Text</b>
+              <small>115% reading scale</small>
+            </div>
+          </button>
+          <button type="button" class="sira-clarity-opt" data-a11y="highContrast">
+            <div class="sira-clarity-opt-top">
+              <span class="sira-clarity-ico">◐</span>
+              <span class="sira-clarity-state" data-state-for="highContrast">Off</span>
+            </div>
+            <div class="sira-clarity-opt-meta">
+              <b>High Contrast</b>
+              <small>Crisp AAA borders</small>
+            </div>
+          </button>
+          <button type="button" class="sira-clarity-opt" data-a11y="reduceMotion">
+            <div class="sira-clarity-opt-top">
+              <span class="sira-clarity-ico">◎</span>
+              <span class="sira-clarity-state" data-state-for="reduceMotion">Off</span>
+            </div>
+            <div class="sira-clarity-opt-meta">
+              <b>Calm Motion</b>
+              <small>Reduced transitions</small>
+            </div>
+          </button>
+          <button type="button" class="sira-clarity-opt" id="siraVoiceReadBtn">
+            <div class="sira-clarity-opt-top">
+              <span class="sira-clarity-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              </span>
+              <span class="sira-clarity-state" id="siraVoiceState">Ready</span>
+            </div>
+            <div class="sira-clarity-opt-meta">
+              <b id="siraVoiceTitle">Read Summary</b>
+              <small id="siraVoiceSub">Voice page overview</small>
+            </div>
+          </button>
+        </div>
+        <div class="sira-clarity-foot">
+          <div class="sira-clarity-pace" role="group" aria-label="Voice reading pace">
+            <span class="sira-clarity-pace-lbl">Pace</span>
+            <button type="button" class="sira-pace-btn" data-pace="0.85">0.85×</button>
+            <button type="button" class="sira-pace-btn" data-pace="1">1.0×</button>
+            <button type="button" class="sira-pace-btn" data-pace="1.2">1.2×</button>
+          </div>
+          <button type="button" class="sira-clarity-reset" id="siraClarityReset">Reset</button>
         </div>
       </div>`;
     document.body.appendChild(dock);
@@ -1907,30 +1961,43 @@
     const panel = document.getElementById('siraClarityPanel');
     const closeBtn = document.getElementById('siraClarityClose');
     const voiceBtn = document.getElementById('siraVoiceReadBtn');
+    const voiceState = document.getElementById('siraVoiceState');
+    const voiceTitle = document.getElementById('siraVoiceTitle');
+    const voiceSub = document.getElementById('siraVoiceSub');
+    const resetBtn = document.getElementById('siraClarityReset');
+
+    function setOpen(next) {
+      panel.classList.toggle('open', next);
+      dock.classList.toggle('is-open', next);
+      toggle.setAttribute('aria-expanded', String(next));
+    }
 
     function syncBtns() {
       panel.querySelectorAll('[data-a11y]').forEach(b => {
-        b.classList.toggle('active', !!prefs[b.getAttribute('data-a11y')]);
+        const key = b.getAttribute('data-a11y');
+        const active = !!prefs[key];
+        b.classList.toggle('active', active);
+        const st = b.querySelector('[data-state-for]');
+        if (st) st.textContent = active ? 'On' : 'Off';
+      });
+      panel.querySelectorAll('[data-pace]').forEach(b => {
+        b.classList.toggle('active', Number(b.getAttribute('data-pace')) === Number(prefs.voiceRate));
       });
     }
     syncBtns();
 
     toggle.addEventListener('click', (e) => {
       e.stopPropagation();
-      const next = !panel.classList.contains('open');
-      panel.classList.toggle('open', next);
-      toggle.setAttribute('aria-expanded', String(next));
+      setOpen(!panel.classList.contains('open'));
     });
-    closeBtn.addEventListener('click', () => {
-      panel.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    });
-    // Auto-close on outside click (zero extra clicks needed)
+    closeBtn.addEventListener('click', () => setOpen(false));
     document.addEventListener('click', (e) => {
       if (panel.classList.contains('open') && !dock.contains(e.target)) {
-        panel.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
+        setOpen(false);
       }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && panel.classList.contains('open')) setOpen(false);
     });
 
     panel.querySelectorAll('[data-a11y]').forEach(btn => {
@@ -1942,7 +2009,33 @@
       });
     });
 
+    panel.querySelectorAll('[data-pace]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        prefs.voiceRate = Number(btn.getAttribute('data-pace')) || 1.0;
+        applyPrefs();
+        syncBtns();
+      });
+    });
+
     let speaking = false;
+    function setVoiceUi(isSpeaking) {
+      speaking = isSpeaking;
+      voiceBtn.classList.toggle('active', isSpeaking);
+      if (voiceState) voiceState.textContent = isSpeaking ? 'Live' : 'Ready';
+      if (voiceTitle) voiceTitle.textContent = isSpeaking ? 'Stop Reading' : 'Read Summary';
+      if (voiceSub) voiceSub.textContent = isSpeaking ? `Speaking at ${Number(prefs.voiceRate).toFixed(2).replace(/\.00$/, '.0')}×` : 'Voice page overview';
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        prefs = { largeText: false, highContrast: false, reduceMotion: false, voiceRate: 1.0 };
+        if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+        setVoiceUi(false);
+        applyPrefs();
+        syncBtns();
+      });
+    }
+
     voiceBtn.addEventListener('click', () => {
       if (!('speechSynthesis' in window)) {
         showToast('Voice synthesis is not supported in this browser.');
@@ -1950,23 +2043,15 @@
       }
       if (speaking || window.speechSynthesis.speaking) {
         window.speechSynthesis.cancel();
-        speaking = false;
-        voiceBtn.classList.remove('active');
-        voiceBtn.querySelector('small').textContent = 'Read Summary';
+        setVoiceUi(false);
         return;
       }
       const h1 = document.querySelector('h1')?.textContent?.trim() || document.title;
-      const lead = document.querySelector('.hero-lead, .pd-lead, .cart-lead, main p')?.textContent?.trim() || '';
-      const utt = new SpeechSynthesisUtterance(`${h1}. ${lead}`.slice(0, 420));
-      utt.rate = 1.0;
-      utt.onend = utt.onerror = () => {
-        speaking = false;
-        voiceBtn.classList.remove('active');
-        voiceBtn.querySelector('small').textContent = 'Read Summary';
-      };
-      speaking = true;
-      voiceBtn.classList.add('active');
-      voiceBtn.querySelector('small').textContent = 'Stop Voice';
+      const lead = document.querySelector('.slide-lead, .hero-lead, .pd-lead, .cart-lead, main p')?.textContent?.trim() || '';
+      const utt = new SpeechSynthesisUtterance(`${h1}. ${lead}`.slice(0, 440));
+      utt.rate = Number(prefs.voiceRate) || 1.0;
+      utt.onend = utt.onerror = () => setVoiceUi(false);
+      setVoiceUi(true);
       window.speechSynthesis.speak(utt);
     });
   }
@@ -2230,34 +2315,68 @@
         if (typeof v.requestVideoFrameCallback === 'function') v.requestVideoFrameCallback(() => finish());
         else requestAnimationFrame(() => requestAnimationFrame(finish));
       };
-      bgVideos.forEach((v, idx) => {
-        v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.controls = false;
-        // Preload hero eagerly and metadata for ambient videos so playback begins seamlessly before entering view!
-        v.preload = (idx === 0 || v.closest('#heroSlider')) ? 'auto' : 'metadata';
-        v.removeAttribute('controls');
-        const poster = v.getAttribute('poster');
-        if (poster && v.parentElement && !v.parentElement.style.backgroundImage) {
-          v.parentElement.style.backgroundImage = `url("${poster}")`;
-        }
-        const checkReady = () => { if (v.readyState >= 2 && !v.paused && v.currentTime > 0.02) markVideoReady(v); };
-        v.addEventListener('playing', checkReady, { passive: true });
-        v.addEventListener('canplaythrough', checkReady, { passive: true });
-        v.addEventListener('timeupdate', function onTu() {
-          if (v.readyState >= 2 && v.currentTime > 0.03) { markVideoReady(v); v.removeEventListener('timeupdate', onTu); }
-        }, { passive: true });
-      });
       const safePlay = (v) => {
         if (!v || document.hidden) return;
         v.muted = true;
+        v.defaultMuted = true;
+        v.loop = true;
         if (v.readyState === 0) { try { v.preload = 'auto'; v.load(); } catch (_) {} }
+        if (v.ended) { try { v.currentTime = 0; } catch (_) {} }
         if (v.paused) {
           const p = v.play();
           if (p && typeof p.then === 'function') p.then(() => { if (v.readyState >= 2) markVideoReady(v); }).catch(() => {});
         } else if (v.readyState >= 2) markVideoReady(v);
       };
-      // Continuous Apple.com-style playback: videos NEVER pause on scroll!
-      // Generous 320px pre-roll margin ensures below-the-fold videos are already playing smoothly as they enter view,
-      // and only pause once completely off-screen (>320px away) to keep CPU/GPU cool.
+      bgVideos.forEach((v, idx) => {
+        const isHeroVid = idx === 0 || Boolean(v.closest('#heroSlider'));
+        v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.controls = false;
+        v.setAttribute('loop', '');
+        v.setAttribute('muted', '');
+        v.setAttribute('playsinline', '');
+        v.preload = isHeroVid ? 'auto' : 'metadata';
+        v.removeAttribute('controls');
+        const poster = v.getAttribute('poster');
+        if (poster && v.parentElement && !v.parentElement.style.backgroundImage) {
+          v.parentElement.style.backgroundImage = `url("${poster}")`;
+        }
+        const checkReady = () => { if (v.readyState >= 2 && !v.paused && v.currentTime > 0.01) markVideoReady(v); };
+        v.addEventListener('playing', checkReady, { passive: true });
+        v.addEventListener('canplay', () => { if (isHeroVid || visibleVideos.has(v)) safePlay(v); }, { passive: true });
+        v.addEventListener('canplaythrough', checkReady, { passive: true });
+        // Continuous infinite loop guard: never stall or freeze at EOF across SW 206 Range / WebM / Safari / CEF
+        v.addEventListener('ended', () => {
+          try { v.currentTime = 0.01; } catch (_) {}
+          safePlay(v);
+        }, { passive: true });
+        v.addEventListener('timeupdate', () => {
+          if (v.readyState >= 2 && v.currentTime > 0.02) markVideoReady(v);
+          if (v.duration && isFinite(v.duration) && v.duration > 1.5 && (v.duration - v.currentTime) <= 0.14) {
+            try { v.currentTime = 0.02; } catch (_) {}
+            if (v.paused) safePlay(v);
+          }
+        }, { passive: true });
+        v.addEventListener('stalled', () => {
+          if (isHeroVid || visibleVideos.has(v)) setTimeout(() => safePlay(v), 250);
+        }, { passive: true });
+        if (isHeroVid) {
+          visibleVideos.add(v);
+          safePlay(v);
+          // Hero background video MUST keep playing continuously in infinite loop whenever visible
+          v.addEventListener('pause', () => {
+            if (!document.hidden && visibleVideos.has(v)) {
+              setTimeout(() => { if (!document.hidden && visibleVideos.has(v) && v.paused) safePlay(v); }, 180);
+            }
+          }, { passive: true });
+        }
+      });
+      // First-gesture autoplay guarantee for strict browsers
+      const unlockHeroOnGesture = () => {
+        visibleVideos.forEach(v => safePlay(v));
+      };
+      ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
+        window.addEventListener(ev, unlockHeroOnGesture, { once: true, passive: true });
+      });
+      // Continuous Apple.com-style playback: videos NEVER pause on scroll while in view!
       if ('IntersectionObserver' in window) {
         const vio = new IntersectionObserver((entries) => {
           entries.forEach(en => {
@@ -2270,7 +2389,7 @@
               if (!v.paused) { try { v.pause(); } catch (_) {} }
             }
           });
-        }, { rootMargin: '320px 0px 320px 0px', threshold: 0.01 });
+        }, { rootMargin: '480px 0px 480px 0px', threshold: 0.01 });
         bgVideos.forEach(v => vio.observe(v));
       } else {
         bgVideos.forEach(safePlay);
