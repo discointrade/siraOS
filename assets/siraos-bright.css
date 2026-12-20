@@ -1725,14 +1725,22 @@ iframe.goog-te-banner-frame, iframe.skiptranslate, body > .skiptranslate,
 
 /* ---------- Sir A Floating Live Chat + Self-Service How-To + Direct WhatsApp Dock ---------- */
 .sira-chat-launcher {
-  position: fixed; right: 22px; bottom: 22px; z-index: 145;
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 7px 16px 7px 7px; border-radius: 999px;
+  position: fixed; right: 14px; bottom: 14px; z-index: 145;
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 5px 14px 5px 5px; border-radius: 999px;
   background: linear-gradient(135deg, #001435 0%, #003087 100%);
   border: 1.5px solid rgba(255, 255, 255, 0.32);
   color: #ffffff; cursor: pointer;
-  box-shadow: 0 18px 46px -12px rgba(0, 14, 42, 0.55);
-  transition: transform .2s var(--ease), box-shadow .2s ease;
+  box-shadow: 0 14px 36px -10px rgba(0, 14, 42, 0.52);
+  transition: transform .2s var(--ease), box-shadow .2s ease, padding .2s ease, opacity .2s ease;
+}
+body.sira-scroll-tuck .sira-chat-launcher:not(:hover):not(:focus-visible) {
+  padding: 4px;
+  gap: 0;
+  opacity: 0.86;
+}
+body.sira-scroll-tuck .sira-chat-launcher:not(:hover):not(:focus-visible) .sira-chat-ltext {
+  display: none;
 }
 .sira-chat-launcher:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 24px 54px -12px rgba(0, 48, 135, 0.62); }
 .sira-chat-av-wrap { position: relative; width: 38px; height: 38px; flex-shrink: 0; }
@@ -2857,14 +2865,12 @@ body.home-float-header .site-header:not(.scrolled) .cart-trigger {
   bottom: 12px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(6, 17, 43, 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(6, 17, 43, 0.88);
   color: #ffffff;
   font-size: 0.73rem;
   font-weight: 800;
   letter-spacing: 0.02em;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   transition: background 0.2s ease, transform 0.2s ease;
 }
 .p-card.p-card-rich:hover .p-media-chip {
@@ -2947,10 +2953,9 @@ body.home-float-header .site-header:not(.scrolled) .cart-trigger {
   position: absolute;
   right: 10px;
   bottom: 10px;
-  background: rgba(6, 17, 43, 0.82);
+  background: rgba(6, 17, 43, 0.90);
   color: #e0f2fe;
-  border: 1px solid rgba(125, 211, 252, 0.3);
-  backdrop-filter: blur(8px);
+  border: 1px solid rgba(125, 211, 252, 0.32);
 }
 .app-card-inner {
   padding: 18px 20px 20px;
@@ -3451,25 +3456,37 @@ body.home-float-header .site-header:not(.scrolled) .cart-trigger {
 /* Adaptive Universal Clarity & Voice Companion Dock */
 .sira-clarity-dock {
   position: fixed;
-  left: 16px;
-  bottom: 16px;
+  left: 14px;
+  bottom: 14px;
   z-index: 950;
 }
 .sira-clarity-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 14px;
+  gap: 6px;
+  padding: 7px 12px;
   border-radius: 999px;
   background: linear-gradient(135deg, rgba(6, 17, 43, 0.94), rgba(14, 34, 76, 0.92));
   color: #ffffff;
   border: 1px solid rgba(125, 211, 252, 0.35);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 800;
   cursor: pointer;
   font-family: inherit;
-  box-shadow: 0 12px 28px -10px rgba(0, 20, 53, 0.45);
-  transition: transform 0.16s ease, background 0.16s ease;
+  box-shadow: 0 10px 24px -8px rgba(0, 20, 53, 0.42);
+  transition: transform 0.16s ease, background 0.16s ease, padding 0.2s ease, opacity 0.2s ease;
+}
+body.sira-scroll-tuck .sira-clarity-dock:not(:hover):not(:focus-within) .sira-clarity-pill {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 0;
+  opacity: 0.82;
+}
+body.sira-scroll-tuck .sira-clarity-dock:not(:hover):not(:focus-within) .sira-clarity-dot {
+  font-size: 0.95rem;
 }
 .sira-clarity-pill:hover {
   background: #0052ff;

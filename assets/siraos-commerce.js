@@ -2686,6 +2686,16 @@
   function initFlagshipV1013() {
     initCommandPalette();
     initBenchmarkAndFitStudio();
+    let lastTuck = false;
+    const syncScrollTuck = () => {
+      const shouldTuck = (window.scrollY || window.pageYOffset || 0) > 260;
+      if (shouldTuck !== lastTuck) {
+        lastTuck = shouldTuck;
+        document.body.classList.toggle('sira-scroll-tuck', shouldTuck);
+      }
+    };
+    window.addEventListener('scroll', syncScrollTuck, { passive: true });
+    syncScrollTuck();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFlagshipV1013);
   else initFlagshipV1013();
