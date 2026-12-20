@@ -1,12 +1,13 @@
 /* ==========================================================================
    SIR A STUDIOS & UNIQUE EYE CENTRE — Unified Serene Welcome Preloader
-   (First-Visit / 24h Window / New-IP Detection) & Luxury Cookie Consent
+   (Strict Once-Per-48h Visitor Gate) & Luxury Cookie Consent
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const DAY_MS = 24 * 60 * 60 * 1000;
+  const WELCOME_TTL_MS = 48 * 60 * 60 * 1000; // Strictly once every 48 hours per visitor
+  const WELCOME_TTL_SEC = 48 * 60 * 60;
   const WELCOME_MS = 6800; // Calm, comfortable reading time while main site preloads
 
   function detectSiteProfile() {
@@ -484,7 +485,7 @@
       closed = true;
       clearInterval(tick);
       if (fill) fill.style.width = '100%';
-      if (status) status.textContent = 'Ready · Cached for 24 hours';
+      if (status) status.textContent = 'Ready · Cached for 48 hours';
       veil.classList.add('leaving');
       setTimeout(() => {
         veil.remove();
@@ -682,8 +683,20 @@
 
     const GATE_KEY = 'sira_welcome_gate_v1_' + cfg.scope;
     const SESS_KEY = 'sira_welcome_sess_v1_' + cfg.scope;
+    const COOKIE_KEY = 'sira_wl_48h_' + cfg.scope;
     const params = new URLSearchParams(location.search || '');
     const forcePreview = params.get('preview_welcome') === '1';
+
+    function readCookieTs() {
+      try {
+        const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + COOKIE_KEY + '=([^;]+)'));
+        if (!m) return 0;
+        const ts = parseInt(decodeURIComponent(m[1]), 10);
+        return Number.isFinite(ts) ? ts : 0;
+      } catch (_) {
+        return 0;
+      }
+    }
 
     let saved = null;
     try {
@@ -691,12 +704,17 @@
     } catch (_) {}
 
     const now = Date.now();
-    const within24h = !!(saved && typeof saved.firstVisitTs === 'number' && (now - saved.firstVisitTs) < DAY_MS);
+    const lastShownTs = Math.max(
+      saved && typeof saved.firstVisitTs === 'number' ? saved.firstVisitTs : 0,
+      readCookieTs()
+    );
+    const within48h = lastShownTs > 0 && (now - lastShownTs) < WELCOME_TTL_MS;
     const seenThisSession = !!sessionStorage.getItem(SESS_KEY);
 
     function writeGate(ipValue) {
+      const ts = Date.now();
       const rec = {
-        firstVisitTs: Date.now(),
+        firstVisitTs: ts,
         lastIp: ipValue || (saved && saved.lastIp) || 'cached-offline',
         preloaded: true
       };
@@ -704,11 +722,14 @@
         localStorage.setItem(GATE_KEY, JSON.stringify(rec));
         sessionStorage.setItem(SESS_KEY, '1');
       } catch (_) {}
+      try {
+        document.cookie = COOKIE_KEY + '=' + encodeURIComponent(String(ts)) + '; max-age=' + WELCOME_TTL_SEC + '; path=/; SameSite=Lax';
+      } catch (_) {}
       return rec;
     }
 
-    if (forcePreview || !saved || (!within24h && !seenThisSession)) {
-      // First-time visit OR closed & reopened after 24 hours: show serene Welcome while main site preloads
+    if (forcePreview || (!within48h && !seenThisSession)) {
+      // Strictly once per 48 hours per visitor: show serene Welcome while main site preloads
       writeGate(saved && saved.lastIp ? saved.lastIp : 'cached-offline');
       fetchPublicIp().then((ip) => {
         if (ip) {
@@ -721,22 +742,15 @@
       });
       showWelcomeCurtain(cfg, () => mountCookieSystem(cfg, 350));
     } else {
-      // Reload or revisit within 24h: NEVER flash Welcome! Mount cookie consent smoothly right away
+      // Already shown within the last 48 hours (or this session): NEVER re-show Welcome!
+      // Ensure both localStorage and cookie stay synced for the remaining 48h window
+      try {
+        sessionStorage.setItem(SESS_KEY, '1');
+        if (lastShownTs > 0 && (!saved || !saved.firstVisitTs)) {
+          localStorage.setItem(GATE_KEY, JSON.stringify({ firstVisitTs: lastShownTs, lastIp: 'cached-offline', preloaded: true }));
+        }
+      } catch (_) {}
       mountCookieSystem(cfg, 700);
-
-      // Silently verify IP location in the background: ONLY show if user arrived from a genuinely NEW public IP within 24h!
-      fetchPublicIp().then((liveIp) => {
-        if (!liveIp) return;
-        if (!saved.lastIp || saved.lastIp === 'cached-offline') {
-          saved.lastIp = liveIp;
-          try { localStorage.setItem(GATE_KEY, JSON.stringify(saved)); } catch (_) {}
-          return;
-        }
-        if (liveIp !== saved.lastIp) {
-          writeGate(liveIp);
-          showWelcomeCurtain(cfg);
-        }
-      });
     }
   }
 

@@ -2781,7 +2781,7 @@
   if (!document.getElementById('siraWelcomeCookieScript')) {
     const sws = document.createElement('script');
     sws.id = 'siraWelcomeCookieScript';
-    sws.src = getSiteRoot() + 'assets/sira-welcome-cookie.js?v=1.2';
+    sws.src = getSiteRoot() + 'assets/sira-welcome-cookie.js?v=1.3';
     sws.defer = true;
     document.head.appendChild(sws);
   }
