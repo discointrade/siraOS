@@ -7,7 +7,7 @@
  * ============================================================================ */
 'use strict';
 
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const MEDIA_CACHE = `siraos-machine-media-${CACHE_VERSION}`;
 const STATIC_CACHE = `siraos-machine-static-v13-4`;
 const PAGE_CACHE = `siraos-machine-pages-v13-4`;
