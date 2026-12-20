@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://www.paypal.com" crossorigin>
   <link rel="preconnect" href="https://web.squarecdn.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/siraos-bright.css?v=13.9">
+  <link rel="stylesheet" href="../assets/siraos-bright.css?v=13.10">
   <style>
     body {
       background:
@@ -83,6 +83,28 @@
       .sovereign-pay-box { padding: 14px 12px; }
       .locked-amount-ribbon { padding: 10px 12px; }
       .return-pill { font-size: 0.76rem; padding: 6px 11px; }
+    }
+    .co-panel .btn-block {
+      white-space: normal;
+      text-align: center;
+      line-height: 1.35;
+      padding: 15px 22px;
+      min-height: 52px;
+      gap: 0;
+      box-shadow: 0 14px 30px -12px rgba(0, 48, 135, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .co-btn-text {
+      display: inline;
+      line-height: 1.38;
+      letter-spacing: -0.01em;
+    }
+    .co-btn-amt {
+      display: inline;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .co-btn-amt strong {
+      font-weight: 900;
     }
     .co-summary-pin { position: sticky; top: 82px; }
     .co-step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
@@ -521,7 +543,7 @@
               </div>
               <div class="crypto-grid" id="inlineCryptoGrid"></div>
               <button type="button" id="inlineCryptoGenBtn" class="btn btn-navy btn-block btn-lg" onclick="generateInlineCryptoDeposit()">
-                Generate Live <span id="inlineCryptoCoinLabel">USDT</span> Deposit QR &amp; Address →
+                <span class="co-btn-text">Generate Live <strong id="inlineCryptoCoinLabel" class="co-btn-amt">USDT</strong> Deposit QR &amp; Address →</span>
               </button>
               <div id="inlineCryptoDepositBox" class="crypto-deposit-panel" style="display:none;"></div>
               <div id="cryptoInlineAlert" class="co-alert"></div>
@@ -618,7 +640,7 @@
               </div>
             </div>
             <button type="button" id="offOrderBtn" class="btn btn-primary btn-block btn-lg" onclick="submitOfflineManualOrder()">
-              🏦 Complete Order &amp; Request Payment Account (<span id="offBtnAmt">$0.00 USD</span>) →
+              <span class="co-btn-text">🏦 Complete Order &amp; Request Payment Account <span class="co-btn-amt">(<strong id="offBtnAmt">$0.00 USD</strong>) →</span></span>
             </button>
             <div id="offlineOrderAlert" class="co-alert"></div>
             <div class="offline-steps">
@@ -704,7 +726,7 @@
     <div id="receiptWorkspace" style="display:none;"></div>
   </main>
 
-  <script src="../assets/siraos-commerce.js?v=13.9"></script>
+  <script src="../assets/siraos-commerce.js?v=13.10"></script>
   <script>
     let paypalSdkLoaded = false, paypalSdkLoading = false, lastRenderedTotal = '';
     let squareSdkPromise = null, squarePayments = null, squareCard = null, squareMounted = false, squareMountPromise = null;
@@ -1692,7 +1714,7 @@
         setAlert('offlineOrderAlert', `Could not reserve offline order: ${escapeHtml(err.message)}. Please try again or contact <a href="mailto:nosa.telecom@msn.com">nosa.telecom@msn.com</a>.`, 'err');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `🏦 Complete Order &amp; Request Payment Account (<span id="offBtnAmt">${SiraCommerce.formatUsdExact(totalUsd)} USD</span>) →`;
+        btn.innerHTML = `<span class="co-btn-text">🏦 Complete Order &amp; Request Payment Account <span class="co-btn-amt">(<strong id="offBtnAmt">${SiraCommerce.formatUsdExact(totalUsd)} USD</strong>) →</span></span>`;
       }
     }
 

@@ -277,7 +277,12 @@ body.home-float-header .site-header:not(.scrolled) .brand-logo-wrap .logo-black,
 .btn-sm { padding: 9px 17px; font-size: 0.84rem; }
 .btn-lg { padding: 15px 30px; font-size: 0.99rem; }
 .btn-xl { padding: 18px 36px; font-size: 1.05rem; }
-.btn-block { width: 100%; }
+.btn-block {
+  width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
+}
 
 /* ---------- PayPal Pro–Inspired Thick Bold Typography ---------- */
 .eyebrow {
@@ -1734,43 +1739,65 @@ iframe.goog-te-banner-frame, iframe.skiptranslate, body > .skiptranslate,
 .sv-howto-item[open] summary::after { content: "−"; }
 .sv-howto-item div { padding: 0 15px 13px; font-size: 0.84rem; color: var(--muted); line-height: 1.56; }
 
-/* ---------- Sir A Floating Live Chat + Self-Service How-To + Direct WhatsApp Dock ---------- */
+/* ---------- Sir A Floating Live Chat + Self-Service How-To + Direct WhatsApp Dock (v13.10 Liquid Glass Polish) ---------- */
+@keyframes siraOnlinePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+}
 .sira-chat-launcher {
-  position: fixed; right: 14px; bottom: 14px; z-index: 145;
-  display: inline-flex; align-items: center; gap: 9px;
-  padding: 5px 14px 5px 5px; border-radius: 999px;
-  background: linear-gradient(135deg, #001435 0%, #003087 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  position: fixed; right: 16px; bottom: 16px; z-index: 960;
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 46px;
+  padding: 4px 16px 4px 4px; border-radius: 999px;
+  background: linear-gradient(135deg, rgba(6, 17, 43, 0.88) 0%, rgba(0, 48, 135, 0.90) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(186, 230, 253, 0.34);
   color: #ffffff; cursor: pointer;
-  box-shadow: 0 14px 36px -10px rgba(0, 14, 42, 0.52);
-  transition: transform .2s var(--ease), box-shadow .2s ease, padding .2s ease, opacity .2s ease;
+  box-shadow: 0 14px 34px -10px rgba(0, 14, 42, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: transform .22s var(--ease), box-shadow .22s ease, padding .22s ease, width .22s ease, opacity .2s ease, background .2s ease;
+}
+.sira-chat-launcher:hover {
+  transform: translateY(-2px) scale(1.025);
+  background: linear-gradient(135deg, rgba(0, 48, 135, 0.95) 0%, rgba(0, 82, 255, 0.95) 100%);
+  border-color: rgba(191, 219, 254, 0.65);
+  box-shadow: 0 22px 46px -12px rgba(0, 62, 196, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 body.sira-scroll-tuck .sira-chat-launcher:not(:hover):not(:focus-visible) {
-  padding: 4px;
+  width: 46px;
+  height: 46px;
+  padding: 3px;
   gap: 0;
-  opacity: 0.86;
+  justify-content: center;
+  opacity: 0.92;
 }
 body.sira-scroll-tuck .sira-chat-launcher:not(:hover):not(:focus-visible) .sira-chat-ltext {
   display: none;
 }
-.sira-chat-launcher:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 24px 54px -12px rgba(0, 48, 135, 0.62); }
-.sira-chat-av-wrap { position: relative; width: 38px; height: 38px; flex-shrink: 0; }
-.sira-chat-av-wrap img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #ffffff; }
+.sira-chat-av-wrap { position: relative; width: 38px; height: 38px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+.sira-chat-av-wrap img {
+  width: 38px; height: 38px; border-radius: 50%; object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 8px rgba(0, 14, 42, 0.35);
+}
 .sira-chat-online {
   position: absolute; right: 0; bottom: 0; width: 11px; height: 11px; border-radius: 50%;
-  background: #10b981; border: 2px solid #001435;
+  background: #10b981; border: 2px solid #06112b;
+  animation: siraOnlinePulse 2.4s ease-in-out infinite;
 }
-.sira-chat-ltext { text-align: left; line-height: 1.15; }
-.sira-chat-ltext strong { display: block; font-size: 0.84rem; font-weight: 800; color: #ffffff; }
-.sira-chat-ltext small { display: block; font-size: 0.7rem; color: #7dd3fc; font-weight: 700; }
+.sira-chat-ltext { text-align: left; line-height: 1.16; white-space: nowrap; }
+.sira-chat-ltext strong { display: block; font-size: 0.82rem; font-weight: 800; color: #ffffff; letter-spacing: -0.01em; }
+.sira-chat-ltext small { display: block; font-size: 0.69rem; color: #93c5fd; font-weight: 700; }
 
 .sira-chat-dock {
-  position: fixed; right: 22px; bottom: 84px; z-index: 155;
+  position: fixed; right: 16px; bottom: 74px; z-index: 965;
   width: min(400px, calc(100% - 24px));
   max-height: min(76vh, 610px);
-  background: rgba(255, 255, 255, 0.99);
+  background: rgba(255, 255, 255, 0.98);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
   border: 1px solid rgba(0, 20, 53, 0.14); border-radius: 26px;
-  box-shadow: 0 34px 90px -20px rgba(0, 12, 38, 0.46);
+  box-shadow: 0 34px 90px -20px rgba(0, 12, 38, 0.46), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
   display: flex; flex-direction: column; overflow: hidden;
   transform: translateY(18px) scale(0.95); opacity: 0; pointer-events: none;
   transition: transform .26s var(--ease), opacity .22s ease;
@@ -3463,7 +3490,7 @@ body.home-float-header .site-header:not(.scrolled) .cart-trigger {
   margin-top: 6px;
 }
 
-/* Adaptive Universal Clarity & Voice Companion Dock (v13.6 Masterclass Precision Sheet) */
+/* Adaptive Universal Clarity & Voice Companion Dock (v13.10 Liquid Glass Polish + Frameless Auto-Icon Mode) */
 .sira-clarity-dock {
   position: fixed;
   left: 16px;
@@ -3472,65 +3499,263 @@ body.home-float-header .site-header:not(.scrolled) .cart-trigger {
   font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
 }
 .sira-clarity-pill {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  height: 38px;
-  padding: 0 14px;
+  gap: 8px;
+  height: 46px;
+  padding: 0 16px 0 8px;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(6, 17, 43, 0.96), rgba(14, 34, 76, 0.94));
+  background: linear-gradient(135deg, rgba(6, 17, 43, 0.88) 0%, rgba(14, 39, 92, 0.90) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  backdrop-filter: blur(22px) saturate(185%);
   color: #ffffff;
-  border: 1px solid rgba(125, 211, 252, 0.38);
-  font-size: 0.76rem;
+  border: 1px solid rgba(186, 230, 253, 0.34);
+  font-size: 0.8rem;
   font-weight: 800;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
   cursor: pointer;
   font-family: inherit;
   white-space: nowrap;
-  box-shadow: 0 12px 28px -8px rgba(0, 20, 53, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, width 0.2s ease, padding 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 14px 34px -10px rgba(0, 14, 42, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, width 0.22s ease, padding 0.22s ease, opacity 0.2s ease, box-shadow 0.22s ease;
+}
+.sira-clarity-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(0, 82, 255, 0.36));
+  border: 1px solid rgba(125, 211, 252, 0.38);
+  color: #7dd3fc;
+  font-size: 0.96rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.22s ease, background 0.2s ease, color 0.2s ease;
+}
+.sira-clarity-label {
+  display: inline-block;
+  line-height: 1;
 }
 body.sira-scroll-tuck .sira-clarity-dock:not(.is-open):not(:hover):not(:focus-within) .sira-clarity-pill {
-  width: 38px;
-  height: 38px;
+  width: 46px;
+  height: 46px;
   padding: 0;
   justify-content: center;
-  overflow: hidden;
-  font-size: 0;
   gap: 0;
-  opacity: 0.88;
+  opacity: 0.92;
 }
-body.sira-scroll-tuck .sira-clarity-dock:not(.is-open):not(:hover):not(:focus-within) .sira-clarity-dot {
-  font-size: 0.98rem;
+body.sira-scroll-tuck .sira-clarity-dock:not(.is-open):not(:hover):not(:focus-within) .sira-clarity-label {
+  display: none;
 }
 .sira-clarity-pill:hover,
 .sira-clarity-dock.is-open .sira-clarity-pill {
-  background: linear-gradient(135deg, #0052ff, #1d4ed8);
+  background: linear-gradient(135deg, rgba(0, 48, 135, 0.95), rgba(0, 82, 255, 0.95));
   border-color: rgba(191, 219, 254, 0.65);
-  transform: translateY(-1px);
+  box-shadow: 0 22px 46px -12px rgba(0, 62, 196, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transform: translateY(-2px) scale(1.025);
   opacity: 1;
 }
-.sira-clarity-dot { color: #38bdf8; font-size: 0.9rem; line-height: 1; }
-.sira-clarity-dock.is-open .sira-clarity-dot { color: #ffffff; }
+.sira-clarity-pill:hover .sira-clarity-dot,
+.sira-clarity-dock.is-open .sira-clarity-dot {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+}
 
 .sira-clarity-panel {
   position: fixed;
   left: 16px;
-  bottom: 64px;
+  bottom: 74px;
   width: min(344px, calc(100vw - 32px));
   max-width: calc(100vw - 32px);
   box-sizing: border-box;
-  background: rgba(255, 255, 255, 0.98);
+  background: rgba(255, 255, 255, 0.97);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
   border: 1px solid rgba(15, 23, 42, 0.11);
   border-radius: 22px;
   padding: 16px;
-  box-shadow: 0 28px 68px -14px rgba(6, 17, 43, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+  box-shadow: 0 28px 68px -14px rgba(6, 17, 43, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.85) inset;
   display: none;
   opacity: 0;
   transform: translate3d(0, 10px, 0) scale(0.98);
   transform-origin: left bottom;
   transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 961;
+  z-index: 965;
+}
+
+/* ============================================================================
+   SIR A BROWSER FRAMELESS AUTO-ICON MODE (v13.10)
+   Auto-collapses BOTH corner docks (Clarity & Voice + Sir A Live Chat) into
+   matched 46x46px liquid-glass circular icons aligned cleanly beside the
+   centered floating frameless dock — NEVER expanding sideways or overlapping.
+   ============================================================================ */
+html.sira-browser-frameless .sira-clarity-dock,
+html[data-sira-frameless="1"] .sira-clarity-dock,
+body.sira-frameless-compact .sira-clarity-dock {
+  left: 16px !important;
+  bottom: 27px !important;
+}
+html.sira-browser-frameless .sira-clarity-pill,
+html[data-sira-frameless="1"] .sira-clarity-pill,
+body.sira-frameless-compact .sira-clarity-pill {
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg, rgba(9, 24, 58, 0.84), rgba(0, 56, 168, 0.88)) !important;
+  border: 1px solid rgba(186, 230, 253, 0.42) !important;
+  box-shadow: 0 12px 30px -8px rgba(0, 14, 42, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
+  opacity: 0.96 !important;
+}
+html.sira-browser-frameless .sira-clarity-pill .sira-clarity-label,
+html[data-sira-frameless="1"] .sira-clarity-pill .sira-clarity-label,
+body.sira-frameless-compact .sira-clarity-pill .sira-clarity-label {
+  display: none !important;
+}
+html.sira-browser-frameless .sira-clarity-pill .sira-clarity-dot,
+html[data-sira-frameless="1"] .sira-clarity-pill .sira-clarity-dot,
+body.sira-frameless-compact .sira-clarity-pill .sira-clarity-dot {
+  width: 34px !important;
+  height: 34px !important;
+  font-size: 1.05rem !important;
+  border-color: rgba(186, 230, 253, 0.42) !important;
+}
+html.sira-browser-frameless .sira-clarity-panel,
+html[data-sira-frameless="1"] .sira-clarity-panel,
+body.sira-frameless-compact .sira-clarity-panel {
+  left: 16px !important;
+  bottom: 98px !important;
+}
+
+html.sira-browser-frameless .sira-chat-launcher,
+html[data-sira-frameless="1"] .sira-chat-launcher,
+body.sira-frameless-compact .sira-chat-launcher {
+  right: 16px !important;
+  bottom: 27px !important;
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  padding: 3px !important;
+  gap: 0 !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg, rgba(9, 24, 58, 0.84), rgba(0, 56, 168, 0.88)) !important;
+  border: 1px solid rgba(186, 230, 253, 0.42) !important;
+  box-shadow: 0 12px 30px -8px rgba(0, 14, 42, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
+  opacity: 0.96 !important;
+}
+html.sira-browser-frameless .sira-chat-launcher .sira-chat-ltext,
+html[data-sira-frameless="1"] .sira-chat-launcher .sira-chat-ltext,
+body.sira-frameless-compact .sira-chat-launcher .sira-chat-ltext {
+  display: none !important;
+}
+html.sira-browser-frameless .sira-chat-dock,
+html[data-sira-frameless="1"] .sira-chat-dock,
+body.sira-frameless-compact .sira-chat-dock {
+  right: 16px !important;
+  bottom: 98px !important;
+}
+html.sira-browser-frameless .toast,
+html[data-sira-frameless="1"] .toast,
+body.sira-frameless-compact .toast {
+  bottom: 100px !important;
+}
+html.sira-browser-frameless .sv-bottom-sheet,
+html[data-sira-frameless="1"] .sv-bottom-sheet,
+body.sira-frameless-compact .sv-bottom-sheet {
+  bottom: 98px !important;
+  max-height: min(76vh, 690px) !important;
+}
+
+/* Elegant upward-floating liquid-glass tooltips on hover in Frameless Mode (never expands sideways into dock!) */
+html.sira-browser-frameless .sira-clarity-pill[data-tooltip]::after,
+html[data-sira-frameless="1"] .sira-clarity-pill[data-tooltip]::after,
+body.sira-frameless-compact .sira-clarity-pill[data-tooltip]::after,
+html.sira-browser-frameless .sira-chat-launcher[data-tooltip]::after,
+html[data-sira-frameless="1"] .sira-chat-launcher[data-tooltip]::after,
+body.sira-frameless-compact .sira-chat-launcher[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(6, 17, 43, 0.92);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(186, 230, 253, 0.32);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px -8px rgba(0, 12, 38, 0.52);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+html.sira-browser-frameless .sira-clarity-pill[data-tooltip]::after,
+html[data-sira-frameless="1"] .sira-clarity-pill[data-tooltip]::after,
+body.sira-frameless-compact .sira-clarity-pill[data-tooltip]::after {
+  left: 0;
+}
+html.sira-browser-frameless .sira-chat-launcher[data-tooltip]::after,
+html[data-sira-frameless="1"] .sira-chat-launcher[data-tooltip]::after,
+body.sira-frameless-compact .sira-chat-launcher[data-tooltip]::after {
+  right: 0;
+}
+html.sira-browser-frameless .sira-clarity-pill:hover::after,
+html[data-sira-frameless="1"] .sira-clarity-pill:hover::after,
+body.sira-frameless-compact .sira-clarity-pill:hover::after,
+html.sira-browser-frameless .sira-chat-launcher:hover::after,
+html[data-sira-frameless="1"] .sira-chat-launcher:hover::after,
+body.sira-frameless-compact .sira-chat-launcher:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+html.sira-browser-frameless .sira-clarity-dock.is-open .sira-clarity-pill::after,
+html[data-sira-frameless="1"] .sira-clarity-dock.is-open .sira-clarity-pill::after,
+body.sira-frameless-compact .sira-clarity-dock.is-open .sira-clarity-pill::after {
+  opacity: 0 !important;
+}
+
+/* Narrow / split-screen Frameless windows: glide both icons cleanly ABOVE the 72px frameless dock */
+@media (max-width: 1139px) {
+  html.sira-browser-frameless .sira-clarity-dock,
+  html[data-sira-frameless="1"] .sira-clarity-dock,
+  body.sira-frameless-compact .sira-clarity-dock,
+  html.sira-browser-frameless .sira-chat-launcher,
+  html[data-sira-frameless="1"] .sira-chat-launcher,
+  body.sira-frameless-compact .sira-chat-launcher {
+    bottom: 98px !important;
+  }
+  html.sira-browser-frameless .sira-clarity-panel,
+  html[data-sira-frameless="1"] .sira-clarity-panel,
+  body.sira-frameless-compact .sira-clarity-panel,
+  html.sira-browser-frameless .sira-chat-dock,
+  html[data-sira-frameless="1"] .sira-chat-dock,
+  body.sira-frameless-compact .sira-chat-dock {
+    bottom: 154px !important;
+  }
+}
+
+/* Mobile / compact screens: also keep both corner buttons tidy circular icons */
+@media (max-width: 640px) {
+  .sira-clarity-pill {
+    width: 44px; height: 44px; padding: 0; gap: 0; justify-content: center;
+  }
+  .sira-clarity-label { display: none; }
+  .sira-chat-launcher {
+    width: 44px; height: 44px; padding: 3px; gap: 0; justify-content: center;
+  }
+  .sira-chat-ltext { display: none; }
 }
 .sira-clarity-panel.open {
   display: block;

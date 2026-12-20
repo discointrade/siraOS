@@ -832,7 +832,7 @@
 
     const holder = document.createElement('div');
     holder.innerHTML = `
-      <button type="button" class="sira-chat-launcher" id="siraChatLauncher" aria-label="Open ONE Passport Live Messenger with Sir A">
+      <button type="button" class="sira-chat-launcher" id="siraChatLauncher" data-tooltip="Live Chat · Sir A" title="1Passport · Sir A Live Chat &amp; Support" aria-label="Open ONE Passport Live Messenger with Sir A">
         <span class="sira-chat-av-wrap">
           <img src="${root}images/nosakhare-alex-usiomoifo.jpg" alt="Sir A · ONE Passport">
           <span class="sira-chat-online" aria-hidden="true"></span>

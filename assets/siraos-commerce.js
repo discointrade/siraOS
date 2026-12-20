@@ -1886,9 +1886,9 @@
     dock.id = 'siraClarityDock';
     dock.className = 'sira-clarity-dock';
     dock.innerHTML = `
-      <button type="button" class="sira-clarity-pill" id="siraClarityToggle" aria-expanded="false" aria-label="Open Adaptive Clarity and Voice Reader">
-        <span class="sira-clarity-dot">✦</span>
-        <span>Clarity &amp; Voice</span>
+      <button type="button" class="sira-clarity-pill" id="siraClarityToggle" data-tooltip="Clarity &amp; Voice" title="Clarity &amp; Voice — Display Comfort &amp; Audio Reader" aria-expanded="false" aria-label="Open Adaptive Clarity and Voice Reader">
+        <span class="sira-clarity-dot" aria-hidden="true">✦</span>
+        <span class="sira-clarity-label">Clarity &amp; Voice</span>
       </button>
       <div class="sira-clarity-panel" id="siraClarityPanel" role="dialog" aria-label="Clarity and Voice Controls">
         <div class="sira-clarity-head">
@@ -2875,6 +2875,42 @@
     };
     window.addEventListener('scroll', syncScrollTuck, { passive: true });
     syncScrollTuck();
+
+    // Auto-toggle Clarity & Voice + Live Chat to crisp circular icons in Sir A Browser Frameless Mode
+    const syncFramelessCompactMode = (forcedState) => {
+      const root = document.documentElement;
+      let isFrameless = false;
+      if (typeof forcedState === 'boolean') {
+        isFrameless = forcedState;
+      } else {
+        const qp = new URLSearchParams(window.location.search || '');
+        const dmStandalone = window.matchMedia && (
+          window.matchMedia('(display-mode: fullscreen)').matches ||
+          window.matchMedia('(display-mode: standalone)').matches
+        );
+        isFrameless = Boolean(
+          window.__siraFrameless === true ||
+          root.dataset.siraFrameless === '1' ||
+          root.classList.contains('sira-browser-frameless') ||
+          qp.get('frameless') === '1' ||
+          dmStandalone
+        );
+      }
+      root.classList.toggle('sira-browser-frameless', isFrameless);
+      if (isFrameless) root.dataset.siraFrameless = '1';
+      else if (typeof forcedState === 'boolean') root.dataset.siraFrameless = '0';
+      if (document.body) document.body.classList.toggle('sira-frameless-compact', isFrameless);
+    };
+    window.addEventListener('sira:frameless-change', (ev) => {
+      const val = ev && ev.detail && typeof ev.detail.frameless === 'boolean' ? ev.detail.frameless : undefined;
+      syncFramelessCompactMode(val);
+    });
+    if (window.matchMedia) {
+      ['(display-mode: fullscreen)', '(display-mode: standalone)'].forEach((q) => {
+        try { window.matchMedia(q).addEventListener('change', () => syncFramelessCompactMode()); } catch (_) {}
+      });
+    }
+    syncFramelessCompactMode();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFlagshipV1013);
   else initFlagshipV1013();
