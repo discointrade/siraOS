@@ -2005,26 +2005,50 @@
     }));
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let lastHeaderScrolled = null;
+    let lastChoreoY = -1;
+    let lastChoreoVw = -1;
+    const revealPool = new Set(Array.from(document.querySelectorAll('.reveal:not(.in), [data-reveal]:not(.in)')));
 
-    function runScrollChoreography() {
+    function runScrollChoreography(forceRun) {
       const y = window.scrollY || 0;
       const vh = window.innerHeight || 900;
       const vw = window.innerWidth || 1280;
+      if (!forceRun && y === lastChoreoY && vw === lastChoreoVw) return;
+      lastChoreoY = y;
+      lastChoreoVw = vw;
+
+      // Batch ALL layout reads strictly BEFORE any DOM writes (zero forced reflow / layout thrash!)
+      const pRects = parallaxEls.map(el => el.getBoundingClientRect());
+      const eRects = expandEntries.map(x => x.el.getBoundingClientRect());
+      const sRects = splitEntries.map(x => x.el.getBoundingClientRect());
+      const zRects = zoomBandEntries.map(x => x.el.getBoundingClientRect());
+      const cRects = (stackEntries.length && vw > 900) ? stackEntries.map(x => x.el.getBoundingClientRect()) : [];
+      const toRevealNow = [];
+      if (revealPool.size > 0) {
+        revealPool.forEach(el => {
+          if (el.classList.contains('in')) { revealPool.delete(el); return; }
+          const r = el.getBoundingClientRect();
+          if (r.top < vh * 1.25 && r.bottom > -200) {
+            toRevealNow.push(el);
+            revealPool.delete(el);
+          }
+        });
+      }
 
       const isScrolled = y > 20;
       if (header && isScrolled !== lastHeaderScrolled) {
         lastHeaderScrolled = isScrolled;
         header.classList.toggle('scrolled', isScrolled);
       }
-      if (reducedMotion || document.documentElement.classList.contains('sira-a11y-calm')) return;
 
-      // Batch all layout reads BEFORE any writes (zero layout thrash!) and write direct
-      // compositor-only transform/opacity on leaf GPU nodes (zero parent CSS-var subtree recalc!).
-      const pRects = parallaxEls.map(el => el.getBoundingClientRect());
-      const eRects = expandEntries.map(x => x.el.getBoundingClientRect());
-      const sRects = splitEntries.map(x => x.el.getBoundingClientRect());
-      const zRects = zoomBandEntries.map(x => x.el.getBoundingClientRect());
-      const cRects = (stackEntries.length && vw > 900) ? stackEntries.map(x => x.el.getBoundingClientRect()) : [];
+      for (let i = 0; i < toRevealNow.length; i++) {
+        const el = toRevealNow[i];
+        el.classList.add('in');
+        el.querySelectorAll('[data-count-to]').forEach(animateCounter);
+        if (el.hasAttribute('data-count-to')) animateCounter(el);
+      }
+
+      if (reducedMotion || document.documentElement.classList.contains('sira-a11y-calm')) return;
 
       for (let i = 0; i < parallaxEls.length; i++) {
         const rect = pRects[i];
@@ -2101,16 +2125,6 @@
         }
       }
 
-      // Guarantee no [data-reveal] section ever stays hidden even after instant jump-scrolls
-      document.querySelectorAll('.reveal:not(.in), [data-reveal]:not(.in)').forEach(el => {
-        const r = el.getBoundingClientRect();
-        if (r.top < vh * 1.25 && r.bottom > -200) {
-          el.classList.add('in');
-          el.querySelectorAll('[data-count-to]').forEach(animateCounter);
-          if (el.hasAttribute('data-count-to')) animateCounter(el);
-        }
-      });
-
       if (cRects.length) {
         for (let i = 0; i < stackEntries.length; i++) {
           const rect = cRects[i];
@@ -2125,19 +2139,24 @@
               const overlap = Math.max(0, Math.min(1, (rect.bottom - nRect.top) / Math.max(1, rect.height)));
               const scale = 1 - overlap * 0.068;
               const liftY = -(overlap * 10);
-              const bright = 1 - overlap * 0.14;
               item.inner.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-              item.inner.style.filter = `brightness(${bright.toFixed(3)})`;
+              // Pause completely covered stack card video so only the visible card decodes hardware video (60fps!)
+              if (item.media && item.media.tagName === 'VIDEO') {
+                if (overlap >= 0.88 && !item.media.paused) {
+                  try { item.media.pause(); } catch (_) {}
+                } else if (overlap < 0.75 && item.media.paused && !document.hidden) {
+                  try { const p = item.media.play(); if (p && p.catch) p.catch(() => {}); } catch (_) {}
+                }
+              }
             } else {
               item.inner.style.transform = 'translate3d(0, 0, 0) scale(1)';
-              item.inner.style.filter = 'brightness(1)';
             }
           }
         }
       } else if (stackEntries.length) {
         for (let i = 0; i < stackEntries.length; i++) {
           const item = stackEntries[i];
-          if (item.inner) { item.inner.style.transform = ''; item.inner.style.filter = ''; }
+          if (item.inner) { item.inner.style.transform = ''; }
           if (item.media) item.media.style.transform = '';
         }
       }
@@ -2184,7 +2203,7 @@
             if (en.isIntersecting && !document.hidden) { visibleVideos.add(v); safePlay(v); }
             else { visibleVideos.delete(v); if (!v.paused) { try { v.pause(); } catch (_) {} } }
           });
-        }, { rootMargin: '220px 0px', threshold: 0.01 });
+        }, { rootMargin: '80px 0px', threshold: 0.02 });
         bgVideos.forEach(v => vio.observe(v));
       } else safePlay(bgVideos[0]);
       document.addEventListener('visibilitychange', () => {
@@ -2196,14 +2215,15 @@
     initDownloadTelemetryTracker();
 
     let scrollTick = false;
-    function scheduleScrollUpdate() {
+    function scheduleScrollUpdate(ev) {
       if (scrollTick) return;
       scrollTick = true;
-      requestAnimationFrame(() => { runScrollChoreography(); scrollTick = false; });
+      const forceRun = Boolean(ev && ev.type === 'resize');
+      requestAnimationFrame(() => { runScrollChoreography(forceRun); scrollTick = false; });
     }
     window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
     window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
-    runScrollChoreography();
+    runScrollChoreography(true);
 
     document.querySelectorAll('.curr-select').forEach(sel => {
       sel.value = currency;
