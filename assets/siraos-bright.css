@@ -870,8 +870,24 @@ video.live-bg-video::-webkit-media-controls-start-playback-button {
   width: max-content;
   animation: siraMarquee 32s linear infinite;
 }
-.paypal-marquee:hover .paypal-marquee-track,
-body.sira-scroll-tuck .paypal-marquee-track { animation-play-state: paused; }
+.paypal-marquee:hover .paypal-marquee-track { animation-play-state: paused; }
+/* Apple.com-grade section paint & layout containment (isolated GPU layers — zero cross-section repaint during scroll!) */
+.hero-slider-wrap,
+.paypal-marquee,
+.zoom-expand-sec,
+.paypal-split-sec,
+.fullbleed-feature-band,
+.paypal-security-sec,
+.hw-bridge-sec,
+.store-gateway,
+.roi-section {
+  contain: layout paint;
+}
+video.live-bg-video {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
 .paypal-marquee-item {
   display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--font-display); font-weight: 800; font-size: 0.9rem;

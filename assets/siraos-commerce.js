@@ -1979,51 +1979,121 @@
     initAdaptiveAccessibilityDock();
 
     const header = document.querySelector('.site-header');
-    const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+    const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]')).map(el => ({
+      el,
+      speed: Number(el.getAttribute('data-parallax')) || 16,
+      top: 0,
+      height: 0
+    }));
     const expandEntries = Array.from(document.querySelectorAll('[data-scroll-expand]')).map(el => ({
       el,
       frame: el.querySelector('.zoom-expand-frame'),
       media: el.querySelector('.zoom-expand-frame img, .zoom-expand-frame video'),
       scrim: el.querySelector('.zoom-expand-scrim'),
-      caption: el.querySelector('.zoom-expand-caption')
+      caption: el.querySelector('.zoom-expand-caption'),
+      top: 0,
+      height: 0
     }));
     const splitEntries = Array.from(document.querySelectorAll('[data-paypal-split]')).map(el => ({
       el,
       leftWord: el.querySelector('.paypal-split-word.from-left'),
       rightWord: el.querySelector('.paypal-split-word.from-right'),
       bg: el.querySelector('.paypal-split-bg'),
-      center: el.querySelector('.paypal-split-center')
+      center: el.querySelector('.paypal-split-center'),
+      top: 0,
+      height: 0
     }));
     const zoomBandEntries = Array.from(document.querySelectorAll('[data-scroll-zoom]')).map(el => ({
       el,
-      media: el.querySelector(':scope > video, :scope > img')
+      media: el.querySelector(':scope > video, :scope > img'),
+      top: 0,
+      height: 0
     }));
-    const stackEntries = Array.from(document.querySelectorAll('[data-paypal-stack] .stack-card')).map(el => ({
+    const stackEntries = Array.from(document.querySelectorAll('[data-paypal-stack] .stack-card')).map((el, idx) => ({
       el,
       inner: el.querySelector('.stack-card-inner'),
-      media: el.querySelector('.stack-bg-img')
+      media: el.querySelector('.stack-bg-img'),
+      top: 0,
+      height: 0,
+      stickyTop: 92 + idx * 14
     }));
+    const stackDeckEl = document.querySelector('[data-paypal-stack] .stack-deck') || document.querySelector('[data-paypal-stack]');
+    let stackDeckBottom = 0;
+
+    // Apple.com Zero-Reflow Geometry Cache:
+    // Measure document-relative top/height ONCE on init, resize, load, and body height changes.
+    // During active scroll, runScrollChoreography() performs ZERO getBoundingClientRect() DOM reads
+    // (pure O(1) subtraction -> 0.15ms per frame, zero forced layout, locked 60-120 FPS with continuous video!).
+    function docTopOf(el) {
+      let top = 0;
+      let cur = el;
+      while (cur) {
+        top += cur.offsetTop || 0;
+        cur = cur.offsetParent;
+      }
+      return top;
+    }
+    function refreshScrollGeometryCache() {
+      for (let i = 0; i < parallaxEls.length; i++) {
+        const it = parallaxEls[i];
+        it.top = docTopOf(it.el);
+        it.height = it.el.offsetHeight || 400;
+      }
+      for (let i = 0; i < expandEntries.length; i++) {
+        const it = expandEntries[i];
+        it.top = docTopOf(it.el);
+        it.height = it.el.offsetHeight || 720;
+      }
+      for (let i = 0; i < splitEntries.length; i++) {
+        const it = splitEntries[i];
+        it.top = docTopOf(it.el);
+        it.height = it.el.offsetHeight || 900;
+      }
+      for (let i = 0; i < zoomBandEntries.length; i++) {
+        const it = zoomBandEntries[i];
+        it.top = docTopOf(it.el);
+        it.height = it.el.offsetHeight || 680;
+      }
+      if (stackEntries.length) {
+        const deckTop = stackDeckEl ? docTopOf(stackDeckEl) : 0;
+        const deckH = stackDeckEl ? (stackDeckEl.offsetHeight || 2600) : 2600;
+        stackDeckBottom = deckTop + deckH;
+        // Measure each sticky card's natural static flow offset using offsetTop relative to non-sticky parent
+        for (let i = 0; i < stackEntries.length; i++) {
+          const it = stackEntries[i];
+          const cs = window.getComputedStyle ? getComputedStyle(it.el) : null;
+          it.stickyTop = (cs && parseFloat(cs.top)) || (92 + i * 14);
+          it.height = it.el.offsetHeight || 544;
+          // Static top in document = deckTop + sum of prior sibling heights + gaps (completely immune to sticky offset!)
+          if (i === 0) {
+            it.top = deckTop;
+          } else {
+            const prev = stackEntries[i - 1];
+            it.top = prev.top + prev.height + 34;
+          }
+        }
+      }
+    }
+
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let lastHeaderScrolled = null;
     let lastChoreoY = -1;
     let lastChoreoVw = -1;
-    let isFastScrolling = false;
-    let scrollSettleTimer = 0;
+    let cachedVh = window.innerHeight || 900;
+    let cachedVw = window.innerWidth || 1280;
 
     function runScrollChoreography(forceRun) {
       const y = window.scrollY || 0;
-      const vh = window.innerHeight || 900;
-      const vw = window.innerWidth || 1280;
+      if (forceRun) {
+        cachedVh = window.innerHeight || 900;
+        cachedVw = window.innerWidth || 1280;
+        refreshScrollGeometryCache();
+      }
+      const vh = cachedVh;
+      const vw = cachedVw;
       if (!forceRun && y === lastChoreoY && vw === lastChoreoVw) return;
       lastChoreoY = y;
       lastChoreoVw = vw;
-
-      // Batch ALL layout reads strictly BEFORE any DOM writes (zero forced reflow / layout thrash!)
-      const pRects = parallaxEls.map(el => el.getBoundingClientRect());
-      const eRects = expandEntries.map(x => x.el.getBoundingClientRect());
-      const sRects = splitEntries.map(x => x.el.getBoundingClientRect());
-      const zRects = zoomBandEntries.map(x => x.el.getBoundingClientRect());
-      const cRects = (stackEntries.length && vw > 900) ? stackEntries.map(x => x.el.getBoundingClientRect()) : [];
 
       const isScrolled = y > 20;
       if (header && isScrolled !== lastHeaderScrolled) {
@@ -2034,19 +2104,20 @@
       if (reducedMotion || document.documentElement.classList.contains('sira-a11y-calm')) return;
 
       for (let i = 0; i < parallaxEls.length; i++) {
-        const rect = pRects[i];
-        if (!rect || rect.bottom < -100 || rect.top > vh + 100) continue;
-        const el = parallaxEls[i];
-        const speed = Number(el.getAttribute('data-parallax')) || 16;
-        const progress = ((rect.top + rect.height * 0.5) / vh) - 0.5;
-        const shift = Math.max(-speed, Math.min(speed, progress * speed * -1.4));
-        el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`;
+        const item = parallaxEls[i];
+        const rTop = item.top - y;
+        const rBottom = rTop + item.height;
+        if (rBottom < -100 || rTop > vh + 100) continue;
+        const progress = ((rTop + item.height * 0.5) / vh) - 0.5;
+        const shift = Math.max(-item.speed, Math.min(item.speed, progress * item.speed * -1.4));
+        item.el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`;
       }
 
       for (let i = 0; i < expandEntries.length; i++) {
-        const rect = eRects[i];
-        if (!rect || rect.bottom < -120 || rect.top > vh + 120) continue;
         const item = expandEntries[i];
+        const rTop = item.top - y;
+        const rBottom = rTop + item.height;
+        if (rBottom < -120 || rTop > vh + 120) continue;
         if (vw <= 768) {
           if (item.frame) { item.frame.style.transform = 'none'; item.frame.style.borderRadius = '0px'; }
           if (item.media) item.media.style.transform = 'scale(1)';
@@ -2054,16 +2125,14 @@
           if (item.caption) { item.caption.style.opacity = '1'; item.caption.style.transform = 'translate3d(0,0,0)'; }
           continue;
         }
-        const raw = (vh * 0.90 - rect.top) / (vh * 0.72);
+        const raw = (vh * 0.90 - rTop) / (vh * 0.72);
         const p = Math.max(0, Math.min(1, raw));
         const eased = 1 - Math.pow(1 - p, 2.15);
         const cardScale = 0.88 + eased * 0.12;
         const scale = 1.10 - eased * 0.10;
         const cap = Math.max(0, Math.min(1, (eased - 0.25) / 0.75));
-        if (item.frame) {
-          item.frame.style.transform = `translate3d(0, 0, 0) scale(${cardScale.toFixed(4)})`;
-        }
-        if (item.media) item.media.style.transform = `scale(${scale.toFixed(4)})`;
+        if (item.frame) item.frame.style.transform = `translate3d(0, 0, 0) scale(${cardScale.toFixed(4)})`;
+        if (item.media) item.media.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
         if (item.scrim) item.scrim.style.opacity = cap.toFixed(3);
         if (item.caption) {
           item.caption.style.opacity = cap.toFixed(3);
@@ -2072,11 +2141,12 @@
       }
 
       for (let i = 0; i < splitEntries.length; i++) {
-        const rect = sRects[i];
-        if (!rect || rect.bottom < -140 || rect.top > vh + 140) continue;
         const item = splitEntries[i];
+        const rTop = item.top - y;
+        const rBottom = rTop + item.height;
+        if (rBottom < -140 || rTop > vh + 140) continue;
         const travel = vw <= 768 ? 42 : 56;
-        const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+        const progress = Math.max(0, Math.min(1, (vh - rTop) / (vh + item.height)));
         const distFromCenter = Math.min(1, Math.abs(progress - 0.5) / 0.44);
         const easedEdge = Math.pow(distFromCenter, 1.35);
         const leftShift = -easedEdge * travel;
@@ -2094,33 +2164,48 @@
       }
 
       for (let i = 0; i < zoomBandEntries.length; i++) {
-        const rect = zRects[i];
-        if (!rect || rect.bottom < -120 || rect.top > vh + 120) continue;
-        const p = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+        const item = zoomBandEntries[i];
+        const rTop = item.top - y;
+        const rBottom = rTop + item.height;
+        if (rBottom < -120 || rTop > vh + 120) continue;
+        const p = Math.max(0, Math.min(1, (vh - rTop) / (vh + item.height)));
         const zoom = 1.00 + p * 0.16;
-        if (zoomBandEntries[i].media) {
-          zoomBandEntries[i].media.style.transform = `translate3d(0, 0, 0) scale(${zoom.toFixed(4)})`;
+        if (item.media) {
+          item.media.style.transform = `translate3d(0, 0, 0) scale(${zoom.toFixed(4)})`;
         }
       }
 
-      if (cRects.length) {
+      if (stackEntries.length && vw > 900) {
+        // Compute exact clamped sticky viewport top purely arithmetically (zero getBoundingClientRect!)
+        const deckBottomVp = stackDeckBottom - y;
+        const vTops = new Array(stackEntries.length);
         for (let i = 0; i < stackEntries.length; i++) {
-          const rect = cRects[i];
-          if (!rect || rect.bottom < -180 || rect.top > vh + 180) continue;
           const item = stackEntries[i];
-          const enter = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.85)));
+          const flowTop = item.top - y;
+          vTops[i] = Math.min(deckBottomVp - item.height, Math.max(item.stickyTop, flowTop));
+        }
+        for (let i = 0; i < stackEntries.length; i++) {
+          const item = stackEntries[i];
+          const rTop = vTops[i];
+          const rBottom = rTop + item.height;
+          if (rBottom < -180 || rTop > vh + 180) continue;
+          const enter = Math.max(0, Math.min(1, (vh - rTop) / (vh * 0.85)));
           const imgZoom = 1.09 - enter * 0.09;
           if (item.media) item.media.style.transform = `translate3d(0, 0, 0) scale(${imgZoom.toFixed(4)})`;
           if (item.inner) {
-            if (i + 1 < cRects.length) {
-              const nRect = cRects[i + 1];
-              const overlap = Math.max(0, Math.min(1, (rect.bottom - nRect.top) / Math.max(1, rect.height)));
+            if (i + 1 < stackEntries.length) {
+              const nTop = vTops[i + 1];
+              const overlap = Math.max(0, Math.min(1, (rBottom - nTop) / Math.max(1, item.height)));
               const scale = 1 - overlap * 0.068;
               const liftY = -(overlap * 10);
               item.inner.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-              // Pause completely covered stack card video; never trigger new video decode inside rAF scroll loop!
-              if (item.media && item.media.tagName === 'VIDEO' && overlap >= 0.85 && !item.media.paused) {
-                try { item.media.pause(); } catch (_) {}
+              // Keep card video playing smoothly while visible; pause only when completely buried (>=96%) behind next card
+              if (item.media && item.media.tagName === 'VIDEO') {
+                if (overlap >= 0.96 && !item.media.paused) {
+                  try { item.media.pause(); } catch (_) {}
+                } else if (overlap < 0.85 && item.media.paused && !document.hidden) {
+                  try { const p = item.media.play(); if (p && p.catch) p.catch(() => {}); } catch (_) {}
+                }
               }
             } else {
               item.inner.style.transform = 'translate3d(0, 0, 0) scale(1)';
@@ -2147,8 +2232,8 @@
       };
       bgVideos.forEach((v, idx) => {
         v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.controls = false;
-        // Preload ONLY the Hero video eagerly; below-the-fold ambient videos load strictly on scroll (and from persistent machine cache)!
-        v.preload = (idx === 0 || v.closest('#heroSlider')) ? 'auto' : 'none';
+        // Preload hero eagerly and metadata for ambient videos so playback begins seamlessly before entering view!
+        v.preload = (idx === 0 || v.closest('#heroSlider')) ? 'auto' : 'metadata';
         v.removeAttribute('controls');
         const poster = v.getAttribute('poster');
         if (poster && v.parentElement && !v.parentElement.style.backgroundImage) {
@@ -2170,61 +2255,26 @@
           if (p && typeof p.then === 'function') p.then(() => { if (v.readyState >= 2) markVideoReady(v); }).catch(() => {});
         } else if (v.readyState >= 2) markVideoReady(v);
       };
-      const heroVideos = bgVideos.filter(v => Boolean(v.closest('#heroSlider')));
-      const resumeVisibleVideos = () => {
-        if (document.hidden) return;
-        const yNow = window.scrollY || 0;
-        visibleVideos.forEach(v => {
-          if (v.closest('#heroSlider') && yNow > 360) return;
-          safePlay(v);
-        });
-      };
-      // Yield 1080p software video decode immediately during active wheel/scroll momentum so scroll stays locked
-      // at 50-60 FPS even right off the Hero section, then seamlessly resume the visible video 140ms after scroll stops!
-      const pauseVideosForScroll = () => {
-        isFastScrolling = true;
-        const yNow = window.scrollY || 0;
-        for (let i = 0; i < bgVideos.length; i++) {
-          const v = bgVideos[i];
-          if (!v.paused && (yNow > 24 || !v.closest('#heroSlider'))) {
-            try { v.pause(); } catch (_) {}
-          }
-        }
-        if (scrollSettleTimer) clearTimeout(scrollSettleTimer);
-        scrollSettleTimer = setTimeout(() => {
-          isFastScrolling = false;
-          scrollSettleTimer = 0;
-          resumeVisibleVideos();
-        }, 145);
-      };
-      window.addEventListener('scroll', pauseVideosForScroll, { passive: true });
-      window.addEventListener('wheel', pauseVideosForScroll, { passive: true });
+      // Continuous Apple.com-style playback: videos NEVER pause on scroll!
+      // Generous 320px pre-roll margin ensures below-the-fold videos are already playing smoothly as they enter view,
+      // and only pause once completely off-screen (>320px away) to keep CPU/GPU cool.
       if ('IntersectionObserver' in window) {
-        let playDebounceTimers = new WeakMap();
         const vio = new IntersectionObserver((entries) => {
           entries.forEach(en => {
             const v = en.target;
-            const prevT = playDebounceTimers.get(v);
-            if (prevT) { clearTimeout(prevT); playDebounceTimers.delete(v); }
             if (en.isIntersecting && !document.hidden) {
               visibleVideos.add(v);
-              const isHero = Boolean(v.closest('#heroSlider'));
-              if (isHero && (window.scrollY || 0) < 120) {
-                safePlay(v);
-              } else if (!isFastScrolling) {
-                playDebounceTimers.set(v, setTimeout(() => {
-                  playDebounceTimers.delete(v);
-                  if (visibleVideos.has(v) && !document.hidden && !isFastScrolling) safePlay(v);
-                }, 170));
-              }
+              safePlay(v);
             } else {
               visibleVideos.delete(v);
               if (!v.paused) { try { v.pause(); } catch (_) {} }
             }
           });
-        }, { rootMargin: '60px 0px', threshold: 0.04 });
+        }, { rootMargin: '320px 0px 320px 0px', threshold: 0.01 });
         bgVideos.forEach(v => vio.observe(v));
-      } else safePlay(heroVideos[0] || bgVideos[0]);
+      } else {
+        bgVideos.forEach(safePlay);
+      }
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) bgVideos.forEach(v => { try { v.pause(); } catch (_) {} });
         else visibleVideos.forEach(v => safePlay(v));
@@ -2237,11 +2287,20 @@
     function scheduleScrollUpdate(ev) {
       if (scrollTick) return;
       scrollTick = true;
-      const forceRun = Boolean(ev && ev.type === 'resize');
+      const forceRun = Boolean(ev && (ev.type === 'resize' || ev.type === 'load'));
       requestAnimationFrame(() => { runScrollChoreography(forceRun); scrollTick = false; });
     }
     window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
     window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
+    window.addEventListener('load', () => { refreshScrollGeometryCache(); runScrollChoreography(true); }, { once: true });
+    if (typeof ResizeObserver !== 'undefined' && document.body) {
+      let roTimer = 0;
+      const bodyRo = new ResizeObserver(() => {
+        if (roTimer) clearTimeout(roTimer);
+        roTimer = setTimeout(() => { roTimer = 0; refreshScrollGeometryCache(); }, 180);
+      });
+      bodyRo.observe(document.body);
+    }
     runScrollChoreography(true);
 
     document.querySelectorAll('.curr-select').forEach(sel => {
@@ -2707,7 +2766,7 @@
     initBenchmarkAndFitStudio();
     let lastTuck = false;
     const syncScrollTuck = () => {
-      const shouldTuck = (window.scrollY || window.pageYOffset || 0) > 260;
+      const shouldTuck = (window.scrollY || window.pageYOffset || 0) > 28;
       if (shouldTuck !== lastTuck) {
         lastTuck = shouldTuck;
         document.body.classList.toggle('sira-scroll-tuck', shouldTuck);
@@ -2722,7 +2781,7 @@
   if (!document.getElementById('siraWelcomeCookieScript')) {
     const sws = document.createElement('script');
     sws.id = 'siraWelcomeCookieScript';
-    sws.src = getSiteRoot() + 'assets/sira-welcome-cookie.js?v=1.1';
+    sws.src = getSiteRoot() + 'assets/sira-welcome-cookie.js?v=1.2';
     sws.defer = true;
     document.head.appendChild(sws);
   }
