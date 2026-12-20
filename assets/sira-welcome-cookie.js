@@ -109,9 +109,7 @@
       .sw-card {
         width: 100%;
         max-width: 540px;
-        background: rgba(11, 22, 48, 0.72);
-        backdrop-filter: blur(24px);
-        -webkit-backdrop-filter: blur(24px);
+        background: rgba(11, 22, 48, 0.94);
         border: 1px solid rgba(148, 194, 255, 0.18);
         border-radius: 28px;
         padding: 34px 30px 26px;
@@ -344,9 +342,7 @@
         position: fixed;
         inset: 0;
         z-index: 99990;
-        background: rgba(3, 8, 22, 0.76);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        background: rgba(3, 8, 22, 0.84);
         display: none;
         align-items: center;
         justify-content: center;

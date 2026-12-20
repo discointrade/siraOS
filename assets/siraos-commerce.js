@@ -2007,7 +2007,8 @@
     let lastHeaderScrolled = null;
     let lastChoreoY = -1;
     let lastChoreoVw = -1;
-    const revealPool = new Set(Array.from(document.querySelectorAll('.reveal:not(.in), [data-reveal]:not(.in)')));
+    let isFastScrolling = false;
+    let scrollSettleTimer = 0;
 
     function runScrollChoreography(forceRun) {
       const y = window.scrollY || 0;
@@ -2023,29 +2024,11 @@
       const sRects = splitEntries.map(x => x.el.getBoundingClientRect());
       const zRects = zoomBandEntries.map(x => x.el.getBoundingClientRect());
       const cRects = (stackEntries.length && vw > 900) ? stackEntries.map(x => x.el.getBoundingClientRect()) : [];
-      const toRevealNow = [];
-      if (revealPool.size > 0) {
-        revealPool.forEach(el => {
-          if (el.classList.contains('in')) { revealPool.delete(el); return; }
-          const r = el.getBoundingClientRect();
-          if (r.top < vh * 1.25 && r.bottom > -200) {
-            toRevealNow.push(el);
-            revealPool.delete(el);
-          }
-        });
-      }
 
       const isScrolled = y > 20;
       if (header && isScrolled !== lastHeaderScrolled) {
         lastHeaderScrolled = isScrolled;
         header.classList.toggle('scrolled', isScrolled);
-      }
-
-      for (let i = 0; i < toRevealNow.length; i++) {
-        const el = toRevealNow[i];
-        el.classList.add('in');
-        el.querySelectorAll('[data-count-to]').forEach(animateCounter);
-        if (el.hasAttribute('data-count-to')) animateCounter(el);
       }
 
       if (reducedMotion || document.documentElement.classList.contains('sira-a11y-calm')) return;
@@ -2135,13 +2118,9 @@
               const scale = 1 - overlap * 0.068;
               const liftY = -(overlap * 10);
               item.inner.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-              // Pause completely covered stack card video so only the visible card decodes hardware video (60fps!)
-              if (item.media && item.media.tagName === 'VIDEO') {
-                if (overlap >= 0.88 && !item.media.paused) {
-                  try { item.media.pause(); } catch (_) {}
-                } else if (overlap < 0.75 && item.media.paused && !document.hidden) {
-                  try { const p = item.media.play(); if (p && p.catch) p.catch(() => {}); } catch (_) {}
-                }
+              // Pause completely covered stack card video; never trigger new video decode inside rAF scroll loop!
+              if (item.media && item.media.tagName === 'VIDEO' && overlap >= 0.85 && !item.media.paused) {
+                try { item.media.pause(); } catch (_) {}
               }
             } else {
               item.inner.style.transform = 'translate3d(0, 0, 0) scale(1)';
@@ -2191,6 +2170,35 @@
           if (p && typeof p.then === 'function') p.then(() => { if (v.readyState >= 2) markVideoReady(v); }).catch(() => {});
         } else if (v.readyState >= 2) markVideoReady(v);
       };
+      const heroVideos = bgVideos.filter(v => Boolean(v.closest('#heroSlider')));
+      const resumeVisibleVideos = () => {
+        if (document.hidden) return;
+        const yNow = window.scrollY || 0;
+        visibleVideos.forEach(v => {
+          if (v.closest('#heroSlider') && yNow > 360) return;
+          safePlay(v);
+        });
+      };
+      // Yield 1080p software video decode briefly during rapid wheel scroll so scroll stays locked at 55-60 FPS,
+      // then seamlessly resume the visible video 140ms after scroll settles!
+      const onScrollVideoYield = () => {
+        if (!isFastScrolling) {
+          isFastScrolling = true;
+          const yNow = window.scrollY || 0;
+          bgVideos.forEach(v => {
+            if (!v.paused && (yNow > 120 || !v.closest('#heroSlider'))) {
+              try { v.pause(); } catch (_) {}
+            }
+          });
+        }
+        if (scrollSettleTimer) clearTimeout(scrollSettleTimer);
+        scrollSettleTimer = setTimeout(() => {
+          isFastScrolling = false;
+          scrollSettleTimer = 0;
+          resumeVisibleVideos();
+        }, 150);
+      };
+      window.addEventListener('scroll', onScrollVideoYield, { passive: true });
       if ('IntersectionObserver' in window) {
         let playDebounceTimers = new WeakMap();
         const vio = new IntersectionObserver((entries) => {
@@ -2201,14 +2209,13 @@
             if (en.isIntersecting && !document.hidden) {
               visibleVideos.add(v);
               const isHero = Boolean(v.closest('#heroSlider'));
-              if (isHero) {
+              if (isHero && (window.scrollY || 0) < 120) {
                 safePlay(v);
-              } else {
-                // Debounce below-fold video decode by 160ms so fast scrolling stays 60fps with zero VP9 decode churn!
+              } else if (!isFastScrolling) {
                 playDebounceTimers.set(v, setTimeout(() => {
                   playDebounceTimers.delete(v);
-                  if (visibleVideos.has(v) && !document.hidden) safePlay(v);
-                }, 160));
+                  if (visibleVideos.has(v) && !document.hidden && !isFastScrolling) safePlay(v);
+                }, 170));
               }
             } else {
               visibleVideos.delete(v);
@@ -2217,7 +2224,7 @@
           });
         }, { rootMargin: '60px 0px', threshold: 0.04 });
         bgVideos.forEach(v => vio.observe(v));
-      } else safePlay(bgVideos[0]);
+      } else safePlay(heroVideos[0] || bgVideos[0]);
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) bgVideos.forEach(v => { try { v.pause(); } catch (_) {} });
         else visibleVideos.forEach(v => safePlay(v));

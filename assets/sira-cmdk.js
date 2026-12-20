@@ -28,7 +28,7 @@
 .sira-cmdk-trigger.sira-cmdk-on-dark:hover{background:rgba(255,255,255,0.24);border-color:rgba(125,211,252,0.62);color:#FFFFFF}
 .sira-cmdk-trigger.sira-cmdk-on-dark .sira-cmdk-kbd{background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.28);color:#FFFFFF}
 @media(max-width:760px){.sira-cmdk-trigger .sira-cmdk-lbl{display:none}.sira-cmdk-trigger{padding:0 8px;height:32px}}
-#siraCmdkOverlay{position:fixed;inset:0;z-index:2147483000;display:none;align-items:flex-start;justify-content:center;padding:clamp(56px,10vh,110px) 16px 24px;background:rgba(4,9,20,0.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-family:Inter,-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif}
+#siraCmdkOverlay{position:fixed;inset:0;z-index:2147483000;display:none;align-items:flex-start;justify-content:center;padding:clamp(56px,10vh,110px) 16px 24px;background:rgba(4,9,20,0.84);font-family:Inter,-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif}
 #siraCmdkOverlay.open{display:flex}
 .sira-cmdk-modal{width:min(680px,100%);max-height:min(560px,80vh);display:flex;flex-direction:column;border-radius:22px;background:#0B1120;background-image:linear-gradient(160deg,rgba(20,29,48,0.99) 0%,rgba(10,15,28,1) 100%);border:1px solid rgba(148,163,184,0.32);box-shadow:0 32px 84px -18px rgba(0,0,0,0.85),inset 0 1px 0 rgba(255,255,255,0.14);color:#F8FAFC;overflow:hidden}
 .sira-cmdk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px 8px;font-size:12.5px;font-weight:700;color:#93C5FD}

@@ -141,8 +141,13 @@
     if (domObserverStarted || typeof MutationObserver === 'undefined') return;
     domObserverStarted = true;
     silenceGoogleTranslateChrome();
+    let lastSilenceTs = 0;
     const obs = new MutationObserver((mutations) => {
-      silenceGoogleTranslateChrome();
+      const now = Date.now();
+      if (now - lastSilenceTs > 600) {
+        lastSilenceTs = now;
+        silenceGoogleTranslateChrome();
+      }
       if (!activeLocale || activeLocale.lang === 'en') return;
       const meaningful = mutations.some(m => {
         if (m.type === 'attributes' && m.attributeName === 'class') {
@@ -159,7 +164,8 @@
         silenceGoogleTranslateChrome();
       }, 380);
     });
-    obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+    // Never observe 'style' attribute mutations (scroll animations mutate inline transform at 60Hz!)
+    obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
   }
 
   function triggerGoogleTranslate(langCode) {
@@ -1103,7 +1109,7 @@
     const root = siteRoot();
     const el = document.createElement('div');
     el.innerHTML = `
-      <div id="siraNeuralCmdBackdrop" style="position:fixed; inset:0; z-index:190; background:rgba(0,12,36,0.52); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); display:none; align-items:flex-start; justify-content:center; padding:clamp(44px, 10vh, 110px) 16px 24px;">
+      <div id="siraNeuralCmdBackdrop" style="position:fixed; inset:0; z-index:190; background:rgba(0,12,36,0.72); display:none; align-items:flex-start; justify-content:center; padding:clamp(44px, 10vh, 110px) 16px 24px;">
         <div role="dialog" aria-modal="true" aria-label="siraOS Neural Intent Command Bar" style="width:min(680px, 100%); background:rgba(255,255,255,0.96); border:1px solid rgba(255,255,255,0.85); border-radius:24px; box-shadow:0 36px 96px -18px rgba(0,12,38,0.52); overflow:hidden;">
           <div style="display:flex; align-items:center; gap:10px; padding:14px 18px; border-bottom:1px solid #e6edf7;">
             <img src="${root}media/brand/sira-os-mark-black.svg" alt="" width="24" height="24">

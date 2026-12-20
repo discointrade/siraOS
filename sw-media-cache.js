@@ -9,8 +9,8 @@
 
 const CACHE_VERSION = 'v1';
 const MEDIA_CACHE = `siraos-machine-media-${CACHE_VERSION}`;
-const STATIC_CACHE = `siraos-machine-static-${CACHE_VERSION}`;
-const PAGE_CACHE = `siraos-machine-pages-${CACHE_VERSION}`;
+const STATIC_CACHE = `siraos-machine-static-v13-2`;
+const PAGE_CACHE = `siraos-machine-pages-v13-2`;
 const ACTIVE_CACHES = new Set([MEDIA_CACHE, STATIC_CACHE, PAGE_CACHE]);
 
 const STREAM_MEDIA_RE = /\.(?:mp4|webm|m4v|mov|ogv|mp3|wav|ogg|m4a|aac|flac)$/i;
