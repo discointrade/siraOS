@@ -19,7 +19,7 @@
   }
 
   const SITE_BASE = resolveSiteBase();
-  const SW_URL = SITE_BASE + 'sw-media-cache.js?v=1.0';
+  const SW_URL = SITE_BASE + 'sw-media-cache.js?v=13.7';
 
   function requestPersistentMachineStorage() {
     try {

@@ -2350,7 +2350,7 @@
         }, { passive: true });
         v.addEventListener('timeupdate', () => {
           if (v.readyState >= 2 && v.currentTime > 0.02) markVideoReady(v);
-          if (v.duration && isFinite(v.duration) && v.duration > 1.5 && (v.duration - v.currentTime) <= 0.14) {
+          if (v.duration && isFinite(v.duration) && v.duration > 1.5 && (v.duration - v.currentTime) <= 0.26) {
             try { v.currentTime = 0.02; } catch (_) {}
             if (v.paused) safePlay(v);
           }
@@ -2367,6 +2367,33 @@
               setTimeout(() => { if (!document.hidden && visibleVideos.has(v) && v.paused) safePlay(v); }, 180);
             }
           }, { passive: true });
+          // Lightweight watchdog guarantees infinite loop even if a browser drops timeupdate/ended at EOF
+          let lastHeroTime = -1;
+          let stalledTicks = 0;
+          setInterval(() => {
+            if (document.hidden || !visibleVideos.has(v)) return;
+            if (v.duration && isFinite(v.duration) && v.duration > 1.5 && (v.ended || (v.duration - v.currentTime) <= 0.30)) {
+              try { v.currentTime = 0.02; } catch (_) {}
+              safePlay(v);
+              stalledTicks = 0;
+              return;
+            }
+            if (v.paused) {
+              safePlay(v);
+              return;
+            }
+            if (v.readyState >= 2 && Math.abs(v.currentTime - lastHeroTime) < 0.01) {
+              stalledTicks++;
+              if (stalledTicks >= 3) {
+                stalledTicks = 0;
+                try { v.currentTime = (v.currentTime + 0.08 >= (v.duration || 40)) ? 0.02 : v.currentTime + 0.05; } catch (_) {}
+                safePlay(v);
+              }
+            } else {
+              stalledTicks = 0;
+            }
+            lastHeroTime = v.currentTime;
+          }, 1800);
         }
       });
       // First-gesture autoplay guarantee for strict browsers

@@ -81,7 +81,8 @@ body.home-float-header .site-header {
   max-width: 1280px; width: 100%; margin: 0 auto;
   padding: 9px 16px 9px 20px;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 248, 255, 0.92) 100%);
+  background-color: rgba(250, 252, 255, 0.94);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 100%);
   border: 1px solid rgba(0, 20, 53, 0.10);
   box-shadow:
     0 14px 36px -14px rgba(0, 20, 53, 0.18),
@@ -89,11 +90,12 @@ body.home-float-header .site-header {
     inset 0 -1px 0 rgba(0, 20, 53, 0.05);
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   min-width: 0;
-  transition: background .18s ease, border-color .18s ease;
+  transition: background-color .14s ease, border-color .14s ease, box-shadow .14s ease;
 }
 /* Luminous Clear Liquid Glass Over Dark Live Hero Video (Before Scrolling — Zero Blur-Lag!) */
 body.home-float-header .site-header:not(.scrolled) .header-inner {
-  background: linear-gradient(135deg, rgba(6, 18, 46, 0.72) 0%, rgba(12, 32, 74, 0.64) 100%);
+  background-color: rgba(8, 22, 54, 0.74);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 100%);
   border-color: rgba(255, 255, 255, 0.28);
   box-shadow:
     0 16px 40px -14px rgba(0, 8, 28, 0.42),
@@ -123,7 +125,8 @@ body.home-float-header .site-header:not(.scrolled) .header-inner .btn-black {
   background: #ffffff; color: #000000;
 }
 .site-header.scrolled .header-inner {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 250, 255, 0.94) 100%);
+  background-color: rgba(252, 254, 255, 0.96);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%);
   border-color: rgba(0, 20, 53, 0.12);
   box-shadow: 0 18px 44px -14px rgba(0, 20, 53, 0.22), inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
 }
@@ -4173,13 +4176,13 @@ html.sira-a11y-calm *, html.sira-a11y-calm *::before, html.sira-a11y-calm *::aft
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   margin-top: auto;
 }
 .uec-cta-row .btn {
-  padding: 11px 17px;
-  font-size: 0.84rem;
+  padding: 10px 14px;
+  font-size: 0.80rem;
   font-weight: 800;
   border-radius: 999px;
   line-height: 1.2;
@@ -4223,14 +4226,14 @@ html.sira-a11y-calm *, html.sira-a11y-calm *::before, html.sira-a11y-calm *::aft
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 20px;
+  gap: 8px 14px;
   margin-top: 24px;
   padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   width: 100%;
-  font-size: 0.77rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  color: rgba(203, 224, 250, 0.88);
+  color: rgba(203, 224, 250, 0.90);
   position: relative;
   z-index: 2;
 }
@@ -4238,6 +4241,10 @@ html.sira-a11y-calm *, html.sira-a11y-calm *::before, html.sira-a11y-calm *::aft
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
+}
+@media (max-width: 960px) {
+  .uec-trust-strip span { white-space: normal; }
 }
 .uec-trust-strip i {
   font-style: normal;
@@ -4446,4 +4453,66 @@ img, video, svg, canvas, iframe {
   .sira-cmdk-trigger { display: none !important; }
   .sira-clarity-dock { left: 8px !important; bottom: 8px !important; }
   .sira-chat-launcher { right: 8px !important; bottom: 8px !important; }
+}
+
+/* ==========================================================================
+   v13.7 Zero-Flash Synchronized Hero Header Contrast & Clarity High-Contrast Polish
+   ========================================================================== */
+.site-header .nav-links a,
+.site-header .sv-locale-btn,
+.site-header .account-nav-pill,
+.site-header .cart-trigger,
+.site-header .sira-cmdk-trigger,
+.site-header .header-inner .btn-black {
+  transition: color 0.08s ease, background-color 0.08s ease, border-color 0.08s ease, transform 0.15s ease !important;
+}
+body.home-float-header .site-header:not(.scrolled) .brand {
+  color: #ffffff !important;
+}
+body.home-float-header .site-header:not(.scrolled) .nav-links a {
+  color: rgba(255, 255, 255, 0.94) !important;
+  background-color: transparent;
+}
+body.home-float-header .site-header:not(.scrolled) .nav-links a:hover,
+body.home-float-header .site-header:not(.scrolled) .nav-links a.active {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+body.home-float-header .site-header:not(.scrolled) .sv-locale-btn,
+body.home-float-header .site-header:not(.scrolled) .account-nav-pill,
+body.home-float-header .site-header:not(.scrolled) .cart-trigger,
+body.home-float-header .site-header:not(.scrolled) .sira-cmdk-trigger {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  color: #ffffff !important;
+}
+body.home-float-header .site-header:not(.scrolled) .sira-cmdk-kbd {
+  background-color: rgba(255, 255, 255, 0.20) !important;
+  border-color: rgba(255, 255, 255, 0.30) !important;
+  color: #ffffff !important;
+}
+body.home-float-header .site-header:not(.scrolled) .cart-badge {
+  background-color: #ffffff !important;
+  color: #06112b !important;
+}
+body.home-float-header .site-header:not(.scrolled) .header-inner .btn-black {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #06112b !important;
+}
+body.home-float-header .site-header:not(.scrolled) .header-inner .btn-black:hover {
+  background-color: #e0f2fe !important;
+  color: #06112b !important;
+}
+.sira-clarity-dock.is-open .sira-clarity-pill {
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35), 0 12px 28px -8px rgba(0, 82, 255, 0.55) !important;
+}
+html.sira-a11y-contrast .sira-clarity-panel {
+  border: 2px solid #000000 !important;
+  background: #ffffff !important;
+}
+html.sira-a11y-contrast .sira-clarity-opt:not(.active) {
+  border-color: #0f172a !important;
+  background: #ffffff !important;
+  color: #000000 !important;
 }
