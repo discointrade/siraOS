@@ -5323,8 +5323,23 @@ html.sira-a11y-contrast .sira-clarity-opt:not(.active) {
     grid-template-columns: 1fr;
   }
 }
-@media (max-width: 600px) {
-  .sira-bm-modal-head,
+@media (max-width: 640px) {
+  .sira-bm-modal-backdrop {
+    padding: 8px;
+    align-items: flex-end;
+  }
+  .sira-bm-modal {
+    max-height: 92dvh;
+    border-radius: 22px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sira-bm-modal-head {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    padding: 14px 16px;
+  }
   .sira-bm-modal-summary,
   .sira-bm-modal-toolbar,
   .sira-bm-modal-body,
@@ -5332,9 +5347,18 @@ html.sira-a11y-contrast .sira-clarity-opt:not(.active) {
     padding-left: 14px;
     padding-right: 14px;
   }
+  .sira-bm-modal-body {
+    overflow: visible;
+    flex: none;
+  }
   .sira-bm-modal-summary {
     grid-template-columns: 1fr 1fr;
     gap: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .sira-bm-stat-chip {
+    padding: 8px 10px;
   }
   .sira-bm-bar-row {
     grid-template-columns: 88px minmax(0, 1fr) 32px;
