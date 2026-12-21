@@ -2360,7 +2360,7 @@
               }
             });
           });
-        }, { rootMargin: '420px 0px 420px 0px', threshold: 0.01 });
+        }, { rootMargin: '60px 0px 60px 0px', threshold: 0.01 });
         bgVideos.forEach((v) => {
           const hostEl = v.closest('section, .stack-card, .hero-slider-wrap') || v.parentElement || v;
           if (!containerToVideo.has(hostEl)) {
@@ -2368,6 +2368,12 @@
             vio.observe(hostEl);
           }
           containerToVideo.get(hostEl).push(v);
+        });
+        // Pause CSS ticker marquee whenever scrolled offscreen so zero offscreen compositor churn runs
+        document.querySelectorAll('.paypal-marquee').forEach((mq) => {
+          new IntersectionObserver((entries) => {
+            entries.forEach((en) => mq.classList.toggle('is-offscreen', !en.isIntersecting));
+          }, { rootMargin: '40px 0px' }).observe(mq);
         });
       } else {
         bgVideos.forEach(safePlay);
