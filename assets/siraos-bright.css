@@ -3586,57 +3586,31 @@ body.sira-scroll-tuck .sira-clarity-dock:not(.is-open):not(:hover):not(:focus-wi
 }
 
 /* ============================================================================
-   SIR A BROWSER FRAMELESS AUTO-ICON MODE (v13.10)
-   Auto-collapses BOTH corner docks (Clarity & Voice + Sir A Live Chat) into
-   matched 46x46px liquid-glass circular icons aligned cleanly beside the
-   centered floating frameless dock — NEVER expanding sideways or overlapping.
+   SIR A BROWSER FRAMELESS MODE (v13.13)
+   Completely removes Clarity & Voice from Browser Frameless Mode for a pure,
+   unobstructed full-bleed viewport, while keeping Live Chat as a crisp 46x46px
+   liquid-glass circular icon cleanly aligned off the auto-hiding dock path.
    ============================================================================ */
 html.sira-browser-frameless .sira-clarity-dock,
 html[data-sira-frameless="1"] .sira-clarity-dock,
-body.sira-frameless-compact .sira-clarity-dock {
-  left: 16px !important;
-  bottom: 27px !important;
-}
-html.sira-browser-frameless .sira-clarity-pill,
-html[data-sira-frameless="1"] .sira-clarity-pill,
-body.sira-frameless-compact .sira-clarity-pill {
-  width: 46px !important;
-  height: 46px !important;
-  min-width: 46px !important;
-  padding: 0 !important;
-  gap: 0 !important;
-  justify-content: center !important;
-  border-radius: 50% !important;
-  background: linear-gradient(145deg, rgba(9, 24, 58, 0.84), rgba(0, 56, 168, 0.88)) !important;
-  border: 1px solid rgba(186, 230, 253, 0.42) !important;
-  box-shadow: 0 12px 30px -8px rgba(0, 14, 42, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
-  opacity: 0.96 !important;
-}
-html.sira-browser-frameless .sira-clarity-pill .sira-clarity-label,
-html[data-sira-frameless="1"] .sira-clarity-pill .sira-clarity-label,
-body.sira-frameless-compact .sira-clarity-pill .sira-clarity-label {
-  display: none !important;
-}
-html.sira-browser-frameless .sira-clarity-pill .sira-clarity-dot,
-html[data-sira-frameless="1"] .sira-clarity-pill .sira-clarity-dot,
-body.sira-frameless-compact .sira-clarity-pill .sira-clarity-dot {
-  width: 34px !important;
-  height: 34px !important;
-  font-size: 1.05rem !important;
-  border-color: rgba(186, 230, 253, 0.42) !important;
-}
+body.sira-frameless-compact .sira-clarity-dock,
 html.sira-browser-frameless .sira-clarity-panel,
 html[data-sira-frameless="1"] .sira-clarity-panel,
-body.sira-frameless-compact .sira-clarity-panel {
-  left: 16px !important;
-  bottom: 98px !important;
+body.sira-frameless-compact .sira-clarity-panel,
+html.sira-browser-frameless #siraClarityDock,
+html[data-sira-frameless="1"] #siraClarityDock,
+body.sira-frameless-compact #siraClarityDock {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 html.sira-browser-frameless .sira-chat-launcher,
 html[data-sira-frameless="1"] .sira-chat-launcher,
 body.sira-frameless-compact .sira-chat-launcher {
   right: 16px !important;
-  bottom: 27px !important;
+  bottom: 22px !important;
   width: 46px !important;
   height: 46px !important;
   min-width: 46px !important;
@@ -3658,30 +3632,28 @@ html.sira-browser-frameless .sira-chat-dock,
 html[data-sira-frameless="1"] .sira-chat-dock,
 body.sira-frameless-compact .sira-chat-dock {
   right: 16px !important;
-  bottom: 98px !important;
+  bottom: 84px !important;
 }
 html.sira-browser-frameless .toast,
 html[data-sira-frameless="1"] .toast,
 body.sira-frameless-compact .toast {
-  bottom: 100px !important;
+  bottom: 84px !important;
 }
 html.sira-browser-frameless .sv-bottom-sheet,
 html[data-sira-frameless="1"] .sv-bottom-sheet,
 body.sira-frameless-compact .sv-bottom-sheet {
-  bottom: 98px !important;
+  bottom: 84px !important;
   max-height: min(76vh, 690px) !important;
 }
 
-/* Elegant upward-floating liquid-glass tooltips on hover in Frameless Mode (never expands sideways into dock!) */
-html.sira-browser-frameless .sira-clarity-pill[data-tooltip]::after,
-html[data-sira-frameless="1"] .sira-clarity-pill[data-tooltip]::after,
-body.sira-frameless-compact .sira-clarity-pill[data-tooltip]::after,
+/* Elegant upward-floating liquid-glass tooltip on hover in Frameless Mode */
 html.sira-browser-frameless .sira-chat-launcher[data-tooltip]::after,
 html[data-sira-frameless="1"] .sira-chat-launcher[data-tooltip]::after,
 body.sira-frameless-compact .sira-chat-launcher[data-tooltip]::after {
   content: attr(data-tooltip);
   position: absolute;
   bottom: calc(100% + 10px);
+  right: 0;
   padding: 6px 11px;
   border-radius: 999px;
   background: rgba(6, 17, 43, 0.96);
@@ -3697,48 +3669,24 @@ body.sira-frameless-compact .sira-chat-launcher[data-tooltip]::after {
   transform: translateY(4px);
   transition: opacity 0.16s ease, transform 0.16s ease;
 }
-html.sira-browser-frameless .sira-clarity-pill[data-tooltip]::after,
-html[data-sira-frameless="1"] .sira-clarity-pill[data-tooltip]::after,
-body.sira-frameless-compact .sira-clarity-pill[data-tooltip]::after {
-  left: 0;
-}
-html.sira-browser-frameless .sira-chat-launcher[data-tooltip]::after,
-html[data-sira-frameless="1"] .sira-chat-launcher[data-tooltip]::after,
-body.sira-frameless-compact .sira-chat-launcher[data-tooltip]::after {
-  right: 0;
-}
-html.sira-browser-frameless .sira-clarity-pill:hover::after,
-html[data-sira-frameless="1"] .sira-clarity-pill:hover::after,
-body.sira-frameless-compact .sira-clarity-pill:hover::after,
 html.sira-browser-frameless .sira-chat-launcher:hover::after,
 html[data-sira-frameless="1"] .sira-chat-launcher:hover::after,
 body.sira-frameless-compact .sira-chat-launcher:hover::after {
   opacity: 1;
   transform: translateY(0);
 }
-html.sira-browser-frameless .sira-clarity-dock.is-open .sira-clarity-pill::after,
-html[data-sira-frameless="1"] .sira-clarity-dock.is-open .sira-clarity-pill::after,
-body.sira-frameless-compact .sira-clarity-dock.is-open .sira-clarity-pill::after {
-  opacity: 0 !important;
-}
 
-/* Narrow / split-screen Frameless windows: glide both icons cleanly ABOVE the 72px frameless dock */
+/* Narrow / split-screen Frameless windows: glide Live Chat icon cleanly above bottom dock area */
 @media (max-width: 1139px) {
-  html.sira-browser-frameless .sira-clarity-dock,
-  html[data-sira-frameless="1"] .sira-clarity-dock,
-  body.sira-frameless-compact .sira-clarity-dock,
   html.sira-browser-frameless .sira-chat-launcher,
   html[data-sira-frameless="1"] .sira-chat-launcher,
   body.sira-frameless-compact .sira-chat-launcher {
-    bottom: 98px !important;
+    bottom: 82px !important;
   }
-  html.sira-browser-frameless .sira-clarity-panel,
-  html[data-sira-frameless="1"] .sira-clarity-panel,
-  body.sira-frameless-compact .sira-clarity-panel,
   html.sira-browser-frameless .sira-chat-dock,
   html[data-sira-frameless="1"] .sira-chat-dock,
   body.sira-frameless-compact .sira-chat-dock {
-    bottom: 154px !important;
+    bottom: 138px !important;
   }
 }
 

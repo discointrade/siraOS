@@ -2882,7 +2882,7 @@
     window.addEventListener('scroll', syncScrollTuck, { passive: true });
     syncScrollTuck();
 
-    // Auto-toggle Clarity & Voice + Live Chat to crisp circular icons in Sir A Browser Frameless Mode
+    // Completely remove Clarity & Voice in Sir A Browser Frameless Mode (and keep Live Chat compact)
     const syncFramelessCompactMode = (forcedState) => {
       const root = document.documentElement;
       let isFrameless = false;
@@ -2906,6 +2906,19 @@
       if (isFrameless) root.dataset.siraFrameless = '1';
       else if (typeof forcedState === 'boolean') root.dataset.siraFrameless = '0';
       if (document.body) document.body.classList.toggle('sira-frameless-compact', isFrameless);
+      // Immediately close and hide Clarity & Voice widget whenever Browser Frameless Mode is active
+      try {
+        document.querySelectorAll('.sira-clarity-dock, .sira-clarity-panel, #siraClarityDock').forEach((el) => {
+          if (isFrameless) {
+            el.classList.remove('is-open');
+            el.setAttribute('hidden', '');
+            el.style.setProperty('display', 'none', 'important');
+          } else {
+            el.removeAttribute('hidden');
+            el.style.removeProperty('display');
+          }
+        });
+      } catch (_) {}
     };
     window.addEventListener('sira:frameless-change', (ev) => {
       const val = ev && ev.detail && typeof ev.detail.frameless === 'boolean' ? ev.detail.frameless : undefined;
