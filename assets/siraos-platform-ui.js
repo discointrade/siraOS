@@ -1,5 +1,5 @@
 /* ==========================================================================
-   siraOS 10.0.0 LTS — Global Platform UI Suite (v10.1)
+   siraOS 10 Kibo (10.0.6 LTS) — Global Platform UI Suite (v10.1)
    1. Deep Full-Site Language & Currency Translator (sv-locale-picker + DOM Observer)
    2. Microsoft-Style Account Nav Avatar Pill (/account/)
    3. Detached Bottom-Anchored Slide-Up Contact Us & Tabbed Legal Modals
@@ -472,7 +472,7 @@
     const root = siteRoot();
     return [
       {
-        q: 'How to download & flash siraOS 10.0.0 LTS ISO to USB (Step-by-Step + Video)',
+        q: 'How to download & flash siraOS 10 Kibo (10.0.6 LTS) ISO to USB (Step-by-Step + Video)',
         a: `1. <a href="${ISO_DOWNLOAD_URL}">Download the signed 233.5 MB Universal ISO</a>.<br>2. Flash onto any 4 GB+ USB drive using <strong>BalenaEtcher</strong>, <strong>Rufus (DD Mode)</strong>, or macOS/Linux terminal: <code>sudo dd if=siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso of=/dev/sdX bs=4M status=progress</code>.<br>3. Boot via UEFI Secure Boot and click Install (or live-test first!).<br><a href="${YOUTUBE_DEMO_URL}" target="_blank" rel="noopener" class="yt-brand-badge" style="margin-top:6px;">${SVG_YOUTUBE}<span>Watch 4K Walkthrough on Official YouTube →</span></a>`
       },
       {
@@ -532,7 +532,7 @@
               <div class="field full">
                 <label for="cmTopic">Select Department / Inquiry Type *</label>
                 <select id="cmTopic" name="topic" required>
-                  <option value="General Product Inquiry">General siraOS 10.0 LTS &amp; Ecosystem Inquiry</option>
+                  <option value="General Product Inquiry">General siraOS 10 Kibo &amp; Ecosystem Inquiry</option>
                   <option value="ONE Passport (1Passport) &amp; Ping PIN">ONE Passport (1Passport) Messenger, VoIP &amp; Mobile Apps</option>
                   <option value="How-To &amp; Installation Help">How-To, USB Boot &amp; Bare-Metal Installation Help</option>
                   <option value="15-Day Free Trial &amp; Promo Licensing">15-Day Free Trial, Promo Codes &amp; License Activation</option>
@@ -634,7 +634,7 @@
         <div class="sv-sheet-body">
           <div class="sv-policy-pane active" id="svLegalPane-privacy">
             <h4>Privacy Policy — Zero Telemetry by Architecture</h4>
-            <p>siraOS 10.0.0 LTS, ONE Passport (1Passport), and all Sir A Studios desktop &amp; mobile products are engineered on strict digital sovereignty: <strong>we do not harvest personal files, keystrokes, local AI prompts, or behavioral telemetry</strong>.</p>
+            <p>siraOS 10 Kibo (10.0.6 LTS), ONE Passport (1Passport), and all Sir A Studios desktop &amp; mobile products are engineered on strict digital sovereignty: <strong>we do not harvest personal files, keystrokes, local AI prompts, or behavioral telemetry</strong>.</p>
             <ul>
               <li><strong>Order &amp; License Fulfillment:</strong> Name, email, country, and order reference solely to issue signed license keys, 15-day trials, and digital invoices.</li>
               <li><strong>Anti-Fraud Trial Integrity:</strong> Free 15-day trials use one-way salted hashes of email + device signature verified against Server Network UTC time to prevent duplicate abuse while keeping personal data private.</li>
@@ -644,7 +644,7 @@
           </div>
           <div class="sv-policy-pane" id="svLegalPane-terms">
             <h4>Terms of Service</h4>
-            <p>By downloading siraOS 10.0.0 LTS, ONE Passport, PulseStudio Mobile Pro, or ordering digital licenses and Software Suites from Sir A Studios &amp; NT Network Solutions, you agree to transparent commercial &amp; personal terms.</p>
+            <p>By downloading siraOS 10 Kibo (10.0.6 LTS), ONE Passport, PulseStudio Mobile Pro, or ordering digital licenses and Software Suites from Sir A Studios &amp; NT Network Solutions, you agree to transparent commercial &amp; personal terms.</p>
             <ul>
               <li><strong>Digital Licenses:</strong> Pro, PulseStudio, ONE Passport Pro, SoundBooster, SiraWork, and SQOV-1024 one-time licenses grant perpetual usage for the purchased major release track.</li>
               <li><strong>Quantitative Trading Disclaimer (siraTrade):</strong> siraTrade provides simulation, analytics, and human-approved execution tools; users remain solely responsible for financial decisions.</li>
@@ -668,7 +668,7 @@
           </div>
           <div class="sv-policy-pane" id="svLegalPane-security">
             <h4>Post-Quantum Security &amp; Regulatory Compliance</h4>
-            <p>siraOS 10.0.0 LTS is verified across 35 automated QA gates, 146/146 Ed25519 sealed binaries, and a 235-component SPDX 2.3 SBOM.</p>
+            <p>siraOS 10 Kibo (10.0.6 LTS) is verified across 35 automated QA gates, 169/169 Ed25519 sealed binaries, and a 237-component SPDX 2.3 SBOM.</p>
             <ul>
               <li><strong>Cryptography:</strong> OpenSSL 3.5.5 NIST FIPS 203 ML-KEM-1024 + X25519 hybrid encryption and ML-DSA-87 digital signatures.</li>
               <li><strong>Kernel Hardening:</strong> Signed Ring-0 Linux 7.0, 110 kernel-enforced AppArmor profiles, LUKS2 + TPM 2.0 sealing, and 20 atomic Btrfs rollback subvolumes.</li>
@@ -794,7 +794,7 @@
   function getLocalAiAnswer(text, root) {
     const low = String(text || '').toLowerCase();
     if (/(iso|download|usb|install|boot|flash|rufus|etcher)/.test(low)) {
-      return `<strong>siraOS 10.0.0 LTS USB Install Guide:</strong><br>1. <a href="${ISO_DOWNLOAD_URL}">Download signed 233.5 MB Universal ISO</a> (x86_64 &amp; ARM64 UEFI).<br>2. Flash onto any 4 GB+ USB using <strong>BalenaEtcher</strong> or <strong>Rufus (DD mode)</strong> (macOS/Linux: <code>sudo dd if=siraOS.iso of=/dev/sdX bs=4M status=progress</code>).<br>3. Boot from USB &amp; enjoy live desktop or full install.<br><a href="${YOUTUBE_DEMO_URL}" target="_blank" rel="noopener" style="color:#ff0000; font-weight:800;">▶ Watch Official 4K Demo &amp; Install Guide →</a>`;
+      return `<strong>siraOS 10 Kibo (10.0.6 LTS) USB Install Guide:</strong><br>1. <a href="${ISO_DOWNLOAD_URL}">Download signed 233.5 MB Universal ISO</a> (x86_64 &amp; ARM64 UEFI).<br>2. Flash onto any 4 GB+ USB using <strong>BalenaEtcher</strong> or <strong>Rufus (DD mode)</strong> (macOS/Linux: <code>sudo dd if=siraOS.iso of=/dev/sdX bs=4M status=progress</code>).<br>3. Boot from USB &amp; enjoy live desktop or full install.<br><a href="${YOUTUBE_DEMO_URL}" target="_blank" rel="noopener" style="color:#ff0000; font-weight:800;">▶ Watch Official 4K Demo &amp; Install Guide →</a>`;
     }
     if (/(trial|free|15|promo|code|bypass)/.test(low)) {
       return `<strong>Free 15-Day Full Trial ($0 Today):</strong> Open our <a href="${root}checkout/">Live Checkout</a>, enter your Name &amp; Email, and click <strong>Start Free 15-Day Trial (TRIAL15-AUTO)</strong>. Payment is bypassed automatically using verified Server Network UTC time + single-device anti-fraud protection.`;
@@ -803,7 +803,7 @@
       return `<strong>ONE Passport (1Passport) Mobile &amp; Desktop:</strong><br>• <a href="${root}downloads/OnePassport-Mobile-v10.5.0.apk" download>Android Signed APK v10.5.0 (419 KB)</a> — tap file &amp; enable <em>Allow from this source</em>.<br>• <a href="${root}downloads/OnePassport-iOS.mobileconfig" download>Apple iOS Profile</a> or open <a href="${root}onepassport/">/onepassport/</a> in Safari → <em>Add to Home Screen</em>.<br>Switch to the <strong>📱 Get App &amp; QR</strong> tab right above to scan immediately!`;
     }
     if (/(printer|print|cups|hp|canon|epson|brother|xerox)/.test(low)) {
-      return `<strong>Universal All-Printers Support:</strong> siraOS 10.0.0 LTS includes automated CUPS + AirPrint + IPP Everywhere + Gutenprint drivers supporting HP, Canon, Epson, Brother, Xerox, Ricoh, Lexmark, Kyocera &amp; Samsung over Wi-Fi, LAN, or USB with zero manual driver hunting.`;
+      return `<strong>Universal All-Printers Support:</strong> siraOS 10 Kibo (10.0.6 LTS) includes automated CUPS + AirPrint + IPP Everywhere + Gutenprint drivers supporting HP, Canon, Epson, Brother, Xerox, Ricoh, Lexmark, Kyocera &amp; Samsung over Wi-Fi, LAN, or USB with zero manual driver hunting.`;
     }
     if (/(migrate|windows|mac|vm|files|backup|parallels)/.test(low)) {
       return `<strong>Auto Migration &amp; Mac VM:</strong> <code>siraos-os-migrate</code> detects existing Windows or macOS partitions and safely organizes your Photos, Documents, Music &amp; Projects into native siraOS folders. You can also run siraOS smoothly on Apple Silicon &amp; Intel Macs inside Parallels / UTM / QEMU!`;
@@ -1141,12 +1141,12 @@
       }
       const catalog = [
         { k: 'trial free 15 days promo code bypass', title: 'Start Free 15-Day Full Trial ($0 Today)', desc: 'Auto-applies TRIAL15-AUTO with Network UTC & single-device protection.', href: `${root}checkout/?sku=siraos-pro&trial=1`, badge: 'TRIAL15-AUTO' },
-        { k: 'iso download usb install linux arm64 x86', title: 'Download Signed siraOS 10.0.0 LTS ISO (233.5 MB)', desc: 'Universal x86_64 & ARM64 UEFI Secure Boot · 35/35 QA Passing.', href: ISO_DOWNLOAD_URL, badge: 'FREE ISO' },
+        { k: 'iso download usb install linux arm64 x86', title: 'Download Signed siraOS 10 Kibo (10.0.6 LTS) ISO (233.5 MB)', desc: 'Universal x86_64 & ARM64 UEFI Secure Boot · 35/35 QA Passing.', href: ISO_DOWNLOAD_URL, badge: 'FREE ISO' },
         { k: 'one passport 1passport android apk iphone ios qr ping pin voip chat', title: 'ONE Passport (1Passport) — Android APK & Apple iOS', desc: 'Encrypted Ping PIN Messenger, HD VoIP & default siraOS support.', href: `${root}onepassport/`, badge: 'ANDROID + iOS' },
         { k: 'store pricing buy cloud studio pro license suite', title: 'Enter siraOS Store & Software Suite', desc: 'siraOS Pro ($39), siraCloud ($49/yr), Sir A. Studio ($149), Bundles.', href: `${root}pricing/`, badge: 'LIVE STORE' },
         { k: 'apps 94 native office mail browser gamehub pulsestudio siratrade vision ai', title: 'Explore All 94 Native Built-In C++20/GTK4 Apps', desc: 'Zero Electron · 65,950+ AppPool 7-Runtime packages.', href: `${root}apps/`, badge: '94 APPS' },
         { k: 'account orders invoices licenses renewals dashboard', title: 'My Sir A Account Dashboard', desc: 'Orders, printable tax invoices, license keys & billing.', href: `${root}account/`, badge: 'ACCOUNT' },
-        { k: 'founder nosakhare sir a bio profile wikidata', title: 'Founder Profile — Nosakhare Alex Usiomoifo (Sir A)', desc: 'Architect of siraOS 10.0.0 LTS, SiraCore™ & SiraEngine™ 1.0.', href: `${root}founder/`, badge: 'FOUNDER' },
+        { k: 'founder nosakhare sir a bio profile wikidata', title: 'Founder Profile — Nosakhare Alex Usiomoifo (Sir A)', desc: 'Architect of siraOS 10 Kibo (10.0.6 LTS), SiraCore™ & SiraEngine™ 1.0.', href: `${root}founder/`, badge: 'FOUNDER' },
       ];
       const matches = low
         ? catalog.filter(c => (c.k + ' ' + c.title + ' ' + c.desc).toLowerCase().includes(low))

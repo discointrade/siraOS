@@ -1,10 +1,10 @@
 # Ready-to-Send Enterprise CISO & Hardware OEM Outreach Brief
 
-**Subject:** Sovereign Endpoint & OEM Preload Evaluation: siraOS 10.0 LTS (NIST Post-Quantum + Zero-Cloud Local Intelligence)
+**Subject:** Sovereign Endpoint & OEM Preload Evaluation: siraOS 10 Kibo (NIST Post-Quantum + Zero-Cloud Local Intelligence)
 
 Hello Engineering & Security Leadership Team,
 
-I am writing to introduce **siraOS 10.0.0 LTS ("Sovereign Living Quartz")**, a hardened bare-metal desktop operating system engineered for sovereign data control, NIST post-quantum readiness, and ultra-low hardware overhead across `x86_64` (Intel Core Ultra / AMD Ryzen) and `ARM64` (`aarch64`) workstations.
+I am writing to introduce **siraOS 10 Kibo (10.0.6 LTS)**, a hardened bare-metal desktop operating system engineered for sovereign data control, NIST post-quantum readiness, and ultra-low hardware overhead across `x86_64` (Intel Core Ultra / AMD Ryzen) and `ARM64` (`aarch64`) workstations.
 
 ### Enterprise Security Highlights
 - **Post-Quantum & Zero-Knowledge Cryptography:** Built-in NIST FIPS 203 (`ML-KEM-1024`), FIPS 204 (`ML-DSA-87`), and FIPS 205 (`SLH-DSA`) vaulting alongside native C17 kernel + 256-bit `SQOV-Compute` additive homomorphic blind compute so sensitive financial, medical, and government datasets never leave local hardware or enter external cloud APIs.

@@ -1,0 +1,764 @@
+{
+  "schema": "siraos-reproducible-audit-v2",
+  "osVersion": "10.0.6 LTS",
+  "releaseName": "siraOS 10 Kibo",
+  "codename": "Kibo",
+  "namingSeries": "Sovereign Landmarks & Great Summits",
+  "legacyCodename": "Sovereign Living Quartz",
+  "build": "r310",
+  "generatedAtUtc": "2026-12-22T03:13:09Z",
+  "host": {
+    "kernel": "7.0.0-44-generic",
+    "machine": "aarch64",
+    "cpuCores": 6,
+    "pythonVersion": "3.14.4"
+  },
+  "standardBenchmarks": {
+    "opensslCrypto": {
+      "opensslVersion": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+      "aes-256-gcm": {
+        "blockBytes": 16384,
+        "throughputMBs": 2288.1,
+        "ok": true
+      },
+      "chacha20-poly1305": {
+        "blockBytes": 16384,
+        "throughputMBs": 781.1,
+        "ok": true
+      },
+      "sha256": {
+        "blockBytes": 16384,
+        "throughputMBs": 1263.1,
+        "ok": true
+      },
+      "ed25519": {
+        "signPerSec": 13850.9,
+        "verifyPerSec": 3821.2,
+        "ok": true
+      }
+    },
+    "sqliteWalStorage": {
+      "ok": true,
+      "journalMode": "WAL",
+      "batchWrites": 5000,
+      "writeElapsedMs": 63.75,
+      "writesPerSec": 78429.5,
+      "indexedReads": 2000,
+      "readsPerSec": 35242.2,
+      "readP95Us": 39.08
+    },
+    "bootAndMemory": {
+      "systemdAnalyze": "Startup finished in 10.094s (kernel) + 12.138s (userspace) = 22.232s \ngraphical.target reached after 11.878s in userspace.",
+      "memTotalMb": 11920,
+      "memAvailableMb": 1932,
+      "memPsiFullAvg10": 3.49,
+      "coreDesktopProcessRssMb": {
+        "Xorg": 78.7,
+        "siraos-apphost": 149.4,
+        "siraos-shell": 134.6,
+        "siraos-wm": 4.6,
+        "siraos-hypereng": 2355.6
+      },
+      "coreCompositorAndShellRssMb": 139.2,
+      "compositorTelemetry": {}
+    },
+    "hardwareCapabilities": {
+      "arch": "aarch64",
+      "acpiPowerStates": "freeze mem",
+      "acpiMemSleepModes": "[s2idle]",
+      "wifiInterfaces": [],
+      "vulkanSummary": [
+        "apiVersion         = 1.4.354",
+        "deviceName         = llvmpipe (LLVM 22.1.2, 128 bits)"
+      ],
+      "cefRamTierGovernance": {
+        "ok": true,
+        "memTotalMb": 11920,
+        "activeTier": "tier-12gb-workstation",
+        "liveCefPssMb": 1338.2,
+        "liveCefRssMb": 2361.9,
+        "liveCefProcesses": 20,
+        "withinBudget": true,
+        "rendererProcessLimit": 5,
+        "v8MaxOldSpaceMb": 512,
+        "diskCacheMb": 320,
+        "backgroundTabHibernateSec": 45,
+        "staleTabDiscardSec": 180,
+        "lowEndDeviceMode": false,
+        "pssBudgetMb": 4096,
+        "updatedAt": "2026-12-22T03:15:19Z"
+      },
+      "bioCognitiveGovernor": {
+        "ok": true,
+        "processingLocality": "100%-on-device-zero-cloud",
+        "cognitiveLoadIndex": 0.29,
+        "adaptiveState": "peak-clarity",
+        "osAdaptations": {
+          "compositorColorTempK": 6500,
+          "notificationPolicy": "standard",
+          "uiDensity": "full-workstation",
+          "soundBoosterDspProfile": "titan-reference"
+        },
+        "updatedAt": "2026-12-22T03:15:19Z"
+      }
+    }
+  },
+  "architectureVerification": {
+    "browserDualEngine": {
+      "architecture": "Dual-Engine Sovereign Browser + Verified Financial Vault (SiraEngine 1.0 Clean-Room C++20 + SiraHyperCore CEF 158 + Locked Embedded Native Gecko 162 Financial Vault)",
+      "verifiedFinancialVaultLock": {
+        "ok": true,
+        "policyId": "SIRAOS-BROWSER-VAULT-LOCK-V1",
+        "locked": true,
+        "healedCount": 0,
+        "files": [
+          {
+            "path": "/usr/lib/firefox/defaults/pref/siraos-autoconfig.js",
+            "ok": true,
+            "healed": false
+          },
+          {
+            "path": "/usr/lib/firefox/siraos-gecko-bridge.cfg",
+            "ok": true,
+            "healed": false
+          },
+          {
+            "path": "/etc/siraos/browser-security-policy.json",
+            "ok": true,
+            "healed": false
+          },
+          {
+            "path": "/etc/apt/apt.conf.d/99-siraos-browser-vault-lock",
+            "ok": true,
+            "healed": false
+          }
+        ]
+      },
+      "siraEngineCleanRoom": {
+        "binaryPath": "/usr/bin/siraos-siraengine",
+        "binarySizeBytes": 664672,
+        "zeroChromiumWebKitLinkage": true,
+        "engineCoreTotalMs": 18.3886,
+        "blockedTrackerRefs": 1,
+        "ok": true
+      },
+      "siraHyperCoreStandards": {
+        "binaryPath": "/usr/bin/siraos-hyperengine",
+        "engine": "CEF 158 / Blink + V8 + BoringSSL TLS 1.3 + HTTP/3 + WebGL/WASM (RAM-Tier Adaptive Tab Hibernation)",
+        "ipcSocketActive": true,
+        "isolatedProcessesRunning": 17,
+        "ok": true
+      }
+    },
+    "jitIntentUiEngine": {
+      "capabilityRevokedOnExit": true,
+      "capabilityScopes": [
+        "siraledger:q4-summary:read",
+        "siratrade:fx-feed:read",
+        "sirachronos:simulate"
+      ],
+      "capabilityTokenHex": "9a4f7c2e108b5d31",
+      "compileAndValidateMs": 5.6,
+      "engine": "siraos-jit-host",
+      "ok": true,
+      "privateRssMb": 3.37,
+      "schemaVersion": "sira-jit-ui/1.0",
+      "totalRssMb": 20.02,
+      "untrustedPrimitiveBlocked": true,
+      "validatedNodes": 6,
+      "version": "10.0.0-preview",
+      "workspaceId": "jit-selftest-sovereign-01",
+      "zeroElectronWebKit": true
+    },
+    "hybridKernel": {
+      "architecture": "Hardened Linux 7.0 LTS + 5 Custom EEVDF/BBR/Lockdown Patches + Signed Ring-0 siraos_platform.ko + SiraCore C17 Co-Scheduler",
+      "linuxRelease": "7.0.0-44-generic",
+      "arch": "aarch64",
+      "tcpCongestion": "bbr",
+      "siraCoreMicrokernel": {
+        "ok": true,
+        "kernelVersion": "10.0.0-sovereign-zkp-immune",
+        "schedRtPreemptOk": true,
+        "capIpcOk": true,
+        "capForgeDenied": true,
+        "memQuotaEnforced": true,
+        "crossDomainFreeDenied": true,
+        "sqovBlindComputeOk": true,
+        "immuneBoundsGuardOk": true,
+        "capDenialsRecorded": 2,
+        "immuneBoundsBlocks": 1,
+        "sqovVerifications": 1,
+        "avgIpcSchedNs": 393.7,
+        "totalTestMs": 4.73
+      }
+    }
+  },
+  "ecosystemAndSecurityAudit": {
+    "siraosQa": {
+      "ok": false,
+      "passed": 34,
+      "total": 35,
+      "score": 97,
+      "benchmarkRatingOutOf10": 9.7
+    },
+    "ed25519Integrity": {
+      "ok": true,
+      "signatureValid": true,
+      "algorithm": "Ed25519+SHA256",
+      "webBuildId": "JMOuPaRPW0YtSXFoo2IwY",
+      "sealedAt": "2026-12-22T03:02:15Z",
+      "verifiedCount": 169,
+      "totalCount": 169,
+      "tampered": [],
+      "missing": []
+    },
+    "publicEditionParity": {
+      "ok": true,
+      "editionParity": "100% Feature, App, Sovereign Graphite Theme & Visual Parity (Owner Settings + Personal Data strictly isolated)",
+      "checks": [
+        {
+          "check": "native_binaries_parity",
+          "ok": true,
+          "detail": "15/15 core binaries present"
+        },
+        {
+          "check": "full_app_catalog_present",
+          "ok": true,
+          "detail": "app_catalog entries=94"
+        },
+        {
+          "check": "themes_catalog_present",
+          "ok": true,
+          "detail": "/usr/share/siraos/themes_catalog.json"
+        },
+        {
+          "check": "apphost_dynamic_edition_gate",
+          "ok": true,
+          "detail": "siraos-apphost dynamically gates ONLY Owner Settings via __siraOsIsOwnerEdition"
+        },
+        {
+          "check": "shell_dynamic_edition_gate",
+          "ok": true,
+          "detail": "siraos-shell dynamically gates Owner Admin menu & personal identity when owner_edition.json is absent"
+        },
+        {
+          "check": "system_config_runtime_gate",
+          "ok": true,
+          "detail": "system-config API binds ownerEditionActive strictly to owner_edition.json / /etc/siraos/owner-edition"
+        },
+        {
+          "check": "old_os_migration_integrated",
+          "ok": true,
+          "detail": "siraos-os-migrate executable and integrated into siraos-baremetal-install"
+        },
+        {
+          "check": "browser_financial_vault_locked",
+          "ok": true,
+          "detail": "SIRAOS-BROWSER-VAULT-LOCK-V1 active (8/8 lock files present)"
+        }
+      ]
+    },
+    "universalAppBridge": {
+      "ok": true,
+      "bridgeVersion": "10.0.0",
+      "supportedFormats": [
+        ".deb (Signed Native POSIX / APT)",
+        ".flatpak / .flatpakref / Flathub ID (OSTree + Bubblewrap Sandbox)",
+        ".exe / .msi (Windows Win32/Win64 via Wine 10 + Box64 + Vulkan)",
+        ".apk / .xapk (Android Container via LXC + Waydroid Session Bridge)",
+        ".AppImage (FUSEless 2x Retina Portable Binary)",
+        "OCI / Docker Containers (Rootless Podman Engine)",
+        "Multi-Distro .rpm / AUR / PPA Apps (Distrobox Seamless Bridge)"
+      ],
+      "capabilities": {
+        "flatpakInstalled": true,
+        "flatpakRemotes": [
+          "flathub",
+          "siraos-official"
+        ],
+        "flathubReady": true,
+        "siraosFlatpakRepoReady": true,
+        "windowsBridge": {
+          "ready": true,
+          "wineBinary": "staged-via-box64-proton",
+          "box64Binary": "/bin/box64",
+          "graphicsTranslation": "DXVK / VKD3D-Proton -> Mesa Vulkan / VirGL",
+          "hidpiRetinaScaling": "192 DPI (2x Retina)"
+        },
+        "androidBridge": {
+          "ready": true,
+          "containerEngine": "/sbin/lxc",
+          "runtimeConfig": "/var/lib/siraos/android-runtime/lxc-siraos-android.conf",
+          "binderfsSupported": false,
+          "windowIntegration": "Multi-Window X11/Wayland Surface -> siraos-wm Stage Rail"
+        },
+        "ociContainerBridge": {
+          "ready": true,
+          "engineBinary": "/bin/podman",
+          "mode": "Rootless OCI / Docker-Compatible Containers"
+        },
+        "multiDistroBridge": {
+          "ready": true,
+          "distroboxBinary": "/bin/distrobox",
+          "supportedEcosystems": [
+            "Fedora .rpm",
+            "Arch AUR",
+            "Ubuntu PPA",
+            "Debian",
+            "Alpine"
+          ]
+        },
+        "sandboxEngine": {
+          "bubblewrapBinary": "/bin/bwrap",
+          "apparmorEnabled": true
+        }
+      },
+      "parsersVerified": {
+        "pe32PlusWin64": true,
+        "androidApkManifest": true
+      },
+      "checkedAt": "2026-12-22T03:14:07Z"
+    },
+    "neuraldOnnx": {
+      "health": {
+        "ok": true,
+        "engine": "siraos-neurald",
+        "version": "10.0.0",
+        "onnxActive": true,
+        "onnxRuntimeVersion": "1.23",
+        "localLlmActive": true,
+        "localLlmEngine": "llama.cpp-native-cpp20",
+        "localGgufModels": 1,
+        "semanticIndex": {
+          "ok": true,
+          "indexedFiles": 247,
+          "scannedThisPass": 219,
+          "elapsedMs": 779.62,
+          "dbPath": "/var/lib/siraos/neural/semantic_index.sqlite",
+          "lastIndexedAt": "2026-12-22T03:11:47.198005+00:00"
+        },
+        "metrics": {
+          "kernel": "7.0.0-44-generic",
+          "arch": "aarch64",
+          "cores": 6,
+          "cpuLoadPct": 100.0,
+          "ramTotalGb": 11.64,
+          "ramAvailGb": 1.91,
+          "maxMapCount": 2147483642,
+          "swappiness": 8,
+          "tcpCongestion": "bbr",
+          "turboActive": true,
+          "onnxActive": true,
+          "onnxRuntimeVersion": "1.23",
+          "onnxBackend": "onnxruntime-1.23",
+          "onnxProviders": [
+            "CPUExecutionProvider"
+          ],
+          "onnxInferenceUs": 33173.45,
+          "localLlmActive": true,
+          "localLlmEngine": "llama.cpp-native-cpp20",
+          "semanticIndexedFiles": 247,
+          "fpsReadinessScore": 99.9,
+          "frameStabilityScore": 100.0,
+          "efficiencyScore": 99.9
+        }
+      },
+      "benchmark": {
+        "ok": true,
+        "engine": "siraos-neurald",
+        "version": "10.0.0",
+        "onnxActive": true,
+        "onnxRuntimeVersion": "1.23",
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "iterations": 500,
+        "avgInferenceUs": 14.28,
+        "inferencesPerSec": 70035.5,
+        "embedding384AvgMs": 0.352,
+        "semanticIndexStats": {
+          "ok": true,
+          "indexedFiles": 247,
+          "scannedThisPass": 219,
+          "elapsedMs": 779.62,
+          "dbPath": "/var/lib/siraos/neural/semantic_index.sqlite",
+          "lastIndexedAt": "2026-12-22T03:11:47.198005+00:00"
+        },
+        "localGgufModels": 1,
+        "localTransformerLlm": {
+          "online": false
+        }
+      },
+      "livingAgentToolCall": {
+        "ok": true,
+        "mode": "local-onnx-deterministic-fallback",
+        "engine": "onnxruntime-1.23",
+        "model": "sira-neural-9.9-local:latest",
+        "toolsExecuted": [
+          "search_files",
+          "inspect_system_health",
+          "list_btrfs_snapshots"
+        ],
+        "toolData": [
+          {
+            "tool": "search_files",
+            "results": [
+              {
+                "source": "/home/sira/Downloads/siraOS-System-Report-9.9.1_LTS.json",
+                "category": "downloads",
+                "title": "siraOS-System-Report-9.9.1_LTS.json",
+                "sizeBytes": 5115,
+                "score": 0.3356,
+                "excerpt": "{\n  \"identity\": {\n    \"productName\": \"siraOS\",\n    \"productFullName\": \"Sir A Operating System\",\n    \"etymology\": \"Derived from \\\"Sir A Operating System\\\"\",\n    \"edition\": \"Sovereign Commercial & Gaming Edition \u00b7 1:1 Liqu"
+              },
+              {
+                "source": "/home/sira/Documents/Default Project/discoin_live/api/dashboard-live.php",
+                "category": "documents",
+                "title": "dashboard-live.php",
+                "sizeBytes": 6983,
+                "score": 0.3031,
+                "excerpt": "<?php\n/**\n * DISCOIN Dashboard Live Rates API\n * Returns live crypto + FX rates AND the user's recalculated balances.\n * Called every 15 seconds by the dashboard for real-time balance updates.\n */\nheader(\"Content-Type: a"
+              },
+              {
+                "source": "/home/sira/Documents/Default Project/discoin_live/api/dashboard-live_livecheck.php",
+                "category": "documents",
+                "title": "dashboard-live_livecheck.php",
+                "sizeBytes": 6983,
+                "score": 0.3003,
+                "excerpt": "<?php\n/**\n * DISCOIN Dashboard Live Rates API\n * Returns live crypto + FX rates AND the user's recalculated balances.\n * Called every 15 seconds by the dashboard for real-time balance updates.\n */\nheader(\"Content-Type: a"
+              }
+            ]
+          },
+          {
+            "tool": "inspect_system_health",
+            "ok": true,
+            "metrics": {
+              "kernel": "7.0.0-44-generic",
+              "arch": "aarch64",
+              "cores": 6,
+              "cpuLoadPct": 100.0,
+              "ramTotalGb": 11.64,
+              "ramAvailGb": 1.93,
+              "maxMapCount": 2147483642,
+              "swappiness": 8,
+              "tcpCongestion": "bbr",
+              "turboActive": true,
+              "onnxActive": true,
+              "onnxRuntimeVersion": "1.23",
+              "onnxBackend": "onnxruntime-1.23",
+              "onnxProviders": [
+                "CPUExecutionProvider"
+              ],
+              "onnxInferenceUs": 5780.63,
+              "localLlmActive": true,
+              "localLlmEngine": "llama.cpp-native-cpp20",
+              "semanticIndexedFiles": 247,
+              "fpsReadinessScore": 99.9,
+              "frameStabilityScore": 100.0,
+              "efficiencyScore": 99.9
+            },
+            "oomGuard": {
+              "ok": true,
+              "psiSomeAvg10": 18.18,
+              "psiFullAvg10": 12.28,
+              "memAvailablePct": 16,
+              "memAvailableMb": 1955,
+              "memTotalMb": 11920,
+              "orphansReaped": 12,
+              "psiTrimsTriggered": 7,
+              "qosIsolated": true,
+              "updatedAt": "2026-12-22T03:13:59Z"
+            }
+          },
+          {
+            "tool": "list_btrfs_snapshots",
+            "ok": true,
+            "count": 12,
+            "snapshots": [
+              "ID 256 gen 5203 top level 5 path @",
+              "ID 257 gen 5203 top level 5 path @home",
+              "ID 258 gen 3964 top level 5 path @snapshots",
+              "ID 259 gen 5203 top level 5 path @var_log",
+              "ID 260 gen 70 top level 258 path @snapshots/1/snapshot",
+              "ID 261 gen 1509 top level 258 path @snapshots/2/snapshot",
+              "ID 262 gen 1513 top level 258 path @snapshots/3/snapshot",
+              "ID 263 gen 1774 top level 258 path @snapshots/4/snapshot",
+              "ID 264 gen 2086 top level 258 path @snapshots/5/snapshot",
+              "ID 265 gen 3958 top level 258 path @snapshots/6/snapshot",
+              "ID 266 gen 3959 top level 258 path @snapshots/7/snapshot",
+              "ID 267 gen 3962 top level 258 path @snapshots/8/snapshot"
+            ]
+          }
+        ],
+        "answer": "siraOS 10.0.0 LTS Local Intelligence (onnxruntime-1.23, 25375.83 \u00b5s/pass):\n\u2022 Kernel: Linux 7.0.0-44-generic (aarch64, 6 cores, TCP=bbr)\n\u2022 Memory: 1.94 GB available / 11.64 GB total\nLocal semantic matches:\n\u2022 /home/sira/Downloads/siraOS-System-Report-9.9.1_LTS.json (sim=0.3356)\n\u2022 /home/sira/Documents/Default Project/discoin_live/api/dashboard-live.php (sim=0.3031)\n\u2022 /home/sira/Documents/Default Project/discoin_live/api/dashboard-live_livecheck.php (sim=0.3003)"
+      },
+      "sqovBlindCompute": {
+        "ok": true,
+        "protocol": "SQOV-Compute Additive Homomorphic Pedersen Commitment + ZKP Verification",
+        "primeField": "GF(2^255 - 19)",
+        "participatingNodes": 3,
+        "partyCommitments": [
+          {
+            "party": "node-1",
+            "commitmentHex": "0x28eb97a765511d2d0a1415db...",
+            "rawDataRevealed": false
+          },
+          {
+            "party": "node-2",
+            "commitmentHex": "0x27b210e15bd197b9c1174774...",
+            "rawDataRevealed": false
+          },
+          {
+            "party": "node-3",
+            "commitmentHex": "0x7a7bcb6db304c86febc5dc96...",
+            "rawDataRevealed": false
+          }
+        ],
+        "aggregateCommitmentHex": "0x2df1a01c66eed14b576c29ec5c20c215...",
+        "homomorphicSumVerified": true,
+        "zeroRawInputsDecrypted": true,
+        "elapsedMs": 1.961
+      },
+      "livingDigitalTwin": {
+        "ok": true,
+        "entityCount": 4,
+        "causalEdgeCount": 3
+      }
+    },
+    "tenXNativeDaemons": {
+      "capabilityBroker": {
+        "ok": true,
+        "transport": "unix-socket",
+        "socketPath": "/run/siraos/capability-broker.sock",
+        "scopedLedgerReadOk": true,
+        "scopedTradeReadOk": true,
+        "outOfScopeDenied": true,
+        "forgedTokenDenied": true,
+        "revokedTokenDenied": true,
+        "elapsedMs": 415.96
+      },
+      "immuneKernel": {
+        "ok": true,
+        "engine": "siraos-immune-daemon-10.0",
+        "targetComponent": "siraos-ipc-ring",
+        "anomalyKind": "simulated-oob-write-overflow",
+        "compiler": "/bin/cc",
+        "formalVerification": {
+          "formalInvariantsPassed": true,
+          "validAllow": true,
+          "oobRejected": true,
+          "wrapRejected": true,
+          "zeroRejected": true
+        },
+        "patchSha256": "c2746308e4a3c88d6043d9678f234d04c8c41224e3741e17cf0091c110183492",
+        "ed25519SignatureVerified": true,
+        "btrfsAtomicSubvolumesReady": 12,
+        "hotSwapReadyWithoutReboot": true,
+        "elapsedMs": 856.44
+      },
+      "orbitDtnMesh": {
+        "ok": true,
+        "protocol": "RFC-9171-BPv7",
+        "bundleCreated": {
+          "ok": true,
+          "protocol": "RFC-9171-BPv7",
+          "bundleId": "bpv7-e639a67e617c194d",
+          "sourceEid": "dtn://siraos-sovereign-node/orbit",
+          "destEid": "dtn://abuja-clinic-01/records",
+          "bearer": "lora-subghz",
+          "payloadSha256": "7717960f9bf3ba32dcae3d2f3c51048950b59f9e216112dec8f5e166f116f4a2",
+          "ed25519Verified": true,
+          "custodyStatus": "CUSTODY_STORED"
+        },
+        "burstRelay": {
+          "ok": true,
+          "contactBearer": "leo-satellite-burst",
+          "relayedCount": 1,
+          "relayed": [
+            {
+              "bundleId": "bpv7-e639a67e617c194d",
+              "destEid": "dtn://abuja-clinic-01/records",
+              "verified": true,
+              "bearer": "leo-satellite-burst"
+            }
+          ]
+        },
+        "totalBundlesInCustodyDb": 84,
+        "elapsedMs": 103.09
+      },
+      "evolutionEngine": {
+        "ok": true,
+        "engine": "siraos-evolution-engine-10.0",
+        "generation": 84,
+        "sandboxSimulationVerified": true,
+        "approvalPolicy": "HUMAN_APPROVAL_REQUIRED_FOR_KERNEL_OR_ARCHITECTURE_DEPLOY",
+        "liveTelemetrySnapshot": {
+          "wmAvgFrameMs": 2.79,
+          "memPsiFullAvg10": 9.94,
+          "memAvailablePct": 16.0,
+          "cefRssMb": 2382.8,
+          "governorProfile": "ultra-studio"
+        },
+        "proposals": [
+          {
+            "subsystem": "SiraHyperCore CEF Governance",
+            "change": "Tighten background tab hibernation timeout from 45s to 20s and cap idle renderer pool",
+            "sandboxInvariant": "Zero active tab drop \u00b7 RAM reduction >= 18%",
+            "sandboxPassed": true,
+            "projectedGainPct": 18.5
+          },
+          {
+            "subsystem": "EEVDF / SiraCore Co-Scheduler",
+            "change": "Preserve 0.5 ms RT_UI quantum with dynamic affinity pinning for siraos-wm & audio DSP",
+            "sandboxInvariant": "WM frame 2.79 ms <= 8.0 ms \u00b7 PSI 9.94% < 10%",
+            "sandboxPassed": true,
+            "projectedGainPct": 6.8
+          },
+          {
+            "subsystem": "SQLite WAL & Semantic Memory Fabric",
+            "change": "Enable incremental 384-dim delta indexing on file write events to eliminate periodic scans",
+            "sandboxInvariant": "WAL write latency < 10 ms \u00b7 zero read lock contention",
+            "sandboxPassed": true,
+            "projectedGainPct": 11.4
+          }
+        ],
+        "projectedEfficiencyGainPct": 12.2,
+        "elapsedMs": 110.1
+      },
+      "driverHub10Class": {
+        "ok": true,
+        "engine": "siraos-driver-hub-10.0",
+        "kernel": "7.0.0-44-generic",
+        "arch": "aarch64",
+        "classesReady": 10,
+        "totalClasses": 10,
+        "classes": [
+          {
+            "classId": 1,
+            "name": "GPU, Vulkan 1.4 & Hardware Graphics",
+            "ready": true,
+            "stack": "Mesa / Vulkan 1.4 / DRM KMS (NVIDIA Open, AMD RADV, Intel Xe, ARM64 VirtIO)",
+            "details": {
+              "drmCards": [
+                "card1"
+              ],
+              "vulkanBinary": "/bin/vulkaninfo",
+              "vulkanSummary": [
+                "apiVersion         = 1.4.354",
+                "deviceName         = llvmpipe (LLVM 22.1.2, 128 bits)"
+              ]
+            }
+          },
+          {
+            "classId": 2,
+            "name": "Wi-Fi 7 (nl80211/MLO), Ethernet & Bluetooth 5.4",
+            "ready": true,
+            "stack": "NetworkManager + nl80211/iwlwifi/ath12k/mt7925 + BlueZ 5.x",
+            "details": {
+              "nmcli": true,
+              "iw": true,
+              "bluetoothctl": true
+            }
+          },
+          {
+            "classId": 3,
+            "name": "PipeWire Pro Audio & 6ch SoundBooster DSP",
+            "ready": true,
+            "stack": "PipeWire 1.x + WirePlumber + 2.67ms GameCore / 5.3ms Studio DSP",
+            "details": {
+              "pipewireTools": true,
+              "siraosAudioDsp": true
+            }
+          },
+          {
+            "classId": 4,
+            "name": "LVFS Firmware (fwupd), UEFI Secure Boot & TPM 2.0",
+            "ready": true,
+            "stack": "fwupd LVFS + sbsign Shim/MOK + tpm2-tools LUKS2 sealing",
+            "details": {
+              "fwupdmgr": true,
+              "tpm2Tools": true,
+              "secureBootPkiPresent": false
+            }
+          },
+          {
+            "classId": 5,
+            "name": "Driverless Printing (CUPS IPP/AirPrint) & Scanning (SANE AirScan)",
+            "ready": true,
+            "stack": "CUPS IPP Everywhere + SANE + eSCL/WSD AirScan (10,000+ driverless printers/scanners)",
+            "details": {
+              "cupsLpstat": true,
+              "saneScanimage": true,
+              "airscanDriverless": true
+            }
+          },
+          {
+            "classId": 6,
+            "name": "Display HiDPI 2x, Multi-Monitor & Thunderbolt/USB4 Docking",
+            "ready": true,
+            "stack": "SiraQuartz 2x Retina Compositor + bolt Thunderbolt/USB4 authorization + xrandr",
+            "details": {
+              "boltctl": true,
+              "xrandr": true
+            }
+          },
+          {
+            "classId": 7,
+            "name": "Multitouch Input, Biometric Fingerprint (fprintd) & Gamepads",
+            "ready": true,
+            "stack": "libinput precision gestures + fprintd biometric enclave + hidraw Xbox/DualSense/Switch udev",
+            "details": {
+              "fprintd": true,
+              "udevRulesDir": true
+            }
+          },
+          {
+            "classId": 8,
+            "name": "Camera Portal & Hardware Video Codecs (H.264/HEVC/AV1)",
+            "ready": true,
+            "stack": "PipeWire Camera Portal + VA-API / Vulkan Video + FFmpeg",
+            "details": {
+              "driVideoDrivers": true,
+              "ffmpeg": true
+            }
+          },
+          {
+            "classId": 9,
+            "name": "NVMe Storage, Atomic Btrfs CoW & ACPI Suspend/Resume",
+            "ready": true,
+            "stack": "Btrfs atomic subvolumes + LUKS2 + ACPI s2idle/S3 + siraos-ai-governor",
+            "details": {
+              "btrfsTools": true,
+              "acpiPowerStates": "freeze mem"
+            }
+          },
+          {
+            "classId": 10,
+            "name": "OEM Unattended Factory Preload & Old-OS Migration",
+            "ready": true,
+            "stack": "siraos-baremetal-install + oem-autoinstall.yaml + siraos-os-migrate + siraos-public-edition-build",
+            "details": {
+              "baremetalInstaller": true,
+              "osMigrate": true
+            }
+          }
+        ],
+        "elapsedMs": 3161.67,
+        "checkedAt": "2026-12-22T03:15:07Z"
+      },
+      "jitHostAppArmorMode": "enforce"
+    },
+    "signedPublicIso": {
+      "present": true,
+      "filename": "siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso",
+      "sizeBytes": 244979712,
+      "sizeMb": 233.63,
+      "sha256": "54ed1365819f29364d7f3cce6a09f067ef2b6bfabe15e3ae543c069d66bcc601"
+    }
+  },
+  "sbom": {
+    "path": "/media/psf/Home/.gemini/antigravity/brain/bdefabfb-9ad9-4f1b-a831-f89b1ffa1078/scratch/live-audit-10.0.6/SBOM_siraOS_10.0.6_LTS.spdx.json",
+    "trackedPackages": 237,
+    "totalOsBasePackages": 2486
+  }
+}

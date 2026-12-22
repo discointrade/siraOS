@@ -1,4 +1,4 @@
-# DistroWatch New Distribution Submission Entry — siraOS 10.0.0 LTS
+# DistroWatch New Distribution Submission Entry — siraOS 10 Kibo (10.0.6 LTS)
 
 Submit via the [DistroWatch Submission Form](https://distrowatch.com/dwres.php?resource=submit) or email `submissions@distrowatch.com`.
 

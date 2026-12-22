@@ -1,4 +1,4 @@
-# siraOS 10.0.0 LTS ("Sovereign Living Quartz") — OEM Hardware & Factory Preload Datasheet
+# siraOS 10 Kibo (10.0.6 LTS) — OEM Hardware & Factory Preload Datasheet
 
 **Vendor:** Sir A Studios & NT Network Solutions  
 **Architect & Founder:** Nosakhare Alex Usiomoifo (Sir A)  

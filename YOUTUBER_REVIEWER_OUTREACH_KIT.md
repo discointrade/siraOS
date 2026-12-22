@@ -1,4 +1,4 @@
-# Video Reviewer Outreach Kit & 60-Second On-Camera Demo Script — siraOS 10.0.0 LTS
+# Video Reviewer Outreach Kit & 60-Second On-Camera Demo Script — siraOS 10 Kibo (10.0.6 LTS)
 
 ## 60-Second Reviewer Video Demo Script
 

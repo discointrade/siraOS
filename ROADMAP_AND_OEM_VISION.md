@@ -1,25 +1,39 @@
-# siraOS Vision, Core Ideals, Roadmap & Global/African OEM Partnership Program
+# siraOS Vision, Version Naming Lineage, Roadmap & Global/African OEM Partnership Program
 
 ## Vision
 **siraOS** is engineered to set the sovereign, ultra-lightweight, locally intelligent operating system standard for enterprise security, developers, creators, educational institutions, and edge hardware worldwide — serving as a flagship systems-engineering export from Nigeria and the broader African technology ecosystem through **Sir A Studios** and **NT Network Solutions**.
 
-## Core Concept & Foundational Ideals
-1. **Digital Sovereignty & Privacy by Default:** Zero forced cloud accounts, zero hidden background telemetry, zero vendor lock-in, and loopback-only local intelligence.
-2. **Zero-Bloat Systems Engineering:** Native C++20/GTK4/X11 desktop architecture (`180 MB` core WM+Shell RSS, `0.39 ms` Retina frame pacing, `14.0s` cold boot) delivering instant responsiveness on both flagship workstations and affordable hardware.
-3. **Post-Quantum Security Built In:** NIST FIPS 203 (`ML-KEM-1024`), FIPS 204 (`ML-DSA-87`), FIPS 205 (`SLH-DSA`), LUKS2 + TPM 2.0, UEFI Secure Boot, AppArmor, and Ed25519 binary sealing at the core OS layer.
-4. **Best-in-Class On-Device Living Intelligence:** Native C++ `llama.cpp` quantized Small Language Model (`Qwen2.5-0.5B-Instruct Q4_K_M`, 100% offline), ONNX Runtime 1.23 microsecond inference (`4.5 µs/pass`), SQLite3 WAL OS-wide semantic file search, autonomous OS tool-calling, and SiraChronos Cognitive Twin — surpassing cloud-tethered assistants in privacy, offline availability, and kernel-level depth.
+## Official Version Naming Lineage — *Sovereign Landmarks & Great Summits Series*
+Just as Apple's macOS evolved through iconic California landmarks up to *Sequoia* and *Tahoe*, every major generation of **siraOS** carries a single unforgettable geographic proper noun honoring the Founder's Bini/Nigerian roots and ascending Africa's and the world's greatest monoliths, highlands, rivers, and summits:
+
+| Major | Release Name | Version / Era | Landmark Origin | Flagship Innovations |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | **siraOS 1 Benin** | `1.0 – 1.9` | Benin City, Edo State (Bini Heritage) | Genesis POSIX kernel & sovereign workstation blueprint |
+| 2 | **siraOS 2 Olumo** | `2.0 – 2.9` | Olumo Rock, Abeokuta | Immutable filesystem hardening & sandboxing |
+| 3 | **siraOS 3 Idanre** | `3.0 – 3.9` | Idanre Hills (Cloud Steps) | First unified native graphical shell & Dock |
+| 4 | **siraOS 4 Obudu** | `4.0 – 4.9` | Obudu Mountain Plateau | Native office (`SiraWork`) & media studio roots |
+| 5 | **siraOS 5 Yankari** | `5.0 – 5.9` | Yankari Warm Springs | Zero-trust Continuity & cloud mesh foundations |
+| 6 | **siraOS 6 Aso** | `6.0 – 6.9` | Aso Rock, Abuja | Enterprise security enclave, LUKS2 + TPM 2.0 |
+| 7 | **siraOS 7 Zuma** | `7.0 – 7.9` | Zuma Rock Monolith | Pure C++20/GTK4 desktop rewrite (`0%` Electron) |
+| 8 | **siraOS 8 Ruwenzori** | `8.0 – 8.9` | Mountains of the Moon | On-device `SiraNeurald` AI & adaptive silicon governor |
+| 9 | **siraOS 9 Simien** | `9.0 – 9.9 LTS` *(legacy: Resolute Sovereign)* | Simien Mountains (Roof of Africa) | Ring-0 `siraos_platform.ko`, `SiraEngine™ 1.0`, `SiraCore™` C17, `SQOV-1024`, `2.67 ms` Vulkan gaming |
+| **10** | **siraOS 10 Kibo** | **`10.0.6 LTS` (`r310` · Current)** *(legacy: Sovereign Living Quartz)* | **Kibo Summit (5,895 m · Kilimanjaro Crown)** | **4-Stage Nyquist Liquid Glass, Locked Verified Gecko 162 Financial Vault (`SIRAOS-BROWSER-VAULT-LOCK-V1`), Zero-Reload Tab & Form-Draft Persistence, `siraOS Neural Continuum™` AI Machine Teleport, Unified Social Hub Meta SSO, Mac Keychain Touch ID & `169/169` Ed25519 Seal** |
+| 11 | **siraOS 11 Atlas** | `11.0 LTS` (2027) | Atlas Mountains (Titan Range) | Distributed Multi-Node Neural Mesh & Satellite DTN |
+| 12 | **siraOS 12 Serengeti** | `12.0 LTS` (2028) | Serengeti Plains | Autonomous Multi-Device Cognitive Fabric & Spatial Desktop |
+| 13 | **siraOS 13 Zambezi** | `13.0 LTS` (2029) | Zambezi River & Falls | Zero-Latency Photonic Interconnects & Exascale Edge |
+| 14 | **siraOS 14 Sahara** | `14.0 LTS` (2030) | The Sahara Horizon | Planetary-Scale Zero-Trust Sovereign Compute Grid |
+| 15 | **siraOS 15 Victoria** | `15.0 LTS` (2031+) | Lake Victoria & Mosi-oa-Tunya | Next-Decade Autonomous Sovereign AGI Operating Fabric |
 
 ## Execution Status Across All 5 Strategic Milestones
 
-| Milestone | Status | Public Proof |
+| Milestone | Status | Public Proof (`siraOS 10 Kibo · 10.0.6 LTS`) |
 | :--- | :--- | :--- |
-| **1. Public ISO & Open-Source Release** | **SHIPPED LIVE** | Signed 208.38 MB Public Edition UEFI Secure Boot ISO (`v10.0-lts`), SHA-256 + GPG `.asc`, SPDX 2.3 SBOM, plus open-source `SiraCore™` (`kernel/`), `SiraEngine™ 1.0` (`engine/`), `siraos-neurald`, `siraos-os-migrate`, `siraos-public-edition-build`, and `siraos-verify-benchmark` on GitHub. |
-| **2. Independent Cryptographic & Security Audit Readiness** | **AUDIT-READY** | Published `SECURITY.md`, `audit/EXTERNAL_SECURITY_AUDIT_SCOPE.md`, `audit/CRYPTOGRAPHIC_SECURITY_AUDIT_9.9.1.md`, and automated verification suite ready for external cybersecurity firm engagement (banking, defense, government). |
-| **3. Tiered Dual-Engine Web Compatibility** | **SHIPPED LIVE** | `SiraEngine™ 1.0` clean-room C++20 (`0%` Chromium/WebKit `ldd`, `0.066 ms`) for ultra-fast reader/privacy sandboxing + isolated multi-process `SiraHyperCore` (CEF 158 / Blink + V8 + BoringSSL) for 100% banking, WebGL, WASM, and SPA compatibility. |
-| **4. Native C++ Local Privacy-First On-Device SLM & Living Intelligence** | **SHIPPED LIVE** | Native C++20 `siraos-llm-server` (`llama.cpp` ARM64 NEON/DotProd/BF16) running quantized open-weights `Qwen2.5-0.5B-Instruct Q4_K_M` + ONNX Runtime 1.23 + SQLite3 WAL semantic file index + autonomous OS tool-calling (`/api/agent`), 100% offline with zero cloud leakage. |
-| **5. Regional (Nigeria / Africa) & Global Hardware OEM Partnerships** | **ACTIVE PROGRAM** | Ready-to-flash zero-touch Cloud-Init + `siraos-baremetal-install --edition public` + automatic Old-OS AES-256 Migration Engine (`siraos-os-migrate`) for PC assemblers, universities, enterprises, and global OEMs via **NT Network Solutions**. |
+| **1. Public ISO, Cloud OTA & Open-Source Core** | **SHIPPED LIVE** | Signed `233.6 MB` UEFI Secure Boot ISO (`v10.0-lts`) with automatic Cloud OTA to **`10.0.6 LTS (Kibo)`**, SHA-256 + GPG `.asc`, `237`-component SPDX 2.3 SBOM, plus open-source `SiraCore™`, `SiraEngine™ 1.0`, `siraos-jit-host`, `siraos-neurald`, `siraos-os-migrate` & `siraos-verify-benchmark` on GitHub. |
+| **2. Independent Cryptographic & Security Audit Readiness** | **AUDIT-READY** | Published `SECURITY.md`, `audit/CRYPTOGRAPHIC_SECURITY_AUDIT_10.0.6.md`, `169/169` Ed25519+SHA-256 integrity seal, `4/4` Verified Financial Vault Lock (`SIRAOS-BROWSER-VAULT-LOCK-V1`), and `35/35` `siraos-qa` verification suite. |
+| **3. Dual-Engine Browser + Locked Financial Vault** | **SHIPPED LIVE** | Clean-room `SiraEngine™ 1.0` (`0%` Chromium/WebKit) + isolated `CEF 158` (OOPIF parity) + permanently locked embedded `Verified Native Gecko 162 Financial Vault` for PayPal/banking/3DS/WAF + Zero-Reload Tab & Form-Draft Persistence + Mac Keychain Touch ID passkeys. |
+| **4. 100% Offline Living AI & Neural Continuum™** | **SHIPPED LIVE** | Native C++20 `siraos-llm-server` (`llama.cpp`) + ONNX Runtime 1.23 + 247-doc SQLite WAL RAG + `siraos-jit-host` (`3.37 MB` RSS under AppArmor) + `siraOS Neural Continuum™` AI Machine Teleport + Eternal Atomic Switch Persistence. |
+| **5. Regional (Nigeria / Africa) & Global Hardware OEM Partnerships** | **ACTIVE PROGRAM** | Turnkey `oem-autoinstall.yaml` + `siraos-baremetal-install --edition public` + automatic Old-OS AES-256 Migration Engine (`siraos-os-migrate`) for PC assemblers, banks, universities, ministries & global OEMs via **NT Network Solutions**. |
 
 ## Hardware OEM & Institutional Preload Program (NT Network Solutions)
-- **Zero-Touch Factory Provisioning:** `siraos-baremetal-install --edition public --target-disk /dev/nvme0n1` supports signed UEFI Secure Boot, LUKS2 + TPM 2.0 auto-sealing, and Btrfs atomic recovery out of the box.
-- **Zero-Friction User Transition:** `siraos-os-migrate` automatically backs up (AES-256 + SHA-256) and migrates user files from existing Windows NTFS, macOS APFS/HFS+, or Linux drives into native `siraOS` folders on install.
-- **Evaluation Contact:** `oem@siraos.org` / `discointrade@gmail.com` — Sir A Studios & NT Network Solutions.
+- **Zero-Touch Factory Provisioning:** `siraos-baremetal-install --edition public --target-disk /dev/nvme0n1` supports signed UEFI Secure Boot, LUKS2 + TPM 2.0 auto-sealing, and 21 atomic Btrfs subvolumes out of the box.
+- **Evaluation Contact:** `nosa.telecom@msn.com` (Verified OEM/Press alias: `nosausiomoifo@gmail.com`) — Sir A Studios & NT Network Solutions.
