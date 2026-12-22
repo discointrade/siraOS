@@ -1,6 +1,6 @@
-# Bare-Metal x86_64 Hardware Evaluation Checklist — siraOS 10.0.0 LTS
+# Bare-Metal x86_64 Hardware Evaluation Checklist — siraOS 10 Kibo (10.0.6 LTS)
 
-Run this step-by-step protocol when booting **siraOS 10.0.0 LTS ("Sovereign Living Quartz")** on a physical Intel Core Ultra or AMD Ryzen laptop/workstation to produce a reproducible third-party x86_64 benchmark dataset.
+Run this step-by-step protocol when booting **siraOS 10 Kibo (10.0.6 LTS)** on a physical Intel Core Ultra or AMD Ryzen laptop/workstation to produce a reproducible third-party x86_64 benchmark dataset.
 
 ## Phase A: Pre-Boot & UEFI Secure Boot Verification
 1. **Verify ISO Checksum & GPG Signature** before flashing your USB drive:

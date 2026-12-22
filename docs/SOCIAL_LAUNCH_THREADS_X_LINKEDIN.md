@@ -1,9 +1,9 @@
-# siraOS 10.0.0 LTS Launch Threads (X / Twitter & LinkedIn)
+# siraOS 10 Kibo (10.0.6 LTS) Launch Threads (X / Twitter & LinkedIn)
 
 ## 1. X / Twitter Launch Thread (5 Posts)
 
 ### Post 1 (Hook & Release Announcement)
-We just shipped **siraOS 10.0.0 LTS ("Sovereign Living Quartz")** — a bare-metal Linux 7.0 desktop OS engineered from the ground up with zero Electron, native C++20/GTK4 UI, NIST post-quantum security, and 100% offline local intelligence.
+We just shipped **siraOS 10 Kibo (10.0.6 LTS)** — a bare-metal Linux 7.0 desktop OS engineered from the ground up with zero Electron, native C++20/GTK4 UI, NIST post-quantum security, and 100% offline local intelligence.
 
 Signed 231.5 MB Secure Boot ISO + open-source verification suite live now:
 https://github.com/discointrade/siraOS/releases/tag/v10.0-lts 🧵👇 (1/5)
@@ -15,7 +15,7 @@ Mainstream OSes rely on heavy static apps. siraOS introduces **JIT Intent-Synthe
 No forced cloud accounts. No 40-TOPS NPU gatekeeping. siraOS runs native C++20 `llama.cpp` with strict GBNF grammar constraints alongside ONNX Runtime on loopback `127.0.0.1` — plus kernel-level Pedersen zero-knowledge blind compute (`GF(2^255 - 19)`) so sensitive records never decrypt in shared memory. (3/5)
 
 ### Post 4 (Universal 7-Runtime App Bridge & 10-Class Bare-Metal Driver Hub)
-Efficiency means nothing without software compatibility. siraOS 10.0 LTS ships 94 native apps in unified Sovereign Graphite plus a 7-runtime universal app bridge (`.deb`, Flathub, rootless Podman, Distrobox, Wine/Box64, Android LXC, AppImage) and a 10-class bare-metal Driver Hub for x86_64 & ARM64. (4/5)
+Efficiency means nothing without software compatibility. siraOS 10 Kibo ships 94 native apps in unified Sovereign Graphite plus a 7-runtime universal app bridge (`.deb`, Flathub, rootless Podman, Distrobox, Wine/Box64, Android LXC, AppImage) and a 10-class bare-metal Driver Hub for x86_64 & ARM64. (4/5)
 
 ### Post 5 (Reproducible Proof & Call to Hardware Testers / OEMs)
 Don't take marketing claims on faith — boot the signed ISO in QEMU/KVM or on USB and run:
@@ -28,7 +28,7 @@ Repo & OEM kit: https://github.com/discointrade/siraOS (5/5)
 
 ## 2. LinkedIn Launch Post
 
-We are proud to release **siraOS 10.0.0 LTS ("Sovereign Living Quartz")** from Sir A Studios & NT Network Solutions — a bare-metal POSIX/Linux 7.0 desktop operating system engineered around zero-Electron native C++20/GTK4 performance, NIST post-quantum readiness, and 100% offline local intelligence.
+We are proud to release **siraOS 10 Kibo (10.0.6 LTS)** from Sir A Studios & NT Network Solutions — a bare-metal POSIX/Linux 7.0 desktop operating system engineered around zero-Electron native C++20/GTK4 performance, NIST post-quantum readiness, and 100% offline local intelligence.
 
 **What ships in `v10.0-lts` today:**
 - **Signed 231.5 MB UEFI Secure Boot Hybrid ISO** (SHA-256 `37053f0198424ca2fb2ba270753be2fd2a109bb6184fe0227bcb8d3df3c65633` + GPG `.asc` + SPDX 2.3 SBOM)

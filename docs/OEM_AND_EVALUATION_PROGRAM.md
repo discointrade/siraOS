@@ -1,8 +1,8 @@
-# siraOS 10.0.0 LTS — Public Distribution, Independent Tech Evaluation & Hardware OEM Preload Program
+# siraOS 10 Kibo (10.0.6 LTS) — Public Distribution, Independent Tech Evaluation & Hardware OEM Preload Program
 
 **Open for Public Evaluation, Independent Tech Reviews & Global Hardware OEM Preloads**
 
-siraOS 10.0.0 LTS (Sovereign Living Quartz) is engineered for bare-metal x86_64 (Intel Core Ultra/Xeon, AMD Ryzen/EPYC) and ARM64 UEFI laptops, desktops, mini-PCs, gaming handhelds, and enterprise workstations, with reproducible 30-gate automated verification (`siraos-qa`) and unattended factory OEM provisioning (`oem-autoinstall.yaml`).
+siraOS 10 Kibo (10.0.6 LTS) is engineered for bare-metal x86_64 (Intel Core Ultra/Xeon, AMD Ryzen/EPYC) and ARM64 UEFI laptops, desktops, mini-PCs, gaming handhelds, and enterprise workstations, with reproducible 30-gate automated verification (`siraos-qa`) and unattended factory OEM provisioning (`oem-autoinstall.yaml`).
 
 ## Public & Individual Workstation Access (`Everyone · Free & Pro`)
 

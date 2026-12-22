@@ -1,4 +1,4 @@
-# siraOS 10.0.0 LTS ("Sovereign Living Quartz") — Complete Live Technical Specification
+# siraOS 10 Kibo (10.0.6 LTS) — Complete Live Technical Specification
 
 - **SiraEngine™ 1.0 Independent Clean-Room C++20 Browser Core + Bank-Grade SiraHyperCore™** (`0% Chromium Core`): Independent 150 KB C++20 browser engine (/usr/bin/siraos-siraengine) verified by ldd to have zero Chromium, Blink, WebKit, or Gecko linkage: SiraNet (HTTP/2 + TLS 1.3 + O(1) tracker blocker), SiraDOM (arena HTML5 tokenizer), SiraStyle (CSS3 specificity cascade), SiraLayout + SiraPaint (2× Retina Pango/Cairo), and SiraAI-DOM (0.072–0.094 ms headless core). Paired with bank-grade SiraHyperCore™ for full SPA/DRM/WebRTC compatibility across PayPal, Bank of America, Chase, Google, and YouTube.
 - **Sovereign Kernel & Base: Ring-0 Signed siraos_platform.ko v10.0.0 + SiraCore™ C17 Microkernel** (`131.5 ns IPC`): Hardened Linux 7.0.0-44-generic SMP PREEMPT_DYNAMIC base with 5 custom scheduler/TCP BBR+fq patches, extended in Ring-0 by PKCS#7 SHA-512 signed siraos_platform.ko v10.0.0-sovereign (/proc/siraos/kernel_telemetry, /proc/siraos/protected_pids, /dev/siraos_core), alongside the zero-dependency clean-room C17 SiraCore™ microkernel core verifying RT-UI preemption, unforgeable 64-bit capability IPC, and per-domain memory quotas at 131.5 ns average latency.
@@ -9,7 +9,7 @@
 
 ## 10-Pillar Benchmark vs. Top 6 Leading OSes
 
-| Pillar | **siraOS 10.0 LTS** | macOS 15 | Windows 11 | Ubuntu 25 | ChromeOS | Fedora 42 | FreeBSD 14 |
+| Pillar | **siraOS 10 Kibo** | macOS 26 Tahoe | Windows 11 | Ubuntu 26.04 | ChromeOS | Fedora 43 | FreeBSD 14 |
 |---|---|---|---|---|---|---|---|
 | **1. Compositor Speed & UI Fluidity** | **9.9** | 9.6 | 8.8 | 8.7 | 9.0 | 8.9 | 7.5 |
 | **2. Visual Craft & Desktop Polish** | **9.8** | 9.8 | 8.9 | 8.6 | 8.5 | 8.7 | 6.8 |

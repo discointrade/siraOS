@@ -1,10 +1,10 @@
-# Security Policy — siraOS 10.0.0 LTS (Sovereign Quartz)
+# Security Policy — siraOS 10 Kibo (10.0.6 LTS) (Sovereign Quartz)
 
 ## Supported Releases
 
 | Release | Status | Security & Cryptographic Support |
 | :--- | :--- | :--- |
-| **siraOS 10.0.0 LTS** | Active LTS | Full UEFI Secure Boot, Ed25519 OS integrity seal, SQOV-1024 post-quantum updates, Linux 7.0 LTS kernel patches |
+| **siraOS 10 Kibo (10.0.6 LTS)** | Active LTS | Full UEFI Secure Boot, Ed25519 OS integrity seal, SQOV-1024 post-quantum updates, Linux 7.0 LTS kernel patches |
 | **siraOS 10.0.0 / 10.0.0 LTS** | Active LTS | Supported via atomic Btrfs OTA updates (`siraos-updatectl`) |
 
 ## Verifying Official Release Artifacts

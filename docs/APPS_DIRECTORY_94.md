@@ -1,6 +1,6 @@
-# siraOS 10.0.0 LTS — Flagship Suites & 94-Application Sovereign Catalog
+# siraOS 10 Kibo (10.0.6 LTS) — Flagship Suites & 94-Application Sovereign Catalog
 
-## 1. siraOS 10.0.0 LTS ("Sovereign Living Quartz" · Owner's, Workstation & OEM Edition) (`10.0.0-LTS`)
+## 1. siraOS 10 Kibo (10.0.6 LTS) ("Sovereign Living Quartz" · Owner's, Workstation & OEM Edition) (`10.0.0-LTS`)
 - **Sector:** Operating Systems & Kernel
 - **Tagline:** 0% Electron C++20/GTK4 2× Liquid Retina XDR OS (0.09 ms compositor), Ring-0 kmod + SiraCore C17 microkernel, SiraEngine 1.0, SQOV-1024 PQC & 94 integrated apps.
 - **Overview:** Standalone POSIX/Linux 7.0 operating system (35/35 siraos-qa PASS · 100/100 · 9.99/10 technical benchmark) featuring 5 custom EEVDF/TCP BBR+fq kernel patches, PKCS#7 SHA-512 signed Ring-0 siraos_platform.ko v10.0.0, clean-room C17 SiraCore™ microkernel (131.5 ns IPC), 0.09 ms partial-present Retina compositor, PSI-aware siraos-oom-guard (0.02% stall), AI-driven siraos-ai-governor + 6/6 SQLite WAL optimizer, LUKS2 + TPM 2.0 + 21 atomic Btrfs subvolumes, Ed25519 140/140 integrity seal, and unattended OEM hardware deployment.
@@ -19,28 +19,28 @@
 - **Tagline:** 131.5 ns RT-UI preemptive scheduler, unforgeable 64-bit capability IPC, per-domain quotas & PKCS#7 SHA-512 signed Ring-0 Linux 7.0 module.
 - **Overview:** Zero-dependency C17 sovereign microkernel foundation (/usr/bin/siraos-kernel-selftest) paired with the production DKMS-built, PKCS#7 SHA-512 signed Ring-0 kernel driver siraos_platform.ko exposing live /proc/siraos/kernel_telemetry, CAP_SYS_ADMIN protected PID guards, and /dev/siraos_core.
 - **Human Impact:** Establishes true sovereign kernel-level engineering and real-time UI latency guarantees without sacrificing bare-metal hardware driver support.
-- **Platforms:** siraOS 10.0.0 LTS ARM64 & x86_64 UEFI
+- **Platforms:** siraOS 10 Kibo (10.0.6 LTS) ARM64 & x86_64 UEFI
 
 ## 4. SiraQuantum OmniVault (SQOV-1024) Post-Quantum Security Bank (`10.0.0`)
 - **Sector:** Cybersecurity, Cloud & Networking
 - **Tagline:** OpenSSL 3.5.5 native ML-KEM-1024 + X25519, ChaCha20-Poly1305 ∘ AES-256-GCM, ML-DSA-87 + SLH-DSA & Shamir 3-of-5 GF(256).
 - **Overview:** Quantum-resistant institutional vault combining dual-cascade authenticated encryption, hybrid lattice/elliptic-curve key encapsulation, stateless hash-based post-quantum signatures, 3-of-5 Shamir secret sharing over GF(256), tamper bit-flip rejection, and a SHA3-512 Merkle audit ledger.
 - **Human Impact:** Protects long-lived personal, corporate, and sovereign secrets today against harvest-now-decrypt-later quantum attacks.
-- **Platforms:** siraOS 10.0.0 LTS Native (/usr/local/bin/siraos-quantum-bank), Cloud Enclave
+- **Platforms:** siraOS 10 Kibo (10.0.6 LTS) Native (/usr/local/bin/siraos-quantum-bank), Cloud Enclave
 
 ## 5. SiraChronos Sovereign Cognitive Twin & Parallel-Future Reality Simulator (`10.0.0`)
 - **Sector:** Artificial Intelligence & Developer Tools
 - **Tagline:** Simulates 3,000 Monte-Carlo strategic world-lines in 21.9 ms with an always-on sovereign cognitive twin and blueprint materializer.
 - **Overview:** Runs 3-branch × 1,000-world-line stochastic simulations across business launches, capital allocation, and engineering roadmaps in ~22 ms, paired with a private 24/7 cognitive twin (@twin.sira.sovereign) that materializes executable cross-app strategy blueprints.
 - **Human Impact:** Gives founders, executives, and everyday decision-makers quantitative foresight before committing capital or time.
-- **Platforms:** siraOS 10.0.0 LTS Native (/usr/local/bin/siraos-chronosd, siraos-chronos)
+- **Platforms:** siraOS 10 Kibo (10.0.6 LTS) Native (/usr/local/bin/siraos-chronosd, siraos-chronos)
 
 ## 6. SiraGameHub, SiraGameCore & SiraSaveVault (`10.0.0`)
 - **Sector:** Gaming, Vulkan & 3D Graphics
 - **Tagline:** 2.67ms PipeWire quantum gaming, Box64/Proton compatibility, Gamescope FSR & <15ms Btrfs CoW save snapshots.
 - **Overview:** Native ELF64 C++20/GTK4 gaming studio uniting SiraGameCore kernel tuning (vm.max_map_count=2.14B, swappiness=8), Vulkan 1.4 + Mesa 26 (16 GB shader cache), Box64 x86_64 JIT + Wine/Proton, Gamescope AMD FSR 1.0, VkBasalt CAS, MangoHud 1%-low telemetry, Godot 3D, RetroArch Vulkan, and SiraSaveVault zero-byte Btrfs Copy-on-Write save checkpoints.
 - **Human Impact:** Brings stutter-free AAA, indie, retro, and cross-architecture Windows/Linux gaming plus game development to ARM64 and x86_64 machines.
-- **Platforms:** siraOS 10.0.0 LTS Native (/usr/bin/siraos-gamehub)
+- **Platforms:** siraOS 10 Kibo (10.0.6 LTS) Native (/usr/bin/siraos-gamehub)
 
 ## 7. SiraPrismFX XDR & SiraPaint Studio (`10.0.0`)
 - **Sector:** Gaming, Vulkan & 3D Graphics
@@ -124,7 +124,7 @@
 - **Tagline:** Apple-class universal store (.siraPkg, .siraapp, .deb, .AppImage, Flatpak, Snap) + standalone process & background daemon Task Manager.
 - **Overview:** Curated software discovery storefront paired with Application Manager and upgraded siraOS Task Manager exposing live per-app standalone OS processes, background daemons, cgroups v2 slices, and 1-click Ed25519-verified install or rollback.
 - **Human Impact:** Makes auditing, controlling, and installing tens of thousands of native and open-source apps transparent and safe.
-- **Platforms:** siraOS 10.0.0 LTS Native (siraos-appmanager, siraos-monitor)
+- **Platforms:** siraOS 10 Kibo (10.0.6 LTS) Native (siraos-appmanager, siraos-monitor)
 
 ## 19. SechVault Cloud, SiraSentinel EDR, KeyVault, Continuity & Sovereign VPN (`10.0.0`)
 - **Sector:** Cybersecurity, Cloud & Networking

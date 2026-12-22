@@ -5,13 +5,13 @@
 
 ---
 
-**Subject:** Release & Benchmark Submission: siraOS 10.0.0 LTS ("Sovereign Living Quartz") — Native C++20/GTK4 Linux 7.0 OS, Enforced AppArmor, Open-Source Verification Harness & Signed Secure Boot ISO
+**Subject:** Release & Benchmark Submission: siraOS 10 Kibo (10.0.6 LTS) — Native C++20/GTK4 Linux 7.0 OS, Enforced AppArmor, Open-Source Verification Harness & Signed Secure Boot ISO
 
 **Body:**
 
 Hello Editors,
 
-I am writing to share **siraOS 10.0.0 LTS ("Sovereign Living Quartz" · Build r280)**, a standalone Linux 7.0 desktop distribution built around a pure native C++20/GTK4 interface stack (zero Electron), a C17 capability microkernel co-scheduler (`SiraCore™` with native ZKP & immune bounds guards), a 10-class bare-metal driver hub (`siraos-driver-hub`), a 7-runtime universal app bridge (`siraos-appbridge v10.0` with Flathub, rootless Podman 5.7, Distrobox 1.8, Wine/Box64, Android LXC & AppImage), and a 100% offline local intelligence & post-quantum security architecture.
+I am writing to share **siraOS 10 Kibo (10.0.6 LTS) ("Sovereign Living Quartz" · Build r280)**, a standalone Linux 7.0 desktop distribution built around a pure native C++20/GTK4 interface stack (zero Electron), a C17 capability microkernel co-scheduler (`SiraCore™` with native ZKP & immune bounds guards), a 10-class bare-metal driver hub (`siraos-driver-hub`), a 7-runtime universal app bridge (`siraos-appbridge v10.0` with Flathub, rootless Podman 5.7, Distrobox 1.8, Wine/Box64, Android LXC & AppImage), and a 100% offline local intelligence & post-quantum security architecture.
 
 To support independent hardware testing, we have published a **signed 231.5 MB UEFI Secure Boot Hybrid ISO (`siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso`, SHA-256 `37053f0198424ca2fb2ba270753be2fd2a109bb6184fe0227bcb8d3df3c65633`, GPG `.asc` detached signature)**, a **236+ component SPDX 2.3 SBOM**, a **GitHub Actions CI/CD verification pipeline**, and an **Apache-2.0 reproducible benchmark script (`siraos-verify-benchmark.py`)** that measures OpenSSL 3.5.5, SQLite3 WAL, ONNX Runtime 1.23, local `llama.cpp` inference, AppArmor `flags=(enforce)` confinement, and `/proc` RSS footprints on booted hardware:
 
