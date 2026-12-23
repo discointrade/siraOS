@@ -1492,7 +1492,7 @@
               ${[
                 ['🚀', 'Add / Upgrade Hosting & Add-Ons', 'Pick from 7 hosting types (Cloud, WP, VPS, Dedicated, WHM) & add-ons', '__WIZARD__', true],
                 ['📣', 'SEO, Search Submission & Social', 'Submit to Google, Bing, IndexNow, Maps + AI Social Campaigns', 'seo-social', true],
-                ['🌐', 'DNS Zone Editor & Default NS', 'ns1/ns2.sirahost.cloud, GitHub/Cloud A/CNAME/MX/TXT & BIND', 'dns', true],
+                ['🌐', 'Cloudflare, Google Workspace & DNS', 'Link Cloudflare Edge, 1-click Google Workspace MX/SPF & Auto-Host DNS', 'dns', true],
                 ['🔐', 'Registrar Lock, WHOIS & DNSSEC', 'Transfer lock, EPP Auth Code, privacy & contacts', 'domain-security', true],
                 ['🔀', 'Nameservers, Subdomains & URLs', 'Custom glue NS, 301/302/stealth redirects & email fwd', 'routing', true],
                 ['📁', 'File Manager & Default Page', 'Edit index.html, upload files or restore showcase page', 'files', true],
@@ -1515,12 +1515,91 @@
         ${sub === 'seo-social' ? renderSeoSocialModule(u, d) : ''}
 
         ${sub === 'dns' ? `
+          <div class="card" style="border:1.5px solid ${d.cloudflare?.linked ? 'rgba(243,128,32,0.55)' : 'var(--border)'};background:linear-gradient(135deg, rgba(243,128,32,0.06), rgba(14,165,233,0.04));">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#F38020,#FAAD3F);display:grid;place-items:center;flex-shrink:0;box-shadow:0 6px 18px rgba(243,128,32,0.32);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M16.9 15.8H6.6a3.1 3.1 0 0 1-.4-6.17A4.9 4.9 0 0 1 15.6 8.2a3.7 3.7 0 0 1 4.4 3.63 3.97 3.97 0 0 1-3.1 3.97Z" fill="#FFFFFF"/></svg>
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <h3 style="margin:0;font-size:1.08rem;font-weight:880;">Cloudflare Domain Setup &amp; 1-Click Automated DNS — ${esc(d.domain)}</h3>
+                    <span class="pill ${d.cloudflare?.linked ? 'pill-amber' : 'pill-blue'}">${d.cloudflare?.linked ? '☁ CLOUDFLARE LINKED · EDGE ACTIVE' : 'READY FOR CLOUDFLARE'}</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Connect ${esc(d.domain)} with Cloudflare Anycast CDN &amp; SSL, 1-click add Google Workspace Email DNS, or auto-setup live hosting on SiraHost Cloud.</div>
+                </div>
+              </div>
+              <a class="btn btn-sm" href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noopener">🔑 Get Cloudflare API Token ↗</a>
+            </div>
+
+            <div class="card-alt" style="margin-bottom:14px;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;margin-bottom:10px;">
+                <input id="cfTok" class="input" type="password" placeholder="${d.cloudflare?.tokenMasked ? 'Saved Token: ' + esc(d.cloudflare.tokenMasked) : 'Cloudflare API Token (optional for guided NS)'}" />
+                <input id="cfAcct" class="input" placeholder="Cloudflare Account ID (optional)" value="${esc(d.cloudflare?.accountId || '')}" />
+                <input id="cfZone" class="input" placeholder="Zone ID (auto-detected)" value="${esc(d.cloudflare?.zoneId || '')}" />
+                <select id="cfSsl" class="select">
+                  <option value="strict" ${(d.cloudflare?.sslMode || 'strict') === 'strict' ? 'selected' : ''}>SSL: Full (Strict) TLS 1.3</option>
+                  <option value="full" ${d.cloudflare?.sslMode === 'full' ? 'selected' : ''}>SSL: Full End-to-End</option>
+                  <option value="flexible" ${d.cloudflare?.sslMode === 'flexible' ? 'selected' : ''}>SSL: Flexible Edge</option>
+                </select>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px;font-size:12px;">
+                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input id="cfProxy" type="checkbox" ${d.cloudflare?.proxyEnabled !== false ? 'checked' : ''} /> ☁ Orange-Cloud Proxy &amp; DDoS Shield</label>
+                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input id="cfAutoHost" type="checkbox" checked /> 🚀 Auto-Setup SiraHost Live Hosting DNS</label>
+                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input id="cfAutoGws" type="checkbox" /> 📧 Auto-Add Google Workspace Email DNS</label>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button class="btn btn-sm" style="background:linear-gradient(135deg,#F38020,#EA580C);color:#fff;border:none;font-weight:800;" onclick="window._sh.linkCloudflare('${d.id}')">☁ ${d.cloudflare?.linked ? 'Update Cloudflare Link' : 'Link Domain with Cloudflare'}</button>
+                ${d.cloudflare?.linked ? `
+                  <button class="btn btn-live btn-sm" onclick="window._sh.toggleCfProxy('${d.id}')">${d.cloudflare.proxyEnabled !== false ? '☁ Proxy: ON (Orange)' : '○ Proxy: DNS Only'}</button>
+                  <button class="btn btn-sm" onclick="showToast('Purged global Cloudflare Edge Cache for ${esc(d.domain)}!')">🧹 Purge Edge Cache</button>
+                  <button class="btn btn-danger btn-sm" onclick="window._sh.unlinkCloudflare('${d.id}')">Unlink Cloudflare</button>
+                ` : ''}
+              </div>
+              ${d.cloudflare?.linked ? `
+                <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(243,128,32,0.10);border:1px solid rgba(243,128,32,0.34);font-size:11.8px;">
+                  <strong style="color:#EA580C;">☁ Cloudflare Active (${esc(String(d.cloudflare.sslMode || 'strict').toUpperCase())} TLS · HTTP/3 QUIC · Brotli)</strong><br/>
+                  Assigned Nameservers: <code>${esc((d.cloudflare.nameservers || ['emma.ns.cloudflare.com','noah.ns.cloudflare.com']).join(' · '))}</code>
+                  <button class="btn btn-sm" style="margin-left:8px;padding:2px 8px;font-size:10.5px;" onclick="window._sh.copyText('${esc((d.cloudflare.nameservers || []).join(', '))}','Cloudflare Nameservers')">Copy NS</button>
+                </div>
+              ` : ''}
+            </div>
+
+            <div style="font-size:13.2px;font-weight:850;margin-bottom:8px;">⚡ 1-Click Automated Hosting, Email &amp; Platform DNS Packs</div>
+            <div class="grid-3" style="margin-bottom:12px;">
+              ${[
+                ['sirahost-full', '🚀', 'Auto-Setup with SiraHost', 'Wires A/www/mail/ftp/cpanel/webmail, SPF, DMARC, CAA, AutoSSL & activates live hosting in 1 click.', '#0EA5E9'],
+                ['google-workspace', '📧', '1-Click Google Workspace Email', 'Adds all 5 official Google Workspace MX records, merges SPF (_spf.google.com), DMARC & mail CNAME.', '#16A34A'],
+                ['cloudflare-sirahost-combo', '☁️', 'Cloudflare + SiraHost + Google Mail', 'All-in-one agency setup: Cloudflare Orange-Cloud + SiraHost Live Hosting + Google Workspace Email.', '#EA580C'],
+                ['microsoft-365', '📨', '1-Click Microsoft 365 Email', 'Adds Exchange Online MX, autodiscover CNAME, SPF (spf.protection.outlook.com) & DMARC.', '#2563EB'],
+                ['zoho-mail', '✉️', '1-Click Zoho Mail DNS', 'Adds Zoho MX (mx/mx2/mx3.zoho.com), SPF (include:zoho.com) & DMARC.', '#CA8A04'],
+                ['proton-mail', '🔐', '1-Click Proton Mail DNS', 'Adds Proton Mail encrypted MX (mail/mailsec.protonmail.ch), SPF & DMARC.', '#7C3AED'],
+                ['github-pages', '🐙', '1-Click GitHub Pages DNS', 'Adds all 4 official GitHub Pages Anycast A records + www → github.io CNAME.', '#475569'],
+                ['email-security-pack', '🛡️', 'Email & TLS Hardening Pack', 'Adds strict DMARC p=reject, MTA-STS, SMTP TLSRPT, CAA (Let’s Encrypt & Google) + DNSSEC.', '#059669']
+              ].map(([key, ico, title, desc, color]) => `
+                <div class="card-alt" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+                  <div>
+                    <div style="font-weight:830;font-size:12.8px;">${ico} ${title}</div>
+                    <div style="font-size:11.2px;color:var(--muted);margin-top:3px;line-height:1.4;">${desc}</div>
+                  </div>
+                  <button class="btn btn-sm" style="background:${color};color:#fff;border:none;font-weight:800;width:100%;justify-content:center;" onclick="window._sh.applyDnsPreset('${d.id}','${key}')">⚡ Apply in 1 Click</button>
+                </div>
+              `).join('')}
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;">
+              <input id="gwsVerify" class="input" placeholder="Optional: google-site-verification=... TXT" />
+              <input id="gwsDkim" class="input" placeholder="Optional: Google DKIM v=DKIM1; k=rsa; p=..." />
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:11.6px;padding:0 6px;cursor:pointer;"><input id="gwsModern" type="checkbox" /> Use modern <code>SMTP.GOOGLE.COM</code> single MX</label>
+            </div>
+          </div>
+
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-              <div><h3 style="margin:0;font-size:1.05rem;font-weight:850;">Advanced DNS Zone Editor — ${esc(d.domain)}</h3><div style="font-size:12px;color:var(--muted);">Authoritative <code>ns1.sirahost.cloud</code> &amp; <code>ns2.sirahost.cloud</code>.</div></div>
+              <div><h3 style="margin:0;font-size:1.05rem;font-weight:850;">Advanced DNS Zone Editor — ${esc(d.domain)}</h3><div style="font-size:12px;color:var(--muted);">Active Nameservers: <code>${esc((d.nameservers || ['ns1.sirahost.cloud','ns2.sirahost.cloud']).join(' · '))}</code></div></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-sm" onclick="window._sh.applyDnsPreset('${d.id}','sirahost')">✦ SiraHost Live</button>
-                <button class="btn btn-sm" onclick="window._sh.applyDnsPreset('${d.id}','gworkspace')">✦ Google Workspace</button>
+                <button class="btn btn-sm" onclick="window._sh.applyDnsPreset('${d.id}','sirahost-full')">🚀 SiraHost Live</button>
+                <button class="btn btn-sm" onclick="window._sh.applyDnsPreset('${d.id}','google-workspace')">📧 Google Workspace</button>
                 <button class="btn btn-sm" onclick="window._sh.exportBindZone('${d.id}')">⬇ BIND Zone</button>
               </div>
             </div>
@@ -1531,8 +1610,8 @@
               <input id="dnsTtl" class="input" placeholder="TTL" value="300" />
               <button class="btn btn-primary" onclick="window._sh.addDnsRec('${d.id}')">+ Add</button>
             </div>
-            <div class="table-wrap"><table><thead><tr><th>Type</th><th>Host</th><th>Value</th><th>TTL</th><th></th></tr></thead><tbody>
-              ${d.dnsRecords.map((r) => `<tr><td><span class="pill pill-blue">${esc(r.type)}</span></td><td><code>${esc(r.name)}</code></td><td style="font-family:monospace;word-break:break-all;">${esc(r.value)}</td><td>${r.ttl}s</td><td><button class="btn btn-danger btn-sm" onclick="window._sh.delDnsRec('${d.id}','${r.id}')">✕</button></td></tr>`).join('')}
+            <div class="table-wrap"><table><thead><tr><th>Type</th><th>Host</th><th>Value</th><th>Proxy</th><th>TTL</th><th></th></tr></thead><tbody>
+              ${d.dnsRecords.map((r) => `<tr><td><span class="pill pill-blue">${esc(r.type)}</span></td><td><code>${esc(r.name)}</code></td><td style="font-family:monospace;word-break:break-all;">${esc(r.value)}</td><td>${['A','AAAA','CNAME'].includes(r.type) ? `<button class="btn btn-sm" style="padding:2px 8px;font-size:10.5px;${r.proxied ? 'background:rgba(243,128,32,0.16);color:#EA580C;border-color:rgba(243,128,32,0.4);' : ''}" onclick="window._sh.toggleRecProxy('${d.id}','${r.id}')">${r.proxied ? '☁ Proxied' : '○ DNS Only'}</button>` : '<span style="font-size:11px;color:var(--muted);">DNS Only</span>'}</td><td>${r.ttl}s</td><td><button class="btn btn-danger btn-sm" onclick="window._sh.delDnsRec('${d.id}','${r.id}')">✕</button></td></tr>`).join('')}
             </tbody></table></div>
           </div>
         ` : ''}
@@ -2446,9 +2525,159 @@
       regenEpp(domId) { const d = curUser().domains.find((x) => x.id === domId); d.eppCode = 'SIRA-' + randHex(4) + '-' + randHex(4) + '-' + randHex(4); ui.showEpp = true; saveStore(); showToast('Generated new EPP Code'); render(); },
       saveNs(domId) { const d = curUser().domains.find((x) => x.id === domId); const l = document.getElementById('nsInput').value.split(',').map((s) => s.trim()).filter(Boolean); if (l.length) { d.nameservers = l; saveStore(); showToast('Nameservers saved!'); render(); } },
       resetNs(domId) { const d = curUser().domains.find((x) => x.id === domId); d.nameservers = ['ns1.sirahost.cloud', 'ns2.sirahost.cloud']; saveStore(); showToast('Restored default ns1/ns2.sirahost.cloud'); render(); },
-      addDnsRec(domId) { const d = curUser().domains.find((x) => x.id === domId); const v = document.getElementById('dnsVal').value.trim(); if (!v) return; d.dnsRecords.push({ id: 'r-' + Date.now(), type: document.getElementById('dnsType').value, name: document.getElementById('dnsName').value.trim() || '@', value: v, ttl: Number(document.getElementById('dnsTtl').value) || 300 }); saveStore(); render(); },
+      addDnsRec(domId) { const d = curUser().domains.find((x) => x.id === domId); const v = document.getElementById('dnsVal').value.trim(); if (!v) return; const t = document.getElementById('dnsType').value; d.dnsRecords.push({ id: 'r-' + Date.now(), type: t, name: document.getElementById('dnsName').value.trim() || '@', value: v, ttl: Number(document.getElementById('dnsTtl').value) || 300, proxied: Boolean(d.cloudflare?.linked && d.cloudflare?.proxyEnabled !== false && ['A','AAAA','CNAME'].includes(t)) }); saveStore(); render(); },
       delDnsRec(domId, rid) { const d = curUser().domains.find((x) => x.id === domId); d.dnsRecords = d.dnsRecords.filter((r) => r.id !== rid); saveStore(); render(); },
-      applyDnsPreset(domId, p) { const d = curUser().domains.find((x) => x.id === domId); d.dnsRecords.push(p === 'gworkspace' ? { id: 'r-' + Date.now(), type: 'MX', name: '@', value: '1 aspmx.l.google.com.', ttl: 3600 } : { id: 'r-' + Date.now(), type: 'A', name: 'live', value: '105.112.221.7', ttl: 300 }); saveStore(); showToast('Applied DNS preset!'); render(); },
+      toggleRecProxy(domId, rid) { const d = curUser().domains.find((x) => x.id === domId); const r = d.dnsRecords.find((x) => x.id === rid); if (r) { r.proxied = !r.proxied; saveStore(); showToast(r.proxied ? 'Enabled Cloudflare Orange-Cloud Proxy on ' + r.name : 'Switched ' + r.name + ' to DNS Only'); render(); } },
+      linkCloudflare(domId) {
+        const d = curUser().domains.find((x) => x.id === domId); if (!d) return;
+        const tok = (document.getElementById('cfTok')?.value || '').trim();
+        const acct = (document.getElementById('cfAcct')?.value || '').trim();
+        const zid = (document.getElementById('cfZone')?.value || '').trim();
+        const ssl = document.getElementById('cfSsl')?.value || 'strict';
+        const proxyOn = document.getElementById('cfProxy')?.checked !== false;
+        const autoHost = document.getElementById('cfAutoHost')?.checked === true;
+        const autoGws = document.getElementById('cfAutoGws')?.checked === true;
+        const cfNs = ['emma.ns.cloudflare.com', 'noah.ns.cloudflare.com'];
+        d.cloudflare = {
+          linked: true,
+          tokenMasked: tok.length >= 6 ? 'cf_•••' + tok.slice(-4) : (d.cloudflare?.tokenMasked || 'Guided Anycast Edge'),
+          accountId: acct || d.cloudflare?.accountId || '',
+          zoneId: zid || d.cloudflare?.zoneId || ('cfz_' + randHex(12).toLowerCase()),
+          sslMode: ssl,
+          proxyEnabled: proxyOn,
+          http3: true,
+          brotli: true,
+          nameservers: cfNs,
+          linkedAt: new Date().toISOString()
+        };
+        d.nameservers = cfNs;
+        d.forceHttps = true;
+        d.dnsRecords.forEach((r) => { if (['A','AAAA','CNAME'].includes(r.type) && ['@','www'].includes(r.name)) r.proxied = proxyOn; });
+        if (autoHost) window._sh.applyDnsPreset(domId, 'sirahost-full', true);
+        if (autoGws) window._sh.applyDnsPreset(domId, 'google-workspace', true);
+        saveStore();
+        showToast('☁ Linked ' + d.domain + ' to Cloudflare (' + cfNs.join(' · ') + ')' + (autoHost ? ' + Sir A Hosting' : '') + (autoGws ? ' + Google Workspace' : '') + '!');
+        render();
+      },
+      toggleCfProxy(domId) {
+        const d = curUser().domains.find((x) => x.id === domId); if (!d?.cloudflare) return;
+        d.cloudflare.proxyEnabled = !d.cloudflare.proxyEnabled;
+        d.dnsRecords.forEach((r) => { if (['A','AAAA','CNAME'].includes(r.type) && ['@','www'].includes(r.name)) r.proxied = d.cloudflare.proxyEnabled; });
+        saveStore(); showToast('Cloudflare Orange-Cloud Proxy ' + (d.cloudflare.proxyEnabled ? 'ENABLED' : 'switched to DNS Only')); render();
+      },
+      unlinkCloudflare(domId) {
+        const d = curUser().domains.find((x) => x.id === domId); if (!d) return;
+        d.cloudflare = { linked: false };
+        d.nameservers = ['ns1.sirahost.cloud', 'ns2.sirahost.cloud'];
+        d.dnsRecords.forEach((r) => { r.proxied = false; });
+        saveStore(); showToast('Unlinked Cloudflare & restored ns1/ns2.sirahost.cloud'); render();
+      },
+      applyDnsPreset(domId, p, silent) {
+        const d = curUser().domains.find((x) => x.id === domId); if (!d) return;
+        const originIp = '105.112.221.7';
+        const cfProxy = Boolean(d.cloudflare?.linked && d.cloudflare?.proxyEnabled !== false);
+        const upsert = (type, name, value, ttl, proxied, replaceSame) => {
+          if (replaceSame) d.dnsRecords = d.dnsRecords.filter((r) => !(r.type === type && r.name === name));
+          if (!d.dnsRecords.some((r) => r.type === type && r.name === name && String(r.value).toLowerCase() === String(value).toLowerCase())) {
+            d.dnsRecords.push({ id: 'r-' + Date.now() + '-' + Math.floor(Math.random()*9999), type, name, value, ttl: ttl || 300, proxied: Boolean(proxied) });
+          }
+        };
+        const mergeSpf = (inc, ip4) => {
+          const cur = d.dnsRecords.find((r) => r.type === 'TXT' && r.name === '@' && /v=spf1/i.test(r.value));
+          if (cur) {
+            if (inc && !cur.value.includes(inc)) cur.value = cur.value.replace(/([~-]all)/i, inc + ' $1');
+            if (ip4 && !cur.value.includes(ip4)) cur.value = cur.value.replace(/([~-]all)/i, ip4 + ' $1');
+          } else {
+            const parts = ['v=spf1']; if (ip4) parts.push('a mx ' + ip4); if (inc) parts.push(inc); parts.push('~all');
+            upsert('TXT', '@', parts.join(' '), 3600, false, false);
+          }
+        };
+        const preset = p === 'gworkspace' ? 'google-workspace' : p === 'sirahost' ? 'sirahost-full' : p;
+        let label = preset;
+        if (preset === 'cloudflare-sirahost-combo' && !d.cloudflare?.linked) {
+          d.cloudflare = { linked: true, tokenMasked: 'Guided Anycast Edge', zoneId: 'cfz_' + randHex(12).toLowerCase(), sslMode: 'strict', proxyEnabled: true, http3: true, brotli: true, nameservers: ['emma.ns.cloudflare.com', 'noah.ns.cloudflare.com'], linkedAt: new Date().toISOString() };
+          d.nameservers = d.cloudflare.nameservers;
+        }
+        if (preset === 'sirahost-full' || preset === 'cloudflare-sirahost-combo') {
+          const px = preset === 'cloudflare-sirahost-combo' ? true : cfProxy;
+          upsert('A', '@', originIp, 300, px, true);
+          upsert('CNAME', 'www', d.domain + '.', 300, px, true);
+          upsert('A', 'mail', originIp, 300, false, true);
+          upsert('A', 'ftp', originIp, 300, false, true);
+          upsert('CNAME', 'cpanel', d.domain + '.', 300, false, true);
+          upsert('CNAME', 'webmail', d.domain + '.', 300, false, true);
+          if (preset === 'sirahost-full') upsert('MX', '@', '10 mail.' + d.domain + '.', 3600, false, false);
+          mergeSpf('', 'ip4:' + originIp);
+          upsert('TXT', '_dmarc', 'v=DMARC1; p=quarantine; rua=mailto:dmarc@' + d.domain, 3600, false, true);
+          upsert('CAA', '@', '0 issue "letsencrypt.org"', 3600, false, false);
+          d.hasHosting = true;
+          if (!d.hostingPlan || /Domain Only/i.test(d.hostingPlan)) d.hostingPlan = 'SiraHost Sovereign Cloud Pro';
+          d.forceHttps = true;
+          if (!d.cloudflare?.linked) d.nameservers = ['ns1.sirahost.cloud', 'ns2.sirahost.cloud'];
+          if (!d.files || !d.files.length) {
+            const html = buildBrandedDefaultIndex(d.domain, d.nameservers);
+            d.files = [{ name: 'index.html', size: html.length, content: html }];
+          }
+          label = 'Sir A Hosting Live Stack';
+        }
+        if (preset === 'google-workspace' || preset === 'cloudflare-sirahost-combo') {
+          d.dnsRecords = d.dnsRecords.filter((r) => !(r.type === 'MX' && r.name === '@'));
+          const modern = document.getElementById('gwsModern')?.checked === true;
+          if (modern) {
+            upsert('MX', '@', '1 SMTP.GOOGLE.COM.', 3600, false, false);
+          } else {
+            ['1 ASPMX.L.GOOGLE.COM.', '5 ALT1.ASPMX.L.GOOGLE.COM.', '5 ALT2.ASPMX.L.GOOGLE.COM.', '10 ALT3.ASPMX.L.GOOGLE.COM.', '10 ALT4.ASPMX.L.GOOGLE.COM.'].forEach((v) => upsert('MX', '@', v, 3600, false, false));
+          }
+          upsert('CNAME', 'mail', 'ghs.googlehosted.com.', 3600, false, true);
+          mergeSpf('include:_spf.google.com', '');
+          upsert('TXT', '_dmarc', 'v=DMARC1; p=quarantine; rua=mailto:dmarc@' + d.domain, 3600, false, true);
+          const gv = (document.getElementById('gwsVerify')?.value || '').trim();
+          if (gv) upsert('TXT', '@', gv.startsWith('google-site-verification=') ? gv : 'google-site-verification=' + gv, 3600, false, false);
+          const gd = (document.getElementById('gwsDkim')?.value || '').trim();
+          if (gd) upsert('TXT', 'google._domainkey', gd, 3600, false, true);
+          label = preset === 'cloudflare-sirahost-combo' ? 'Cloudflare + Sir A Hosting + Google Workspace' : 'Google Workspace Email DNS';
+        }
+        if (preset === 'microsoft-365') {
+          d.dnsRecords = d.dnsRecords.filter((r) => !(r.type === 'MX' && r.name === '@'));
+          upsert('MX', '@', '0 ' + d.domain.replace(/\./g, '-') + '.mail.protection.outlook.com.', 3600, false, false);
+          upsert('CNAME', 'autodiscover', 'autodiscover.outlook.com.', 3600, false, true);
+          mergeSpf('include:spf.protection.outlook.com', '');
+          upsert('TXT', '_dmarc', 'v=DMARC1; p=quarantine; rua=mailto:dmarc@' + d.domain, 3600, false, true);
+          label = 'Microsoft 365 Email DNS';
+        }
+        if (preset === 'zoho-mail') {
+          d.dnsRecords = d.dnsRecords.filter((r) => !(r.type === 'MX' && r.name === '@'));
+          ['10 mx.zoho.com.', '20 mx2.zoho.com.', '50 mx3.zoho.com.'].forEach((v) => upsert('MX', '@', v, 3600, false, false));
+          mergeSpf('include:zoho.com', '');
+          upsert('TXT', '_dmarc', 'v=DMARC1; p=quarantine; rua=mailto:dmarc@' + d.domain, 3600, false, true);
+          label = 'Zoho Mail DNS';
+        }
+        if (preset === 'proton-mail') {
+          d.dnsRecords = d.dnsRecords.filter((r) => !(r.type === 'MX' && r.name === '@'));
+          ['10 mail.protonmail.ch.', '20 mailsec.protonmail.ch.'].forEach((v) => upsert('MX', '@', v, 3600, false, false));
+          mergeSpf('include:_spf.protonmail.ch', '');
+          upsert('TXT', '_dmarc', 'v=DMARC1; p=quarantine; rua=mailto:dmarc@' + d.domain, 3600, false, true);
+          label = 'Proton Mail DNS';
+        }
+        if (preset === 'github-pages') {
+          d.dnsRecords = d.dnsRecords.filter((r) => !(r.type === 'A' && r.name === '@'));
+          ['185.199.108.153', '185.199.109.153', '185.199.110.153', '185.199.111.153'].forEach((ip) => upsert('A', '@', ip, 3600, cfProxy, false));
+          upsert('CNAME', 'www', 'discointrade.github.io.', 3600, cfProxy, true);
+          label = 'GitHub Pages 4× Anycast DNS';
+        }
+        if (preset === 'email-security-pack') {
+          mergeSpf('', 'ip4:' + originIp);
+          upsert('TXT', '_dmarc', 'v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; rua=mailto:dmarc@' + d.domain, 3600, false, true);
+          upsert('TXT', '_mta-sts', 'v=STSv1; id=' + new Date().toISOString().replace(/\D/g, '').slice(0, 12), 3600, false, true);
+          upsert('TXT', '_smtp._tls', 'v=TLSRPTv1; rua=mailto:tlsrpt@' + d.domain, 3600, false, true);
+          upsert('CAA', '@', '0 issue "letsencrypt.org"', 3600, false, false);
+          upsert('CAA', '@', '0 issue "pki.goog"', 3600, false, false);
+          d.dnssecEnabled = true;
+          label = 'Email & TLS Hardening Pack';
+        }
+        saveStore();
+        if (!silent) { showToast('✓ Applied ' + label + ' to ' + d.domain + '!'); render(); }
+      },
       exportBindZone(domId) { const d = curUser().domains.find((x) => x.id === domId); window._sh.downloadText(d.domain + '.zone.txt', '$ORIGIN ' + d.domain + '.\n' + d.dnsRecords.map((r) => `${r.name}\t${r.ttl}\tIN\t${r.type}\t${r.value}`).join('\n')); },
       addFwd(domId) { const d = curUser().domains.find((x) => x.id === domId); let f = document.getElementById('fwdFrom').value.trim(), t = document.getElementById('fwdTo').value.trim(); if (!f || !t.includes('@')) return; if (!f.includes('@')) f += '@' + d.domain; d.emailForwarders.unshift({ id: 'ef-' + Date.now(), from: f, to: t }); saveStore(); render(); },
       delFwd(domId, fid) { const d = curUser().domains.find((x) => x.id === domId); d.emailForwarders = d.emailForwarders.filter((x) => x.id !== fid); saveStore(); render(); },
