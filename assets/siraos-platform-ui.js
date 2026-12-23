@@ -472,26 +472,32 @@
     const root = siteRoot();
     return [
       {
+        tag: 'USB & ISO',
         q: 'How to download & flash siraOS 10 Kibo (10.0.6 LTS) ISO to USB (Step-by-Step + Video)',
-        a: `1. <a href="${ISO_DOWNLOAD_URL}">Download the signed 233.5 MB Universal ISO</a>.<br>2. Flash onto any 4 GB+ USB drive using <strong>BalenaEtcher</strong>, <strong>Rufus (DD Mode)</strong>, or macOS/Linux terminal: <code>sudo dd if=siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso of=/dev/sdX bs=4M status=progress</code>.<br>3. Boot via UEFI Secure Boot and click Install (or live-test first!).<br><a href="${YOUTUBE_DEMO_URL}" target="_blank" rel="noopener" class="yt-brand-badge" style="margin-top:6px;">${SVG_YOUTUBE}<span>Watch 4K Walkthrough on Official YouTube →</span></a>`
+        a: `1. <a href="${ISO_DOWNLOAD_URL}">Download the signed 233.5 MB Universal ISO</a>.<br>2. Flash onto any 4 GB+ USB drive using <strong>BalenaEtcher</strong>, <strong>Rufus (DD Mode)</strong>, or macOS/Linux terminal:<br><code>sudo dd if=siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso of=/dev/sdX bs=4M status=progress</code><br>3. Boot via UEFI Secure Boot and click Install (or live-test first!).<br><a href="${YOUTUBE_DEMO_URL}" target="_blank" rel="noopener" class="yt-brand-badge">${SVG_YOUTUBE}<span>Watch 4K Walkthrough on Official YouTube →</span></a>`
       },
       {
+        tag: 'Mobile App',
         q: 'How to install ONE Passport (1Passport) on Android & Apple iOS',
-        a: `<strong>Android:</strong> Tap <a href="${root}downloads/OnePassport-Mobile-v10.5.0.apk" download>Download OnePassport v10.5.0 APK (Signed)</a> → open the file → tap <em>Settings → Allow from this source</em> → Install.<br><strong>Apple iPhone / iPad:</strong> Tap <a href="${root}downloads/OnePassport-iOS.mobileconfig" download>Install iOS App Profile</a> → open <em>Settings → General → VPN &amp; Device Management → ONE Passport → Install</em> — or open <a href="${root}onepassport/">/onepassport/</a> in Safari and tap <em>Share → Add to Home Screen</em>.`
+        a: `<strong>Android:</strong> Tap <a href="${root}downloads/OnePassport-Mobile-v10.5.0.apk" download>Download OnePassport v10.5.0 APK (Signed)</a> → open the file → tap <em>Settings → Allow from this source</em> → Install.<br><br><strong>Apple iPhone / iPad:</strong> Tap <a href="${root}downloads/OnePassport-iOS.mobileconfig" download>Install iOS App Profile</a> → open <em>Settings → General → VPN &amp; Device Management → ONE Passport → Install</em> — or open <a href="${root}onepassport/">/onepassport/</a> in Safari and tap <em>Share → Add to Home Screen</em>.`
       },
       {
+        tag: 'Free Trial',
         q: 'How to activate your Free 15-Day Full Trial ($0 Today)',
         a: `On our <a href="${root}checkout/">Live Checkout page</a>, enter your Name &amp; Email and click <strong>Start Free 15-Day Trial (TRIAL15-AUTO)</strong>. Payment is bypassed automatically for 15 days using verified Network UTC time &amp; single-device anti-fraud protection.`
       },
       {
+        tag: 'Migration & Print',
         q: 'How to migrate existing Windows or macOS files & print universally',
         a: 'During installation, <code>siraos-os-migrate</code> safely backs up and sorts your Photos, Documents, Music &amp; Projects into native siraOS folders. Universal All-Printers Autopilot (CUPS + AirPrint + IPP Everywhere) auto-discovers HP, Canon, Epson, Brother, Xerox, Ricoh, Lexmark, Kyocera &amp; Samsung printers automatically.'
       },
       {
+        tag: 'PulseStudio',
         q: 'How to install PulseStudio Mobile Pro v10.4.0 APK on Android',
         a: `Visit our <a href="${root}pricing/#apps">Store &amp; Software Suite</a> and tap <strong>Download PulseStudio Mobile v10.4.0 APK</strong>. Open on Android 8.0+ (API 26–35), allow install from your browser when prompted, and activate Pro in-app.`
       },
       {
+        tag: 'Cloud OTA',
         q: 'How SelfHeal & Cloud Auto-Updates work on siraOS',
         a: 'Whenever siraOS SelfHeal runs, it heals system services while simultaneously checking our signed Cloud OTA feed in a parallel background thread — prompting you with an instant Restart &amp; Apply banner whenever a newer build ships.'
       }
@@ -583,7 +589,7 @@
             <h4 style="margin-bottom:12px;">Self-Service How-To &amp; Quick Start Guides</h4>
             ${guides.map((g, i) => `
               <details class="sv-howto-item" ${i === 0 ? 'open' : ''}>
-                <summary>${g.q}</summary>
+                <summary><span class="sv-howto-sum-main">${g.tag ? `<span class="sv-howto-tag">${g.tag}</span>` : ''}<span>${g.q}</span></span></summary>
                 <div>${g.a}</div>
               </details>`).join('')}
           </div>
@@ -826,6 +832,7 @@
     const root = siteRoot();
     let verifiedPin = getVerifiedPingPin();
     let aiGuestMode = false;
+    let activeChatTab = 'chat';
     const guides = getHowToGuides();
     const qrTarget = encodeURIComponent(`${OFFICIAL_URL}onepassport/`);
     const qrImgSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&color=001435&bgcolor=ffffff&data=${qrTarget}`;
@@ -845,26 +852,43 @@
 
       <aside class="sira-chat-dock" id="siraChatDock" role="dialog" aria-label="ONE Passport Messenger &amp; Sovereign AI Support">
         <div class="sira-chat-head">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span class="sira-chat-av-wrap">
-              <img src="${root}images/nosakhare-alex-usiomoifo.jpg" alt="Sir A">
+          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+            <span class="sira-chat-av-wrap" style="width:36px; height:36px;">
+              <img src="${root}images/nosakhare-alex-usiomoifo.jpg" alt="Sir A" style="width:36px; height:36px;">
               <span class="sira-chat-online"></span>
             </span>
-            <div>
-              <div style="font-weight:900; font-size:0.94rem; line-height:1.15; display:flex; align-items:center; gap:6px;">
-                <img src="${root}media/apps/one-passport.svg" alt="1Passport" width="18" height="18" style="border-radius:4px;">
-                <span>1Passport · Sir A Desk</span>
+            <div style="min-width:0;">
+              <div style="font-weight:900; font-size:0.9rem; line-height:1.18; display:flex; align-items:center; gap:6px;">
+                <img src="${root}media/apps/one-passport.svg" alt="1Passport" width="17" height="17" style="border-radius:4px; flex-shrink:0;">
+                <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">1Passport · Sir A Desk</span>
+                <span class="sira-chat-live-pill">LIVE</span>
               </div>
-              <div style="font-size:0.72rem; color:#7dd3fc; font-weight:700;">● Sovereign AI · Encrypted Ping PIN &amp; VoIP</div>
+              <div style="font-size:0.7rem; color:#93c5fd; font-weight:700; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Sovereign AI · Encrypted Ping PIN &amp; VoIP</div>
             </div>
           </div>
-          <button type="button" class="icon-close" id="siraChatClose" aria-label="Close 1Passport messenger">×</button>
+          <div class="sira-chat-head-actions">
+            <button type="button" class="sira-chat-hbtn" id="siraChatExpand" title="Toggle portable / expanded view" aria-label="Toggle compact or expanded chat size">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+            <button type="button" class="sira-chat-hbtn" id="siraChatClose" aria-label="Close 1Passport messenger">×</button>
+          </div>
         </div>
 
-        <div class="sira-chat-tabs" role="tablist">
-          <button type="button" class="sira-chat-tab active" data-lc="chat">💬 Live Ping &amp; AI</button>
-          <button type="button" class="sira-chat-tab" data-lc="apps">📱 Get App &amp; QR</button>
-          <button type="button" class="sira-chat-tab" data-lc="howto">📘 How-To</button>
+        <div class="sira-chat-tabs-wrap">
+          <div class="sira-chat-tabs" role="tablist">
+            <button type="button" class="sira-chat-tab active" data-lc="chat" role="tab" aria-selected="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Live Ping</span>
+            </button>
+            <button type="button" class="sira-chat-tab" data-lc="apps" role="tab" aria-selected="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              <span>App &amp; QR</span>
+            </button>
+            <button type="button" class="sira-chat-tab" data-lc="howto" role="tab" aria-selected="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span>How-To</span>
+            </button>
+          </div>
         </div>
 
         <!-- TAB 1: MANDATORY PING PIN GATE + LIVE SOVEREIGN AI CHAT -->
@@ -951,17 +975,37 @@
 
         <!-- TAB 3: SELF-SERVICE HOW-TO GUIDES -->
         <div class="sira-chat-pane" id="siraLc-howto">
+          <div class="sira-howto-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="siraHowtoFilter" type="search" placeholder="Filter guides (USB, iPhone, Trial, Printers…)" autocomplete="off" aria-label="Filter How-To guides">
+            <span class="sira-howto-count" id="siraHowtoCount">${guides.length} guides</span>
+          </div>
           ${guides.map((g, i) => `
-            <details class="sv-howto-item" ${i === 0 ? 'open' : ''}>
-              <summary>${g.q}</summary>
+            <details class="sv-howto-item" data-howto-card ${i === 0 ? 'open' : ''}>
+              <summary><span class="sv-howto-sum-main">${g.tag ? `<span class="sv-howto-tag">${g.tag}</span>` : ''}<span>${g.q}</span></span></summary>
               <div>${g.a}</div>
             </details>`).join('')}
+          <div id="siraHowtoEmpty" style="display:none; text-align:center; padding:18px 12px; color:#64748b; font-size:0.8rem; font-weight:700;">
+            No guides match your filter. Ask Sovereign AI directly in Live Ping!
+          </div>
+          <div class="sira-howto-foot">
+            <div style="min-width:0;">
+              <div style="font-size:0.78rem; font-weight:900; color:#061435;">Need direct guidance?</div>
+              <div style="font-size:0.7rem; color:#475569;">Ask Sovereign AI or ping Sir A live.</div>
+            </div>
+            <button type="button" class="btn btn-black btn-sm" id="siraHowtoAskBtn" style="padding:7px 11px; font-size:0.73rem; white-space:nowrap;">Live Ping →</button>
+          </div>
         </div>
 
         <form class="sira-chat-input-bar" id="siraChatForm" style="display:${verifiedPin ? 'flex' : 'none'};">
           <input id="siraChatInput" type="text" placeholder="Ask Sovereign AI or ping Sir A…" autocomplete="off">
-          <button type="submit" class="btn btn-black btn-sm" style="padding:8px 14px;">Send</button>
+          <button type="submit" class="sira-chat-send-btn" aria-label="Send message">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+          </button>
         </form>
+        <div class="sira-chat-trustbar">
+          <span>🛡️ End-to-End Encrypted Ping PIN · Zero Phone Exposure</span>
+        </div>
       </aside>`;
     document.body.appendChild(holder);
 
@@ -979,7 +1023,7 @@
     function revealChatWorkspace(modePin) {
       if (gateCard) gateCard.style.display = 'none';
       if (chatBody) chatBody.style.display = 'flex';
-      if (chatForm) chatForm.style.display = 'flex';
+      if (chatForm) chatForm.style.display = (activeChatTab === 'chat') ? 'flex' : 'none';
       if (activePinBanner) {
         activePinBanner.textContent = modePin
           ? `✓ Verified 1Passport PIN: ${modePin}`
@@ -1028,14 +1072,63 @@
       if (dock.classList.contains('open')) setTimeout(retranslateDynamicContent, 160);
     });
     document.getElementById('siraChatClose').addEventListener('click', () => dock.classList.remove('open'));
+    document.getElementById('siraChatExpand')?.addEventListener('click', () => {
+      dock.classList.toggle('is-expanded');
+    });
+
+    function syncChatInputVisibility() {
+      if (!chatForm) return;
+      const unlocked = Boolean(verifiedPin || aiGuestMode);
+      chatForm.style.display = (activeChatTab === 'chat' && unlocked) ? 'flex' : 'none';
+    }
 
     holder.querySelectorAll('[data-lc]').forEach(t => {
       t.addEventListener('click', () => {
-        holder.querySelectorAll('[data-lc]').forEach(x => x.classList.remove('active'));
-        t.classList.add('active');
-        ['chat', 'apps', 'howto'].forEach(k => document.getElementById('siraLc-' + k)?.classList.toggle('active', k === t.dataset.lc));
+        activeChatTab = t.dataset.lc || 'chat';
+        holder.querySelectorAll('[data-lc]').forEach(x => {
+          const isAct = x === t;
+          x.classList.toggle('active', isAct);
+          x.setAttribute('aria-selected', String(isAct));
+        });
+        ['chat', 'apps', 'howto'].forEach(k => document.getElementById('siraLc-' + k)?.classList.toggle('active', k === activeChatTab));
+        syncChatInputVisibility();
         retranslateDynamicContent();
       });
+    });
+
+    // Smoothly scroll expanded How-To guide into full view & support instant keyword filter
+    const howtoPane = document.getElementById('siraLc-howto');
+    const howtoCards = Array.from(holder.querySelectorAll('#siraLc-howto [data-howto-card]'));
+    howtoCards.forEach(card => {
+      card.addEventListener('toggle', () => {
+        if (card.open) {
+          requestAnimationFrame(() => {
+            try { card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+          });
+        }
+      });
+    });
+    const howtoFilter = document.getElementById('siraHowtoFilter');
+    const howtoCount = document.getElementById('siraHowtoCount');
+    const howtoEmpty = document.getElementById('siraHowtoEmpty');
+    howtoFilter?.addEventListener('input', () => {
+      const q = String(howtoFilter.value || '').trim().toLowerCase();
+      let shown = 0;
+      howtoCards.forEach(card => {
+        const hay = (card.textContent || '').toLowerCase();
+        const hit = !q || hay.includes(q);
+        card.style.display = hit ? '' : 'none';
+        if (hit) {
+          shown += 1;
+          if (q) card.open = true;
+        }
+      });
+      if (howtoCount) howtoCount.textContent = `${shown} ${shown === 1 ? 'guide' : 'guides'}`;
+      if (howtoEmpty) howtoEmpty.style.display = shown === 0 ? 'block' : 'none';
+      if (howtoPane) howtoPane.scrollTop = 0;
+    });
+    document.getElementById('siraHowtoAskBtn')?.addEventListener('click', () => {
+      holder.querySelector('[data-lc="chat"]')?.click();
     });
 
     async function replyTo(text) {
