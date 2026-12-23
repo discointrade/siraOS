@@ -1189,8 +1189,8 @@
             <div class="field-lbl">Auto-Generated XML Sitemap (<code>https://${esc(d.domain)}/sitemap.xml</code>)</div>
             <textarea readonly class="textarea" style="min-height:92px;font-family:monospace;font-size:11px;margin-bottom:10px;">${esc(sitemapXml)}</textarea>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-primary btn-sm" onclick="window._sh.downloadText('${esc(d.domain)}-sitemap.xml',\`${sitemapXml.replace(/`/g,'')}\`)">⬇ Download sitemap.xml</button>
-              <button class="btn btn-sm" onclick="window._sh.copyText(\`${jsonLd.replace(/`/g,'')}\`,'JSON-LD Schema')">Copy Schema.org JSON-LD</button>
+              <button class="btn btn-primary btn-sm" onclick="window._sh.downloadSitemap('${d.id}')">⬇ Download sitemap.xml</button>
+              <button class="btn btn-sm" onclick="window._sh.copySchemaJsonLd('${d.id}')">Copy Schema.org JSON-LD</button>
             </div>
           </div>
         </div>`;
@@ -2073,6 +2073,19 @@
         store.cart = []; ui.appliedPromo = null; ui.cartOpen = false; saveStore(); showToast('Order complete!'); render();
       },
       copyText(txt, lbl) { navigator.clipboard?.writeText(txt); showToast('Copied ' + lbl + '!'); },
+      downloadSitemap(domId) {
+        const d = curUser().domains.find((x) => x.id === domId);
+        if (!d) return;
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://${d.domain}/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>\n  <url><loc>https://${d.domain}/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>\n  <url><loc>https://${d.domain}/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>\n</urlset>`;
+        window._sh.downloadText(d.domain + '-sitemap.xml', xml);
+      },
+      copySchemaJsonLd(domId) {
+        const u = curUser();
+        const d = u.domains.find((x) => x.id === domId);
+        if (!d) return;
+        const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@type': d.domain.includes('eye') ? 'MedicalClinic' : 'Organization', name: u.company, url: 'https://' + d.domain, email: u.email }, null, 2);
+        window._sh.copyText(jsonLd, 'JSON-LD Schema');
+      },
       toggleEpp() { ui.showEpp = !ui.showEpp; render(); },
       quickAddDomain() {
         const raw = (document.getElementById('quickAddDom')?.value || '').trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0];
