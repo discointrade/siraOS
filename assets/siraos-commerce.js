@@ -1026,11 +1026,13 @@
     } else if (item.macUrl && item.winUrl) {
       const resolvedMac = /^https?:\/\//i.test(item.macUrl) ? item.macUrl : `${root}${item.macUrl}`;
       const resolvedWin = /^https?:\/\//i.test(item.winUrl) ? item.winUrl : `${root}${item.winUrl}`;
+      const resolvedSums = item.checksumsUrl ? (/^https?:\/\//i.test(item.checksumsUrl) ? item.checksumsUrl : `${root}${item.checksumsUrl}`) : '';
       actionsHtml = `<div class="p-actions" style="flex-direction:column; gap:8px; width:100%;">
         <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; width:100%;">
           <a class="btn btn-black btn-sm" style="min-width:0; padding:9px 8px; font-size:0.78rem; gap:5px;" href="${resolvedMac}" download>${APPLE_SVG} macOS (.dmg)</a>
           <a class="btn btn-emerald btn-sm" style="min-width:0; padding:9px 8px; font-size:0.78rem; gap:5px;" href="${resolvedWin}" download>⊞ Windows (.zip)</a>
         </div>
+        ${resolvedSums ? `<a class="btn btn-outline btn-sm" style="width:100%; font-size:0.74rem; padding:6px 8px;" href="${resolvedSums}" target="_blank" rel="noopener">🔒 Verify Official SHA-256 Checksums</a>` : ''}
         <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; width:100%;">
           <a class="btn btn-outline btn-sm" style="min-width:0;" href="${detailUrl}">Inspect Specs</a>
           <button class="btn btn-primary btn-sm" style="min-width:0;" onclick="SiraCommerce.addToCart('${item.id}', true)">+ Order Bag</button>
@@ -1080,7 +1082,7 @@
       : '';
 
     return `
-      <article class="p-card p-card-rich${item.featured ? ' featured' : ''}" data-specular data-reveal="up">
+      <article id="${item.id}" class="p-card p-card-rich${item.featured ? ' featured' : ''}" data-specular data-reveal="up">
         ${mediaBlock}
         <div class="p-card-body">
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
