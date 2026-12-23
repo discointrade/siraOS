@@ -961,7 +961,7 @@
           </div>
 
           <details class="sv-howto-item" open>
-            <summary><span class="sv-howto-sum-inline"><span style="color:#16a34a; display:inline-flex; flex-shrink:0;">${SVG_ANDROID}</span><span>Android Trusted Install (v10.5.0 · 419 KB)</span></span></summary>
+            <summary><span class="sv-howto-sum-inline"><span style="color:#16a34a; display:inline-flex; flex-shrink:0;">${SVG_ANDROID}</span><span>Android Install (v10.5.0 · 419 KB)</span></span></summary>
             <div>Tap <strong>Android APK</strong> above → open <code>OnePassport-Mobile-v10.5.0.apk</code> → tap <em>Settings → Allow from this source</em> → Install. Signed with Sir A Studios RSA-2048 v2/v3 release key.</div>
           </details>
 
