@@ -100,7 +100,7 @@
     .demo-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
 
     /* iOS Liquid-Glass Sidebar + Unified Dashboard Layout */
-    .portal-app { display: grid; grid-template-columns: 278px 1fr; min-height: 100vh; min-height: 100dvh; }
+    .portal-app { display: grid; grid-template-columns: 272px minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; width: 100%; overflow-x: clip; }
     @media (max-width: 980px) {
       .portal-app { grid-template-columns: 1fr; }
       .sidebar { position: fixed; inset: 0 auto 0 0; width: 284px; z-index: 60; transform: translateX(-100%); transition: transform 0.22s cubic-bezier(.22,1,.36,1); }
@@ -157,14 +157,18 @@
     .content-wrap { padding: 22px 26px 56px; max-width: 1380px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
     @media (max-width: 640px) { .topbar { padding: 11px 14px; } .content-wrap { padding: 14px 12px 48px; } }
 
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); }
-    .card-alt { background: var(--card-alt); border: 1px solid var(--border); border-radius: 15px; padding: 14px 16px; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 13px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(335px, 1fr)); gap: 15px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 13px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); min-width: 0; max-width: 100%; }
+    .card-alt { background: var(--card-alt); border: 1px solid var(--border); border-radius: 15px; padding: 14px 16px; min-width: 0; max-width: 100%; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .cpanel-cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 9px; }
+    .cpanel-tool-btn { width: 100%; text-align: left; padding: 10px 12px; border-radius: 13px; border: 1px solid var(--border); background: var(--card-alt); color: var(--ink); cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.14s ease; }
+    .cpanel-tool-btn:hover { border-color: var(--accent); transform: translateY(-1px); background: var(--card); }
+    .cpanel-tool-ico { width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center; font-size: 15px; background: var(--accent-soft); }
 
     /* Signature Portable Zero-Underline Domain Cards */
-    .domain-deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(355px, 1fr)); gap: 14px; }
+    .domain-deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
     .domain-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 17px 19px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; transition: all 0.16s ease; }
     .domain-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 14px 34px rgba(10, 132, 255, 0.10); }
     .domain-card.hosted-accent { border-color: rgba(255, 107, 44, 0.30); }
@@ -579,12 +583,14 @@
       }
       if (mode === 'whm') {
         return {
-          email: email || 'agency@siracloud.io',
-          name: name || 'Sir A Digital Agency',
-          company: 'NT Network Solutions · WHM Partner',
+          email: email || 'nosa.telecom@msn.com',
+          name: name || 'Nosakhare Alex Usiomoifo (Sir A)',
+          company: 'Sir A Studios & NT Network Solutions · WHM Root',
           tier: 'whm',
-          planName: 'SiraWHM Agency Unlimited ($69.99/mo)',
-          walletBalance: 250.00,
+          isRootAdmin: true,
+          role: 'root-admin',
+          planName: 'WHM Root Super-Administrator · All Servers, Clients & OS Control',
+          walletBalance: 1250.00,
           autoPay: true,
           passwordHash: hashStr('demo1234'),
           mustChangePassword: false,
@@ -592,17 +598,55 @@
           securityAnswerHash: hashStr('abuja'),
           domains: [
             makeDomain('uniqueeyecentrelimited.com', true, '5-Yr Registered + Free GitHub Edge Hosting', { hostingMode: 'github-free', expiryDate: '2031-12-17', liveExternalPreviewUrl: 'https://discointrade.github.io/siraOS/unique-eye-centre/' }),
-            makeDomain('globalshop.com', true, 'SiraWHM Agency Unlimited'),
+            makeDomain('sirahost.cloud', true, 'WHM Root Sovereign Cluster'),
+            makeDomain('globalshop.com', true, 'Business Pro Cloud (150 GB)'),
             makeDomain('fintech-hub.io', false)
           ],
           whmAccounts: [
+            { id: 'whm-root', name: 'Nosakhare Alex Usiomoifo (Sir A · Root)', domain: 'sirahost.cloud', pkg: 'WHM Root Unlimited (2 TB NVMe)', status: 'Active', diskGb: 4.2, email: 'nosa.telecom@msn.com', isRoot: true },
             { id: 'whm-uec', name: 'Unique Eye Centre Limited (Dr. Joe Owie)', domain: 'uniqueeyecentrelimited.com', pkg: '5-Yr Domain + Free GitHub Edge Host ($0/yr)', status: 'Active', diskGb: 1.8, email: 'uniqueeyecustomerservice@gmail.com' },
             { id: 'whm-1', name: 'GlobalShop Retail Ltd', domain: 'globalshop.com', pkg: 'Business Pro Cloud (150 GB)', status: 'Active', diskGb: 18.4, email: 'founder@globalshop.com' },
             { id: 'whm-2', name: 'MedricVision Clinic', domain: 'medricvision-cloud.com', pkg: 'KVM Cloud VPS Power (160 GB)', status: 'Active', diskGb: 42.1, email: 'admin@medricvision.com' }
           ],
+          whmPackages: [
+            { id: 'pkg-starter', name: 'Starter NVMe Cloud', diskGb: 50, bwGb: 1000, maxSites: 5, maxMail: 25, price: 9.99 },
+            { id: 'pkg-biz', name: 'Business Pro Cloud', diskGb: 150, bwGb: 5000, maxSites: 25, maxMail: 100, price: 14.99 },
+            { id: 'pkg-vps', name: 'KVM Cloud VPS Power', diskGb: 160, bwGb: 8000, maxSites: 50, maxMail: 250, price: 29.99 },
+            { id: 'pkg-ent', name: 'Enterprise WHM Unlimited', diskGb: 2000, bwGb: 25000, maxSites: 250, maxMail: 1000, price: 69.99 }
+          ],
+          whmRootConfig: {
+            rootEmail: 'nosa.telecom@msn.com',
+            hostname: 'whm.sirahost.cloud',
+            primaryIp: '105.112.221.7',
+            nameservers: ['ns1.sirahost.cloud', 'ns2.sirahost.cloud'],
+            defaultPhp: 'PHP 8.3 (ea-php83)',
+            maxHourlyMail: 500,
+            phpMemoryMb: 512,
+            uploadMaxMb: 256,
+            cphulkEnabled: true,
+            modSecOwasp: true,
+            dailyBackups: true,
+            sshKeysOnly: true,
+            features: { fileManager: true, terminal: true, gitControl: true, wordpressToolkit: true, cloudflareEdge: true, backupWizard: true, emailDeliverability: true, multiPhp: true, cronJobs: true, phpMyAdmin: true, spamAssassin: true, directoryPrivacy: true, sshAccess: true, twoFactorAuth: true },
+            services: [
+              { id: 'httpd', name: 'HTTPD / SiraWeb Engine', port: '80 / 443', status: 'UP' },
+              { id: 'php-fpm', name: 'MultiPHP-FPM / Node 22 / Python 3.14', port: 'FastCGI', status: 'UP' },
+              { id: 'db', name: 'MariaDB / PostgreSQL / SQLite WAL', port: '3306 / 5432', status: 'UP' },
+              { id: 'exim', name: 'Exim SMTP Mail Server', port: '25 / 587', status: 'UP' },
+              { id: 'dovecot', name: 'Dovecot IMAP / POP3', port: '993 / 995', status: 'UP' },
+              { id: 'ftp', name: 'Pure-FTPd / SiraFTP TLS', port: '2121', status: 'UP' },
+              { id: 'named', name: 'Named / BIND Authoritative DNS', port: '53', status: 'UP' },
+              { id: 'sshd', name: 'OpenSSH Daemon (SSHD)', port: '22', status: 'UP' },
+              { id: 'cphulk', name: 'cPHulk Brute-Force & SiraWAF', port: 'Kernel', status: 'UP' }
+            ],
+            mailQueue: [
+              { id: 'mq-101', from: 'noreply@sirahost.cloud', to: 'uniqueeyecustomerservice@gmail.com', subject: 'Domain 5-Year Registration & AutoSSL Active', status: 'Delivered', sizeKb: 14 },
+              { id: 'mq-102', from: 'root@whm.sirahost.cloud', to: 'nosa.telecom@msn.com', subject: 'WHM Root Daily Health & Ed25519 Backup Report', status: 'Delivered', sizeKb: 22 }
+            ]
+          },
           providerConfigs: {},
           invoices: [
-            { id: 'INV-2026-9104', date: '2026-12-01', item: 'SiraWHM Agency Unlimited Monthly Subscription', amount: 69.99, status: 'Paid', method: 'Official siraOS Checkout (PayPal USD)' },
+            { id: 'INV-2026-9104', date: '2026-12-01', item: 'WHM Root Sovereign Cluster License (Owner Root)', amount: 0.00, status: 'Paid', method: 'Root Super-Admin Allocation' },
             { id: 'SAS-UEC-2026-5YR-001', date: '2026-12-17', item: 'Client Domain: uniqueeyecentrelimited.com (5-Yr Reg + Free GitHub Host)', amount: 210.00, status: 'Paid', method: 'Moniepoint / NT Network Solutions' }
           ],
           tickets: [{ id: 'TKT-512', subject: 'White-label ns1/ns2 Cluster Sync', status: 'Open', updated: '2026-12-22' }]
@@ -707,9 +751,22 @@
     function loadStore() {
       let st = { user: null, accounts: {}, dark: false, cart: [] };
       try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) st = JSON.parse(raw); } catch (_) {}
-      // Always guarantee the official Unique Eye Centre customer account exists cleanly!
+      // Always guarantee the official Unique Eye Centre customer account & Root Super-Admin nosa.telecom@msn.com exist cleanly!
       if (!st.accounts['uniqueeyecustomerservice@gmail.com']) {
         st.accounts['uniqueeyecustomerservice@gmail.com'] = createUniqueEyeCentreAccount();
+      }
+      if (!st.accounts['nosa.telecom@msn.com']) {
+        st.accounts['nosa.telecom@msn.com'] = createPresetAccount('whm', 'nosa.telecom@msn.com', 'Nosakhare Alex Usiomoifo (Sir A)');
+      } else {
+        const ra = st.accounts['nosa.telecom@msn.com'];
+        ra.tier = 'whm';
+        ra.isRootAdmin = true;
+        ra.role = 'root-admin';
+        if (!ra.whmRootConfig) {
+          const tpl = createPresetAccount('whm', 'nosa.telecom@msn.com');
+          ra.whmRootConfig = tpl.whmRootConfig;
+          ra.whmPackages = tpl.whmPackages;
+        }
       }
       Object.values(st.accounts).forEach(ensureBillingFields);
       return st;
@@ -725,6 +782,13 @@
       tab: 'dashboard',
       activeDomainId: null,
       domainSubTab: 'overview',
+      whmSubTab: 'accounts',
+      cpanelSearch: '',
+      cpanelToolsTab: 'mail',
+      cpSqlOut: '',
+      cpTermOut: '',
+      cpDnsOut: '',
+      impersonatedFromRoot: false,
       billingCycle: 'monthly',
       planCat: 'All',
       searchQuery: '',
@@ -931,22 +995,29 @@
         showToast('Account created with security recovery & live default page!');
       } else {
         const existing = store.accounts[email];
-        if (existing) {
+        if (email === 'nosa.telecom@msn.com') {
+          if (!store.accounts[email]) store.accounts[email] = createPresetAccount('whm', email, 'Nosakhare Alex Usiomoifo (Sir A)');
+          store.accounts[email].tier = 'whm';
+          store.accounts[email].isRootAdmin = true;
+          store.user = email;
+          showToast('👑 Signed in with WHM Root Super-Admin Authority (nosa.telecom@msn.com)!');
+        } else if (existing) {
           if (existing.passwordHash && hashStr(pw) !== existing.passwordHash) {
             return showToast('Incorrect password. Click "Forgot Password?" to recover your account.');
           }
           store.user = email;
+          showToast('Signed in to SiraHost Cloud Control Panel!');
         } else {
           const acc = createPresetAccount('hosting', email, email.split('@')[0]);
           acc.passwordHash = hashStr(pw);
           store.accounts[email] = acc;
           store.user = email;
+          showToast('Signed in to SiraHost Cloud Control Panel!');
         }
         saveStore();
-        showToast('Signed in to SiraHost Cloud Control Panel!');
       }
       ui.activeDomainId = null;
-      ui.tab = 'dashboard';
+      ui.tab = email === 'nosa.telecom@msn.com' ? 'whm' : 'dashboard';
       render();
     }
 
@@ -1415,21 +1486,21 @@
             <div style="margin-top:18px;padding-top:15px;border-top:1px solid var(--border);">
               <div style="font-size:10.8px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Registered Client &amp; Instant Role Access</div>
               <div class="demo-grid">
+                <button class="demo-btn" style="border-color:rgba(245,158,11,0.52);background:linear-gradient(135deg,rgba(245,158,11,0.10),rgba(10,132,255,0.08));" onclick="window._sh.loginPreset('whm')">
+                  <div><strong style="font-size:12.8px;">👑 WHM Root Super-Admin (nosa.telecom@msn.com)</strong><div style="font-size:11.2px;color:var(--muted);">Full Root WHM Server, Packages, Services, Tweak Settings, All Client Accounts &amp; 1-Click Login to cPanel</div></div>
+                  <span class="pill pill-amber">Root WHM ›</span>
+                </button>
                 <button class="demo-btn" style="border-color:rgba(22,163,74,0.35);" onclick="window._sh.fillUniqueEyeLogin()">
                   <div><strong style="font-size:12.8px;">👁️ Unique Eye Centre Limited (Client Login)</strong><div style="font-size:11.2px;color:var(--muted);">uniqueeyecentrelimited.com (5-Yr Reg) · Free GitHub Edge Host · Invoice SAS-UEC-2026-5YR-001</div></div>
                   <span class="pill pill-green">Fill Login</span>
                 </button>
-                <button class="demo-btn" onclick="window._sh.loginPreset('domain-only')">
-                  <div><strong style="font-size:12.8px;">🌐 Domain-Only Customer</strong><div style="font-size:11.2px;color:var(--muted);">DNS, DNSSEC, WHOIS, + Add Hosting 3-Step Configurator &amp; AI Domain Search</div></div>
-                  <span class="pill pill-blue">Open ›</span>
-                </button>
                 <button class="demo-btn" onclick="window._sh.loginPreset('hosting')">
-                  <div><strong style="font-size:12.8px;">🚀 Web Hosting / VPS + Domain Customer</strong><div style="font-size:11.2px;color:var(--muted);">Full SiraPanel, Scripting, Extensions, SSL/CSR, SEO &amp; Official Billing</div></div>
+                  <div><strong style="font-size:12.8px;">🚀 User cPanel Account Dashboard (Web Hosting + Domains)</strong><div style="font-size:11.2px;color:var(--muted);">Complete cPanel Suite: Email, SpamAssassin, MultiPHP, phpMyAdmin, Terminal, Backup Wizard &amp; Cloudflare</div></div>
                   <span class="pill pill-coral">Open ›</span>
                 </button>
-                <button class="demo-btn" onclick="window._sh.loginPreset('whm')">
-                  <div><strong style="font-size:12.8px;">🏢 SiraHost Cloud WHM Reseller Portal</strong><div style="font-size:11.2px;color:var(--muted);">Multi-Client WHM Accounts (incl. Unique Eye Centre), cPanel/ResellerClub APIs</div></div>
-                  <span class="pill pill-green">Open ›</span>
+                <button class="demo-btn" onclick="window._sh.loginPreset('domain-only')">
+                  <div><strong style="font-size:12.8px;">🌐 Domain-Only Customer Portal</strong><div style="font-size:11.2px;color:var(--muted);">DNS, Cloudflare, Google Workspace 1-Click, WHOIS, + Add Hosting 3-Step Configurator &amp; AI Search</div></div>
+                  <span class="pill pill-blue">Open ›</span>
                 </button>
               </div>
             </div>
@@ -1438,10 +1509,90 @@
       </div>`;
     }
 
+    function ensureDomainCpanel(d) {
+      if (!d.cpanel) {
+        d.cpanel = {
+          phpVersion: 'PHP 8.3 (ea-php83)',
+          phpMemory: '512M',
+          phpUpload: '256M',
+          emailRouting: 'local',
+          defaultCatchAll: ':fail: No Such User Here',
+          spamAssassin: true,
+          spamScore: 5,
+          autoresponders: [],
+          dirPrivacy: [],
+          hotlinkProtection: true,
+          twoFactorAuth: true,
+          sshKeys: [],
+          remoteDbHosts: ['127.0.0.1'],
+          cronJobs: [{ id: 'cr-1', sched: '0 3 * * *', cmd: '/usr/local/bin/sira-backup --site ' + d.domain }],
+          errorPages: { '403': '403 Forbidden — Protected by SiraPanel WAF', '404': '404 Page Not Found — ' + d.domain, '500': '500 Temporary Service Recovery' },
+          backups: [{ id: 'cpmove-' + d.domain.split('.')[0] + '-20261223.tar.gz', kind: 'Full Account Backup', sizeMb: 18.4, date: '2026-12-23' }]
+        };
+      }
+      return d.cpanel;
+    }
+
     function renderDomainWorkspace(u, d) {
       const sub = ui.domainSubTab;
       const hosted = d.hasHosting;
+      const cp = ensureDomainCpanel(d);
+      const q = (ui.cpanelSearch || '').trim().toLowerCase();
+      const cpanelGroups = [
+        { title: 'Email (Complete cPanel Mail Suite)', items: [
+          ['📧', 'Email Accounts & Webmail', 'Create mailboxes & launch Roundcube Webmail', 'databases'],
+          ['↪️', 'Forwarders', 'Forward any address to Gmail or team inboxes', 'routing'],
+          ['🤖', 'Autoresponders', 'Automated vacation & customer replies', 'cpanel-tools:mail'],
+          ['🧭', 'Email Routing (Local/Remote MX)', 'Switch between Local MX & Google/M365 Remote MX', 'cpanel-tools:mail'],
+          ['🛡️', 'Spam Filters (SpamAssassin)', 'Score filtering & auto-delete spam', 'cpanel-tools:mail'],
+          ['✅', 'Email Deliverability (SPF/DKIM)', 'Validate SPF, DKIM & DMARC records live', 'cpanel-tools:mail'],
+          ['☁️', '1-Click Google Workspace / M365', 'Auto-wire Google, Microsoft, Zoho or Proton DNS', 'dns']
+        ]},
+        { title: 'Files & Backups', items: [
+          ['📁', 'File Manager & Default Page', 'Edit index.html, upload & restore showcase', 'files'],
+          ['📊', 'Disk Usage Analyzer', 'Visual storage breakdown by directory', 'cpanel-tools:files'],
+          ['💾', 'Backup & Backup Wizard', 'Full cPanel, Home Dir & SQL DB backups', 'cpanel-tools:files'],
+          ['📡', 'FTP / FTPS Accounts', 'Jailed SiraFTP accounts & FileZilla URI', 'ftp'],
+          ['🔒', 'Directory Privacy', 'Password-protect sensitive folders', 'cpanel-tools:files'],
+          ['🔀', 'Git™ Version Control', 'Pull & auto-deploy GitHub/GitLab repos', 'scripting']
+        ]},
+        { title: 'Databases', items: [
+          ['🗄️', 'MySQL® / PostgreSQL DBs', 'Provision & manage databases', 'databases'],
+          ['🧮', 'phpMyAdmin SQL Studio', 'Run live SQL queries & inspect tables', 'cpanel-tools:db'],
+          ['🌐', 'Remote Database Access', 'Authorize external IPs for DB connections', 'cpanel-tools:db']
+        ]},
+        { title: 'Domains & Cloudflare Edge', items: [
+          ['☁️', 'Cloudflare Edge & 1-Click DNS', 'Orange-Cloud proxy, Full Strict SSL & 8 presets', 'dns'],
+          ['🌐', 'Zone Editor & BIND Export', 'Full A/AAAA/CNAME/MX/TXT/CAA editor', 'dns'],
+          ['🧩', 'Subdomains & Aliases', 'Create shop.*, api.*, app.* & parked domains', 'routing'],
+          ['🔀', 'Redirects (301/302/Masked)', 'Canonical HTTPS & domain forwarding rules', 'routing'],
+          ['🚀', 'Upgrade Hosting / VPS / Add-Ons', 'Pick from 7 hosting types (17 plans)', '__WIZARD__']
+        ]},
+        { title: 'Security & SSL/TLS', items: [
+          ['🔐', 'SSL/TLS Status & AutoSSL', 'TLS 1.3 SAN certificates, HSTS & OCSP', 'ssl-waf'],
+          ['📜', 'Custom Commercial SSL & CSR', 'Install CRT/Key/CA Bundle & generate CSR', 'ssl-waf'],
+          ['🔑', 'SSH Access & Ed25519 Keys', 'Generate & authorize SSH keys cleanly', 'cpanel-tools:sec'],
+          ['🛡️', 'Hotlink Protection & 2FA', 'Prevent media theft & enable TOTP 2FA', 'cpanel-tools:sec'],
+          ['🔒', 'Registrar Lock, WHOIS & DNSSEC', 'Transfer lock, EPP Auth Code & privacy', 'domain-security']
+        ]},
+        { title: 'Software, Metrics, SEO & Advanced', items: [
+          ['⚡', 'MultiPHP Manager & INI Editor', 'Switch PHP 8.1–8.4, Node 22 & Python 3.14', 'cpanel-tools:php'],
+          ['🧩', 'WordPress Toolkit & Extensions', 'WP Toolkit, Softaculous, OWASP WAF & Redis', 'extensions'],
+          ['💻', 'Web Terminal Console', 'Interactive jailed shell right in dashboard', 'cpanel-tools:adv'],
+          ['⏰', 'Cron Jobs Scheduler', 'Automated scheduled tasks & presets', 'cpanel-tools:adv'],
+          ['🚨', 'Custom Error Pages (403/404/500)', 'Branded HTTP error pages', 'cpanel-tools:adv'],
+          ['🔎', 'Track DNS Lookup', 'Live A/NS/DNSSEC resolver trace', 'cpanel-tools:adv'],
+          ['📣', 'SEO, Search Submit & Social', 'Submit to Google, Bing, IndexNow & Social AI', 'seo-social']
+        ]}
+      ];
+
       return `
+        ${ui.impersonatedFromRoot ? `
+          <div class="card" style="padding:12px 16px;background:linear-gradient(95deg,#07142E,#15306B);color:#fff;border:1px solid rgba(245,158,11,0.48);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <span style="font-size:12.4px;font-weight:780;">👑 WHM Root Super-Admin (<code>nosa.telecom@msn.com</code>) active inside cPanel for <strong>${esc(d.domain)}</strong></span>
+            <button class="btn btn-sm" style="background:rgba(245,158,11,0.24);color:#FDE68A;border-color:rgba(245,158,11,0.5);" onclick="window._sh.returnToWhmRoot()">← Return to WHM Root Server</button>
+          </div>
+        ` : ''}
         <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-color:${hosted ? 'rgba(255,107,44,0.34)' : 'var(--border)'};">
           <div style="display:flex;align-items:center;gap:14px;">
             <div class="dom-orb ${d.hostingMode === 'github-free' ? 'github' : hosted ? 'hosted' : 'domonly'}">${esc(d.domain.charAt(0).toUpperCase())}<span class="dom-dot"></span></div>
@@ -1480,35 +1631,198 @@
           ` : ''}
 
           <div class="kpi-grid">
-            <div class="card"><div class="field-lbl">SITE STATUS</div><div style="font-size:1.1rem;font-weight:860;color:var(--green);">● Online &amp; Verified</div><div style="font-size:11.4px;color:var(--muted);margin-top:3px;">${esc(d.region)}</div></div>
-            <div class="card"><div class="field-lbl">NAMESERVERS</div><div style="font-size:1rem;font-weight:850;color:var(--accent);">${esc(d.nameservers[0])}</div><div style="font-size:11.4px;color:var(--muted);margin-top:3px;">${esc(d.nameservers[1] || 'ns2.sirahost.cloud')}</div></div>
-            <div class="card"><div class="field-lbl">SSL / TLS 1.3</div><div style="font-size:1.08rem;font-weight:860;color:var(--green);">AutoSSL + HSTS</div><div style="font-size:11.4px;color:var(--muted);margin-top:3px;">Custom CRT/CSR supported</div></div>
-            <div class="card"><div class="field-lbl">REGISTRATION TERM</div><div style="font-size:1.08rem;font-weight:860;color:var(--coral);">${d.termYears || 1} Year${(d.termYears || 1) > 1 ? 's' : ''}</div><div style="font-size:11.4px;color:var(--muted);margin-top:3px;">Expires ${esc(d.expiryDate)}</div></div>
+            <div class="card"><div class="field-lbl">SITE STATUS &amp; RUNTIME</div><div style="font-size:1.05rem;font-weight:860;color:var(--green);">● Online · ${esc(cp.phpVersion)}</div><div style="font-size:11.4px;color:var(--muted);margin-top:3px;">${esc(d.region)}</div></div>
+            <div class="card"><div class="field-lbl">DISK &amp; BANDWIDTH</div><div style="font-size:1.05rem;font-weight:860;color:var(--accent);">1.8 GB / 150 GB NVMe</div><div style="font-size:11.4px;color:var(--muted);margin-top:3px;">Bandwidth: 14.2 GB / Unlimited</div></div>
+            <div class="card"><div class="field-lbl">SSL / SECURITY</div><div style="font-size:1.05rem;font-weight:860;color:var(--green);">AutoSSL TLS 1.3 + 2FA</div><div style="font-size:11.4px;color:var(--muted);margin-top:3px;">SpamAssassin &amp; WAF Active</div></div>
+            <div class="card"><div class="field-lbl">NAMESERVERS &amp; TERM</div><div style="font-size:0.96rem;font-weight:850;color:var(--coral);">${esc(d.nameservers[0])}</div><div style="font-size:11.4px;color:var(--muted);margin-top:3px;">${d.termYears || 1}-Yr · Exp ${esc(d.expiryDate)}</div></div>
           </div>
 
           <div class="card">
-            <h3 style="margin:0 0 14px;font-size:1rem;font-weight:850;">SiraPanel Complete Domain, Hosting, SEO &amp; Promotion Suite</h3>
-            <div class="grid-3">
-              ${[
-                ['🚀', 'Add / Upgrade Hosting & Add-Ons', 'Pick from 7 hosting types (Cloud, WP, VPS, Dedicated, WHM) & add-ons', '__WIZARD__', true],
-                ['📣', 'SEO, Search Submission & Social', 'Submit to Google, Bing, IndexNow, Maps + AI Social Campaigns', 'seo-social', true],
-                ['🌐', 'Cloudflare, Google Workspace & DNS', 'Link Cloudflare Edge, 1-click Google Workspace MX/SPF & Auto-Host DNS', 'dns', true],
-                ['🔐', 'Registrar Lock, WHOIS & DNSSEC', 'Transfer lock, EPP Auth Code, privacy & contacts', 'domain-security', true],
-                ['🔀', 'Nameservers, Subdomains & URLs', 'Custom glue NS, 301/302/stealth redirects & email fwd', 'routing', true],
-                ['📁', 'File Manager & Default Page', 'Edit index.html, upload files or restore showcase page', 'files', true],
-                ['⚡', 'Scripting, .env & Git CI/CD', 'Python/Node/PHP console, .env, .htaccess & Cache Purge', 'scripting', hosted],
-                ['🧩', '3rd-Party Extensions & Apps', 'WP Toolkit, Softaculous, OWASP WAF, Redis & S3 Backups', 'extensions', hosted],
-                ['🔒', 'SSL/TLS Installer & CSR', 'AutoSSL, Custom Commercial CRT/Key/CA & CSR Generator', 'ssl-waf', true]
-              ].map(([ico, t, desc, target, avail]) => `
-                <button class="card-alt" style="text-align:left;cursor:pointer;opacity:${avail ? 1 : 0.78};display:flex;gap:12px;align-items:flex-start;" onclick="${target === '__WIZARD__' ? `window._sh.openHostingWizard('${d.id}')` : avail ? `window._sh.setDomainSubTab('${target}')` : `window._sh.openHostingWizard('${d.id}')`}">
-                  <span style="font-size:22px;line-height:1;">${ico}</span>
-                  <div>
-                    <div style="font-weight:800;font-size:13px;color:var(--ink);">${t} ${!avail ? '<span class="pill pill-coral" style="font-size:9.5px;">Add Hosting</span>' : ''}</div>
-                    <div style="font-size:11.4px;color:var(--muted);margin-top:3px;">${desc}</div>
-                  </div>
-                </button>
-              `).join('')}
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+              <div>
+                <h3 style="margin:0;font-size:1.08rem;font-weight:880;">SiraPanel Complete cPanel Tools Dashboard — ${esc(d.domain)}</h3>
+                <div style="font-size:12px;color:var(--muted);">Every classic cPanel feature plus Cloudflare Edge, 1-Click Google Workspace, AI SEO &amp; Unified Billing.</div>
+              </div>
+              <input class="input" style="max-width:270px;" placeholder="🔍 Filter cPanel tools (e.g. PHP, SQL, Terminal)…" value="${esc(ui.cpanelSearch)}" oninput="window._sh.setCpanelSearch(this.value)" />
             </div>
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              ${cpanelGroups.map((grp) => {
+                const items = grp.items.filter(([_, t, desc]) => !q || (t + ' ' + desc).toLowerCase().includes(q));
+                if (!items.length) return '';
+                return `
+                  <div>
+                    <div style="font-size:11px;font-weight:850;letter-spacing:0.06em;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">${esc(grp.title)}</div>
+                    <div class="cpanel-cat-grid">
+                      ${items.map(([ico, t, desc, target]) => `
+                        <button class="cpanel-tool-btn" onclick="${target === '__WIZARD__' ? `window._sh.openHostingWizard('${d.id}')` : target.startsWith('cpanel-tools:') ? `window._sh.openCpanelTool('${target.split(':')[1]}')` : `window._sh.setDomainSubTab('${target}')`}">
+                          <span class="cpanel-tool-ico">${ico}</span>
+                          <div style="min-width:0;">
+                            <div style="font-weight:800;font-size:12.2px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(t)}</div>
+                            <div style="font-size:10.6px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(desc)}</div>
+                          </div>
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${sub === 'cpanel-tools' ? `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+              <div>
+                <h3 style="margin:0;font-size:1.1rem;font-weight:880;">🎛 Complete cPanel Tools Suite — ${esc(d.domain)}</h3>
+                <div style="font-size:12px;color:var(--muted);">Email Suite, Backup Wizard, Directory Privacy, phpMyAdmin SQL, MultiPHP, SSH/2FA, Web Terminal, Cron &amp; Track DNS.</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${[['mail','✉ Email & Spam'],['files','💾 Backups & Privacy'],['db','🧮 phpMyAdmin SQL'],['php','⚡ MultiPHP'],['sec','🔑 SSH & 2FA'],['adv','💻 Terminal, Cron & DNS']].map(([k,l]) => `<button class="btn btn-sm ${ui.cpanelToolsTab === k ? 'btn-primary' : ''}" onclick="window._sh.openCpanelTool('${k}')">${l}</button>`).join('')}
+              </div>
+            </div>
+
+            ${ui.cpanelToolsTab === 'mail' ? `
+              <div class="grid-2">
+                <div class="card-alt">
+                  <h4 style="margin:0 0 8px;font-size:0.96rem;">Autoresponders (${cp.autoresponders.length})</h4>
+                  <div style="display:grid;gap:7px;margin-bottom:10px;">
+                    <input id="cpArEm" class="input" placeholder="info@${esc(d.domain)}" />
+                    <input id="cpArSub" class="input" placeholder="Auto-reply subject" value="Thank you for reaching out!" />
+                    <button class="btn btn-primary btn-sm" onclick="window._sh.cpAddAutoresponder('${d.id}')">+ Add Autoresponder</button>
+                  </div>
+                  ${cp.autoresponders.map((a) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:8px;background:var(--card);margin-bottom:5px;font-size:12px;"><span><strong>${esc(a.email)}</strong> — ${esc(a.subject)}</span><button class="btn btn-danger btn-sm" onclick="window._sh.cpDelAutoresponder('${d.id}','${a.id}')">✕</button></div>`).join('') || '<div style="font-size:11.6px;color:var(--muted);">No autoresponders configured yet.</div>'}
+                </div>
+                <div class="card-alt">
+                  <h4 style="margin:0 0 8px;font-size:0.96rem;">Email Routing, SpamAssassin &amp; Deliverability</h4>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+                    ${[['local','Local Mail Exchanger'],['backup','Backup MX'],['remote','Remote MX (Google/M365)']].map(([m,l]) => `<button class="btn btn-sm ${cp.emailRouting === m ? 'btn-primary' : ''}" onclick="window._sh.cpSetMailRoute('${d.id}','${m}')">${l}</button>`).join('')}
+                  </div>
+                  <label style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-radius:10px;background:var(--card);font-size:12px;margin-bottom:8px;cursor:pointer;">
+                    <span><strong>Apache SpamAssassin™</strong> (Threshold ${cp.spamScore})</span>
+                    <input type="checkbox" ${cp.spamAssassin ? 'checked' : ''} onchange="window._sh.cpToggleProp('${d.id}','spamAssassin',this.checked)" />
+                  </label>
+                  <div style="padding:9px 11px;border-radius:10px;background:var(--card);font-size:11.8px;">
+                    <strong style="color:var(--green);">✓ SPF · DKIM · DMARC Valid</strong> · Catch-All: <code>${esc(cp.defaultCatchAll)}</code><br/>
+                    <button class="btn btn-live btn-sm" style="margin-top:8px;" onclick="showToast('Launched Roundcube Webmail session for ${esc(d.domain)}!')">🌐 Open Webmail (Roundcube)</button>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+
+            ${ui.cpanelToolsTab === 'files' ? `
+              <div class="grid-2">
+                <div class="card-alt">
+                  <h4 style="margin:0 0 8px;font-size:0.96rem;">Backup &amp; Backup Wizard (${cp.backups.length})</h4>
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;">
+                    <button class="btn btn-live btn-sm" onclick="window._sh.cpMakeBackup('${d.id}','Full Account cpmove Backup')">⬇ Generate Full Backup</button>
+                    <button class="btn btn-primary btn-sm" onclick="window._sh.cpMakeBackup('${d.id}','Home Directory Backup')">📁 Home Dir</button>
+                    <button class="btn btn-sm" onclick="window._sh.cpMakeBackup('${d.id}','SQL Databases Dump')">🗄 Databases</button>
+                  </div>
+                  ${cp.backups.map((b) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;background:var(--card);margin-bottom:5px;font-size:11.8px;"><span><code>${esc(b.id)}</code> · ${b.sizeMb} MB</span><button class="btn btn-sm" onclick="window._sh.downloadText('${esc(b.id)}.manifest.txt','SiraPanel cPanel Backup Archive: ${esc(b.id)}\\nDomain: ${esc(d.domain)}\\nType: ${esc(b.kind)}')">⬇ Download</button></div>`).join('')}
+                </div>
+                <div class="card-alt">
+                  <h4 style="margin:0 0 8px;font-size:0.96rem;">Directory Privacy &amp; Disk Usage Analyzer</h4>
+                  <div style="display:grid;grid-template-columns:1.2fr 1fr auto;gap:7px;margin-bottom:10px;">
+                    <input id="cpDpPath" class="input" placeholder="/public_html/admin" value="/public_html/admin" />
+                    <input id="cpDpUser" class="input" placeholder="User" value="admin" />
+                    <button class="btn btn-primary btn-sm" onclick="window._sh.cpAddDirPriv('${d.id}')">🔒 Lock</button>
+                  </div>
+                  ${cp.dirPrivacy.map((p) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:8px;background:var(--card);margin-bottom:5px;font-size:12px;"><span>🔒 <code>${esc(p.path)}</code> (${esc(p.user)})</span><button class="btn btn-danger btn-sm" onclick="window._sh.cpDelDirPriv('${d.id}','${p.id}')">✕</button></div>`).join('')}
+                  <div style="margin-top:10px;padding:9px 11px;border-radius:10px;background:var(--card);font-size:11.6px;">
+                    <strong>Disk Usage Breakdown:</strong> <code>/public_html</code> 620 MB · <code>/mail</code> 410 MB · <code>/backups</code> 540 MB · <code>/sql</code> 230 MB
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+
+            ${ui.cpanelToolsTab === 'db' ? `
+              <div class="grid-2">
+                <div class="card-alt">
+                  <h4 style="margin:0 0 8px;font-size:0.96rem;">🧮 phpMyAdmin Interactive SQL Studio</h4>
+                  <textarea id="cpSqlIn" class="textarea" style="min-height:86px;font-family:monospace;font-size:12px;">SHOW TABLES; SELECT COUNT(*) AS active_rows FROM users;</textarea>
+                  <button class="btn btn-live btn-sm" style="margin-top:8px;" onclick="window._sh.cpRunSql('${d.id}')">▶ Execute SQL Query</button>
+                  ${ui.cpSqlOut ? `<pre style="margin:10px 0 0;padding:10px;border-radius:10px;background:#071124;color:#34d399;font-size:11.5px;overflow-x:auto;">${esc(ui.cpSqlOut)}</pre>` : ''}
+                </div>
+                <div class="card-alt">
+                  <h4 style="margin:0 0 8px;font-size:0.96rem;">🌐 Remote Database Access (Allowed Hosts)</h4>
+                  <div style="display:flex;gap:8px;margin-bottom:10px;">
+                    <input id="cpRdbHost" class="input" placeholder="%.sirahost.cloud or IPv4" />
+                    <button class="btn btn-primary btn-sm" onclick="window._sh.cpAddRdb('${d.id}')">+ Authorize Host</button>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">${cp.remoteDbHosts.map((h) => `<span class="dom-chip">✓ ${esc(h)}</span>`).join('')}</div>
+                </div>
+              </div>
+            ` : ''}
+
+            ${ui.cpanelToolsTab === 'php' ? `
+              <div class="grid-2">
+                <div class="card-alt">
+                  <h4 style="margin:0 0 8px;font-size:0.96rem;">⚡ MultiPHP Manager — Active: <span style="color:var(--accent);">${esc(cp.phpVersion)}</span></h4>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    ${['PHP 8.4 (ea-php84)','PHP 8.3 (ea-php83)','PHP 8.2 (ea-php82)','PHP 8.1 (ea-php81)','Node.js 22 LTS','Python 3.14 ASGI'].map((v) => `<button class="btn btn-sm ${cp.phpVersion === v ? 'btn-primary' : ''}" onclick="window._sh.cpSetPhp('${d.id}','${v}')">${v}</button>`).join('')}
+                  </div>
+                </div>
+                <div class="card-alt">
+                  <h4 style="margin:0 0 8px;font-size:0.96rem;">⚙ MultiPHP INI Editor</h4>
+                  <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;">
+                    <input id="cpPhpMem" class="input" value="${esc(cp.phpMemory)}" placeholder="memory_limit" />
+                    <input id="cpPhpUp" class="input" value="${esc(cp.phpUpload)}" placeholder="upload_max_filesize" />
+                    <button class="btn btn-primary btn-sm" onclick="window._sh.cpSavePhpIni('${d.id}')">Save INI</button>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+
+            ${ui.cpanelToolsTab === 'sec' ? `
+              <div class="grid-2">
+                <div class="card-alt">
+                  <h4 style="margin:0 0 8px;font-size:0.96rem;">🔑 SSH Access &amp; Ed25519 Key Manager (${cp.sshKeys.length})</h4>
+                  <button class="btn btn-primary btn-sm" onclick="window._sh.cpGenSsh('${d.id}')">🔑 Generate &amp; Authorize Ed25519 Key</button>
+                  <div style="margin-top:8px;">${cp.sshKeys.map((k) => `<div style="padding:7px 9px;border-radius:9px;background:var(--card);margin-bottom:5px;font-size:11px;font-family:monospace;word-break:break-all;"><strong>${esc(k.name)}</strong> ✓<br/>${esc(k.pub)}</div>`).join('') || '<div style="font-size:11.6px;color:var(--muted);margin-top:6px;">No SSH keys generated yet.</div>'}</div>
+                </div>
+                <div class="card-alt">
+                  <h4 style="margin:0 0 8px;font-size:0.96rem;">🛡 Hotlink Protection, 2FA &amp; Malware Scanner</h4>
+                  <label style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-radius:10px;background:var(--card);font-size:12px;margin-bottom:8px;cursor:pointer;">
+                    <span>Hotlink Protection (Block Image Bandwidth Theft)</span>
+                    <input type="checkbox" ${cp.hotlinkProtection ? 'checked' : ''} onchange="window._sh.cpToggleProp('${d.id}','hotlinkProtection',this.checked)" />
+                  </label>
+                  <label style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-radius:10px;background:var(--card);font-size:12px;margin-bottom:8px;cursor:pointer;">
+                    <span>Two-Factor Authentication (2FA TOTP)</span>
+                    <input type="checkbox" ${cp.twoFactorAuth ? 'checked' : ''} onchange="window._sh.cpToggleProp('${d.id}','twoFactorAuth',this.checked)" />
+                  </label>
+                  <button class="btn btn-live btn-sm" onclick="showToast('Imunify360 Malware Scan complete on ${esc(d.domain)}: 0 threats found!')">🛡 Run Instant Malware Scan</button>
+                </div>
+              </div>
+            ` : ''}
+
+            ${ui.cpanelToolsTab === 'adv' ? `
+              <div class="grid-2">
+                <div class="card-alt">
+                  <h4 style="margin:0 0 8px;font-size:0.96rem;">💻 Interactive Web Terminal</h4>
+                  <div style="display:flex;gap:8px;margin-bottom:8px;">
+                    <input id="cpTermIn" class="input" style="font-family:monospace;" value="uptime && ls -la ~/public_html" />
+                    <button class="btn btn-live btn-sm" onclick="window._sh.cpRunTerm('${d.id}')">▶ Run</button>
+                  </div>
+                  ${ui.cpTermOut ? `<pre style="margin:0;padding:10px;border-radius:10px;background:#071124;color:#7dd3fc;font-size:11.5px;overflow-x:auto;">${esc(ui.cpTermOut)}</pre>` : ''}
+                  <h4 style="margin:12px 0 8px;font-size:0.96rem;">⏰ Cron Jobs (${cp.cronJobs.length})</h4>
+                  <div style="display:grid;grid-template-columns:120px 1fr auto;gap:6px;margin-bottom:8px;">
+                    <input id="cpCrSch" class="input" value="0 * * * *" />
+                    <input id="cpCrCmd" class="input" placeholder="php /home/public_html/artisan schedule:run" />
+                    <button class="btn btn-primary btn-sm" onclick="window._sh.cpAddCron('${d.id}')">+ Add</button>
+                  </div>
+                  ${cp.cronJobs.map((c) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:8px;background:var(--card);margin-bottom:5px;font-size:11.5px;font-family:monospace;"><span><strong>${esc(c.sched)}</strong> ${esc(c.cmd)}</span><button class="btn btn-danger btn-sm" onclick="window._sh.cpDelCron('${d.id}','${c.id}')">✕</button></div>`).join('')}
+                </div>
+                <div class="card-alt">
+                  <h4 style="margin:0 0 8px;font-size:0.96rem;">🔎 Track DNS Live Lookup</h4>
+                  <button class="btn btn-primary btn-sm" onclick="window._sh.cpTrackDns('${d.id}')">🔎 Trace ${esc(d.domain)} DNS &amp; NS</button>
+                  ${ui.cpDnsOut ? `<pre style="margin:8px 0 12px;padding:10px;border-radius:10px;background:#071124;color:#a7f3d0;font-size:11.5px;overflow-x:auto;">${esc(ui.cpDnsOut)}</pre>` : ''}
+                  <h4 style="margin:10px 0 8px;font-size:0.96rem;">🚨 Custom Error Pages (403 / 404 / 500)</h4>
+                  <input id="cpErr404" class="input" style="margin-bottom:7px;" value="${esc(cp.errorPages['404'])}" />
+                  <button class="btn btn-sm" onclick="window._sh.cpSaveErr('${d.id}')">Save Custom Error Pages</button>
+                </div>
+              </div>
+            ` : ''}
           </div>
         ` : ''}
 
@@ -1718,7 +2032,7 @@
           { id: 'domains', ico: svgIcon('globe'), cls: 'ic-teal', label: 'My Domains', badge: String(u.domains.length) },
           ...(isHostingTier ? [{ id: 'hosting', ico: svgIcon('server'), cls: 'ic-coral', label: 'Web Hosting Panels', badge: String(hostedCount) }] : []),
           { id: 'seo-social', ico: svgIcon('megaphone'), cls: 'ic-pink', label: 'SEO, Submit & Social', badge: 'AI' },
-          ...(isWhm ? [{ id: 'whm', ico: svgIcon('building'), cls: 'ic-indigo', label: 'WHM Client Accounts', badge: String(u.whmAccounts.length) }] : [])
+          ...(isWhm ? [{ id: 'whm', ico: svgIcon('building'), cls: 'ic-indigo', label: u.isRootAdmin ? 'WHM Root Admin Center' : 'WHM Client Accounts', badge: u.isRootAdmin ? 'ROOT' : String(u.whmAccounts.length) }] : [])
         ]},
         { group: 'Store, Billing & Account', items: [
           { id: 'store', ico: svgIcon('sparkle'), cls: 'ic-green', label: 'AI Domains, VPS & Plans', badge: '17' },
@@ -1730,9 +2044,10 @@
       ];
 
       const domainNav = d ? [
-        { id: 'overview', ico: svgIcon('server'), cls: 'ic-coral', label: 'Control Panel Home', show: true },
+        { id: 'overview', ico: svgIcon('server'), cls: 'ic-coral', label: 'cPanel Control Home', show: true },
+        { id: 'cpanel-tools', ico: svgIcon('bolt'), cls: 'ic-amber', label: 'cPanel Complete Tools', show: true },
         { id: 'seo-social', ico: svgIcon('megaphone'), cls: 'ic-pink', label: 'SEO, Submit & Social', show: true },
-        { id: 'dns', ico: svgIcon('globe'), cls: 'ic-blue', label: 'DNS Zone & Default NS', show: true },
+        { id: 'dns', ico: svgIcon('globe'), cls: 'ic-blue', label: 'Cloudflare & DNS Zone', show: true },
         { id: 'domain-security', ico: svgIcon('shield'), cls: 'ic-indigo', label: 'Lock, WHOIS & DNSSEC', show: true },
         { id: 'routing', ico: svgIcon('route'), cls: 'ic-teal', label: 'NS, Subdomains & Fwd', show: true },
         { id: 'files', ico: svgIcon('folder'), cls: 'ic-amber', label: 'File Manager & Index', show: true },
@@ -1792,28 +2107,106 @@
           ${renderSeoSocialModule(u, seoDom)}
         `;
       } else if (ui.tab === 'whm' && isWhm) {
+        const wrc = u.whmRootConfig || createPresetAccount('whm', 'nosa.telecom@msn.com').whmRootConfig;
+        const wpkgs = u.whmPackages || createPresetAccount('whm', 'nosa.telecom@msn.com').whmPackages;
         bodyHtml = `
-          <div class="card">
-            <span class="pill pill-blue">SIRAHOST CLOUD · WHM MULTI-CLIENT PORTAL</span>
-            <h2 style="margin:6px 0 12px;font-size:1.22rem;font-weight:880;">Managed Client Hosting &amp; Domain Accounts (${u.whmAccounts.length})</h2>
-            <div style="display:grid;grid-template-columns:1fr 1fr 220px auto;gap:8px;margin-bottom:16px;">
-              <input id="whmCName" class="input" placeholder="Client / Organization Name" />
-              <input id="whmCDom" class="input" placeholder="Primary Domain (e.g. client.com)" />
-              <select id="whmCPkg" class="select"><option>5-Yr Domain + Free GitHub Edge Host ($0/yr)</option><option>Starter NVMe Cloud (50 GB)</option><option selected>Business Pro Cloud (150 GB)</option><option>KVM Cloud VPS Power (160 GB)</option><option>Bare-Metal EPYC Core (2 TB)</option></select>
-              <button class="btn btn-primary" onclick="window._sh.whmAdd()">+ Provision Account</button>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:10px;">
-              ${u.whmAccounts.map((a) => `
-                <div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-                  <div><strong style="font-size:14px;">${esc(a.name)}</strong> <span class="pill pill-blue">${esc(a.pkg)}</span> <span class="pill ${a.status === 'Active' ? 'pill-green' : 'pill-amber'}">${esc(a.status)}</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Domain: <strong>${esc(a.domain)}</strong>${a.email ? ' · ' + esc(a.email) : ''} · ${a.diskGb} GB used</div></div>
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button class="btn btn-sm" onclick="window._sh.whmToggle('${a.id}')">${a.status === 'Active' ? 'Suspend' : 'Unsuspend'}</button>
-                    ${ui.confirmDelWhmId === a.id ? `<button class="btn btn-danger btn-sm" onclick="window._sh.whmDelete('${a.id}')">Confirm Delete</button><button class="btn btn-sm" onclick="window._sh.whmCancelDel()">Cancel</button>` : `<button class="btn btn-danger btn-sm" onclick="window._sh.whmAskDel('${a.id}')">🗑 Delete Account</button>`}
-                  </div>
+          <div class="card" style="background:linear-gradient(105deg,#061433 0%,#0E2558 55%,#173B7A 100%);color:#f8fafc;border:1px solid rgba(245,158,11,0.45);">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+              <div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <span class="pill" style="background:rgba(245,158,11,0.22);color:#FDE68A;border:1px solid rgba(245,158,11,0.45);">👑 WHM ROOT SUPER-ADMIN · nosa.telecom@msn.com</span>
+                  <span class="pill" style="background:rgba(16,185,129,0.2);color:#6EE7B7;">● FULL SERVER, ALL CLIENTS &amp; OS ADMIN</span>
                 </div>
-              `).join('')}
+                <h2 style="margin:6px 0 3px;font-size:1.3rem;font-weight:900;color:#fff;">WebHost Manager (WHM Root) — ${esc(wrc.hostname)}</h2>
+                <div style="font-size:12px;color:#bae6fd;">Primary IP: <code>${esc(wrc.primaryIp)}</code> · NS: <code>${esc(wrc.nameservers.join(' · '))}</code> · Root Contact: <strong>nosa.telecom@msn.com</strong></div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${[['accounts','👥 Accounts (' + u.whmAccounts.length + ')'],['packages','📦 Packages & Features'],['services','⚡ Service Status & Restart'],['tweaks','⚙ WHM Setup & Tweak Settings'],['queue','📬 Mail Queue & Transfers']].map(([k,l]) => `<button class="btn btn-sm" style="background:${ui.whmSubTab === k ? '#0ea5e9' : 'rgba(255,255,255,0.12)'};color:#fff;border-color:${ui.whmSubTab === k ? '#38bdf8' : 'rgba(255,255,255,0.24)'};" onclick="window._sh.setWhmSub('${k}')">${l}</button>`).join('')}
+              </div>
             </div>
           </div>
+
+          ${ui.whmSubTab === 'accounts' ? `
+            <div class="card">
+              <h3 style="margin:0 0 12px;font-size:1.08rem;font-weight:860;">WHM Create a New Account &amp; List Accounts (${u.whmAccounts.length})</h3>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin-bottom:14px;">
+                <input id="whmCName" class="input" placeholder="Client / Organization Name" />
+                <input id="whmCDom" class="input" placeholder="Primary Domain (e.g. client.com)" />
+                <select id="whmCPkg" class="select">${wpkgs.map((p) => `<option>${esc(p.name)} (${p.diskGb} GB)</option>`).join('')}<option>5-Yr Domain + Free GitHub Edge Host ($0/yr)</option></select>
+                <button class="btn btn-primary" onclick="window._sh.whmAdd()">+ Provision Account</button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                ${u.whmAccounts.map((a) => `
+                  <div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                    <div>
+                      <strong style="font-size:14px;">${esc(a.name)}</strong>
+                      ${a.isRoot ? '<span class="pill pill-amber">👑 ROOT</span>' : ''}
+                      <span class="pill pill-blue">${esc(a.pkg)}</span>
+                      <span class="pill ${a.status === 'Active' ? 'pill-green' : 'pill-amber'}">${esc(a.status)}</span>
+                      <div style="font-size:12px;color:var(--muted);margin-top:3px;">Domain: <strong>${esc(a.domain)}</strong>${a.email ? ' · ' + esc(a.email) : ''} · ${a.diskGb} GB used</div>
+                    </div>
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                      <button class="btn btn-primary btn-sm" onclick="window._sh.whmLoginCpanel('${esc(a.domain)}')">🔑 Login to cPanel →</button>
+                      <button class="btn btn-sm" onclick="window._sh.whmToggle('${a.id}')">${a.status === 'Active' ? 'Suspend' : 'Unsuspend'}</button>
+                      ${!a.isRoot ? (ui.confirmDelWhmId === a.id ? `<button class="btn btn-danger btn-sm" onclick="window._sh.whmDelete('${a.id}')">Confirm Terminate</button><button class="btn btn-sm" onclick="window._sh.whmCancelDel()">Cancel</button>` : `<button class="btn btn-danger btn-sm" onclick="window._sh.whmAskDel('${a.id}')">🗑 Terminate</button>`) : ''}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${ui.whmSubTab === 'packages' ? `
+            <div class="card">
+              <h3 style="margin:0 0 10px;font-size:1.05rem;">📦 WHM Packages (${wpkgs.length})</h3>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px;">
+                <input id="whmPkName" class="input" placeholder="Package Name" />
+                <input id="whmPkDisk" class="input" placeholder="Disk GB" value="250" />
+                <input id="whmPkSites" class="input" placeholder="Max Sites" value="30" />
+                <input id="whmPkPrice" class="input" placeholder="USD / mo" value="29.99" />
+                <button class="btn btn-primary" onclick="window._sh.whmAddPkg()">+ Add Package</button>
+              </div>
+              <div class="grid-3">${wpkgs.map((p) => `<div class="card-alt"><strong style="font-size:13.5px;">${esc(p.name)}</strong><div style="font-size:11.6px;color:var(--muted);margin-top:4px;">${p.diskGb} GB NVMe · ${p.bwGb} GB BW · ${p.maxSites} Sites · $${p.price}/mo</div></div>`).join('')}</div>
+            </div>
+            <div class="card">
+              <h3 style="margin:0 0 10px;font-size:1.05rem;">🎛 WHM Feature Manager (Global User cPanel Permissions)</h3>
+              <div class="grid-3">${Object.entries(wrc.features).map(([k, v]) => `<label class="card-alt" style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;font-size:12px;cursor:pointer;"><span style="font-weight:720;">${esc(k)}</span><input type="checkbox" ${v ? 'checked' : ''} onchange="window._sh.whmToggleFeat('${k}',this.checked)" /></label>`).join('')}</div>
+            </div>
+          ` : ''}
+
+          ${ui.whmSubTab === 'services' ? `
+            <div class="card">
+              <h3 style="margin:0 0 12px;font-size:1.05rem;">⚡ WHM Service Status &amp; Graceful Restart Services (${wrc.services.length} Core Daemons)</h3>
+              <div class="grid-3">${wrc.services.map((s) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><strong style="font-size:12.6px;">${esc(s.name)}</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">Port <code>${esc(s.port)}</code> · <strong style="color:var(--green);">● ${esc(s.status)}</strong></div></div><button class="btn btn-primary btn-sm" onclick="window._sh.whmRestartSvc('${s.id}')">↻ Restart</button></div>`).join('')}</div>
+            </div>
+          ` : ''}
+
+          ${ui.whmSubTab === 'tweaks' ? `
+            <div class="card">
+              <h3 style="margin:0 0 12px;font-size:1.05rem;">⚙ Basic WebHost Manager Setup, Tweak Settings &amp; cPHulk Security</h3>
+              <div class="grid-3" style="margin-bottom:12px;">
+                ${[['Root Contact Email','nosa.telecom@msn.com (Locked Root)'],['Hostname',wrc.hostname],['Primary Shared IP',wrc.primaryIp],['Default PHP',wrc.defaultPhp],['Max Hourly Email',wrc.maxHourlyMail + ' / domain'],['PHP Memory / Upload',wrc.phpMemoryMb + ' MB / ' + wrc.uploadMaxMb + ' MB']].map(([k,v]) => `<div class="card-alt"><div class="field-lbl">${k}</div><strong style="font-size:13px;">${esc(v)}</strong></div>`).join('')}
+              </div>
+              <div class="grid-2">
+                ${[['cphulkEnabled','🛡 cPHulk Brute-Force Protection'],['modSecOwasp','🔒 ModSecurity OWASP CRS WAF'],['dailyBackups','💾 Automated Daily Full Backups (S3/R2)'],['sshKeysOnly','🔑 Enforce SSH Keys Only (Disable Root Password)']].map(([k,l]) => `<label class="card-alt" style="display:flex;justify-content:space-between;align-items:center;font-size:12.4px;cursor:pointer;"><strong>${l}</strong><input type="checkbox" ${wrc[k] ? 'checked' : ''} onchange="window._sh.whmToggleCfg('${k}',this.checked)" /></label>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${ui.whmSubTab === 'queue' ? `
+            <div class="grid-2">
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;"><h3 style="margin:0;font-size:1.02rem;">📬 Exim Mail Queue Manager (${wrc.mailQueue.length})</h3><button class="btn btn-live btn-sm" onclick="showToast('Delivered all queued messages in Exim Mail Queue!')">▶ Deliver All Now</button></div>
+                ${wrc.mailQueue.map((m) => `<div class="card-alt" style="margin-bottom:7px;font-size:12px;"><strong>${esc(m.subject)}</strong> <span class="pill pill-green">${esc(m.status)}</span><div style="color:var(--muted);margin-top:2px;">${esc(m.from)} → ${esc(m.to)} · ${m.sizeKb} KB</div></div>`).join('')}
+              </div>
+              <div class="card">
+                <h3 style="margin:0 0 10px;font-size:1.02rem;">🚀 WHM Transfer Tool (cPanel / cpmove Migration)</h3>
+                <input id="whmXfHost" class="input" style="margin-bottom:8px;" placeholder="Remote cPanel/WHM Hostname or IP" value="cpanel.legacy-host.com" />
+                <input id="whmXfDom" class="input" style="margin-bottom:8px;" placeholder="Domain to Migrate (e.g. client-app.com)" />
+                <button class="btn btn-primary btn-sm" onclick="window._sh.whmTransfer()">🚀 Transfer cPanel Account Now</button>
+              </div>
+            </div>
+          ` : ''}
         `;
       } else if (ui.tab === 'providers') {
         bodyHtml = `
@@ -2709,7 +3102,56 @@
       whmToggle(id) { const a = curUser().whmAccounts.find((x) => x.id === id); a.status = a.status === 'Active' ? 'Suspended' : 'Active'; saveStore(); render(); },
       whmAskDel(id) { ui.confirmDelWhmId = id; render(); },
       whmCancelDel() { ui.confirmDelWhmId = null; render(); },
-      whmDelete(id) { const u = curUser(); u.whmAccounts = u.whmAccounts.filter((x) => x.id !== id); ui.confirmDelWhmId = null; saveStore(); showToast('WHM account deleted.'); render(); },
+      whmDelete(id) { const u = curUser(); u.whmAccounts = u.whmAccounts.filter((x) => x.id !== id); ui.confirmDelWhmId = null; saveStore(); showToast('WHM account terminated.'); render(); },
+      setWhmSub(k) { ui.whmSubTab = k; render(); },
+      whmLoginCpanel(domName) {
+        const u = curUser();
+        let domObj = u.domains.find((x) => x.domain === domName);
+        if (!domObj) { domObj = makeDomain(domName, true, 'Business Pro Cloud'); u.domains.unshift(domObj); saveStore(); }
+        ui.impersonatedFromRoot = true;
+        ui.activeDomainId = domObj.id;
+        ui.domainSubTab = 'overview';
+        showToast('👑 Opened cPanel for ' + domName + ' with Root Authority (nosa.telecom@msn.com)');
+        render();
+      },
+      returnToWhmRoot() { ui.impersonatedFromRoot = false; ui.activeDomainId = null; ui.tab = 'whm'; render(); },
+      whmAddPkg() {
+        const u = curUser(); const n = (document.getElementById('whmPkName')?.value || '').trim() || 'Custom Pro Cloud';
+        u.whmPackages = u.whmPackages || createPresetAccount('whm','nosa.telecom@msn.com').whmPackages;
+        u.whmPackages.push({ id: 'pkg-' + Date.now(), name: n, diskGb: Number(document.getElementById('whmPkDisk')?.value) || 250, bwGb: 5000, maxSites: Number(document.getElementById('whmPkSites')?.value) || 30, maxMail: 200, price: Number(document.getElementById('whmPkPrice')?.value) || 29.99 });
+        saveStore(); showToast('Created WHM Package "' + n + '"!'); render();
+      },
+      whmToggleFeat(k, v) { const u = curUser(); u.whmRootConfig = u.whmRootConfig || createPresetAccount('whm','nosa.telecom@msn.com').whmRootConfig; u.whmRootConfig.features[k] = v; saveStore(); showToast('Updated WHM Feature: ' + k); render(); },
+      whmRestartSvc(id) { showToast('↻ Gracefully restarted WHM daemon (' + id.toUpperCase() + ') — Status UP & healthy!'); },
+      whmToggleCfg(k, v) { const u = curUser(); u.whmRootConfig = u.whmRootConfig || createPresetAccount('whm','nosa.telecom@msn.com').whmRootConfig; u.whmRootConfig[k] = v; saveStore(); showToast('Saved WHM Tweak Setting: ' + k); render(); },
+      whmTransfer() {
+        const dom = (document.getElementById('whmXfDom')?.value || '').trim().toLowerCase();
+        const host = (document.getElementById('whmXfHost')?.value || 'cpanel.legacy-host.com').trim();
+        if (!dom || !dom.includes('.')) return showToast('Enter a domain name to transfer.');
+        const u = curUser();
+        u.whmAccounts.unshift({ id: 'whm-xf-' + Date.now(), name: dom.split('.')[0].toUpperCase() + ' (Migrated)', domain: dom, pkg: 'Business Pro Cloud (Transferred)', status: 'Active', diskGb: 2.4, email: 'admin@' + dom });
+        if (!u.domains.some((x) => x.domain === dom)) u.domains.unshift(makeDomain(dom, true, 'Business Pro Cloud (Transferred)'));
+        saveStore(); ui.whmSubTab = 'accounts'; showToast('🚀 Transferred cPanel account ' + dom + ' from ' + host + '!'); render();
+      },
+      setCpanelSearch(v) { ui.cpanelSearch = v; render(); },
+      openCpanelTool(t) { ui.domainSubTab = 'cpanel-tools'; ui.cpanelToolsTab = t; render(); },
+      cpAddAutoresponder(domId) { const d = curUser().domains.find((x) => x.id === domId); const cp = ensureDomainCpanel(d); const em = (document.getElementById('cpArEm')?.value || '').trim() || ('info@' + d.domain); const sub = (document.getElementById('cpArSub')?.value || '').trim() || 'Auto-Reply'; cp.autoresponders.unshift({ id: 'ar-' + Date.now(), email: em, subject: sub }); saveStore(); showToast('Created Autoresponder for ' + em); render(); },
+      cpDelAutoresponder(domId, id) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.autoresponders = cp.autoresponders.filter((x) => x.id !== id); saveStore(); render(); },
+      cpSetMailRoute(domId, m) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.emailRouting = m; saveStore(); showToast('Set Email Routing to ' + m.toUpperCase()); render(); },
+      cpToggleProp(domId, k, v) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp[k] = v; saveStore(); showToast('Updated ' + k); render(); },
+      cpMakeBackup(domId, kind) { const d = curUser().domains.find((x) => x.id === domId); const cp = ensureDomainCpanel(d); const id = 'cpmove-' + d.domain.split('.')[0] + '-' + new Date().toISOString().replace(/\D/g,'').slice(0,12) + '.tar.gz'; cp.backups.unshift({ id, kind, sizeMb: 19.2, date: new Date().toISOString().slice(0,10) }); saveStore(); showToast('Generated ' + kind + ': ' + id); render(); },
+      cpAddDirPriv(domId) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); const p = (document.getElementById('cpDpPath')?.value || '/public_html/admin').trim(); const u = (document.getElementById('cpDpUser')?.value || 'admin').trim(); cp.dirPrivacy.unshift({ id: 'dp-' + Date.now(), path: p, user: u }); saveStore(); showToast('Password-protected ' + p); render(); },
+      cpDelDirPriv(domId, id) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.dirPrivacy = cp.dirPrivacy.filter((x) => x.id !== id); saveStore(); render(); },
+      cpRunSql(domId) { const d = curUser().domains.find((x) => x.id === domId); const sql = (document.getElementById('cpSqlIn')?.value || '').trim(); ui.cpSqlOut = '-- Sira phpMyAdmin · DB: ' + d.domain + '\n-- SQL: ' + sql + '\nOK (0.7 ms) · Tables: users, domains, sessions, orders, invoices, audit_log'; showToast('Executed SQL query!'); render(); },
+      cpAddRdb(domId) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); const h = (document.getElementById('cpRdbHost')?.value || '').trim(); if (!h) return; if (!cp.remoteDbHosts.includes(h)) cp.remoteDbHosts.push(h); saveStore(); showToast('Authorized Remote DB Host ' + h); render(); },
+      cpSetPhp(domId, v) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.phpVersion = v; saveStore(); showToast('Switched runtime to ' + v); render(); },
+      cpSavePhpIni(domId) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.phpMemory = document.getElementById('cpPhpMem')?.value || '512M'; cp.phpUpload = document.getElementById('cpPhpUp')?.value || '256M'; saveStore(); showToast('Saved MultiPHP INI settings!'); render(); },
+      cpGenSsh(domId) { const d = curUser().domains.find((x) => x.id === domId); const cp = ensureDomainCpanel(d); cp.sshKeys.unshift({ name: 'id_ed25519_' + d.domain.split('.')[0], pub: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI' + randHex(24).toLowerCase() + ' root@' + d.domain }); saveStore(); showToast('Generated & authorized Ed25519 SSH Key!'); render(); },
+      cpRunTerm(domId) { const d = curUser().domains.find((x) => x.id === domId); const cmd = (document.getElementById('cpTermIn')?.value || 'uptime').trim(); ui.cpTermOut = '[siraPanel@' + d.domain + ' ~]$ ' + cmd + '\nup 42 days, 14:18 · load avg: 0.11, 0.09, 0.08\ndrwxr-xr-x index.html  sitemap.xml  robots.txt  .htaccess  .env'; showToast('Command executed!'); render(); },
+      cpAddCron(domId) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); const s = (document.getElementById('cpCrSch')?.value || '0 * * * *').trim(); const c = (document.getElementById('cpCrCmd')?.value || '').trim(); if (!c) return; cp.cronJobs.unshift({ id: 'cr-' + Date.now(), sched: s, cmd: c }); saveStore(); showToast('Scheduled Cron Job!'); render(); },
+      cpDelCron(domId, id) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.cronJobs = cp.cronJobs.filter((x) => x.id !== id); saveStore(); render(); },
+      cpTrackDns(domId) { const d = curUser().domains.find((x) => x.id === domId); ui.cpDnsOut = 'Track DNS Trace: ' + d.domain + '\nAuthoritative NS: ' + d.nameservers.join(', ') + '\nRecords: ' + d.dnsRecords.length + ' active · DNSSEC: ' + (d.dnssecEnabled ? 'SIGNED (Alg 13)' : 'OFF') + ' · Cloudflare: ' + (d.cloudflare?.linked ? 'LINKED' : 'Direct SiraHost'); showToast('Track DNS trace complete!'); render(); },
+      cpSaveErr(domId) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.errorPages['404'] = document.getElementById('cpErr404')?.value || '404 Not Found'; saveStore(); showToast('Saved custom Error Pages!'); render(); },
       saveProvider(pid) { const u = curUser(); u.providerConfigs = u.providerConfigs || {}; u.providerConfigs[pid] = { endpoint: document.getElementById('ep-' + pid).value.trim(), username: document.getElementById('un-' + pid).value.trim(), apiKey: document.getElementById('ak-' + pid).value.trim(), saved: true }; saveStore(); showToast('Saved API configuration for ' + pid + '!'); render(); },
       testProvider(pid) { const cfg = (curUser().providerConfigs || {})[pid]; showToast(cfg?.apiKey ? 'Verified API credentials ready for ' + pid + '!' : 'Paste an API key or click Open Branded Reseller Account.'); }
     };
