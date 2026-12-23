@@ -529,6 +529,15 @@
         actHtml += `<a class="btn btn-black btn-lg btn-block" href="${item.downloadUrl}" data-db-iso-link>⬇ Download Free Signed ISO (233.6 MB)</a>`;
         actHtml += `<a class="btn btn-outline btn-block" href="./?id=siraos-pro">Upgrade to siraOS Pro Commercial ($39) →</a>`;
       } else {
+        if (item.macUrl || item.winUrl) {
+          actHtml += `<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px;">
+            ${item.macUrl ? `<a class="btn btn-black" style="gap:6px;" href="../${item.macUrl}" download>${APPLE_SVG} Direct macOS (.dmg)</a>` : ''}
+            ${item.winUrl ? `<a class="btn btn-emerald" style="gap:6px;" href="../${item.winUrl}" download>⊞ Direct Windows (.zip)</a>` : ''}
+          </div>`;
+          if (item.checksumsUrl) {
+            actHtml += `<a class="btn btn-outline btn-sm btn-block" href="../${item.checksumsUrl}" target="_blank" rel="noopener">🔒 Verify Official SHA-256 Security Checksums &amp; Trust Guide</a>`;
+          }
+        }
         if (item.apkUrl || item.iosUrl) {
           actHtml += `<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:8px;">
             ${item.apkUrl ? `<a class="btn btn-emerald" style="gap:6px;" href="../${item.apkUrl}" download>${ANDROID_SVG} Free Android APK</a>` : ''}

@@ -826,7 +826,7 @@
     'one-passport-pro': { id: 'one-passport-pro', cat: 'apps', name: 'ONE Passport (1Passport) Messenger & VoIP', unit: '$19 Pro · FREE w/ siraOS Pro+', priceUsd: 19, badge: 'FREE w/ siraOS Pro+', badgeClass: 'green', logo: 'media/apps/one-passport.svg', heroImage: 'images/products/one-passport-hd.jpg', apkUrl: 'downloads/OnePassport-Mobile-v10.5.0.apk', iosUrl: 'downloads/OnePassport-iOS.mobileconfig', desc: 'Post-quantum Ping PIN social messenger & HD VoIP. Included FREE with siraOS Pro, Workstations & Enterprise.' },
     'pulsestudio-mobile-pro': { id: 'pulsestudio-mobile-pro', cat: 'apps', name: 'PulseStudio Mobile Pro (Android)', unit: '$19 Pro · FREE w/ Workstation+', priceUsd: 19, badge: 'FREE w/ Workstation+', badgeClass: 'green', logo: 'media/apps/pulse-studio.svg', heroImage: 'images/hero/pulsestudio-fullbleed-hero.jpg', apkUrl: 'downloads/PulseStudio-Mobile-v10.4.0.apk', desc: 'Native Android studio (v10.4.0 APK) with clean studio voices & 30-min documentary creator. Included FREE with siraOS Pro for Workstations.' },
     'pulsestudio-pro': { id: 'pulsestudio-pro', cat: 'apps', name: 'PulseStudio 4K Pro', unit: 'one-time · FREE w/ Pro+', priceUsd: 29, badge: 'FREE w/ siraOS Pro+', logo: 'media/apps/pulse-studio.svg', heroImage: 'images/lifestyle/creator-studio.jpg', desc: 'Native C++20/GTK4 4K video editor & multi-track DAW. Included FREE with siraOS Pro, Workstations & Enterprise.' },
-    'soundbooster-pro': { id: 'soundbooster-pro', cat: 'apps', name: 'SoundBooster 6ch Studio DSP Pro', unit: 'one-time · FREE w/ Pro+', priceUsd: 19, badge: 'FREE w/ siraOS Pro+', logo: 'media/apps/soundbooster.svg', heroImage: 'images/products/soundbooster-studio-hd.jpg', desc: '6-channel 32-bit float parametric EQ & zero-crackle Titan lookahead mastering. Included FREE with siraOS Pro+.' },
+    'soundbooster-pro': { id: 'soundbooster-pro', cat: 'apps', featured: true, name: 'SoundBooster 6ch Studio DSP & DJ Mixer Pro', unit: 'one-time · Direct macOS & Windows Download', priceUsd: 19, badge: 'macOS & Windows · v10.3.0', badgeClass: 'green', logo: 'media/apps/soundbooster.svg', heroImage: 'images/products/soundbooster-studio-hd.jpg', macUrl: 'downloads/siraOS-SoundBooster-10.3.0-macOS.dmg', winUrl: 'downloads/siraOS-SoundBooster-10.3.0-Windows-x64.zip', checksumsUrl: 'downloads/siraOS-SoundBooster-10.3.0-SHA256SUMS.txt', desc: '6-channel 32-bit float DSP + VirtualDJ-class AI DJ Mixer Pro (dedicated to Pa Dan Ayobahan by Nosa / Sir A) with 5-Stem separation & trusted macOS/Windows downloads.' },
     'sqov-enterprise': { id: 'sqov-enterprise', cat: 'apps', name: 'SQOV-1024 Quantum Vault Pro', unit: 'one-time · FREE w/ Workstation+', priceUsd: 59, badge: 'FREE w/ Workstation+', badgeClass: 'navy', logo: 'media/apps/sira-vault-logo.svg', heroImage: 'images/paypal-editorial/security-siraos-vault.jpg', desc: 'NIST ML-KEM-1024 hybrid vault, Shamir 3-of-5 recovery & Merkle ledger. Included FREE with siraOS Pro for Workstations & Enterprise.' },
     'sirawork-enterprise': { id: 'sirawork-enterprise', cat: 'apps', name: 'SiraWork Office & SiraVaultDB Pro', unit: 'one-time · FREE w/ Pro+', priceUsd: 29, badge: 'FREE w/ siraOS Pro+', badgeClass: 'green', logo: 'media/apps/sira-office.svg', heroImage: 'images/products/sirawork-office-hd.jpg', desc: 'Local-first Office suite (Quill, Ledger, Stage, Canvas, PDF) & SQLite WAL. Included FREE with siraOS Pro+.' },
     'trade-starter-monthly': { id: 'trade-starter-monthly', cat: 'apps', name: 'siraTrade AI Stock Trade — Starter', unit: '/ month', priceUsd: 49, badge: 'Quant Trading', badgeClass: 'gold', logo: 'media/apps/sira-trade-logo.svg', heroImage: 'images/hero/siratrade-fullbleed-hero.jpg', desc: '13-agent risk-gated quantitative research & live simulator.' },
@@ -1022,6 +1022,19 @@
       actionsHtml = `<div class="p-actions">
         <a class="btn btn-primary btn-sm" href="${detailUrl}">View Details →</a>
         <button class="btn btn-outline btn-sm" onclick="SiraCommerce.buyNow('${item.id}')">Order License</button>
+      </div>`;
+    } else if (item.macUrl && item.winUrl) {
+      const resolvedMac = /^https?:\/\//i.test(item.macUrl) ? item.macUrl : `${root}${item.macUrl}`;
+      const resolvedWin = /^https?:\/\//i.test(item.winUrl) ? item.winUrl : `${root}${item.winUrl}`;
+      actionsHtml = `<div class="p-actions" style="flex-direction:column; gap:8px; width:100%;">
+        <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; width:100%;">
+          <a class="btn btn-black btn-sm" style="min-width:0; padding:9px 8px; font-size:0.78rem; gap:5px;" href="${resolvedMac}" download>${APPLE_SVG} macOS (.dmg)</a>
+          <a class="btn btn-emerald btn-sm" style="min-width:0; padding:9px 8px; font-size:0.78rem; gap:5px;" href="${resolvedWin}" download>⊞ Windows (.zip)</a>
+        </div>
+        <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; width:100%;">
+          <a class="btn btn-outline btn-sm" style="min-width:0;" href="${detailUrl}">Inspect Specs</a>
+          <button class="btn btn-primary btn-sm" style="min-width:0;" onclick="SiraCommerce.addToCart('${item.id}', true)">+ Order Bag</button>
+        </div>
       </div>`;
     } else if (item.apkUrl && item.iosUrl) {
       const resolvedApk = /^https?:\/\//i.test(item.apkUrl) ? item.apkUrl : `${root}${item.apkUrl}`;
