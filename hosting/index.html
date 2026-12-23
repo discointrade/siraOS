@@ -162,8 +162,8 @@
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
-    .cpanel-cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 9px; }
-    .cpanel-tool-btn { width: 100%; text-align: left; padding: 10px 12px; border-radius: 13px; border: 1px solid var(--border); background: var(--card-alt); color: var(--ink); cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.14s ease; }
+    .cpanel-cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(238px, 1fr)); gap: 10px; }
+    .cpanel-tool-btn { width: 100%; text-align: left; padding: 11px 13px; border-radius: 13px; border: 1px solid var(--border); background: var(--card-alt); color: var(--ink); cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: all 0.14s ease; }
     .cpanel-tool-btn:hover { border-color: var(--accent); transform: translateY(-1px); background: var(--card); }
     .cpanel-tool-ico { width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center; font-size: 15px; background: var(--accent-soft); }
 
@@ -1643,7 +1643,7 @@
                 <h3 style="margin:0;font-size:1.08rem;font-weight:880;">SiraPanel Complete cPanel Tools Dashboard — ${esc(d.domain)}</h3>
                 <div style="font-size:12px;color:var(--muted);">Every classic cPanel feature plus Cloudflare Edge, 1-Click Google Workspace, AI SEO &amp; Unified Billing.</div>
               </div>
-              <input class="input" style="max-width:270px;" placeholder="🔍 Filter cPanel tools (e.g. PHP, SQL, Terminal)…" value="${esc(ui.cpanelSearch)}" oninput="window._sh.setCpanelSearch(this.value)" />
+              <input class="input" style="max-width:250px;" placeholder="🔍 Filter cPanel tools…" value="${esc(ui.cpanelSearch)}" oninput="window._sh.setCpanelSearch(this.value)" />
             </div>
             <div style="display:flex;flex-direction:column;gap:16px;">
               ${cpanelGroups.map((grp) => {
@@ -1656,9 +1656,9 @@
                       ${items.map(([ico, t, desc, target]) => `
                         <button class="cpanel-tool-btn" onclick="${target === '__WIZARD__' ? `window._sh.openHostingWizard('${d.id}')` : target.startsWith('cpanel-tools:') ? `window._sh.openCpanelTool('${target.split(':')[1]}')` : `window._sh.setDomainSubTab('${target}')`}">
                           <span class="cpanel-tool-ico">${ico}</span>
-                          <div style="min-width:0;">
-                            <div style="font-weight:800;font-size:12.2px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(t)}</div>
-                            <div style="font-size:10.6px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(desc)}</div>
+                          <div style="min-width:0;flex:1;">
+                            <div style="font-weight:800;font-size:12.4px;color:var(--ink);line-height:1.28;">${esc(t)}</div>
+                            <div style="font-size:11px;color:var(--muted);margin-top:2px;line-height:1.32;">${esc(desc)}</div>
                           </div>
                         </button>
                       `).join('')}
@@ -1742,7 +1742,7 @@
                   <h4 style="margin:0 0 8px;font-size:0.96rem;">🧮 phpMyAdmin Interactive SQL Studio</h4>
                   <textarea id="cpSqlIn" class="textarea" style="min-height:86px;font-family:monospace;font-size:12px;">SHOW TABLES; SELECT COUNT(*) AS active_rows FROM users;</textarea>
                   <button class="btn btn-live btn-sm" style="margin-top:8px;" onclick="window._sh.cpRunSql('${d.id}')">▶ Execute SQL Query</button>
-                  ${ui.cpSqlOut ? `<pre style="margin:10px 0 0;padding:10px;border-radius:10px;background:#071124;color:#34d399;font-size:11.5px;overflow-x:auto;">${esc(ui.cpSqlOut)}</pre>` : ''}
+                  ${ui.cpSqlOut ? `<pre style="margin:10px 0 0;padding:10px;border-radius:10px;background:#071124;color:#34d399;font-size:11.5px;white-space:pre-wrap;word-break:break-word;">${esc(ui.cpSqlOut)}</pre>` : ''}
                 </div>
                 <div class="card-alt">
                   <h4 style="margin:0 0 8px;font-size:0.96rem;">🌐 Remote Database Access (Allowed Hosts)</h4>
