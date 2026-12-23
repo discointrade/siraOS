@@ -86,7 +86,7 @@
       { ic: '👁️', title: 'Unique Eye Vision AI — Android APK, iOS & Optician SaaS', sub: 'AI Vision Digital Twin™ & 18-module clinical eye screening', tag: 'Health AI', href: root + 'unique-eye-centre/vision-ai/' },
       { ic: '🎬', title: 'PulseStudio 4K Mobile Pro (Signed APK & Desktop)', sub: 'Cinema 4K multi-track editing & native hardware acceleration', tag: 'App', href: root + 'pulse-mobile/' },
       { ic: '🌐', title: 'siraOS Global Ecosystem Directory', sub: 'Complete directory of Sir A Studios platforms & technologies', tag: 'Directory', href: root + 'ecosystem/' },
-      { ic: '💿', title: 'Order siraOS 10 Kibo (10.0.7 LTS · Build r322) Proprietary Commercial License ($120.99+)', sub: 'Home ($120.99), Pro ($199.99), Workstation ($219.99) & Enterprise 24/7 SLA', tag: 'Store', href: root + 'pricing/#os-plans' },
+      { ic: '💿', title: 'Order siraOS 10 Kibo (10.0.7 LTS · Build r323) Proprietary Commercial License ($120.99+)', sub: 'Home ($120.99), Pro ($199.99), Workstation ($219.99) & Enterprise 24/7 SLA', tag: 'Store', href: root + 'pricing/#os-plans' },
       { ic: '💬', title: 'Direct Contact & Live WhatsApp Support (Sir A)', sub: 'Email nosa.telecom@msn.com or open WhatsApp +234 803 448 4045', tag: 'Support', action: 'whatsapp' }
     ];
 
