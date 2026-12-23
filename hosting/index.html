@@ -6,7 +6,6 @@
   <title>SiraHost Cloud &amp; SiraDomains — Domain, VPS, Dedicated Hosting &amp; Official siraOS Billing Panel</title>
   <meta name="description" content="Manage domains, NVMe cloud hosting, KVM VPS, bare-metal dedicated servers, WHM reseller accounts, scripting, 3rd-party extensions, SSL installation, upstream cPanel &amp; domain reseller APIs, and unified official siraOS checkout." />
   <link rel="icon" type="image/svg+xml" href="../media/apps/sirahost-studio.svg" />
-  <script defer src="../assets/siraos-commerce.js?v=13.25"></script>
   <style>
     :root {
       --bg: #f4f7fc;
@@ -54,7 +53,7 @@
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+    html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; min-height: 100dvh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: none; opacity: 0.9; }
     code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.87em; background: var(--accent-soft); padding: 2px 6px; border-radius: 6px; }
@@ -156,8 +155,8 @@
     .toast { position: fixed; right: 22px; bottom: 22px; background: #091326; color: #fff; padding: 12px 18px; border-radius: 13px; font-size: 12.8px; font-weight: 740; z-index: 200; box-shadow: 0 12px 32px rgba(0,0,0,0.35); border: 1px solid rgba(56,189,248,0.4); display: none; }
     .mobile-menu-btn { display: none; }
     .paypal-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; background: #ffffff; border: 1px solid #dbe3ef; }
-    /* Keep SiraCommerce API active underneath without injecting unstyled global page overlays */
-    body > :not(#root):not(#toast) { display: none !important; }
+    /* Keep control panel layout 100% isolated from any external overlay */
+    #root { min-height: 100vh; min-height: 100dvh; width: 100%; }
   </style>
 </head>
 <body>
@@ -435,19 +434,29 @@
     function activeDomain() { const u = curUser(); return (u && ui.activeDomainId) ? (u.domains.find((d) => d.id === ui.activeDomainId) || null) : null; }
 
     function syncItemToOfficialSiteCart(item) {
-      if (window.SiraCommerce && typeof window.SiraCommerce.registerCustomItem === 'function') {
+      try {
         const skuId = item.skuId || ('host-dyn-' + String(item.domain || item.planId || Date.now()).replace(/[^a-z0-9]/gi, '-').toLowerCase());
-        window.SiraCommerce.registerCustomItem({
+        const customSkus = JSON.parse(localStorage.getItem('siraos_custom_skus_v1') || '{}');
+        customSkus[skuId] = {
           id: skuId,
+          hiddenInGrid: true,
           cat: item.kind === 'domain' ? 'domains' : 'hosting',
           name: item.title,
           unit: item.subtitle || 'SiraHost Cloud Service',
           priceUsd: Number(item.price || 0),
           badge: item.kind === 'domain' ? 'Domain' : 'Hosting',
+          logo: 'media/apps/sirahost-studio.svg',
           desc: item.subtitle || item.title
-        });
-        window.SiraCommerce.addToCart(skuId, false, 1);
-      }
+        };
+        localStorage.setItem('siraos_custom_skus_v1', JSON.stringify(customSkus));
+
+        const siteCart = JSON.parse(localStorage.getItem('siraos_cart_v1') || '[]');
+        const arr = Array.isArray(siteCart) ? siteCart : [];
+        const existing = arr.find((x) => x && x.id === skuId);
+        if (existing) existing.qty = Math.min(250, (Number(existing.qty) || 1) + 1);
+        else arr.push({ id: skuId, qty: 1 });
+        localStorage.setItem('siraos_cart_v1', JSON.stringify(arr));
+      } catch (_) {}
     }
 
     function addToCart(item) {
@@ -459,12 +468,32 @@
     }
 
     function proceedToOfficialWebsiteCheckout() {
-      // Ensure every item in portal cart is synced to siraos_cart_v1 before opening official ../checkout/
-      store.cart.forEach((item) => syncItemToOfficialSiteCart(item));
-      if (ui.appliedPromo && window.SiraCommerce && typeof window.SiraCommerce.applyPromoCode === 'function') {
-        window.SiraCommerce.applyPromoCode(ui.appliedPromo.code);
-      }
-      // Also record pending services so returning user sees them activated cleanly
+      try {
+        // Sync current hosting/domain bag cleanly into official siraOS checkout storage
+        const customSkus = JSON.parse(localStorage.getItem('siraos_custom_skus_v1') || '{}');
+        const siteCart = JSON.parse(localStorage.getItem('siraos_cart_v1') || '[]');
+        const arr = Array.isArray(siteCart) ? siteCart : [];
+        store.cart.forEach((item) => {
+          const skuId = item.skuId || ('host-dyn-' + String(item.domain || item.planId || Date.now()).replace(/[^a-z0-9]/gi, '-').toLowerCase());
+          customSkus[skuId] = {
+            id: skuId,
+            hiddenInGrid: true,
+            cat: item.kind === 'domain' ? 'domains' : 'hosting',
+            name: item.title,
+            unit: item.subtitle || 'SiraHost Cloud Service',
+            priceUsd: Number(item.price || 0),
+            badge: item.kind === 'domain' ? 'Domain' : 'Hosting',
+            logo: 'media/apps/sirahost-studio.svg',
+            desc: item.subtitle || item.title
+          };
+          if (!arr.some((x) => x && x.id === skuId)) arr.push({ id: skuId, qty: 1 });
+        });
+        localStorage.setItem('siraos_custom_skus_v1', JSON.stringify(customSkus));
+        localStorage.setItem('siraos_cart_v1', JSON.stringify(arr));
+        if (ui.appliedPromo && ui.appliedPromo.code) {
+          localStorage.setItem('siraos_promo_v1', ui.appliedPromo.code);
+        }
+      } catch (_) {}
       window.location.href = '../checkout/?source=sirahost-portal';
     }
 
