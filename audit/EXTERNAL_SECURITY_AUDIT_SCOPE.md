@@ -1,8 +1,8 @@
-# Independent Cryptographic & Systems Security Audit Scope — siraOS 10.0.0 LTS
+# Independent Cryptographic & Systems Security Audit Scope — siraOS 10 Kibo (10.0.7 LTS)
 
 **Organization:** Sir A Studios & NT Network Solutions  
 **Architect:** Nosakhare Alex Usiomoifo (Sir A)  
-**Target Release:** `siraOS 10.0.0 LTS (Sovereign Quartz)`  
+**Target Release:** `siraOS 10 Kibo (10.0.7 LTS) (Sovereign Quartz)`  
 **Audit Readiness Status:** Public ISO, SPDX 2.3 SBOM, Open-Source Core Components (`SiraCore™`, `SiraEngine™ 1.0`, `siraos-neurald`, `siraos-os-migrate`, `siraos-public-edition-build`, `siraos-verify-benchmark`), and Reproducible Verification Suite published.
 
 ## 1. Audit Domains

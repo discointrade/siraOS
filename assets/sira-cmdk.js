@@ -74,7 +74,7 @@
     const root = getSiteRoot();
     const ITEMS = [
       { ic: '⚡', title: 'siraOS 10 Kibo (10.0.7 LTS) — Official Flagship Home', sub: 'Sovereign bare-metal OS, live benchmarks & zero-loss migration', tag: 'Page', href: root },
-      { ic: '🧩', title: '94 Native Built-In Apps Showcase', sub: 'Explore pure C++20/GTK4 apps + 65,950+ AppBridge runtime', tag: 'Page', href: root + 'apps/' },
+      { ic: '🧩', title: '106 Native Built-In Apps Showcase', sub: 'Explore pure C++20/GTK4 apps + 65,950+ AppBridge runtime', tag: 'Page', href: root + 'apps/' },
       { ic: '🛍️', title: 'siraOS Store, Sovereign Hardware & Cloud Suites', sub: 'siraOS Pro, Enterprise, SiraBook Pro, SiraBox & SiraStation', tag: 'Store', href: root + 'pricing/' },
       { ic: '📐', title: 'Technical Specification & Audit Proof (v10.0 LTS)', sub: 'SiraCore™ C17, SiraEngine™ 1.0, SQOV-1024 & 40/40 QA Gates', tag: 'Specs', href: root + 'siraos/' },
       { ic: '🛂', title: 'ONE Passport — Personal OS, PIN Messenger & Live TV', sub: 'Encrypted P2P Voice/Video, eIDAS 2.0 Digital ID & Life+ Toolkit', tag: 'App', href: root + 'one/' },
@@ -86,7 +86,7 @@
       { ic: '👁️', title: 'Unique Eye Vision AI — Android APK, iOS & Optician SaaS', sub: 'AI Vision Digital Twin™ & 18-module clinical eye screening', tag: 'Health AI', href: root + 'unique-eye-centre/vision-ai/' },
       { ic: '🎬', title: 'PulseStudio 4K Mobile Pro (Signed APK & Desktop)', sub: 'Cinema 4K multi-track editing & native hardware acceleration', tag: 'App', href: root + 'pulse-mobile/' },
       { ic: '🌐', title: 'siraOS Global Ecosystem Directory', sub: 'Complete directory of Sir A Studios platforms & technologies', tag: 'Directory', href: root + 'ecosystem/' },
-      { ic: '💿', title: 'Order siraOS 10 Kibo (10.0.7 LTS · Build r324) Proprietary Commercial License ($120.99+)', sub: 'Home ($120.99), Pro ($199.99), Workstation ($219.99) & Enterprise 24/7 SLA', tag: 'Store', href: root + 'pricing/#os-plans' },
+      { ic: '💿', title: 'Order siraOS 10 Kibo (10.0.7 LTS · Build r325) Proprietary Commercial License ($120.99+)', sub: 'Home ($120.99), Pro ($199.99), Workstation ($219.99) & Enterprise 24/7 SLA', tag: 'Store', href: root + 'pricing/#os-plans' },
       { ic: '💬', title: 'Direct Contact & Live WhatsApp Support (Sir A)', sub: 'Email nosa.telecom@msn.com or open WhatsApp +234 803 448 4045', tag: 'Support', action: 'whatsapp' }
     ];
 

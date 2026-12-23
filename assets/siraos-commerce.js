@@ -2603,7 +2603,7 @@
         eventType: eventType || 'download',
         productId: productId || 'siraos-10.0-lts',
         productName: productName || productId || 'siraOS 10 Kibo (10.0.7 LTS)',
-        version: extra.version || '10.0.0 LTS',
+        version: extra.version || '10.0.7 LTS',
         arch: extra.arch || (navigator.userAgent.includes('ARM') || navigator.userAgent.includes('Apple') ? 'arm64' : 'x86_64'),
         edition: extra.edition || 'Web',
         platform: extra.platform || (navigator.platform || 'web'),
@@ -2662,7 +2662,7 @@
     const root = getSiteRoot();
     const ITEMS = [
       { ic: '⚡', title: 'siraOS 10 Kibo (10.0.7 LTS) — Official Flagship Home', sub: 'Sovereign bare-metal OS, live benchmarks & zero-loss migration', tag: 'Page', href: root },
-      { ic: '🧩', title: '94 Native Built-In Apps Showcase', sub: 'Explore pure C++20/GTK4 apps + 65,950+ AppBridge runtime', tag: 'Page', href: root + 'apps/' },
+      { ic: '🧩', title: '106 Native Built-In Apps Showcase', sub: 'Explore pure C++20/GTK4 apps + 65,950+ AppBridge runtime', tag: 'Page', href: root + 'apps/' },
       { ic: '🛍️', title: 'siraOS Official Store & Sovereign Software Suites', sub: 'Click any product for HD specs, hardware readiness & ordering', tag: 'Store', href: root + 'pricing/' },
       { ic: '🛒', title: 'Cart Overview & Sovereign Bundle Optimizer', sub: 'Review items, auto bundle savings, CFO justification memo & promo codes', tag: 'Cart', href: root + 'cart/' },
       { ic: '💳', title: 'Geo-Smart Live Checkout (ISP Auto-Routed Gateways)', sub: 'Paystack/OPay, Square Live Card, Apple/Google Pay, SEPA, UPI, PIX, Crypto & PayPal', tag: 'Checkout', href: root + 'checkout/' },
@@ -2681,7 +2681,7 @@
       { ic: '👤', title: 'Founder Profile — Nosakhare Alex Usiomoifo (Sir A)', sub: 'Chief Operating System Architect · Sir A Studios & NT Network Solutions', tag: 'Founder', href: root + 'founder/' },
       { ic: '🔐', title: 'My Sir A Account Dashboard', sub: 'Manage licenses, subscriptions, orders, downloads & renewals', tag: 'Account', href: root + 'account/' },
       { ic: '📊', title: 'Interactive 12-Slide Investor Pitch Deck', sub: 'Valuation, TAM, OEM roadmap & sovereign revenue streams', tag: 'Deck', href: root + 'deck/' },
-      { ic: '💿', title: 'Order siraOS 10 Kibo (10.0.7 LTS · Build r324) Proprietary Commercial License ($120.99+)', sub: 'Direct GitHub Releases UEFI Secure Boot universal ISO (x86_64 & ARM64)', tag: 'Download', href: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso' },
+      { ic: '💿', title: 'Order siraOS 10 Kibo (10.0.7 LTS · Build r325) Proprietary Commercial License ($120.99+)', sub: 'Direct GitHub Releases UEFI Secure Boot universal ISO (x86_64 & ARM64)', tag: 'Download', href: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso' },
       { ic: '💬', title: 'Direct Contact & Live WhatsApp Support (Sir A)', sub: 'Email nosa.telecom@msn.com or open WhatsApp +234 803 448 4045', tag: 'Support', action: 'whatsapp' }
     ];
 

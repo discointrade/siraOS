@@ -88,7 +88,7 @@
       customCredHash: '',
       releaseCms: {
         version: '10.0.7 LTS',
-        buildTag: 'r324-kibo-lts',
+        buildTag: 'r325-kibo-lts',
         channel: 'general-stable',
         headline: 'siraOS 10 Kibo — 10.0.7 LTS',
         changelog: 'Native C++20/GTK4 compositor, SoundBooster Pro 6ch Studio DSP, SiraEngine 1.0 browser, Universal Clipboard, Native Trash, IP Mentor & SQOV-1024 Post-Quantum Vault.',
@@ -140,7 +140,7 @@
           searchTemplate: 'https://duckduckgo.com/?q={query}'
         },
         releases: [
-          { version: '10.0.7 LTS', tag: 'r324-kibo-lts', channel: 'general-stable', ts: '2026-12-15 WAT', sha: 'e9f4c82a…910b' }
+          { version: '10.0.7 LTS', tag: 'r325-kibo-lts', channel: 'general-stable', ts: '2026-12-15 WAT', sha: 'e9f4c82a…910b' }
         ]
       },
       gateways: {
@@ -183,7 +183,7 @@
         autoOtaUpdates: true,
         globalMaintenance: false,
         allowMdmOnboardingBypass: false,
-        otaVersion: '10.0.7 LTS (Kibo · Build r324)',
+        otaVersion: '10.0.7 LTS (Kibo · Build r325)',
         siteAnnouncement: 'siraOS 10 Kibo (10.0.7 LTS) Universal Secure Boot ISO & Sovereign Cloud Suites Now Live'
       },
       auditLog: []

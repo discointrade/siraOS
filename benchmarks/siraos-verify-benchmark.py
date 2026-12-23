@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 siraos-verify-benchmark (Apache-2.0) — Open-Source, Independently Reproducible
-Benchmark, Architecture & Cryptographic Audit Suite for siraOS 10 Kibo (10.0.6 LTS).
+Benchmark, Architecture & Cryptographic Audit Suite for siraOS 10 Kibo (10.0.7 LTS).
 
 Any independent evaluator, journalist, OEM partner, or security auditor can run
 this script on a booted siraOS Public Edition ISO or VM to reproduce every
@@ -409,7 +409,7 @@ def generate_spdx_sbom(out_path: Path) -> dict[str, Any]:
         packages.append({
             "SPDXID": "SPDXRef-" + re.sub(r"[^A-Za-z0-9.-]", "-", fp.name),
             "name": fp.name,
-            "versionInfo": "10.0.6-LTS",
+            "versionInfo": "10.0.7-LTS",
             "downloadLocation": "https://github.com/discointrade/siraOS/releases",
             "filesAnalyzed": False,
             "licenseConcluded": "Apache-2.0",
@@ -443,13 +443,13 @@ def generate_spdx_sbom(out_path: Path) -> dict[str, Any]:
         "spdxVersion": "SPDX-2.3",
         "dataLicense": "CC0-1.0",
         "SPDXID": "SPDXRef-DOCUMENT",
-        "name": "siraOS-10-Kibo-10.0.6-LTS-Public-SBOM",
+        "name": "siraOS-10-Kibo-10.0.7-LTS-Public-SBOM",
         "documentNamespace": f"https://discointrade.github.io/siraOS/audit/SBOM_siraOS_10.0.6_LTS-{now}",
         "creationInfo": {
             "created": now,
             "creators": [
                 "Organization: Sir A Studios / NT Network Solutions",
-                "Tool: siraos-verify-benchmark-10.0.6",
+                "Tool: siraos-verify-benchmark-10.0.7",
             ],
             "comment": f"Machine-generated SPDX 2.3 SBOM covering core siraOS native C++20/Python components and {base_pkg_count} installed OS base packages.",
         },
@@ -460,7 +460,7 @@ def generate_spdx_sbom(out_path: Path) -> dict[str, Any]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="siraOS 10 Kibo (10.0.6 LTS) Reproducible Benchmark & Audit Harness")
+    ap = argparse.ArgumentParser(description="siraOS 10 Kibo (10.0.7 LTS) Reproducible Benchmark & Audit Harness")
     ap.add_argument("--out-dir", default="/tmp/siraos-audit", help="Output directory for JSON/MD/SPDX audit bundle")
     args = ap.parse_args()
 
@@ -470,12 +470,12 @@ def main() -> None:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     report = {
         "schema": "siraos-reproducible-audit-v2",
-        "osVersion": "10.0.6 LTS",
+        "osVersion": "10.0.7 LTS",
         "releaseName": "siraOS 10 Kibo",
         "codename": "Kibo",
         "namingSeries": "Sovereign Landmarks & Great Summits",
         "legacyCodename": "Sovereign Living Quartz",
-        "build": "r310",
+        "build": "r325",
         "generatedAtUtc": now,
         "host": {
             "kernel": platform.release(),
@@ -515,7 +515,7 @@ def main() -> None:
     cef_rss = bm["coreDesktopProcessRssMb"].get("siraos-hypereng", 0.0)
 
     fv = arch["browserDualEngine"].get("verifiedFinancialVaultLock") or {}
-    md = f"""# siraOS 10 Kibo (10.0.6 LTS · Build r310) — Reproducible Benchmark & Cryptographic Audit Report
+    md = f"""# siraOS 10 Kibo (10.0.7 LTS · Build r325) — Reproducible Benchmark & Cryptographic Audit Report
 
 - **Release Series:** `Sovereign Landmarks & Great Summits` (`1 Benin → … → 9 Simien → 10 Kibo (Current) → 11 Atlas → 12 Serengeti → 13 Zambezi → 14 Sahara → 15 Victoria`)
 - **Generated (UTC):** `{now}`
@@ -577,7 +577,7 @@ def main() -> None:
 - **ISO SHA-256:** `{iso.get('sha256', 'pending')}`
 - **SPDX 2.3 SBOM:** `SBOM_siraOS_10.0.6_LTS.spdx.json` (`{report['sbom']['trackedPackages']}` tracked components across `{report['sbom']['totalOsBasePackages']}` OS packages)
 """
-    md_path = out_dir / "CRYPTOGRAPHIC_SECURITY_AUDIT_10.0.6.md"
+    md_path = out_dir / "CRYPTOGRAPHIC_SECURITY_AUDIT_10.0.7.md"
     md_path.write_text(md, encoding="utf-8")
     print(json.dumps({"ok": True, "json": str(json_path), "markdown": str(md_path), "sbom": report["sbom"]["path"]}))
 

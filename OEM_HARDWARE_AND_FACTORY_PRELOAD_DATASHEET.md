@@ -1,8 +1,8 @@
-# siraOS 10 Kibo (10.0.6 LTS) — OEM Hardware & Factory Preload Datasheet
+# siraOS 10 Kibo (10.0.7 LTS) — OEM Hardware & Factory Preload Datasheet
 
 **Vendor:** Sir A Studios & NT Network Solutions  
 **Architect & Founder:** Nosakhare Alex Usiomoifo (Sir A)  
-**Release Tag:** `v10.0-lts` (`Build r280`) · **QA Certification:** `35/35 siraos-qa PASS (100/100 · 9.99/10)`
+**Release Tag:** `v10.0-lts` (`Build r280`) · **QA Certification:** `40/40 siraos-qa PASS (100/100 · 9.99/10)`
 
 ---
 
@@ -31,7 +31,7 @@
 
 1. **Step 1 — Unattended Preload:** Flash `siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso` via USB or PXE boot using [`oem/oem-autoinstall.yaml`](https://github.com/discointrade/siraOS/blob/main/oem/oem-autoinstall.yaml) to partition atomic Btrfs subvolumes, enroll Machine Owner Keys (`siraOS-MOK.der`), enforce AppArmor profiles, and seal TPM 2.0 LUKS2 keys with zero manual prompts.
 2. **Step 2 — Hardware Calibration:** Run `/usr/local/sbin/siraos-hw-provision --apply` and `/usr/local/sbin/siraos-driver-hub --self-test` to calibrate HiDPI scaling, 6-channel PipeWire DSP, LVFS firmware, and Wi-Fi/Vulkan drivers.
-3. **Step 3 — Automated Factory Line QA Gate:** Execute `/usr/local/sbin/siraos-integrity verify` and `/usr/local/sbin/siraos-qa` on the assembly line to cryptographically confirm **`35/35` PASS** and `0` tampered binaries before boxing.
+3. **Step 3 — Automated Factory Line QA Gate:** Execute `/usr/local/sbin/siraos-integrity verify` and `/usr/local/sbin/siraos-qa` on the assembly line to cryptographically confirm **`40/40` PASS** and `0` tampered binaries before boxing.
 
 ---
 
