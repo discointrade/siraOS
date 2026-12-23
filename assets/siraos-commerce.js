@@ -1030,8 +1030,8 @@
       const resolvedSums = item.checksumsUrl ? (/^https?:\/\//i.test(item.checksumsUrl) ? item.checksumsUrl : `${root}${item.checksumsUrl}`) : '';
       actionsHtml = `<div class="p-actions" style="flex-direction:column; gap:8px; width:100%;">
         <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; width:100%;">
-          <a class="btn btn-black btn-sm" style="min-width:0; padding:9px 8px; font-size:0.78rem; gap:5px;" href="${resolvedMac}" download>${APPLE_SVG} macOS (.dmg)</a>
-          <a class="btn btn-emerald btn-sm" style="min-width:0; padding:9px 8px; font-size:0.78rem; gap:5px;" href="${resolvedWin}" download>⊞ Windows (.zip)</a>
+          <a class="btn btn-black btn-sm" style="min-width:0; padding:9px 8px; font-size:0.78rem; gap:6px; white-space:nowrap;" href="${resolvedMac}" download>${APPLE_SVG}<span>macOS</span><span style="font-family:ui-monospace,monospace;font-size:0.68rem;padding:1px 5px;border-radius:4px;background:rgba(255,255,255,0.16);">.DMG</span></a>
+          <a class="btn btn-black btn-sm" style="min-width:0; padding:9px 8px; font-size:0.78rem; gap:6px; white-space:nowrap; background:linear-gradient(135deg,#071936,#0b2d63);" href="${resolvedWin}" download><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.3" height="9.3" rx="0.8" fill="#F25022"/><rect x="12.7" y="2" width="9.3" height="9.3" rx="0.8" fill="#7FBA00"/><rect x="2" y="12.7" width="9.3" height="9.3" rx="0.8" fill="#00A4EF"/><rect x="12.7" y="12.7" width="9.3" height="9.3" rx="0.8" fill="#FFB900"/></svg><span>Windows</span><span style="font-family:ui-monospace,monospace;font-size:0.68rem;padding:1px 5px;border-radius:4px;background:rgba(255,255,255,0.16);">.ZIP</span></a>
         </div>
         ${resolvedSums ? `<a class="btn btn-outline btn-sm" style="width:100%; font-size:0.74rem; padding:6px 8px;" href="${resolvedSums}" target="_blank" rel="noopener">🔒 Verify Official SHA-256 Checksums</a>` : ''}
         ${item.monthlySku && item.monthlyPriceUsd ? `

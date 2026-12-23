@@ -117,6 +117,566 @@
       font-size: 0.78rem;
       flex-shrink: 0;
     }
+
+    /* ── Unique Single-Line Hardware-Grade OS Download Buttons ── */
+    .pd-dl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 540px) { .pd-dl-grid { grid-template-columns: 1fr; } }
+    .pd-dl-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-family: "Outfit", "Inter", -apple-system, sans-serif;
+      font-weight: 800;
+      font-size: 0.86rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+      box-shadow: 0 6px 18px rgba(7, 15, 36, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .pd-dl-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(7, 15, 36, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .pd-dl-btn-mac {
+      background: linear-gradient(135deg, #111827 0%, #1e293b 55%, #0f172a 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.30);
+    }
+    .pd-dl-btn-win {
+      background: linear-gradient(135deg, #071936 0%, #0b2d63 55%, #06214d 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.36);
+    }
+    .pd-dl-btn-android {
+      background: linear-gradient(135deg, #052e16 0%, #047857 58%, #064e3b 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(52, 211, 153, 0.42);
+    }
+    .pd-dl-btn-iso {
+      background: linear-gradient(135deg, #0b1636 0%, #1d4ed8 58%, #0f172a 100%);
+      color: #ffffff;
+      border: 1px solid rgba(96, 165, 250, 0.44);
+    }
+    .pd-dl-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      white-space: nowrap;
+    }
+    .pd-dl-ico-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pd-dl-os {
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .pd-dl-ext {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e0f2fe;
+      white-space: nowrap;
+    }
+    .pd-dl-arrow {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.78);
+      flex-shrink: 0;
+    }
+    .pd-checksum-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: #f8fbff;
+      border: 1px solid rgba(0, 82, 255, 0.16);
+      color: #0f172a;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .pd-checksum-pill:hover {
+      background: #eff6ff;
+      border-color: rgba(0, 82, 255, 0.35);
+    }
+
+    /* ── Classy Pioneer DDJ-FLX10 / VirtualDJ Pro Interactive Console Showcase ── */
+    .flx-showcase-wrap {
+      margin: 28px 0 34px;
+      border-radius: 22px;
+      padding: 18px 20px 20px;
+      background: linear-gradient(180deg, #0d1016 0%, #07090d 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 28px 65px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      color: #f8fafc;
+      overflow: hidden;
+    }
+    .flx-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .flx-console-board {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(240px, 0.92fr) minmax(0, 1.18fr);
+      gap: 10px;
+      padding: 14px;
+      border-radius: 16px;
+      background:
+        linear-gradient(128deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, 0.025) 45%, rgba(0, 0, 0, 0.22) 100%),
+        linear-gradient(180deg, #1b1e25 0%, #101217 55%, #090b0f 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 2px 24px rgba(0, 0, 0, 0.85);
+    }
+    @media (max-width: 1020px) {
+      .flx-console-board { grid-template-columns: 1fr; }
+    }
+    .flx-deck {
+      background: linear-gradient(180deg, #171a21 0%, #0e1015 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .flx-deck-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .flx-stem-row {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .flx-stem-btn {
+      padding: 3.5px 8px;
+      border-radius: 4px;
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .flx-stem-btn.s-drums { background: linear-gradient(180deg, #0ea5e9, #0284c7); color: #04101c; box-shadow: 0 0 10px rgba(14,165,233,0.55); }
+    .flx-stem-btn.s-vocal { background: linear-gradient(180deg, #22c55e, #16a34a); color: #03190c; box-shadow: 0 0 10px rgba(34,197,94,0.55); }
+    .flx-stem-btn.s-inst { background: linear-gradient(180deg, #ef4444, #dc2626); color: #fff; box-shadow: 0 0 10px rgba(239,68,68,0.55); }
+    .flx-stem-btn.off { background: #14171f; color: #64748b; box-shadow: none; }
+    .flx-loop-row {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .flx-amber-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      font-size: 0.58rem;
+      font-weight: 900;
+      cursor: pointer;
+      background: radial-gradient(circle at 32% 28%, #fde047 0%, #f59e0b 55%, #b45309 100%);
+      color: #1c0f02;
+      box-shadow: 0 0 9px rgba(245, 158, 11, 0.6);
+      display: grid;
+      place-items: center;
+    }
+    .flx-amber-ring {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #f59e0b;
+      background: #101319;
+      color: #fde047;
+      font-size: 0.62rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.45);
+      display: grid;
+      place-items: center;
+    }
+    .flx-platter-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 4px 0;
+    }
+    .flx-platter-well {
+      position: relative;
+      width: 226px;
+      height: 226px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, #07090c 0%, #13161d 85%, #050608 95%, #232731 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 8px 20px rgba(0, 0, 0, 0.95), 0 14px 32px rgba(0, 0, 0, 0.72);
+      display: grid;
+      place-items: center;
+      cursor: grab;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .flx-platter-well::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      border-top: 2px solid rgba(226, 232, 240, 0.34);
+      border-left: 2px solid rgba(226, 232, 240, 0.22);
+      border-right: 2px solid transparent;
+      border-bottom: 2px solid transparent;
+      transform: rotate(-16deg);
+      pointer-events: none;
+    }
+    .flx-platter-knurl {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(from 0deg, #1d212a 0deg 1.5deg, #0b0d12 1.5deg 4deg);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.9), 0 4px 10px rgba(0, 0, 0, 0.8);
+    }
+    .flx-platter-led {
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      transition: box-shadow 180ms ease;
+    }
+    .flx-platter-led.deck-a {
+      border: 2.5px solid #e6f1ff;
+      box-shadow: 0 0 14px rgba(230, 241, 255, 0.72), inset 0 0 10px rgba(230, 241, 255, 0.26);
+    }
+    .flx-platter-led.deck-b {
+      border: 2.5px solid #2ee8a5;
+      box-shadow: 0 0 15px rgba(46, 232, 165, 0.78), inset 0 0 10px rgba(46, 232, 165, 0.28);
+    }
+    .flx-platter-surface {
+      width: 188px;
+      height: 188px;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(circle at center, rgba(255,255,255,0.032) 0px, rgba(255,255,255,0.032) 1px, transparent 1px, transparent 3px),
+        conic-gradient(from 28deg, rgba(255,255,255,0.14) 0deg, rgba(0,0,0,0.20) 68deg, rgba(255,255,255,0.10) 142deg, rgba(0,0,0,0.22) 228deg, rgba(255,255,255,0.15) 312deg, rgba(255,255,255,0.14) 360deg),
+        radial-gradient(circle at 35% 30%, #373d48 0%, #1d2129 55%, #111319 100%);
+      box-shadow: inset 0 5px 18px rgba(0, 0, 0, 0.72), inset 0 -3px 10px rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+    }
+    .flx-oled-bezel {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #272b34, #0a0c10);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.9), inset 0 1px 2px rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+    }
+    .flx-oled-canvas {
+      width: 106px;
+      height: 106px;
+      border-radius: 50%;
+      display: block;
+    }
+    .flx-tempo-rail {
+      width: 30px;
+      height: 170px;
+      border-radius: 9px;
+      background: #0a0c10;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      flex-shrink: 0;
+    }
+    .flx-tempo-track {
+      width: 4px;
+      flex: 1;
+      margin: 5px 0;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #334155, #0f172a);
+      position: relative;
+    }
+    .flx-tempo-cap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 18px;
+      height: 10px;
+      border-radius: 2.5px;
+      background: linear-gradient(180deg, #cbd5e1, #475569);
+      border: 1px solid #0f172a;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+    }
+    .flx-bottom-bay {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .flx-transport-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .flx-btn-cue, .flx-btn-play {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.65rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 120ms ease, box-shadow 140ms ease;
+    }
+    .flx-btn-cue {
+      background: radial-gradient(circle at 32% 28%, #343a47, #141720 65%, #080a0e);
+      border: 2.5px solid #ff9500;
+      color: #fde68a;
+      box-shadow: 0 0 12px rgba(255, 149, 0, 0.55);
+    }
+    .flx-btn-play {
+      background: radial-gradient(circle at 32% 28%, #343a47, #141720 65%, #080a0e);
+      border: 2.5px solid #22c55e;
+      color: #86efac;
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.62);
+      font-size: 0.82rem;
+    }
+    .flx-btn-play.playing {
+      background: radial-gradient(circle at 32% 28%, #166534, #052e16 70%, #02140a);
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.85);
+    }
+    .flx-pads-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .flx-pad-modes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .flx-pad-mode-pill {
+      padding: 2.5px 4px;
+      border-radius: 4px;
+      font-size: 0.55rem;
+      font-weight: 900;
+      text-align: center;
+      background: #10131a;
+      color: #94a3b8;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .flx-pad-mode-pill.on {
+      border-color: #f59e0b;
+      color: #fde047;
+      background: rgba(245, 158, 11, 0.16);
+    }
+    .flx-pads-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .flx-pad {
+      height: 34px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #1b1f29 0%, #0b0d12 100%);
+      border: 2px solid var(--pad-c, #38bdf8);
+      box-shadow: 0 0 9px color-mix(in srgb, var(--pad-c, #38bdf8) 38%, transparent);
+      cursor: pointer;
+      transition: transform 100ms ease, filter 120ms ease;
+    }
+    .flx-pad:active, .flx-pad.hit {
+      transform: scale(0.94);
+      filter: brightness(1.45);
+      background: color-mix(in srgb, var(--pad-c, #38bdf8) 32%, #0b0d12);
+    }
+    .flx-mixer {
+      background: linear-gradient(180deg, #161920 0%, #0d0f14 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 13px;
+      padding: 10px 10px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      min-width: 0;
+    }
+    .flx-mixer-brand {
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: #e2e8f0;
+      text-transform: uppercase;
+    }
+    .flx-ch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .flx-ch-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 3px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .flx-knob {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #4b5563, #111318 68%);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      position: relative;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    }
+    .flx-knob::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 50%;
+      width: 2px;
+      height: 7px;
+      background: #f8fafc;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+    .flx-knob.color-fx {
+      width: 26px;
+      height: 26px;
+      border: 2px solid #cbd5e1;
+      background: radial-gradient(circle at 35% 30%, #64748b, #0f172a 70%);
+    }
+    .flx-vu-bar {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 2px;
+      height: 44px;
+      justify-content: flex-start;
+    }
+    .flx-vu-seg {
+      width: 8px;
+      height: 3px;
+      border-radius: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      transition: background 80ms ease;
+    }
+    .flx-ch-num {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #cbd5e1;
+    }
+    .flx-ch-cue {
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 0.52rem;
+      font-weight: 900;
+      border: 1px solid #f59e0b;
+      color: #fde047;
+      background: rgba(245, 158, 11, 0.14);
+    }
+    .flx-fader-slot {
+      width: 4px;
+      height: 54px;
+      border-radius: 3px;
+      background: #050608;
+      position: relative;
+      margin: 4px 0;
+    }
+    .flx-fader-cap {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 11px;
+      border-radius: 2.5px;
+      background: linear-gradient(180deg, #e2e8f0, #64748b);
+      border: 1px solid #090b0f;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    }
+    .flx-magvel-wrap {
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .flx-magvel-label {
+      font-size: 0.58rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #94a3b8;
+    }
+    .flx-xfader-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .flx-xfader-row input[type="range"] {
+      flex: 1;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
   </style>
   <script defer src="../assets/sira-media-cache.js?v=13.9"></script>
 </head>
@@ -252,6 +812,9 @@
       </div>
     </section>
 
+    <!-- Full-Width Interactive FLX10 / VirtualDJ Pro Turntable Showcase (Mounted for SoundBooster Pro) -->
+    <section id="pdDjShowcaseMount" style="display:none;"></section>
+
     <!-- 5 Interactive Detail Tabs -->
     <div class="pd-tabs-bar" role="tablist" aria-label="Product detail sections">
       <button type="button" class="pd-tab-btn active" data-pd-tab="overview" onclick="switchPdTab('overview')">Overview &amp; Highlights</button>
@@ -342,14 +905,27 @@
     </div>
   </footer>
 
-  <script src="../assets/siraos-commerce.js?v=13.23"></script>
+  <script src="../assets/siraos-commerce.js?v=13.24"></script>
   <script>
     let currentProduct = null;
     let pdQty = 1;
     let scannerRan = false;
 
     const ANDROID_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 00-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.07 10.95 2.5 13.3 2.5 16h19c0-2.7-1.57-5.05-3.9-6.52zM8.5 13.5a1 1 0 110-2 1 1 0 010 2zm7 0a1 1 0 110-2 1 1 0 010 2z"/></svg>';
-    const APPLE_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.97 1.07.08 2.15-.53 2.82-1.34z"/></svg>';
+    const APPLE_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.97 1.07.08 2.15-.53 2.82-1.34z"/></svg>';
+    const WINDOWS_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.3" height="9.3" rx="0.8" fill="#F25022"/><rect x="12.7" y="2" width="9.3" height="9.3" rx="0.8" fill="#7FBA00"/><rect x="2" y="12.7" width="9.3" height="9.3" rx="0.8" fill="#00A4EF"/><rect x="12.7" y="12.7" width="9.3" height="9.3" rx="0.8" fill="#FFB900"/></svg>';
+    const SIRA_ISO_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>';
+
+    function buildDownloadBtn({ cls, href, icon, osLabel, extLabel, downloadAttr, extraAttr }) {
+      return `<a class="pd-dl-btn ${cls}" href="${href}"${downloadAttr ? ' download' : ''}${extraAttr ? ' ' + extraAttr : ''}>
+        <span class="pd-dl-left">
+          <span class="pd-dl-ico-box">${icon}</span>
+          <span class="pd-dl-os">${osLabel}</span>
+          <span class="pd-dl-ext">${extLabel}</span>
+        </span>
+        <span class="pd-dl-arrow" aria-hidden="true">↓</span>
+      </a>`;
+    }
 
     function switchPdTab(name) {
       document.querySelectorAll('.pd-tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-pd-tab') === name));
@@ -522,26 +1098,34 @@
       document.getElementById('pdQuickSpecs').innerHTML = specs.slice(0, 4).map(s => `
         <div class="pd-qspec-cell"><small>${s.k}</small><strong>${s.v}</strong></div>`).join('');
 
-      // Action Buttons
+      // Action Buttons — Unique Hardware-Grade Single-Line OS + Extension Download Pills
       const actionsEl = document.getElementById('pdActionsWrap');
       let actHtml = '';
       if (item.downloadUrl) {
-        actHtml += `<a class="btn btn-black btn-lg btn-block" href="${item.downloadUrl}" data-db-iso-link>⬇ Download Free Signed ISO (233.6 MB)</a>`;
-        actHtml += `<a class="btn btn-outline btn-block" href="./?id=siraos-pro">Upgrade to siraOS Pro Commercial ($39) →</a>`;
+        actHtml += buildDownloadBtn({
+          cls: 'pd-dl-btn-iso',
+          href: item.downloadUrl,
+          icon: SIRA_ISO_SVG,
+          osLabel: 'siraOS Universal',
+          extLabel: '.ISO · 233.6 MB',
+          downloadAttr: false,
+          extraAttr: 'data-db-iso-link',
+        });
+        actHtml += `<a class="btn btn-outline btn-block" href="./?id=siraos-pro">Upgrade to siraOS Pro Commercial ($199.99) →</a>`;
       } else {
         if (item.macUrl || item.winUrl) {
-          actHtml += `<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px;">
-            ${item.macUrl ? `<a class="btn btn-black" style="gap:6px;" href="../${item.macUrl}" download>${APPLE_SVG} Direct macOS (.dmg)</a>` : ''}
-            ${item.winUrl ? `<a class="btn btn-emerald" style="gap:6px;" href="../${item.winUrl}" download>⊞ Direct Windows (.zip)</a>` : ''}
+          actHtml += `<div class="pd-dl-grid">
+            ${item.macUrl ? buildDownloadBtn({ cls: 'pd-dl-btn-mac', href: '../' + item.macUrl, icon: APPLE_SVG, osLabel: 'macOS', extLabel: '.DMG', downloadAttr: true }) : ''}
+            ${item.winUrl ? buildDownloadBtn({ cls: 'pd-dl-btn-win', href: '../' + item.winUrl, icon: WINDOWS_SVG, osLabel: 'Windows', extLabel: '.ZIP', downloadAttr: true }) : ''}
           </div>`;
           if (item.checksumsUrl) {
-            actHtml += `<a class="btn btn-outline btn-sm btn-block" href="../${item.checksumsUrl}" target="_blank" rel="noopener">🔒 Verify Official SHA-256 Security Checksums &amp; Trust Guide</a>`;
+            actHtml += `<a class="pd-checksum-pill" href="../${item.checksumsUrl}" target="_blank" rel="noopener"><span>🔒 Official SHA-256 Security Checksums &amp; Verification Manifest</span><span style="color:#0052ff;">Verify →</span></a>`;
           }
         }
         if (item.apkUrl || item.iosUrl) {
-          actHtml += `<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:8px;">
-            ${item.apkUrl ? `<a class="btn btn-emerald" style="gap:6px;" href="../${item.apkUrl}" download>${ANDROID_SVG} Free Android APK</a>` : ''}
-            ${item.iosUrl ? `<a class="btn btn-black" style="gap:6px;" href="../${item.iosUrl}" download>${APPLE_SVG} Apple iOS Profile</a>` : ''}
+          actHtml += `<div class="pd-dl-grid">
+            ${item.apkUrl ? buildDownloadBtn({ cls: 'pd-dl-btn-android', href: '../' + item.apkUrl, icon: ANDROID_SVG, osLabel: 'Android', extLabel: '.APK', downloadAttr: true }) : ''}
+            ${item.iosUrl ? buildDownloadBtn({ cls: 'pd-dl-btn-mac', href: '../' + item.iosUrl, icon: APPLE_SVG, osLabel: 'Apple iOS', extLabel: '.PROFILE', downloadAttr: true }) : ''}
           </div>`;
         }
         actHtml += `<div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px;">
@@ -560,11 +1144,22 @@
       }
       actionsEl.innerHTML = actHtml;
 
+      const isSoundBooster = item.id === 'soundbooster-pro' || item.id === 'soundbooster-pro-monthly';
+      const djMount = document.getElementById('pdDjShowcaseMount');
+      if (djMount) {
+        if (isSoundBooster) {
+          djMount.style.display = 'block';
+          mountInteractiveFlx10Console(djMount);
+        } else {
+          djMount.style.display = 'none';
+          djMount.innerHTML = '';
+        }
+      }
+
       // Tab 1: Overview
       const featList = Array.isArray(item.features) && item.features.length
         ? `<ul class="p-list" style="margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 260px), 1fr)); gap:10px;">${item.features.map(f => `<li>${f}</li>`).join('')}</ul>`
         : '';
-      const isSoundBooster = item.id === 'soundbooster-pro' || item.id === 'soundbooster-pro-monthly';
       const djComparisonHtml = isSoundBooster ? `
         <div style="margin-top:22px; border:1px solid rgba(217,119,6,0.28); border-radius:18px; padding:18px; background:linear-gradient(180deg,#fffbeb,#ffffff);">
           <div style="font-size:0.75rem; font-weight:900; text-transform:uppercase; letter-spacing:0.08em; color:#b45309; margin-bottom:4px;">♛ Dedicated to Pa Dan Ayobahan by Nosa (Sir A) · Flagship Benchmark</div>
@@ -658,6 +1253,259 @@
 
       updatePdDynamicPricing();
       renderPdGeoPreview();
+    }
+
+    let flxRafId = 0;
+    function mountInteractiveFlx10Console(container) {
+      if (flxRafId) cancelAnimationFrame(flxRafId);
+      const state = {
+        playingA: true,
+        playingB: true,
+        angleA: 24,
+        angleB: 185,
+        phase: 0,
+        xfader: 0.5,
+      };
+      const buildDeckHtml = (side) => {
+        const isA = side === 'A';
+        const padCols = ['#38bdf8', '#22c55e', '#a855f7', '#06b6d4', '#3b82f6', '#22c55e', '#38bdf8', '#a855f7'];
+        return `
+          <div class="flx-deck" data-flx-deck="${side}">
+            <div class="flx-deck-top">
+              <div class="flx-stem-row">
+                <button type="button" class="flx-stem-btn s-drums" onclick="this.classList.toggle('off')">DRUMS</button>
+                <button type="button" class="flx-stem-btn s-vocal" onclick="this.classList.toggle('off')">VOCAL</button>
+                <button type="button" class="flx-stem-btn s-inst" onclick="this.classList.toggle('off')">INST</button>
+              </div>
+              <div class="flx-loop-row">
+                <button type="button" class="flx-amber-dot" title="Loop In / 1/2X">÷2</button>
+                <button type="button" class="flx-amber-dot" title="Loop Out / 2X">×2</button>
+                <button type="button" class="flx-amber-ring" title="4 Beat Auto Loop">4</button>
+              </div>
+            </div>
+
+            <div class="flx-platter-stage">
+              <div class="flx-platter-well" id="flxWell${side}" title="Click to toggle Deck ${isA ? '1' : '2'}">
+                <div class="flx-platter-knurl" id="flxKnurl${side}">
+                  <div class="flx-platter-led ${isA ? 'deck-a' : 'deck-b'}">
+                    <div class="flx-platter-surface">
+                      <div class="flx-oled-bezel" id="flxBezel${side}">
+                        <canvas class="flx-oled-canvas" id="flxOled${side}" width="212" height="212"></canvas>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flx-tempo-rail" aria-hidden="true">
+                <span style="font-size:0.5rem;font-weight:900;color:#22c55e;">SYNC</span>
+                <div class="flx-tempo-track"><div class="flx-tempo-cap" style="top:${isA ? '48%' : '38%'};"></div></div>
+                <span style="font-size:0.48rem;font-weight:800;color:#94a3b8;">TEMPO</span>
+              </div>
+            </div>
+
+            <div class="flx-bottom-bay">
+              <div class="flx-transport-col">
+                <button type="button" class="flx-btn-cue" onclick="window._flxCue('${side}')">CUE</button>
+                <button type="button" class="flx-btn-play playing" id="flxPlay${side}" onclick="window._flxToggle('${side}')">❚❚</button>
+              </div>
+              <div class="flx-pads-wrap">
+                <div class="flx-pad-modes">
+                  <span class="flx-pad-mode-pill on">HOT CUE</span>
+                  <span class="flx-pad-mode-pill">PAD FX1</span>
+                  <span class="flx-pad-mode-pill">BEAT JMP</span>
+                  <span class="flx-pad-mode-pill">SAMPLER</span>
+                </div>
+                <div class="flx-pads-grid">
+                  ${padCols.map((c, idx) => `<button type="button" class="flx-pad" style="--pad-c:${c};" aria-label="Deck ${side} Performance Pad ${idx + 1}" onclick="this.classList.toggle('hit')"></button>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>`;
+      };
+
+      const chHtml = [3, 1, 2, 4].map((num, idx) => `
+        <div class="flx-ch-col">
+          <div class="flx-knob" title="TRIM"></div>
+          <div class="flx-knob" title="HI EQ"></div>
+          <div class="flx-knob" title="MID EQ"></div>
+          <div class="flx-knob" title="LOW EQ"></div>
+          <div class="flx-vu-bar" data-flx-vu="${idx}">
+            ${Array.from({ length: 10 }).map(() => '<span class="flx-vu-seg"></span>').join('')}
+          </div>
+          <div class="flx-knob color-fx" title="SOUND COLOR FX"></div>
+          <div class="flx-ch-num">${num}</div>
+          <span class="flx-ch-cue">CUE</span>
+          <div class="flx-fader-slot"><div class="flx-fader-cap" style="top:${idx === 1 || idx === 2 ? '16%' : '58%'};"></div></div>
+        </div>`).join('');
+
+      container.innerHTML = `
+        <div class="flx-showcase-wrap">
+          <div class="flx-top-meta">
+            <div>
+              <div style="font-size:0.7rem;font-weight:900;letter-spacing:0.09em;text-transform:uppercase;color:#38bdf8;">
+                ✦ Live Interactive Hardware Console · Brushed Gunmetal FLX10 / VirtualDJ Pro Architecture
+              </div>
+              <h2 style="font-family:'Outfit',sans-serif;font-size:clamp(1.18rem,2vw,1.5rem);margin:4px 0 0;color:#ffffff;">
+                Sira Sovereign X10 4-Deck Turntable &amp; Club Mixer Preview
+              </h2>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:0.74rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(46,232,165,0.14);color:#6ee7b7;border:1px solid rgba(46,232,165,0.35);">● Live On-Jog OLED Displays</span>
+              <span style="font-size:0.74rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,0.14);color:#bae6fd;border:1px solid rgba(56,189,248,0.35);">Dedicated to Pa Dan Ayobahan</span>
+            </div>
+          </div>
+
+          <div class="flx-console-board">
+            ${buildDeckHtml('A')}
+            <div class="flx-mixer">
+              <div class="flx-mixer-brand">SIRA SOVEREIGN · 4-CH MIXER</div>
+              <div class="flx-ch-grid">${chHtml}</div>
+              <div class="flx-magvel-wrap">
+                <div class="flx-magvel-label">MAGVEL FADER · CROSSFADER</div>
+                <div class="flx-xfader-row">
+                  <span style="font-size:0.7rem;font-weight:900;color:#e6f1ff;">A</span>
+                  <input type="range" min="0" max="100" value="50" aria-label="Crossfader" oninput="window._flxXfader(this.value)">
+                  <span style="font-size:0.7rem;font-weight:900;color:#2ee8a5;">B</span>
+                </div>
+              </div>
+            </div>
+            ${buildDeckHtml('B')}
+          </div>
+        </div>`;
+
+      window._flxToggle = (side) => {
+        if (side === 'A') state.playingA = !state.playingA;
+        else state.playingB = !state.playingB;
+        const btn = document.getElementById('flxPlay' + side);
+        const on = side === 'A' ? state.playingA : state.playingB;
+        if (btn) {
+          btn.textContent = on ? '❚❚' : '▶';
+          btn.classList.toggle('playing', on);
+        }
+      };
+      window._flxCue = (side) => {
+        if (side === 'A') state.angleA = 0;
+        else state.angleB = 0;
+      };
+      window._flxXfader = (val) => {
+        state.xfader = Number(val) / 100;
+      };
+
+      const drawOled = (canvas, opts) => {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const s = 212, cx = 106, cy = 106;
+        ctx.clearRect(0, 0, s, s);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, cx - 2, 0, Math.PI * 2);
+        ctx.clip();
+
+        const bg = ctx.createRadialGradient(cx, cy - 22, 8, cx, cy, cx);
+        bg.addColorStop(0, '#121824');
+        bg.addColorStop(0.65, '#05070b');
+        bg.addColorStop(1, '#010204');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, s, s);
+
+        const r = cx - 10;
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const rad = ((opts.angle - 90) * Math.PI) / 180;
+        ctx.strokeStyle = opts.ring;
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, rad - 0.52, rad + 0.52);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(rad) * (r - 12), cy + Math.sin(rad) * (r - 12));
+        ctx.lineTo(cx + Math.cos(rad) * (r + 2), cy + Math.sin(rad) * (r + 2));
+        ctx.stroke();
+
+        // Top red/cyan playhead crown
+        ctx.fillStyle = opts.isA ? '#ef4444' : '#38bdf8';
+        ctx.fillRect(cx - 16, 22, 32, 8);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(cx - 1.5, 19, 3, 14);
+
+        ctx.font = '800 13px ui-monospace, monospace';
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'left';
+        ctx.fillText(opts.key, 26, 66);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText(opts.pitch, s - 26, 66);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 32px ui-monospace, monospace';
+        ctx.fillText(opts.bpm, cx, 94);
+
+        // 3-Band Scrolling RGB Waveform
+        const wfY = 126, count = 42, bw = (s - 34) / count;
+        for (let i = 0; i < count; i++) {
+          const t = i * 0.45 + opts.phase * (opts.isA ? 1 : 1.15);
+          const h = Math.max(5, (Math.sin(t) * 0.45 + Math.cos(t * 2.1) * 0.35 + 0.85) * 20);
+          ctx.fillStyle = i % 5 === 0 ? '#f59e0b' : i % 3 === 0 ? '#34d399' : '#38bdf8';
+          ctx.fillRect(17 + i * bw, wfY - h / 2, Math.max(2, bw - 1), h);
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(cx - 1.2, wfY - 22, 2.4, 44);
+
+        ctx.font = '900 22px ui-monospace, monospace';
+        ctx.fillStyle = opts.isA ? '#f8fafc' : '#f59e0b';
+        ctx.fillText(opts.bottomText, cx, 168);
+
+        ctx.font = '800 11px ui-monospace, monospace';
+        ctx.fillStyle = '#34d399';
+        ctx.fillText('MT · BEAT SYNC', cx, 188);
+        ctx.restore();
+      };
+
+      const oledA = document.getElementById('flxOledA');
+      const oledB = document.getElementById('flxOledB');
+      const knurlA = document.getElementById('flxKnurlA');
+      const knurlB = document.getElementById('flxKnurlB');
+      const bezelA = document.getElementById('flxBezelA');
+      const bezelB = document.getElementById('flxBezelB');
+      const vuCols = Array.from(container.querySelectorAll('[data-flx-vu]'));
+
+      const tick = () => {
+        if (state.playingA) state.angleA = (state.angleA + 1.35) % 360;
+        if (state.playingB) state.angleB = (state.angleB + 1.38) % 360;
+        if (state.playingA || state.playingB) state.phase += 0.11;
+
+        if (knurlA) knurlA.style.transform = `rotate(${state.angleA}deg)`;
+        if (bezelA) bezelA.style.transform = `rotate(${-state.angleA}deg)`;
+        if (knurlB) knurlB.style.transform = `rotate(${state.angleB}deg)`;
+        if (bezelB) bezelB.style.transform = `rotate(${-state.angleB}deg)`;
+
+        drawOled(oledA, { isA: true, angle: state.angleA, phase: state.phase, ring: '#e6f1ff', key: 'F#m', pitch: '0.0%', bpm: '128.32', bottomText: '-04:31' });
+        drawOled(oledB, { isA: false, angle: state.angleB, phase: state.phase, ring: '#2ee8a5', key: 'Db', pitch: '+2.6%', bpm: '128.32', bottomText: '↻ 16' });
+
+        vuCols.forEach((col, ci) => {
+          const isLeft = ci < 2;
+          const active = isLeft ? state.playingA : state.playingB;
+          const xfGain = isLeft ? Math.min(1, (1 - state.xfader) * 1.8 + 0.15) : Math.min(1, state.xfader * 1.8 + 0.15);
+          const lvl = active ? Math.round((0.45 + 0.45 * Math.abs(Math.sin(state.phase * 1.6 + ci * 1.3))) * xfGain * 10) : 0;
+          const segs = col.children;
+          for (let s = 0; s < segs.length; s++) {
+            segs[s].style.background = s < lvl ? (s >= 8 ? '#ef4444' : s >= 6 ? '#facc15' : '#22c55e') : 'rgba(255,255,255,0.08)';
+          }
+        });
+
+        flxRafId = requestAnimationFrame(tick);
+      };
+      flxRafId = requestAnimationFrame(tick);
     }
 
     function setGalleryImage(src, btn) {
