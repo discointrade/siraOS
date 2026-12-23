@@ -830,8 +830,49 @@
     'sqov-enterprise': { id: 'sqov-enterprise', cat: 'apps', name: 'SQOV-1024 Quantum Vault Pro', unit: 'one-time · FREE w/ Workstation+', priceUsd: 59, badge: 'FREE w/ Workstation+', badgeClass: 'navy', logo: 'media/apps/sira-vault-logo.svg', heroImage: 'images/paypal-editorial/security-siraos-vault.jpg', desc: 'NIST ML-KEM-1024 hybrid vault, Shamir 3-of-5 recovery & Merkle ledger. Included FREE with siraOS Pro for Workstations & Enterprise.' },
     'sirawork-enterprise': { id: 'sirawork-enterprise', cat: 'apps', name: 'SiraWork Office & SiraVaultDB Pro', unit: 'one-time · FREE w/ Pro+', priceUsd: 29, badge: 'FREE w/ siraOS Pro+', badgeClass: 'green', logo: 'media/apps/sira-office.svg', heroImage: 'images/products/sirawork-office-hd.jpg', desc: 'Local-first Office suite (Quill, Ledger, Stage, Canvas, PDF) & SQLite WAL. Included FREE with siraOS Pro+.' },
     'trade-starter-monthly': { id: 'trade-starter-monthly', cat: 'apps', name: 'siraTrade AI Stock Trade — Starter', unit: '/ month', priceUsd: 49, badge: 'Quant Trading', badgeClass: 'gold', logo: 'media/apps/sira-trade-logo.svg', heroImage: 'images/hero/siratrade-fullbleed-hero.jpg', desc: '13-agent risk-gated quantitative research & live simulator.' },
-    'gps-lifetime': { id: 'gps-lifetime', cat: 'apps', name: 'Sir A. GPS Sovereign Navigation', unit: 'lifetime · FREE w/ All-Access', priceUsd: 79, badge: 'FREE w/ All-Access', logo: 'media/apps/sira-gps-logo.svg', heroImage: 'images/products/siragps-atlas-hd.jpg', desc: 'Private family/fleet map, offline routing & SiraOrbit off-grid mesh. Included FREE in the Complete All-Access Bundle.' }
+    'gps-lifetime': { id: 'gps-lifetime', cat: 'apps', name: 'Sir A. GPS Sovereign Navigation', unit: 'lifetime · FREE w/ All-Access', priceUsd: 79, badge: 'FREE w/ All-Access', logo: 'media/apps/sira-gps-logo.svg', heroImage: 'images/products/siragps-atlas-hd.jpg', desc: 'Private family/fleet map, offline routing & SiraOrbit off-grid mesh. Included FREE in the Complete All-Access Bundle.' },
+    // SiraHost Cloud, VPS, Bare-Metal Dedicated, WHM Reseller & Domain Registration Unified SKUs
+    'host-shared-starter': { id: 'host-shared-starter', cat: 'hosting', hiddenInGrid: true, name: 'SiraHost Starter NVMe Cloud Hosting', unit: '/ month · 50 GB NVMe · 3 Sites', priceUsd: 6.99, badge: 'Cloud Web', logo: 'media/apps/sirahost-studio.svg', desc: 'NVMe shared cloud hosting with AutoSSL TLS 1.3, SiraFTP/FTPS, 10 mailboxes & 1-click app installer.' },
+    'host-shared-business': { id: 'host-shared-business', cat: 'hosting', hiddenInGrid: true, name: 'SiraHost Business Pro Cloud Hosting', unit: '/ month · 150 GB NVMe · 25 Sites', priceUsd: 14.99, badge: 'Most Popular', logo: 'media/apps/sirahost-studio.svg', desc: 'High-concurrency Node/Python/PHP cloud hosting with daily backups, free WHOIS privacy & OWASP WAF.' },
+    'host-shared-turbo': { id: 'host-shared-turbo', cat: 'hosting', hiddenInGrid: true, name: 'SiraHost Turbo Scale Cloud Hosting', unit: '/ month · 300 GB NVMe · Unlimited', priceUsd: 24.99, badge: 'LiteSpeed + Redis', logo: 'media/apps/sirahost-studio.svg', desc: 'Unlimited sites with HTTP/3 QUIC, LiteSpeed/Redis Object Cache, staging & priority compute.' },
+    'host-wp-creator': { id: 'host-wp-creator', cat: 'hosting', hiddenInGrid: true, name: 'Managed WordPress Creator Pro', unit: '/ month · WP Toolkit Pro', priceUsd: 9.99, badge: 'WordPress', logo: 'media/apps/sirahost-studio.svg', desc: 'Managed WordPress with WP Toolkit Pro, 1-click staging, smart auto-updates & malware shield.' },
+    'host-wp-woo': { id: 'host-wp-woo', cat: 'hosting', hiddenInGrid: true, name: 'Managed WooCommerce Scale Store', unit: '/ month · High-Checkout Cache', priceUsd: 29.99, badge: 'E-Commerce', logo: 'media/apps/sirahost-studio.svg', desc: 'Dedicated Redis object caching, PCI-hardened WAF & high-concurrency checkout workers.' },
+    'host-vps-nano': { id: 'host-vps-nano', cat: 'hosting', hiddenInGrid: true, name: 'SiraCloud KVM VPS Nano (2 vCPU / 4 GB)', unit: '/ month · 80 GB NVMe · Root SSH', priceUsd: 12.99, badge: 'Cloud VPS', logo: 'media/apps/sirahost-studio.svg', desc: 'Full root KVM VPS (ARM64/x86_64) with 2 vCPU, 4 GB ECC RAM, 80 GB NVMe & dedicated IPv4/IPv6.' },
+    'host-vps-power': { id: 'host-vps-power', cat: 'hosting', hiddenInGrid: true, name: 'SiraCloud KVM VPS Power (4 vCPU / 8 GB)', unit: '/ month · 160 GB NVMe · Snapshots', priceUsd: 29.99, badge: 'VPS Popular', logo: 'media/apps/sirahost-studio.svg', desc: '4 vCPU, 8 GB RAM, 160 GB NVMe, automated snapshots, private VPC & siraOS/Linux choice.' },
+    'host-vps-pro': { id: 'host-vps-pro', cat: 'hosting', hiddenInGrid: true, name: 'SiraCloud KVM VPS Pro Cluster (8 vCPU / 16 GB)', unit: '/ month · 320 GB NVMe · 10 Gbps', priceUsd: 59.99, badge: 'High-Compute VPS', logo: 'media/apps/sirahost-studio.svg', desc: '8 vCPU, 16 GB RAM, 320 GB NVMe, dedicated IPv4, Hardware DDoS shield & SiraWHM ready.' },
+    'host-dedi-core': { id: 'host-dedi-core', cat: 'hosting', hiddenInGrid: true, name: 'Bare-Metal Dedicated Server — EPYC Core (8C/32 GB)', unit: '/ month · 2×1 TB NVMe RAID-1', priceUsd: 129.00, badge: 'Dedicated', logo: 'media/apps/sirahost-studio.svg', desc: 'Single-tenant bare-metal 8C/16T server, 32 GB ECC RAM, 2×1 TB NVMe RAID-1, 10 Gbps unmetered & IPMI.' },
+    'host-dedi-enterprise': { id: 'host-dedi-enterprise', cat: 'hosting', hiddenInGrid: true, name: 'Bare-Metal Dedicated Blade — Enterprise (16C/64 GB)', unit: '/ month · 2×2 TB NVMe RAID-1', priceUsd: 249.00, badge: 'Enterprise Bare-Metal', logo: 'media/apps/sirahost-studio.svg', desc: '16C/32T EPYC/Xeon single-tenant server, 64 GB ECC RAM, 2×2 TB NVMe, Hardware DDoS & 99.99% SLA.' },
+    'host-dedi-gpu-ai': { id: 'host-dedi-gpu-ai', cat: 'hosting', hiddenInGrid: true, name: 'Bare-Metal GPU AI Compute Server (24C/128 GB + GPU)', unit: '/ month · siraOS Neural AI Node', priceUsd: 399.00, badge: 'AI GPU Server', logo: 'media/apps/sirahost-studio.svg', desc: '24C/48T + 128 GB ECC RAM + dedicated AI Tensor GPU for LLM inference, rendering & enterprise workloads.' },
+    'host-whm-launch': { id: 'host-whm-launch', cat: 'hosting', hiddenInGrid: true, name: 'SiraWHM Reseller Launch (50 Client Accounts)', unit: '/ month · 250 GB NVMe · White-Label', priceUsd: 39.99, badge: 'WHM Reseller', logo: 'media/apps/sirahost-studio.svg', desc: 'White-label WHM/SiraPanel reseller with 50 client accounts, custom ns1/ns2 & upstream API connectors.' },
+    'host-whm-agency': { id: 'host-whm-agency', cat: 'hosting', hiddenInGrid: true, name: 'SiraWHM Agency Unlimited (250 Client Accounts)', unit: '/ month · 1 TB NVMe · Full WHM', priceUsd: 69.99, badge: 'Agency Flagship', logo: 'media/apps/sirahost-studio.svg', desc: '1 TB NVMe, 250 WHM client accounts, custom packages, app pools, cPanel/ResellerClub APIs & billing.' },
+    'host-app-docker': { id: 'host-app-docker', cat: 'hosting', hiddenInGrid: true, name: 'App Cloud Containers (Node / Python / Docker OCI)', unit: '/ month · Git Push CI/CD', priceUsd: 19.99, badge: 'Dev / Containers', logo: 'media/apps/sirahost-studio.svg', desc: 'Managed Docker/Podman OCI app hosting with Git push auto-deploy, .env vault & zero-downtime rollbacks.' },
+    'host-k8s-cluster': { id: 'host-k8s-cluster', cat: 'hosting', hiddenInGrid: true, name: 'Managed Kubernetes HA Cluster (3 Nodes)', unit: '/ month · Auto-Scale + Private VPC', priceUsd: 89.00, badge: 'Kubernetes', logo: 'media/apps/sirahost-studio.svg', desc: '3-node high-availability Kubernetes cluster with load balancer, AutoSSL ingress & Prometheus telemetry.' },
+    'host-mail-suite': { id: 'host-mail-suite', cat: 'hosting', hiddenInGrid: true, name: 'SiraMail Enterprise Business Email Suite', unit: '/ month · 50 GB/Box · SpamExperts', priceUsd: 4.99, badge: 'Business Email', logo: 'media/apps/sirahost-studio.svg', desc: 'Custom @yourdomain mailboxes with 50 GB NVMe storage, DKIM/DMARC, SpamExperts & IMAP/SMTP/Webmail.' },
+    'host-s3-storage': { id: 'host-s3-storage', cat: 'hosting', hiddenInGrid: true, name: 'SiraCloud S3 / R2 Sovereign Object Storage (1 TB)', unit: '/ month · Zero-Egress CDN', priceUsd: 9.99, badge: 'Object Storage', logo: 'media/apps/sirahost-studio.svg', desc: 'S3-compatible encrypted object storage with global edge CDN, versioning & JetBackup integration.' },
+    'domain-registration-std': { id: 'domain-registration-std', cat: 'domains', hiddenInGrid: true, name: 'SiraDomains Global Domain Registration (1 Year)', unit: '/ year · Free DNSSEC & Cloud DNS', priceUsd: 12.99, badge: 'Domain Name', logo: 'media/apps/sirahost-studio.svg', desc: 'Instant global domain registration auto-wired to ns1/ns2.sirahost.cloud with free WHOIS Privacy & DNSSEC.' }
   };
+
+  // Hydrate any dynamic customer-selected domain/hosting items before loading cart
+  try {
+    const dynSkus = JSON.parse(localStorage.getItem('siraos_custom_skus_v1') || '{}');
+    if (dynSkus && typeof dynSkus === 'object') {
+      Object.values(dynSkus).forEach(item => {
+        if (item && item.id) CATALOG[item.id] = { hiddenInGrid: true, logo: 'media/apps/sirahost-studio.svg', ...item };
+      });
+    }
+  } catch (_) {}
+
+  function registerCustomItem(item) {
+    if (!item || !item.id) return;
+    const clean = { hiddenInGrid: true, cat: item.cat || 'hosting', logo: item.logo || 'media/apps/sirahost-studio.svg', ...item, priceUsd: Number(item.priceUsd || 0) };
+    CATALOG[clean.id] = clean;
+    try {
+      const existing = JSON.parse(localStorage.getItem('siraos_custom_skus_v1') || '{}');
+      existing[clean.id] = clean;
+      localStorage.setItem('siraos_custom_skus_v1', JSON.stringify(existing));
+    } catch (_) {}
+    return clean;
+  }
 
   let siraDb = null;
   let siraDbPromise = null;
@@ -1125,7 +1166,9 @@
   const PROMO_CODES = {
     SOVEREIGN10: { pct: 10, label: 'Sovereign Launch (10% Off)' },
     EDU15: { pct: 15, label: 'Academic / Student Grant (15% Off)' },
-    PARTNER20: { pct: 20, label: 'Verified OEM / Partner Rate (20% Off)' }
+    PARTNER20: { pct: 20, label: 'Verified OEM / Partner Rate (20% Off)' },
+    SIRA20: { pct: 20, label: 'SiraHost & Domains (20% Off)' },
+    FOUNDER50: { pct: 50, label: 'Founder Partner Discount (50% Off)' }
   };
 
   let cart = [];
@@ -2481,6 +2524,7 @@
     loadDatabase,
     getDatabase: () => siraDb,
     renderInbuiltApps,
+    registerCustomItem,
     addToCart,
     setItemQty,
     removeFromCart,
@@ -2615,7 +2659,7 @@
       { ic: '👤', title: 'Founder Profile — Nosakhare Alex Usiomoifo (Sir A)', sub: 'Chief Operating System Architect · Sir A Studios & NT Network Solutions', tag: 'Founder', href: root + 'founder/' },
       { ic: '🔐', title: 'My Sir A Account Dashboard', sub: 'Manage licenses, subscriptions, orders, downloads & renewals', tag: 'Account', href: root + 'account/' },
       { ic: '📊', title: 'Interactive 12-Slide Investor Pitch Deck', sub: 'Valuation, TAM, OEM roadmap & sovereign revenue streams', tag: 'Deck', href: root + 'deck/' },
-      { ic: '💿', title: 'Order siraOS 10 Kibo (10.0.7 LTS · Build r321) Proprietary Commercial License ($120.99+)', sub: 'Direct GitHub Releases UEFI Secure Boot universal ISO (x86_64 & ARM64)', tag: 'Download', href: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso' },
+      { ic: '💿', title: 'Order siraOS 10 Kibo (10.0.7 LTS · Build r322) Proprietary Commercial License ($120.99+)', sub: 'Direct GitHub Releases UEFI Secure Boot universal ISO (x86_64 & ARM64)', tag: 'Download', href: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso' },
       { ic: '💬', title: 'Direct Contact & Live WhatsApp Support (Sir A)', sub: 'Email nosa.telecom@msn.com or open WhatsApp +234 803 448 4045', tag: 'Support', action: 'whatsapp' }
     ];
 
