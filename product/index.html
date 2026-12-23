@@ -342,7 +342,7 @@
     </div>
   </footer>
 
-  <script src="../assets/siraos-commerce.js?v=13.22"></script>
+  <script src="../assets/siraos-commerce.js?v=13.23"></script>
   <script>
     let currentProduct = null;
     let pdQty = 1;
@@ -548,6 +548,9 @@
           <button type="button" class="btn btn-primary btn-lg" onclick="addCurrentToCartAndGo('cart')">🛒 Add &amp; Review Cart</button>
           <button type="button" class="btn btn-black btn-lg" onclick="addCurrentToCartAndGo('checkout')">⚡ Buy Now →</button>
         </div>`;
+        if (item.monthlySku && item.monthlyPriceUsd) {
+          actHtml += `<button type="button" class="btn btn-outline btn-block" onclick="SiraCommerce.buyNow('${item.monthlySku}')">✦ Flexible Monthly Subscription — ${SiraCommerce.formatMoney(item.monthlyPriceUsd)}/mo (Cancel Anytime) →</button>`;
+        }
         if (item.trialEligible) {
           actHtml += `<a class="btn btn-emerald btn-block" href="../checkout/?sku=${encodeURIComponent(item.id)}&amp;trial=1">✦ Start Free 15-Day Trial ($0 Today · Zero Card Required) →</a>`;
         }
@@ -561,11 +564,38 @@
       const featList = Array.isArray(item.features) && item.features.length
         ? `<ul class="p-list" style="margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 260px), 1fr)); gap:10px;">${item.features.map(f => `<li>${f}</li>`).join('')}</ul>`
         : '';
+      const isSoundBooster = item.id === 'soundbooster-pro' || item.id === 'soundbooster-pro-monthly';
+      const djComparisonHtml = isSoundBooster ? `
+        <div style="margin-top:22px; border:1px solid rgba(217,119,6,0.28); border-radius:18px; padding:18px; background:linear-gradient(180deg,#fffbeb,#ffffff);">
+          <div style="font-size:0.75rem; font-weight:900; text-transform:uppercase; letter-spacing:0.08em; color:#b45309; margin-bottom:4px;">♛ Dedicated to Pa Dan Ayobahan by Nosa (Sir A) · Flagship Benchmark</div>
+          <h3 style="margin:0 0 12px; font-size:1.15rem; color:#001435;">SoundBooster &amp; DJ Mixer Pro Infinity ($349 / $24.99/mo) vs. VirtualDJ Pro ($299 / $19/mo)</h3>
+          <div style="overflow-x:auto;">
+            <table class="pd-spec-table" style="margin:0;">
+              <thead>
+                <tr>
+                  <th style="text-align:left; padding:10px 8px;">Capability</th>
+                  <th style="text-align:left; padding:10px 8px; color:#0052ff;">SoundBooster Pro Infinity ($349)</th>
+                  <th style="text-align:left; padding:10px 8px;">VirtualDJ Pro ($299)</th>
+                  <th style="text-align:left; padding:10px 8px;">Serato DJ Suite ($449)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>4-Deck Mixing + AI Layering</td><td><strong>✓ 4-Deck + AI Auto-Fill C &amp; D</strong></td><td>Manual 4-Deck</td><td>Manual 4-Deck</td></tr>
+                <tr><td>Conversational AI Booth Director</td><td><strong>✓ Natural-Language AI + Bar-by-Bar Blueprints</strong></td><td>✗ Not Included</td><td>✗ Not Included</td></tr>
+                <tr><td>System-Wide 6ch 32-Bit Mastering DSP</td><td><strong>✓ CoreAudio / PipeWire / WASAPI + Titan Sub Amp</strong></td><td>✗ DJ Output Only</td><td>✗ DJ Output Only</td></tr>
+                <tr><td>60fps 4K VJ Stage + Pop-Out Projector</td><td><strong>✓ 5 Live Audio-Reactive Stage Scenes Included</strong></td><td>Basic Shaders</td><td>Paid Add-On ($149+)</td></tr>
+                <tr><td>24-Key Camelot Wheel + WebMIDI Learn</td><td><strong>✓ Interactive Wheel + Universal USB MIDI Learn</strong></td><td>Text Key Only</td><td>Locked Hardware</td></tr>
+                <tr><td>Live MC Vocal Chain &amp; 320k Broadcast</td><td><strong>✓ HPF + Hall Reverb + Auto-Duck + Icecast/RTMP</strong></td><td>Basic Mic</td><td>External Mixer Needed</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>` : '';
       document.getElementById('pdTabOverview').innerHTML = `
         <h2 style="font-size:1.35rem; margin:0 0 12px;">Product Overview &amp; Sovereign Engineering</h2>
         <p style="font-size:0.98rem; line-height:1.72; color:#334155; margin:0 0 12px;">${item.longDesc || item.desc || ''}</p>
         ${item.specs ? `<div class="p-specs" style="margin-top:10px;"><strong>Core Architecture:</strong> ${item.specs}</div>` : ''}
-        ${featList}`;
+        ${featList}
+        ${djComparisonHtml}`;
 
       // Tab 2: Technical Specs
       document.getElementById('pdTabSpecs').innerHTML = `
