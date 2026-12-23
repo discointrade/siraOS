@@ -1,5 +1,5 @@
 /* ==========================================================================
-   siraOS 10 Kibo (10.0.6 LTS) — Unified Account & Cloud Workspace Core (v10.4)
+   siraOS 10 Kibo (10.0.7 LTS) — Unified Account & Cloud Workspace Core (v10.4)
    Zero-Mock Customer Portal + Cryptographic Stealth Workspace Elevation
    ========================================================================== */
 (function () {
@@ -87,10 +87,10 @@
     return {
       customCredHash: '',
       releaseCms: {
-        version: '10.0.6 LTS',
-        buildTag: 'r310-kibo-lts',
+        version: '10.0.7 LTS',
+        buildTag: 'r318-kibo-lts',
         channel: 'general-stable',
-        headline: 'siraOS 10 Kibo — 10.0.6 LTS',
+        headline: 'siraOS 10 Kibo — 10.0.7 LTS',
         changelog: 'Native C++20/GTK4 compositor, SoundBooster Pro 6ch Studio DSP, SiraEngine 1.0 browser, Universal Clipboard, Native Trash, IP Mentor & SQOV-1024 Post-Quantum Vault.',
         domains: {
           appWindowDefaults: true,
@@ -134,13 +134,13 @@
         brand: {
           ownerName: 'Nosakhare Alex Usiomoifo (Sir A)',
           companies: 'Sir A Studios & NT Network Solutions',
-          editionTitle: 'siraOS 10 Kibo · 10.0.6 LTS',
+          editionTitle: 'siraOS 10 Kibo · 10.0.7 LTS',
           founderTitle: 'Founder & Lead Architect',
           copyright: '© 2026 Sir A Studios & NT Network Solutions',
           searchTemplate: 'https://duckduckgo.com/?q={query}'
         },
         releases: [
-          { version: '10.0.6 LTS', tag: 'r310-kibo-lts', channel: 'general-stable', ts: '2026-12-15 WAT', sha: 'e9f4c82a…910b' }
+          { version: '10.0.7 LTS', tag: 'r318-kibo-lts', channel: 'general-stable', ts: '2026-12-15 WAT', sha: 'e9f4c82a…910b' }
         ]
       },
       gateways: {
@@ -183,8 +183,8 @@
         autoOtaUpdates: true,
         globalMaintenance: false,
         allowMdmOnboardingBypass: false,
-        otaVersion: '10.0.6 LTS (Kibo · Build r310)',
-        siteAnnouncement: 'siraOS 10 Kibo (10.0.6 LTS) Universal Secure Boot ISO & Sovereign Cloud Suites Now Live'
+        otaVersion: '10.0.7 LTS (Kibo · Build r318)',
+        siteAnnouncement: 'siraOS 10 Kibo (10.0.7 LTS) Universal Secure Boot ISO & Sovereign Cloud Suites Now Live'
       },
       auditLog: []
     };
@@ -963,7 +963,7 @@
           <div class="field"><label>Product Scope</label>
             <select id="pmScope">
               <option value="all">All siraOS &amp; Sir A Products</option>
-              <option value="siraos-pro">siraOS 10 Kibo (10.0.6 LTS) Pro</option>
+              <option value="siraos-pro">siraOS 10 Kibo (10.0.7 LTS) Pro</option>
               <option value="sira-studio-creator-suite">Sir A. Studio AI Developer Suite</option>
               <option value="siracloud-sovereign-vault">siraCloud Sovereign Vault</option>
               <option value="pulsestudio-mobile-pro">PulseStudio Mobile Pro</option>
@@ -1148,7 +1148,7 @@
           <div class="field"><label>Customer Email</label><input id="ulEmail" type="email" placeholder="customer@organization.com"></div>
           <div class="field"><label>License Tier</label>
             <select id="ulTier">
-              <option value="siraOS 10 Kibo (10.0.6 LTS) Pro">siraOS 10 Kibo (10.0.6 LTS) Pro</option>
+              <option value="siraOS 10 Kibo (10.0.7 LTS) Pro">siraOS 10 Kibo (10.0.7 LTS) Pro</option>
               <option value="Sir A. Studio AI Developer Suite">Sir A. Studio AI Developer Suite</option>
               <option value="siraCloud Sovereign Vault Pro">siraCloud Sovereign Vault Pro</option>
               <option value="Institutional 10-Seat License Pack">Institutional 10-Seat License Pack</option>

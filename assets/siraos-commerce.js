@@ -818,7 +818,7 @@
     'siraos-workstation': { id: 'siraos-workstation', cat: 'os', featured: true, name: 'siraOS 10 Kibo — Pro for Workstations', unit: 'one-time · $380+ Suites FREE', priceUsd: 219.99, badge: '★ Best Value · Creators', badgeClass: 'gold', logo: 'media/apps/sira-core.svg', heroImage: 'images/lifestyle/hardware-studio.jpg', desc: 'Ultimate creator & engineering OS. Includes FREE: Sir A. Studio AI IDE ($149), SQOV-1024 PQC Vault ($59), PulseStudio 4K + Mobile Pro, SoundBooster 6ch, SiraWork Pro & siraCloud 1-Yr.' },
     'siraos-enterprise-seat': { id: 'siraos-enterprise-seat', cat: 'os', name: 'siraOS Enterprise 24/7 Volume & SLA', unit: '/ seat / year · All Suites FREE', priceUsd: 219.99, badge: 'Enterprise · 24/7 SLA', badgeClass: 'navy', logo: 'media/apps/sechvault-logo.svg', heroImage: 'images/lifestyle/enterprise-team.jpg', desc: 'MDM/UEM fleet control, <4h zero-day patching, CIS/NIST/SOC2/HIPAA compliance, SIEM OCSF/CEF, 99.99% SLA & ALL Sir A Suites included free.' },
     'siraos-enterprise-pilot': { id: 'siraos-enterprise-pilot', cat: 'enterprise', name: 'Enterprise 90-Day Sovereign Pilot (Up to 100 Seats)', unit: 'flat 90-day pilot', priceUsd: 18500, badge: 'Turnkey Pilot', badgeClass: 'navy', logo: 'media/apps/sechvault-logo.svg', heroImage: 'images/editorial/enterprise-zoom-retina.jpg', desc: 'Full enterprise/bank/ministry fleet deployment, MDM/UEM & security attestation.' },
-    'siraos-oem-starter': { id: 'siraos-oem-starter', cat: 'suites', name: 'OEM Factory Certification Pack', unit: 'per SKU pack', priceUsd: 3500, badge: 'Hardware OEM', badgeClass: 'gold', logo: 'media/apps/sira-core.svg', heroImage: 'images/lifestyle/hardware-studio.jpg', desc: 'Unattended oem-autoinstall.yaml calibration, 38-gate QA & MOK signing.' },
+    'siraos-oem-starter': { id: 'siraos-oem-starter', cat: 'suites', name: 'OEM Factory Certification Pack', unit: 'per SKU pack', priceUsd: 3500, badge: 'Hardware OEM', badgeClass: 'gold', logo: 'media/apps/sira-core.svg', heroImage: 'images/lifestyle/hardware-studio.jpg', desc: 'Unattended oem-autoinstall.yaml calibration, 40-gate QA & MOK signing.' },
     'siracloud-sovereign-vault': { id: 'siracloud-sovereign-vault', cat: 'suites', name: 'siraCloud Sovereign Sync & Vault Pro', unit: 'per yr · FREE 1-Yr w/ Pro+', priceUsd: 49, badge: 'FREE w/ Pro & Workstation', badgeClass: 'green', logo: 'media/apps/sira-vault-logo.svg', heroImage: 'images/products/siracloud-vault-hd.jpg', desc: '1 TB post-quantum encrypted cloud vault & multi-device sync. Included FREE for 1 year with siraOS Pro, Workstations & Enterprise.' },
     'sira-studio-creator-suite': { id: 'sira-studio-creator-suite', cat: 'suites', name: 'Sir A. Studio AI Developer & Creator Suite', unit: 'lifetime · FREE w/ Workstation', priceUsd: 149, badge: 'FREE w/ Workstation+', logo: 'media/apps/sira-studio-logo.svg', heroImage: 'images/lifestyle/hardware-studio.jpg', desc: 'AI Dev IDE, SoundBooster Pro, Document Studio Pro & AppPool SDK. Included FREE with siraOS Pro for Workstations & Enterprise.' },
     'siraos-enterprise-fleet-pack': { id: 'siraos-enterprise-fleet-pack', cat: 'suites', name: 'siraOS Institutional 10-Seat Workstation Pack', unit: '10-seat fleet pack ($189.99/seat)', priceUsd: 1899.99, badge: 'Teams & Institutions', badgeClass: 'gold', logo: 'media/apps/living-intelligence.svg', heroImage: 'images/lifestyle/creator-studio.jpg', desc: '10× siraOS Pro for Workstations licenses + centralized MDM/UEM policy + all bundled suites included free.' },
@@ -1605,7 +1605,7 @@
       '2. MEASURABLE TECHNICAL & FINANCIAL IMPACT',
       '- Zero Recurring Cloud AI Tax: Native offline llama.cpp (55.63 tok/s CPU) & ONNX 1.23 run locally without API token bills.',
       '- Hardware Lifespan Extension: ~240 MB idle RAM revives 4-8 GB laptops cleanly instead of forced refresh cycles.',
-      '- Post-Quantum Security Posture: NIST FIPS 203 ML-KEM-1024 + AES-256-GCM + UEFI Secure Boot verified across 38/38 QA gates.',
+      '- Post-Quantum Security Posture: NIST FIPS 203 ML-KEM-1024 + AES-256-GCM + UEFI Secure Boot verified across 40/40 QA gates.',
       `- Estimated 5-Year Licensing & Productivity Savings vs Legacy Subscriptions: ~$${estSavings5Yr.toLocaleString('en-US')}+ USD.`,
       '',
       '3. VERIFICATION & DIRECT PROCUREMENT DESK',
@@ -2436,7 +2436,7 @@
     if (!window.__siraPlatformUiLoaded && !document.querySelector('script[src*="siraos-platform-ui.js"]')) {
       window.__siraPlatformUiLoaded = true;
       const uiScript = document.createElement('script');
-      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=13.20`;
+      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=13.22`;
       uiScript.async = true;
       document.body.appendChild(uiScript);
     }
@@ -2610,12 +2610,12 @@
       { ic: '📄', title: 'SiraWork Office & SiraVaultDB Pro ($29 One-Time)', sub: 'Quill, Ledger, Stage, Canvas, PDF Studio & SQLite WAL', tag: 'Product', href: root + 'product/?id=sirawork-enterprise' },
       { ic: '📈', title: 'siraTrade — 13-Agent Institutional Quant AI Suite ($49/mo)', sub: 'Autonomous multi-agent market analytics & risk guardrails', tag: 'Product', href: root + 'product/?id=trade-starter-monthly' },
       { ic: '🧭', title: 'Sir A. GPS Sovereign Navigation ($79 Lifetime)', sub: 'Private family/fleet map, offline routing & SiraOrbit mesh', tag: 'Product', href: root + 'product/?id=gps-lifetime' },
-      { ic: '📐', title: 'Technical Specification & Audit Proof (v10.0 LTS)', sub: 'SiraCore™ C17, SiraEngine™ 1.0, SQOV-1024 & 38/38 QA Gates', tag: 'Specs', href: root + 'siraos/' },
+      { ic: '📐', title: 'Technical Specification & Audit Proof (v10.0 LTS)', sub: 'SiraCore™ C17, SiraEngine™ 1.0, SQOV-1024 & 40/40 QA Gates', tag: 'Specs', href: root + 'siraos/' },
       { ic: '🤝', title: 'Partner, OEM Preload & Equity Shareholder Portal', sub: 'Apply as a hardware OEM, enterprise reseller, or strategic investor', tag: 'Partner', href: root + 'partners/' },
       { ic: '👤', title: 'Founder Profile — Nosakhare Alex Usiomoifo (Sir A)', sub: 'Chief Operating System Architect · Sir A Studios & NT Network Solutions', tag: 'Founder', href: root + 'founder/' },
       { ic: '🔐', title: 'My Sir A Account Dashboard', sub: 'Manage licenses, subscriptions, orders, downloads & renewals', tag: 'Account', href: root + 'account/' },
       { ic: '📊', title: 'Interactive 12-Slide Investor Pitch Deck', sub: 'Valuation, TAM, OEM roadmap & sovereign revenue streams', tag: 'Deck', href: root + 'deck/' },
-      { ic: '💿', title: 'Download Free siraOS 10 Kibo (10.0.7 LTS) Signed ISO (233.5 MB)', sub: 'Direct GitHub Releases UEFI Secure Boot universal ISO (x86_64 & ARM64)', tag: 'Download', href: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso' },
+      { ic: '💿', title: 'Order siraOS 10 Kibo (10.0.7 LTS · Build r318) Proprietary Commercial License ($120.99+)', sub: 'Direct GitHub Releases UEFI Secure Boot universal ISO (x86_64 & ARM64)', tag: 'Download', href: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso' },
       { ic: '💬', title: 'Direct Contact & Live WhatsApp Support (Sir A)', sub: 'Email nosa.telecom@msn.com or open WhatsApp +234 803 448 4045', tag: 'Support', action: 'whatsapp' }
     ];
 
@@ -2764,9 +2764,9 @@
           ]
         },
         iso: {
-          note: 'Lower is better · Complete UEFI Secure Boot OS with 94 native apps in a single signed 233.5 MB download.',
+          note: 'Lower is better · Complete UEFI Secure Boot OS with 106 native apps in a single signed 233.6 MB download.',
           rows: [
-            { name: 'siraOS 10 Kibo Universal ISO', val: '233.5 MB', pct: 5, sira: true },
+            { name: 'siraOS 10 Kibo Universal ISO', val: '233.6 MB', pct: 5, sira: true },
             { name: 'Ubuntu 26.04 Desktop ISO', val: '5,900 MB', pct: 78 },
             { name: 'Windows 11 25H2 Official ISO', val: '6,400 MB', pct: 86 },
             { name: 'macOS 26 Tahoe Full Installer', val: '14,800 MB', pct: 100 }

@@ -66,7 +66,7 @@
       eyebrow: 'SIRAOS SOVEREIGN ECOSYSTEM · PRELOADING',
       title: 'siraOS · Sir A Studios',
       intro:
-        'Welcome to the official platform for siraOS 10 Kibo (10.0.6 LTS), 94 native offline-AI desktop apps, SQOV-1024 post-quantum security, ONE Passport, PulseStudio, and Unique Eye Vision AI.',
+        'Welcome to the official platform for siraOS 10 Kibo (10.0.7 LTS), 94 native offline-AI desktop apps, SQOV-1024 post-quantum security, ONE Passport, PulseStudio, and Unique Eye Vision AI.',
       devName: 'Nosakhare Alex Usiomoifo (Sir A)',
       company: 'Sir A Studios & NT Network Solutions',
       partner: 'United States & Global Sovereign Software Operations',

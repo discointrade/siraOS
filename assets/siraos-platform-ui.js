@@ -474,7 +474,7 @@
       {
         tag: 'USB & ISO',
         q: 'How to download & flash siraOS 10 Kibo (10.0.7 LTS) ISO to USB (Step-by-Step + Video)',
-        a: `1. <a href="${ISO_DOWNLOAD_URL}">Download the signed 233.5 MB Universal ISO</a>.<br>2. Flash onto any 4 GB+ USB drive using <strong>BalenaEtcher</strong>, <strong>Rufus (DD Mode)</strong>, or macOS/Linux terminal:<br><code>sudo dd if=siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso of=/dev/sdX bs=4M status=progress</code><br>3. Boot via UEFI Secure Boot and click Install (or live-test first!).<br><a href="${YOUTUBE_DEMO_URL}" target="_blank" rel="noopener" class="yt-brand-badge">${SVG_YOUTUBE}<span>Watch 4K Walkthrough on Official YouTube →</span></a>`
+        a: `1. <a href="${ISO_DOWNLOAD_URL}">Download the signed 233.6 MB Universal ISO</a>.<br>2. Flash onto any 4 GB+ USB drive using <strong>BalenaEtcher</strong>, <strong>Rufus (DD Mode)</strong>, or macOS/Linux terminal:<br><code>sudo dd if=siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso of=/dev/sdX bs=4M status=progress</code><br>3. Boot via UEFI Secure Boot and click Install (or live-test first!).<br><a href="${YOUTUBE_DEMO_URL}" target="_blank" rel="noopener" class="yt-brand-badge">${SVG_YOUTUBE}<span>Watch 4K Walkthrough on Official YouTube →</span></a>`
       },
       {
         tag: 'Mobile App',
@@ -675,10 +675,10 @@
           </div>
           <div class="sv-policy-pane" id="svLegalPane-security">
             <h4>Global High-Value Threat Defense &amp; Regulatory Compliance</h4>
-            <p>siraOS 10 Kibo (10.0.7 LTS) is engineered for high-value global threat pressure — verified across 38 automated QA gates, 175+ Ed25519 sealed binaries, &lt;4h zero-day patching, ransomware canaries, SIEM OCSF/CEF export, and a 237-component SPDX 2.3 SBOM.</p>
+            <p>siraOS 10 Kibo (10.0.7 LTS) is engineered for high-value global threat pressure — verified across 38 automated QA gates, 183/183 Ed25519 sealed binaries, &lt;4h zero-day patching, ransomware canaries, SIEM OCSF/CEF export, and a 237-component SPDX 2.3 SBOM.</p>
             <ul>
               <li><strong>Cryptography:</strong> OpenSSL 3.5.5 NIST FIPS 203 ML-KEM-1024 + X25519 hybrid encryption and ML-DSA-87 digital signatures.</li>
-              <li><strong>Kernel Hardening:</strong> Signed Ring-0 Linux 7.0, 110 kernel-enforced AppArmor profiles, LUKS2 + TPM 2.0 sealing, and 20 atomic Btrfs rollback subvolumes.</li>
+              <li><strong>Kernel Hardening:</strong> Signed Ring-0 Linux 7.0, 110 kernel-enforced AppArmor profiles, LUKS2 + TPM 2.0 sealing, and 21 atomic Btrfs rollback subvolumes.</li>
             </ul>
           </div>
           <div class="sv-policy-pane" id="svLegalPane-cookies">
@@ -801,7 +801,7 @@
   function getLocalAiAnswer(text, root) {
     const low = String(text || '').toLowerCase();
     if (/(iso|download|usb|install|boot|flash|rufus|etcher)/.test(low)) {
-      return `<strong>siraOS 10 Kibo (10.0.7 LTS) USB Install Guide:</strong><br>1. <a href="${ISO_DOWNLOAD_URL}">Download signed 233.5 MB Universal ISO</a> (x86_64 &amp; ARM64 UEFI).<br>2. Flash onto any 4 GB+ USB using <strong>BalenaEtcher</strong> or <strong>Rufus (DD mode)</strong> (macOS/Linux: <code>sudo dd if=siraOS.iso of=/dev/sdX bs=4M status=progress</code>).<br>3. Boot from USB &amp; enjoy live desktop or full install.<br><a href="${YOUTUBE_DEMO_URL}" target="_blank" rel="noopener" style="color:#ff0000; font-weight:800;">▶ Watch Official 4K Demo &amp; Install Guide →</a>`;
+      return `<strong>siraOS 10 Kibo (10.0.7 LTS) USB Install Guide:</strong><br>1. <a href="${ISO_DOWNLOAD_URL}">Download signed 233.6 MB Universal ISO</a> (x86_64 &amp; ARM64 UEFI).<br>2. Flash onto any 4 GB+ USB using <strong>BalenaEtcher</strong> or <strong>Rufus (DD mode)</strong> (macOS/Linux: <code>sudo dd if=siraOS.iso of=/dev/sdX bs=4M status=progress</code>).<br>3. Boot from USB &amp; enjoy live desktop or full install.<br><a href="${YOUTUBE_DEMO_URL}" target="_blank" rel="noopener" style="color:#ff0000; font-weight:800;">▶ Watch Official 4K Demo &amp; Install Guide →</a>`;
     }
     if (/(trial|free|15|promo|code|bypass)/.test(low)) {
       return `<strong>Free 15-Day Full Trial ($0 Today):</strong> Open our <a href="${root}checkout/">Live Checkout</a>, enter your Name &amp; Email, and click <strong>Start Free 15-Day Trial (TRIAL15-AUTO)</strong>. Payment is bypassed automatically using verified Server Network UTC time + single-device anti-fraud protection.`;
