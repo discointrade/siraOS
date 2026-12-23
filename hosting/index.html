@@ -1534,8 +1534,8 @@
 
             <div class="card-alt" style="margin-bottom:14px;">
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;margin-bottom:10px;">
-                <input id="cfTok" class="input" type="password" placeholder="${d.cloudflare?.tokenMasked ? 'Saved Token: ' + esc(d.cloudflare.tokenMasked) : 'Cloudflare API Token (optional for guided NS)'}" />
-                <input id="cfAcct" class="input" placeholder="Cloudflare Account ID (optional)" value="${esc(d.cloudflare?.accountId || '')}" />
+                <input id="cfTok" class="input" type="password" placeholder="${d.cloudflare?.tokenMasked ? 'Saved: ' + esc(d.cloudflare.tokenMasked) : 'Cloudflare API Token (optional)'}" />
+                <input id="cfAcct" class="input" placeholder="Account ID (optional)" value="${esc(d.cloudflare?.accountId || '')}" />
                 <input id="cfZone" class="input" placeholder="Zone ID (auto-detected)" value="${esc(d.cloudflare?.zoneId || '')}" />
                 <select id="cfSsl" class="select">
                   <option value="strict" ${(d.cloudflare?.sslMode || 'strict') === 'strict' ? 'selected' : ''}>SSL: Full (Strict) TLS 1.3</option>
@@ -1588,8 +1588,8 @@
             </div>
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;">
-              <input id="gwsVerify" class="input" placeholder="Optional: google-site-verification=... TXT" />
-              <input id="gwsDkim" class="input" placeholder="Optional: Google DKIM v=DKIM1; k=rsa; p=..." />
+              <input id="gwsVerify" class="input" placeholder="google-site-verification=... (optional)" />
+              <input id="gwsDkim" class="input" placeholder="Google DKIM TXT value (optional)" />
               <label style="display:inline-flex;align-items:center;gap:6px;font-size:11.6px;padding:0 6px;cursor:pointer;"><input id="gwsModern" type="checkbox" /> Use modern <code>SMTP.GOOGLE.COM</code> single MX</label>
             </div>
           </div>
@@ -2602,6 +2602,7 @@
           const px = preset === 'cloudflare-sirahost-combo' ? true : cfProxy;
           upsert('A', '@', originIp, 300, px, true);
           upsert('CNAME', 'www', d.domain + '.', 300, px, true);
+          d.dnsRecords = d.dnsRecords.filter((r) => !(r.type === 'CNAME' && r.name === 'mail'));
           upsert('A', 'mail', originIp, 300, false, true);
           upsert('A', 'ftp', originIp, 300, false, true);
           upsert('CNAME', 'cpanel', d.domain + '.', 300, false, true);
@@ -2628,6 +2629,7 @@
           } else {
             ['1 ASPMX.L.GOOGLE.COM.', '5 ALT1.ASPMX.L.GOOGLE.COM.', '5 ALT2.ASPMX.L.GOOGLE.COM.', '10 ALT3.ASPMX.L.GOOGLE.COM.', '10 ALT4.ASPMX.L.GOOGLE.COM.'].forEach((v) => upsert('MX', '@', v, 3600, false, false));
           }
+          d.dnsRecords = d.dnsRecords.filter((r) => !(['A', 'AAAA', 'CNAME'].includes(r.type) && r.name === 'mail'));
           upsert('CNAME', 'mail', 'ghs.googlehosted.com.', 3600, false, true);
           mergeSpf('include:_spf.google.com', '');
           upsert('TXT', '_dmarc', 'v=DMARC1; p=quarantine; rua=mailto:dmarc@' + d.domain, 3600, false, true);
