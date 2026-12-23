@@ -812,9 +812,9 @@
 
   // ---------- CENTRALIZED DATABASE STATE (Hydrated Live from data/siraos-db.json) ----------
   const CATALOG = {
-    'siraos-home': { id: 'siraos-home', cat: 'os', name: 'siraOS 10 Kibo — Home Edition', unit: 'one-time · Permanent License', priceUsd: 120.99, badge: 'Retail Standard', badgeClass: 'navy', logo: 'media/apps/sira-os-logo.svg', heroImage: 'images/hero/siraos-fullbleed-hero.jpg', desc: 'Proprietary commercial desktop OS with SiraCore™ Hybrid Kernel, 4-Stage Liquid Glass, Locked Financial Vault Browser, Anti-Cheat Bridge & SiraWork Standard Free.' },
-    'siraos-community': { id: 'siraos-home', cat: 'os', hiddenInGrid: true, name: 'siraOS 10 Kibo — Home Edition', unit: 'one-time · Permanent License', priceUsd: 120.99, badge: 'Retail Standard', badgeClass: 'navy', logo: 'media/apps/sira-os-logo.svg', heroImage: 'images/hero/siraos-fullbleed-hero.jpg', desc: 'Proprietary commercial desktop OS with SiraCore™ Hybrid Kernel & 94 Core Built-In Apps.' },
-    'siraos-pro': { id: 'siraos-pro', cat: 'os', featured: true, name: 'siraOS 10 Kibo — Pro Edition', unit: 'one-time · $175+ Apps FREE', priceUsd: 199.99, badge: '★ Most Popular', logo: 'media/apps/sira-os-logo.svg', heroImage: 'images/paypal-editorial/security-active-desk.jpg', desc: 'Flagship proprietary workstation OS. Includes FREE: SiraWork Pro ($29), PulseStudio 4K ($29), SoundBooster 6ch ($19), 1Passport Pro ($19) & siraCloud 1-Yr ($49).' },
+    'siraos-home': { id: 'siraos-home', cat: 'os', name: 'siraOS 10 Kibo — Home Edition', unit: 'one-time · Permanent License', priceUsd: 120.99, badge: 'Retail Standard', badgeClass: 'navy', logo: 'media/brand/sira-os-mark-black.svg', heroImage: 'images/hero/siraos-fullbleed-hero.jpg', desc: 'Proprietary commercial desktop OS with SiraCore™ Hybrid Kernel, 4-Stage Liquid Glass, Locked Financial Vault Browser, Anti-Cheat Bridge & SiraWork Standard Free.' },
+    'siraos-community': { id: 'siraos-home', cat: 'os', hiddenInGrid: true, name: 'siraOS 10 Kibo — Home Edition', unit: 'one-time · Permanent License', priceUsd: 120.99, badge: 'Retail Standard', badgeClass: 'navy', logo: 'media/brand/sira-os-mark-black.svg', heroImage: 'images/hero/siraos-fullbleed-hero.jpg', desc: 'Proprietary commercial desktop OS with SiraCore™ Hybrid Kernel & 94 Core Built-In Apps.' },
+    'siraos-pro': { id: 'siraos-pro', cat: 'os', featured: true, name: 'siraOS 10 Kibo — Pro Edition', unit: 'one-time · $175+ Apps FREE', priceUsd: 199.99, badge: '★ Most Popular', logo: 'media/brand/sira-os-mark-black.svg', heroImage: 'images/paypal-editorial/security-active-desk.jpg', desc: 'Flagship proprietary workstation OS. Includes FREE: SiraWork Pro ($29), PulseStudio 4K ($29), SoundBooster 6ch ($19), 1Passport Pro ($19) & siraCloud 1-Yr ($49).' },
     'siraos-workstation': { id: 'siraos-workstation', cat: 'os', featured: true, name: 'siraOS 10 Kibo — Pro for Workstations', unit: 'one-time · $380+ Suites FREE', priceUsd: 219.99, badge: '★ Best Value · Creators', badgeClass: 'gold', logo: 'media/apps/sira-core.svg', heroImage: 'images/lifestyle/hardware-studio.jpg', desc: 'Ultimate creator & engineering OS. Includes FREE: Sir A. Studio AI IDE ($149), SQOV-1024 PQC Vault ($59), PulseStudio 4K + Mobile Pro, SoundBooster 6ch, SiraWork Pro & siraCloud 1-Yr.' },
     'siraos-enterprise-seat': { id: 'siraos-enterprise-seat', cat: 'os', name: 'siraOS Enterprise 24/7 Volume & SLA', unit: '/ seat / year · All Suites FREE', priceUsd: 219.99, badge: 'Enterprise · 24/7 SLA', badgeClass: 'navy', logo: 'media/apps/sechvault-logo.svg', heroImage: 'images/lifestyle/enterprise-team.jpg', desc: 'MDM/UEM fleet control, <4h zero-day patching, CIS/NIST/SOC2/HIPAA compliance, SIEM OCSF/CEF, 99.99% SLA & ALL Sir A Suites included free.' },
     'siraos-enterprise-pilot': { id: 'siraos-enterprise-pilot', cat: 'enterprise', name: 'Enterprise 90-Day Sovereign Pilot (Up to 100 Seats)', unit: 'flat 90-day pilot', priceUsd: 18500, badge: 'Turnkey Pilot', badgeClass: 'navy', logo: 'media/apps/sechvault-logo.svg', heroImage: 'images/editorial/enterprise-zoom-retina.jpg', desc: 'Full enterprise/bank/ministry fleet deployment, MDM/UEM & security attestation.' },
@@ -1029,9 +1029,9 @@
       <article class="p-card p-card-rich${item.featured ? ' featured' : ''}" data-specular data-reveal="up">
         ${mediaBlock}
         <div class="p-card-body">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-            <span class="${badgeCls}" style="margin:0;">${item.badge}</span>
-            ${item.trialEligible ? `<span class="p-trial-chip">15-Day Free Trial</span>` : ''}
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+            <span class="${badgeCls}" style="margin:0; flex-shrink:0;">${item.badge}</span>
+            ${item.trialEligible ? `<span class="p-trial-chip" style="flex-shrink:0;">15-Day Eval</span>` : ''}
           </div>
           <h3><a class="p-title-link" href="${detailUrl}">${item.name}</a></h3>
           ${item.specs && !compact ? `<div class="p-specs">${item.specs}</div>` : `<p class="p-desc">${item.desc}</p>`}
@@ -2436,7 +2436,7 @@
     if (!window.__siraPlatformUiLoaded && !document.querySelector('script[src*="siraos-platform-ui.js"]')) {
       window.__siraPlatformUiLoaded = true;
       const uiScript = document.createElement('script');
-      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=13.19`;
+      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=13.20`;
       uiScript.async = true;
       document.body.appendChild(uiScript);
     }
