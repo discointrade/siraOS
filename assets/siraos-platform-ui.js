@@ -893,34 +893,34 @@
 
         <!-- TAB 1: MANDATORY PING PIN GATE + LIVE SOVEREIGN AI CHAT -->
         <div class="sira-chat-pane active" id="siraLc-chat">
-          <div id="opPinGateCard" style="display:${verifiedPin ? 'none' : 'flex'}; flex-direction:column; gap:10px; background:#ffffff; border:1.5px solid #cbd9f0; border-radius:16px; padding:14px;">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <img src="${root}media/apps/one-passport.svg" alt="1Passport" width="26" height="26" style="border-radius:7px;">
-              <div>
-                <div style="font-size:0.84rem; font-weight:900; color:#001435;">Enter Your 1Passport Ping PIN to Chat With Sir A</div>
-                <div style="font-size:0.72rem; color:var(--muted);">Required for live support · Zero phone number exposure</div>
+          <div id="opPinGateCard" class="op-pin-gate-card" style="display:${verifiedPin ? 'none' : 'flex'};">
+            <div class="op-pin-gate-head">
+              <div class="op-pin-gate-title-row">
+                <img src="${root}media/apps/one-passport.svg" alt="1Passport" width="22" height="22" style="border-radius:6px; flex-shrink:0;">
+                <span class="op-pin-gate-title">Enter Your 1Passport Ping PIN</span>
               </div>
+              <div class="op-pin-gate-sub">Required for live support · Zero phone exposure</div>
             </div>
-            <div style="display:flex; gap:6px;">
-              <input id="opGatePinInput" type="text" placeholder="1P-XXXX-XXXX" aria-label="Enter your 1Passport Ping PIN" style="flex:1; min-width:0; border:1.5px solid #003087; border-radius:10px; padding:8px 11px; font-family:var(--mono); font-size:0.84rem; font-weight:800; color:#001435; letter-spacing:0.05em; text-transform:uppercase;">
-              <button type="button" id="opGateUnlockBtn" class="btn btn-black btn-sm" style="padding:8px 14px;">Unlock →</button>
+            <div class="op-pin-input-row">
+              <input id="opGatePinInput" type="text" placeholder="1P-XXXX-XXXX" aria-label="Enter your 1Passport Ping PIN">
+              <button type="button" id="opGateUnlockBtn" class="op-pin-unlock-btn">Unlock →</button>
             </div>
-            <div id="opGateErr" style="display:none; font-size:0.74rem; color:#b91c1c; font-weight:700;"></div>
+            <div id="opGateErr" style="display:none; font-size:0.73rem; color:#b91c1c; font-weight:700; text-align:center;"></div>
 
-            <div style="display:flex; align-items:center; gap:10px; padding:10px; border-radius:12px; background:#f4f8ff; border:1px solid #dbe7fa;">
-              <img src="${qrImgSrc}" alt="Scan QR for ONE Passport Android & iOS" width="76" height="76" style="border-radius:8px; border:2px solid #ffffff; flex-shrink:0;" loading="lazy" onerror="this.style.display='none'">
-              <div style="min-width:0;">
-                <div style="font-size:0.75rem; font-weight:800; color:#001435; margin-bottom:4px;">Need a Ping PIN? Scan QR &amp; Sign Up</div>
-                <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:5px;">
-                  <a class="op-os-btn android" style="padding:5px 8px; font-size:0.7rem;" href="${root}downloads/OnePassport-Mobile-v10.5.0.apk" download>${SVG_ANDROID}<span>Android</span></a>
-                  <a class="op-os-btn ios" style="padding:5px 8px; font-size:0.7rem;" href="${root}downloads/OnePassport-iOS.mobileconfig" download>${SVG_APPLE}<span>iOS</span></a>
-                </div>
-                <a href="${root}onepassport/" style="font-size:0.71rem; font-weight:800; color:#0052ff;">Or Sign Up on Web &amp; Get Instant PIN ↗</a>
+            <div class="op-gate-qr-card">
+              <div class="op-qr-heading">Need a Ping PIN? Scan QR &amp; Sign Up</div>
+              <div class="op-qr-frame">
+                <img src="${qrImgSrc}" alt="Scan QR for ONE Passport Android &amp; iOS" width="104" height="104" loading="lazy" onerror="this.parentElement.style.display='none'">
               </div>
+              <div class="op-os-grid">
+                <a class="op-os-btn android" href="${root}downloads/OnePassport-Mobile-v10.5.0.apk" download>${SVG_ANDROID}<span>Android APK</span></a>
+                <a class="op-os-btn ios" href="${root}downloads/OnePassport-iOS.mobileconfig" download>${SVG_APPLE}<span>Apple iOS</span></a>
+              </div>
+              <a class="op-web-signup-link" href="${root}onepassport/">Or Sign Up on Web &amp; Get Instant PIN ↗</a>
             </div>
 
-            <button type="button" id="opUseAiGuestBtn" class="btn btn-soft btn-sm btn-block" style="font-size:0.76rem;">
-              ✦ Ask Sovereign Offline AI Agent First (Self-Service)
+            <button type="button" id="opUseAiGuestBtn" class="op-ai-guest-btn">
+              <span>✦ Ask Sovereign Offline AI First (Self-Service)</span>
             </button>
           </div>
 
@@ -947,29 +947,32 @@
         <!-- TAB 2: SCANNABLE QR CODE + SIGNED ANDROID APK + APPLE iOS PROFILE -->
         <div class="sira-chat-pane" id="siraLc-apps">
           <div class="op-qr-box">
-            <div style="font-size:0.78rem; font-weight:800; color:#001435;">Scan to Install ONE Passport (1Passport)</div>
-            <img src="${qrImgSrc}" alt="QR Code to download ONE Passport for Android and Apple iOS" width="148" height="148" loading="lazy" onerror="this.style.display='none'">
-            <div style="font-size:0.73rem; color:var(--muted);">Encrypted Ping PIN Messenger, HD VoIP &amp; Direct Sir A Support</div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; width:100%; margin-top:4px;">
+            <span class="op-qr-pill">1Passport · Android &amp; iOS</span>
+            <div class="op-qr-heading" style="font-size:0.86rem;">Scan to Install ONE Passport</div>
+            <div class="op-qr-frame">
+              <img src="${qrImgSrc}" alt="QR Code to download ONE Passport for Android and Apple iOS" width="136" height="136" loading="lazy" onerror="this.parentElement.style.display='none'">
+            </div>
+            <div class="op-qr-caption">Encrypted Ping PIN Messenger, HD VoIP &amp; Direct Sir A Support</div>
+            <div class="op-os-grid">
               <a class="op-os-btn android" href="${root}downloads/OnePassport-Mobile-v10.5.0.apk" download>${SVG_ANDROID}<span>Android APK</span></a>
               <a class="op-os-btn ios" href="${root}downloads/OnePassport-iOS.mobileconfig" download>${SVG_APPLE}<span>Apple iOS</span></a>
             </div>
-            <a class="btn btn-outline btn-sm btn-block" href="${root}onepassport/" style="margin-top:4px;">Open 1Passport Web / Safari App →</a>
+            <a class="op-web-signup-link" style="width:100%; padding:8px 10px; border:1px solid #d5e2f5; border-radius:11px; background:#f8fbff;" href="${root}onepassport/">Open 1Passport Web / Safari App →</a>
           </div>
 
           <details class="sv-howto-item" open>
-            <summary>${SVG_ANDROID} &nbsp;Android Trusted Install (v10.5.0 · 419 KB)</summary>
+            <summary><span class="sv-howto-sum-inline"><span style="color:#16a34a; display:inline-flex; flex-shrink:0;">${SVG_ANDROID}</span><span>Android Trusted Install (v10.5.0 · 419 KB)</span></span></summary>
             <div>Tap <strong>Android APK</strong> above → open <code>OnePassport-Mobile-v10.5.0.apk</code> → tap <em>Settings → Allow from this source</em> → Install. Signed with Sir A Studios RSA-2048 v2/v3 release key.</div>
           </details>
 
           <details class="sv-howto-item">
-            <summary>${SVG_APPLE} &nbsp;Apple iPhone / iPad Install (iOS)</summary>
+            <summary><span class="sv-howto-sum-inline"><span style="color:#0b0f19; display:inline-flex; flex-shrink:0;">${SVG_APPLE}</span><span>Apple iPhone / iPad Install (iOS)</span></span></summary>
             <div>Tap <strong>Apple iOS</strong> above to install the signed Home-Screen WebClip profile (<em>Settings → General → VPN &amp; Device Management → ONE Passport → Install</em>), or open <strong>/onepassport/</strong> in Safari and tap <em>Share → Add to Home Screen</em>.</div>
           </details>
 
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:2px;">
-            <a class="sira-wa-btn" style="flex:1;" href="${waUrl('Hello Sir A, reaching out via 1Passport Desk.')}" target="_blank" rel="noopener">💬 Direct WhatsApp Chat</a>
-            <button type="button" class="btn btn-outline btn-sm" onclick="window.SiraPlatform.openContact()">✉️ Contact Form</button>
+          <div class="op-apps-actions-row">
+            <a class="sira-wa-btn" href="${waUrl('Hello Sir A, reaching out via 1Passport Desk.')}" target="_blank" rel="noopener">💬 Direct WhatsApp</a>
+            <button type="button" class="btn btn-outline btn-sm" style="border-radius:12px; font-size:0.78rem; justify-content:center;" onclick="window.SiraPlatform.openContact()">✉️ Contact Form</button>
           </div>
         </div>
 
