@@ -2681,7 +2681,7 @@
       { ic: '👤', title: 'Founder Profile — Nosakhare Alex Usiomoifo (Sir A)', sub: 'Chief Operating System Architect · Sir A Studios & NT Network Solutions', tag: 'Founder', href: root + 'founder/' },
       { ic: '🔐', title: 'My Sir A Account Dashboard', sub: 'Manage licenses, subscriptions, orders, downloads & renewals', tag: 'Account', href: root + 'account/' },
       { ic: '📊', title: 'Interactive 12-Slide Investor Pitch Deck', sub: 'Valuation, TAM, OEM roadmap & sovereign revenue streams', tag: 'Deck', href: root + 'deck/' },
-      { ic: '💿', title: 'Order siraOS 10 Kibo (10.0.7 LTS · Build r323) Proprietary Commercial License ($120.99+)', sub: 'Direct GitHub Releases UEFI Secure Boot universal ISO (x86_64 & ARM64)', tag: 'Download', href: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso' },
+      { ic: '💿', title: 'Order siraOS 10 Kibo (10.0.7 LTS · Build r324) Proprietary Commercial License ($120.99+)', sub: 'Direct GitHub Releases UEFI Secure Boot universal ISO (x86_64 & ARM64)', tag: 'Download', href: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso' },
       { ic: '💬', title: 'Direct Contact & Live WhatsApp Support (Sir A)', sub: 'Email nosa.telecom@msn.com or open WhatsApp +234 803 448 4045', tag: 'Support', action: 'whatsapp' }
     ];
 

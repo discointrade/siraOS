@@ -6,8 +6,14 @@
   <title>SiraHost Cloud &amp; SiraDomains — Domain, VPS, Dedicated Hosting, SEO &amp; Billing Control Panel</title>
   <meta name="description" content="Sovereign iOS-glass Domain, Cloud Web, KVM VPS, Bare-Metal Dedicated, WHM Reseller, AI Domain Search, Search Engine Submission, Social Media Promotion &amp; Unified Official siraOS Billing Control Panel." />
   <link rel="icon" type="image/svg+xml" href="../media/apps/sirahost-studio.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --font-display: "Outfit", "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      --font: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --bg: #eef2f9;
       --bg-grad: radial-gradient(circle at 12% 0%, #e0ecff 0%, #eef2f9 48%, #f6f8fc 100%);
       --sidebar-bg: rgba(255, 255, 255, 0.78);
@@ -63,7 +69,20 @@
       --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, "Segoe UI", sans-serif; background: var(--bg-grad); background-color: var(--bg); color: var(--ink); min-height: 100vh; min-height: 100dvh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: var(--font);
+      background: var(--bg-grad); background-color: var(--bg); color: var(--ink);
+      min-height: 100vh; min-height: 100dvh; overflow-x: hidden;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    h1, h2, h3, h4, .retinal-display { font-family: var(--font-display); letter-spacing: -0.024em; }
+    .pm-card { padding: 15px 16px; border-radius: 16px; background: var(--card-alt); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; transition: border-color .15s ease, transform .15s ease; }
+    .pm-card.is-default { border-color: rgba(10,132,255,0.45); background: linear-gradient(145deg, var(--card), var(--accent-soft)); }
+    .wallet-hero { background: linear-gradient(135deg, #061538 0%, #0d2b6b 55%, #0052ff 100%); color: #fff; border: 1px solid rgba(56,189,248,0.3); }
+    .wallet-hero .field-lbl { color: #bae6fd; }
     a { color: var(--accent); text-decoration: none; }
     code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; background: var(--accent-soft); padding: 2px 6px; border-radius: 6px; }
     button, input, select, textarea { font-family: inherit; }
@@ -611,6 +630,79 @@
       };
     }
 
+    function ensureBillingFields(u) {
+      if (!u) return u;
+      if (typeof u.autoTopup !== 'boolean') u.autoTopup = false;
+      if (typeof u.autoTopupThreshold !== 'number') u.autoTopupThreshold = 15;
+      if (typeof u.autoTopupAmount !== 'number') u.autoTopupAmount = 50;
+      if (!u.billingProfile) {
+        u.billingProfile = {
+          company: u.company || u.name || '',
+          attn: u.name || '',
+          email: u.email || '',
+          address: u.address || (u.email === 'uniqueeyecustomerservice@gmail.com' ? 'Victoria Island Headquarters, Lagos, Nigeria' : 'Global Cloud Billing Account'),
+          country: u.email === 'uniqueeyecustomerservice@gmail.com' ? 'Nigeria (Global USD Billing)' : 'United States (USD)',
+          taxId: u.email === 'uniqueeyecustomerservice@gmail.com' ? 'RC-UNIQUE-EYE-1987' : ''
+        };
+      }
+      if (!Array.isArray(u.savedPayments) || !u.savedPayments.length) {
+        if (u.email === 'uniqueeyecustomerservice@gmail.com') {
+          u.savedPayments = [
+            { id: 'pm-paypal-uec', kind: 'paypal', brand: 'PayPal', label: 'PayPal Global USD', detail: 'uniqueeyecustomerservice@gmail.com', expiry: 'Verified', isDefault: true, addedAt: '2026-12-17' },
+            { id: 'pm-bank-uec', kind: 'bank', brand: 'Moniepoint', label: 'Moniepoint Business Settlement', detail: 'NT Network Solutions · Acct 8034598539', expiry: 'Verified', isDefault: false, addedAt: '2026-12-17' }
+          ];
+        } else {
+          u.savedPayments = [
+            { id: 'pm-paypal-def', kind: 'paypal', brand: 'PayPal', label: 'PayPal Global USD', detail: u.email, expiry: 'Verified', isDefault: true, addedAt: '2026-12-15' },
+            { id: 'pm-visa-def', kind: 'card', brand: 'Visa', label: 'Visa Business Debit', detail: '•••• •••• •••• 4242', expiry: '08/29', isDefault: false, addedAt: '2026-12-15' }
+          ];
+        }
+      }
+      return u;
+    }
+
+    function svgIcon(name) {
+      const attrs = 'width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+      const paths = {
+        home: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
+        globe: '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/>',
+        server: '<rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/>',
+        megaphone: '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/>',
+        building: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/>',
+        sparkle: '<path d="M12 3l2.2 6.2L20.5 12l-6.3 2.8L12 21l-2.2-6.2L3.5 12l6.3-2.8L12 3z"/>',
+        plug: '<path d="M9 7v4M15 7v4M7 11h10v2a5 5 0 0 1-10 0v-2zM12 18v3"/>',
+        card: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M7 15h4"/>',
+        shield: '<path d="M12 3l7 3v5c0 4.6-3 8.5-7 10-4-1.5-7-5.4-7-10V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.6-3.8"/>',
+        headset: '<path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a3 3 0 0 1-3 3h-3"/>',
+        route: '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a3 3 0 0 1 3 3v6.5"/>',
+        folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>',
+        bolt: '<path d="M13 2L4.5 13H12l-1 9 8.5-11H12l1-9z"/>',
+        puzzle: '<path d="M9 4h6v3a2 2 0 1 0 0 4v3h-3a2 2 0 1 1-4 0H5V8a2 2 0 1 0 0-4h4z"/>',
+        lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+        upload: '<path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+        db: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>',
+        wallet: '<rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M16 12.5h5.5"/><circle cx="17.5" cy="12.5" r="1" fill="currentColor"/>'
+      };
+      return `<svg ${attrs}>${paths[name] || paths.globe}</svg>`;
+    }
+
+    function paymentBrandLogoSvg(brand) {
+      const b = String(brand || '').toLowerCase();
+      if (b.includes('paypal')) {
+        return `<span style="display:inline-flex;align-items:center;gap:6px;"><svg width="20" height="22" viewBox="0 0 24 28" aria-hidden="true"><path fill="#003087" d="M7.8 25.5L8.6 20h3.3c4.7 0 8.1-2.2 9.1-6.9.4-1.8.1-3.3-.8-4.4C19.1 7.4 17.2 6.8 14.7 6.8H7.3c-.6 0-1.1.4-1.2 1L3.3 25.2c-.1.4.2.8.6.8h3.4c.3 0 .5-.2.5-.5z"/><path fill="#0070E0" d="M19.7 9.1c-.1.7-.3 1.4-.5 2.1-1.3 4.4-4.7 6-9.1 6H8.4c-.6 0-1.1.4-1.2 1l-1.1 7.1c-.1.4.2.7.6.7h3.2c.5 0 .9-.3 1-.8l.7-4.5c.1-.5.5-.8 1-.8h1.5c3.9 0 6.8-1.6 7.7-5.7.4-1.7.2-3.1-.7-4.1-.4-.4-.9-.8-1.4-1z"/></svg><span style="font-family:var(--font-display);font-weight:900;font-size:15px;letter-spacing:-0.02em;"><span style="color:#003087;">Pay</span><span style="color:#0070E0;">Pal</span></span></span>`;
+      }
+      if (b.includes('visa')) {
+        return `<span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:7px;background:#1A1F71;color:#FFFFFF;font-family:var(--font-display);font-weight:900;font-style:italic;font-size:13px;letter-spacing:0.04em;">VISA</span>`;
+      }
+      if (b.includes('master')) {
+        return `<span style="display:inline-flex;align-items:center;gap:5px;"><svg width="28" height="18" viewBox="0 0 36 22" aria-hidden="true"><circle cx="13" cy="11" r="9.5" fill="#EB001B"/><circle cx="23" cy="11" r="9.5" fill="#F79E1B" fill-opacity="0.88"/></svg><strong style="font-size:12.5px;">Mastercard</strong></span>`;
+      }
+      if (b.includes('amex')) {
+        return `<span style="display:inline-flex;align-items:center;padding:3px 8px;border-radius:7px;background:#016FD0;color:#fff;font-family:var(--font-display);font-weight:900;font-size:11.5px;letter-spacing:0.04em;">AMEX</span>`;
+      }
+      return `<span style="display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:7px;background:rgba(16,185,129,0.14);color:#059669;font-family:var(--font-display);font-weight:850;font-size:12px;">${svgIcon('building')} ${esc(brand || 'Bank')}</span>`;
+    }
+
     function loadStore() {
       let st = { user: null, accounts: {}, dark: false, cart: [] };
       try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) st = JSON.parse(raw); } catch (_) {}
@@ -618,6 +710,7 @@
       if (!st.accounts['uniqueeyecustomerservice@gmail.com']) {
         st.accounts['uniqueeyecustomerservice@gmail.com'] = createUniqueEyeCentreAccount();
       }
+      Object.values(st.accounts).forEach(ensureBillingFields);
       return st;
     }
     let store = loadStore();
@@ -1062,20 +1155,64 @@
     }
 
     function printOfficialInvoice(inv) {
-      const u = curUser();
-      const w = window.open('', '_blank', 'width=820,height=920');
+      const u = ensureBillingFields(curUser());
+      const bp = u.billingProfile || {};
+      const w = window.open('', '_blank', 'width=840,height=940');
       if (!w) return;
       const rows = (inv.lineItems && inv.lineItems.length)
         ? inv.lineItems.map((li) => `<tr><td><strong>${esc(li.code)}</strong></td><td><strong>${esc(li.title)}</strong><div style="font-size:12px;color:#475569;margin-top:3px;">${esc(li.detail)}</div></td><td>${esc(li.duration)}</td><td>${esc(li.rate)}</td><td style="text-align:right;font-weight:800;">${esc(li.total)}</td></tr>`).join('')
         : `<tr><td>01</td><td>${esc(inv.item)}</td><td>Standard</td><td>${money(inv.amount)}</td><td style="text-align:right;font-weight:800;">${money(inv.amount)}</td></tr>`;
-      w.document.write(`<!doctype html><html><head><title>Invoice ${esc(inv.id)}</title><style>body{font-family:-apple-system,Inter,sans-serif;padding:40px;color:#0f172a;max-width:820px;margin:auto}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{padding:11px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}.hdr{background:#091326;color:#fff;padding:24px 28px;border-radius:16px;display:flex;justify-content:space-between;align-items:center}.badge{background:#dcfce7;color:#166534;padding:5px 12px;border-radius:999px;font-weight:800;font-size:12px}.box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-top:16px}</style></head><body>
-        <div class="hdr"><div><h1 style="margin:0;font-size:22px;">Sir A Studios · SiraHost Cloud &amp; SiraDomains</h1><div style="color:#93c5fd;font-size:12px;">NT Network Solutions · Sovereign Web &amp; AI Engineering</div></div><div style="text-align:right;"><div style="font-size:11px;color:#93c5fd;">OFFICIAL INVOICE</div><div style="font-size:18px;font-weight:900;">${esc(inv.id)}</div></div></div>
-        <div class="box"><strong>Billed To:</strong> ${esc(u.company)} — Attn: ${esc(u.name)}<br>${u.address ? esc(u.address) + '<br>' : ''}<strong>Email:</strong> ${esc(u.email)} · <strong>Issue Date:</strong> ${esc(inv.date)} · <span class="badge">${esc(inv.status)}</span></div>
+      w.document.write(`<!doctype html><html><head><title>Invoice ${esc(inv.id)}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet"><style>body{font-family:Inter,-apple-system,sans-serif;padding:38px;color:#0f172a;max-width:840px;margin:auto;-webkit-font-smoothing:antialiased}h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-0.02em}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{padding:11px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}.hdr{background:linear-gradient(135deg,#061538,#0d2b6b);color:#fff;padding:24px 28px;border-radius:18px;display:flex;justify-content:space-between;align-items:center}.badge{background:#dcfce7;color:#166534;padding:5px 12px;border-radius:999px;font-weight:800;font-size:12px}.box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-top:16px}</style></head><body>
+        <div class="hdr"><div><h1 style="margin:0;font-size:22px;">Sir A Studios · SiraHost Cloud &amp; SiraDomains</h1><div style="color:#93c5fd;font-size:12px;">NT Network Solutions · Sovereign Web &amp; AI Engineering</div></div><div style="text-align:right;"><div style="font-size:11px;color:#93c5fd;font-weight:700;">OFFICIAL TAX INVOICE</div><div style="font-size:19px;font-weight:900;font-family:Outfit,sans-serif;">${esc(inv.id)}</div></div></div>
+        <div class="box"><strong>Billed To:</strong> ${esc(bp.company || u.company)} — Attn: ${esc(bp.attn || u.name)}<br>${bp.address ? esc(bp.address) + '<br>' : ''}${bp.taxId ? `<strong>Tax / Reg ID:</strong> ${esc(bp.taxId)} · ` : ''}<strong>Email:</strong> ${esc(bp.email || u.email)} · <strong>Issue Date:</strong> ${esc(inv.date)} · <span class="badge">${esc(inv.status)}</span></div>
         ${inv.rateNote ? `<div class="box" style="background:#ecfdf5;border-color:#a7f3d0;color:#065f46;font-size:13px;"><strong>✓ Zero-Hosting-Cost Assurance:</strong> ${esc(inv.rateNote)}</div>` : ''}
         <table><thead><tr><th>#</th><th>Service &amp; Deliverables</th><th>Term</th><th>Rate</th><th style="text-align:right;">Amount</th></tr></thead><tbody>${rows}</tbody></table>
-        <div class="box" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>Settlement Method:</strong> ${esc(inv.method)}</div><div style="text-align:right;"><div style="font-size:20px;font-weight:900;">${inv.amountNgn ? esc(inv.amountNgn) + ' · ' : ''}${money(inv.amount)}</div></div></div>
+        <div class="box" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>Settlement Method:</strong> ${esc(inv.method)}</div><div style="text-align:right;"><div style="font-size:22px;font-weight:900;font-family:Outfit,sans-serif;">${inv.amountNgn ? esc(inv.amountNgn) + ' · ' : ''}${money(inv.amount)}</div></div></div>
         ${inv.guaranteeCertificate ? `<div class="box" style="border-color:#fbbf24;background:#fffbeb;"><strong>✦ 5-Year Binding Free Enterprise GitHub Global Edge Hosting &amp; Maintenance Guarantee (Dec 2026 – Dec 2031)</strong><br><span style="font-size:12px;">Signed &amp; Guaranteed by Nosakhare Alex Usiomoifo (NosaUsiom), Principal Architect &amp; Founder, Sir A Studios (NT Network Solutions). Mandatory TLS 1.3, Fastly Global CDN, Always-On DDoS Mitigation &amp; Zero-Shell Immutable Security.</span></div>` : ''}
-        <script>window.print();<\/script></body></html>`);
+        <script>setTimeout(()=>window.print(),250);<\/script></body></html>`);
+      w.document.close();
+    }
+
+    function printOfficialReceipt(inv) {
+      const u = ensureBillingFields(curUser());
+      const bp = u.billingProfile || {};
+      const rcptId = 'RCPT-' + String(inv.id || '001').replace(/^INV-/, '');
+      const verifyCode = 'SIRA-VER-' + hashStr(inv.id + ':' + u.email).toUpperCase().slice(0, 10);
+      const w = window.open('', '_blank', 'width=820,height=880');
+      if (!w) return;
+      w.document.write(`<!doctype html><html><head><title>Official Receipt ${esc(rcptId)}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet"><style>body{font-family:Inter,-apple-system,sans-serif;padding:38px;color:#0f172a;max-width:780px;margin:auto;-webkit-font-smoothing:antialiased}h1,h2{font-family:Outfit,Inter,sans-serif;letter-spacing:-0.02em}.hdr{background:linear-gradient(135deg,#064e3b,#059669);color:#fff;padding:24px 28px;border-radius:18px;display:flex;justify-content:space-between;align-items:center}.stamp{display:inline-block;padding:6px 16px;border:2.5px solid #059669;color:#059669;font-family:Outfit,sans-serif;font-weight:900;font-size:15px;border-radius:10px;letter-spacing:0.12em;transform:rotate(-3deg)}.box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-top:16px}.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #cbd5e1;font-size:13.5px}</style></head><body>
+        <div class="hdr"><div><h1 style="margin:0;font-size:22px;">Official Payment Receipt</h1><div style="color:#d1fae5;font-size:12.5px;margin-top:3px;">Sir A Studios · SiraHost Cloud &amp; NT Network Solutions</div></div><div style="text-align:right;"><div style="font-size:11px;color:#d1fae5;">RECEIPT NUMBER</div><div style="font-size:18px;font-weight:900;font-family:Outfit,sans-serif;">${esc(rcptId)}</div></div></div>
+        <div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:14px;">
+          <div><strong>Received From:</strong> ${esc(bp.company || u.company)} (${esc(bp.attn || u.name)})<br><span style="font-size:12.5px;color:#475569;">${esc(bp.email || u.email)}${bp.address ? ' · ' + esc(bp.address) : ''}</span></div>
+          <div class="stamp">PAID IN FULL</div>
+        </div>
+        <div class="box">
+          <div class="row"><span>Invoice Reference</span><strong>${esc(inv.id)}</strong></div>
+          <div class="row"><span>Payment Date</span><strong>${esc(inv.date)}</strong></div>
+          <div class="row"><span>Payment Channel</span><strong>${esc(inv.method)}</strong></div>
+          <div class="row"><span>Description</span><strong style="max-width:62%;text-align:right;">${esc(inv.item)}</strong></div>
+          <div class="row" style="border-bottom:none;font-size:18px;padding-top:14px;"><span>Total Amount Paid</span><strong style="color:#059669;font-family:Outfit,sans-serif;">${inv.amountNgn ? esc(inv.amountNgn) + ' · ' : ''}${money(inv.amount)}</strong></div>
+        </div>
+        <div class="box" style="font-size:12px;color:#475569;display:flex;justify-content:space-between;align-items:center;">
+          <div><strong>Verification Hash:</strong> <code>${esc(verifyCode)}</code><br>Issued electronically by Sir A Studios Unified Commerce &amp; Billing Engine.</div>
+          <div style="text-align:right;"><strong>Wallet Balance After Tx:</strong><br>${money(u.walletBalance)}</div>
+        </div>
+        <script>setTimeout(()=>window.print(),250);<\/script></body></html>`);
+      w.document.close();
+    }
+
+    function printAccountStatement() {
+      const u = ensureBillingFields(curUser());
+      const totalPaid = u.invoices.reduce((s, i) => s + Number(i.amount || 0), 0);
+      const w = window.open('', '_blank', 'width=860,height=920');
+      if (!w) return;
+      w.document.write(`<!doctype html><html><head><title>Account Billing Statement — ${esc(u.company)}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet"><style>body{font-family:Inter,-apple-system,sans-serif;padding:36px;color:#0f172a;max-width:860px;margin:auto}h1,h2{font-family:Outfit,sans-serif}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:12.5px}.hdr{background:#061538;color:#fff;padding:22px 26px;border-radius:16px;display:flex;justify-content:space-between;align-items:center}</style></head><body>
+        <div class="hdr"><div><h1 style="margin:0;font-size:20px;">Account Financial Statement</h1><div style="color:#93c5fd;font-size:12px;">${esc(u.company)} · ${esc(u.email)}</div></div><div style="text-align:right;"><div style="font-size:11px;color:#93c5fd;">CURRENT WALLET</div><div style="font-size:20px;font-weight:900;">${money(u.walletBalance)}</div></div></div>
+        <table><thead><tr><th>Ref #</th><th>Date</th><th>Description</th><th>Method</th><th>Status</th><th style="text-align:right;">Amount</th></tr></thead><tbody>
+          ${u.invoices.map((i) => `<tr><td><strong>${esc(i.id)}</strong></td><td>${esc(i.date)}</td><td>${esc(i.item)}</td><td>${esc(i.method)}</td><td>${esc(i.status)}</td><td style="text-align:right;font-weight:800;">${money(i.amount)}</td></tr>`).join('')}
+        </tbody></table>
+        <div style="margin-top:18px;text-align:right;font-size:16px;font-weight:900;">Total Settled History: ${money(totalPaid)}</div>
+        <script>setTimeout(()=>window.print(),250);<\/script></body></html>`);
       w.document.close();
     }
 
@@ -1497,33 +1634,33 @@
 
       const mainNav = [
         { group: 'Control Center', items: [
-          { id: 'dashboard', ico: '🏠', cls: 'ic-blue', label: 'Overview & Live Sites' },
-          { id: 'domains', ico: '🌐', cls: 'ic-teal', label: 'My Domains', badge: String(u.domains.length) },
-          ...(isHostingTier ? [{ id: 'hosting', ico: '🚀', cls: 'ic-coral', label: 'Web Hosting Panels', badge: String(hostedCount) }] : []),
-          { id: 'seo-social', ico: '📣', cls: 'ic-pink', label: 'SEO, Submit & Social', badge: 'AI' },
-          ...(isWhm ? [{ id: 'whm', ico: '🏢', cls: 'ic-indigo', label: 'WHM Client Accounts', badge: String(u.whmAccounts.length) }] : [])
+          { id: 'dashboard', ico: svgIcon('home'), cls: 'ic-blue', label: 'Overview & Live Sites' },
+          { id: 'domains', ico: svgIcon('globe'), cls: 'ic-teal', label: 'My Domains', badge: String(u.domains.length) },
+          ...(isHostingTier ? [{ id: 'hosting', ico: svgIcon('server'), cls: 'ic-coral', label: 'Web Hosting Panels', badge: String(hostedCount) }] : []),
+          { id: 'seo-social', ico: svgIcon('megaphone'), cls: 'ic-pink', label: 'SEO, Submit & Social', badge: 'AI' },
+          ...(isWhm ? [{ id: 'whm', ico: svgIcon('building'), cls: 'ic-indigo', label: 'WHM Client Accounts', badge: String(u.whmAccounts.length) }] : [])
         ]},
-        { group: 'Store, APIs & Billing', items: [
-          { id: 'store', ico: '✨', cls: 'ic-green', label: 'AI Domains, VPS & Plans', badge: '17' },
-          { id: 'providers', ico: '🔌', cls: 'ic-amber', label: '3rd-Party Host & Domain APIs', badge: '12' },
-          { id: 'billing', ico: '💳', cls: 'ic-blue', label: 'Billing & Invoices', badge: String(u.invoices.length) },
-          { id: 'account-security', ico: '🔐', cls: 'ic-slate', label: 'Account Security & Recovery' },
-          { id: 'support', ico: '🎧', cls: 'ic-teal', label: '24/7 Support Tickets', badge: String(u.tickets.length) }
+        { group: 'Store, Billing & Account', items: [
+          { id: 'store', ico: svgIcon('sparkle'), cls: 'ic-green', label: 'AI Domains, VPS & Plans', badge: '17' },
+          { id: 'providers', ico: svgIcon('plug'), cls: 'ic-amber', label: '3rd-Party Host & Domain APIs', badge: '12' },
+          { id: 'billing', ico: svgIcon('card'), cls: 'ic-blue', label: 'Billing, Wallet & Payments', badge: String(u.invoices.length) },
+          { id: 'account-security', ico: svgIcon('shield'), cls: 'ic-slate', label: 'Account Security & Recovery' },
+          { id: 'support', ico: svgIcon('headset'), cls: 'ic-teal', label: '24/7 Support Tickets', badge: String(u.tickets.length) }
         ]}
       ];
 
       const domainNav = d ? [
-        { id: 'overview', ico: '🚀', cls: 'ic-coral', label: 'Control Panel Home', show: true },
-        { id: 'seo-social', ico: '📣', cls: 'ic-pink', label: 'SEO, Submit & Social', show: true },
-        { id: 'dns', ico: '🌐', cls: 'ic-blue', label: 'DNS Zone & Default NS', show: true },
-        { id: 'domain-security', ico: '🔐', cls: 'ic-indigo', label: 'Lock, WHOIS & DNSSEC', show: true },
-        { id: 'routing', ico: '🔀', cls: 'ic-teal', label: 'NS, Subdomains & Fwd', show: true },
-        { id: 'files', ico: '📁', cls: 'ic-amber', label: 'File Manager & Index', show: true },
-        { id: 'scripting', ico: '⚡', cls: 'ic-coral', label: 'Scripting, .env & Git', show: d.hasHosting },
-        { id: 'extensions', ico: '🧩', cls: 'ic-green', label: 'Extensions & Add-Ons', show: d.hasHosting },
-        { id: 'ssl-waf', ico: '🔒', cls: 'ic-green', label: 'SSL/TLS Installer & CSR', show: true },
-        { id: 'ftp', ico: '📡', cls: 'ic-blue', label: 'SiraFTP / FTPS Accounts', show: d.hasHosting },
-        { id: 'databases', ico: '🗄️', cls: 'ic-slate', label: 'Databases & Mailboxes', show: d.hasHosting }
+        { id: 'overview', ico: svgIcon('server'), cls: 'ic-coral', label: 'Control Panel Home', show: true },
+        { id: 'seo-social', ico: svgIcon('megaphone'), cls: 'ic-pink', label: 'SEO, Submit & Social', show: true },
+        { id: 'dns', ico: svgIcon('globe'), cls: 'ic-blue', label: 'DNS Zone & Default NS', show: true },
+        { id: 'domain-security', ico: svgIcon('shield'), cls: 'ic-indigo', label: 'Lock, WHOIS & DNSSEC', show: true },
+        { id: 'routing', ico: svgIcon('route'), cls: 'ic-teal', label: 'NS, Subdomains & Fwd', show: true },
+        { id: 'files', ico: svgIcon('folder'), cls: 'ic-amber', label: 'File Manager & Index', show: true },
+        { id: 'scripting', ico: svgIcon('bolt'), cls: 'ic-coral', label: 'Scripting, .env & Git', show: d.hasHosting },
+        { id: 'extensions', ico: svgIcon('puzzle'), cls: 'ic-green', label: 'Extensions & Add-Ons', show: d.hasHosting },
+        { id: 'ssl-waf', ico: svgIcon('lock'), cls: 'ic-green', label: 'SSL/TLS Installer & CSR', show: true },
+        { id: 'ftp', ico: svgIcon('upload'), cls: 'ic-blue', label: 'SiraFTP / FTPS Accounts', show: d.hasHosting },
+        { id: 'databases', ico: svgIcon('db'), cls: 'ic-slate', label: 'Databases & Mailboxes', show: d.hasHosting }
       ].filter((x) => x.show) : [];
 
       let bodyHtml = '';
@@ -1707,20 +1844,152 @@
           </div>
         `;
       } else if (ui.tab === 'billing') {
+        ensureBillingFields(u);
+        const bp = u.billingProfile;
+        const totalSettled = u.invoices.reduce((s, x) => s + Number(x.amount || 0), 0);
+        const defPm = u.savedPayments.find((p) => p.isDefault) || u.savedPayments[0];
         bodyHtml = `
-          <div class="kpi-grid">
-            <div class="card"><div class="field-lbl">ACTIVE PLAN</div><div style="font-size:1.02rem;font-weight:880;color:var(--accent);">${esc(u.planName)}</div><button class="btn btn-sm" style="margin-top:8px;" onclick="window._sh.setTab('store')">Upgrade / Add VPS</button></div>
-            <div class="card"><div class="field-lbl">WALLET CREDIT (USD)</div><div style="font-size:1.3rem;font-weight:900;color:var(--green);">${money(u.walletBalance)}</div><button class="btn btn-live btn-sm" style="margin-top:8px;" onclick="window._sh.cartTopup(50)">+ Top Up $50 USD</button></div>
-            <div class="card"><div class="field-lbl">UNIFIED PAYMENT GATEWAY</div><div style="margin-top:6px;">${paypalSvg()}</div><div style="font-size:11.4px;color:var(--muted);margin-top:5px;">Official siraOS Checkout · Moniepoint / PayPal / Card</div></div>
-            <div class="card"><div class="field-lbl">AUTO-RENEW PROTECTION</div><div style="display:flex;align-items:center;gap:10px;margin-top:8px;"><label class="switch"><input type="checkbox" ${u.autoPay ? 'checked' : ''} onchange="window._sh.toggleAutoPay(this.checked)" /><span class="slider"></span></label><strong>${u.autoPay ? 'Protected' : 'Off'}</strong></div></div>
+          <div class="card wallet-hero" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="pill" style="background:rgba(52,211,153,0.22);color:#6ee7b7;">UNIFIED BILLING, WALLET &amp; PAYMENT VAULT</span>
+                <span class="pill" style="background:rgba(255,255,255,0.14);color:#e0f2fe;">${esc(u.planName)}</span>
+              </div>
+              <div style="margin-top:10px;font-size:11.5px;color:#bae6fd;font-weight:700;letter-spacing:0.06em;">AVAILABLE WALLET BALANCE (USD)</div>
+              <div class="retinal-display" style="font-size:2.35rem;font-weight:900;line-height:1.1;margin-top:2px;">${money(u.walletBalance)} <span style="font-size:13px;font-weight:600;color:#bae6fd;">(≈ ₦${Math.round(u.walletBalance * 1518).toLocaleString()} NGN)</span></div>
+              <div style="font-size:12.2px;color:#cbd5e1;margin-top:6px;">Total Settled History: <strong>${money(totalSettled)}</strong> · Default Payment: <strong>${esc(defPm ? defPm.label : 'PayPal Global USD')}</strong></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:290px;">
+              <div style="font-size:11.2px;font-weight:800;color:#bae6fd;letter-spacing:0.05em;">INSTANT ADD FUNDS TO WALLET</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${[25, 50, 100, 250, 500].map((amt) => `<button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.24);" onclick="window._sh.instantWalletDeposit(${amt})">+$${amt}</button>`).join('')}
+              </div>
+              <div style="display:flex;gap:7px;">
+                <input id="customWalletAmt" type="number" min="5" step="1" class="input" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.26);" placeholder="Custom USD (e.g. 75)" />
+                <button class="btn btn-live btn-sm" onclick="window._sh.instantWalletDepositCustom()">+ Add Funds</button>
+              </div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                <button class="btn btn-sm" style="background:#fff;color:#003087;border:none;font-weight:800;" onclick="window._sh.cartTopup(Number(document.getElementById('customWalletAmt')?.value)||100)">Pay via PayPal / Official Checkout →</button>
+                <button class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);" onclick="window._sh.printStatement()">Print Statement</button>
+              </div>
+            </div>
           </div>
 
+          <div class="grid-2">
+            <!-- SAVED PAYMENT METHODS VAULT -->
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+                <div>
+                  <h3 style="margin:0;font-size:1.08rem;font-weight:880;">Saved Payment Methods Vault</h3>
+                  <div style="font-size:11.8px;color:var(--muted);">PCI-tokenized PayPal, Visa/Mastercard &amp; Bank accounts for 1-click renewals and wallet top-ups.</div>
+                </div>
+                <span class="pill pill-green">${u.savedPayments.length} Saved</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px;">
+                ${u.savedPayments.map((pm) => `
+                  <div class="pm-card ${pm.isDefault ? 'is-default' : ''}">
+                    <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+                      ${paymentBrandLogoSvg(pm.brand)}
+                      <div>
+                        <div style="font-size:13.2px;font-weight:820;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                          ${esc(pm.label)} ${pm.isDefault ? '<span class="pill pill-blue">Default</span>' : ''}
+                        </div>
+                        <div style="font-size:11.6px;color:var(--muted);margin-top:2px;">${esc(pm.detail)} · ${esc(pm.expiry)}</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;gap:6px;">
+                      ${!pm.isDefault ? `<button class="btn btn-sm" onclick="window._sh.setDefaultPm('${pm.id}')">Set Default</button>` : ''}
+                      <button class="btn btn-danger btn-sm" onclick="window._sh.removePm('${pm.id}')">Remove</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="card-alt" style="display:flex;flex-direction:column;gap:9px;">
+                <div class="field-lbl" style="margin:0;">+ Save New Payment Option (PayPal / Card / Bank)</div>
+                <div style="display:grid;grid-template-columns:135px 1fr;gap:8px;">
+                  <select id="newPmKind" class="select">
+                    <option value="paypal">PayPal Account</option>
+                    <option value="visa">Visa Card</option>
+                    <option value="mastercard">Mastercard</option>
+                    <option value="amex">American Express</option>
+                    <option value="bank">Bank / Moniepoint</option>
+                  </select>
+                  <input id="newPmLabel" class="input" placeholder="Label (e.g. Corporate Visa or Clinic PayPal)" />
+                </div>
+                <div style="display:grid;grid-template-columns:1.3fr 0.7fr auto;gap:8px;">
+                  <input id="newPmDetail" class="input" placeholder="PayPal email, last 4 digits, or Bank acct ref" />
+                  <input id="newPmExp" class="input" placeholder="MM/YY or Verified" />
+                  <button class="btn btn-primary btn-sm" onclick="window._sh.addSavedPayment()">+ Save Method</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- AUTOMATION, PROMO CREDIT & BILLING PROFILE -->
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="card">
+                <h3 style="margin:0 0 10px;font-size:1.05rem;font-weight:880;">Billing Automation &amp; Promo Credit</h3>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                    <div><strong style="font-size:13px;">Automatic Domain &amp; Hosting Renewal</strong><div style="font-size:11.5px;color:var(--muted);">Prevents accidental domain expiration using wallet or default method.</div></div>
+                    <label class="switch"><input type="checkbox" ${u.autoPay ? 'checked' : ''} onchange="window._sh.toggleAutoPay(this.checked)" /><span class="slider"></span></label>
+                  </div>
+                  <div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                    <div><strong style="font-size:13px;">Smart Low-Balance Auto-Topup ($${u.autoTopupAmount})</strong><div style="font-size:11.5px;color:var(--muted);">Automatically adds $${u.autoTopupAmount} when wallet falls below $${u.autoTopupThreshold}.</div></div>
+                    <label class="switch"><input type="checkbox" ${u.autoTopup ? 'checked' : ''} onchange="window._sh.toggleAutoTopup(this.checked)" /><span class="slider"></span></label>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <input id="billPromoIn" class="input" placeholder="Redeem Promo / Credit Code (e.g. SIRAPRO20, SIRAFREE100)" />
+                    <button class="btn btn-coral btn-sm" onclick="window._sh.redeemWalletPromo()">Redeem</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 style="margin:0 0 10px;font-size:1.05rem;font-weight:880;">Invoice Billing Profile &amp; Tax Details</h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+                  <input id="bpComp" class="input" value="${esc(bp.company)}" placeholder="Company / Organization" />
+                  <input id="bpAttn" class="input" value="${esc(bp.attn)}" placeholder="Attention / Billing Contact" />
+                </div>
+                <div style="display:grid;grid-template-columns:1.3fr 0.7fr;gap:8px;margin-bottom:8px;">
+                  <input id="bpAddr" class="input" value="${esc(bp.address)}" placeholder="Headquarters / Billing Address" />
+                  <input id="bpTax" class="input" value="${esc(bp.taxId || '')}" placeholder="Tax / RC / VAT ID" />
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="window._sh.saveBillingProfile()">Save Billing Profile</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIVE SUBSCRIPTIONS & RENEWAL SCHEDULE -->
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-              <h3 style="margin:0;font-size:1.08rem;font-weight:860;">Invoices, 5-Year Guarantees &amp; Payment History</h3>
-              <a href="../checkout/" class="btn btn-primary btn-sm">💳 Open Official siraOS Checkout →</a>
+              <div><h3 style="margin:0;font-size:1.08rem;font-weight:880;">Active Domains &amp; Hosting Subscriptions</h3><div style="font-size:12px;color:var(--muted);">Manage auto-renewal schedules, upgrade hosting plans, or trigger instant renewal.</div></div>
+              <button class="btn btn-live btn-sm" onclick="window._sh.setTab('store')">+ Add New Domain / Server</button>
             </div>
-            <div class="table-wrap"><table><thead><tr><th>Invoice #</th><th>Date</th><th>Service Description</th><th>Gateway / Settlement</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>
+            <div class="table-wrap"><table><thead><tr><th>Service / Domain</th><th>Active Hosting Tier</th><th>Expiry / Term</th><th>Auto-Renew</th><th>Actions</th></tr></thead><tbody>
+              ${u.domains.map((dom) => `<tr>
+                <td><strong>${esc(dom.domain)}</strong></td>
+                <td><span class="pill ${dom.hostingMode === 'github-free' ? 'pill-green' : dom.hasHosting ? 'pill-coral' : 'pill-blue'}">${esc(dom.hostingPlan || 'Domain + Default Page')}</span></td>
+                <td><strong>${esc(dom.expiryDate)}</strong> (${dom.termYears || 1} Yr)</td>
+                <td><span class="pill ${dom.autoRenew ? 'pill-green' : 'pill-amber'}">${dom.autoRenew ? 'Enabled' : 'Manual'}</span></td>
+                <td><div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button class="btn btn-sm" onclick="window._sh.openHostingWizard('${dom.id}')">Upgrade Plan</button>
+                  <button class="btn btn-primary btn-sm" onclick="window._sh.addRenewalToCart('${esc(dom.domain)}')">Renew Now</button>
+                </div></td>
+              </tr>`).join('')}
+            </tbody></table></div>
+          </div>
+
+          <!-- INVOICES & OFFICIAL RECEIPTS LEDGER -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+              <div><h3 style="margin:0;font-size:1.08rem;font-weight:880;">Official Invoices, Receipts &amp; 5-Year Guarantees</h3><div style="font-size:12px;color:var(--muted);">Print high-definition tax invoices, emerald-stamped official payment receipts, or your complete account statement.</div></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-sm" onclick="window._sh.printStatement()">Print Full Statement</button>
+                <a href="../checkout/" class="btn btn-primary btn-sm">Open Official siraOS Checkout →</a>
+              </div>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>Invoice / Ref #</th><th>Date</th><th>Service Description</th><th>Payment Channel</th><th>Total</th><th>Status</th><th>Print / Export</th></tr></thead><tbody>
               ${u.invoices.map((inv) => `<tr>
                 <td><strong>${esc(inv.id)}</strong></td>
                 <td>${esc(inv.date)}</td>
@@ -1728,7 +1997,10 @@
                 <td style="font-size:12px;">${esc(inv.method)}</td>
                 <td><strong>${money(inv.amount)}</strong>${inv.amountNgn ? `<div style="font-size:11px;color:var(--muted);">${esc(inv.amountNgn)}</div>` : ''}</td>
                 <td><span class="pill pill-green">${esc(inv.status)}</span></td>
-                <td><button class="btn btn-primary btn-sm" onclick="window._sh.printInv('${inv.id}')">🖨 Print / PDF</button></td>
+                <td><div style="display:flex;gap:6px;flex-wrap:nowrap;">
+                  <button class="btn btn-primary btn-sm" onclick="window._sh.printInv('${inv.id}')">Invoice PDF</button>
+                  <button class="btn btn-live btn-sm" onclick="window._sh.printReceipt('${inv.id}')">Receipt</button>
+                </div></td>
               </tr>`).join('')}
             </tbody></table></div>
           </div>
@@ -2103,7 +2375,71 @@
       cartTopup(amt) { addToCart({ kind: 'topup', amount: amt, skuId: 'wallet-topup-' + amt, title: 'SiraHost Wallet Top-Up ($' + amt + ' USD)', subtitle: 'Instant account balance credit', price: amt }); ui.cartOpen = true; render(); },
       addRenewalToCart(dom) { addToCart({ kind: 'domain', domain: dom, skuId: 'dom-renew-' + dom.replace(/[^a-z0-9]/gi, '-'), title: '1-Year Domain Renewal: ' + dom, subtitle: 'Extends expiry +12 months with WHOIS Privacy', price: 14.99 }); ui.cartOpen = true; render(); },
       toggleAutoPay(v) { curUser().autoPay = v; saveStore(); showToast('Auto-Pay ' + (v ? 'Enabled' : 'Disabled')); render(); },
+      toggleAutoTopup(v) { const u = ensureBillingFields(curUser()); u.autoTopup = v; saveStore(); showToast('Smart Low-Balance Auto-Topup ' + (v ? 'Enabled' : 'Disabled')); render(); },
+      instantWalletDeposit(amt) {
+        const val = Number(amt);
+        if (!val || val < 5) return showToast('Enter an amount of at least $5 USD.');
+        const u = ensureBillingFields(curUser());
+        const defPm = u.savedPayments.find((p) => p.isDefault) || u.savedPayments[0];
+        u.walletBalance = Number((u.walletBalance + val).toFixed(2));
+        const inv = { id: 'WLT-2026-' + Math.floor(1000 + Math.random() * 8999), date: new Date().toISOString().slice(0, 10), item: `Wallet Top-Up Deposit (+${money(val)} USD Credit)`, amount: val, status: 'Paid / Credited', method: defPm ? `${defPm.label} (${defPm.detail})` : 'PayPal Global USD' };
+        u.invoices.unshift(inv);
+        saveStore();
+        showToast(`Added ${money(val)} to wallet! Printable receipt ${inv.id} ready.`);
+        render();
+      },
+      instantWalletDepositCustom() {
+        const val = Number(document.getElementById('customWalletAmt')?.value || 0);
+        if (!val || val < 5) return showToast('Enter a custom deposit amount of at least $5 USD.');
+        window._sh.instantWalletDeposit(val);
+      },
+      addSavedPayment() {
+        const u = ensureBillingFields(curUser());
+        const k = document.getElementById('newPmKind')?.value || 'paypal';
+        const lbl = (document.getElementById('newPmLabel')?.value || '').trim();
+        const det = (document.getElementById('newPmDetail')?.value || '').trim();
+        const exp = (document.getElementById('newPmExp')?.value || '').trim() || 'Verified';
+        if (!det) return showToast('Enter PayPal email, last 4 card digits, or bank account reference.');
+        const brandMap = { paypal: 'PayPal', visa: 'Visa', mastercard: 'Mastercard', amex: 'Amex', bank: 'Bank / Wire' };
+        const brand = brandMap[k] || 'Card';
+        const masked = (k === 'visa' || k === 'mastercard' || k === 'amex') ? ('•••• •••• •••• ' + det.replace(/\D/g, '').slice(-4).padStart(4, '4')) : det;
+        u.savedPayments.unshift({ id: 'pm-' + Date.now(), kind: k === 'paypal' ? 'paypal' : k === 'bank' ? 'bank' : 'card', brand, label: lbl || `${brand} Payment Method`, detail: masked, expiry: exp, isDefault: u.savedPayments.length === 0, addedAt: new Date().toISOString().slice(0, 10) });
+        saveStore(); showToast('Saved ' + brand + ' payment method securely!'); render();
+      },
+      setDefaultPm(id) {
+        const u = ensureBillingFields(curUser());
+        u.savedPayments.forEach((p) => { p.isDefault = p.id === id; });
+        saveStore(); showToast('Updated default payment method!'); render();
+      },
+      removePm(id) {
+        const u = ensureBillingFields(curUser());
+        u.savedPayments = u.savedPayments.filter((p) => p.id !== id);
+        if (u.savedPayments.length && !u.savedPayments.some((p) => p.isDefault)) u.savedPayments[0].isDefault = true;
+        saveStore(); showToast('Removed payment method.'); render();
+      },
+      saveBillingProfile() {
+        const u = ensureBillingFields(curUser());
+        u.billingProfile = {
+          ...u.billingProfile,
+          company: (document.getElementById('bpComp')?.value || '').trim() || u.company,
+          attn: (document.getElementById('bpAttn')?.value || '').trim() || u.name,
+          address: (document.getElementById('bpAddr')?.value || '').trim(),
+          taxId: (document.getElementById('bpTax')?.value || '').trim()
+        };
+        saveStore(); showToast('Billing profile & tax ID saved for all future invoices & receipts!'); render();
+      },
+      redeemWalletPromo() {
+        const raw = (document.getElementById('billPromoIn')?.value || '').trim().toUpperCase();
+        if (!raw) return showToast('Enter a promo or wallet credit code.');
+        const u = ensureBillingFields(curUser());
+        const credit = raw === 'SIRAFREE100' || raw === 'FOUNDERVIP' ? 100 : raw === 'SIRAPRO20' ? 20 : 25;
+        u.walletBalance = Number((u.walletBalance + credit).toFixed(2));
+        u.invoices.unshift({ id: 'PRM-2026-' + Math.floor(1000 + Math.random() * 8999), date: new Date().toISOString().slice(0, 10), item: `Promo Credit Redeemed (${raw})`, amount: credit, status: 'Credited', method: 'Official siraOS Promo Voucher' });
+        saveStore(); showToast(`Promo ${raw} redeemed! +${money(credit)} added to wallet.`); render();
+      },
       printInv(invId) { const inv = curUser().invoices.find((x) => x.id === invId); if (inv) printOfficialInvoice(inv); },
+      printReceipt(invId) { const inv = curUser().invoices.find((x) => x.id === invId); if (inv) printOfficialReceipt(inv); },
+      printStatement() { printAccountStatement(); },
       openTicket() { const s = document.getElementById('tktSubj')?.value.trim(); if (!s) return; curUser().tickets.unshift({ id: 'TKT-' + Math.floor(600 + Math.random() * 399), subject: s, status: 'Open', updated: new Date().toISOString().slice(0, 10) }); saveStore(); showToast('Support ticket submitted!'); render(); },
       toggleDomProp(domId, k, v) { const d = curUser().domains.find((x) => x.id === domId); d[k] = v; saveStore(); showToast('Updated ' + k); render(); },
       regenEpp(domId) { const d = curUser().domains.find((x) => x.id === domId); d.eppCode = 'SIRA-' + randHex(4) + '-' + randHex(4) + '-' + randHex(4); ui.showEpp = true; saveStore(); showToast('Generated new EPP Code'); render(); },
