@@ -665,11 +665,12 @@
             </ul>
           </div>
           <div class="sv-policy-pane" id="svLegalPane-licensing">
-            <h4>Open-Source, Commercial &amp; OEM Preload Licensing</h4>
+            <h4>Proprietary Commercial, Enterprise &amp; OEM Preload Licensing</h4>
             <ul>
-              <li><strong>siraOS Community LTS:</strong> Free to download, install, test, benchmark, and redistribute unmodified signed ISOs.</li>
-              <li><strong>siraOS Pro &amp; Enterprise:</strong> Grants commercial workstation rights, centralized MDM/UEM fleet management, &lt;4h zero-day patching, compliance profiles (CIS/NIST/SOC2/HIPAA), and paid 24/7 SLA coverage (99.9%–99.999%).</li>
-              <li><strong>Hardware OEM / ODM Factory Preload:</strong> Covers unattended <code>oem-autoinstall.yaml</code> imaging, Secure Boot MOK signing, and volume licensing ($5–$15/unit).</li>
+              <li><strong>siraOS Home Edition ($120.99 one-time):</strong> Permanent proprietary retail desktop license with SiraCore™ Hybrid Kernel, Locked Financial Vault Browser, Anti-Cheat Bridge &amp; SiraWork Standard.</li>
+              <li><strong>siraOS Pro ($199.99) &amp; Pro for Workstations ($219.99):</strong> Permanent commercial workstation licenses bundling up to <strong>$380+ of flagship Sir A suites FREE</strong> (Sir A. Studio, SQOV-1024, PulseStudio 4K, SoundBooster 6ch, SiraWork Pro, ONE Passport Pro &amp; siraCloud 1-Yr).</li>
+              <li><strong>siraOS Enterprise 24/7 ($219.99+/seat/yr):</strong> Centralized MDM/UEM fleet governance, &lt;4h zero-day patching, compliance profiles (CIS/NIST/SOC2/HIPAA), paid 99.99%–99.999% SLA &amp; all flagship suites included free.</li>
+              <li><strong>Hardware OEM / ODM Factory Preload:</strong> Covers unattended <code>oem-autoinstall.yaml</code> imaging, Secure Boot MOK signing, and commercial volume licensing.</li>
             </ul>
           </div>
           <div class="sv-policy-pane" id="svLegalPane-security">
@@ -815,7 +816,7 @@
       return `<strong>Auto Migration &amp; Mac VM:</strong> <code>siraos-os-migrate</code> detects existing Windows or macOS partitions and safely organizes your Photos, Documents, Music &amp; Projects into native siraOS folders. You can also run siraOS smoothly on Apple Silicon &amp; Intel Macs inside Parallels / UTM / QEMU!`;
     }
     if (/(price|cost|buy|pro|suite|cloud|studio|pulsestudio|license)/.test(low)) {
-      return `<strong>siraOS Software &amp; Suite Pricing:</strong> Community LTS is <strong>Free</strong>; siraOS Pro is <strong>$39 one-time</strong>; PulseStudio Mobile &amp; 1Passport Pro are <strong>$19</strong> (Free APK/iOS apps!); siraCloud Sovereign Vault is <strong>$49/yr</strong>; Sir A. Studio AI Developer &amp; Creator Suite is <strong>$149 lifetime</strong>; Institutional 10-Seat Pack is <strong>$499</strong>. Visit the <a href="${root}pricing/">Official Store</a> or start a <strong>Free 15-Day Trial</strong> at <a href="${root}checkout/">Checkout</a>.`;
+      return `<strong>siraOS Proprietary Commercial Pricing ($120.99 – $219.99+):</strong><br>• <strong>siraOS Home Edition:</strong> <strong>$120.99</strong> one-time (Permanent retail license + SiraWork Standard Free)<br>• <strong>siraOS Pro Edition:</strong> <strong>$199.99</strong> one-time (Includes <strong>$175+ FREE</strong>: SiraWork Pro, PulseStudio 4K, SoundBooster 6ch, 1Passport Pro &amp; siraCloud 1-Yr)<br>• <strong>Pro for Workstations:</strong> <strong>$219.99</strong> one-time (Includes <strong>$380+ FREE</strong>: Sir A. Studio $149, SQOV-1024 $59, PulseStudio 4K+Mobile &amp; all Pro suites)<br>• <strong>Enterprise 24/7 Volume:</strong> <strong>$219.99+/seat/yr</strong> (MDM/UEM + 99.99% SLA + All Suites Free)<br>• <strong>All-Access Bundle:</strong> <strong>$299.99</strong> one-time. Visit the <a href="${root}pricing/">Official Store</a> or activate a <strong>15-Day Licensed Evaluation</strong> at <a href="${root}checkout/">Checkout</a>.`;
     }
     return `Your message has been logged to <strong>Sir A's 1Passport Sovereign Desk</strong> (<code>${getOrMintPingPin()}</code>). Ask me about <strong>USB ISO installation</strong>, <strong>15-day free trial</strong>, <strong>Android/iOS 1Passport apps</strong>, <strong>universal printers</strong>, or <strong>software licensing</strong> — or connect directly via 1Passport / WhatsApp below.`;
   }
@@ -1237,10 +1238,10 @@
       }
       const catalog = [
         { k: 'trial free 15 days promo code bypass', title: 'Start Free 15-Day Full Trial ($0 Today)', desc: 'Auto-applies TRIAL15-AUTO with Network UTC & single-device protection.', href: `${root}checkout/?sku=siraos-pro&trial=1`, badge: 'TRIAL15-AUTO' },
-        { k: 'iso download usb install linux arm64 x86', title: 'Download Signed siraOS 10 Kibo (10.0.7 LTS) ISO (233.5 MB)', desc: 'SiraCore™ Hybrid Kernel · Universal x86_64 & ARM64 UEFI Secure Boot · 38/38 QA Passing.', href: ISO_DOWNLOAD_URL, badge: 'FREE ISO' },
-        { k: 'hybrid kernel anti-cheat mdm uem enterprise sla threat defense windows macos comparison', title: 'Hybrid Kernel, Kernel Anti-Cheat, Global Threat Defense & Enterprise MDM/UEM', desc: 'Compare siraOS 10 Kibo (10.0.7 LTS) head-to-head vs Windows 11 & macOS 26 with Paid 24/7 SLAs.', href: `${root}siraos/#vs-windows-macos`, badge: 'ENTERPRISE' },
-        { k: 'one passport 1passport android apk iphone ios qr ping pin voip chat', title: 'ONE Passport (1Passport) — Android APK & Apple iOS', desc: 'Encrypted Ping PIN Messenger, HD VoIP & default siraOS support.', href: `${root}onepassport/`, badge: 'ANDROID + iOS' },
-        { k: 'store pricing buy cloud studio pro license suite', title: 'Enter siraOS Store & Software Suite', desc: 'siraOS Pro ($39), Enterprise 24/7 SLA ($99–$349/yr), siraCloud ($49/yr), Sir A. Studio ($149).', href: `${root}pricing/`, badge: 'LIVE STORE' },
+        { k: 'iso download usb install license home pro workstation', title: 'Order Proprietary siraOS 10 Kibo (10.0.7 LTS) — $120.99 to $219.99', desc: 'Home ($120.99) · Pro ($199.99 · $175+ Free Suites) · Pro for Workstations ($219.99 · $380+ Free Suites).', href: `${root}pricing/#os-plans`, badge: 'PROPRIETARY OS' },
+        { k: 'hybrid kernel anti-cheat mdm uem enterprise sla threat defense windows macos comparison', title: 'Hybrid Kernel, Kernel Anti-Cheat, Global Threat Defense & Enterprise MDM/UEM', desc: 'Compare siraOS 10 Kibo (10.0.7 LTS) head-to-head with Paid 24/7 SLAs ($219.99+/seat/yr).', href: `${root}siraos/#vs-windows-macos`, badge: 'ENTERPRISE' },
+        { k: 'one passport 1passport android apk iphone ios qr ping pin voip chat', title: 'ONE Passport (1Passport) — Android APK & Apple iOS', desc: 'Encrypted Ping PIN Messenger & HD VoIP · Included FREE with siraOS Pro+.', href: `${root}onepassport/`, badge: 'FREE w/ PRO+' },
+        { k: 'store pricing buy cloud studio pro license suite', title: 'Enter siraOS Official Store & Proprietary Editions', desc: 'Home ($120.99), Pro ($199.99), Workstation ($219.99), Enterprise ($219.99/yr), All-Access ($299.99).', href: `${root}pricing/`, badge: 'LIVE STORE' },
         { k: 'apps 94 native office mail browser gamehub pulsestudio siratrade vision ai', title: 'Explore All 94 Native Built-In C++20/GTK4 Apps', desc: 'Zero Electron · 65,950+ AppPool 7-Runtime Commercial Desktop Suite Bridge.', href: `${root}apps/`, badge: '94 APPS' },
         { k: 'account orders invoices licenses renewals dashboard', title: 'My Sir A Account Dashboard', desc: 'Orders, printable tax invoices, license keys & billing.', href: `${root}account/`, badge: 'ACCOUNT' },
         { k: 'founder nosakhare sir a bio profile wikidata', title: 'Founder Profile — Nosakhare Alex Usiomoifo (Sir A)', desc: 'Architect of siraOS 10 Kibo (10.0.7 LTS), SiraCore™ Hybrid Kernel & SiraEngine™ 1.0.', href: `${root}founder/`, badge: 'FOUNDER' },
