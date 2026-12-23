@@ -1,5 +1,5 @@
 /* ==========================================================================
-   siraOS 10 Kibo (10.0.6 LTS) — Sovereign Commerce & Geo-Intelligence Engine v11.0
+   siraOS 10 Kibo (10.0.7 LTS) — Sovereign Commerce & Geo-Intelligence Engine v11.0
    • Centralized JSON Database (data/siraos-db.json) + Live GitHub/Gateway Sync
    • Live ISP IP Geolocation + Adaptive Regional Payment Gateway Matrix
    • Smart Multi-Country Postal/ZIP -> City, State & Auto-Country Resolver
@@ -813,7 +813,7 @@
   // ---------- CENTRALIZED DATABASE STATE (Hydrated Live from data/siraos-db.json) ----------
   const CATALOG = {
     'siraos-community': { id: 'siraos-community', cat: 'os', name: 'Community LTS', unit: '233.5 MB Signed ISO', priceUsd: 0, badge: 'Free · Open', badgeClass: 'green', logo: 'media/apps/sira-os-logo.svg', heroImage: 'images/hero/siraos-fullbleed-hero.jpg', downloadUrl: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso', desc: 'Complete bare-metal OS for individuals, students, developers & independent reviewers.' },
-    'siraos-pro': { id: 'siraos-pro', cat: 'os', name: 'siraOS 10 Kibo (10.0.6 LTS) Pro Edition', unit: 'one-time · 10.x LTS', priceUsd: 39, badge: '★ Most Popular', logo: 'media/apps/sira-os-logo.svg', heroImage: 'images/paypal-editorial/security-active-desk.jpg', desc: 'Commercial license, Pro workspace packs & priority bare-metal setup.' },
+    'siraos-pro': { id: 'siraos-pro', cat: 'os', name: 'siraOS 10 Kibo (10.0.7 LTS) Pro Edition', unit: 'one-time · 10.x LTS', priceUsd: 39, badge: '★ Most Popular', logo: 'media/apps/sira-os-logo.svg', heroImage: 'images/paypal-editorial/security-active-desk.jpg', desc: 'Commercial license, Pro workspace packs & priority bare-metal setup.' },
     'siraos-enterprise-seat': { id: 'siraos-enterprise-seat', cat: 'os', name: 'Enterprise & Sovereign Seat', unit: '/ seat / year', priceUsd: 99, badge: 'B2B / Sovereign', badgeClass: 'navy', logo: 'media/apps/sechvault-logo.svg', heroImage: 'images/lifestyle/enterprise-team.jpg', desc: 'Managed migration, SQOV-1024 compliance, LUKS2 + TPM 2.0 & 24/7 SLA.' },
     'siraos-enterprise-pilot': { id: 'siraos-enterprise-pilot', cat: 'os', name: 'Enterprise 90-Day Sovereign Pilot (Up to 100 Seats)', unit: 'flat 90-day pilot', priceUsd: 15000, badge: 'Turnkey Pilot', badgeClass: 'navy', logo: 'media/apps/sechvault-logo.svg', heroImage: 'images/editorial/enterprise-zoom-retina.jpg', desc: 'Full enterprise/bank/ministry migration & security attestation.' },
     'siraos-oem-starter': { id: 'siraos-oem-starter', cat: 'os', name: 'OEM Factory Certification Pack', unit: 'per SKU pack', priceUsd: 2500, badge: 'Hardware OEM', badgeClass: 'gold', logo: 'media/apps/sira-core.svg', heroImage: 'images/lifestyle/hardware-studio.jpg', desc: 'Unattended oem-autoinstall.yaml calibration & MOK signing.' },
@@ -1522,7 +1522,7 @@
       ? 'ONE Passport & PulseStudio Signed Android APKs'
       : hostOs === 'iOS'
       ? 'ONE Passport Apple iOS Profile + siraOS Desktop ISO'
-      : `siraOS 10 Kibo (10.0.6 LTS) Universal ISO (${arch} · UEFI Secure Boot)`;
+      : `siraOS 10 Kibo (10.0.7 LTS) Universal ISO (${arch} · UEFI Secure Boot)`;
 
     return {
       cores,
@@ -1584,13 +1584,13 @@
     const today = new Date().toISOString().slice(0, 10);
     const lines = summary.items.map(i =>
       `- ${i.qty}x ${i.product.name} (${formatUsdExact(i.product.priceUsd)} · ${i.product.unit}) = ${formatUsdExact(i.product.priceUsd * i.qty)}`
-    ).join('\n') || '- 1x siraOS 10 Kibo (10.0.6 LTS) Pro Edition ($39.00 one-time)';
+    ).join('\n') || '- 1x siraOS 10 Kibo (10.0.7 LTS) Pro Edition ($39.00 one-time)';
     const estSavings5Yr = Math.max(450, Math.round(summary.itemCount * 620));
     return [
       'EXECUTIVE SOFTWARE PROCUREMENT & SOVEREIGN ROI BRIEF',
       '====================================================',
       `Date: ${today}`,
-      `Vendor: Sir A Studios & NT Network Solutions (Official siraOS 10 Kibo (10.0.6 LTS))`,
+      `Vendor: Sir A Studios & NT Network Solutions (Official siraOS 10 Kibo (10.0.7 LTS))`,
       `Detected Region / Settlement Profile: ${meta.name} (${reg.regionLabel})`,
       '',
       '1. PROPOSED LICENSE ALLOCATION',
@@ -1603,7 +1603,7 @@
       '2. MEASURABLE TECHNICAL & FINANCIAL IMPACT',
       '- Zero Recurring Cloud AI Tax: Native offline llama.cpp (55.63 tok/s CPU) & ONNX 1.23 run locally without API token bills.',
       '- Hardware Lifespan Extension: ~240 MB idle RAM revives 4-8 GB laptops cleanly instead of forced refresh cycles.',
-      '- Post-Quantum Security Posture: NIST FIPS 203 ML-KEM-1024 + AES-256-GCM + UEFI Secure Boot verified across 35/35 QA gates.',
+      '- Post-Quantum Security Posture: NIST FIPS 203 ML-KEM-1024 + AES-256-GCM + UEFI Secure Boot verified across 38/38 QA gates.',
       `- Estimated 5-Year Licensing & Productivity Savings vs Legacy Subscriptions: ~$${estSavings5Yr.toLocaleString('en-US')}+ USD.`,
       '',
       '3. VERIFICATION & DIRECT PROCUREMENT DESK',
@@ -2434,7 +2434,7 @@
     if (!window.__siraPlatformUiLoaded && !document.querySelector('script[src*="siraos-platform-ui.js"]')) {
       window.__siraPlatformUiLoaded = true;
       const uiScript = document.createElement('script');
-      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=13.16`;
+      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=13.17`;
       uiScript.async = true;
       document.body.appendChild(uiScript);
     }
@@ -2534,7 +2534,7 @@
       const payload = JSON.stringify({
         eventType: eventType || 'download',
         productId: productId || 'siraos-10.0-lts',
-        productName: productName || productId || 'siraOS 10 Kibo (10.0.6 LTS)',
+        productName: productName || productId || 'siraOS 10 Kibo (10.0.7 LTS)',
         version: extra.version || '10.0.0 LTS',
         arch: extra.arch || (navigator.userAgent.includes('ARM') || navigator.userAgent.includes('Apple') ? 'arm64' : 'x86_64'),
         edition: extra.edition || 'Web',
@@ -2556,7 +2556,7 @@
   function classifyDownloadProduct(href, label) {
     const h = String(href || '').toLowerCase();
     const t = String(label || '').toLowerCase();
-    if (h.includes('siraos') && (h.endsWith('.iso') || h.includes('secureboot'))) return { id: 'siraos-10.0-lts-iso', name: 'siraOS 10 Kibo (10.0.6 LTS) Universal ISO' };
+    if (h.includes('siraos') && (h.endsWith('.iso') || h.includes('secureboot'))) return { id: 'siraos-10.0-lts-iso', name: 'siraOS 10 Kibo (10.0.7 LTS) Universal ISO' };
     if (h.includes('pulsestudio') || t.includes('pulsestudio')) return { id: 'pulsestudio-mobile-apk', name: 'PulseStudio 4K Mobile APK' };
     if (h.includes('onepassport') || h.includes('one-passport') || t.includes('one passport')) {
       return { id: h.endsWith('.mobileconfig') ? 'onepassport-ios-profile' : 'onepassport-android-apk', name: h.endsWith('.mobileconfig') ? 'ONE Passport iOS Profile' : 'ONE Passport Android APK' };
@@ -2593,12 +2593,12 @@
     if (document.getElementById('siraCmdkOverlay')) return;
     const root = getSiteRoot();
     const ITEMS = [
-      { ic: '⚡', title: 'siraOS 10 Kibo (10.0.6 LTS) — Official Flagship Home', sub: 'Sovereign bare-metal OS, live benchmarks & zero-loss migration', tag: 'Page', href: root },
+      { ic: '⚡', title: 'siraOS 10 Kibo (10.0.7 LTS) — Official Flagship Home', sub: 'Sovereign bare-metal OS, live benchmarks & zero-loss migration', tag: 'Page', href: root },
       { ic: '🧩', title: '94 Native Built-In Apps Showcase', sub: 'Explore pure C++20/GTK4 apps + 65,950+ AppBridge runtime', tag: 'Page', href: root + 'apps/' },
       { ic: '🛍️', title: 'siraOS Official Store & Sovereign Software Suites', sub: 'Click any product for HD specs, hardware readiness & ordering', tag: 'Store', href: root + 'pricing/' },
       { ic: '🛒', title: 'Cart Overview & Sovereign Bundle Optimizer', sub: 'Review items, auto bundle savings, CFO justification memo & promo codes', tag: 'Cart', href: root + 'cart/' },
       { ic: '💳', title: 'Geo-Smart Live Checkout (ISP Auto-Routed Gateways)', sub: 'Paystack/OPay, Square Live Card, Apple/Google Pay, SEPA, UPI, PIX, Crypto & PayPal', tag: 'Checkout', href: root + 'checkout/' },
-      { ic: '💎', title: 'siraOS 10 Kibo (10.0.6 LTS) Pro Edition ($39 One-Time)', sub: 'Full product specs, deliverables, hardware readiness scan & 15-day trial', tag: 'Product', href: root + 'product/?id=siraos-pro' },
+      { ic: '💎', title: 'siraOS 10 Kibo (10.0.7 LTS) Pro Edition ($39 One-Time)', sub: 'Full product specs, deliverables, hardware readiness scan & 15-day trial', tag: 'Product', href: root + 'product/?id=siraos-pro' },
       { ic: '🚀', title: 'Sir A. Studio AI Developer & Creator Suite ($149 Lifetime)', sub: 'AI Dev IDE, SoundBooster Pro, Document Studio Pro & AppPool SDK', tag: 'Product', href: root + 'product/?id=sira-studio-creator-suite' },
       { ic: '🛂', title: 'ONE Passport (1Passport) Messenger & VoIP ($19 Pro / Free App)', sub: 'Encrypted P2P Voice/Video, Ping PIN & Android APK + Apple iOS', tag: 'Product', href: root + 'product/?id=one-passport-pro' },
       { ic: '☁️', title: 'siraCloud Sovereign Sync & Vault Pro ($49/yr)', sub: '1 TB zero-knowledge ML-KEM-1024 encrypted cloud sync', tag: 'Product', href: root + 'product/?id=siracloud-sovereign-vault' },
@@ -2608,12 +2608,12 @@
       { ic: '📄', title: 'SiraWork Office & SiraVaultDB Pro ($29 One-Time)', sub: 'Quill, Ledger, Stage, Canvas, PDF Studio & SQLite WAL', tag: 'Product', href: root + 'product/?id=sirawork-enterprise' },
       { ic: '📈', title: 'siraTrade — 13-Agent Institutional Quant AI Suite ($49/mo)', sub: 'Autonomous multi-agent market analytics & risk guardrails', tag: 'Product', href: root + 'product/?id=trade-starter-monthly' },
       { ic: '🧭', title: 'Sir A. GPS Sovereign Navigation ($79 Lifetime)', sub: 'Private family/fleet map, offline routing & SiraOrbit mesh', tag: 'Product', href: root + 'product/?id=gps-lifetime' },
-      { ic: '📐', title: 'Technical Specification & Audit Proof (v10.0 LTS)', sub: 'SiraCore™ C17, SiraEngine™ 1.0, SQOV-1024 & 35/35 QA Gates', tag: 'Specs', href: root + 'siraos/' },
+      { ic: '📐', title: 'Technical Specification & Audit Proof (v10.0 LTS)', sub: 'SiraCore™ C17, SiraEngine™ 1.0, SQOV-1024 & 38/38 QA Gates', tag: 'Specs', href: root + 'siraos/' },
       { ic: '🤝', title: 'Partner, OEM Preload & Equity Shareholder Portal', sub: 'Apply as a hardware OEM, enterprise reseller, or strategic investor', tag: 'Partner', href: root + 'partners/' },
       { ic: '👤', title: 'Founder Profile — Nosakhare Alex Usiomoifo (Sir A)', sub: 'Chief Operating System Architect · Sir A Studios & NT Network Solutions', tag: 'Founder', href: root + 'founder/' },
       { ic: '🔐', title: 'My Sir A Account Dashboard', sub: 'Manage licenses, subscriptions, orders, downloads & renewals', tag: 'Account', href: root + 'account/' },
       { ic: '📊', title: 'Interactive 12-Slide Investor Pitch Deck', sub: 'Valuation, TAM, OEM roadmap & sovereign revenue streams', tag: 'Deck', href: root + 'deck/' },
-      { ic: '💿', title: 'Download Free siraOS 10 Kibo (10.0.6 LTS) Signed ISO (233.5 MB)', sub: 'Direct GitHub Releases UEFI Secure Boot universal ISO (x86_64 & ARM64)', tag: 'Download', href: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso' },
+      { ic: '💿', title: 'Download Free siraOS 10 Kibo (10.0.7 LTS) Signed ISO (233.5 MB)', sub: 'Direct GitHub Releases UEFI Secure Boot universal ISO (x86_64 & ARM64)', tag: 'Download', href: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso' },
       { ic: '💬', title: 'Direct Contact & Live WhatsApp Support (Sir A)', sub: 'Email nosa.telecom@msn.com or open WhatsApp +234 803 448 4045', tag: 'Support', action: 'whatsapp' }
     ];
 
@@ -2643,7 +2643,7 @@
     overlay.innerHTML = `
       <div class="sira-cmdk-modal">
         <div class="sira-cmdk-head">
-          <span>✦ SiraQuantum Web Navigator · siraOS 10 Kibo (10.0.6 LTS) Ecosystem</span>
+          <span>✦ SiraQuantum Web Navigator · siraOS 10 Kibo (10.0.7 LTS) Ecosystem</span>
           <button type="button" class="sira-cmdk-esc" id="siraCmdkClose">Esc</button>
         </div>
         <div class="sira-cmdk-searchwrap">
@@ -2668,7 +2668,7 @@
       closeCmdk();
       if (!item) return;
       if (item.action === 'whatsapp') {
-        window.open('https://wa.me/2348034484045?text=' + encodeURIComponent('Hello Sir A, I am exploring siraOS 10 Kibo (10.0.6 LTS) on the official site.'), '_blank', 'noopener');
+        window.open('https://wa.me/2348034484045?text=' + encodeURIComponent('Hello Sir A, I am exploring siraOS 10 Kibo (10.0.7 LTS) on the official site.'), '_blank', 'noopener');
       } else if (item.href) {
         window.location.href = item.href;
       }
