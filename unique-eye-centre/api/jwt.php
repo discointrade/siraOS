@@ -25,7 +25,7 @@ class UecJwt
         $header = ['alg' => 'HS256', 'typ' => 'JWT'];
         $payload['iat'] = $now;
         $payload['exp'] = $now + $ttl;
-        $payload['iss'] = 'uniqueeyecentreltd.com';
+        $payload['iss'] = 'uniqueeyecentres.com';
 
         $h = self::b64uEncode(json_encode($header, JSON_UNESCAPED_SLASHES));
         $p = self::b64uEncode(json_encode($payload, JSON_UNESCAPED_SLASHES));

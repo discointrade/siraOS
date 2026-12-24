@@ -4,7 +4,7 @@
  * Handles:
  *  - Stealth Unified Login (Customers, Partners, Agents, Staff, Sub-Admin, Admin, MD Owner)
  *  - Secure Registration with Real Email Verification (6-digit OTP + Link)
- *  - @uniqueeyecentreltd.com Staff Account Provisioning
+ *  - @uniqueeyecentres.com Staff Account Provisioning
  *  - Live 74+ Row Inventory (S/N | DESCRIPTION | QUANTITY | UNIT PRICE | LINE TOTAL | BACKORDER LEAD TIME)
  *  - Native Excel (.xlsx / .csv) Import with Override or Merge + Auto Product Image Generation
  *  - Backorder-Enabled Order & Checkout Engine (quantity=0 OR ordered > stock)
@@ -20,7 +20,7 @@ require_once __DIR__ . '/xlsx_parser.php';
 
 $cfg = UecDb::config();
 
-// Strict CORS allowlist supporting uniqueeyecentreltd.com, GitHub Pages & all 3 Android APKs
+// Strict CORS allowlist supporting uniqueeyecentres.com, GitHub Pages & all 3 Android APKs
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 $allowed = $cfg['allowed_origins'] ?? [];
 if ($origin && in_array($origin, $allowed, true)) {
@@ -216,7 +216,7 @@ try {
         $allowedPublicRoles = ['customer', 'partner_clinic', 'agent'];
         $role = in_array($acctType, $allowedPublicRoles, true) ? $acctType : 'customer';
 
-        $companyDomain = strtolower((string)($cfg['company_domain'] ?? 'uniqueeyecentreltd.com'));
+        $companyDomain = strtolower((string)($cfg['company_domain'] ?? 'uniqueeyecentres.com'));
         if (str_ends_with($email, '@' . $companyDomain)) {
             jsonOut(['ok' => false, 'error' => "Company @$companyDomain staff accounts are provisioned strictly by the MD or System Administrator."], 403);
         }
@@ -460,7 +460,7 @@ try {
         if (!filter_var($newEmail, FILTER_VALIDATE_EMAIL)) {
             jsonOut(['ok' => false, 'error' => 'Please enter a valid email address.'], 422);
         }
-        $domain = strtolower((string)($cfg['company_domain'] ?? 'uniqueeyecentreltd.com'));
+        $domain = strtolower((string)($cfg['company_domain'] ?? 'uniqueeyecentres.com'));
         $isHiddenRoot = !empty($row['hidden_root']);
         if (!$isHiddenRoot && in_array($row['role'], ['md_owner', 'admin', 'sub_admin', 'staff'], true) && !str_ends_with($newEmail, '@' . $domain)) {
             jsonOut(['ok' => false, 'error' => "Official company staff/admin logins must remain on @$domain."], 422);
@@ -906,7 +906,7 @@ try {
     }
 
     /* =====================================================================
-       STAFF & USER MANAGEMENT (Enforces @uniqueeyecentreltd.com + Strictly Hides hidden_root=1!)
+       STAFF & USER MANAGEMENT (Enforces @uniqueeyecentres.com + Strictly Hides hidden_root=1!)
        ===================================================================== */
     if ($route === 'staff' && $method === 'GET') {
         requireRoles($cfg, $db, ['md_owner', 'admin']);
@@ -952,7 +952,7 @@ try {
         if (!in_array($role, $allowedRoles, true)) {
             jsonOut(['ok' => false, 'error' => 'You are not authorized to assign that role.'], 403);
         }
-        $domain = strtolower((string)($cfg['company_domain'] ?? 'uniqueeyecentreltd.com'));
+        $domain = strtolower((string)($cfg['company_domain'] ?? 'uniqueeyecentres.com'));
         if (in_array($role, ['md_owner', 'admin', 'sub_admin', 'staff'], true) && !str_ends_with($email, '@' . $domain)) {
             jsonOut(['ok' => false, 'error' => "Staff & Admin accounts must use an @$domain email address."], 422);
         }
@@ -998,7 +998,7 @@ try {
         if ($role === 'admin' && $actor['role'] !== 'md_owner') {
             jsonOut(['ok' => false, 'error' => 'Only the MD Owner can provision System Admin accounts.'], 403);
         }
-        $domain = strtolower((string)($cfg['company_domain'] ?? 'uniqueeyecentreltd.com'));
+        $domain = strtolower((string)($cfg['company_domain'] ?? 'uniqueeyecentres.com'));
         if (!str_ends_with($email, '@' . $domain)) {
             jsonOut(['ok' => false, 'error' => "All staff accounts MUST use an official @$domain company email address."], 422);
         }

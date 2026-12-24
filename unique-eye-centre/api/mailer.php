@@ -9,7 +9,7 @@ class UecMailer
 {
     public static function sendHtml(array $cfg, string $to, string $subject, string $htmlBody): array
     {
-        $from = $cfg['mail_from'] ?? 'noreply@uniqueeyecentreltd.com';
+        $from = $cfg['mail_from'] ?? 'noreply@uniqueeyecentres.com';
         $fromName = $cfg['mail_from_name'] ?? 'Unique Eye Centre Limited';
 
         // Try direct SMTP if configured with password
@@ -63,12 +63,12 @@ class UecMailer
         };
 
         $read();
-        $cmd('EHLO uniqueeyecentreltd.com');
+        $cmd('EHLO uniqueeyecentres.com');
         if ($port === 587) {
             $resp = $cmd('STARTTLS');
             if (str_starts_with($resp, '220')) {
                 @stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT);
-                $cmd('EHLO uniqueeyecentreltd.com');
+                $cmd('EHLO uniqueeyecentres.com');
             }
         }
         $cmd('AUTH LOGIN');
@@ -95,7 +95,7 @@ class UecMailer
 
     public static function sendVerificationEmail(array $cfg, string $to, string $name, string $code, string $token): array
     {
-        $siteUrl = rtrim((string)($cfg['site_url'] ?? 'https://uniqueeyecentreltd.com'), '/');
+        $siteUrl = rtrim((string)($cfg['site_url'] ?? 'https://uniqueeyecentres.com'), '/');
         $verifyLink = "$siteUrl/?verify_email=" . urlencode($to) . "&verify_token=" . urlencode($token);
         $safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
         $html = <<<HTML

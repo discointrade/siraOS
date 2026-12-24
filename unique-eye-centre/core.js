@@ -57,7 +57,7 @@
     frontDeskPhone: '0805 619 9083',
     whatsappNumber: '2348033466876',
     email: 'uniqueeyecustomerservice@gmail.com',
-    domainEmail: 'info@uniqueeyecentreltd.com',
+    domainEmail: 'info@uniqueeyecentres.com',
     ratingText: '4.2 / 5.0',
     facebookUrl: 'https://www.facebook.com/p/Unique-Eye-Centre-Ltd-100075623210430/',
     instagramUrl: 'https://www.instagram.com/uniqueeyecentrecares/reels/',
@@ -796,7 +796,7 @@
     const desc = `Ref: ${apt.ref}\nClient: ${apt.name}\nPhone: ${apt.phone}\nHotline: ${SITE_CONFIG.frontDeskPhone}`;
     const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${dt.start}/${dt.end}&details=${encodeURIComponent(desc)}&location=${encodeURIComponent(location)}`;
     const outlookUrl = `https://outlook.live.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(title)}&startdt=${encodeURIComponent(dt.startIso)}&enddt=${encodeURIComponent(dt.endIso)}&body=${encodeURIComponent(desc)}&location=${encodeURIComponent(location)}`;
-    const icsContent = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Unique Eye Centre Limited//EN', 'BEGIN:VEVENT', `UID:${apt.ref}@uniqueeyecentreltd.com`, `DTSTAMP:${dt.start}`, `DTSTART:${dt.start}`, `DTEND:${dt.end}`, `SUMMARY:${title}`, `LOCATION:${location}`, 'STATUS:CONFIRMED', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const icsContent = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Unique Eye Centre Limited//EN', 'BEGIN:VEVENT', `UID:${apt.ref}@uniqueeyecentres.com`, `DTSTAMP:${dt.start}`, `DTSTART:${dt.start}`, `DTEND:${dt.end}`, `SUMMARY:${title}`, `LOCATION:${location}`, 'STATUS:CONFIRMED', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     return { googleUrl, outlookUrl, icsContent };
   }
 
@@ -1571,7 +1571,7 @@
     mountShell
   };
 
-  // Load Welcome Preloader & Luxury Cookie Consent from local self-contained asset (works on BOTH uniqueeyecentreltd.com & GitHub Pages!)
+  // Load Welcome Preloader & Luxury Cookie Consent from local self-contained asset (works on BOTH uniqueeyecentres.com & GitHub Pages!)
   if (!document.getElementById('siraWelcomeCookieScript')) {
     const sws = document.createElement('script');
     sws.id = 'siraWelcomeCookieScript';
