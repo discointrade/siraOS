@@ -1219,11 +1219,82 @@
       `;
     }
 
-    function pushAudit(acc, event, kind) {
+    function detectBrowserDeviceLabel() {
+      const ua = navigator.userAgent || '';
+      const os = /iPhone/i.test(ua) ? 'iPhone' : (/iPad/i.test(ua) ? 'iPad' : (/Android/i.test(ua) ? 'Android' : (/Macintosh|Mac OS/i.test(ua) ? 'macOS' : (/Windows/i.test(ua) ? 'Windows' : (/Linux/i.test(ua) ? 'siraOS / Linux' : 'Desktop')))));
+      const br = /SirA/i.test(ua) ? 'Sir A Browser' : (/Edg\//i.test(ua) ? 'Edge' : (/Chrome\//i.test(ua) ? 'Chrome' : (/Firefox\//i.test(ua) ? 'Firefox' : (/Safari\//i.test(ua) ? 'Safari' : 'Browser'))));
+      return os + ' · ' + br;
+    }
+
+    function fmtDurSec(sec) {
+      const s = Math.max(0, Math.round(Number(sec || 0)));
+      if (s < 60) return s + 's';
+      const m = Math.floor(s / 60), rs = s % 60;
+      if (m < 60) return m + 'm ' + rs + 's';
+      const h = Math.floor(m / 60), rm = m % 60;
+      return h + 'h ' + rm + 'm';
+    }
+
+    function recordSessionStart(acc, actorEmail, actorRole, note) {
       if (!acc) return;
-      acc.activityLog = acc.activityLog || [];
-      acc.activityLog.unshift({ ts: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC', event, kind: kind || 'info' });
-      if (acc.activityLog.length > 25) acc.activityLog.length = 25;
+      acc.sessionHistory = Array.isArray(acc.sessionHistory) ? acc.sessionHistory : [];
+      const nowIso = new Date().toISOString();
+      const sid = 'shs_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      acc.currentSessionId = sid;
+      acc.sessionHistory.unshift({
+        id: sid,
+        actorEmail: actorEmail || acc.email,
+        actorRole: actorRole || (acc.isRootAdmin ? 'WHM Root' : (acc.tier === 'whm' ? 'Admin' : 'Client Owner')),
+        device: detectBrowserDeviceLabel(),
+        loginAt: nowIso.slice(0, 19).replace('T', ' ') + ' UTC',
+        loginMs: Date.now(),
+        logoutAt: '',
+        lastActiveAt: nowIso.slice(0, 19).replace('T', ' ') + ' UTC',
+        durationSec: 0,
+        status: 'active',
+        reason: note || 'Signed in'
+      });
+      if (acc.sessionHistory.length > 80) acc.sessionHistory.length = 80;
+    }
+
+    function recordSessionEnd(acc, reason) {
+      if (!acc || !Array.isArray(acc.sessionHistory)) return;
+      const nowIso = new Date().toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
+      const active = acc.sessionHistory.find((s) => s.id === acc.currentSessionId && s.status === 'active') || acc.sessionHistory.find((s) => s.status === 'active');
+      if (active) {
+        active.status = 'ended';
+        active.logoutAt = nowIso;
+        active.lastActiveAt = nowIso;
+        active.durationSec = active.loginMs ? Math.max(1, Math.round((Date.now() - active.loginMs) / 1000)) : 0;
+        active.reason = reason || 'Signed out cleanly';
+      }
+      acc.currentSessionId = '';
+    }
+
+    function pushAudit(acc, event, kind, actorOverride) {
+      if (!acc) return;
+      const nowStr = new Date().toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
+      acc.activityLog = Array.isArray(acc.activityLog) ? acc.activityLog : [];
+      const actor = actorOverride || (isWebmasterSession() && ui.impersonatedFromRoot ? WEBMASTER_EMAIL + ' (Webmaster Root)' : acc.email);
+      const role = isWebmasterSession() && ui.impersonatedFromRoot ? 'Webmaster Root' : (acc.isRootAdmin ? 'WHM Root' : 'Client Admin');
+      const severity = (kind === 'security' || /fail|revok|reset|suspend|delete/i.test(String(event || ''))) ? 'warning' : 'info';
+      acc.activityLog.unshift({
+        ts: nowStr,
+        event,
+        kind: kind || 'info',
+        actor,
+        role,
+        device: detectBrowserDeviceLabel(),
+        severity
+      });
+      if (acc.activityLog.length > 200) acc.activityLog.length = 200;
+      if (Array.isArray(acc.sessionHistory)) {
+        const curS = acc.sessionHistory.find((s) => s.id === acc.currentSessionId && s.status === 'active');
+        if (curS) {
+          curS.lastActiveAt = nowStr;
+          if (curS.loginMs) curS.durationSec = Math.max(0, Math.round((Date.now() - curS.loginMs) / 1000));
+        }
+      }
     }
 
     const ui = {
@@ -1561,16 +1632,21 @@
           ui.impersonatedFromRoot = false;
           ui.impersonatedEmail = '';
           setWebmasterSessionSecret(pw);
-          pushAudit(wmAcc, 'Webmaster Root authenticated (Direct Access & Cross-Client Auto-SSO Active)', 'security');
+          recordSessionStart(wmAcc, email, 'Webmaster Root', 'Direct Root Login');
+          pushAudit(wmAcc, 'Webmaster Root authenticated (Direct Access & Cross-Client Auto-SSO Active)', 'auth', email);
           showToast('👑 Signed in as Sir A Webmaster Root — Auto-Login to all client control panels & backends active!');
         } else if (existing) {
           if (existing.passwordHash && hashStr(pw) !== existing.passwordHash) {
+            pushAudit(existing, 'Failed sign-in attempt (incorrect password)', 'security', email);
+            saveStore();
             return showToast('Incorrect password. Click "Forgot password?" to recover your account.');
           }
           setWebmasterSessionSecret('');
           ui.impersonatedFromRoot = false;
           ui.impersonatedEmail = '';
           store.user = email;
+          recordSessionStart(existing, email, existing.isRootAdmin ? 'WHM Root' : 'Client Owner', 'Signed in via Portal');
+          pushAudit(existing, 'Signed in to SiraHost Cloud Control Panel (' + detectBrowserDeviceLabel() + ')', 'auth', email);
           showToast('Signed in to SiraHost Cloud Control Panel!');
         } else {
           return showToast('No registered SiraHost account found for ' + email + '. Click "Create Account" to register.');
@@ -3670,9 +3746,68 @@
                 ${u.branches ? `<strong>Branches:</strong> ${esc(u.branches)}<br>` : ''}
                 <strong>Security Question Status:</strong> <span class="pill ${u.securityQuestion ? 'pill-green' : 'pill-amber'}">${u.securityQuestion ? 'Configured ✓' : 'Not Set'}</span>
               </div>
-              <h4 style="margin:14px 0 8px;font-size:0.95rem;font-weight:840;">📋 Live Security &amp; Session Activity Log</h4>
-              <div style="display:flex;flex-direction:column;gap:6px;max-height:210px;overflow-y:auto;">
-                ${logs.map((l) => `<div class="audit-row"><span style="font-weight:650;">${esc(l.event)}</span><span style="font-size:10.8px;color:var(--muted);white-space:nowrap;">${esc(l.ts)}</span></div>`).join('') || '<div class="audit-row">No security events recorded yet.</div>'}
+              <h4 style="margin:14px 0 8px;font-size:0.95rem;font-weight:840;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span>🕒 Login / Logout Session History (${(u.sessionHistory || []).length})</span>
+                <button class="btn btn-sm" onclick="window._sh.exportAuditCsv()">⬇ Export Full CSV Audit</button>
+              </h4>
+              <div style="overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin-bottom:14px;">
+                <table style="width:100%;border-collapse:collapse;font-size:11.5px;">
+                  <thead>
+                    <tr style="background:var(--card-alt);text-align:left;">
+                      <th style="padding:8px 10px;">Account / Role</th>
+                      <th style="padding:8px 10px;">Device</th>
+                      <th style="padding:8px 10px;">Login Time</th>
+                      <th style="padding:8px 10px;">Logout / Active</th>
+                      <th style="padding:8px 10px;">Duration</th>
+                      <th style="padding:8px 10px;">Status</th>
+                      <th style="padding:8px 10px;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${(u.sessionHistory || []).slice(0, 25).map((s) => {
+                      const isAct = s.status === 'active';
+                      const dur = isAct && s.loginMs ? fmtDurSec((Date.now() - s.loginMs) / 1000) : fmtDurSec(s.durationSec || 0);
+                      return `<tr style="border-top:1px solid var(--border);">
+                        <td style="padding:7px 10px;"><strong>${esc(s.actorEmail || u.email)}</strong><div style="font-size:10.3px;color:var(--muted);">${esc(s.actorRole || 'Client')}</div></td>
+                        <td style="padding:7px 10px;">${esc(s.device || 'Browser')}</td>
+                        <td style="padding:7px 10px;white-space:nowrap;">${esc(s.loginAt || '—')}</td>
+                        <td style="padding:7px 10px;white-space:nowrap;">${isAct ? '<span style="color:var(--green);font-weight:750;">Active Now</span>' : esc(s.logoutAt || 'Ended')}</td>
+                        <td style="padding:7px 10px;font-weight:750;white-space:nowrap;">${esc(dur)}</td>
+                        <td style="padding:7px 10px;"><span class="pill ${isAct ? 'pill-green' : 'pill-amber'}">${isAct ? '● Active' : esc(s.reason || 'Signed Out')}</span></td>
+                        <td style="padding:7px 10px;">${isAct ? `<button class="btn btn-sm" style="padding:3px 8px;font-size:10.5px;color:var(--red);" onclick="window._sh.revokePortalSession('${esc(s.id)}')">Revoke</button>` : '—'}</td>
+                      </tr>`;
+                    }).join('') || '<tr><td colspan="7" style="padding:12px;text-align:center;color:var(--muted);">No login sessions recorded yet.</td></tr>'}
+                  </tbody>
+                </table>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 8px;">
+                <h4 style="margin:0;font-size:0.95rem;font-weight:840;">📋 Complete Account, Staff &amp; Security Activity Log (${logs.length})</h4>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <input class="input" style="padding:5px 10px;font-size:11.5px;width:185px;" placeholder="Filter actions or actor..." value="${esc(ui.auditSearch || '')}" oninput="window._sh.setAuditFilter('search', this.value)" />
+                  <select class="input" style="padding:5px 10px;font-size:11.5px;width:130px;" onchange="window._sh.setAuditFilter('cat', this.value)">
+                    <option value="all" ${(ui.auditCat || 'all') === 'all' ? 'selected' : ''}>All Categories</option>
+                    <option value="auth" ${ui.auditCat === 'auth' ? 'selected' : ''}>Sign-Ins / Outs</option>
+                    <option value="security" ${ui.auditCat === 'security' ? 'selected' : ''}>Security</option>
+                    <option value="dns" ${ui.auditCat === 'dns' ? 'selected' : ''}>DNS &amp; SSL</option>
+                    <option value="mail" ${ui.auditCat === 'mail' ? 'selected' : ''}>SiraMail</option>
+                    <option value="info" ${ui.auditCat === 'info' ? 'selected' : ''}>Operations</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto;">
+                ${logs.filter((l) => {
+                  const q = (ui.auditSearch || '').toLowerCase();
+                  const c = ui.auditCat || 'all';
+                  if (c !== 'all' && (l.kind || 'info') !== c) return false;
+                  if (q && !(String(l.event || '') + ' ' + String(l.actor || '') + ' ' + String(l.role || '')).toLowerCase().includes(q)) return false;
+                  return true;
+                }).map((l) => `<div class="audit-row" style="${l.severity === 'warning' ? 'border-color:rgba(220,38,38,0.35);background:rgba(254,242,242,0.55);' : ''}">
+                  <div style="min-width:0;">
+                    <div style="font-weight:680;">${esc(l.event)}</div>
+                    <div style="font-size:10.5px;color:var(--muted);">${esc(l.actor || u.email)} · ${esc(l.role || 'Account')}${l.device ? ' · ' + esc(l.device) : ''} · <span style="text-transform:uppercase;font-weight:750;">${esc(l.kind || 'info')}</span></div>
+                  </div>
+                  <span style="font-size:10.6px;color:var(--muted);white-space:nowrap;">${esc(l.ts)}</span>
+                </div>`).join('') || '<div class="audit-row">No matching audit events recorded yet.</div>'}
               </div>
             </div>
           </div>
@@ -3946,7 +4081,57 @@
         showToast('🔄 Reset ' + key + ' to initial password — mandatory password & security Q&A armed on next login!');
         render();
       },
+      setAuditFilter(key, val) {
+        if (key === 'search') ui.auditSearch = String(val || '');
+        if (key === 'cat') ui.auditCat = String(val || 'all');
+        render();
+      },
+      revokePortalSession(sid) {
+        const u = curUser();
+        if (!u || !Array.isArray(u.sessionHistory)) return;
+        const target = u.sessionHistory.find((s) => s.id === sid);
+        if (target && target.status === 'active') {
+          const nowStr = new Date().toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
+          target.status = 'ended';
+          target.logoutAt = nowStr;
+          target.durationSec = target.loginMs ? Math.max(1, Math.round((Date.now() - target.loginMs) / 1000)) : 0;
+          target.reason = 'Revoked by Admin';
+          pushAudit(u, 'Revoked control panel session ' + sid.slice(0, 10) + ' (duration: ' + fmtDurSec(target.durationSec) + ')', 'security');
+          saveStore();
+          showToast('Session revoked & logout timestamp recorded.');
+          render();
+        }
+      },
+      exportAuditCsv() {
+        const u = curUser();
+        if (!u) return;
+        const escCsv = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+        const lines = [
+          'RECORD_TYPE,LOGIN_OR_TIMESTAMP,LOGOUT_AT,DURATION,ACTOR,ROLE,CATEGORY_OR_STATUS,DETAIL,DEVICE',
+          ...(u.sessionHistory || []).map((s) => [
+            'SESSION', s.loginAt || '', s.logoutAt || (s.status === 'active' ? 'ACTIVE_NOW' : 'Ended'),
+            fmtDurSec(s.status === 'active' && s.loginMs ? (Date.now() - s.loginMs) / 1000 : (s.durationSec || 0)),
+            s.actorEmail || u.email, s.actorRole || 'Client', s.status === 'active' ? 'ACTIVE' : 'ENDED',
+            s.reason || '', s.device || ''
+          ].map(escCsv).join(',')),
+          ...(u.activityLog || []).map((l) => [
+            'ACTIVITY', l.ts || '', '', '', l.actor || u.email, l.role || 'Account',
+            String(l.kind || 'info').toUpperCase(), l.event || '', l.device || ''
+          ].map(escCsv).join(','))
+        ];
+        pushAudit(u, 'Exported Complete Access & Activity Audit CSV Report', 'security');
+        saveStore();
+        window._sh.downloadText((u.email.replace(/[^a-z0-9]/gi, '_') || 'sirahost') + '-audit-report-' + new Date().toISOString().slice(0, 10) + '.csv', lines.join('\n'));
+        showToast('⬇ Downloaded Complete Access & Activity Audit CSV!');
+      },
       logout() {
+        const activeAcc = curUser();
+        if (activeAcc) {
+          recordSessionEnd(activeAcc, 'Signed out cleanly');
+          const lastS = (activeAcc.sessionHistory || [])[0];
+          const durTxt = lastS ? (' · Duration: ' + fmtDurSec(lastS.durationSec || 0)) : '';
+          pushAudit(activeAcc, 'Signed out of SiraHost Cloud Control Panel' + durTxt, 'auth');
+        }
         store.user = null;
         ui.activeDomainId = null;
         ui.impersonatedFromRoot = false;

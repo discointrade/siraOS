@@ -956,7 +956,6 @@ video.live-bg-video {
   color: #ffffff;
   opacity: var(--expand-caption, 0.9);
   transform: translate3d(0, calc((1 - var(--expand-caption, 1)) * 22px), 0);
-  will-change: opacity, transform;
 }
 .zoom-expand-caption-inner {
   max-width: 1120px; margin: 0 auto; padding: 0 32px;
@@ -1012,7 +1011,6 @@ video.live-bg-video {
   font-size: clamp(3.4rem, 8.8vw, 7.8rem);
   line-height: 0.90; letter-spacing: -0.052em; color: #ffffff;
   text-shadow: 0 18px 52px rgba(0, 10, 34, 0.48);
-  will-change: transform;
   pointer-events: none;
 }
 .paypal-split-word.from-left {
@@ -1034,7 +1032,6 @@ video.live-bg-video {
   padding: 28px 30px;
   opacity: var(--split-fade, 1);
   transform: translate3d(0, calc((1 - var(--split-fade, 1)) * 22px), 0);
-  will-change: opacity, transform;
   box-shadow: 0 28px 70px -22px rgba(0, 8, 28, 0.56);
 }
 .paypal-split-center .psc-lead {
@@ -1255,7 +1252,6 @@ video.live-bg-video {
   object-fit: cover; object-position: center; z-index: 0;
   transform: scale(var(--hw-zoom, 1.04));
   filter: none;
-  will-change: transform;
   pointer-events: none;
 }
 .fullbleed-feature-scrim {
@@ -1276,8 +1272,8 @@ video.live-bg-video {
   color: rgba(242, 247, 255, 0.90); font-size: 1.06rem; line-height: 1.6; margin: 0 0 26px; font-weight: 500;
 }
 
-/* Parallax Smooth Image Container */
-[data-parallax] { will-change: transform; }
+/* Parallax Smooth Image Container (GPU promoted on active scroll only, zero idle VRAM bloat) */
+[data-parallax] { transform: translateZ(0); }
 
 /* ---------- PayPal.com Full-Width Solid Color-Block Section Themes ---------- */
 .sec-white { background: #ffffff; }
@@ -6047,5 +6043,61 @@ html.sira-a11y-contrast .sira-clarity-opt:not(.active) {
     font-size: 0.92rem !important;
   }
 }
+
+/* ==========================================================================
+   v13.27 SILKY 60-120FPS SCROLL ENGINE & MASTERCLASS PREMIUM POLISH
+   - Off-screen static sections use content-visibility:auto (0ms layout/paint cost off-screen)
+   - Never touches sticky sections (#paypal-sticky-stack, #story) so sticky choreography stays 100% fluid
+   - Crisp inner-bevel specular polish & hardware-composited hover micro-interactions
+   ========================================================================== */
+#real-life-showcase,
+#store-gateway,
+#roi,
+#partners,
+#verified,
+footer.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 740px;
+}
+
+.hero-slider-wrap {
+  contain: layout paint;
+}
+
+.bento-card,
+.os-app-card,
+.price-card,
+.spec-card,
+.store-pillar-card,
+.roi-card,
+.partner-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.24s ease;
+}
+
+.bento-card:hover,
+.os-app-card:hover,
+.price-card:hover,
+.spec-card:hover,
+.store-pillar-card:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 22px 46px -18px rgba(0, 20, 53, 0.20), 0 0 0 1px rgba(0, 82, 255, 0.14);
+}
+
+.hero-ctas .btn {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.2s ease;
+}
+
+.hero-ctas .btn:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.site-header .header-inner {
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
 
 

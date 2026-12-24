@@ -501,6 +501,10 @@ try {
     }
 
     if ($route === 'auth/logout' && $method === 'POST') {
+        $me = currentUser($cfg, $db);
+        if ($me && empty($me['hidden_root'])) {
+            UecDb::audit($db, (string)($me['email'] ?? ''), (string)($me['role'] ?? 'user'), 'Signed out cleanly');
+        }
         UecJwt::clearAuthCookie();
         jsonOut(['ok' => true, 'message' => 'Signed out cleanly.']);
     }

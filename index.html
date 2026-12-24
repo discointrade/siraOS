@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/siraos-bright.css?v=13.26">
+  <link rel="stylesheet" href="./assets/siraos-bright.css?v=13.27">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="siraOS · Sir A Studios">
   <meta property="og:title" content="siraOS 10 Kibo (10.0.7 LTS) — Sovereign Bare-Metal OS, siraTrade, PulseStudio &amp; Offline AI">
@@ -1343,7 +1343,7 @@
     </div>
   </div>
 
-  <script src="./assets/siraos-commerce.js?v=13.22"></script>
+  <script src="./assets/siraos-commerce.js?v=13.27"></script>
   <script>
     // 0. PAYPAL-STYLE INTERACTIVE BOOT / MIGRATE MODE SWITCHER
     function setTransferMode(mode, btn) {
@@ -1353,11 +1353,12 @@
       const target = document.getElementById('transferPane-' + mode);
       if (target) target.classList.add('active');
     }
-    // 1. FULL-WIDTH COLORFUL HERO SLIDER CONTROLLER (Continuous Infinite Loop + Pill Dock)
+    // 1. FULL-WIDTH COLORFUL HERO SLIDER CONTROLLER (Continuous Infinite Loop + Offscreen Auto-Pause)
     const heroSlides = Array.from(document.querySelectorAll('#heroSlider .hero-slide'));
     const heroPills = Array.from(document.querySelectorAll('#heroSlider .slider-pill'));
     let heroIdx = 0;
     let heroTimer = null;
+    let heroInView = true;
 
     function goHeroSlide(idx) {
       if (!heroSlides.length) return;
@@ -1368,19 +1369,38 @@
     }
     function restartHeroAuto() {
       clearInterval(heroTimer);
-      heroTimer = setInterval(() => { goHeroSlide(heroIdx + 1); }, 4400);
+      if (!heroInView || document.hidden) return;
+      heroTimer = setInterval(() => {
+        if (!heroInView || document.hidden) return;
+        goHeroSlide(heroIdx + 1);
+      }, 4400);
     }
     const sliderEl = document.getElementById('heroSlider');
     if (sliderEl) {
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          heroInView = Boolean(entries[0] && entries[0].isIntersecting);
+          if (heroInView) restartHeroAuto();
+          else { clearInterval(heroTimer); heroTimer = null; }
+        }, { threshold: 0.02 }).observe(sliderEl);
+      }
       restartHeroAuto();
     }
 
-    // 2. ZERO-SKIP, ZERO-FLICKER Nearest-to-Center Sticky Story Sync
+    // 2. ZERO-SKIP, ZERO-REFLOW Nearest-to-Center Sticky Story Sync (Cached Offset Geometry!)
     const storySteps = Array.from(document.querySelectorAll('#storySteps .story-step'));
     const storyLayers = Array.from(document.querySelectorAll('#storyDeck .story-layer'));
     const storyTitleEl = document.getElementById('storyFrameTitle');
     let activeStoryIdx = 0;
+    let storyStepMids = [];
 
+    function cacheStoryStepGeometry() {
+      const sy = window.scrollY || window.pageYOffset || 0;
+      storyStepMids = storySteps.map((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top + sy + r.height * 0.5;
+      });
+    }
     function setStoryStep(idx) {
       if (idx === activeStoryIdx || idx < 0 || idx >= storySteps.length) return;
       activeStoryIdx = idx;
@@ -1395,21 +1415,24 @@
     if (storySectionEl && 'IntersectionObserver' in window) {
       new IntersectionObserver((entries) => {
         storyInView = Boolean(entries[0] && entries[0].isIntersecting);
+        if (storyInView && !storyStepMids.length) cacheStoryStepGeometry();
       }, { rootMargin: '120px 0px' }).observe(storySectionEl);
     } else {
       storyInView = true;
     }
+    window.addEventListener('resize', () => { storyStepMids = []; }, { passive: true });
+    window.addEventListener('load', cacheStoryStepGeometry, { once: true });
     window.addEventListener('scroll', () => {
       if (storyTick || !storySteps.length || !storyInView) return;
       storyTick = true;
       requestAnimationFrame(() => {
-        const targetY = window.innerHeight * 0.42;
+        if (!storyStepMids.length) cacheStoryStepGeometry();
+        const sy = window.scrollY || window.pageYOffset || 0;
+        const targetAbsY = sy + window.innerHeight * 0.42;
         let bestIdx = activeStoryIdx;
         let bestDist = Infinity;
-        for (let i = 0; i < storySteps.length; i++) {
-          const rect = storySteps[i].getBoundingClientRect();
-          const mid = rect.top + rect.height * 0.5;
-          const dist = Math.abs(mid - targetY);
+        for (let i = 0; i < storyStepMids.length; i++) {
+          const dist = Math.abs(storyStepMids[i] - targetAbsY);
           if (dist < bestDist) {
             bestDist = dist;
             bestIdx = i;
