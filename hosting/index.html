@@ -221,7 +221,11 @@
     .pm-card.is-default { border-color: rgba(10,132,255,0.45); background: linear-gradient(145deg, var(--card), var(--accent-soft)); }
     .card.wallet-hero { background: linear-gradient(135deg, #061538 0%, #0d2b6b 55%, #0052ff 100%); color: #ffffff; border: 1px solid rgba(56,189,248,0.34); box-shadow: 0 18px 42px rgba(6,21,56,0.28); }
     .card.wallet-hero .field-lbl { color: #bae6fd; }
+    .card.wallet-hero .btn { background: rgba(255, 255, 255, 0.16); color: #ffffff; border-color: rgba(255, 255, 255, 0.34); }
+    .card.wallet-hero .btn:hover { background: rgba(255, 255, 255, 0.26); color: #ffffff; border-color: rgba(255, 255, 255, 0.52); }
+    .card.wallet-hero .btn-live { background: linear-gradient(135deg, #15803d, #10b981); border-color: rgba(255, 255, 255, 0.24); }
     .card.wallet-hero input::placeholder { color: rgba(224,242,254,0.75); }
+    .kpi-grid .card { overflow-wrap: anywhere; word-break: break-word; }
     a { color: var(--accent); text-decoration: none; }
     code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; background: var(--accent-soft); padding: 2px 6px; border-radius: 6px; }
     button, input, select, textarea { font-family: inherit; }
@@ -2732,11 +2736,11 @@
               </div>
             ` : `
               <div class="card-alt" style="margin-bottom:14px;">
-                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>Target Domain</span><strong>🌐 ${esc(w.domain)} (Default NS: ns1/ns2.sirahost.cloud)</strong></div>
-                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>Hosting Plan (${w.cycle})</span><strong>${esc(plan.name)} — ${money(planPrice)}</strong></div>
-                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>Data Center &amp; Stack</span><strong>${esc(REGIONS.find((r) => r.id === w.region).label)} · ${esc(w.stack)}</strong></div>
-                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>Selected Add-Ons (${w.addons.length})</span><strong>${money(addonsPrice)}</strong></div>
-                <div style="display:flex;justify-content:space-between;padding-top:10px;margin-top:8px;border-top:1px solid var(--border);font-size:1.12rem;"><strong>Total Due Today</strong><strong style="color:var(--green);">${money(total)}</strong></div>
+                <div style="display:flex;justify-content:space-between;gap:16px;margin-bottom:7px;flex-wrap:wrap;"><span>Target Domain</span><strong style="text-align:right;">🌐 ${esc(w.domain)} (Default NS: ns1/ns2.sirahost.cloud)</strong></div>
+                <div style="display:flex;justify-content:space-between;gap:16px;margin-bottom:7px;flex-wrap:wrap;"><span>Hosting Plan (${w.cycle})</span><strong style="text-align:right;">${esc(plan.name)} — ${money(planPrice)}</strong></div>
+                <div style="display:flex;justify-content:space-between;gap:16px;margin-bottom:7px;flex-wrap:wrap;"><span>Data Center &amp; Stack</span><strong style="text-align:right;">${esc(REGIONS.find((r) => r.id === w.region).label)} · ${esc(w.stack)}</strong></div>
+                <div style="display:flex;justify-content:space-between;gap:16px;margin-bottom:7px;flex-wrap:wrap;"><span>Selected Add-Ons (${w.addons.length})</span><strong style="text-align:right;">${money(addonsPrice)}</strong></div>
+                <div style="display:flex;justify-content:space-between;gap:16px;padding-top:10px;margin-top:8px;border-top:1px solid var(--border);font-size:1.12rem;"><strong>Total Due Today</strong><strong style="color:var(--green);">${money(total)}</strong></div>
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
                 <button class="btn" onclick="window._sh.wizSet('step',2)">← Edit Add-Ons</button>
@@ -3330,7 +3334,7 @@
               <h3 style="margin:0;font-size:1.12rem;font-weight:900;">SiraPanel Control Home — Isolated Feature Modules</h3>
               <div style="font-size:12px;color:var(--muted);">Click any active tool below to open its dedicated isolated settings workspace.${!hosted ? ' Hosting tools are shown in dimmed preview until hosting is active.' : ''}</div>
             </div>
-            <input class="input" style="max-width:270px;border-radius:999px;padding:8px 15px;" placeholder="🔍 Filter all 36 SiraPanel tools…" value="${esc(ui.cpanelSearch)}" oninput="window._sh.setCpanelSearch(this.value)" />
+            <input class="input" style="max-width:270px;border-radius:999px;padding:8px 15px;" placeholder="🔍 Filter all 37 SiraPanel tools…" value="${esc(ui.cpanelSearch)}" oninput="window._sh.setCpanelSearch(this.value)" />
           </div>
 
           <div style="display:flex;flex-direction:column;gap:16px;">
@@ -4462,16 +4466,16 @@
         { group: 'Domains & Account', items: [
           { id: 'dashboard', ico: svgIcon('home'), cls: 'ic-blue', label: 'Overview & Live Sites', locked: false },
           { id: 'domains', ico: svgIcon('globe'), cls: 'ic-teal', label: 'My Domains & DNS', badge: String(u.domains.length), locked: false },
-          { id: 'billing', ico: svgIcon('card'), cls: 'ic-blue', label: 'Billing, Wallet & Payments', badge: String(u.invoices.length), locked: false },
-          { id: 'store', ico: svgIcon('sparkle'), cls: 'ic-green', label: accHosted ? 'AI Domains, VPS & Plans' : 'Order Hosting & Domains', badge: '17', locked: false },
-          { id: 'account-security', ico: svgIcon('shield'), cls: 'ic-slate', label: 'Account Security & Recovery', locked: false },
-          { id: 'support', ico: svgIcon('headset'), cls: 'ic-teal', label: '24/7 Support Tickets', badge: String(u.tickets.length), locked: false }
+          { id: 'billing', ico: svgIcon('card'), cls: 'ic-blue', label: 'Billing & Payments', badge: String(u.invoices.length), locked: false },
+          { id: 'store', ico: svgIcon('sparkle'), cls: 'ic-green', label: accHosted ? 'Domains & VPS Store' : 'Order Hosting', badge: '17', locked: false },
+          { id: 'account-security', ico: svgIcon('shield'), cls: 'ic-slate', label: 'Account Security', locked: false },
+          { id: 'support', ico: svgIcon('headset'), cls: 'ic-teal', label: '24/7 Support', badge: String(u.tickets.length), locked: false }
         ]},
         { group: accHosted ? 'Web Hosting & Servers' : (accPending ? 'Web Hosting (Setup Pending)' : 'Web Hosting (Order to Unlock)'), items: [
           { id: 'hosting', ico: svgIcon('server'), cls: 'ic-coral', label: 'Web Hosting Panels', badge: accHosted ? String(hostedCount) : accLockBadge, locked: !accHosted },
-          { id: 'seo-social', ico: svgIcon('megaphone'), cls: 'ic-pink', label: 'SEO, Submit & Social', badge: accHosted ? 'AI' : accLockBadge, locked: !accHosted },
-          { id: 'providers', ico: svgIcon('plug'), cls: 'ic-amber', label: 'VPS, WHM & Reseller APIs', badge: accHosted ? 'VPS' : accLockBadge, locked: !accHosted },
-          ...(isWhm ? [{ id: 'whm', ico: svgIcon('building'), cls: 'ic-indigo', label: u.isRootAdmin ? 'SiraWHM Root Admin Center' : 'SiraWHM Client Accounts', badge: u.isRootAdmin ? 'ROOT' : String(u.whmAccounts.length), locked: false }] : [])
+          { id: 'seo-social', ico: svgIcon('megaphone'), cls: 'ic-pink', label: 'SEO & Social Studio', badge: accHosted ? 'AI' : accLockBadge, locked: !accHosted },
+          { id: 'providers', ico: svgIcon('plug'), cls: 'ic-amber', label: 'VPS & Reseller APIs', badge: accHosted ? 'VPS' : accLockBadge, locked: !accHosted },
+          ...(isWhm ? [{ id: 'whm', ico: svgIcon('building'), cls: 'ic-indigo', label: u.isRootAdmin ? 'SiraWHM Root Admin' : 'SiraWHM Accounts', badge: u.isRootAdmin ? 'ROOT' : String(u.whmAccounts.length), locked: false }] : [])
         ]}
       ];
 
@@ -4486,7 +4490,7 @@
           { id: 'overview', ico: svgIcon('home'), cls: 'ic-blue', label: 'SiraPanel Control Home', locked: false },
           { id: 'dns-zone', ico: svgIcon('globe'), cls: 'ic-blue', label: 'DNS Zone Editor', locked: false },
           { id: 'dns-cloudflare', ico: svgIcon('bolt'), cls: 'ic-amber', label: 'Cloudflare & 1-Click DNS', locked: false },
-          { id: 'nameservers', ico: svgIcon('route'), cls: 'ic-teal', label: 'Authoritative Nameservers', locked: false },
+          { id: 'nameservers', ico: svgIcon('route'), cls: 'ic-teal', label: 'Nameservers', locked: false },
           { id: 'subdomains', ico: svgIcon('globe'), cls: 'ic-teal', label: 'Subdomains', locked: false },
           { id: 'redirects', ico: svgIcon('route'), cls: 'ic-indigo', label: 'URL Redirects', locked: false },
           { id: 'email-forwarders', ico: svgIcon('route'), cls: 'ic-blue', label: 'Email Forwarding', locked: false },
@@ -4496,9 +4500,9 @@
         { group: domHosted ? 'Hosting Workspace (Active)' : (domPending ? 'Hosting (Awaiting Setup)' : 'Hosting (Order to Unlock)'), items: [
           { id: 'payment-gateways', ico: svgIcon('card'), cls: 'ic-green', label: 'Payment Gateways API', locked: !domHosted },
           { id: 'site-admin', ico: svgIcon('building'), cls: 'ic-indigo', label: 'Website & App Admin', locked: !domHosted },
-          { id: 'email-accounts', ico: svgIcon('db'), cls: 'ic-rose', label: 'Email Accounts & Webmail', locked: !domHosted },
+          { id: 'email-accounts', ico: svgIcon('db'), cls: 'ic-rose', label: 'Email & SiraWebmail', locked: !domHosted },
           { id: 'files', ico: svgIcon('folder'), cls: 'ic-amber', label: 'SiraFiles Manager', locked: !domHosted },
-          { id: 'ftp', ico: svgIcon('upload'), cls: 'ic-blue', label: 'SiraFTP / FTPS Accounts', locked: !domHosted },
+          { id: 'ftp', ico: svgIcon('upload'), cls: 'ic-blue', label: 'SiraFTP / FTPS', locked: !domHosted },
           { id: 'backups', ico: svgIcon('folder'), cls: 'ic-amber', label: 'SiraBackup Wizard', locked: !domHosted },
           { id: 'mysql-db', ico: svgIcon('db'), cls: 'ic-slate', label: 'MySQL / SiraDB', locked: !domHosted },
           { id: 'ssl-autossl', ico: svgIcon('lock'), cls: 'ic-green', label: 'SSL/TLS & Origin Vault', locked: !domHosted },
