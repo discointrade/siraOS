@@ -89,6 +89,7 @@
       <nav class="nav-links" id="mainNav" aria-label="Main navigation">
         <a href="./" class="active">siraOS</a>
         <a href="./apps/">Apps</a>
+        <a href="./domains/">Domains</a>
         <a href="./hosting/">Hosting</a>
         <a href="./pricing/">Store</a>
         <a href="./siraos/">Specs</a>
@@ -323,6 +324,65 @@
             <strong data-count-to="35" data-suffix=" / 35">35 / 35</strong>
             <span>Automated QA Gates Passing</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLEAN, PLAIN & CUTE DOMAIN SPOTLIGHT BANNER -> AUTO-NAVIGATES TO DEDICATED /domains/ PAGE -->
+    <section class="sec sec-white" id="sirahost-domain-cta" style="padding:44px 0 18px;">
+      <div class="wrap">
+        <div class="sira-cute-dom-card" data-reveal="up" style="max-width:920px;margin:0 auto;background:#ffffff;border:1px solid rgba(0,20,53,0.09);border-radius:28px;padding:30px 28px;box-shadow:0 18px 46px -30px rgba(0,20,53,0.20);text-align:center;">
+          <div style="display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border-radius:999px;background:#f0f6ff;border:1px solid rgba(0,82,255,0.12);color:#0038b8;font-size:0.75rem;font-weight:800;letter-spacing:0.02em;margin-bottom:12px;">
+            <span style="width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block;"></span>
+            SiraHost · SiraDomains &amp; Web Hosting
+          </div>
+          <h2 style="font-family:var(--font-display);font-size:clamp(1.45rem,2.7vw,2.02rem);line-height:1.18;letter-spacing:-0.03em;color:#001435;margin:0 0 8px;">
+            Get a domain for yourself or business with SiraHost today
+          </h2>
+          <p style="font-size:0.92rem;color:#52637a;max-width:580px;margin:0 auto 20px;line-height:1.58;">
+            Type your ideal name below to check live availability and explore Web Hosting, Microsoft 365 Custom Email &amp; SSL on SiraDomains.
+          </p>
+          <form id="homeCuteDomainForm" action="./domains/" method="get" style="display:flex;align-items:center;gap:8px;max-width:600px;margin:0 auto;padding:6px 6px 6px 18px;background:#f8fafd;border:1.5px solid rgba(0,20,53,0.12);border-radius:999px;flex-wrap:wrap;">
+            <input
+              id="homeCuteDomainInput"
+              name="q"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="yourname.com or mybusiness.ai"
+              aria-label="Enter a domain name to search with SiraHost"
+              style="flex:1 1 200px;min-width:0;border:0;outline:0;background:transparent;font-size:0.95rem;font-weight:600;color:#001435;padding:9px 4px;"
+            >
+            <button type="submit" class="btn btn-black btn-sm" style="border-radius:999px;padding:11px 22px;font-size:0.86rem;font-weight:800;white-space:nowrap;">
+              Find My Domain →
+            </button>
+          </form>
+          <div style="display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;">
+            <a href="./domains/" data-home-tld=".com" style="padding:4px 11px;border-radius:999px;background:#f8fafd;border:1px solid rgba(0,20,53,0.08);font-size:0.77rem;font-weight:700;color:#334155;text-decoration:none;">.com</a>
+            <a href="./domains/" data-home-tld=".ai" style="padding:4px 11px;border-radius:999px;background:#f8fafd;border:1px solid rgba(0,20,53,0.08);font-size:0.77rem;font-weight:700;color:#334155;text-decoration:none;">.ai</a>
+            <a href="./domains/" data-home-tld=".io" style="padding:4px 11px;border-radius:999px;background:#f8fafd;border:1px solid rgba(0,20,53,0.08);font-size:0.77rem;font-weight:700;color:#334155;text-decoration:none;">.io</a>
+            <a href="./domains/" data-home-tld=".me" style="padding:4px 11px;border-radius:999px;background:#f8fafd;border:1px solid rgba(0,20,53,0.08);font-size:0.77rem;font-weight:700;color:#334155;text-decoration:none;">.me</a>
+            <a href="./domains/" data-home-tld=".cloud" style="padding:4px 11px;border-radius:999px;background:#f8fafd;border:1px solid rgba(0,20,53,0.08);font-size:0.77rem;font-weight:700;color:#334155;text-decoration:none;">.cloud</a>
+            <a href="./domains/" style="padding:4px 10px;font-size:0.79rem;font-weight:800;color:#0052ff;text-decoration:none;">Explore Domains, Web Hosting &amp; Microsoft 365 →</a>
+          </div>
+          <script>
+            (function(){
+              var f = document.getElementById('homeCuteDomainForm');
+              var inp = document.getElementById('homeCuteDomainInput');
+              if (f && inp) {
+                f.addEventListener('submit', function(e){
+                  var v = inp.value.trim();
+                  if (!v) { e.preventDefault(); window.location.href = './domains/'; }
+                });
+                document.querySelectorAll('[data-home-tld]').forEach(function(a){
+                  a.addEventListener('click', function(e){
+                    var v = inp.value.trim().replace(/\.[a-z0-9.-]+$/i, '');
+                    if (v) { e.preventDefault(); window.location.href = './domains/?q=' + encodeURIComponent(v + a.getAttribute('data-home-tld')); }
+                  });
+                });
+              }
+            })();
+          </script>
         </div>
       </div>
     </section>
@@ -1221,6 +1281,8 @@
       </div>
 
       <nav class="pp-foot-primary" aria-label="Footer primary links">
+        <a href="./domains/">SiraDomains &amp; Web Hosting</a>
+        <a href="./hosting/">SiraHost Control Panel</a>
         <a href="./apps/">Built-In Apps (94)</a>
         <a href="./unique-eye-centre/vision-ai/download">Unique Eye Vision AI App</a>
         <a href="./pricing/">siraOS Store &amp; Suites</a>

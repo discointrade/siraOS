@@ -469,8 +469,38 @@
       bulkUrl: 'https://www.secureserver.net/products/domain-registration/bulk-domain-search?plid=603012',
       transferUrl: (fqdn) => `https://www.secureserver.net/products/domain-transfer?plid=603012${fqdn ? '&domainToCheck=' + encodeURIComponent(fqdn) : ''}`,
       emailUrl: 'https://www.secureserver.net/products/professional-email?plid=603012',
-      m365Url: 'https://www.secureserver.net/products/email?plid=603012'
+      m365Url: 'https://www.secureserver.net/products/microsoft-365?plid=603012',
+      cpanelUrl: 'https://www.secureserver.net/products/cpanel?plid=603012',
+      wordpressUrl: 'https://www.secureserver.net/products/wordpress?plid=603012',
+      businessHostingUrl: 'https://www.secureserver.net/products/business?plid=603012',
+      vpsUrl: 'https://www.secureserver.net/products/vps?plid=603012',
+      builderUrl: 'https://www.secureserver.net/products/website-builder?plid=603012',
+      sslUrl: 'https://www.secureserver.net/products/ssl?plid=603012',
+      sslManagedUrl: 'https://www.secureserver.net/products/ssl-managed?plid=603012',
+      securityUrl: 'https://www.secureserver.net/products/website-security?plid=603012',
+      backupUrl: 'https://www.secureserver.net/products/website-backup?plid=603012',
+      marketingUrl: 'https://www.secureserver.net/products/email-marketing?plid=603012',
+      seoUrl: 'https://www.secureserver.net/products/seo?plid=603012'
     };
+
+    const GODADDY_RESELLER_CATALOG = [
+      { id: 'gd-domains', cat: 'Domains', name: 'Domain Registration (500+ TLDs)', badge: 'Core Flagship', url: 'https://www.secureserver.net/products/domain-registration?plid=603012', desc: 'Instant global ICANN domain search, registration & privacy across .com, .ai, .io, .me, .org & more.' },
+      { id: 'gd-bulk', cat: 'Domains', name: 'Bulk Domain Search & Registration', badge: 'Portfolio', url: 'https://www.secureserver.net/products/domain-registration/bulk-domain-search?plid=603012', desc: 'Register up to 500 domain names in a single checkout with reseller volume pricing.' },
+      { id: 'gd-transfer', cat: 'Domains', name: 'Domain Transfers', badge: '+1 Free Yr', url: 'https://www.secureserver.net/products/domain-transfer?plid=603012', desc: 'Move existing domains cleanly to SiraDomains with zero downtime and +1 year extension.' },
+      { id: 'gd-cpanel', cat: 'Hosting & VPS', name: 'cPanel Web Hosting', badge: 'Most Popular', url: 'https://www.secureserver.net/products/cpanel?plid=603012', desc: 'Industry-standard Linux cPanel hosting with 1-click apps, NVMe storage, MySQL & free domain options.' },
+      { id: 'gd-wp', cat: 'Hosting & VPS', name: 'Managed WordPress Hosting', badge: 'WordPress', url: 'https://www.secureserver.net/products/wordpress?plid=603012', desc: 'High-speed managed WordPress with automated updates, daily backups, staging & built-in CDN.' },
+      { id: 'gd-biz', cat: 'Hosting & VPS', name: 'Web Hosting Plus (Business)', badge: 'High Power', url: 'https://www.secureserver.net/products/business?plid=603012', desc: 'Dedicated-grade CPU & RAM power with the simplicity of cPanel for growing e-commerce & agency sites.' },
+      { id: 'gd-vps', cat: 'Hosting & VPS', name: 'VPS Hosting (KVM Root)', badge: 'Full Root', url: 'https://www.secureserver.net/products/vps?plid=603012', desc: 'Scalable NVMe KVM virtual private servers with full root SSH, dedicated IPs & automated snapshots.' },
+      { id: 'gd-builder', cat: 'Websites', name: 'Website Builder + Online Store', badge: 'No-Code AI', url: 'https://www.secureserver.net/products/website-builder?plid=603012', desc: 'Launch mobile-ready business websites, booking pages & online stores in minutes.' },
+      { id: 'gd-m365', cat: 'Microsoft 365 & Email', name: 'Microsoft 365 Email & Office Apps', badge: 'Enterprise Mail', url: 'https://www.secureserver.net/products/microsoft-365?plid=603012', desc: 'Official Microsoft 365 custom domain email (@yourdomain.com), Teams, 1 TB OneDrive, Word, Excel & PowerPoint.' },
+      { id: 'gd-pro-email', cat: 'Microsoft 365 & Email', name: 'Professional Business Email', badge: 'Custom @Domain', url: 'https://www.secureserver.net/products/professional-email?plid=603012', desc: 'Clean, affordable domain-branded email with mobile sync, calendar, contacts & anti-spam protection.' },
+      { id: 'gd-ssl', cat: 'Security & SSL', name: 'SSL Certificates (DV / OV / EV)', badge: '256-Bit TLS', url: 'https://www.secureserver.net/products/ssl?plid=603012', desc: 'Trusted SHA-256 HTTPS encryption for single domains, wildcard subdomains & multi-domain SAN portfolios.' },
+      { id: 'gd-ssl-managed', cat: 'Security & SSL', name: 'Managed SSL Service', badge: 'Hands-Free', url: 'https://www.secureserver.net/products/ssl-managed?plid=603012', desc: 'End-to-end SSL installation, renewal, maintenance & mixed-content repair managed automatically.' },
+      { id: 'gd-sec', cat: 'Security & SSL', name: 'Website Security (WAF & Malware)', badge: 'Malware Shield', url: 'https://www.secureserver.net/products/website-security?plid=603012', desc: 'Daily malware scanning, automatic cleanup, cloud Web Application Firewall (WAF) & DDoS protection.' },
+      { id: 'gd-backup', cat: 'Security & SSL', name: 'Automated Website Backup', badge: '1-Click Restore', url: 'https://www.secureserver.net/products/website-backup?plid=603012', desc: 'Automated daily off-site backups of files & databases with instant 1-click recovery.' },
+      { id: 'gd-email-mkt', cat: 'Marketing & SEO', name: 'Email Marketing Studio', badge: 'Campaigns', url: 'https://www.secureserver.net/products/email-marketing?plid=603012', desc: 'Design newsletters, automated customer campaigns & real-time open/click analytics.' },
+      { id: 'gd-seo', cat: 'Marketing & SEO', name: 'Search Engine Visibility (SEO)', badge: 'Rank Higher', url: 'https://www.secureserver.net/products/seo?plid=603012', desc: 'Step-by-step keyword optimization, sitemap submission & Google/Bing visibility tracking.' }
+    ];
     const SIRA_THEMES = [
       { id: 'sira-pearl', label: '✦ Sira Pearl Glass' },
       { id: 'sira-obsidian', label: '☾ Sira Obsidian Titanium' },
@@ -526,17 +556,26 @@
       { id: 'host-whm-agency', category: 'SiraWHM Reseller', name: 'SiraWHM Agency Unlimited (250 Clients)', monthly: 69.99, annual: 55.99, biennial: 48.99, diskGb: 1000, sites: 250, mail: 1000, ftp: 500, ramMb: 8192, workers: 16, ssl: 'Full SiraWHM + Billing', badge: 'Agency Flagship', desc: '1 TB NVMe, 250 SiraWHM client accounts, custom packages, app pools & USD billing.' },
       { id: 'host-app-docker', category: 'App & K8s', name: 'App Cloud Containers (Node / Python / OCI)', monthly: 19.99, annual: 15.99, biennial: 13.99, diskGb: 120, sites: 20, mail: 25, ftp: 20, ramMb: 2048, workers: 6, ssl: 'Git Push CI/CD + .env', badge: 'Containers', desc: 'Managed Docker/Podman OCI containers with zero-downtime rollbacks.' },
       { id: 'host-k8s-cluster', category: 'App & K8s', name: 'Managed Kubernetes HA Cluster (3 Nodes)', monthly: 89.00, annual: 71.20, biennial: 62.30, diskGb: 500, sites: 100, mail: 100, ftp: 50, ramMb: 8192, workers: 16, ssl: 'Auto-Scale + VPC', badge: 'Kubernetes HA', desc: '3-node HA Kubernetes cluster with load balancer, AutoSSL ingress & telemetry.' },
+      { id: 'host-m365-biz', category: 'Email & Storage', name: 'Microsoft 365 Business Email & Office (Reseller PLID 603012)', monthly: 7.99, annual: 6.39, biennial: 5.59, diskGb: 1000, sites: 1, mail: 50, ftp: 0, ramMb: 512, workers: 2, ssl: 'Exchange + Teams + 1 TB OneDrive', badge: 'Microsoft 365', resellerUrl: 'https://www.secureserver.net/products/microsoft-365?plid=603012', desc: 'Official Microsoft 365 custom @yourdomain email, Exchange Online, Teams, 1 TB OneDrive & Office apps via SiraDomains.' },
+      { id: 'host-gd-pro-email', category: 'Email & Storage', name: 'Professional Custom Domain Email (Reseller PLID 603012)', monthly: 2.99, annual: 2.39, biennial: 1.99, diskGb: 25, sites: 1, mail: 25, ftp: 0, ramMb: 512, workers: 2, ssl: 'IMAP/SMTP + Anti-Spam', badge: 'Pro Email', resellerUrl: 'https://www.secureserver.net/products/professional-email?plid=603012', desc: 'Fast domain-branded email (@yourdomain.com) synced across mobile, desktop & webmail.' },
+      { id: 'host-gd-builder', category: 'Cloud Web', name: 'Website Builder + Online Store (Reseller PLID 603012)', monthly: 10.99, annual: 8.79, biennial: 7.69, diskGb: 100, sites: 1, mail: 10, ftp: 0, ramMb: 1024, workers: 2, ssl: 'AutoSSL + Store Checkout', badge: 'Website Builder', resellerUrl: 'https://www.secureserver.net/products/website-builder?plid=603012', desc: 'Drag-and-drop website builder with appointments, e-commerce store & built-in marketing.' },
       { id: 'host-mail-suite', category: 'Email & Storage', name: 'SiraMail Enterprise Business Email', monthly: 4.99, annual: 3.99, biennial: 3.49, diskGb: 50, sites: 1, mail: 50, ftp: 0, ramMb: 512, workers: 2, ssl: 'DKIM/DMARC + SiraGuard AI', badge: 'Business Email', desc: 'Custom @yourdomain email with 50 GB NVMe/box, IMAP/SMTP/SiraWebmail & AI anti-spam.' },
       { id: 'host-s3-storage', category: 'Email & Storage', name: 'SiraCloud S3 / R2 Object Storage (1 TB)', monthly: 9.99, annual: 7.99, biennial: 6.99, diskGb: 1000, sites: 10, mail: 0, ftp: 10, ramMb: 512, workers: 2, ssl: 'Zero-Egress Edge CDN', badge: 'S3 Storage', desc: 'S3-compatible encrypted object storage & SiraBackup disaster recovery vault.' }
     ];
 
     const HOSTING_ADDONS = [
+      { id: 'addon-m365', name: 'Microsoft 365 Custom Domain Email & Office (PLID 603012)', price: 7.99, unit: '/mo', resellerUrl: 'https://www.secureserver.net/products/microsoft-365?plid=603012', desc: 'Official Exchange @yourdomain email, Teams, 1 TB OneDrive & Office suite.' },
+      { id: 'addon-pro-email', name: 'Professional Custom Domain Email (PLID 603012)', price: 2.99, unit: '/mo', resellerUrl: 'https://www.secureserver.net/products/professional-email?plid=603012', desc: 'Branded @yourdomain email with calendar, contacts & mobile sync.' },
+      { id: 'addon-gd-sec', name: 'Website Security WAF & Malware Removal (PLID 603012)', price: 6.99, unit: '/mo', resellerUrl: 'https://www.secureserver.net/products/website-security?plid=603012', desc: 'Daily malware scanning, automatic cleanup, cloud WAF & DDoS shield.' },
+      { id: 'addon-gd-backup', name: 'Automated Daily Website Backup (PLID 603012)', price: 3.99, unit: '/mo', resellerUrl: 'https://www.secureserver.net/products/website-backup?plid=603012', desc: 'Daily off-site backups of site files & databases with 1-click restore.' },
+      { id: 'addon-managed-ssl', name: 'Managed SSL Service (PLID 603012)', price: 9.99, unit: '/mo', resellerUrl: 'https://www.secureserver.net/products/ssl-managed?plid=603012', desc: 'Hands-free SSL installation, monitoring & automated renewals.' },
       { id: 'addon-dedi-ip', name: 'Dedicated IPv4 Address', price: 4.99, unit: '/mo', desc: 'Exclusive clean IPv4 for high email deliverability & direct SSL.' },
       { id: 'addon-jetbackup', name: 'SiraBackup Daily Offsite S3/R2 Vault', price: 3.99, unit: '/mo', desc: 'Automated daily encrypted snapshots with 1-click disaster restore.' },
       { id: 'addon-imunify', name: 'SiraSentinel OWASP WAF Pro', price: 5.99, unit: '/mo', desc: 'Proactive malware cleaning, SQLi/XSS firewall & real-time intrusion defense.' },
-      { id: 'addon-wildcard-ssl', name: 'Wildcard Commercial SSL Certificate', price: 19.99, unit: '/yr', desc: 'Commercial CA warranty covering *.domain.com (Cloudflare & AutoSSL TLS 1.3 is Free).' },
+      { id: 'addon-wildcard-ssl', name: 'Wildcard Commercial SSL Certificate', price: 19.99, unit: '/yr', resellerUrl: 'https://www.secureserver.net/products/ssl?plid=603012', desc: 'Commercial CA warranty covering *.domain.com (Cloudflare & AutoSSL TLS 1.3 is Free).' },
       { id: 'addon-siramail', name: 'SiraMail Business Email (50 GB/box)', price: 4.99, unit: '/mo', desc: 'Branded @domain mailboxes with SiraGuard AI Anti-Spam & DKIM/DMARC.' },
-      { id: 'addon-seo-submit', name: 'SiraSEO Auto-Submission & 60s Uptime Pro', price: 6.99, unit: '/mo', desc: 'Auto-index on Google/Bing/IndexNow + Core Web Vitals & social campaigns.' },
+      { id: 'addon-seo-submit', name: 'SiraSEO & Search Engine Visibility Pro (PLID 603012)', price: 6.99, unit: '/mo', resellerUrl: 'https://www.secureserver.net/products/seo?plid=603012', desc: 'Auto-index on Google/Bing/IndexNow + Core Web Vitals & keyword optimization.' },
+      { id: 'addon-email-mkt', name: 'Email Marketing Campaigns Studio (PLID 603012)', price: 9.99, unit: '/mo', resellerUrl: 'https://www.secureserver.net/products/email-marketing?plid=603012', desc: 'Branded email newsletters, automations & audience analytics.' },
       { id: 'addon-migration', name: 'White-Glove 24/7 Migration & SLA', price: 9.99, unit: '/mo', desc: 'Zero-downtime engineer migration & priority 15-min SLA.' }
     ];
 
@@ -1347,6 +1386,7 @@
       diagRunning: false,
       billingCycle: 'monthly',
       planCat: 'All',
+      gdCat: 'All',
       searchQuery: '',
       searchMode: 'ai', // ai | bulk | transfer
       searchYears: 1,
@@ -1733,6 +1773,24 @@
               <div style="font-size:12.2px;color:var(--muted);">Choose from 7 Hosting Types (17 Cloud, WordPress, KVM VPS, Dedicated &amp; WHM Plans), region, stack &amp; add-ons — wired to Official siraOS Checkout.</div>
             </div>
             <button class="btn btn-sm" onclick="window._sh.closeWizard()">✕ Close</button>
+          </div>
+
+          <div class="card-alt" style="margin-bottom:14px;border-color:rgba(16,185,129,0.38);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div style="font-size:12px;">
+              <strong style="color:var(--green);">● Direct SiraDomains / GoDaddy Reseller Provisioning (PLID 603012):</strong>
+              Launch turnkey cPanel, Managed WordPress, Web Hosting Plus, VPS, Website Builder, Microsoft 365, Pro Email, SSL or Security directly on your branded reseller storefront:
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a class="btn btn-live btn-sm" href="${esc(GODADDY_RESELLER.cpanelUrl)}" target="_blank" rel="noopener">cPanel ↗</a>
+              <a class="btn btn-primary btn-sm" href="${esc(GODADDY_RESELLER.wordpressUrl)}" target="_blank" rel="noopener">WordPress ↗</a>
+              <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.businessHostingUrl)}" target="_blank" rel="noopener">Hosting Plus ↗</a>
+              <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.vpsUrl)}" target="_blank" rel="noopener">VPS ↗</a>
+              <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.m365Url)}" target="_blank" rel="noopener">Microsoft 365 ↗</a>
+              <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.emailUrl)}" target="_blank" rel="noopener">Pro Email ↗</a>
+              <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.sslUrl)}" target="_blank" rel="noopener">SSL ↗</a>
+              <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.securityUrl)}" target="_blank" rel="noopener">Security ↗</a>
+              <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.backupUrl)}" target="_blank" rel="noopener">Backup ↗</a>
+            </div>
           </div>
 
           <div class="step-bar">
@@ -3205,6 +3263,17 @@
               <input id="dashDomSearchIn" class="input" style="flex:1 1 260px;background:rgba(255,255,255,0.96);color:#0f172a;border:none;font-weight:600;" placeholder="Search your next domain (e.g. mybrand.com, acme.ai, johndoe.me)..." value="${esc(ui.dashDomainQuery || ui.searchQuery)}" onkeydown="if(event.key==='Enter')window._sh.dashSearchDomain()" />
               <button class="btn btn-live" onclick="window._sh.dashSearchDomain()">${ui.liveDomainSearching ? '⏳ Checking Live Registry…' : '🔍 Check Live Availability & Buy →'}</button>
             </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,0.16);align-items:center;">
+              <span style="font-size:11px;font-weight:800;color:#bae6fd;letter-spacing:0.04em;text-transform:uppercase;">Live Reseller Services (PLID 603012):</span>
+              <a class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.25);" href="${esc(GODADDY_RESELLER.cpanelUrl)}" target="_blank" rel="noopener">cPanel Hosting ↗</a>
+              <a class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.25);" href="${esc(GODADDY_RESELLER.wordpressUrl)}" target="_blank" rel="noopener">WordPress ↗</a>
+              <a class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.25);" href="${esc(GODADDY_RESELLER.vpsUrl)}" target="_blank" rel="noopener">KVM VPS ↗</a>
+              <a class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.25);" href="${esc(GODADDY_RESELLER.m365Url)}" target="_blank" rel="noopener">Microsoft 365 ↗</a>
+              <a class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.25);" href="${esc(GODADDY_RESELLER.emailUrl)}" target="_blank" rel="noopener">Pro Email ↗</a>
+              <a class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.25);" href="${esc(GODADDY_RESELLER.builderUrl)}" target="_blank" rel="noopener">Website Builder ↗</a>
+              <a class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.25);" href="${esc(GODADDY_RESELLER.sslUrl)}" target="_blank" rel="noopener">SSL &amp; Security ↗</a>
+              <button class="btn btn-sm" style="background:rgba(56,189,248,0.25);color:#fff;border-color:rgba(125,211,252,0.45);" onclick="window._sh.setTab('store')">View All 16 Services →</button>
+            </div>
           </div>
 
           <div class="card">
@@ -3258,10 +3327,49 @@
                 <div style="font-size:12px;color:#bae6fd;">VPS Node: <code>${esc(store.vpsServer?.enabled ? (store.vpsServer.hostname + ':' + store.vpsServer.port + ' (LIVE)') : 'Ready for WHM/cPanel VPS')}</code> · NS: <code>emma.ns.cloudflare.com · maciej.ns.cloudflare.com</code> · Root: <strong>nosa.telecom@msn.com</strong></div>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                ${[['accounts','👥 Accounts (' + u.whmAccounts.length + ')'],['troubleshoot','🛠 Troubleshoot & Auto-Fix'],['packages','📦 Packages & Mail Access'],['services','⚡ Daemons & VPS Status'],['tweaks','⚙ Server Tweak Settings'],['queue','📬 Mail Queue & Transfers']].map(([k,l]) => `<button class="btn btn-sm" style="background:${ui.whmSubTab === k ? '#0ea5e9' : 'rgba(255,255,255,0.12)'};color:#fff;border-color:${ui.whmSubTab === k ? '#38bdf8' : 'rgba(255,255,255,0.24)'};" onclick="window._sh.setWhmSub('${k}')">${l}</button>`).join('')}
+                ${[['accounts','👥 Accounts (' + u.whmAccounts.length + ')'],['reseller-catalog','🛒 Reseller Services & M365 (' + GODADDY_RESELLER_CATALOG.length + ')'],['troubleshoot','🛠 Troubleshoot & Auto-Fix'],['packages','📦 Packages & Mail Access'],['services','⚡ Daemons & VPS Status'],['tweaks','⚙ Server Tweak Settings'],['queue','📬 Mail Queue & Transfers']].map(([k,l]) => `<button class="btn btn-sm" style="background:${ui.whmSubTab === k ? '#0ea5e9' : 'rgba(255,255,255,0.12)'};color:#fff;border-color:${ui.whmSubTab === k ? '#38bdf8' : 'rgba(255,255,255,0.24)'};" onclick="window._sh.setWhmSub('${k}')">${l}</button>`).join('')}
               </div>
             </div>
           </div>
+
+          ${ui.whmSubTab === 'reseller-catalog' ? `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+                <div>
+                  <span class="pill pill-green">● ACTIVE GODADDY RESELLER CATALOG · PLID 603012 (16 LIVE SERVICES)</span>
+                  <h3 style="margin:6px 0 3px;font-size:1.15rem;font-weight:900;">Admin &amp; Seller Resellable Products — Domains, Hosting, Microsoft 365, SSL &amp; Marketing</h3>
+                  <div style="font-size:12.2px;color:var(--muted);">Every service below is live on <strong>SiraHost Cloud &amp; SiraDomains</strong> (<code>domains.siraosstudio.com</code> / <code>PLID 603012</code>). Order directly for clients or copy white-label checkout links to earn automatic reseller commissions.</div>
+                </div>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                  <a class="btn btn-live btn-sm" href="${esc(GODADDY_RESELLER.storefrontUrl)}" target="_blank" rel="noopener">🌐 Live Storefront ↗</a>
+                  <a class="btn btn-primary btn-sm" href="https://reseller.godaddy.com/pricing/overview" target="_blank" rel="noopener">💲 Set Retail Markups ↗</a>
+                  <a class="btn btn-sm" href="https://reseller.godaddy.com/reports/commissions" target="_blank" rel="noopener">📊 Commission Reports ↗</a>
+                  <a class="btn btn-sm" href="https://sso.godaddy.com/account/payee?plid=1" target="_blank" rel="noopener">🏦 Payee Setup ↗</a>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+                ${['All','Domains','Hosting & VPS','Websites','Microsoft 365 & Email','Security & SSL','Marketing & SEO'].map((c) => `<button class="btn btn-sm ${(ui.gdCat || 'All') === c ? 'btn-primary' : ''}" onclick="window._sh.setGdCat('${c}')">${c}</button>`).join('')}
+              </div>
+              <div class="grid-3">
+                ${GODADDY_RESELLER_CATALOG.filter((item) => (ui.gdCat || 'All') === 'All' || item.cat === ui.gdCat).map((item) => `
+                  <div class="card-alt" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                    <div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                        <span class="pill pill-blue">${esc(item.cat)}</span>
+                        <span class="pill pill-green">${esc(item.badge)}</span>
+                      </div>
+                      <div style="font-size:14.2px;font-weight:860;margin-top:8px;">${esc(item.name)}</div>
+                      <p style="font-size:11.6px;color:var(--muted);margin:6px 0 0;line-height:1.5;">${esc(item.desc)}</p>
+                    </div>
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                      <a class="btn btn-live btn-sm" style="flex:1;text-align:center;" href="${esc(item.url)}" target="_blank" rel="noopener">Order / Launch ↗</a>
+                      <button class="btn btn-sm" onclick="window._sh.copyText('${esc(item.url)}','${esc(item.name)} Client Link')">📋 Copy Link</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
 
           ${ui.whmSubTab === 'accounts' ? `
             <div class="card">
@@ -3619,6 +3727,38 @@
                 <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.emailUrl)}" target="_blank" rel="noopener">✉ Buy Professional Email / Microsoft 365 ↗</a>
               </div>
             `}
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+              <div>
+                <span class="pill pill-green">● ALL 16 OFFICIAL SIRADOMAINS &amp; GODADDY RESELLER SERVICES (PLID 603012)</span>
+                <h2 style="margin:6px 0 2px;font-size:1.22rem;font-weight:900;">Hosting, Microsoft 365, Website Builder, SSL, Security, Backup &amp; SEO</h2>
+                <div style="font-size:12.2px;color:var(--muted);">Order turnkey cPanel, Managed WordPress, Web Hosting Plus, KVM VPS, Microsoft 365 custom domain email, Professional Email, SSL &amp; Security directly under <strong>SiraHost Cloud &amp; SiraDomains</strong>.</div>
+              </div>
+              <a class="btn btn-live btn-sm" href="${esc(GODADDY_RESELLER.storefrontUrl)}" target="_blank" rel="noopener">Open Complete Storefront ↗</a>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+              ${['All','Domains','Hosting & VPS','Websites','Microsoft 365 & Email','Security & SSL','Marketing & SEO'].map((c) => `<button class="btn btn-sm ${(ui.gdCat || 'All') === c ? 'btn-primary' : ''}" onclick="window._sh.setGdCat('${c}')">${c}</button>`).join('')}
+            </div>
+            <div class="grid-3">
+              ${GODADDY_RESELLER_CATALOG.filter((item) => (ui.gdCat || 'All') === 'All' || item.cat === ui.gdCat).map((item) => `
+                <div class="card-alt" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                      <span class="pill pill-blue">${esc(item.cat)}</span>
+                      <span class="pill pill-green">${esc(item.badge)}</span>
+                    </div>
+                    <div style="font-size:14.2px;font-weight:860;margin-top:8px;">${esc(item.name)}</div>
+                    <p style="font-size:11.6px;color:var(--muted);margin:6px 0 0;line-height:1.5;">${esc(item.desc)}</p>
+                  </div>
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                    <a class="btn btn-live btn-sm" style="flex:1;text-align:center;" href="${esc(item.url)}" target="_blank" rel="noopener">Order Live (PLID 603012) ↗</a>
+                    <button class="btn btn-sm" onclick="window._sh.copyText('${esc(item.url)}','${esc(item.name)} Link')">📋 Copy</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
           </div>
 
           <div class="card">
@@ -4584,6 +4724,7 @@
       },
       setCycle(c) { ui.billingCycle = c; render(); },
       setPlanCat(c) { ui.planCat = c; render(); },
+      setGdCat(c) { ui.gdCat = c; render(); },
       setSearchMode(m) { ui.searchMode = m; render(); },
       setSearchYears(y) { ui.searchYears = y; render(); },
       async searchDom(overrideQuery) {

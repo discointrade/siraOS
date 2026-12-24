@@ -20,7 +20,7 @@
     customStorefrontUrl: 'https://domains.siraosstudio.com',
     buyUrl: (fqdn) => `https://www.secureserver.net/products/domain-registration/find?plid=603012&domainToCheck=${encodeURIComponent(fqdn)}`,
     transferUrl: (fqdn) => `https://www.secureserver.net/products/domain-transfer?plid=603012&domainToCheck=${encodeURIComponent(fqdn)}`,
-    emailUrl: 'https://www.secureserver.net/products/email?plid=603012'
+    emailUrl: 'https://www.secureserver.net/products/microsoft-365?plid=603012'
   };
 
   /* ---------- Apple iCloud+ / Microsoft 365-Style Custom Domain Email Engine ---------- */
