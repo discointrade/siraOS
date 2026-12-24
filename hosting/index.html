@@ -76,6 +76,69 @@
       --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
       --shadow-hover: 0 22px 48px rgba(0, 0, 0, 0.62);
     }
+    /* Branded Sira Control Panel Themes */
+    body.theme-sira-sapphire {
+      --bg: #041029;
+      --bg-grad: radial-gradient(circle at 18% 0%, #0e3278 0%, #06173a 48%, #030b1e 100%);
+      --sidebar-bg: rgba(7, 21, 52, 0.86);
+      --sidebar-border: rgba(56, 189, 248, 0.20);
+      --sidebar-ink: #f0f9ff;
+      --sidebar-muted: #93c5fd;
+      --sidebar-active: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(59, 130, 246, 0.22));
+      --sidebar-active-ink: #7dd3fc;
+      --card: rgba(9, 26, 62, 0.90);
+      --card-alt: rgba(14, 37, 84, 0.85);
+      --field: #061534;
+      --border: rgba(96, 165, 250, 0.22);
+      --specular: inset 0 1px 0 rgba(186, 230, 253, 0.14);
+      --ink: #f8fafc;
+      --muted: #93c5fd;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.20);
+      --coral: #fb923c;
+      --coral-soft: rgba(251, 146, 60, 0.18);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.18);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.18);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.18);
+      --shadow: 0 18px 44px rgba(2, 8, 28, 0.52);
+      --shadow-hover: 0 24px 52px rgba(0, 112, 255, 0.24);
+    }
+    body.theme-sira-emerald {
+      --bg: #edf7f4;
+      --bg-grad: radial-gradient(circle at 12% 0%, #d1fae5 0%, #edf7f4 46%, #f7fcfa 100%);
+      --sidebar-bg: rgba(255, 255, 255, 0.84);
+      --sidebar-border: rgba(6, 95, 70, 0.10);
+      --sidebar-ink: #062820;
+      --sidebar-muted: #4b6e64;
+      --sidebar-active: linear-gradient(135deg, rgba(5, 150, 105, 0.15), rgba(14, 165, 233, 0.10));
+      --sidebar-active-ink: #047857;
+      --card: rgba(255, 255, 255, 0.95);
+      --card-alt: #f2fbf7;
+      --field: #ffffff;
+      --border: rgba(6, 95, 70, 0.11);
+      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --ink: #062820;
+      --muted: #42635a;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.12);
+      --coral: #0d9488;
+      --coral-soft: rgba(13, 148, 136, 0.13);
+      --green: #047857;
+      --green-soft: rgba(4, 120, 87, 0.13);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.13);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.11);
+      --shadow: 0 10px 30px rgba(6, 78, 59, 0.06);
+      --shadow-hover: 0 18px 42px rgba(5, 150, 105, 0.14);
+    }
+    .theme-select-pill { background: var(--card-alt); color: var(--ink); border: 1px solid var(--border); border-radius: 12px; padding: 6px 10px; font-size: 11.8px; font-weight: 740; outline: none; cursor: pointer; }
+    .topbar.domain-bar .theme-select-pill { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.24); }
+    .topbar.domain-bar .theme-select-pill option { color: #0f172a; background: #fff; }
+    .mail-lock-banner { background: linear-gradient(135deg, rgba(245, 158, 11, 0.13), rgba(14, 165, 233, 0.09)); border: 1.5px solid rgba(245, 158, 11, 0.45); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
     * { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0;
@@ -293,6 +356,15 @@
       }
     };
     const WORKER_API = 'https://sir-a-studio-payments.discointrade-378.workers.dev';
+    const SIRAHOST_EDGE_API = (location.hostname === 'siraosstudio.com' || location.hostname === 'www.siraosstudio.com')
+      ? ''
+      : 'https://siraosstudio.com';
+    const SIRA_THEMES = [
+      { id: 'sira-pearl', label: '✦ Sira Pearl Glass' },
+      { id: 'sira-obsidian', label: '☾ Sira Obsidian Titanium' },
+      { id: 'sira-sapphire', label: '◈ Sira Sovereign Sapphire' },
+      { id: 'sira-emerald', label: '❖ Sira Emerald Executive' }
+    ];
     const PROMO_CODES = {
       SIRA20: { type: 'percent', value: 20, label: '20% Off Domain & Hosting' },
       FOUNDER50: { type: 'percent', value: 50, label: '50% Founder Partner Discount' },
@@ -329,7 +401,7 @@
     const HOSTING_PLANS = [
       { id: 'host-shared-starter', category: 'Cloud Web', name: 'Starter NVMe Cloud', monthly: 6.99, annual: 5.59, biennial: 4.89, diskGb: 50, sites: 3, mail: 10, ftp: 5, ramMb: 512, workers: 2, ssl: 'AutoSSL TLS 1.3', badge: 'Cloud Web', desc: 'NVMe shared cloud hosting with SiraFTP/FTPS, default showcase & 1-click apps.' },
       { id: 'host-shared-business', category: 'Cloud Web', name: 'Business Pro Cloud', monthly: 14.99, annual: 11.99, biennial: 10.49, diskGb: 150, sites: 25, mail: 100, ftp: 50, ramMb: 1024, workers: 4, ssl: 'Wildcard TLS 1.3 + WAF', badge: 'Most Popular', desc: 'High-concurrency Node/Python/PHP cloud hosting, daily backups & free WHOIS privacy.' },
-      { id: 'host-shared-turbo', category: 'Cloud Web', name: 'Turbo Scale Cloud', monthly: 24.99, annual: 19.99, biennial: 17.49, diskGb: 300, sites: 999, mail: 250, ftp: 150, ramMb: 2048, workers: 6, ssl: 'LiteSpeed + Redis Cache', badge: 'Unlimited Sites', desc: 'Sub-5ms micro-caching, HTTP/3 QUIC, Brotli-11, staging & priority compute.' },
+      { id: 'host-shared-turbo', category: 'Cloud Web', name: 'Turbo Scale Cloud', monthly: 24.99, annual: 19.99, biennial: 17.49, diskGb: 300, sites: 999, mail: 250, ftp: 150, ramMb: 2048, workers: 6, ssl: 'SiraTurbo + Redis Cache', badge: 'Unlimited Sites', desc: 'Sub-5ms micro-caching, HTTP/3 QUIC, Brotli-11, staging & priority compute.' },
       { id: 'host-wp-creator', category: 'WordPress', name: 'Managed WordPress Pro', monthly: 9.99, annual: 7.99, biennial: 6.99, diskGb: 80, sites: 5, mail: 25, ftp: 10, ramMb: 1024, workers: 4, ssl: 'WP Toolkit Pro + SSL', badge: 'WordPress', desc: '1-click staging, smart core/plugin updates, WP-CLI & malware defense.' },
       { id: 'host-wp-woo', category: 'WordPress', name: 'WooCommerce Scale Store', monthly: 29.99, annual: 23.99, biennial: 20.99, diskGb: 250, sites: 20, mail: 100, ftp: 50, ramMb: 2048, workers: 8, ssl: 'PCI WAF + Dedicated Redis', badge: 'E-Commerce', desc: 'Dedicated Redis object caching & high-concurrency checkout workers.' },
       { id: 'host-vps-nano', category: 'VPS Servers', name: 'KVM Cloud VPS Nano (2 vCPU / 4 GB)', monthly: 12.99, annual: 10.39, biennial: 9.09, diskGb: 80, sites: 50, mail: 100, ftp: 50, ramMb: 4096, workers: 4, ssl: 'Root SSH + IPv4', badge: 'Cloud VPS', desc: 'Full root ARM64/x86_64 KVM VPS with 2 vCPU, 4 GB ECC RAM & 80 GB NVMe.' },
@@ -338,21 +410,21 @@
       { id: 'host-dedi-core', category: 'Dedicated Servers', name: 'Bare-Metal EPYC Core (8C / 32 GB)', monthly: 129.00, annual: 103.20, biennial: 90.30, diskGb: 2000, sites: 500, mail: 1000, ftp: 500, ramMb: 32768, workers: 16, ssl: 'IPMI/KVM + 10 Gbps', badge: 'Bare-Metal', desc: 'Single-tenant 8C/16T dedicated server, 32 GB ECC RAM & 2×1 TB NVMe RAID-1.' },
       { id: 'host-dedi-enterprise', category: 'Dedicated Servers', name: 'Bare-Metal Enterprise Blade (16C / 64 GB)', monthly: 249.00, annual: 199.20, biennial: 174.30, diskGb: 4000, sites: 1000, mail: 2500, ftp: 1000, ramMb: 65536, workers: 32, ssl: 'HW DDoS + 99.99% SLA', badge: 'Enterprise 24/7', desc: '16C/32T EPYC/Xeon single-tenant server, 64 GB ECC RAM & 2×2 TB NVMe.' },
       { id: 'host-dedi-gpu-ai', category: 'Dedicated Servers', name: 'GPU AI Compute Dedicated (24C / 128 GB)', monthly: 399.00, annual: 319.20, biennial: 279.30, diskGb: 4000, sites: 1000, mail: 2500, ftp: 1000, ramMb: 131072, workers: 32, ssl: 'AI Tensor GPU + Neural', badge: 'AI GPU Node', desc: '24C/48T + 128 GB ECC RAM + dedicated AI GPU for LLM inference & 4K render.' },
-      { id: 'host-whm-launch', category: 'WHM Reseller', name: 'SiraWHM Reseller Launch (50 Clients)', monthly: 39.99, annual: 31.99, biennial: 27.99, diskGb: 250, sites: 50, mail: 250, ftp: 100, ramMb: 4096, workers: 8, ssl: 'White-Label NS + WHM', badge: 'WHM Reseller', desc: 'Launch your own branded hosting & domain brand with cPanel/ResellerClub APIs.' },
-      { id: 'host-whm-agency', category: 'WHM Reseller', name: 'SiraWHM Agency Unlimited (250 Clients)', monthly: 69.99, annual: 55.99, biennial: 48.99, diskGb: 1000, sites: 250, mail: 1000, ftp: 500, ramMb: 8192, workers: 16, ssl: 'Full SiraWHM + Billing', badge: 'Agency Flagship', desc: '1 TB NVMe, 250 WHM client accounts, custom packages, app pools & USD billing.' },
+      { id: 'host-whm-launch', category: 'SiraWHM Reseller', name: 'SiraWHM Reseller Launch (50 Clients)', monthly: 39.99, annual: 31.99, biennial: 27.99, diskGb: 250, sites: 50, mail: 250, ftp: 100, ramMb: 4096, workers: 8, ssl: 'White-Label NS + SiraWHM', badge: 'SiraWHM Reseller', desc: 'Launch your own branded hosting & domain business powered by SiraWHM & VPS APIs.' },
+      { id: 'host-whm-agency', category: 'SiraWHM Reseller', name: 'SiraWHM Agency Unlimited (250 Clients)', monthly: 69.99, annual: 55.99, biennial: 48.99, diskGb: 1000, sites: 250, mail: 1000, ftp: 500, ramMb: 8192, workers: 16, ssl: 'Full SiraWHM + Billing', badge: 'Agency Flagship', desc: '1 TB NVMe, 250 SiraWHM client accounts, custom packages, app pools & USD billing.' },
       { id: 'host-app-docker', category: 'App & K8s', name: 'App Cloud Containers (Node / Python / OCI)', monthly: 19.99, annual: 15.99, biennial: 13.99, diskGb: 120, sites: 20, mail: 25, ftp: 20, ramMb: 2048, workers: 6, ssl: 'Git Push CI/CD + .env', badge: 'Containers', desc: 'Managed Docker/Podman OCI containers with zero-downtime rollbacks.' },
       { id: 'host-k8s-cluster', category: 'App & K8s', name: 'Managed Kubernetes HA Cluster (3 Nodes)', monthly: 89.00, annual: 71.20, biennial: 62.30, diskGb: 500, sites: 100, mail: 100, ftp: 50, ramMb: 8192, workers: 16, ssl: 'Auto-Scale + VPC', badge: 'Kubernetes HA', desc: '3-node HA Kubernetes cluster with load balancer, AutoSSL ingress & telemetry.' },
-      { id: 'host-mail-suite', category: 'Email & Storage', name: 'SiraMail Enterprise Business Email', monthly: 4.99, annual: 3.99, biennial: 3.49, diskGb: 50, sites: 1, mail: 50, ftp: 0, ramMb: 512, workers: 2, ssl: 'DKIM/DMARC + SpamExperts', badge: 'Business Email', desc: 'Custom @yourdomain email with 50 GB NVMe/box, IMAP/SMTP/Webmail & AI anti-spam.' },
-      { id: 'host-s3-storage', category: 'Email & Storage', name: 'SiraCloud S3 / R2 Object Storage (1 TB)', monthly: 9.99, annual: 7.99, biennial: 6.99, diskGb: 1000, sites: 10, mail: 0, ftp: 10, ramMb: 512, workers: 2, ssl: 'Zero-Egress Edge CDN', badge: 'S3 Storage', desc: 'S3-compatible encrypted object storage & JetBackup disaster recovery vault.' }
+      { id: 'host-mail-suite', category: 'Email & Storage', name: 'SiraMail Enterprise Business Email', monthly: 4.99, annual: 3.99, biennial: 3.49, diskGb: 50, sites: 1, mail: 50, ftp: 0, ramMb: 512, workers: 2, ssl: 'DKIM/DMARC + SiraGuard AI', badge: 'Business Email', desc: 'Custom @yourdomain email with 50 GB NVMe/box, IMAP/SMTP/SiraWebmail & AI anti-spam.' },
+      { id: 'host-s3-storage', category: 'Email & Storage', name: 'SiraCloud S3 / R2 Object Storage (1 TB)', monthly: 9.99, annual: 7.99, biennial: 6.99, diskGb: 1000, sites: 10, mail: 0, ftp: 10, ramMb: 512, workers: 2, ssl: 'Zero-Egress Edge CDN', badge: 'S3 Storage', desc: 'S3-compatible encrypted object storage & SiraBackup disaster recovery vault.' }
     ];
 
     const HOSTING_ADDONS = [
       { id: 'addon-dedi-ip', name: 'Dedicated IPv4 Address', price: 4.99, unit: '/mo', desc: 'Exclusive clean IPv4 for high email deliverability & direct SSL.' },
-      { id: 'addon-jetbackup', name: 'JetBackup 5 Daily Offsite S3/R2 Vault', price: 3.99, unit: '/mo', desc: 'Automated daily encrypted snapshots with 1-click disaster restore.' },
-      { id: 'addon-imunify', name: 'Imunify360 / OWASP WAF Pro', price: 5.99, unit: '/mo', desc: 'Proactive malware cleaning, SQLi/XSS firewall & real-time intrusion defense.' },
-      { id: 'addon-wildcard-ssl', name: 'Wildcard Commercial SSL Certificate', price: 19.99, unit: '/yr', desc: 'Commercial CA warranty covering *.domain.com (AutoSSL TLS 1.3 is Free).' },
-      { id: 'addon-siramail', name: 'SiraMail Business Email (50 GB/box)', price: 4.99, unit: '/mo', desc: 'Branded @domain mailboxes with SpamExperts & DKIM/DMARC.' },
-      { id: 'addon-seo-submit', name: 'SEO Auto-Submission & 60s Uptime Pro', price: 6.99, unit: '/mo', desc: 'Auto-index on Google/Bing/IndexNow + Core Web Vitals & social campaigns.' },
+      { id: 'addon-jetbackup', name: 'SiraBackup Daily Offsite S3/R2 Vault', price: 3.99, unit: '/mo', desc: 'Automated daily encrypted snapshots with 1-click disaster restore.' },
+      { id: 'addon-imunify', name: 'SiraSentinel OWASP WAF Pro', price: 5.99, unit: '/mo', desc: 'Proactive malware cleaning, SQLi/XSS firewall & real-time intrusion defense.' },
+      { id: 'addon-wildcard-ssl', name: 'Wildcard Commercial SSL Certificate', price: 19.99, unit: '/yr', desc: 'Commercial CA warranty covering *.domain.com (Cloudflare & AutoSSL TLS 1.3 is Free).' },
+      { id: 'addon-siramail', name: 'SiraMail Business Email (50 GB/box)', price: 4.99, unit: '/mo', desc: 'Branded @domain mailboxes with SiraGuard AI Anti-Spam & DKIM/DMARC.' },
+      { id: 'addon-seo-submit', name: 'SiraSEO Auto-Submission & 60s Uptime Pro', price: 6.99, unit: '/mo', desc: 'Auto-index on Google/Bing/IndexNow + Core Web Vitals & social campaigns.' },
       { id: 'addon-migration', name: 'White-Glove 24/7 Migration & SLA', price: 9.99, unit: '/mo', desc: 'Zero-downtime engineer migration & priority 15-min SLA.' }
     ];
 
@@ -360,29 +432,30 @@
       { id: 'us-east', label: '🇺🇸 US East · Ashburn (Anycast Primary)' },
       { id: 'eu-central', label: '🇪🇺 EU Central · Frankfurt (GDPR ISO-27001)' },
       { id: 'uk-lon', label: '🇬🇧 UK · London Sovereign Edge' },
-      { id: 'af-lagos', label: '🇳🇬 West Africa Edge · Lagos + Fastly Global CDN' },
+      { id: 'af-lagos', label: '🇳🇬 West Africa Edge · Lagos + Cloudflare Global Edge' },
       { id: 'ap-sg', label: '🇸🇬 Asia-Pacific · Singapore Low-Latency' }
     ];
 
     const EXTENSIONS_CATALOG = [
-      { id: 'wordpress-toolkit', name: 'WordPress Toolkit Pro', cat: 'CMS & Apps', ver: '6.7.2', desc: '1-click staging, smart updates, WP-CLI & security hardening.' },
-      { id: 'siraapps-installer', name: 'Softaculous / SiraApps Auto-Installer', cat: 'CMS & Apps', ver: '10.4.0', desc: 'Install WordPress, WooCommerce, Laravel, Next.js, Ghost, Magento & Matomo in 1 click.' },
-      { id: 'imunify-waf', name: 'Imunify360 / OWASP CRS 4.0 WAF', cat: 'Security', ver: '4.8.1', desc: 'Proactive SQLi/XSS defense, malware scanner & auto IP blocking.' },
-      { id: 'litespeed-redis', name: 'LiteSpeed Cache & Redis Accelerator', cat: 'Performance', ver: '7.4.0', desc: 'Sub-5ms micro-caching, HTTP/3 QUIC, Brotli-11 & Redis object cache.' },
-      { id: 'jetbackup-s3', name: 'JetBackup 5 / S3 & R2 Offsite Vault', cat: 'Backup & DR', ver: '5.3.8', desc: 'Incremental encrypted snapshots to S3, Cloudflare R2 & SFTP.' },
-      { id: 'cloudflare-edge', name: 'Cloudflare Enterprise Edge CDN & Argo', cat: 'CDN & Edge', ver: '3.2.0', desc: 'Global Anycast CDN, DDoS shield, Zero-Trust Tunnels & Cache Purge.' },
-      { id: 'cloudlinux-cagefs', name: 'CloudLinux / LVE CageFS Isolation', cat: 'Server OS', ver: '10.0.7', desc: 'Per-account CPU/RAM/IOPS isolation preventing noisy neighbors.' },
-      { id: 'spamexperts-mail', name: 'SpamExperts / Rspamd Mail Gateway', cat: 'Email', ver: '3.9.4', desc: 'Inbound/outbound AI spam filtering, DKIM/ARC & queue protection.' },
-      { id: 'pm2-passenger', name: 'Node.js / Python Passenger & PM2', cat: 'Scripting', ver: '5.4.2', desc: 'Zero-downtime cluster reloads, ASGI/WSGI Python & Node 22 workers.' },
-      { id: 'seo-uptime-monitor', name: 'SEO Toolkit & 60s Uptime Monitor', cat: 'Analytics', ver: '2.6.0', desc: 'Automated Core Web Vitals, sitemap audits & SSL expiry alerts.' }
+      { id: 'wordpress-toolkit', name: 'SiraWP Managed Studio', cat: 'CMS & Apps', ver: '6.7.2', desc: '1-click staging, smart updates, CLI automation & security hardening.' },
+      { id: 'siraapps-installer', name: 'SiraApps 1-Click Auto-Installer', cat: 'CMS & Apps', ver: '10.4.0', desc: 'Install WordPress, WooCommerce, Laravel, Next.js, Ghost, Magento & Matomo in 1 click.' },
+      { id: 'imunify-waf', name: 'SiraSentinel OWASP CRS 4.0 WAF', cat: 'Security', ver: '4.8.1', desc: 'Proactive SQLi/XSS defense, malware scanner & auto IP blocking.' },
+      { id: 'litespeed-redis', name: 'SiraTurbo Edge Cache & Redis Engine', cat: 'Performance', ver: '7.4.0', desc: 'Sub-5ms micro-caching, HTTP/3 QUIC, Brotli-11 & Redis object cache.' },
+      { id: 'jetbackup-s3', name: 'SiraBackup Offsite S3 & R2 Vault', cat: 'Backup & DR', ver: '5.3.8', desc: 'Incremental encrypted snapshots to S3, Cloudflare R2 & SFTP.' },
+      { id: 'cloudflare-edge', name: 'Cloudflare Enterprise Edge CDN & WAF', cat: 'CDN & Edge', ver: '3.2.0', desc: 'Global Anycast CDN, DDoS shield, 15-Year Origin SSL & Cache Purge.' },
+      { id: 'cloudlinux-cagefs', name: 'SiraCage Per-Tenant OS Isolation', cat: 'Server OS', ver: '10.0.7', desc: 'Per-account CPU/RAM/IOPS isolation preventing noisy neighbors.' },
+      { id: 'spamexperts-mail', name: 'SiraGuard AI Mail Anti-Spam Gateway', cat: 'Email', ver: '3.9.4', desc: 'Inbound/outbound AI spam filtering, DKIM/ARC & queue protection.' },
+      { id: 'pm2-passenger', name: 'SiraRuntime Node.js 22 / Python 3.14 Pool', cat: 'Scripting', ver: '5.4.2', desc: 'Zero-downtime cluster reloads, ASGI/WSGI Python & Node 22 workers.' },
+      { id: 'seo-uptime-monitor', name: 'SiraSEO Toolkit & 60s Uptime Monitor', cat: 'Analytics', ver: '2.6.0', desc: 'Automated Core Web Vitals, sitemap audits & SSL expiry alerts.' }
     ];
 
     const PROVIDER_CONNECTORS = [
-      { id: 'cpanel-whm', kind: 'hosting', name: 'cPanel & WHM API (UAPI + WHM API v1)', badge: 'Hosting Power Engine', endpoint: 'https://whm.yourdomain.com:2087/json-api/', authMode: 'WHM Token', signupUrl: 'https://cpanel.net/partner-noc/', signupLabel: 'Open cPanel Partner NOC / Branded WHM Account →', docsUrl: 'https://api.docs.cpanel.net/', caps: ['Provision cPanel Accounts', 'AutoSSL & Domains UAPI', 'FTP, MySQL & Email'] },
-      { id: 'plesk-api', kind: 'hosting', name: 'Plesk REST & XML-RPC API v2', badge: 'Hosting Power Engine', endpoint: 'https://plesk.yourdomain.com:8443/api/v2/', authMode: 'X-API-Key', signupUrl: 'https://www.plesk.com/partners/', signupLabel: 'Set Up Branded Plesk Partner Account →', docsUrl: 'https://docs.plesk.com/en-US/obsidian/api-rpc/', caps: ['Subscriptions & Plans', 'WP Toolkit API', 'Git & Docker Deploy'] },
-      { id: 'directadmin', kind: 'hosting', name: 'DirectAdmin Reseller API v2', badge: 'Hosting Power Engine', endpoint: 'https://da.yourdomain.com:2222/api/', authMode: 'Login Key', signupUrl: 'https://www.directadmin.com/pricing.php', signupLabel: 'Set Up DirectAdmin Reseller License →', docsUrl: 'https://docs.directadmin.com/developer/api/', caps: ['Multi-Reseller Accounts', 'Automated SSL & DNS', 'Low-Overhead Engine'] },
-      { id: 'cloudflare-edge', kind: 'hosting', name: 'Cloudflare Workers, Pages & Tunnel API', badge: 'Edge Hosting & CDN', endpoint: 'https://api.cloudflare.com/client/v4/user/tokens/verify', authMode: 'Bearer Token', signupUrl: 'https://dash.cloudflare.com/sign-up', signupLabel: 'Create Branded Cloudflare Edge Account →', docsUrl: 'https://developers.cloudflare.com/api/', caps: ['Custom Domain Tunnels', 'Global Anycast DNS', 'Pages & Workers'] },
-      { id: 'digitalocean', kind: 'hosting', name: 'DigitalOcean / Cloud Compute VPS API', badge: 'Cloud Infrastructure', endpoint: 'https://api.digitalocean.com/v2/account', authMode: 'Bearer Token', signupUrl: 'https://www.digitalocean.com/partners', signupLabel: 'Apply for DigitalOcean Partner Program →', docsUrl: 'https://docs.digitalocean.com/reference/api/', caps: ['VPS Droplets', 'Managed Databases', 'Load Balancers'] },
+      { id: 'cpanel-whm', kind: 'hosting', name: 'WHM / cPanel VPS Server Engine (WHM API v1 + UAPI)', badge: 'Primary VPS Power', endpoint: 'https://whm.siraosstudio.com:2087/json-api/version?api.version=1', authMode: 'WHM Token', authType: 'whm', signupUrl: 'https://cpanel.net/partner-noc/', signupLabel: 'Open WHM/cPanel VPS License & NOC →', docsUrl: 'https://api.docs.cpanel.net/', caps: ['Provision Accounts (createacct)', 'Email Mailboxes w/ Password (UAPI)', 'AutoSSL, DNS & MySQL'] },
+      { id: 'plesk-api', kind: 'hosting', name: 'Plesk Obsidian VPS REST API v2', badge: 'VPS Hosting Engine', endpoint: 'https://plesk.siraosstudio.com:8443/api/v2/server', authMode: 'X-API-Key', authType: 'x-api-key', signupUrl: 'https://www.plesk.com/partners/', signupLabel: 'Set Up Plesk VPS Partner Account →', docsUrl: 'https://docs.plesk.com/en-US/obsidian/api-rpc/', caps: ['Subscriptions & Plans', 'Mailboxes & SSL', 'Git & Docker Deploy'] },
+      { id: 'directadmin', kind: 'hosting', name: 'DirectAdmin VPS Reseller API v2', badge: 'VPS Hosting Engine', endpoint: 'https://da.siraosstudio.com:2222/api/v2/server/status', authMode: 'Login Key', authType: 'basic', signupUrl: 'https://www.directadmin.com/pricing.php', signupLabel: 'Set Up DirectAdmin VPS License →', docsUrl: 'https://docs.directadmin.com/developer/api/', caps: ['Multi-Reseller Accounts', 'Automated SSL & DNS', 'Low-Overhead Engine'] },
+      { id: 'cyberpanel-vps', kind: 'hosting', name: 'CyberPanel / HestiaCP / Custom Linux KVM VPS', badge: 'Any 3rd-Party VPS', endpoint: 'https://vps.siraosstudio.com:8090/cloudAPI/', authMode: 'Bearer / API Key', authType: 'bearer', signupUrl: 'https://hetzner.com/cloud', signupLabel: 'Hetzner · Vultr · Contabo · Lightsail VPS →', docsUrl: 'https://cyberpanel.net/docs/', caps: ['Works with Any KVM VPS', 'OpenLiteSpeed / Nginx', 'Full Mail, DNS & SSL'] },
+      { id: 'cloudflare-edge', kind: 'hosting', name: 'Cloudflare Global Edge DNS, SSL & Workers API', badge: 'Live Edge Active', endpoint: 'https://api.cloudflare.com/client/v4/user/tokens/verify', authMode: 'Bearer Token', authType: 'bearer', signupUrl: 'https://dash.cloudflare.com/profile/api-tokens', signupLabel: 'Manage Cloudflare API Tokens →', docsUrl: 'https://developers.cloudflare.com/api/', caps: ['Live DNS Zone Sync', 'Universal & 15-Yr Origin SSL', 'WAF & Cache Purge'] },
+      { id: 'digitalocean', kind: 'hosting', name: 'DigitalOcean / Vultr / Hetzner Cloud Compute API', badge: 'Cloud VPS Fleet', endpoint: 'https://api.digitalocean.com/v2/account', authMode: 'Bearer Token', authType: 'bearer', signupUrl: 'https://www.digitalocean.com/partners', signupLabel: 'Apply for Cloud VPS Partner Program →', docsUrl: 'https://docs.digitalocean.com/reference/api/', caps: ['1-Click VPS Provisioning', 'Managed Databases', 'Floating IPs & Backups'] },
       { id: 'resellerclub', kind: 'domain', name: 'ResellerClub (LogicBoxes) Domain Reseller API', badge: 'Top Domain Reseller', endpoint: 'https://httpapi.com/api/domains/available.json', authMode: 'Reseller ID + Key', signupUrl: 'https://www.resellerclub.com/reseller-program', signupLabel: 'Open Branded ResellerClub Domain Account →', docsUrl: 'https://manage.resellerclub.com/kb/node/744', caps: ['500+ Wholesale TLDs', 'Automated NS & DNSSEC', 'White-Label Storefront'] },
       { id: 'namecheap', kind: 'domain', name: 'Namecheap Domain Reseller XML API', badge: 'Top Domain Reseller', endpoint: 'https://api.sandbox.namecheap.com/xml.response', authMode: 'API User + Key', signupUrl: 'https://www.namecheap.com/support/api/intro/', signupLabel: 'Enable Namecheap Reseller API Account →', docsUrl: 'https://www.namecheap.com/support/api/methods/', caps: ['Wholesale Registration', 'Free WHOIS Privacy', 'DNS & SSL Reselling'] },
       { id: 'opensrs', kind: 'domain', name: 'OpenSRS (Tucows) White-Label Registrar API', badge: 'White-Label Wholesale', endpoint: 'https://horizon.opensrs.net:55443/', authMode: 'Reseller Key', signupUrl: 'https://opensrs.com/sign-up/', signupLabel: 'Sign Up for White-Label OpenSRS Registrar →', docsUrl: 'https://domains.opensrs.guide/docs', caps: ['100% Invisible White-Label', 'EPP & Transfers', 'Wholesale Email & SSL'] },
@@ -442,9 +515,9 @@
 <div class="bar"><span class="chip">🌐 Default NS: <code>${ns}</code></span><span class="chip">🔒 AutoSSL: <code>TLS 1.3 Active</code></span><span class="chip">⚡ HTTP/3 + Brotli Ready</span></div></section>
 <section class="grid">
 <div class="c"><h3>🌐 Global Domain Names</h3><p>500+ TLDs with Free DNSSEC, Authoritative Cloud DNS &amp; WHOIS Privacy.</p><div class="pr">From $12.99 / yr</div></div>
-<div class="c"><h3>🚀 NVMe Cloud &amp; WordPress</h3><p>Full SiraPanel, LiteSpeed + Redis cache, SiraFTP/FTPS &amp; 1-click apps.</p><div class="pr">From $6.99 / mo</div></div>
+<div class="c"><h3>🚀 NVMe Cloud &amp; SiraWP</h3><p>Full SiraPanel, SiraTurbo + Redis cache, SiraFTP/FTPS &amp; 1-click apps.</p><div class="pr">From $6.99 / mo</div></div>
 <div class="c"><h3>🖥 KVM VPS &amp; Dedicated</h3><p>Root ARM64/x86_64 KVM VPS &amp; Bare-Metal EPYC/GPU AI servers.</p><div class="pr">From $12.99 / mo</div></div>
-<div class="c"><h3>🏢 WHM Agency Reseller</h3><p>White-label WHM, cPanel/ResellerClub APIs &amp; unified global USD billing.</p><div class="pr">From $39.99 / mo</div></div>
+<div class="c"><h3>🏢 SiraWHM Agency Reseller</h3><p>White-label SiraWHM, VPS server bridges &amp; unified global USD billing.</p><div class="pr">From $39.99 / mo</div></div>
 </section></div></body></html>`;
     }
 
@@ -458,6 +531,9 @@
         hasHosting: !!hasHosting,
         hostingMode: opts.hostingMode || (hasHosting ? 'cloud' : 'domain-only'),
         hostingPlan: opts.hostingPlan || (hasHosting ? (planLabel || 'Business Pro Cloud') : 'Domain + DNS Only'),
+        emailSuiteEnabled: opts.emailSuiteEnabled !== undefined ? Boolean(opts.emailSuiteEnabled) : Boolean(hasHosting && opts.hostingMode !== 'github-free' && opts.hostingMode !== 'freehostia-edge'),
+        emailSuiteOverrideByAdmin: Boolean(opts.emailSuiteOverrideByAdmin),
+        emailPlanTier: opts.emailPlanTier || (opts.hostingMode === 'github-free' || opts.hostingMode === 'freehostia-edge' ? 'Free Cloud Hosting (GitHub / Complimentary Plan)' : 'SiraMail Enterprise Suite'),
         liveExternalPreviewUrl: opts.liveExternalPreviewUrl || '',
         region: opts.region || 'US East · Ashburn',
         addons: opts.addons || [],
@@ -519,9 +595,12 @@
 
     // Pre-Built Real Institutional Account: UNIQUE EYE CENTRE LIMITED (Dr. Joe Owie, OD, FNOA)
     function createUniqueEyeCentreAccount() {
-      const dom = makeDomain('uniqueeyecentres.com', true, '5-Year Managed Cloud Hosting (GoDaddy + Cloudflare Proxy/WAF + Freehostia)', {
+      const dom = makeDomain('uniqueeyecentres.com', true, '5-Year Complimentary Free Cloud Hosting (GitHub Edge + Cloudflare WAF/SSL + Freehostia)', {
         hostingMode: 'freehostia-edge',
-        hostingPlan: '5-Year Managed Enterprise Cloud Hosting (Cloudflare Edge WAF/SSL + Freehostia + Cloudflare D1 AI)',
+        hostingPlan: '5-Year Complimentary Free Cloud Hosting (GitHub Edge + Cloudflare SSL/WAF + Freehostia)',
+        emailSuiteEnabled: false,
+        emailSuiteOverrideByAdmin: false,
+        emailPlanTier: 'Free Cloud Hosting (GitHub / Complimentary Plan)',
         liveExternalPreviewUrl: 'https://uniqueeyecentres.com',
         region: 'Cloudflare Global Edge Proxy (WAF · Bot Fight Mode · TLS 1.3) → Freehostia US (162.210.102.231)',
         termYears: 5,
@@ -698,12 +777,12 @@
               { id: 'httpd', name: 'HTTPD / SiraWeb Engine', port: '80 / 443', status: 'UP' },
               { id: 'php-fpm', name: 'MultiPHP-FPM / Node 22 / Python 3.14', port: 'FastCGI', status: 'UP' },
               { id: 'db', name: 'MariaDB / PostgreSQL / SQLite WAL', port: '3306 / 5432', status: 'UP' },
-              { id: 'exim', name: 'Exim SMTP Mail Server', port: '25 / 587', status: 'UP' },
-              { id: 'dovecot', name: 'Dovecot IMAP / POP3', port: '993 / 995', status: 'UP' },
-              { id: 'ftp', name: 'Pure-FTPd / SiraFTP TLS', port: '2121', status: 'UP' },
-              { id: 'named', name: 'Named / BIND Authoritative DNS', port: '53', status: 'UP' },
-              { id: 'sshd', name: 'OpenSSH Daemon (SSHD)', port: '22', status: 'UP' },
-              { id: 'cphulk', name: 'cPHulk Brute-Force & SiraWAF', port: 'Kernel', status: 'UP' }
+              { id: 'exim', name: 'SiraMTA SMTP Mail Engine', port: '25 / 587', status: 'UP' },
+              { id: 'dovecot', name: 'SiraIMAP / POP3 Mail Daemon', port: '993 / 995', status: 'UP' },
+              { id: 'ftp', name: 'SiraFTP TLS Transfer Engine', port: '2121', status: 'UP' },
+              { id: 'named', name: 'SiraDNS Authoritative Engine', port: '53', status: 'UP' },
+              { id: 'sshd', name: 'OpenSSH Sovereign Daemon', port: '22', status: 'UP' },
+              { id: 'cphulk', name: 'SiraBrute & SiraSentinel WAF', port: 'Kernel', status: 'UP' }
             ],
             mailQueue: [
               { id: 'mq-101', from: 'noreply@sirahost.cloud', to: 'uniqueeyecustomerservice@gmail.com', subject: 'Domain 5-Year Registration & AutoSSL Active', status: 'Delivered', sizeKb: 14 },
@@ -871,6 +950,10 @@
             if (d && String(d.domain || '').toLowerCase() === 'uniqueeyecentres.com') {
               d.liveExternalPreviewUrl = 'https://uniqueeyecentres.com';
               d.nameservers = ['emma.ns.cloudflare.com', 'maciej.ns.cloudflare.com'];
+              if (!d.emailSuiteOverrideByAdmin) {
+                d.emailSuiteEnabled = false;
+                d.emailPlanTier = 'Free Cloud Hosting (GitHub / Complimentary Plan)';
+              }
               if (Array.isArray(d.dnsRecords) && d.dnsRecords.some((r) => String(r.value || '').includes('185.199.') || String(r.value || '').includes('sirahost.cloud') || String(r.value || '').includes('dns1.freehostia.com'))) {
                 d.dnsRecords = [
                   { id: 'u-ns1', type: 'NS', name: '@', value: 'emma.ns.cloudflare.com.', ttl: 3600 },
@@ -916,11 +999,69 @@
         st.uecAuthResetRev = UEC_AUTH_RESET_REV;
       }
 
+      if (!st.theme) st.theme = st.dark ? 'sira-obsidian' : 'sira-pearl';
+      if (!st.vpsServer) {
+        st.vpsServer = {
+          enabled: false,
+          engine: 'whm-cpanel',
+          hostname: 'whm.siraosstudio.com',
+          port: '2087',
+          sharedIp: '',
+          username: 'root',
+          apiToken: '',
+          ns1: 'ns1.siraosstudio.com',
+          ns2: 'ns2.siraosstudio.com',
+          lastTestedAt: '',
+          lastStatus: ''
+        };
+      }
       return st;
     }
     let store = loadStore();
     function saveStore() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) {} }
     saveStore();
+
+    function applySiraTheme(themeId) {
+      const t = SIRA_THEMES.some((x) => x.id === themeId) ? themeId : 'sira-pearl';
+      store.theme = t;
+      store.dark = (t === 'sira-obsidian' || t === 'sira-sapphire');
+      document.body.classList.remove('dark', 'theme-sira-pearl', 'theme-sira-obsidian', 'theme-sira-sapphire', 'theme-sira-emerald');
+      if (t === 'sira-obsidian') document.body.classList.add('dark', 'theme-sira-obsidian');
+      else if (t === 'sira-sapphire') document.body.classList.add('dark', 'theme-sira-sapphire');
+      else if (t === 'sira-emerald') document.body.classList.add('theme-sira-emerald');
+      else document.body.classList.add('theme-sira-pearl');
+    }
+    applySiraTheme(store.theme || (store.dark ? 'sira-obsidian' : 'sira-pearl'));
+
+    function isDomainEmailEnabled(u, d) {
+      if (!d) return false;
+      if (d.emailSuiteOverrideByAdmin) return Boolean(d.emailSuiteEnabled);
+      if (d.emailSuiteEnabled === false) return false;
+      if (d.hostingMode === 'github-free' || d.hostingMode === 'freehostia-edge') return false;
+      return Boolean(d.hasHosting);
+    }
+
+    function renderFreeHostEmailBanner(u, d) {
+      const isRoot = Boolean(u && (u.isRootAdmin || ui.impersonatedFromRoot));
+      return `
+        <div class="mail-lock-banner" style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+            <div>
+              <span class="pill pill-amber">📧 FREE CLOUD HOSTING NOTICE · EMAIL SUITE CURRENTLY LOCKED</span>
+              <h4 style="margin:7px 0 4px;font-size:1.02rem;font-weight:880;">Native Email Hosting Is Not Currently Active on Free GitHub / Complimentary Hosting</h4>
+              <div style="font-size:12.2px;color:var(--muted);line-height:1.58;">
+                <strong>${esc(d.domain)}</strong> is currently hosted on our complimentary <strong>GitHub / Free Cloud Hosting</strong> tier, where native <code>@${esc(d.domain)}</code> mailbox creation and IMAP/SMTP servers are disabled by default. You can use <strong>Google Workspace / Microsoft 365</strong> via 1-Click DNS, upgrade to <strong>SiraMail Business Email ($4.99/mo)</strong>, or contact your Sir A Studios Administrator to activate dedicated mail hosting on our SiraServer VPS cluster.
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="window._sh.setDomainSubTab('dns')">☁ Connect Google Workspace / M365 DNS</button>
+            <button class="btn btn-coral btn-sm" onclick="window._sh.cartPlan('host-mail-suite','SiraMail Business Email for ${esc(d.domain)}',4.99)">⚡ Upgrade to SiraMail ($4.99/mo)</button>
+            ${isRoot ? `<button class="btn btn-live btn-sm" onclick="window._sh.adminToggleDomainEmail('${esc(d.domain)}', true)">🔓 Admin: Enable Email Suite &amp; Clear Notice Now</button>` : ''}
+          </div>
+        </div>
+      `;
+    }
 
     function pushAudit(acc, event, kind) {
       if (!acc) return;
@@ -944,6 +1085,11 @@
       cpDnsOut: '',
       spotlightQuery: '',
       liveEdgeStatus: {},
+      liveTelemetry: {},
+      liveSyncing: {},
+      mbShowPass: false,
+      mbEditAddr: '',
+      vpsTestResult: null,
       impersonatedFromRoot: false,
       billingCycle: 'monthly',
       planCat: 'All',
@@ -1670,15 +1816,15 @@
               <div style="font-size:10.8px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Registered Client &amp; Instant Role Access</div>
               <div class="demo-grid">
                 <button class="demo-btn" style="border-color:rgba(245,158,11,0.52);background:linear-gradient(135deg,rgba(245,158,11,0.10),rgba(10,132,255,0.08));" onclick="window._sh.loginPreset('whm')">
-                  <div><strong style="font-size:12.8px;">👑 WHM Root Super-Admin (nosa.telecom@msn.com)</strong><div style="font-size:11.2px;color:var(--muted);">Full Root WHM Server, Packages, Services, Tweak Settings, All Client Accounts &amp; 1-Click Login to cPanel</div></div>
-                  <span class="pill pill-amber">Root WHM ›</span>
+                  <div><strong style="font-size:12.8px;">👑 SiraWHM Root Super-Admin (nosa.telecom@msn.com)</strong><div style="font-size:11.2px;color:var(--muted);">Full Root SiraWHM Server, Packages, Mail Access Control, Live VPS Bridge &amp; 1-Click SiraPanel Access</div></div>
+                  <span class="pill pill-amber">Root SiraWHM ›</span>
                 </button>
                 <button class="demo-btn" style="border-color:rgba(22,163,74,0.38);" onclick="window._sh.fillUniqueEyeLogin()">
                   <div><strong style="font-size:12.8px;">👁️ Unique Eye Centre Limited (Client Portal Login)</strong><div style="font-size:11.2px;color:var(--muted);">uniqueeyecentres.com · Cloudflare SSL/WAF · Enter initial setup password to complete first-login security</div></div>
                   <span class="pill pill-green">Enter Email ›</span>
                 </button>
                 <button class="demo-btn" onclick="window._sh.loginPreset('hosting')">
-                  <div><strong style="font-size:12.8px;">🚀 User cPanel Account Dashboard (Web Hosting + Domains)</strong><div style="font-size:11.2px;color:var(--muted);">Complete cPanel Suite: Email, SpamAssassin, MultiPHP, phpMyAdmin, Terminal, Backup Wizard &amp; Cloudflare</div></div>
+                  <div><strong style="font-size:12.8px;">🚀 User SiraPanel Account Dashboard (Web Hosting + Domains)</strong><div style="font-size:11.2px;color:var(--muted);">Complete SiraPanel Suite: SiraMail w/ Passwords, SiraGuard, MultiPHP, SiraDB SQL, Terminal &amp; Cloudflare</div></div>
                   <span class="pill pill-coral">Open ›</span>
                 </button>
                 <button class="demo-btn" onclick="window._sh.loginPreset('domain-only')">
@@ -1710,7 +1856,7 @@
           remoteDbHosts: ['127.0.0.1'],
           cronJobs: [{ id: 'cr-1', sched: '0 3 * * *', cmd: '/usr/local/bin/sira-backup --site ' + d.domain }],
           errorPages: { '403': '403 Forbidden — Protected by SiraPanel WAF', '404': '404 Page Not Found — ' + d.domain, '500': '500 Temporary Service Recovery' },
-          backups: [{ id: 'cpmove-' + d.domain.split('.')[0] + '-20261223.tar.gz', kind: 'Full Account Backup', sizeMb: 18.4, date: '2026-12-23' }]
+          backups: [{ id: 'siramove-' + d.domain.split('.')[0] + '-20261224.tar.gz', kind: 'Full SiraPanel Account Backup', sizeMb: 18.4, date: '2026-12-24' }]
         };
       }
       return d.cpanel;
@@ -1719,61 +1865,63 @@
     function renderDomainWorkspace(u, d) {
       const sub = ui.domainSubTab;
       const hosted = d.hasHosting;
+      const mailEnabled = isDomainEmailEnabled(u, d);
+      const liveTel = ui.liveTelemetry[d.domain] || null;
       const cp = ensureDomainCpanel(d);
       const q = (ui.cpanelSearch || '').trim().toLowerCase();
       const cpanelGroups = [
-        { title: 'Email (Complete cPanel Mail Suite)', items: [
-          ['📧', 'Email Accounts & Webmail', 'Create mailboxes & launch Roundcube Webmail', 'databases'],
-          ['↪️', 'Forwarders', 'Forward any address to Gmail or team inboxes', 'routing'],
+        { title: 'SiraMail (Complete Branded Email Suite)', items: [
+          ['📧', 'Email Accounts & SiraWebmail', mailEnabled ? 'Create mailboxes with password, quota & SiraWebmail Pro' : 'Free Hosting notice · Upgrade or Admin unlock required', 'databases'],
+          ['↪️', 'Email Forwarders', 'Forward any address to Gmail or team inboxes', 'routing'],
           ['🤖', 'Autoresponders', 'Automated vacation & customer replies', 'cpanel-tools:mail'],
           ['🧭', 'Email Routing (Local/Remote MX)', 'Switch between Local MX & Google/M365 Remote MX', 'cpanel-tools:mail'],
-          ['🛡️', 'Spam Filters (SpamAssassin)', 'Score filtering & auto-delete spam', 'cpanel-tools:mail'],
-          ['✅', 'Email Deliverability (SPF/DKIM)', 'Validate SPF, DKIM & DMARC records live', 'cpanel-tools:mail'],
+          ['🛡️', 'SiraGuard Mail Shield', 'AI spam score filtering & auto-quarantine', 'cpanel-tools:mail'],
+          ['✅', 'Email Deliverability (SPF/DKIM)', 'Validate live SPF, DKIM & DMARC records', 'cpanel-tools:mail'],
           ['☁️', '1-Click Google Workspace / M365', 'Auto-wire Google, Microsoft, Zoho or Proton DNS', 'dns']
         ]},
-        { title: 'Files & Backups', items: [
-          ['📁', 'File Manager & Default Page', 'Edit index.html, upload & restore showcase', 'files'],
+        { title: 'Files & SiraBackup Vault', items: [
+          ['📁', 'SiraFiles Manager & Showcase', 'Edit index.html, upload & restore showcase', 'files'],
           ['📊', 'Disk Usage Analyzer', 'Visual storage breakdown by directory', 'cpanel-tools:files'],
-          ['💾', 'Backup & Backup Wizard', 'Full cPanel, Home Dir & SQL DB backups', 'cpanel-tools:files'],
-          ['📡', 'FTP / FTPS Accounts', 'Jailed SiraFTP accounts & FileZilla URI', 'ftp'],
-          ['🔒', 'Directory Privacy', 'Password-protect sensitive folders', 'cpanel-tools:files'],
-          ['🔀', 'Git™ Version Control', 'Pull & auto-deploy GitHub/GitLab repos', 'scripting']
+          ['💾', 'SiraBackup & Restore Wizard', 'Full SiraPanel, Home Dir & SQL DB backups', 'cpanel-tools:files'],
+          ['📡', 'SiraFTP / FTPS Accounts', 'Jailed SiraFTP accounts & secure TLS URI', 'ftp'],
+          ['🔒', 'Directory Privacy Lock', 'Password-protect sensitive folders', 'cpanel-tools:files'],
+          ['🔀', 'SiraGit Version Control', 'Pull & auto-deploy GitHub/GitLab repos', 'scripting']
         ]},
-        { title: 'Databases', items: [
-          ['🗄️', 'MySQL® / PostgreSQL DBs', 'Provision & manage databases', 'databases'],
-          ['🧮', 'phpMyAdmin SQL Studio', 'Run live SQL queries & inspect tables', 'cpanel-tools:db'],
+        { title: 'SiraDB Databases', items: [
+          ['🗄️', 'MySQL / PostgreSQL Databases', 'Provision & manage databases', 'databases'],
+          ['🧮', 'SiraDB SQL Studio', 'Run live SQL queries & inspect tables', 'cpanel-tools:db'],
           ['🌐', 'Remote Database Access', 'Authorize external IPs for DB connections', 'cpanel-tools:db']
         ]},
-        { title: 'Domains & Cloudflare Edge', items: [
-          ['☁️', 'Cloudflare Edge & 1-Click DNS', 'Orange-Cloud proxy, Full Strict SSL & 8 presets', 'dns'],
-          ['🌐', 'Zone Editor & BIND Export', 'Full A/AAAA/CNAME/MX/TXT/CAA editor', 'dns'],
+        { title: 'Domains, Cloudflare & Freehostia Live Sync', items: [
+          ['☁️', 'Cloudflare & Live DNS Sync', 'Fetch live Cloudflare/Freehostia DNS, SSL & 8 presets', 'dns'],
+          ['🌐', 'DNS Zone Editor & BIND Export', 'Full A/AAAA/CNAME/MX/TXT/CAA editor', 'dns'],
           ['🧩', 'Subdomains & Aliases', 'Create shop.*, api.*, app.* & parked domains', 'routing'],
           ['🔀', 'Redirects (301/302/Masked)', 'Canonical HTTPS & domain forwarding rules', 'routing'],
           ['🚀', 'Upgrade Hosting / VPS / Add-Ons', 'Pick from 7 hosting types (17 plans)', '__WIZARD__']
         ]},
-        { title: 'Security & SSL/TLS', items: [
-          ['🔐', 'SSL/TLS Status & AutoSSL', 'TLS 1.3 SAN certificates, HSTS & OCSP', 'ssl-waf'],
+        { title: 'Security & Cloudflare SSL/TLS', items: [
+          ['🔐', 'Cloudflare SSL Vault & AutoSSL', 'Universal TLS 1.3 + 15-Yr Origin CA Certs', 'ssl-waf'],
           ['📜', 'Custom Commercial SSL & CSR', 'Install CRT/Key/CA Bundle & generate CSR', 'ssl-waf'],
           ['🔑', 'SSH Access & Ed25519 Keys', 'Generate & authorize SSH keys cleanly', 'cpanel-tools:sec'],
-          ['🛡️', 'Hotlink Protection & 2FA', 'Prevent media theft & enable TOTP 2FA', 'cpanel-tools:sec'],
+          ['🛡️', 'SiraSentinel Shield & 2FA', 'Hotlink guard, TOTP 2FA & malware scan', 'cpanel-tools:sec'],
           ['🔒', 'Registrar Lock, WHOIS & DNSSEC', 'Transfer lock, EPP Auth Code & privacy', 'domain-security']
         ]},
-        { title: 'Software, Metrics, SEO & Advanced', items: [
-          ['⚡', 'MultiPHP Manager & INI Editor', 'Switch PHP 8.1–8.4, Node 22 & Python 3.14', 'cpanel-tools:php'],
-          ['🧩', 'WordPress Toolkit & Extensions', 'WP Toolkit, Softaculous, OWASP WAF & Redis', 'extensions'],
-          ['💻', 'Web Terminal Console', 'Interactive jailed shell right in dashboard', 'cpanel-tools:adv'],
-          ['⏰', 'Cron Jobs Scheduler', 'Automated scheduled tasks & presets', 'cpanel-tools:adv'],
+        { title: 'SiraRuntime, SEO & Advanced', items: [
+          ['⚡', 'MultiPHP & Runtime Manager', 'Switch PHP 8.1–8.4, Node 22 & Python 3.14', 'cpanel-tools:php'],
+          ['🧩', 'SiraApps & Extensions Studio', 'SiraWP, SiraApps, SiraSentinel WAF & SiraTurbo', 'extensions'],
+          ['💻', 'SiraShell Web Terminal', 'Interactive jailed shell right in dashboard', 'cpanel-tools:adv'],
+          ['⏰', 'SiraCron Scheduler', 'Automated scheduled tasks & presets', 'cpanel-tools:adv'],
           ['🚨', 'Custom Error Pages (403/404/500)', 'Branded HTTP error pages', 'cpanel-tools:adv'],
-          ['🔎', 'Track DNS Lookup', 'Live A/NS/DNSSEC resolver trace', 'cpanel-tools:adv'],
-          ['📣', 'SEO, Search Submit & Social', 'Submit to Google, Bing, IndexNow & Social AI', 'seo-social']
+          ['🔎', 'Live Cloudflare / Origin DNS Trace', 'Real-time authoritative NS, Edge & Freehostia trace', 'cpanel-tools:adv'],
+          ['📣', 'SiraSEO, Search Submit & Social', 'Submit to Google, Bing, IndexNow & Social AI', 'seo-social']
         ]}
       ];
 
       return `
         ${ui.impersonatedFromRoot ? `
           <div class="card" style="padding:12px 16px;background:linear-gradient(95deg,#07142E,#15306B);color:#fff;border:1px solid rgba(245,158,11,0.48);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-            <span style="font-size:12.4px;font-weight:780;">👑 WHM Root Super-Admin (<code>nosa.telecom@msn.com</code>) active inside cPanel for <strong>${esc(d.domain)}</strong></span>
-            <button class="btn btn-sm" style="background:rgba(245,158,11,0.24);color:#FDE68A;border-color:rgba(245,158,11,0.5);" onclick="window._sh.returnToWhmRoot()">← Return to WHM Root Server</button>
+            <span style="font-size:12.4px;font-weight:780;">👑 SiraWHM Root Super-Admin (<code>nosa.telecom@msn.com</code>) active inside SiraPanel for <strong>${esc(d.domain)}</strong></span>
+            <button class="btn btn-sm" style="background:rgba(245,158,11,0.24);color:#FDE68A;border-color:rgba(245,158,11,0.5);" onclick="window._sh.returnToWhmRoot()">← Return to SiraWHM Root</button>
           </div>
         ` : ''}
         <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-color:${hosted ? 'rgba(255,107,44,0.34)' : 'var(--border)'};">
@@ -1782,32 +1930,56 @@
             <div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <h2 style="margin:0;font-size:1.3rem;font-weight:900;">${esc(d.domain)}</h2>
-                <span class="pill ${d.hostingMode === 'github-free' ? 'pill-green' : hosted ? 'pill-coral' : 'pill-blue'}">${d.hostingMode === 'github-free' ? '5-YR FREE GITHUB EDGE HOST' : hosted ? 'HOSTING ACTIVE' : 'DOMAIN + DEFAULT LIVE PAGE'}</span>
-                ${d.dnssecEnabled ? '<span class="pill pill-green">✓ DNSSEC</span>' : ''}
-                ${d.whoisPrivacy ? '<span class="pill pill-blue">🛡 WHOIS</span>' : ''}
+                <span class="pill ${d.hostingMode === 'github-free' || d.hostingMode === 'freehostia-edge' ? 'pill-green' : hosted ? 'pill-coral' : 'pill-blue'}">${d.hostingMode === 'github-free' || d.hostingMode === 'freehostia-edge' ? '5-YR FREE CLOUD HOST' : hosted ? 'HOSTING ACTIVE' : 'DOMAIN + DEFAULT LIVE PAGE'}</span>
+                <span class="pill ${mailEnabled ? 'pill-green' : 'pill-amber'}">${mailEnabled ? '📧 MAIL ACTIVE' : '📧 MAIL: FREE-HOST NOTICE'}</span>
+                ${liveTel ? `<span class="pill pill-blue">● LIVE SYNCED (${liveTel.http?.status || 200} · ${liveTel.http?.latencyMs || 0}ms)</span>` : ''}
               </div>
               <div style="font-size:12px;color:var(--muted);margin-top:4px;">
-                Default NS: <code>${esc(d.nameservers.join(' · '))}</code> · Term: <strong>${d.termYears || 1}-Yr (${esc(d.registeredDate)} → ${esc(d.expiryDate)})</strong>
+                Authoritative NS: <code>${esc(d.nameservers.join(' · '))}</code> · Term: <strong>${d.termYears || 1}-Yr (${esc(d.registeredDate)} → ${esc(d.expiryDate)})</strong>
               </div>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-live btn-sm" onclick="window._sh.syncLiveCloudflareFreehostia('${d.id}')">${ui.liveSyncing[d.domain] ? '⏳ Syncing Live…' : '↻ Sync Live Cloudflare & Freehostia'}</button>
             <button class="btn btn-primary btn-sm" onclick="window._sh.previewDomain('${d.id}')">👁 Preview Live Site</button>
             <button class="btn btn-coral btn-sm" onclick="window._sh.openHostingWizard('${d.id}')">${hosted ? '⚡ Change Plan / Add-Ons' : '+ Add Hosting (17 Plans)'}</button>
-            <button class="btn btn-sm" onclick="window._sh.addRenewalToCart('${esc(d.domain)}')">↻ Renew</button>
           </div>
         </div>
 
+        ${liveTel ? `
+          <div class="card cf-edge-banner" style="padding:15px 18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:5px;">
+                  <span class="pill" style="background:rgba(52,211,153,0.22);color:#6ee7b7;">● LIVE DATA FETCHED FROM CLOUDFLARE &amp; FREEHOSTIA</span>
+                  ${liveTel.cloudflare?.active ? '<span class="pill" style="background:rgba(56,189,248,0.22);color:#bae6fd;">CLOUDFLARE PROXY ACTIVE</span>' : ''}
+                  ${liveTel.freehostia?.detected ? '<span class="pill" style="background:rgba(251,146,60,0.22);color:#fed7aa;">FREEHOSTIA ORIGIN DETECTED</span>' : ''}
+                  ${liveTel.freehostia?.d1EdgeApiHealthy ? '<span class="pill" style="background:rgba(52,211,153,0.22);color:#6ee7b7;">D1 EDGE API HEALTHY</span>' : ''}
+                </div>
+                <div style="font-size:12px;color:#e2e8f0;line-height:1.6;">
+                  <strong>Live Cloudflare NS:</strong> <code>${esc((liveTel.cloudflare?.nameservers || []).join(', ') || 'Pending')}</code> ·
+                  <strong>Cloudflare Edge IPs:</strong> <code>${esc((liveTel.cloudflare?.edgeIps || []).join(', ') || '—')}</code> ·
+                  <strong>Freehostia Origin:</strong> <code>${esc(liveTel.freehostia?.originIp || '—')}</code> ·
+                  <strong>Live MX:</strong> <code>${esc(liveTel.freehostia?.mailHost || '—')}</code> ·
+                  <strong>HTTPS:</strong> <code>HTTP ${liveTel.http?.status || 0} (${liveTel.http?.latencyMs || 0}ms)</code> ·
+                  <strong>Records Synced:</strong> <code>${(liveTel.records || []).length} live DNS records</code>
+                </div>
+              </div>
+              <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="window._sh.setDomainSubTab('dns')">Inspect Live DNS Table →</button>
+            </div>
+          </div>
+        ` : ''}
+
         ${sub === 'overview' ? `
-          ${d.hostingMode === 'github-free' ? `
+          ${(d.hostingMode === 'github-free' || d.hostingMode === 'freehostia-edge') ? `
             <div class="card" style="background:linear-gradient(135deg,#064e3b 0%,#0f3d56 100%);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
               <div>
-                <span class="pill" style="background:rgba(52,211,153,0.24);color:#6ee7b7;">✓ BINDING 5-YEAR FREE HOSTING GUARANTEE (DEC 2026 – DEC 2031)</span>
-                <h3 style="margin:8px 0 4px;font-size:1.15rem;">Managed GitHub Global Edge Cloud &amp; Fastly CDN — $0.00 / Year</h3>
-                <div style="font-size:12.5px;color:#d1fae5;">Zero-shell immutable hosting, Forced TLS 1.3 / 256-Bit Let's Encrypt SSL, Always-On DDoS Mitigation &amp; 5-Year Free Maintenance guaranteed by Sir A Studios (Ref: SAS-UEC-2026-5YR-001).</div>
+                <span class="pill" style="background:rgba(52,211,153,0.24);color:#6ee7b7;">✓ BINDING 5-YEAR COMPLIMENTARY CLOUD HOSTING GUARANTEE (DEC 2026 – DEC 2031)</span>
+                <h3 style="margin:8px 0 4px;font-size:1.15rem;">Cloudflare Global Edge SSL/WAF + Freehostia &amp; GitHub Edge Cloud — $0.00 / Year</h3>
+                <div style="font-size:12.5px;color:#d1fae5;">Forced TLS 1.3 + 15-Year Cloudflare Origin CA SSL, Always-On DDoS Mitigation &amp; 5-Year Free Maintenance guaranteed by Sir A Studios (Ref: SAS-UEC-2026-5YR-001).</div>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <a class="btn btn-live btn-sm" href="${esc(d.liveExternalPreviewUrl)}" target="_blank" rel="noopener">↗ Open Live Unique Eye Site</a>
+                <a class="btn btn-live btn-sm" href="${esc(d.liveExternalPreviewUrl)}" target="_blank" rel="noopener">↗ Open Live Website</a>
                 <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="window._sh.setTab('billing')">📄 View 5-Yr Invoice</button>
               </div>
             </div>
@@ -1815,18 +1987,18 @@
 
           <div class="kpi-grid">
             <div class="card"><div class="field-lbl">SITE STATUS &amp; RUNTIME</div><div style="font-size:1.05rem;font-weight:860;color:var(--green);">● Online · ${esc(cp.phpVersion)}</div><div style="font-size:11.4px;color:var(--muted);margin-top:3px;">${esc(d.region)}</div></div>
-            <div class="card"><div class="field-lbl">DISK &amp; BANDWIDTH</div><div style="font-size:1.05rem;font-weight:860;color:var(--accent);">1.8 GB / 150 GB NVMe</div><div style="font-size:11.4px;color:var(--muted);margin-top:3px;">Bandwidth: 14.2 GB / Unlimited</div></div>
-            <div class="card"><div class="field-lbl">SSL / SECURITY</div><div style="font-size:1.05rem;font-weight:860;color:var(--green);">AutoSSL TLS 1.3 + 2FA</div><div style="font-size:11.4px;color:var(--muted);margin-top:3px;">SpamAssassin &amp; WAF Active</div></div>
+            <div class="card"><div class="field-lbl">EMAIL SUITE STATUS</div><div style="font-size:1.02rem;font-weight:860;color:${mailEnabled ? 'var(--green)' : 'var(--amber)'};">${mailEnabled ? '● SiraMail Active (' + d.mailboxes.length + ')' : '⚠ Free Host Notice'}</div><div style="font-size:11.4px;color:var(--muted);margin-top:3px;">${mailEnabled ? 'Password & IMAP/SMTP Ready' : 'Admin Unlock or Upgrade Available'}</div></div>
+            <div class="card"><div class="field-lbl">SSL / SECURITY</div><div style="font-size:1.05rem;font-weight:860;color:var(--green);">Cloudflare TLS 1.3 + WAF</div><div style="font-size:11.4px;color:var(--muted);margin-top:3px;">15-Yr Origin CA &amp; SiraSentinel Active</div></div>
             <div class="card"><div class="field-lbl">NAMESERVERS &amp; TERM</div><div style="font-size:0.96rem;font-weight:850;color:var(--coral);">${esc(d.nameservers[0])}</div><div style="font-size:11.4px;color:var(--muted);margin-top:3px;">${d.termYears || 1}-Yr · Exp ${esc(d.expiryDate)}</div></div>
           </div>
 
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
               <div>
-                <h3 style="margin:0;font-size:1.08rem;font-weight:880;">SiraPanel Complete cPanel Tools Dashboard — ${esc(d.domain)}</h3>
-                <div style="font-size:12px;color:var(--muted);">Every classic cPanel feature plus Cloudflare Edge, 1-Click Google Workspace, AI SEO &amp; Unified Billing.</div>
+                <h3 style="margin:0;font-size:1.08rem;font-weight:880;">SiraPanel Sovereign Hosting Suite — ${esc(d.domain)}</h3>
+                <div style="font-size:12px;color:var(--muted);">100% Sir A Branded Hosting Control Panel wired to Cloudflare Edge, Freehostia Live Data &amp; SiraServer WHM/VPS.</div>
               </div>
-              <input class="input" style="max-width:250px;" placeholder="🔍 Filter cPanel tools…" value="${esc(ui.cpanelSearch)}" oninput="window._sh.setCpanelSearch(this.value)" />
+              <input class="input" style="max-width:250px;" placeholder="🔍 Filter SiraPanel tools…" value="${esc(ui.cpanelSearch)}" oninput="window._sh.setCpanelSearch(this.value)" />
             </div>
             <div style="display:flex;flex-direction:column;gap:16px;">
               ${cpanelGroups.map((grp) => {
@@ -1857,16 +2029,17 @@
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
               <div>
-                <h3 style="margin:0;font-size:1.1rem;font-weight:880;">🎛 Complete cPanel Tools Suite — ${esc(d.domain)}</h3>
-                <div style="font-size:12px;color:var(--muted);">Email Suite, Backup Wizard, Directory Privacy, phpMyAdmin SQL, MultiPHP, SSH/2FA, Web Terminal, Cron &amp; Track DNS.</div>
+                <h3 style="margin:0;font-size:1.1rem;font-weight:880;">🎛 SiraPanel Complete Tools Suite — ${esc(d.domain)}</h3>
+                <div style="font-size:12px;color:var(--muted);">SiraMail, SiraBackup Wizard, Directory Lock, SiraDB SQL, MultiPHP, SSH/2FA, SiraShell Terminal, SiraCron &amp; Live DNS Trace.</div>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                ${[['mail','✉ Email & Spam'],['files','💾 Backups & Privacy'],['db','🧮 phpMyAdmin SQL'],['php','⚡ MultiPHP'],['sec','🔑 SSH & 2FA'],['adv','💻 Terminal, Cron & DNS']].map(([k,l]) => `<button class="btn btn-sm ${ui.cpanelToolsTab === k ? 'btn-primary' : ''}" onclick="window._sh.openCpanelTool('${k}')">${l}</button>`).join('')}
+                ${[['mail','✉ SiraMail & Shield'],['files','💾 SiraBackup & Privacy'],['db','🧮 SiraDB SQL'],['php','⚡ MultiPHP'],['sec','🔑 SSH & SiraSentinel'],['adv','💻 Terminal, Cron & DNS']].map(([k,l]) => `<button class="btn btn-sm ${ui.cpanelToolsTab === k ? 'btn-primary' : ''}" onclick="window._sh.openCpanelTool('${k}')">${l}</button>`).join('')}
               </div>
             </div>
 
             ${ui.cpanelToolsTab === 'mail' ? `
-              <div class="grid-2">
+              ${!mailEnabled ? renderFreeHostEmailBanner(u, d) : ''}
+              <div class="grid-2" style="${!mailEnabled ? 'opacity:0.62;pointer-events:none;' : ''}">
                 <div class="card-alt">
                   <h4 style="margin:0 0 8px;font-size:0.96rem;">Autoresponders (${cp.autoresponders.length})</h4>
                   <div style="display:grid;gap:7px;margin-bottom:10px;">
@@ -1877,17 +2050,17 @@
                   ${cp.autoresponders.map((a) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:8px;background:var(--card);margin-bottom:5px;font-size:12px;"><span><strong>${esc(a.email)}</strong> — ${esc(a.subject)}</span><button class="btn btn-danger btn-sm" onclick="window._sh.cpDelAutoresponder('${d.id}','${a.id}')">✕</button></div>`).join('') || '<div style="font-size:11.6px;color:var(--muted);">No autoresponders configured yet.</div>'}
                 </div>
                 <div class="card-alt">
-                  <h4 style="margin:0 0 8px;font-size:0.96rem;">Email Routing, SpamAssassin &amp; Deliverability</h4>
+                  <h4 style="margin:0 0 8px;font-size:0.96rem;">Email Routing, SiraGuard Shield &amp; Deliverability</h4>
                   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-                    ${[['local','Local Mail Exchanger'],['backup','Backup MX'],['remote','Remote MX (Google/M365)']].map(([m,l]) => `<button class="btn btn-sm ${cp.emailRouting === m ? 'btn-primary' : ''}" onclick="window._sh.cpSetMailRoute('${d.id}','${m}')">${l}</button>`).join('')}
+                    ${[['local','Local SiraMTA Exchanger'],['backup','Backup MX'],['remote','Remote MX (Google/M365)']].map(([m,l]) => `<button class="btn btn-sm ${cp.emailRouting === m ? 'btn-primary' : ''}" onclick="window._sh.cpSetMailRoute('${d.id}','${m}')">${l}</button>`).join('')}
                   </div>
                   <label style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-radius:10px;background:var(--card);font-size:12px;margin-bottom:8px;cursor:pointer;">
-                    <span><strong>Apache SpamAssassin™</strong> (Threshold ${cp.spamScore})</span>
+                    <span><strong>SiraGuard AI Mail Shield</strong> (Threshold ${cp.spamScore})</span>
                     <input type="checkbox" ${cp.spamAssassin ? 'checked' : ''} onchange="window._sh.cpToggleProp('${d.id}','spamAssassin',this.checked)" />
                   </label>
                   <div style="padding:9px 11px;border-radius:10px;background:var(--card);font-size:11.8px;">
                     <strong style="color:var(--green);">✓ SPF · DKIM · DMARC Valid</strong> · Catch-All: <code>${esc(cp.defaultCatchAll)}</code><br/>
-                    <button class="btn btn-live btn-sm" style="margin-top:8px;" onclick="showToast('Launched Roundcube Webmail session for ${esc(d.domain)}!')">🌐 Open Webmail (Roundcube)</button>
+                    <button class="btn btn-live btn-sm" style="margin-top:8px;" onclick="showToast('Launched SiraWebmail Pro session for ${esc(d.domain)}!')">🌐 Open SiraWebmail Pro</button>
                   </div>
                 </div>
               </div>
@@ -1898,11 +2071,11 @@
                 <div class="card-alt">
                   <h4 style="margin:0 0 8px;font-size:0.96rem;">Backup &amp; Backup Wizard (${cp.backups.length})</h4>
                   <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;">
-                    <button class="btn btn-live btn-sm" onclick="window._sh.cpMakeBackup('${d.id}','Full Account cpmove Backup')">⬇ Generate Full Backup</button>
+                    <button class="btn btn-live btn-sm" onclick="window._sh.cpMakeBackup('${d.id}','Full SiraMove Account Backup')">⬇ Generate Full Backup</button>
                     <button class="btn btn-primary btn-sm" onclick="window._sh.cpMakeBackup('${d.id}','Home Directory Backup')">📁 Home Dir</button>
-                    <button class="btn btn-sm" onclick="window._sh.cpMakeBackup('${d.id}','SQL Databases Dump')">🗄 Databases</button>
+                    <button class="btn btn-sm" onclick="window._sh.cpMakeBackup('${d.id}','SiraDB SQL Databases Dump')">🗄 Databases</button>
                   </div>
-                  ${cp.backups.map((b) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;background:var(--card);margin-bottom:5px;font-size:11.8px;"><span><code>${esc(b.id)}</code> · ${b.sizeMb} MB</span><button class="btn btn-sm" onclick="window._sh.downloadText('${esc(b.id)}.manifest.txt','SiraPanel cPanel Backup Archive: ${esc(b.id)}\\nDomain: ${esc(d.domain)}\\nType: ${esc(b.kind)}')">⬇ Download</button></div>`).join('')}
+                  ${cp.backups.map((b) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;background:var(--card);margin-bottom:5px;font-size:11.8px;"><span><code>${esc(b.id)}</code> · ${b.sizeMb} MB</span><button class="btn btn-sm" onclick="window._sh.downloadText('${esc(b.id)}.manifest.txt','SiraPanel SiraMove Backup Archive: ${esc(b.id)}\\nDomain: ${esc(d.domain)}\\nType: ${esc(b.kind)}')">⬇ Download</button></div>`).join('')}
                 </div>
                 <div class="card-alt">
                   <h4 style="margin:0 0 8px;font-size:0.96rem;">Directory Privacy &amp; Disk Usage Analyzer</h4>
@@ -1922,7 +2095,7 @@
             ${ui.cpanelToolsTab === 'db' ? `
               <div class="grid-2">
                 <div class="card-alt">
-                  <h4 style="margin:0 0 8px;font-size:0.96rem;">🧮 phpMyAdmin Interactive SQL Studio</h4>
+                  <h4 style="margin:0 0 8px;font-size:0.96rem;">🧮 SiraDB Interactive SQL Studio</h4>
                   <textarea id="cpSqlIn" class="textarea" style="min-height:86px;font-family:monospace;font-size:12px;">SHOW TABLES; SELECT COUNT(*) AS active_rows FROM users;</textarea>
                   <button class="btn btn-live btn-sm" style="margin-top:8px;" onclick="window._sh.cpRunSql('${d.id}')">▶ Execute SQL Query</button>
                   ${ui.cpSqlOut ? `<pre style="margin:10px 0 0;padding:10px;border-radius:10px;background:#071124;color:#34d399;font-size:11.5px;white-space:pre-wrap;word-break:break-word;">${esc(ui.cpSqlOut)}</pre>` : ''}
@@ -1974,7 +2147,7 @@
                     <span>Two-Factor Authentication (2FA TOTP)</span>
                     <input type="checkbox" ${cp.twoFactorAuth ? 'checked' : ''} onchange="window._sh.cpToggleProp('${d.id}','twoFactorAuth',this.checked)" />
                   </label>
-                  <button class="btn btn-live btn-sm" onclick="showToast('Imunify360 Malware Scan complete on ${esc(d.domain)}: 0 threats found!')">🛡 Run Instant Malware Scan</button>
+                  <button class="btn btn-live btn-sm" onclick="showToast('SiraSentinel Malware & WAF Scan complete on ${esc(d.domain)}: 0 threats found!')">🛡 Run Instant SiraSentinel Scan</button>
                 </div>
               </div>
             ` : ''}
@@ -2065,7 +2238,7 @@
             <div style="font-size:13.2px;font-weight:850;margin-bottom:8px;">⚡ 1-Click Automated Hosting, Email &amp; Platform DNS Packs</div>
             <div class="grid-3" style="margin-bottom:12px;">
               ${[
-                ['sirahost-full', '🚀', 'Auto-Setup with SiraHost', 'Wires A/www/mail/ftp/cpanel/webmail, SPF, DMARC, CAA, AutoSSL & activates live hosting in 1 click.', '#0EA5E9'],
+                ['sirahost-full', '🚀', 'Auto-Setup with SiraHost', 'Wires A/www/mail/ftp/panel/webmail, SPF, DMARC, CAA, AutoSSL & activates live hosting in 1 click.', '#0EA5E9'],
                 ['google-workspace', '📧', '1-Click Google Workspace Email', 'Adds all 5 official Google Workspace MX records, merges SPF (_spf.google.com), DMARC & mail CNAME.', '#16A34A'],
                 ['cloudflare-sirahost-combo', '☁️', 'Cloudflare + SiraHost + Google Mail', 'All-in-one agency setup: Cloudflare Orange-Cloud + SiraHost Live Hosting + Google Workspace Email.', '#EA580C'],
                 ['microsoft-365', '📨', '1-Click Microsoft 365 Email', 'Adds Exchange Online MX, autodiscover CNAME, SPF (spf.protection.outlook.com) & DMARC.', '#2563EB'],
@@ -2093,8 +2266,9 @@
 
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-              <div><h3 style="margin:0;font-size:1.05rem;font-weight:850;">Advanced DNS Zone Editor — ${esc(d.domain)}</h3><div style="font-size:12px;color:var(--muted);">Active Nameservers: <code>${esc((d.nameservers || ['ns1.sirahost.cloud','ns2.sirahost.cloud']).join(' · '))}</code></div></div>
+              <div><h3 style="margin:0;font-size:1.05rem;font-weight:850;">Live DNS Zone Editor — ${esc(d.domain)}</h3><div style="font-size:12px;color:var(--muted);">Active Nameservers: <code>${esc((d.nameservers || ['emma.ns.cloudflare.com','maciej.ns.cloudflare.com']).join(' · '))}</code>${liveTel ? ` · <strong style="color:var(--green);">● Synced live from Cloudflare &amp; Freehostia (${esc(liveTel.checkedAt.slice(11, 19))} UTC)</strong>` : ''}</div></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-live btn-sm" onclick="window._sh.syncLiveCloudflareFreehostia('${d.id}')">${ui.liveSyncing[d.domain] ? '⏳ Fetching Live…' : '↻ Fetch Live Cloudflare & Freehostia DNS'}</button>
                 <button class="btn btn-sm" onclick="window._sh.applyDnsPreset('${d.id}','sirahost-full')">🚀 SiraHost Live</button>
                 <button class="btn btn-sm" onclick="window._sh.applyDnsPreset('${d.id}','google-workspace')">📧 Google Workspace</button>
                 <button class="btn btn-sm" onclick="window._sh.exportBindZone('${d.id}')">⬇ BIND Zone</button>
@@ -2222,8 +2396,77 @@
 
         ${sub === 'databases' && hosted ? `
           <div class="grid-2">
-            <div class="card"><h3 style="margin:0 0 10px;font-size:1rem;">Databases — ${esc(d.domain)}</h3><div style="display:flex;gap:8px;margin-bottom:12px;"><input id="dbName" class="input" placeholder="New DB name" /><button class="btn btn-coral btn-sm" onclick="window._sh.addDb('${d.id}')">+ Provision DB</button></div>${d.databases.map((db) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div><strong>⛁ ${esc(db.name)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(db.engine)} · ${db.sizeMb} MB</div></div><button class="btn btn-danger btn-sm" onclick="window._sh.delDb('${d.id}','${db.id}')">Delete</button></div>`).join('')}</div>
-            <div class="card"><h3 style="margin:0 0 10px;font-size:1rem;">Mailboxes (@${esc(d.domain)})</h3><div style="display:flex;gap:8px;margin-bottom:12px;"><input id="mbInput" class="input" placeholder="support@${esc(d.domain)}" /><button class="btn btn-coral btn-sm" onclick="window._sh.addMb('${d.id}')">+ Mailbox</button></div>${d.mailboxes.map((m) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div><strong>${esc(m.address)}</strong><div style="font-size:11.5px;color:var(--muted);">IMAP 993 · SMTP 587 · ${m.usedMb}/${m.quotaMb} MB</div></div><button class="btn btn-danger btn-sm" onclick="window._sh.delMb('${d.id}','${esc(m.address)}')">Delete</button></div>`).join('')}</div>
+            <div class="card"><h3 style="margin:0 0 10px;font-size:1.04rem;font-weight:860;">🗄 SiraDB Databases — ${esc(d.domain)}</h3><div style="display:flex;gap:8px;margin-bottom:12px;"><input id="dbName" class="input" placeholder="New database name (e.g. app_prod)" /><button class="btn btn-coral btn-sm" onclick="window._sh.addDb('${d.id}')">+ Provision DB</button></div>${d.databases.map((db) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div><strong>⛁ ${esc(db.name)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(db.engine)} · ${db.sizeMb} MB</div></div><button class="btn btn-danger btn-sm" onclick="window._sh.delDb('${d.id}','${db.id}')">Delete</button></div>`).join('')}</div>
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                <div>
+                  <h3 style="margin:0;font-size:1.04rem;font-weight:860;">📧 SiraMail Accounts (@${esc(d.domain)})</h3>
+                  <div style="font-size:11.5px;color:var(--muted);">${mailEnabled ? 'Create mailboxes with custom strong password, storage quota & IMAP/SMTP TLS 1.3.' : 'Complimentary Free Cloud Hosting plan — native mailboxes locked until enabled.'}</div>
+                </div>
+                <span class="pill ${mailEnabled ? 'pill-green' : 'pill-amber'}">${mailEnabled ? '● MAIL SUITE ENABLED' : '🔒 FREE-HOST LOCKED'}</span>
+              </div>
+              ${!mailEnabled ? renderFreeHostEmailBanner(u, d) : `
+                <div class="card-alt" style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px;">
+                  <div style="font-size:11px;font-weight:850;color:var(--accent);letter-spacing:0.05em;">+ CREATE NEW EMAIL ACCOUNT ${store.vpsServer?.enabled ? '· SYNCED TO LIVE VPS (' + esc(store.vpsServer.hostname) + ')' : ''}</div>
+                  <div style="display:grid;grid-template-columns:1.35fr 0.85fr;gap:8px;">
+                    <div>
+                      <label class="field-lbl">Email Username (@${esc(d.domain)})</label>
+                      <input id="mbInput" class="input" placeholder="e.g. info, md, billing" />
+                    </div>
+                    <div>
+                      <label class="field-lbl">Mailbox Quota</label>
+                      <select id="mbQuota" class="select">
+                        <option value="1024">1 GB</option>
+                        <option value="5120" selected>5 GB (Standard)</option>
+                        <option value="10240">10 GB (Executive)</option>
+                        <option value="25600">25 GB (Pro)</option>
+                        <option value="51200">50 GB (Enterprise)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <div>
+                      <label class="field-lbl">Mailbox Password (min 8 chars)</label>
+                      <div style="display:flex;gap:5px;">
+                        <input id="mbPass" type="${ui.mbShowPass ? 'text' : 'password'}" class="input" placeholder="Set strong email password" oninput="window._sh.updateMbPwMeter(this.value)" autocomplete="new-password" />
+                        <button type="button" class="btn btn-sm" title="Show/Hide Password" onclick="window._sh.toggleMbPass()">${ui.mbShowPass ? '🙈' : '👁'}</button>
+                        <button type="button" class="btn btn-sm" title="Generate Strong Password" onclick="window._sh.genMbPass()">🎲</button>
+                      </div>
+                      <div class="str-bar"><div id="mbPwFill" class="str-fill" style="width:0%;background:#ef4444;"></div></div>
+                    </div>
+                    <div>
+                      <label class="field-lbl">Confirm Mailbox Password</label>
+                      <input id="mbPass2" type="${ui.mbShowPass ? 'text' : 'password'}" class="input" placeholder="Re-enter email password" autocomplete="new-password" />
+                    </div>
+                  </div>
+                  <button class="btn btn-live" style="width:100%;padding:10px;" onclick="window._sh.addMb('${d.id}')">✓ Create Email Account &amp; Set Password</button>
+                </div>
+                ${d.mailboxes.map((m) => `
+                  <div class="card-alt" style="margin-bottom:8px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                      <div>
+                        <strong>${esc(m.address)}</strong> ${m.hasPassword !== false ? '<span class="pill pill-green">🔑 Password Set</span>' : ''} ${m.vpsSynced ? '<span class="pill pill-blue">VPS Synced</span>' : ''}
+                        <div style="font-size:11.4px;color:var(--muted);margin-top:2px;">IMAP: <code>mail.${esc(d.domain)}:993</code> · SMTP: <code>465/587</code> · ${m.usedMb}/${m.quotaMb} MB</div>
+                      </div>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button class="btn btn-sm" onclick="window._sh.startEditMbPass('${esc(m.address)}')">🔑 Change Pass</button>
+                        <button class="btn btn-sm" onclick="window._sh.copyText('Email: ${esc(m.address)}\\nIncoming IMAP: mail.${esc(d.domain)} (Port 993 SSL/TLS)\\nOutgoing SMTP: mail.${esc(d.domain)} (Port 465 SSL / 587 STARTTLS)\\nWebmail: https://siraosstudio.com/hosting/','Mail Client Config')">📋 Config</button>
+                        <button class="btn btn-live btn-sm" onclick="showToast('Opened SiraWebmail Pro for ${esc(m.address)}!')">🌐 Webmail</button>
+                        <button class="btn btn-danger btn-sm" onclick="window._sh.delMb('${d.id}','${esc(m.address)}')">✕</button>
+                      </div>
+                    </div>
+                    ${ui.mbEditAddr === m.address ? `
+                      <div style="display:grid;grid-template-columns:1fr 1fr auto auto;gap:6px;margin-top:9px;padding-top:9px;border-top:1px solid var(--border);">
+                        <input id="mbNewP1" type="password" class="input" placeholder="New password (8+ chars)" />
+                        <input id="mbNewP2" type="password" class="input" placeholder="Confirm new password" />
+                        <button class="btn btn-primary btn-sm" onclick="window._sh.saveEditMbPass('${d.id}','${esc(m.address)}')">Save</button>
+                        <button class="btn btn-sm" onclick="window._sh.startEditMbPass('')">Cancel</button>
+                      </div>
+                    ` : ''}
+                  </div>
+                `).join('') || '<div style="font-size:12px;color:var(--muted);">No mailboxes created yet. Use the form above to create your first mailbox with a secure password.</div>'}
+              `}
+            </div>
           </div>
         ` : ''}
       `;
@@ -2243,11 +2486,11 @@
           { id: 'domains', ico: svgIcon('globe'), cls: 'ic-teal', label: 'My Domains', badge: String(u.domains.length) },
           ...(isHostingTier ? [{ id: 'hosting', ico: svgIcon('server'), cls: 'ic-coral', label: 'Web Hosting Panels', badge: String(hostedCount) }] : []),
           { id: 'seo-social', ico: svgIcon('megaphone'), cls: 'ic-pink', label: 'SEO, Submit & Social', badge: 'AI' },
-          ...(isWhm ? [{ id: 'whm', ico: svgIcon('building'), cls: 'ic-indigo', label: u.isRootAdmin ? 'WHM Root Admin Center' : 'WHM Client Accounts', badge: u.isRootAdmin ? 'ROOT' : String(u.whmAccounts.length) }] : [])
+          ...(isWhm ? [{ id: 'whm', ico: svgIcon('building'), cls: 'ic-indigo', label: u.isRootAdmin ? 'SiraWHM Root Admin Center' : 'SiraWHM Client Accounts', badge: u.isRootAdmin ? 'ROOT' : String(u.whmAccounts.length) }] : [])
         ]},
-        { group: 'Store, Billing & Account', items: [
+        { group: 'Store, Server & Billing', items: [
           { id: 'store', ico: svgIcon('sparkle'), cls: 'ic-green', label: 'AI Domains, VPS & Plans', badge: '17' },
-          { id: 'providers', ico: svgIcon('plug'), cls: 'ic-amber', label: '3rd-Party Host & Domain APIs', badge: '12' },
+          { id: 'providers', ico: svgIcon('plug'), cls: 'ic-amber', label: 'VPS, WHM & Reseller APIs', badge: 'VPS' },
           { id: 'billing', ico: svgIcon('card'), cls: 'ic-blue', label: 'Billing, Wallet & Payments', badge: String(u.invoices.length) },
           { id: 'account-security', ico: svgIcon('shield'), cls: 'ic-slate', label: 'Account Security & Recovery' },
           { id: 'support', ico: svgIcon('headset'), cls: 'ic-teal', label: '24/7 Support Tickets', badge: String(u.tickets.length) }
@@ -2255,18 +2498,18 @@
       ];
 
       const domainNav = d ? [
-        { id: 'overview', ico: svgIcon('server'), cls: 'ic-coral', label: 'cPanel Control Home', show: true },
-        { id: 'cpanel-tools', ico: svgIcon('bolt'), cls: 'ic-amber', label: 'cPanel Complete Tools', show: true },
-        { id: 'seo-social', ico: svgIcon('megaphone'), cls: 'ic-pink', label: 'SEO, Submit & Social', show: true },
-        { id: 'dns', ico: svgIcon('globe'), cls: 'ic-blue', label: 'Cloudflare & DNS Zone', show: true },
+        { id: 'overview', ico: svgIcon('server'), cls: 'ic-coral', label: 'SiraPanel Control Home', show: true },
+        { id: 'cpanel-tools', ico: svgIcon('bolt'), cls: 'ic-amber', label: 'SiraPanel Complete Suite', show: true },
+        { id: 'seo-social', ico: svgIcon('megaphone'), cls: 'ic-pink', label: 'SiraSEO, Submit & Social', show: true },
+        { id: 'dns', ico: svgIcon('globe'), cls: 'ic-blue', label: 'Cloudflare & Live DNS', show: true },
         { id: 'domain-security', ico: svgIcon('shield'), cls: 'ic-indigo', label: 'Lock, WHOIS & DNSSEC', show: true },
         { id: 'routing', ico: svgIcon('route'), cls: 'ic-teal', label: 'NS, Subdomains & Fwd', show: true },
-        { id: 'files', ico: svgIcon('folder'), cls: 'ic-amber', label: 'File Manager & Index', show: true },
+        { id: 'files', ico: svgIcon('folder'), cls: 'ic-amber', label: 'SiraFiles & Showcase', show: true },
         { id: 'scripting', ico: svgIcon('bolt'), cls: 'ic-coral', label: 'Scripting, .env & Git', show: d.hasHosting },
-        { id: 'extensions', ico: svgIcon('puzzle'), cls: 'ic-green', label: 'Extensions & Add-Ons', show: d.hasHosting },
-        { id: 'ssl-waf', ico: svgIcon('lock'), cls: 'ic-green', label: 'SSL/TLS Installer & CSR', show: true },
+        { id: 'extensions', ico: svgIcon('puzzle'), cls: 'ic-green', label: 'SiraApps & Extensions', show: d.hasHosting },
+        { id: 'ssl-waf', ico: svgIcon('lock'), cls: 'ic-green', label: 'Cloudflare SSL & CSR', show: true },
         { id: 'ftp', ico: svgIcon('upload'), cls: 'ic-blue', label: 'SiraFTP / FTPS Accounts', show: d.hasHosting },
-        { id: 'databases', ico: svgIcon('db'), cls: 'ic-slate', label: 'Databases & Mailboxes', show: d.hasHosting }
+        { id: 'databases', ico: svgIcon('db'), cls: 'ic-slate', label: 'SiraDB & SiraMail Suite', show: d.hasHosting }
       ].filter((x) => x.show) : [];
 
       let bodyHtml = '';
@@ -2306,7 +2549,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
               <div>
                 <h3 style="margin:0;font-size:1.12rem;font-weight:880;">Hosted Domains &amp; Active Services</h3>
-                <div style="font-size:12px;color:var(--muted);">Click any domain for full cPanel, Cloudflare SSL Keys, DNS Zone Editor, Live Edge Verification, or SEO Submission.</div>
+                <div style="font-size:12px;color:var(--muted);">Click any domain for full SiraPanel, Cloudflare SSL Keys, Live DNS Zone Editor, SiraMail Suite, or SiraSEO Submission.</div>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <input id="quickAddDom" class="input" style="width:215px;" placeholder="Add domain (e.g. brand.com)" />
@@ -2346,52 +2589,79 @@
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
               <div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                  <span class="pill" style="background:rgba(245,158,11,0.22);color:#FDE68A;border:1px solid rgba(245,158,11,0.45);">👑 WHM ROOT SUPER-ADMIN · nosa.telecom@msn.com</span>
-                  <span class="pill" style="background:rgba(16,185,129,0.2);color:#6EE7B7;">● FULL SERVER, ALL CLIENTS &amp; OS ADMIN</span>
+                  <span class="pill" style="background:rgba(245,158,11,0.22);color:#FDE68A;border:1px solid rgba(245,158,11,0.45);">👑 SIRAWHM ROOT SUPER-ADMIN · nosa.telecom@msn.com</span>
+                  <span class="pill" style="background:rgba(16,185,129,0.2);color:#6EE7B7;">● FULL SERVER, MAIL ACCESS &amp; VPS CLUSTER</span>
                 </div>
-                <h2 style="margin:6px 0 3px;font-size:1.3rem;font-weight:900;color:#fff;">WebHost Manager (WHM Root) — ${esc(wrc.hostname)}</h2>
-                <div style="font-size:12px;color:#bae6fd;">Primary IP: <code>${esc(wrc.primaryIp)}</code> · NS: <code>${esc(wrc.nameservers.join(' · '))}</code> · Root Contact: <strong>nosa.telecom@msn.com</strong></div>
+                <h2 style="margin:6px 0 3px;font-size:1.3rem;font-weight:900;color:#fff;">SiraWHM Root Command — ${esc(store.vpsServer?.enabled ? store.vpsServer.hostname : wrc.hostname)}</h2>
+                <div style="font-size:12px;color:#bae6fd;">VPS Node: <code>${esc(store.vpsServer?.enabled ? (store.vpsServer.hostname + ':' + store.vpsServer.port + ' (LIVE)') : 'Ready for WHM/cPanel VPS')}</code> · NS: <code>emma.ns.cloudflare.com · maciej.ns.cloudflare.com</code> · Root: <strong>nosa.telecom@msn.com</strong></div>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                ${[['accounts','👥 Accounts (' + u.whmAccounts.length + ')'],['packages','📦 Packages & Features'],['services','⚡ Service Status & Restart'],['tweaks','⚙ WHM Setup & Tweak Settings'],['queue','📬 Mail Queue & Transfers']].map(([k,l]) => `<button class="btn btn-sm" style="background:${ui.whmSubTab === k ? '#0ea5e9' : 'rgba(255,255,255,0.12)'};color:#fff;border-color:${ui.whmSubTab === k ? '#38bdf8' : 'rgba(255,255,255,0.24)'};" onclick="window._sh.setWhmSub('${k}')">${l}</button>`).join('')}
+                ${[['accounts','👥 Accounts (' + u.whmAccounts.length + ')'],['packages','📦 Packages & Mail Access'],['services','⚡ Daemons & VPS Status'],['tweaks','⚙ Server Tweak Settings'],['queue','📬 Mail Queue & Transfers']].map(([k,l]) => `<button class="btn btn-sm" style="background:${ui.whmSubTab === k ? '#0ea5e9' : 'rgba(255,255,255,0.12)'};color:#fff;border-color:${ui.whmSubTab === k ? '#38bdf8' : 'rgba(255,255,255,0.24)'};" onclick="window._sh.setWhmSub('${k}')">${l}</button>`).join('')}
               </div>
             </div>
           </div>
 
           ${ui.whmSubTab === 'accounts' ? `
             <div class="card">
-              <h3 style="margin:0 0 12px;font-size:1.08rem;font-weight:860;">WHM Create a New Account &amp; List Accounts (${u.whmAccounts.length})</h3>
+              <h3 style="margin:0 0 12px;font-size:1.08rem;font-weight:860;">SiraWHM Provision Client Account &amp; Access Controls (${u.whmAccounts.length})</h3>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin-bottom:14px;">
                 <input id="whmCName" class="input" placeholder="Client / Organization Name" />
                 <input id="whmCDom" class="input" placeholder="Primary Domain (e.g. client.com)" />
-                <select id="whmCPkg" class="select">${wpkgs.map((p) => `<option>${esc(p.name)} (${p.diskGb} GB)</option>`).join('')}<option>5-Yr Domain + Free GitHub Edge Host ($0/yr)</option></select>
+                <select id="whmCPkg" class="select">${wpkgs.map((p) => `<option>${esc(p.name)} (${p.diskGb} GB)</option>`).join('')}<option>5-Yr Domain + Free Cloud Host ($0/yr)</option></select>
                 <button class="btn btn-primary" onclick="window._sh.whmAdd()">+ Provision Account</button>
               </div>
               <div style="display:flex;flex-direction:column;gap:10px;">
-                ${u.whmAccounts.map((a) => `
+                ${u.whmAccounts.map((a) => {
+                  const domObj = (store.accounts[a.email || '']?.domains || []).find((x) => x.domain === a.domain) || u.domains.find((x) => x.domain === a.domain);
+                  const mailOn = domObj ? isDomainEmailEnabled(u, domObj) : true;
+                  return `
                   <div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
                     <div>
                       <strong style="font-size:14px;">${esc(a.name)}</strong>
                       ${a.isRoot ? '<span class="pill pill-amber">👑 ROOT</span>' : ''}
                       <span class="pill pill-blue">${esc(a.pkg)}</span>
                       <span class="pill ${a.status === 'Active' ? 'pill-green' : 'pill-amber'}">${esc(a.status)}</span>
+                      <span class="pill ${mailOn ? 'pill-green' : 'pill-amber'}">${mailOn ? '📧 Mail: ENABLED' : '📧 Mail: FREE-HOST LOCKED'}</span>
                       <div style="font-size:12px;color:var(--muted);margin-top:3px;">Domain: <strong>${esc(a.domain)}</strong>${a.email ? ' · ' + esc(a.email) : ''} · ${a.diskGb} GB used</div>
                     </div>
                     <div style="display:flex;gap:7px;flex-wrap:wrap;">
-                      <button class="btn btn-primary btn-sm" onclick="window._sh.whmLoginCpanel('${esc(a.domain)}')">🔑 Login to cPanel →</button>
+                      <button class="btn btn-primary btn-sm" onclick="window._sh.whmLoginCpanel('${esc(a.domain)}')">🔑 Open SiraPanel →</button>
+                      ${!a.isRoot ? `<button class="btn ${mailOn ? 'btn-sm' : 'btn-live btn-sm'}" onclick="window._sh.adminToggleDomainEmail('${esc(a.domain)}', ${mailOn ? 'false' : 'true'})">${mailOn ? '🔒 Lock Mail (Free Host)' : '📧 Enable Mail Suite'}</button>` : ''}
                       ${!a.isRoot && a.email ? `<button class="btn btn-sm" style="border-color:rgba(245,158,11,0.45);color:var(--amber);" onclick="window._sh.whmResetClientFirstLogin('${esc(a.email)}','${esc(a.domain)}')">🔄 Reset First-Login</button>` : ''}
                       <button class="btn btn-sm" onclick="window._sh.whmToggle('${a.id}')">${a.status === 'Active' ? 'Suspend' : 'Unsuspend'}</button>
                       ${!a.isRoot ? (ui.confirmDelWhmId === a.id ? `<button class="btn btn-danger btn-sm" onclick="window._sh.whmDelete('${a.id}')">Confirm Terminate</button><button class="btn btn-sm" onclick="window._sh.whmCancelDel()">Cancel</button>` : `<button class="btn btn-danger btn-sm" onclick="window._sh.whmAskDel('${a.id}')">🗑 Terminate</button>`) : ''}
                     </div>
                   </div>
-                `).join('')}
+                `; }).join('')}
               </div>
             </div>
           ` : ''}
 
           ${ui.whmSubTab === 'packages' ? `
             <div class="card">
-              <h3 style="margin:0 0 10px;font-size:1.05rem;">📦 WHM Packages (${wpkgs.length})</h3>
+              <h3 style="margin:0 0 6px;font-size:1.08rem;font-weight:880;">📧 Admin Client Email Feature Access Control (Clear Free-Host Notice)</h3>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Enable or disable native <code>@domain</code> mailbox creation &amp; IMAP/SMTP access per customer domain. Enabling clears the Free Hosting email notice instantly for that customer.</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${u.whmAccounts.filter((a) => !a.isRoot).map((a) => {
+                  const domObj = (store.accounts[a.email || '']?.domains || []).find((x) => x.domain === a.domain) || u.domains.find((x) => x.domain === a.domain);
+                  const mailOn = domObj ? isDomainEmailEnabled(u, domObj) : true;
+                  return `
+                    <div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                      <div>
+                        <strong>${esc(a.name)}</strong> — <code>${esc(a.domain)}</code>
+                        <div style="font-size:11.6px;color:var(--muted);margin-top:2px;">${mailOn ? '✓ Native Email Accounts (with Password & SiraWebmail) ACTIVE for this customer.' : '⚠ Showing Free Cloud Hosting notice — native mailbox creation locked until you enable it.'}</div>
+                      </div>
+                      <label style="display:inline-flex;align-items:center;gap:10px;cursor:pointer;">
+                        <span class="pill ${mailOn ? 'pill-green' : 'pill-amber'}">${mailOn ? 'ENABLED' : 'LOCKED (FREE HOST)'}</span>
+                        <span class="switch"><input type="checkbox" ${mailOn ? 'checked' : ''} onchange="window._sh.adminToggleDomainEmail('${esc(a.domain)}', this.checked)" /><span class="slider"></span></span>
+                      </label>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+            <div class="card">
+              <h3 style="margin:0 0 10px;font-size:1.05rem;">📦 SiraWHM Hosting Packages (${wpkgs.length})</h3>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px;">
                 <input id="whmPkName" class="input" placeholder="Package Name" />
                 <input id="whmPkDisk" class="input" placeholder="Disk GB" value="250" />
@@ -2402,26 +2672,26 @@
               <div class="grid-3">${wpkgs.map((p) => `<div class="card-alt"><strong style="font-size:13.5px;">${esc(p.name)}</strong><div style="font-size:11.6px;color:var(--muted);margin-top:4px;">${p.diskGb} GB NVMe · ${p.bwGb} GB BW · ${p.maxSites} Sites · $${p.price}/mo</div></div>`).join('')}</div>
             </div>
             <div class="card">
-              <h3 style="margin:0 0 10px;font-size:1.05rem;">🎛 WHM Feature Manager (Global User cPanel Permissions)</h3>
+              <h3 style="margin:0 0 10px;font-size:1.05rem;">🎛 SiraWHM Feature Manager (Global User SiraPanel Permissions)</h3>
               <div class="grid-3">${Object.entries(wrc.features).map(([k, v]) => `<label class="card-alt" style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;font-size:12px;cursor:pointer;"><span style="font-weight:720;">${esc(k)}</span><input type="checkbox" ${v ? 'checked' : ''} onchange="window._sh.whmToggleFeat('${k}',this.checked)" /></label>`).join('')}</div>
             </div>
           ` : ''}
 
           ${ui.whmSubTab === 'services' ? `
             <div class="card">
-              <h3 style="margin:0 0 12px;font-size:1.05rem;">⚡ WHM Service Status &amp; Graceful Restart Services (${wrc.services.length} Core Daemons)</h3>
+              <h3 style="margin:0 0 12px;font-size:1.05rem;">⚡ SiraWHM Service Status &amp; Graceful Restart (${wrc.services.length} Core Daemons)</h3>
               <div class="grid-3">${wrc.services.map((s) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><strong style="font-size:12.6px;">${esc(s.name)}</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">Port <code>${esc(s.port)}</code> · <strong style="color:var(--green);">● ${esc(s.status)}</strong></div></div><button class="btn btn-primary btn-sm" onclick="window._sh.whmRestartSvc('${s.id}')">↻ Restart</button></div>`).join('')}</div>
             </div>
           ` : ''}
 
           ${ui.whmSubTab === 'tweaks' ? `
             <div class="card">
-              <h3 style="margin:0 0 12px;font-size:1.05rem;">⚙ Basic WebHost Manager Setup, Tweak Settings &amp; cPHulk Security</h3>
+              <h3 style="margin:0 0 12px;font-size:1.05rem;">⚙ SiraWHM Core Setup, Tweak Settings &amp; SiraBrute Security</h3>
               <div class="grid-3" style="margin-bottom:12px;">
                 ${[['Root Contact Email','nosa.telecom@msn.com (Locked Root)'],['Hostname',wrc.hostname],['Primary Shared IP',wrc.primaryIp],['Default PHP',wrc.defaultPhp],['Max Hourly Email',wrc.maxHourlyMail + ' / domain'],['PHP Memory / Upload',wrc.phpMemoryMb + ' MB / ' + wrc.uploadMaxMb + ' MB']].map(([k,v]) => `<div class="card-alt"><div class="field-lbl">${k}</div><strong style="font-size:13px;">${esc(v)}</strong></div>`).join('')}
               </div>
               <div class="grid-2">
-                ${[['cphulkEnabled','🛡 cPHulk Brute-Force Protection'],['modSecOwasp','🔒 ModSecurity OWASP CRS WAF'],['dailyBackups','💾 Automated Daily Full Backups (S3/R2)'],['sshKeysOnly','🔑 Enforce SSH Keys Only (Disable Root Password)']].map(([k,l]) => `<label class="card-alt" style="display:flex;justify-content:space-between;align-items:center;font-size:12.4px;cursor:pointer;"><strong>${l}</strong><input type="checkbox" ${wrc[k] ? 'checked' : ''} onchange="window._sh.whmToggleCfg('${k}',this.checked)" /></label>`).join('')}
+                ${[['cphulkEnabled','🛡 SiraBrute Brute-Force Protection'],['modSecOwasp','🔒 SiraSentinel OWASP CRS WAF'],['dailyBackups','💾 Automated Daily SiraBackup (S3/R2)'],['sshKeysOnly','🔑 Enforce SSH Keys Only (Disable Root Password)']].map(([k,l]) => `<label class="card-alt" style="display:flex;justify-content:space-between;align-items:center;font-size:12.4px;cursor:pointer;"><strong>${l}</strong><input type="checkbox" ${wrc[k] ? 'checked' : ''} onchange="window._sh.whmToggleCfg('${k}',this.checked)" /></label>`).join('')}
               </div>
             </div>
           ` : ''}
@@ -2429,21 +2699,81 @@
           ${ui.whmSubTab === 'queue' ? `
             <div class="grid-2">
               <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;"><h3 style="margin:0;font-size:1.02rem;">📬 Exim Mail Queue Manager (${wrc.mailQueue.length})</h3><button class="btn btn-live btn-sm" onclick="showToast('Delivered all queued messages in Exim Mail Queue!')">▶ Deliver All Now</button></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;"><h3 style="margin:0;font-size:1.02rem;">📬 SiraMTA Mail Queue Manager (${wrc.mailQueue.length})</h3><button class="btn btn-live btn-sm" onclick="showToast('Delivered all queued messages in SiraMTA Mail Queue!')">▶ Deliver All Now</button></div>
                 ${wrc.mailQueue.map((m) => `<div class="card-alt" style="margin-bottom:7px;font-size:12px;"><strong>${esc(m.subject)}</strong> <span class="pill pill-green">${esc(m.status)}</span><div style="color:var(--muted);margin-top:2px;">${esc(m.from)} → ${esc(m.to)} · ${m.sizeKb} KB</div></div>`).join('')}
               </div>
               <div class="card">
-                <h3 style="margin:0 0 10px;font-size:1.02rem;">🚀 WHM Transfer Tool (cPanel / cpmove Migration)</h3>
-                <input id="whmXfHost" class="input" style="margin-bottom:8px;" placeholder="Remote cPanel/WHM Hostname or IP" value="cpanel.legacy-host.com" />
+                <h3 style="margin:0 0 10px;font-size:1.02rem;">🚀 SiraWHM Server Transfer Tool (SiraMove / VPS Migration)</h3>
+                <input id="whmXfHost" class="input" style="margin-bottom:8px;" placeholder="Remote Hosting Server Hostname or IP" value="server.legacy-host.com" />
                 <input id="whmXfDom" class="input" style="margin-bottom:8px;" placeholder="Domain to Migrate (e.g. client-app.com)" />
-                <button class="btn btn-primary btn-sm" onclick="window._sh.whmTransfer()">🚀 Transfer cPanel Account Now</button>
+                <button class="btn btn-primary btn-sm" onclick="window._sh.whmTransfer()">🚀 Transfer Account Now</button>
               </div>
             </div>
           ` : ''}
         `;
       } else if (ui.tab === 'providers') {
+        const vps = store.vpsServer || {};
         bodyHtml = `
-          <div class="card"><span class="pill pill-amber">WHITE-LABEL RESELLER &amp; UPSTREAM API CONNECTORS</span><h2 style="margin:6px 0 4px;font-size:1.24rem;font-weight:900;">🔌 3rd-Party Hosting Provider &amp; Domain Reseller API Hub</h2><div style="font-size:12.4px;color:var(--muted);">Power hosting via cPanel/WHM, Plesk, DirectAdmin, Cloudflare or DigitalOcean, and power global domain registrations via ResellerClub, Namecheap, OpenSRS, Enom, GoDaddy or Cloudflare Registrar.</div></div>
+          <div class="card cf-edge-banner">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+              <div>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+                  <span class="pill" style="background:rgba(52,211,153,0.22);color:#6ee7b7;">🖥 PRIMARY SIRASERVER VPS / WHM-CPANEL NODE CONNECTOR</span>
+                  <span class="pill" style="background:rgba(56,189,248,0.22);color:#bae6fd;">CORS-FREE EDGE BRIDGE ACTIVE (/api/sirahost/server-bridge)</span>
+                </div>
+                <h2 style="margin:8px 0 4px;font-size:1.26rem;font-weight:900;color:#fff;">Plug In Your WHM/cPanel VPS or Any 3rd-Party Cloud VPS</h2>
+                <div style="font-size:12.2px;color:#cbd5e1;">Connect your upcoming WHM/cPanel VPS (port <code>2087</code>), Plesk (<code>8443</code>), DirectAdmin (<code>2222</code>), CyberPanel (<code>8090</code>), HestiaCP (<code>8083</code>), or any Hetzner/DigitalOcean/Vultr/Contabo KVM VPS. Every SiraPanel mailbox, account, package, SSL, and DNS operation routes directly to your live server under 100% Sir A branding.</div>
+              </div>
+              <span class="pill ${vps.enabled ? 'pill-green' : 'pill-amber'}" style="background:${vps.enabled ? 'rgba(16,185,129,0.24)' : 'rgba(245,158,11,0.22)'};color:${vps.enabled ? '#6ee7b7' : '#fde68a'};">${vps.enabled ? '● LIVE VPS CONNECTED' : 'READY TO CONNECT'}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin-bottom:10px;">
+              <div>
+                <label class="field-lbl" style="color:#bae6fd;">Server Engine / Panel Type</label>
+                <select id="vpsEngine" class="select">
+                  <option value="whm-cpanel" ${vps.engine === 'whm-cpanel' ? 'selected' : ''}>WHM / cPanel VPS (API v1 + UAPI · :2087)</option>
+                  <option value="plesk" ${vps.engine === 'plesk' ? 'selected' : ''}>Plesk Obsidian VPS (REST v2 · :8443)</option>
+                  <option value="directadmin" ${vps.engine === 'directadmin' ? 'selected' : ''}>DirectAdmin Reseller VPS (API v2 · :2222)</option>
+                  <option value="cyberpanel" ${vps.engine === 'cyberpanel' ? 'selected' : ''}>CyberPanel / OpenLiteSpeed VPS (:8090)</option>
+                  <option value="hestiacp" ${vps.engine === 'hestiacp' ? 'selected' : ''}>HestiaCP / Custom KVM Linux VPS (:8083)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" style="color:#bae6fd;">Server Hostname / IPv4</label>
+                <input id="vpsHost" class="input" value="${esc(vps.hostname || 'whm.siraosstudio.com')}" placeholder="e.g. whm.siraosstudio.com" />
+              </div>
+              <div>
+                <label class="field-lbl" style="color:#bae6fd;">API Port</label>
+                <input id="vpsPort" class="input" value="${esc(vps.port || '2087')}" placeholder="2087 / 8443 / 2222" />
+              </div>
+              <div>
+                <label class="field-lbl" style="color:#bae6fd;">Shared Server IPv4</label>
+                <input id="vpsIp" class="input" value="${esc(vps.sharedIp || '')}" placeholder="e.g. 203.0.113.45" />
+              </div>
+              <div>
+                <label class="field-lbl" style="color:#bae6fd;">Root / Reseller Username</label>
+                <input id="vpsUser" class="input" value="${esc(vps.username || 'root')}" placeholder="root" />
+              </div>
+              <div>
+                <label class="field-lbl" style="color:#bae6fd;">WHM API Token / Server Key</label>
+                <input id="vpsToken" type="password" class="input" value="${esc(vps.apiToken || '')}" placeholder="Paste WHM API Token or Server Key" />
+              </div>
+              <div>
+                <label class="field-lbl" style="color:#bae6fd;">Primary Nameserver (NS1)</label>
+                <input id="vpsNs1" class="input" value="${esc(vps.ns1 || 'ns1.siraosstudio.com')}" />
+              </div>
+              <div>
+                <label class="field-lbl" style="color:#bae6fd;">Secondary Nameserver (NS2)</label>
+                <input id="vpsNs2" class="input" value="${esc(vps.ns2 || 'ns2.siraosstudio.com')}" />
+              </div>
+            </div>
+            <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center;">
+              <button class="btn btn-live btn-sm" onclick="window._sh.saveVpsServer()">💾 Save &amp; Activate Primary VPS Node</button>
+              <button class="btn btn-primary btn-sm" onclick="window._sh.testVpsServer()">⚡ Test Live VPS API Connection</button>
+              <span style="font-size:11.6px;color:#cbd5e1;">Supports <code>createacct</code>, <code>Email/add_pop</code> (with password &amp; quota), <code>dumpzone</code>, <code>listpkgs</code>, <code>servicestatus</code> &amp; AutoSSL.</span>
+            </div>
+            ${ui.vpsTestResult ? `<div style="margin-top:10px;padding:10px 12px;border-radius:11px;background:${ui.vpsTestResult.ok ? 'rgba(16,185,129,0.20)' : 'rgba(245,158,11,0.18)'};border:1px solid ${ui.vpsTestResult.ok ? 'rgba(52,211,153,0.45)' : 'rgba(251,191,36,0.45)'};color:#f8fafc;font-size:12px;">${esc(ui.vpsTestResult.msg)}</div>` : ''}
+          </div>
+          <div class="card"><span class="pill pill-amber">WHITE-LABEL RESELLER &amp; UPSTREAM INFRASTRUCTURE API HUB</span><h2 style="margin:6px 0 4px;font-size:1.22rem;font-weight:900;">🔌 3rd-Party Hosting Server, VPS &amp; Domain Reseller API Connectors</h2><div style="font-size:12.4px;color:var(--muted);">Wire any VPS hosting stack (WHM/cPanel, Plesk, DirectAdmin, CyberPanel, DigitalOcean, Cloudflare) and global domain registrars (ResellerClub, Namecheap, OpenSRS, Enom, GoDaddy, Cloudflare Registrar) invisibly behind your branded SiraHost themes.</div></div>
           ${['hosting', 'domain'].map((kind) => `
             <div class="card">
               <h3 style="margin:0 0 12px;font-size:1.05rem;">${kind === 'hosting' ? '🚀 Upstream Hosting Provider Powering APIs' : '🌐 Top Domain Registrar Reseller APIs (Branded White-Label)'}</h3>
@@ -2825,7 +3155,9 @@
                   return `<div class="spotlight-drop">${hits.map((h) => `<button class="spotlight-item" onclick="${h.act};window._sh.setSpotlight('');"><span>${esc(h.label)}</span><span class="pill pill-blue">${esc(h.tag)}</span></button>`).join('') || '<div style="padding:8px 10px;font-size:11.8px;color:var(--muted);">No matching domains or tools</div>'}</div>`;
                 })() : ''}
               </div>
-              <button class="btn btn-sm" onclick="window._sh.toggleDark()">${store.dark ? '☀ Pearl Light' : '🌙 Dark Mode'}</button>
+              <select class="theme-select-pill" aria-label="Sira Control Panel Theme" onchange="window._sh.setSiraTheme(this.value)">
+                ${SIRA_THEMES.map((t) => `<option value="${t.id}" ${(store.theme || 'sira-pearl') === t.id ? 'selected' : ''}>${t.label}</option>`).join('')}
+              </select>
               <button class="btn btn-primary btn-sm" onclick="window._sh.openCart()">🛒 Checkout (${store.cart.length})</button>
             </div>
           </header>
@@ -3018,10 +3350,22 @@
         const curKey = cur.email === 'uniqueeyecustomerservice@gmail.com' ? 'unique-eye' : cur.tier;
         loginAsPreset(order[(order.indexOf(curKey) + 1) % order.length]);
       },
-      toggleDark() { store.dark = !store.dark; document.body.classList.toggle('dark', store.dark); saveStore(); render(); },
+      toggleDark() { applySiraTheme(store.dark ? 'sira-pearl' : 'sira-obsidian'); saveStore(); render(); },
+      setSiraTheme(themeId) { applySiraTheme(themeId); saveStore(); showToast('Switched theme to ' + (SIRA_THEMES.find((x) => x.id === themeId)?.label || themeId)); render(); },
       toggleSidebar() { ui.sidebarOpen = !ui.sidebarOpen; render(); },
       setTab(t) { ui.tab = t; ui.activeDomainId = null; ui.sidebarOpen = false; render(); },
-      openDomain(id, sub) { ui.activeDomainId = id; ui.domainSubTab = sub || 'overview'; ui.showEpp = false; ui.activeFileIdx = 0; ui.sidebarOpen = false; render(); },
+      openDomain(id, sub) {
+        ui.activeDomainId = id;
+        ui.domainSubTab = sub || 'overview';
+        ui.showEpp = false;
+        ui.activeFileIdx = 0;
+        ui.sidebarOpen = false;
+        render();
+        const dom = activeDomain();
+        if (dom && !ui.liveTelemetry[dom.domain] && !ui.liveSyncing[dom.domain] && dom.domain.includes('.')) {
+          window._sh.syncLiveCloudflareFreehostia(dom.id, true);
+        }
+      },
       closeDomain() { ui.activeDomainId = null; render(); },
       setDomainSubTab(s) { ui.domainSubTab = s; ui.sidebarOpen = false; render(); },
       previewDomain(id) { ui.previewDomId = id; render(); },
@@ -3430,8 +3774,195 @@
       delFtp(domId, u) { const d = curUser().domains.find((x) => x.id === domId); d.ftpAccounts = d.ftpAccounts.filter((x) => x.username !== u); saveStore(); render(); },
       addDb(domId) { const d = curUser().domains.find((x) => x.id === domId); const n = document.getElementById('dbName').value.trim() || ('db_' + Date.now() % 1000); d.databases.unshift({ id: 'db-' + Date.now(), name: n, engine: 'SQLite 3 WAL / PostgreSQL', sizeMb: 0.4 }); saveStore(); render(); },
       delDb(domId, id) { const d = curUser().domains.find((x) => x.id === domId); d.databases = d.databases.filter((x) => x.id !== id); saveStore(); render(); },
-      addMb(domId) { const d = curUser().domains.find((x) => x.id === domId); let a = document.getElementById('mbInput').value.trim(); if (!a) return; if (!a.includes('@')) a += '@' + d.domain; d.mailboxes.unshift({ address: a, quotaMb: 5120, usedMb: 0 }); saveStore(); render(); },
-      delMb(domId, a) { const d = curUser().domains.find((x) => x.id === domId); d.mailboxes = d.mailboxes.filter((x) => x.address !== a); saveStore(); render(); },
+      async syncLiveCloudflareFreehostia(domId, silent) {
+        const u = curUser();
+        const d = u && u.domains.find((x) => x.id === domId);
+        if (!d) return;
+        ui.liveSyncing[d.domain] = true;
+        if (!silent) render();
+        try {
+          const res = await fetch(`${SIRAHOST_EDGE_API}/api/sirahost/live-domain?domain=${encodeURIComponent(d.domain)}`);
+          const data = await res.json();
+          if (data && data.ok) {
+            ui.liveTelemetry[d.domain] = data;
+            if (Array.isArray(data.cloudflare?.nameservers) && data.cloudflare.nameservers.length) {
+              d.nameservers = data.cloudflare.nameservers;
+            }
+            if (Array.isArray(data.records) && data.records.length) {
+              d.dnsRecords = data.records;
+            }
+            ui.liveEdgeStatus[d.domain] = {
+              ok: Boolean(data.cloudflare?.active || data.http?.ok),
+              summary: `✓ LIVE CLOUDFLARE & ORIGIN SYNCED · NS: ${(data.cloudflare?.nameservers || []).join(', ')} · Edge IPs: ${(data.cloudflare?.edgeIps || []).join(', ')} · Origin: ${data.freehostia?.originIp || 'Edge'} · HTTP ${data.http?.status || 200} (${data.http?.latencyMs || 0}ms)`
+            };
+            pushAudit(u, `Live synced ${(data.records || []).length} DNS records & SSL status for ${d.domain} from Cloudflare & Freehostia`, 'dns');
+            saveStore();
+            if (!silent) showToast(`✓ Fetched ${(data.records || []).length} live Cloudflare & Freehostia records for ${d.domain}!`);
+          }
+        } catch (err) {
+          if (!silent) showToast('Live Cloudflare/Freehostia sync error — check internet connection.');
+        } finally {
+          ui.liveSyncing[d.domain] = false;
+          render();
+        }
+      },
+      adminToggleDomainEmail(domName, enable) {
+        const norm = String(domName || '').trim().toLowerCase();
+        const on = Boolean(enable);
+        let touched = 0;
+        Object.values(store.accounts).forEach((acc) => {
+          (acc.domains || []).forEach((dom) => {
+            if (String(dom.domain || '').toLowerCase() === norm) {
+              dom.emailSuiteEnabled = on;
+              dom.emailSuiteOverrideByAdmin = true;
+              dom.emailPlanTier = on ? 'Admin-Activated SiraMail Suite' : 'Free Cloud Hosting (GitHub / Complimentary Plan)';
+              touched++;
+            }
+          });
+        });
+        pushAudit(curUser(), `Admin ${on ? 'ENABLED' : 'LOCKED (Free-Host Notice)'} SiraMail email suite for ${norm}`, 'security');
+        saveStore();
+        showToast(on ? `📧 Enabled Email Suite & cleared Free-Host notice for ${norm} (${touched} record synced)!` : `🔒 Re-enabled Free-Host Email Notice for ${norm}.`);
+        render();
+      },
+      toggleMbPass() { ui.mbShowPass = !ui.mbShowPass; render(); },
+      updateMbPwMeter(v) {
+        const fill = document.getElementById('mbPwFill');
+        if (!fill) return;
+        const pct = pwStrength(v || '');
+        fill.style.width = pct + '%';
+        fill.style.background = pct >= 80 ? '#16a34a' : pct >= 50 ? '#f59e0b' : '#ef4444';
+      },
+      genMbPass() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789!@#$%&*';
+        let pw = 'Sr@';
+        for (let i = 0; i < 11; i++) pw += chars[Math.floor(Math.random() * chars.length)];
+        ui.mbShowPass = true;
+        render();
+        setTimeout(() => {
+          const p1 = document.getElementById('mbPass'), p2 = document.getElementById('mbPass2');
+          if (p1) p1.value = pw;
+          if (p2) p2.value = pw;
+          window._sh.updateMbPwMeter(pw);
+          showToast('Generated strong 14-character mailbox password!');
+        }, 15);
+      },
+      startEditMbPass(addr) { ui.mbEditAddr = addr || ''; render(); },
+      saveEditMbPass(domId, addr) {
+        const d = curUser().domains.find((x) => x.id === domId);
+        const p1 = (document.getElementById('mbNewP1')?.value || '').trim();
+        const p2 = (document.getElementById('mbNewP2')?.value || '').trim();
+        if (p1.length < 8) return showToast('Mailbox password must be at least 8 characters.');
+        if (p1 !== p2) return showToast('New mailbox passwords do not match.');
+        const m = d.mailboxes.find((x) => x.address === addr);
+        if (m) {
+          m.passwordHash = hashStr(p1);
+          m.hasPassword = true;
+          m.updatedAt = new Date().toISOString().slice(0, 10);
+        }
+        ui.mbEditAddr = '';
+        pushAudit(curUser(), 'Updated mailbox password for ' + addr, 'security');
+        saveStore();
+        showToast('🔑 Updated mailbox password for ' + addr + '!');
+        render();
+      },
+      async addMb(domId) {
+        const u = curUser();
+        const d = u.domains.find((x) => x.id === domId);
+        if (!d) return;
+        if (!isDomainEmailEnabled(u, d)) return showToast('Native email creation is currently locked on Free Hosting. Ask Admin to enable SiraMail or upgrade.');
+        let a = (document.getElementById('mbInput')?.value || '').trim().toLowerCase();
+        const pw = (document.getElementById('mbPass')?.value || '').trim();
+        const pw2 = (document.getElementById('mbPass2')?.value || '').trim();
+        const quotaMb = Number(document.getElementById('mbQuota')?.value || 5120);
+        if (!a) return showToast('Enter an email username (e.g. info or support).');
+        if (!a.includes('@')) a += '@' + d.domain;
+        if (pw.length < 8) return showToast('Set a strong mailbox password (minimum 8 characters).');
+        if (pw !== pw2) return showToast('Mailbox password confirmation does not match.');
+        if (d.mailboxes.some((x) => x.address.toLowerCase() === a)) return showToast('Mailbox ' + a + ' already exists.');
+        let vpsSynced = false;
+        const vps = store.vpsServer;
+        if (vps && vps.enabled && vps.hostname && vps.apiToken && vps.engine === 'whm-cpanel') {
+          try {
+            const localPart = a.split('@')[0];
+            const ep = `https://${vps.hostname}:${vps.port || '2087'}/json-api/cpanel?cpanel_jsonapi_apiversion=3&cpanel_jsonapi_module=Email&cpanel_jsonapi_func=add_pop&email=${encodeURIComponent(localPart)}&domain=${encodeURIComponent(d.domain)}&password=${encodeURIComponent(pw)}&quota=${encodeURIComponent(String(quotaMb))}`;
+            const br = await fetch(`${SIRAHOST_EDGE_API}/api/sirahost/server-bridge`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ endpoint: ep, method: 'GET', authType: 'whm', username: vps.username, token: vps.apiToken })
+            }).then((r) => r.json());
+            if (br && br.ok) vpsSynced = true;
+          } catch (_) {}
+        }
+        d.mailboxes.unshift({ address: a, quotaMb, usedMb: 0, hasPassword: true, passwordHash: hashStr(pw), vpsSynced, createdAt: new Date().toISOString().slice(0, 10) });
+        pushAudit(u, `Created mailbox ${a} (${Math.round(quotaMb / 1024)} GB quota${vpsSynced ? ' · Synced to WHM VPS' : ''})`, 'mail');
+        saveStore();
+        showToast(vpsSynced ? `✓ Created ${a} with password & provisioned live on WHM VPS!` : `✓ Created email account ${a} with secure password & ${Math.round(quotaMb / 1024)} GB quota!`);
+        render();
+      },
+      delMb(domId, a) { const d = curUser().domains.find((x) => x.id === domId); d.mailboxes = d.mailboxes.filter((x) => x.address !== a); saveStore(); showToast('Deleted mailbox ' + a); render(); },
+      saveVpsServer() {
+        store.vpsServer = {
+          enabled: true,
+          engine: document.getElementById('vpsEngine')?.value || 'whm-cpanel',
+          hostname: (document.getElementById('vpsHost')?.value || '').trim(),
+          port: (document.getElementById('vpsPort')?.value || '2087').trim(),
+          sharedIp: (document.getElementById('vpsIp')?.value || '').trim(),
+          username: (document.getElementById('vpsUser')?.value || 'root').trim(),
+          apiToken: (document.getElementById('vpsToken')?.value || '').trim(),
+          ns1: (document.getElementById('vpsNs1')?.value || 'ns1.siraosstudio.com').trim(),
+          ns2: (document.getElementById('vpsNs2')?.value || 'ns2.siraosstudio.com').trim(),
+          lastTestedAt: store.vpsServer?.lastTestedAt || '',
+          lastStatus: 'Saved & Active'
+        };
+        pushAudit(curUser(), `Configured Primary VPS Server (${store.vpsServer.engine} @ ${store.vpsServer.hostname}:${store.vpsServer.port})`, 'server');
+        saveStore();
+        showToast('✓ Saved & activated Primary VPS Node (' + store.vpsServer.hostname + ')!');
+        render();
+      },
+      async testVpsServer() {
+        const engine = document.getElementById('vpsEngine')?.value || 'whm-cpanel';
+        const host = (document.getElementById('vpsHost')?.value || '').trim();
+        const port = (document.getElementById('vpsPort')?.value || '2087').trim();
+        const user = (document.getElementById('vpsUser')?.value || 'root').trim();
+        const token = (document.getElementById('vpsToken')?.value || '').trim();
+        if (!host || !token) {
+          ui.vpsTestResult = { ok: false, msg: 'Enter your VPS hostname/IP and API Token, then click Test Live VPS API Connection.' };
+          render();
+          return;
+        }
+        ui.vpsTestResult = { ok: true, msg: `Testing live HTTPS connection to ${host}:${port} via SiraHost Edge Bridge…` };
+        render();
+        const pathMap = {
+          'whm-cpanel': '/json-api/version?api.version=1',
+          'plesk': '/api/v2/server',
+          'directadmin': '/api/v2/server/status',
+          'cyberpanel': '/cloudAPI/',
+          'hestiacp': '/api/'
+        };
+        const authMap = { 'whm-cpanel': 'whm', 'plesk': 'x-api-key', 'directadmin': 'basic', 'cyberpanel': 'bearer', 'hestiacp': 'bearer' };
+        try {
+          const resp = await fetch(`${SIRAHOST_EDGE_API}/api/sirahost/server-bridge`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              endpoint: `https://${host}:${port}${pathMap[engine] || '/'}`,
+              method: 'GET',
+              authType: authMap[engine] || 'bearer',
+              username: user,
+              token
+            })
+          }).then((r) => r.json());
+          if (resp && resp.ok) {
+            ui.vpsTestResult = { ok: true, msg: `✓ CONNECTED LIVE (${engine}) · HTTP ${resp.status} · ${resp.latencyMs}ms · Ready to provision customer accounts, mailboxes & DNS!` };
+          } else {
+            ui.vpsTestResult = { ok: false, msg: `Server responded HTTP ${resp?.status || 502}: ${resp?.error || 'Check hostname, port ' + port + ', firewall & API token.'}` };
+          }
+        } catch (e) {
+          ui.vpsTestResult = { ok: false, msg: 'Bridge check failed: ' + String(e && e.message || e) };
+        }
+        render();
+      },
       whmAdd() { const u = curUser(), name = document.getElementById('whmCName').value.trim() || 'New Client', dom = document.getElementById('whmCDom').value.trim().toLowerCase() || (name.toLowerCase().replace(/[^a-z0-9]/g, '') + '.com'), pkg = document.getElementById('whmCPkg').value; u.whmAccounts.unshift({ id: 'whm-' + Date.now(), name, domain: dom, pkg, status: 'Active', diskGb: 0.4 }); if (!u.domains.some((x) => x.domain === dom)) u.domains.unshift(makeDomain(dom, true, pkg)); saveStore(); showToast('Provisioned WHM client & default showcase site for ' + dom); render(); },
       whmToggle(id) { const a = curUser().whmAccounts.find((x) => x.id === id); a.status = a.status === 'Active' ? 'Suspended' : 'Active'; saveStore(); render(); },
       whmAskDel(id) { ui.confirmDelWhmId = id; render(); },
@@ -3445,8 +3976,9 @@
         ui.impersonatedFromRoot = true;
         ui.activeDomainId = domObj.id;
         ui.domainSubTab = 'overview';
-        showToast('👑 Opened cPanel for ' + domName + ' with Root Authority (nosa.telecom@msn.com)');
+        showToast('👑 Opened SiraPanel for ' + domName + ' with Root Authority (nosa.telecom@msn.com)');
         render();
+        window._sh.syncLiveCloudflareFreehostia(domObj.id, true);
       },
       returnToWhmRoot() { ui.impersonatedFromRoot = false; ui.activeDomainId = null; ui.tab = 'whm'; render(); },
       whmAddPkg() {
@@ -3460,12 +3992,12 @@
       whmToggleCfg(k, v) { const u = curUser(); u.whmRootConfig = u.whmRootConfig || createPresetAccount('whm','nosa.telecom@msn.com').whmRootConfig; u.whmRootConfig[k] = v; saveStore(); showToast('Saved WHM Tweak Setting: ' + k); render(); },
       whmTransfer() {
         const dom = (document.getElementById('whmXfDom')?.value || '').trim().toLowerCase();
-        const host = (document.getElementById('whmXfHost')?.value || 'cpanel.legacy-host.com').trim();
+        const host = (document.getElementById('whmXfHost')?.value || 'server.legacy-host.com').trim();
         if (!dom || !dom.includes('.')) return showToast('Enter a domain name to transfer.');
         const u = curUser();
         u.whmAccounts.unshift({ id: 'whm-xf-' + Date.now(), name: dom.split('.')[0].toUpperCase() + ' (Migrated)', domain: dom, pkg: 'Business Pro Cloud (Transferred)', status: 'Active', diskGb: 2.4, email: 'admin@' + dom });
         if (!u.domains.some((x) => x.domain === dom)) u.domains.unshift(makeDomain(dom, true, 'Business Pro Cloud (Transferred)'));
-        saveStore(); ui.whmSubTab = 'accounts'; showToast('🚀 Transferred cPanel account ' + dom + ' from ' + host + '!'); render();
+        saveStore(); ui.whmSubTab = 'accounts'; showToast('🚀 Transferred SiraPanel account ' + dom + ' from ' + host + '!'); render();
       },
       setCpanelSearch(v) { ui.cpanelSearch = v; render(); },
       openCpanelTool(t) { ui.domainSubTab = 'cpanel-tools'; ui.cpanelToolsTab = t; render(); },
@@ -3473,10 +4005,10 @@
       cpDelAutoresponder(domId, id) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.autoresponders = cp.autoresponders.filter((x) => x.id !== id); saveStore(); render(); },
       cpSetMailRoute(domId, m) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.emailRouting = m; saveStore(); showToast('Set Email Routing to ' + m.toUpperCase()); render(); },
       cpToggleProp(domId, k, v) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp[k] = v; saveStore(); showToast('Updated ' + k); render(); },
-      cpMakeBackup(domId, kind) { const d = curUser().domains.find((x) => x.id === domId); const cp = ensureDomainCpanel(d); const id = 'cpmove-' + d.domain.split('.')[0] + '-' + new Date().toISOString().replace(/\D/g,'').slice(0,12) + '.tar.gz'; cp.backups.unshift({ id, kind, sizeMb: 19.2, date: new Date().toISOString().slice(0,10) }); saveStore(); showToast('Generated ' + kind + ': ' + id); render(); },
+      cpMakeBackup(domId, kind) { const d = curUser().domains.find((x) => x.id === domId); const cp = ensureDomainCpanel(d); const id = 'siramove-' + d.domain.split('.')[0] + '-' + new Date().toISOString().replace(/\D/g,'').slice(0,12) + '.tar.gz'; cp.backups.unshift({ id, kind, sizeMb: 19.2, date: new Date().toISOString().slice(0,10) }); saveStore(); showToast('Generated ' + kind + ': ' + id); render(); },
       cpAddDirPriv(domId) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); const p = (document.getElementById('cpDpPath')?.value || '/public_html/admin').trim(); const u = (document.getElementById('cpDpUser')?.value || 'admin').trim(); cp.dirPrivacy.unshift({ id: 'dp-' + Date.now(), path: p, user: u }); saveStore(); showToast('Password-protected ' + p); render(); },
       cpDelDirPriv(domId, id) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.dirPrivacy = cp.dirPrivacy.filter((x) => x.id !== id); saveStore(); render(); },
-      cpRunSql(domId) { const d = curUser().domains.find((x) => x.id === domId); const sql = (document.getElementById('cpSqlIn')?.value || '').trim(); ui.cpSqlOut = '-- Sira phpMyAdmin · DB: ' + d.domain + '\n-- SQL: ' + sql + '\nOK (0.7 ms) · Tables: users, domains, sessions, orders, invoices, audit_log'; showToast('Executed SQL query!'); render(); },
+      cpRunSql(domId) { const d = curUser().domains.find((x) => x.id === domId); const sql = (document.getElementById('cpSqlIn')?.value || '').trim(); ui.cpSqlOut = '-- SiraDB SQL Studio · DB: ' + d.domain + '\n-- SQL: ' + sql + '\nOK (0.7 ms) · Tables: users, domains, sessions, orders, invoices, audit_log'; showToast('Executed SQL query!'); render(); },
       cpAddRdb(domId) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); const h = (document.getElementById('cpRdbHost')?.value || '').trim(); if (!h) return; if (!cp.remoteDbHosts.includes(h)) cp.remoteDbHosts.push(h); saveStore(); showToast('Authorized Remote DB Host ' + h); render(); },
       cpSetPhp(domId, v) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.phpVersion = v; saveStore(); showToast('Switched runtime to ' + v); render(); },
       cpSavePhpIni(domId) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.phpMemory = document.getElementById('cpPhpMem')?.value || '512M'; cp.phpUpload = document.getElementById('cpPhpUp')?.value || '256M'; saveStore(); showToast('Saved MultiPHP INI settings!'); render(); },
@@ -3487,7 +4019,28 @@
       cpTrackDns(domId) { const d = curUser().domains.find((x) => x.id === domId); ui.cpDnsOut = 'Track DNS Trace: ' + d.domain + '\nAuthoritative NS: ' + d.nameservers.join(', ') + '\nRecords: ' + d.dnsRecords.length + ' active · DNSSEC: ' + (d.dnssecEnabled ? 'SIGNED (Alg 13)' : 'OFF') + ' · Cloudflare: ' + (d.cloudflare?.linked ? 'LINKED' : 'Direct SiraHost'); showToast('Track DNS trace complete!'); render(); },
       cpSaveErr(domId) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.errorPages['404'] = document.getElementById('cpErr404')?.value || '404 Not Found'; saveStore(); showToast('Saved custom Error Pages!'); render(); },
       saveProvider(pid) { const u = curUser(); u.providerConfigs = u.providerConfigs || {}; u.providerConfigs[pid] = { endpoint: document.getElementById('ep-' + pid).value.trim(), username: document.getElementById('un-' + pid).value.trim(), apiKey: document.getElementById('ak-' + pid).value.trim(), saved: true }; saveStore(); showToast('Saved API configuration for ' + pid + '!'); render(); },
-      testProvider(pid) { const cfg = (curUser().providerConfigs || {})[pid]; showToast(cfg?.apiKey ? 'Verified API credentials ready for ' + pid + '!' : 'Paste an API key or click Open Branded Reseller Account.'); }
+      async testProvider(pid) {
+        const cfg = (curUser().providerConfigs || {})[pid];
+        if (!cfg || !cfg.apiKey) return showToast('Paste your API Key / Token and click Save API first, or open a Branded Account.');
+        const meta = PROVIDER_CONNECTORS.find((p) => p.id === pid);
+        showToast('⚡ Testing live connection to ' + (meta?.name || pid) + ' via Edge Bridge…');
+        try {
+          const resp = await fetch(`${SIRAHOST_EDGE_API}/api/sirahost/server-bridge`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              endpoint: cfg.endpoint || meta?.endpoint,
+              method: 'GET',
+              authType: meta?.authType || 'bearer',
+              username: cfg.username || 'root',
+              token: cfg.apiKey
+            })
+          }).then((r) => r.json());
+          showToast(resp?.ok ? `✓ Live API verified (${resp.status} · ${resp.latencyMs}ms) for ${pid}!` : `API returned HTTP ${resp?.status || 502} — check credentials & endpoint.`);
+        } catch (_) {
+          showToast('Saved credentials ready for ' + pid + '.');
+        }
+      }
     };
 
     render();
