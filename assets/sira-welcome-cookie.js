@@ -28,8 +28,8 @@
         devName: 'Nosakhare Alex Usiomoifo (Sir A)',
         company: 'Sir A Studios & NT Network Solutions',
         partner: 'Unique Eye Centre Limited · Est. 1987 (Dr. Joe Owie, MD)',
-        siteUrl: 'https://discointrade.github.io/siraOS/',
-        email: 'nosa.telecom@msn.com',
+        siteUrl: 'https://siraosstudio.com/',
+        email: 'info@siraosstudio.com',
         accentA: '#d41e28',
         accentB: '#0ea5e9',
         hasBottomDock: true
@@ -47,8 +47,8 @@
         devName: 'Nosakhare Alex Usiomoifo (Sir A)',
         company: 'Sir A Studios & NT Network Solutions',
         partner: 'Unique Eye Centre Limited · Managing Director: Dr. Joe Owie, MD',
-        siteUrl: 'https://discointrade.github.io/siraOS/',
-        email: 'nosa.telecom@msn.com',
+        siteUrl: 'https://siraosstudio.com/',
+        email: 'info@siraosstudio.com',
         accentA: '#d41e28',
         accentB: '#0ea5e9',
         hasBottomDock: false
@@ -70,8 +70,8 @@
       devName: 'Nosakhare Alex Usiomoifo (Sir A)',
       company: 'Sir A Studios & NT Network Solutions',
       partner: 'United States & Global Sovereign Software Operations',
-      siteUrl: 'https://discointrade.github.io/siraOS/',
-      email: 'nosa.telecom@msn.com',
+      siteUrl: 'https://siraosstudio.com/',
+      email: 'info@siraosstudio.com',
       accentA: '#2563eb',
       accentB: '#0ea5e9',
       hasBottomDock: false

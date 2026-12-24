@@ -36,4 +36,4 @@ Just as Apple's macOS evolved through iconic California landmarks up to *Sequoia
 
 ## Hardware OEM & Institutional Preload Program (NT Network Solutions)
 - **Zero-Touch Factory Provisioning:** `siraos-baremetal-install --edition public --target-disk /dev/nvme0n1` supports signed UEFI Secure Boot, LUKS2 + TPM 2.0 auto-sealing, and 21 atomic Btrfs subvolumes out of the box.
-- **Evaluation Contact:** `nosa.telecom@msn.com` (Verified OEM/Press alias: `nosausiomoifo@gmail.com`) — Sir A Studios & NT Network Solutions.
+- **Evaluation Contact:** `info@siraosstudio.com` (Verified OEM/Press alias: `info@siraosstudio.com`) — Sir A Studios & NT Network Solutions.

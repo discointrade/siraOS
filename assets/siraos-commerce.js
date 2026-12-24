@@ -1793,8 +1793,8 @@
       `- Estimated 5-Year Licensing & Productivity Savings vs Legacy Subscriptions: ~$${estSavings5Yr.toLocaleString('en-US')}+ USD.`,
       '',
       '3. VERIFICATION & DIRECT PROCUREMENT DESK',
-      'Official Store: https://discointrade.github.io/siraOS/pricing/',
-      'Direct Executive Desk: nosa.telecom@msn.com | +234 803 448 4045',
+      'Official Store: https://siraosstudio.com/pricing/',
+      'Direct Executive Desk: info@siraosstudio.com | +234 803 448 4045',
       'Cryptographic Order Passport: Every completed order issues a browser-verifiable WebCrypto SHA-256 receipt.'
     ].join('\n');
   }
@@ -1959,7 +1959,7 @@
     } catch (_) {}
 
     try {
-      await fetch('https://formsubmit.co/ajax/nosa.telecom@msn.com', {
+      await fetch('https://formsubmit.co/ajax/info@siraosstudio.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
@@ -2636,7 +2636,7 @@
     if (!window.__siraPlatformUiLoaded && !document.querySelector('script[src*="siraos-platform-ui.js"]')) {
       window.__siraPlatformUiLoaded = true;
       const uiScript = document.createElement('script');
-      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=13.22`;
+      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=13.28`;
       uiScript.async = true;
       document.body.appendChild(uiScript);
     }
@@ -2821,7 +2821,7 @@
       { ic: '🔐', title: 'My Sir A Account Dashboard', sub: 'Manage licenses, subscriptions, orders, downloads & renewals', tag: 'Account', href: root + 'account/' },
       { ic: '📊', title: 'Interactive 12-Slide Investor Pitch Deck', sub: 'Valuation, TAM, OEM roadmap & sovereign revenue streams', tag: 'Deck', href: root + 'deck/' },
       { ic: '💿', title: 'Order siraOS 10 Kibo (10.0.7 LTS · Build r325) Proprietary Commercial License ($120.99+)', sub: 'Direct GitHub Releases UEFI Secure Boot universal ISO (x86_64 & ARM64)', tag: 'Download', href: 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso' },
-      { ic: '💬', title: 'Direct Contact & Live WhatsApp Support (Sir A)', sub: 'Email nosa.telecom@msn.com or open WhatsApp +234 803 448 4045', tag: 'Support', action: 'whatsapp' }
+      { ic: '💬', title: 'Direct Contact & Live WhatsApp Support (Sir A)', sub: 'Email info@siraosstudio.com or open WhatsApp +234 803 448 4045', tag: 'Support', action: 'whatsapp' }
     ];
 
     const actions =
@@ -2860,7 +2860,7 @@
         <div class="sira-cmdk-list" id="siraCmdkList"></div>
         <div class="sira-cmdk-foot">
           <span>↑↓ Navigate · Enter Open · Esc Close</span>
-          <span>Direct: nosa.telecom@msn.com</span>
+          <span>Direct: info@siraosstudio.com</span>
         </div>
       </div>`;
     document.body.appendChild(overlay);

@@ -533,10 +533,10 @@
         stripe: { env: 'live', label: 'Sir A Studios Stripe', pubKey: '', secretSet: false, currency: 'USD' },
         square: { env: 'live', appId: 'sq0idp-2YkICXtZYu0MsHTqx2pJjw', locId: '', tokenSet: false, currency: 'USD' },
         authnet: { env: 'live', loginId: '', txKeySet: false, currency: 'USD' },
-        paypal: { env: 'live', email: 'nosa.telecom@msn.com', clientId: '', secretSet: false, currency: 'USD' },
+        paypal: { env: 'live', email: 'info@siraosstudio.com', clientId: '', secretSet: false, currency: 'USD' },
         paystack: { env: 'live', pubKey: '', secretSet: false, currency: 'NGN' },
         flutterwave: { env: 'live', pubKey: '', secretSet: false, currency: 'NGN' },
-        mailDispatch: { enabled: true, notifyEmail: 'nosa.telecom@msn.com', smtpHost: '', smtpPassSet: false },
+        mailDispatch: { enabled: true, notifyEmail: 'info@siraosstudio.com', smtpHost: '', smtpPassSet: false },
         pricing: { proOneTime: 39, proMonthly: 29, proAnnual: 249, studioSuite: 149, cloudVault: 49, enterpriseSeat: 99, fleetPack10: 499, trialDays: 15 }
       },
       promos: [],

@@ -9,8 +9,8 @@
    ========================================================================== */
 (function () {
   const WA_ENDPOINT_CODE = ['234', '803', '448', '4045'].join('');
-  const CONTACT_EMAIL = 'nosa.telecom@msn.com';
-  const OFFICIAL_URL = 'https://discointrade.github.io/siraOS/';
+  const CONTACT_EMAIL = 'info@siraosstudio.com';
+  const OFFICIAL_URL = 'https://siraosstudio.com/';
   const YOUTUBE_DEMO_URL = 'https://youtu.be/d1kIfgESVk4';
   const ISO_DOWNLOAD_URL = 'https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso';
   const API_BASE = 'https://sir-a-studio-payments.discointrade-378.workers.dev';
@@ -458,8 +458,8 @@
       a.insertAdjacentHTML('afterbegin', SVG_MAIL);
     });
 
-    // 2D. Add Web Globe icon next to explicit discointrade.github.io/siraOS/ text links
-    document.querySelectorAll('a[href="https://discointrade.github.io/siraOS/"]').forEach(a => {
+    // 2D. Add Web Globe icon next to explicit siraosstudio.com/ text links
+    document.querySelectorAll('a[href="https://siraosstudio.com/"]').forEach(a => {
       if (a.dataset.icoEnhanced || a.querySelector('svg') || a.classList.contains('brand')) return;
       a.dataset.icoEnhanced = '1';
       a.classList.add('inline-brand-ico');
@@ -605,7 +605,7 @@
               </div>
               <div class="cart-item" style="flex-direction:column; align-items:flex-start; gap:5px; margin:0;">
                 <strong style="font-size:0.86rem; color:#000;">Official Flagship Portal</strong>
-                <a class="inline-brand-ico" href="${OFFICIAL_URL}" style="font-weight:800; color:#059669;">${SVG_GLOBE}<span>discointrade.github.io/siraOS</span></a>
+                <a class="inline-brand-ico" href="${OFFICIAL_URL}" style="font-weight:800; color:#059669;">${SVG_GLOBE}<span>siraosstudio.com</span></a>
                 <small style="color:var(--muted);">1Passport · ISO · Sovereign Store</small>
               </div>
             </div>

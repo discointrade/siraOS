@@ -87,7 +87,7 @@
       { ic: '🎬', title: 'PulseStudio 4K Mobile Pro (Signed APK & Desktop)', sub: 'Cinema 4K multi-track editing & native hardware acceleration', tag: 'App', href: root + 'pulse-mobile/' },
       { ic: '🌐', title: 'siraOS Global Ecosystem Directory', sub: 'Complete directory of Sir A Studios platforms & technologies', tag: 'Directory', href: root + 'ecosystem/' },
       { ic: '💿', title: 'Order siraOS 10 Kibo (10.0.7 LTS · Build r325) Proprietary Commercial License ($120.99+)', sub: 'Home ($120.99), Pro ($199.99), Workstation ($219.99) & Enterprise 24/7 SLA', tag: 'Store', href: root + 'pricing/#os-plans' },
-      { ic: '💬', title: 'Direct Contact & Live WhatsApp Support (Sir A)', sub: 'Email nosa.telecom@msn.com or open WhatsApp +234 803 448 4045', tag: 'Support', action: 'whatsapp' }
+      { ic: '💬', title: 'Direct Contact & Live WhatsApp Support (Sir A)', sub: 'Email info@siraosstudio.com or open WhatsApp +234 803 448 4045', tag: 'Support', action: 'whatsapp' }
     ];
 
     const overlay = document.createElement('div');
@@ -108,7 +108,7 @@
         <div class="sira-cmdk-list" id="siraCmdkList"></div>
         <div class="sira-cmdk-foot">
           <span>↑↓ Navigate · Enter Open · Esc Close</span>
-          <span>Direct: nosa.telecom@msn.com</span>
+          <span>Direct: info@siraosstudio.com</span>
         </div>
       </div>`;
     document.body.appendChild(overlay);

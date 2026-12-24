@@ -752,9 +752,9 @@
 
     const APP_ID = 'pulsestudio-mobile';
     const CLOUD_API = 'https://sir-a-studio-payments.discointrade-378.workers.dev';
-    const LIVE_CHECKOUT_URL = 'https://discointrade.github.io/siraOS/checkout/';
+    const LIVE_CHECKOUT_URL = 'https://siraosstudio.com/checkout/';
     const LIVE_PROMO_URLS = [
-      'https://discointrade.github.io/siraOS/downloads/promo-registry.json',
+      'https://siraosstudio.com/downloads/promo-registry.json',
       'https://siraosstudio.com/downloads/promo-registry.json'
     ];
 
@@ -1746,7 +1746,7 @@
         const curCode = (window.PulseAndroidBridge && window.PulseAndroidBridge.getAppVersionCode)
           ? Number(window.PulseAndroidBridge.getAppVersionCode())
           : 10400;
-        const resp = await cloudApiCall('GET', 'https://discointrade.github.io/siraOS/downloads/pulsestudio-android-manifest.json?t=' + Date.now(), null);
+        const resp = await cloudApiCall('GET', 'https://siraosstudio.com/downloads/pulsestudio-android-manifest.json?t=' + Date.now(), null);
         const m = resp && resp.data;
         if (m && Number(m.versionCode || 0) > curCode && m.primaryGithubDirectUrl) {
           pendingOtaManifest = m;

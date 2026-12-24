@@ -20,7 +20,7 @@
   <link rel="shortcut icon" href="../favicon.ico?v=20261224hd">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=20261224hd">
   <meta name="description" content="Complete your siraOS 10 Kibo (10.0.7 LTS) or Sir A Studios license order online via ISP geo-adaptive payment gateways — Stripe Live Card, Apple/Google Pay, Paystack/OPay, SEPA, UPI, PIX, Live Crypto, and PayPal Minimal SDK.">
-  <link rel="canonical" href="https://discointrade.github.io/siraOS/checkout/">
+  <link rel="canonical" href="https://siraosstudio.com/checkout/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://www.paypal.com" crossorigin>
@@ -2178,7 +2178,7 @@
         if (!res.ok || !data.ok || !data.order) throw new Error(data.error || `Order gateway returned HTTP ${res.status}`);
         await finalizeOfflineOrderSuccess(data.order, b);
       } catch (err) {
-        setAlert('offlineOrderAlert', `Could not reserve offline order: ${escapeHtml(err.message)}. Please try again or contact <a href="mailto:nosa.telecom@msn.com">nosa.telecom@msn.com</a>.`, 'err');
+        setAlert('offlineOrderAlert', `Could not reserve offline order: ${escapeHtml(err.message)}. Please try again or contact <a href="mailto:info@siraosstudio.com">info@siraosstudio.com</a>.`, 'err');
       } finally {
         btn.disabled = false;
         btn.innerHTML = `<span class="co-btn-text">🏦 Complete Order &amp; Request Payment Account <span class="co-btn-amt">(<strong id="offBtnAmt">${SiraCommerce.formatUsdExact(totalUsd)} USD</strong>) →</span></span>`;
@@ -2198,7 +2198,7 @@
         offline: true, paymentChannel: order.paymentChannel, preferredCurrency: order.preferredCurrency, items: order.items || []
       });
       try {
-        fetch('https://formsubmit.co/ajax/nosa.telecom@msn.com', {
+        fetch('https://formsubmit.co/ajax/info@siraosstudio.com', {
           method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             _subject: `[OFFLINE ACCOUNT REQUEST] ${order.orderCode} — $${Number(order.amountUsd).toFixed(2)} USD (${order.preferredCurrency} · ${chLabel})`,
@@ -2239,7 +2239,7 @@
             <div style="font-weight:800; font-size:0.9rem; color:#065f46; margin-bottom:6px;">⚡ Need Your Receiving Account Details Instantly?</div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <a class="btn btn-emerald btn-sm" href="https://wa.me/2348034484045?text=${waMsg}" target="_blank" rel="noopener">💬 Request Account on WhatsApp (+234 803 448 4045) →</a>
-              <a class="btn btn-navy btn-sm" href="mailto:nosa.telecom@msn.com?subject=${mailSubj}&amp;body=${mailBody}">✉ Email Account Request</a>
+              <a class="btn btn-navy btn-sm" href="mailto:info@siraosstudio.com?subject=${mailSubj}&amp;body=${mailBody}">✉ Email Account Request</a>
             </div>
           </div>
           <div class="proof-box" id="offProofCard">
@@ -2288,7 +2288,7 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
-        fetch('https://formsubmit.co/ajax/nosa.telecom@msn.com', {
+        fetch('https://formsubmit.co/ajax/info@siraosstudio.com', {
           method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ _subject: `[OFFLINE PAYMENT PROOF] ${orderCode} — Ref: ${refVal}`, _template: 'table', orderCode, customerEmail: email, senderName: sender, bankOrProvider: bank, transferReference: refVal, amountSent: amt, note: note || 'Verify & release license.' })
         }).catch(() => {});
@@ -2412,7 +2412,7 @@
       });
 
       try {
-        fetch('https://formsubmit.co/ajax/nosa.telecom@msn.com', {
+        fetch('https://formsubmit.co/ajax/info@siraosstudio.com', {
           method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             _subject: `[ORDER LIVE] ${orderCode} — $${paidAmount} USD (${provider})`,

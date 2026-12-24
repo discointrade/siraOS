@@ -9,7 +9,7 @@ Submit via the [DistroWatch Submission Form](https://distrowatch.com/dwres.php?r
 - **Desktop Environment:** Custom Sovereign Quartz Desktop (`siraos-wm` C++20/X11 compositor + `siraos-shell` GTK4/Cairo)
 - **Category:** Desktop, Live Medium, Security, Privacy, AI-Native
 - **Status:** Active (`10.0.0 LTS "Sovereign Living Quartz"` released December 2026)
-- **Home Page:** https://siraos.netlify.app/founder · https://discointrade.github.io/siraOS/siraos/
+- **Home Page:** https://siraos.netlify.app/founder · https://siraosstudio.com/siraos/
 - **Source Code & Issue Tracker:** https://github.com/discointrade/siraOS
 - **Download Mirror (Signed ISO):** https://github.com/discointrade/siraOS/releases/tag/v10.0-lts
   - **File:** `siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso` (`231.5 MB`)
