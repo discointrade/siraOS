@@ -1,6 +1,6 @@
 {
   "schemaVersion": "10.7.0",
-  "publishedAt": "2026-12-24T15:47:00Z",
+  "publishedAt": "2026-12-24T22:30:32Z",
   "licenseModel": "Proprietary Commercial OS ($120.99 - $219.99+)",
   "globalImmunityUrl": "https://sir-a-studio-payments.discointrade-378.workers.dev/api/telemetry/immunity-rules",
   "publicEditionParity": true,
@@ -22,20 +22,21 @@
       "patchBundles": {
         "arm64": {
           "url": "https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraos-ota-patch-10.0.7-arm64.tar.gz",
-          "sha256": "486fe021cf45abe9e113527187de4d6e840e8d1d5abd5d464c3a434a3ec441a8"
+          "sha256": "575ba939f35050f4204986b4d73de576fdee2aa69cdb9f97fe271bcceaecd07b"
         },
         "amd64": {
           "url": "https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraos-ota-patch-10.0.7-all.tar.gz",
-          "sha256": "6d02298f8f9a2d297423a84aa2d615fc14871b1cfeaf86c7fc1081d9ea11bb6e"
+          "sha256": "5f2b65f735050fbef5d19a05b38e1b0a816c32fa71ceb2cc9fa8e988b464d4eb"
         },
         "all": {
           "url": "https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraos-ota-patch-10.0.7-all.tar.gz",
-          "sha256": "6d02298f8f9a2d297423a84aa2d615fc14871b1cfeaf86c7fc1081d9ea11bb6e"
+          "sha256": "5f2b65f735050fbef5d19a05b38e1b0a816c32fa71ceb2cc9fa8e988b464d4eb"
         }
       },
       "highlights": [
+        "Permanent Zero-Blank App & Sir A Browser Engine Immunity (Build r333): Replaced in-place .next syncs with checksum-verified atomic staging & pre-swap chunk checks; hardened siraos-apphost cold-boot port/X11 readiness & React hydration verification (eliminating blank/unhydrated spare windows); upgraded sw-siraos-appcache.js to v333 with loopback bypass & strict script/style MIME guards (eliminating nosniff script refusals forever); added Gate 41 (appserver-static-js-mime-integrity) to siraos-qa (41/41 PASS \u00b7 99.9/100).",
         "Real-Time Admin-to-Cloudflare Active Primary Card Gateway Sync & Dynamic Multi-Gateway Online Checkout (Build r332): Wired siraOS Owner Admin Dashboard and online Account Admin Gateway Vault to sync Active Primary Card Gateway (Stripe Live, Square Production, Authorize.Net, or PayPal Only) directly to Cloudflare D1 via signed HMAC-SHA256; upgraded online checkout to dynamically mount live Stripe.js v3 Elements + Payment Request, Square Web Payments SDK, Authorize.Net Accept.js, or PayPal Minimal SDK strictly matching Admin Dashboard settings.",
-        "Permanent Self-Healing App Engine Permissions, Instant Settings/App Recovery & Resilient In-App Update Engine (Build r331): Installed permanent systemd ExecStartPre permission self-healing on siraos-appserver.service + normalized rsync permissions eliminating .next EACCES crashes forever; upgraded siraos-apphost to auto-recover and reload any unready app window on reactivation (Settings & all 106 apps never stay hidden/blank); fixed Pending App Update Now button across siraHost Studio and all apps with live progress, automatic retry, pre-reload health verification, inline error reporting & accurate siraOS 10 Kibo (10.0.7 LTS · Build r331) release metadata.",
+        "Permanent Self-Healing App Engine Permissions, Instant Settings/App Recovery & Resilient In-App Update Engine (Build r331): Installed permanent systemd ExecStartPre permission self-healing on siraos-appserver.service + normalized rsync permissions eliminating .next EACCES crashes forever; upgraded siraos-apphost to auto-recover and reload any unready app window on reactivation (Settings & all 106 apps never stay hidden/blank); fixed Pending App Update Now button across siraHost Studio and all apps with live progress, automatic retry, pre-reload health verification, inline error reporting & accurate siraOS 10 Kibo (10.0.7 LTS \u00b7 Build r331) release metadata.",
         "Canonical Official Website Domain https://siraosstudio.com/ on Sir A Browser Logo Icon & System Identity (Build r330): Upgraded the permanent top-left Sir A Browser logo icon (tab-pinned-siraos-official) with automatic canonical URL migration so both fresh installs and existing persisted sessions open https://siraosstudio.com/ on click; aligned /etc/os-release HOME_URL, /etc/siraos/os-defaults.json, and Sovereign OS Release CMS to https://siraosstudio.com/.",
         "Autonomous Browser Anti-Hang, Instant Cryo-Wake Recovery, Unbreakable Window Dragging & Zero-Effort OS Self-Healing (Build r329): Fixed Sir A Browser blank/black viewport after app-switch cryo-sleep (immediate C++ HyperEngine resumeActiveTab IPC + forced sync key invalidation + 2.4s autonomous blank-viewport detector); fixed 4-level recursive X11 Chromium Aura child unmapping + CalculateNativeWinOcclusion so hidden background tabs drop from 168% CPU to ~0% CPU without ever reloading or losing form state; added CEF OnRenderProcessTerminated autonomous single-tab crash/OOM recovery; shrunk top-edge resize grip from 14px to 6px and added a permanent guaranteed tabstrip drag spacer & 6-dot grip (never vanishes even with 50+ tabs open) plus siraos-wm stuck-drag & off-screen window auto-reclaim; fixed Linux CEF --type=zygote renderer detection across siraos-sentinel-guard, siraos-oom-guard & siraos-speedboost so runaway tab renderers NEVER receive negative nice (-8) or OOM immunity (-350) and are autonomously throttled/trimmed with zero user effort.",
         "Universal Root Super-Admin (nosa.telecom@msn.com) + Complete WHM Root Server Suite + Full User cPanel Account Dashboard (Build r328): Granted nosa.telecom@msn.com canonical Root Super-Admin authority across all WHM servers, user dashboards, and OS Admin settings; upgraded Admin Root WHM with full cPanel/WHM controls (List/Create/Modify/Suspend/Terminate Accounts, 1-Click Login to cPanel, Packages & Feature Manager, 9-Daemon Service Status & Graceful Restart, Basic WHM Setup, Tweak Settings, cPHulk, Exim Mail Queue & cPanel Transfer Tool); upgraded User Control Panel Account Dashboards with complete searchable 9-category cPanel suite (Autoresponders, SpamAssassin, Email Routing & Deliverability, Disk Usage & Backup Wizard, Directory Privacy, phpMyAdmin SQL Studio, Remote DB Access, MultiPHP Manager & INI, SSH Ed25519 Keygen, Hotlink/2FA, Web Terminal, Cron Jobs, Custom Error Pages & Track DNS)",
@@ -61,7 +62,7 @@
       "promptRestart": false,
       "releaseName": "siraOS 10 Kibo",
       "editionTitle": "Proprietary Commercial AI-First & Hybrid-Kernel Edition \u00b7 4-Stage Nyquist Liquid Glass",
-      "build": "r332"
+      "build": "r333"
     },
     "enterprise-lts": {
       "latestVersion": "10.0.7 LTS",
@@ -74,25 +75,25 @@
       "patchBundles": {
         "arm64": {
           "url": "https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraos-ota-patch-10.0.7-arm64.tar.gz",
-          "sha256": "486fe021cf45abe9e113527187de4d6e840e8d1d5abd5d464c3a434a3ec441a8"
+          "sha256": "575ba939f35050f4204986b4d73de576fdee2aa69cdb9f97fe271bcceaecd07b"
         },
         "amd64": {
           "url": "https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraos-ota-patch-10.0.7-all.tar.gz",
-          "sha256": "6d02298f8f9a2d297423a84aa2d615fc14871b1cfeaf86c7fc1081d9ea11bb6e"
+          "sha256": "5f2b65f735050fbef5d19a05b38e1b0a816c32fa71ceb2cc9fa8e988b464d4eb"
         },
         "all": {
           "url": "https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraos-ota-patch-10.0.7-all.tar.gz",
-          "sha256": "6d02298f8f9a2d297423a84aa2d615fc14871b1cfeaf86c7fc1081d9ea11bb6e"
+          "sha256": "5f2b65f735050fbef5d19a05b38e1b0a816c32fa71ceb2cc9fa8e988b464d4eb"
         }
       },
       "promptRestart": false,
       "releaseName": "siraOS 10 Kibo Enterprise",
       "editionTitle": "Proprietary Commercial AI-First & Hybrid-Kernel Edition \u00b7 4-Stage Nyquist Liquid Glass",
-      "build": "r332"
+      "build": "r333"
     }
   },
   "namingSeries": "Sovereign Landmarks & Great Summits",
   "nativeAppsCount": 106,
-  "qaGates": "40/40",
+  "qaGates": "41/41",
   "ed25519Artifacts": 184
 }
