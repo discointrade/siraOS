@@ -40,7 +40,7 @@
       icon: './icon-clinic-192.png',
       icon512: './icon-clinic-512.png',
       defaultTab: 'command',
-      allowedTabs: ['command', 'md_owner', 'inbox', 'doctor', 'appts', 'inventory', 'ops', 'partners', 'devices'],
+      allowedTabs: ['command', 'md_owner', 'inbox', 'doctor', 'appts', 'inventory', 'ops', 'partners', 'devices', 'erp_inventory', 'erp_orders', 'erp_appointments', 'erp_payments', 'erp_staff', 'erp_activity', 'erp_directory', 'erp_security'],
       defaultAccent: '#d41e28',
       defaultAccent2: '#fbbf24'
     },
