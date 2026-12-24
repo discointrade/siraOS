@@ -1760,8 +1760,9 @@
       const nonReseller = store.cart.filter((x) => !isResellerCartItem(x));
       if (!nonReseller.length && store.cart.length) {
         const firstUrl = resolveItemResellerUrl(store.cart[0]);
-        window.open(firstUrl, '_blank', 'noopener');
-        showToast('Opened SiraDomains Official Checkout (PLID 603012) for instant ICANN / M365 provisioning!');
+        if (window.SiraDomainsLightbox) window.SiraDomainsLightbox.open(firstUrl, store.cart[0].title);
+        else window.open(firstUrl, '_blank', 'noopener');
+        showToast('Opened SiraDomains Official Checkout Lightbox (PLID 603012)!');
         return;
       }
       try {
@@ -5279,7 +5280,9 @@
       },
       openResellerTransfer() {
         const dom = (document.getElementById('trDom')?.value || '').trim().toLowerCase();
-        window.open(GODADDY_RESELLER.transferUrl(dom), '_blank', 'noopener');
+        const url = GODADDY_RESELLER.transferUrl(dom);
+        if (window.SiraDomainsLightbox) window.SiraDomainsLightbox.open(url, dom ? 'Transfer Domain: ' + dom : 'Domain Transfer');
+        else window.open(url, '_blank', 'noopener');
       },
       runBulkSearch() {
         ui.bulkInput = document.getElementById('bulkArea')?.value || '';
@@ -6041,5 +6044,6 @@
     render();
   })();
   </script>
+  <script defer src="../assets/sira-domains-lightbox.js?v=1.0"></script>
 </body>
 </html>
