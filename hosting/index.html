@@ -337,12 +337,70 @@
     .spotlight-item { width: 100%; border: none; background: transparent; color: var(--ink); padding: 8px 10px; border-radius: 10px; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.2px; font-weight: 680; }
     .spotlight-item:hover { background: var(--accent-soft); color: var(--accent); }
     .audit-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: var(--card-alt); border: 1px solid var(--border); font-size: 12px; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
-    .card .grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
-    .card .grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+    .card .grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 315px), 1fr)); gap: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 15px; }
+    .card .grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
     .grid-2 > *, .grid-3 > *, .kpi-grid > * { min-width: 0; max-width: 100%; }
+
+    /* Signature Executive Storefront & Domain Result Architecture (Zero Overlap at Any Width) */
+    .store-search-bar { display: grid; grid-template-columns: minmax(0, 1fr) 168px auto; gap: 10px; align-items: center; }
+    @media (max-width: 720px) { .store-search-bar { grid-template-columns: 1fr; } }
+    .store-transfer-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+    @media (max-width: 760px) { .store-transfer-bar { grid-template-columns: 1fr; } }
+    .dom-exact-hero {
+      padding: 20px 22px; border-radius: 20px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      border: 1.5px solid var(--border); background: var(--card-alt);
+      box-shadow: 0 12px 30px -22px rgba(15, 23, 42, 0.25);
+    }
+    .dom-exact-hero.is-avail {
+      border-color: rgba(16, 185, 129, 0.48);
+      background: linear-gradient(125deg, rgba(16, 185, 129, 0.10) 0%, var(--card) 58%, rgba(10, 132, 255, 0.06) 100%);
+    }
+    .dom-exact-hero.is-taken {
+      border-color: rgba(239, 68, 68, 0.30);
+      background: linear-gradient(125deg, rgba(239, 68, 68, 0.06) 0%, var(--card) 62%, var(--card-alt) 100%);
+    }
+    .dom-results-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px;
+    }
+    .dom-res-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      min-width: 0; overflow: hidden;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .dom-res-card:hover { transform: translateY(-2px); border-color: rgba(10, 132, 255, 0.34); box-shadow: var(--shadow-hover); }
+    .dom-res-card.is-avail { border-color: rgba(16, 185, 129, 0.36); background: linear-gradient(180deg, var(--card) 0%, rgba(16, 185, 129, 0.045) 100%); }
+    .dom-res-card.is-taken { border-color: rgba(239, 68, 68, 0.22); }
+    .dom-res-card.is-ai { border-color: rgba(10, 132, 255, 0.24); }
+    .dom-res-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    .dom-res-fqdn { font-family: var(--font-display); font-size: 1.05rem; font-weight: 850; color: var(--ink); word-break: break-word; line-height: 1.25; }
+    .dom-res-perks { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; color: var(--muted); }
+    .dom-res-perk { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 8px; background: var(--card-alt); border: 1px solid var(--border); font-weight: 650; }
+    .dom-res-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding-top: 11px; border-top: 1px solid var(--border);
+    }
+    .dom-res-price { font-family: var(--font-display); font-size: 1.18rem; font-weight: 900; color: var(--ink); line-height: 1.1; }
+    .dom-res-price small { font-size: 11px; font-weight: 650; color: var(--muted); display: block; margin-top: 2px; }
+    .dom-res-btns { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .svc-cat-ico { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-size: 16px; background: var(--accent-soft); color: var(--accent); flex-shrink: 0; }
+    .plan-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-width: 0;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .plan-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow-hover); }
+    .plan-card.is-featured { border-color: rgba(10, 132, 255, 0.42); box-shadow: 0 14px 36px -22px rgba(10, 132, 255, 0.35); }
+    .plan-specs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .plan-spec-chip { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: var(--card-alt); border: 1px solid var(--border); color: var(--ink); }
+    .store-section-tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); }
+    .store-section-tab { border: none; background: transparent; color: var(--muted); padding: 9px 15px; border-radius: 12px; font-size: 12.6px; font-weight: 800; cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 7px; }
+    .store-section-tab:hover { background: var(--card-alt); color: var(--ink); }
+    .store-section-tab.active { background: linear-gradient(135deg, #0a84ff, #0052ff); color: #ffffff; box-shadow: 0 6px 18px -6px rgba(10, 132, 255, 0.48); }
     .cpanel-cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(238px, 1fr)); gap: 10px; }
     .cpanel-tool-btn { width: 100%; text-align: left; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--card-alt); color: var(--ink); cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: all 0.16s cubic-bezier(.22,1,.36,1); }
     .cpanel-tool-btn:hover { border-color: var(--accent); transform: translateY(-2px); background: var(--card); box-shadow: var(--shadow); }
@@ -1387,6 +1445,7 @@
       billingCycle: 'monthly',
       planCat: 'All',
       gdCat: 'All',
+      storeSection: 'all', // all | domains | reseller | hosting
       searchQuery: '',
       searchMode: 'ai', // ai | bulk | transfer
       searchYears: 1,
@@ -1761,7 +1820,7 @@
       const w = ui.hostWizard;
       if (!w) return '';
       const { plan, planPrice, addonsPrice, total } = computeWizardTotals();
-      const cats = ['All', 'Cloud Web', 'WordPress', 'VPS Servers', 'Dedicated Servers', 'WHM Reseller', 'App & K8s', 'Email & Storage'];
+      const cats = ['All', 'Cloud Web', 'WordPress', 'VPS Servers', 'Dedicated Servers', 'SiraWHM Reseller', 'App & K8s', 'Email & Storage'];
 
       return `
       <div class="modal-backdrop" onclick="if(event.target===this && !window._sh.isProv())window._sh.closeWizard()">
@@ -3350,18 +3409,18 @@
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
                 ${['All','Domains','Hosting & VPS','Websites','Microsoft 365 & Email','Security & SSL','Marketing & SEO'].map((c) => `<button class="btn btn-sm ${(ui.gdCat || 'All') === c ? 'btn-primary' : ''}" onclick="window._sh.setGdCat('${c}')">${c}</button>`).join('')}
               </div>
-              <div class="grid-3">
+              <div class="dom-results-grid">
                 ${GODADDY_RESELLER_CATALOG.filter((item) => (ui.gdCat || 'All') === 'All' || item.cat === ui.gdCat).map((item) => `
-                  <div class="card-alt" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                  <div class="plan-card">
                     <div>
                       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                         <span class="pill pill-blue">${esc(item.cat)}</span>
                         <span class="pill pill-green">${esc(item.badge)}</span>
                       </div>
-                      <div style="font-size:14.2px;font-weight:860;margin-top:8px;">${esc(item.name)}</div>
-                      <p style="font-size:11.6px;color:var(--muted);margin:6px 0 0;line-height:1.5;">${esc(item.desc)}</p>
+                      <div style="font-family:var(--font-display);font-size:1.03rem;font-weight:860;margin-top:10px;color:var(--ink);">${esc(item.name)}</div>
+                      <p style="font-size:11.8px;color:var(--muted);margin:6px 0 0;line-height:1.52;">${esc(item.desc)}</p>
                     </div>
-                    <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
                       <a class="btn btn-live btn-sm" style="flex:1;text-align:center;" href="${esc(item.url)}" target="_blank" rel="noopener">Order / Launch ↗</a>
                       <button class="btn btn-sm" onclick="window._sh.copyText('${esc(item.url)}','${esc(item.name)} Client Link')">📋 Copy Link</button>
                     </div>
@@ -3627,168 +3686,265 @@
         const aiResults = generateAiDomainResults(ui.searchQuery || 'mybrand', ui.searchYears);
         const liveRes = ui.liveDomainResults;
         const mult = ui.searchYears === 10 ? 8.0 : ui.searchYears === 5 ? 4.4 : ui.searchYears === 2 ? 1.9 : 1;
-        const cats = ['All', 'Cloud Web', 'WordPress', 'VPS Servers', 'Dedicated Servers', 'WHM Reseller', 'App & K8s', 'Email & Storage'];
+        const cats = ['All', 'Cloud Web', 'WordPress', 'VPS Servers', 'Dedicated Servers', 'SiraWHM Reseller', 'App & K8s', 'Email & Storage'];
+        const sec = ui.storeSection || 'all';
+        const showDomSec = sec === 'all' || sec === 'domains';
+        const showResSec = sec === 'all' || sec === 'reseller';
+        const showHostSec = sec === 'all' || sec === 'hosting';
+        const exactItem = (liveRes && Array.isArray(liveRes.results) && liveRes.results.length) ? liveRes.results[0] : null;
+        const altLiveItems = (liveRes && Array.isArray(liveRes.results) && liveRes.results.length > 1) ? liveRes.results.slice(1) : [];
+        const catIcon = (c) => c === 'Domains' ? '🌐' : c === 'Hosting & VPS' ? '⚡' : c === 'Microsoft 365 & Email' ? '✉' : c === 'Websites' ? '✦' : c === 'Security & SSL' ? '🔒' : '📣';
+
         bodyHtml = `
+          <div class="store-section-tabs" role="tablist" aria-label="Store catalog sections">
+            <button class="store-section-tab ${sec === 'all' ? 'active' : ''}" onclick="window._sh.setStoreSection('all')">✦ Complete Store</button>
+            <button class="store-section-tab ${sec === 'domains' ? 'active' : ''}" onclick="window._sh.setStoreSection('domains')">🌐 Domains &amp; AI Finder</button>
+            <button class="store-section-tab ${sec === 'reseller' ? 'active' : ''}" onclick="window._sh.setStoreSection('reseller')">🛒 GoDaddy Reseller &amp; M365 (${GODADDY_RESELLER_CATALOG.length})</button>
+            <button class="store-section-tab ${sec === 'hosting' ? 'active' : ''}" onclick="window._sh.setStoreSection('hosting')">🚀 Cloud, VPS &amp; Dedicated (${HOSTING_PLANS.length})</button>
+            <a class="btn btn-live btn-sm" style="margin-left:auto;" href="${esc(GODADDY_RESELLER.storefrontUrl)}" target="_blank" rel="noopener">Live SiraDomains Store ↗</a>
+          </div>
+
+          ${showDomSec ? `
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
               <div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-                  <span class="pill pill-green">● LIVE REGISTRAR: SIRADOMAINS (GODADDY PLID 603012)</span>
-                  <span class="pill pill-blue">REAL-TIME RDAP + DNS AVAILABILITY</span>
+                  <span class="pill pill-green">● LIVE REGISTRAR · SIRADOMAINS (PLID 603012)</span>
+                  <span class="pill pill-blue">REAL-TIME RDAP + CLOUDFLARE DNS</span>
                 </div>
-                <h2 style="margin:6px 0 2px;font-size:1.25rem;font-weight:900;">Live Domain Search, Instant Purchase, Bulk Finder &amp; Transfers</h2>
-                <div style="font-size:12.2px;color:var(--muted);">Search real-time ICANN availability and complete instant purchase through your branded <strong>SiraHost Cloud &amp; SiraDomains</strong> storefront (<code>domains.siraosstudio.com</code>) or add directly to SiraHost Checkout.</div>
+                <h2 style="margin:7px 0 3px;font-size:1.3rem;font-weight:900;">Live Domain Search, AI Brand Finder &amp; Transfers</h2>
+                <div style="font-size:12.4px;color:var(--muted);">Verify real-time ICANN availability across 12+ extensions and register directly through <strong>SiraHost Cloud &amp; SiraDomains</strong> (<code>domains.siraosstudio.com</code>).</div>
               </div>
-              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                <a class="btn btn-live btn-sm" href="${esc(GODADDY_RESELLER.storefrontUrl)}" target="_blank" rel="noopener">🛒 Full SiraDomains Storefront ↗</a>
-                <div class="seg">
-                  <button class="${ui.searchMode === 'ai' ? 'active' : ''}" onclick="window._sh.setSearchMode('ai')">✨ Live Search</button>
-                  <button class="${ui.searchMode === 'bulk' ? 'active' : ''}" onclick="window._sh.setSearchMode('bulk')">📋 Bulk Search</button>
-                  <button class="${ui.searchMode === 'transfer' ? 'active' : ''}" onclick="window._sh.setSearchMode('transfer')">🔁 Transfer In</button>
-                </div>
+              <div class="seg">
+                <button class="${ui.searchMode === 'ai' ? 'active' : ''}" onclick="window._sh.setSearchMode('ai')">✨ Live Search</button>
+                <button class="${ui.searchMode === 'bulk' ? 'active' : ''}" onclick="window._sh.setSearchMode('bulk')">📋 Bulk Search</button>
+                <button class="${ui.searchMode === 'transfer' ? 'active' : ''}" onclick="window._sh.setSearchMode('transfer')">🔁 Transfer In</button>
               </div>
             </div>
 
             ${ui.searchMode === 'ai' ? `
-              <div style="display:grid;grid-template-columns:1fr 160px auto;gap:9px;margin-bottom:14px;">
-                <input id="domSearchInput" class="input" placeholder="Enter domain or brand name (e.g. apexcloud.com, myfamily.me, eyeclinic)" value="${esc(ui.searchQuery)}" onkeydown="if(event.key==='Enter')window._sh.searchDom()" />
-                <select class="select" onchange="window._sh.setSearchYears(Number(this.value))">
+              <div class="store-search-bar" style="margin-bottom:16px;">
+                <input id="domSearchInput" class="input" style="padding:12px 15px;font-size:13.6px;font-weight:600;" placeholder="Enter a domain or brand name (e.g. aaonly.com, apexcloud.ai, johndoe.me)" value="${esc(ui.searchQuery)}" onkeydown="if(event.key==='Enter')window._sh.searchDom()" />
+                <select class="select" style="padding:12px 13px;" onchange="window._sh.setSearchYears(Number(this.value))">
                   <option value="1" ${ui.searchYears === 1 ? 'selected' : ''}>1 Year Term</option>
                   <option value="2" ${ui.searchYears === 2 ? 'selected' : ''}>2 Years (-5%)</option>
                   <option value="5" ${ui.searchYears === 5 ? 'selected' : ''}>5 Years (-12%)</option>
                   <option value="10" ${ui.searchYears === 10 ? 'selected' : ''}>10 Years (-20%)</option>
                 </select>
-                <button class="btn btn-primary" onclick="window._sh.searchDom()">${ui.liveDomainSearching ? '⏳ Checking Live…' : '🔍 Check Live Availability'}</button>
+                <button class="btn btn-primary" style="padding:12px 20px;font-size:13px;" onclick="window._sh.searchDom()">${ui.liveDomainSearching ? '⏳ Checking Live…' : '🔍 Check Live Availability'}</button>
               </div>
-              ${ui.liveDomainError ? `<div class="card-alt" style="margin-bottom:12px;border-color:rgba(245,158,11,0.45);font-size:12px;color:var(--amber);">⚠ ${esc(ui.liveDomainError)} — showing instant purchase links below.</div>` : ''}
-              ${liveRes && Array.isArray(liveRes.results) && liveRes.results.length ? `
-                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-                  <div style="font-size:12.2px;font-weight:800;">Live Registry Results for <code>${esc(liveRes.query)}</code> <span style="color:var(--muted);font-weight:600;">(Verified in ${liveRes.latencyMs || 0}ms via RDAP + Cloudflare DNS)</span></div>
-                  <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.buyUrl(liveRes.query))}" target="_blank" rel="noopener">Open All Extensions on SiraDomains ↗</a>
-                </div>
-                <div class="grid-2" style="margin-bottom:16px;">
-                  ${liveRes.results.map((r) => {
-                    const yrPrice = Number(((r.priceUsd || 12.99) * mult).toFixed(2));
-                    const isAvail = r.status === 'available';
-                    const isTaken = r.status === 'taken';
-                    return `
-                      <div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-color:${isAvail ? 'rgba(16,185,129,0.45)' : isTaken ? 'rgba(239,68,68,0.25)' : 'var(--border)'};">
-                        <div style="min-width:0;">
-                          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                            <strong style="font-size:14.4px;">${esc(r.fqdn)}</strong>
-                            <span class="pill ${isAvail ? 'pill-green' : isTaken ? 'pill-red' : 'pill-amber'}">${isAvail ? '✓ AVAILABLE LIVE' : isTaken ? '✕ REGISTERED' : 'CHECK LIVE'}</span>
-                          </div>
-                          <div style="font-size:11.2px;color:var(--muted);margin-top:3px;">Source: ${esc(r.source)} · Free WHOIS Privacy &amp; DNSSEC · Ready for siraCloud Custom Email</div>
-                        </div>
-                        <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;">
-                          <div style="text-align:right;"><strong>$${yrPrice.toFixed(2)}</strong><div style="font-size:10.3px;color:var(--muted);">${ui.searchYears} yr${ui.searchYears > 1 ? 's' : ''}</div></div>
-                          ${isTaken
-                            ? `<a class="btn btn-sm" href="${esc(r.transferUrl || GODADDY_RESELLER.transferUrl(r.fqdn))}" target="_blank" rel="noopener">🔁 Transfer ↗</a>`
-                            : `<a class="btn btn-live btn-sm" href="${esc(r.buyUrl || GODADDY_RESELLER.buyUrl(r.fqdn))}" target="_blank" rel="noopener">🛒 Buy Now ↗</a><button class="btn btn-primary btn-sm" onclick="window._sh.cartDomain('${esc(r.fqdn)}',${yrPrice},${ui.searchYears})">+ Bag</button>`}
-                        </div>
+
+              ${ui.liveDomainError ? `<div class="card-alt" style="margin-bottom:14px;border-color:rgba(245,158,11,0.45);font-size:12.2px;color:var(--amber);">⚠ ${esc(ui.liveDomainError)} — showing direct SiraDomains registration links below.</div>` : ''}
+
+              ${exactItem ? (() => {
+                const exPrice = Number(((exactItem.priceUsd || 12.99) * mult).toFixed(2));
+                const exAvail = exactItem.status === 'available';
+                const exTaken = exactItem.status === 'taken';
+                return `
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                    <div style="font-size:12.6px;font-weight:800;">Live Registry Results for <code>${esc(liveRes.query)}</code> <span style="color:var(--muted);font-weight:600;">· Verified in ${liveRes.latencyMs || 0}ms via ICANN RDAP + Cloudflare DNS</span></div>
+                    <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.buyUrl(liveRes.query))}" target="_blank" rel="noopener">All 500+ Extensions on SiraDomains ↗</a>
+                  </div>
+
+                  <!-- SPOTLIGHT EXACT MATCH BANNER -->
+                  <div class="dom-exact-hero ${exAvail ? 'is-avail' : exTaken ? 'is-taken' : ''}">
+                    <div style="min-width:0;flex:1 1 280px;">
+                      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <span class="pill ${exAvail ? 'pill-green' : exTaken ? 'pill-red' : 'pill-amber'}">${exAvail ? '★ EXACT MATCH AVAILABLE' : exTaken ? '✕ EXACT DOMAIN REGISTERED' : 'CHECK LIVE AT REGISTRAR'}</span>
+                        <span class="pill pill-blue">${esc(exactItem.source === 'rdap-live' || exactItem.source === 'rdap+doh' ? 'Authoritative RDAP' : 'Cloudflare Live DNS')}</span>
                       </div>
-                    `;
-                  }).join('')}
-                </div>
-              ` : ''}
-              <div style="font-size:11.6px;font-weight:800;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;">✨ AI Brandable Suggestions (1-Click SiraDomains Checkout or SiraHost Bag)</div>
-              <div class="grid-2">
-                ${aiResults.slice(0, 12).map((r) => `
-                  <div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-color:${r.kind === 'ai' ? 'rgba(10,132,255,0.28)' : 'var(--border)'};">
-                    <div style="min-width:0;">
-                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                        <strong style="font-size:14.2px;">${esc(r.fqdn)}</strong>
-                        <span class="pill ${r.kind === 'ai' ? 'pill-coral' : 'pill-green'}">${esc(r.tag)}</span>
+                      <div class="retinal-display" style="font-size:1.5rem;font-weight:900;margin-top:8px;word-break:break-word;">${esc(exactItem.fqdn)}</div>
+                      <div class="dom-res-perks" style="margin-top:8px;">
+                        ${exTaken
+                          ? '<span class="dom-res-perk">Already registered — transfer it to SiraDomains or pick an available extension below</span>'
+                          : '<span class="dom-res-perk">✓ Free WHOIS Privacy</span><span class="dom-res-perk">✓ DNSSEC Included</span><span class="dom-res-perk">✉ Ready for siraCloud &amp; M365 Email</span>'}
                       </div>
-                      <div style="font-size:11.2px;color:var(--muted);margin-top:3px;">AI Brand Score: <strong>${r.score}/100</strong> · ${ui.searchYears}-Yr Reg · Free WHOIS &amp; DNSSEC</div>
                     </div>
-                    <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
-                      <div style="text-align:right;"><strong>$${r.price.toFixed(2)}</strong><div style="font-size:10.5px;color:var(--muted);">${ui.searchYears} yr${ui.searchYears > 1 ? 's' : ''}</div></div>
-                      <a class="btn btn-live btn-sm" href="${esc(GODADDY_RESELLER.buyUrl(r.fqdn))}" target="_blank" rel="noopener">Buy ↗</a>
-                      <button class="btn btn-primary btn-sm" onclick="window._sh.cartDomain('${esc(r.fqdn)}',${r.price},${ui.searchYears})">+ Bag</button>
+                    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                      <div style="text-align:right;">
+                        <div class="dom-res-price" style="font-size:1.45rem;">$${exPrice.toFixed(2)}</div>
+                        <div style="font-size:11px;color:var(--muted);font-weight:700;">${ui.searchYears} yr${ui.searchYears > 1 ? 's' : ''} · USD</div>
+                      </div>
+                      <div class="dom-res-btns">
+                        ${exTaken
+                          ? `<a class="btn btn-coral" href="${esc(exactItem.transferUrl || GODADDY_RESELLER.transferUrl(exactItem.fqdn))}" target="_blank" rel="noopener">🔁 Transfer Domain ↗</a>`
+                          : `<a class="btn btn-live" href="${esc(exactItem.buyUrl || GODADDY_RESELLER.buyUrl(exactItem.fqdn))}" target="_blank" rel="noopener">🛒 Buy Domain Now ↗</a><button class="btn btn-primary" onclick="window._sh.cartDomain('${esc(exactItem.fqdn)}',${exPrice},${ui.searchYears})">+ Add to Bag</button><a class="btn btn-sm" href="../account/?tab=custom-email&amp;domain=${encodeURIComponent(exactItem.fqdn)}">✉ Email</a>`}
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- CLEAN 3-BAND ALTERNATIVE EXTENSIONS GRID -->
+                  <div class="dom-results-grid" style="margin-bottom:22px;">
+                    ${altLiveItems.map((r) => {
+                      const yrPrice = Number(((r.priceUsd || 12.99) * mult).toFixed(2));
+                      const isAvail = r.status === 'available';
+                      const isTaken = r.status === 'taken';
+                      return `
+                        <div class="dom-res-card ${isAvail ? 'is-avail' : isTaken ? 'is-taken' : ''}">
+                          <div>
+                            <div class="dom-res-head">
+                              <span class="dom-res-fqdn">${esc(r.fqdn)}</span>
+                              <span class="pill ${isAvail ? 'pill-green' : isTaken ? 'pill-red' : 'pill-amber'}">${isAvail ? '✓ Available' : isTaken ? 'Taken' : 'Check Live'}</span>
+                            </div>
+                            <div class="dom-res-perks" style="margin-top:9px;">
+                              <span class="dom-res-perk">Free WHOIS</span>
+                              <span class="dom-res-perk">DNSSEC</span>
+                              <span class="dom-res-perk">✉ Custom Email</span>
+                            </div>
+                          </div>
+                          <div class="dom-res-foot">
+                            <div class="dom-res-price">$${yrPrice.toFixed(2)}<small>${ui.searchYears} yr${ui.searchYears > 1 ? 's' : ''} term</small></div>
+                            <div class="dom-res-btns">
+                              ${isTaken
+                                ? `<a class="btn btn-sm" href="${esc(r.transferUrl || GODADDY_RESELLER.transferUrl(r.fqdn))}" target="_blank" rel="noopener">🔁 Transfer ↗</a>`
+                                : `<a class="btn btn-live btn-sm" href="${esc(r.buyUrl || GODADDY_RESELLER.buyUrl(r.fqdn))}" target="_blank" rel="noopener">Buy Now ↗</a><button class="btn btn-primary btn-sm" onclick="window._sh.cartDomain('${esc(r.fqdn)}',${yrPrice},${ui.searchYears})">+ Bag</button>`}
+                            </div>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                `;
+              })() : ''}
+
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid var(--border);margin-bottom:12px;">
+                <div>
+                  <span class="pill pill-coral">✨ AI BRANDABLE SUGGESTIONS</span>
+                  <span style="font-size:12px;color:var(--muted);margin-left:8px;">Curated high-scoring domain ideas ready for 1-click registration</span>
+                </div>
+                <span style="font-size:11.4px;color:var(--muted);font-weight:700;">Showing top 9 brandable names</span>
+              </div>
+              <div class="dom-results-grid">
+                ${aiResults.slice(0, 9).map((r) => `
+                  <div class="dom-res-card is-ai">
+                    <div>
+                      <div class="dom-res-head">
+                        <span class="dom-res-fqdn">${esc(r.fqdn)}</span>
+                        <span class="pill ${r.kind === 'ai' ? 'pill-coral' : 'pill-blue'}">${esc(r.tag)}</span>
+                      </div>
+                      <div class="dom-res-perks" style="margin-top:9px;">
+                        <span class="dom-res-perk">★ AI Score ${r.score}/100</span>
+                        <span class="dom-res-perk">Free WHOIS &amp; DNSSEC</span>
+                      </div>
+                    </div>
+                    <div class="dom-res-foot">
+                      <div class="dom-res-price">$${r.price.toFixed(2)}<small>${ui.searchYears} yr${ui.searchYears > 1 ? 's' : ''} reg</small></div>
+                      <div class="dom-res-btns">
+                        <a class="btn btn-live btn-sm" href="${esc(GODADDY_RESELLER.buyUrl(r.fqdn))}" target="_blank" rel="noopener">Buy ↗</a>
+                        <button class="btn btn-primary btn-sm" onclick="window._sh.cartDomain('${esc(r.fqdn)}',${r.price},${ui.searchYears})">+ Bag</button>
+                      </div>
                     </div>
                   </div>
                 `).join('')}
               </div>
             ` : ui.searchMode === 'bulk' ? `
-              <textarea id="bulkArea" class="textarea" style="min-height:110px;margin-bottom:10px;" placeholder="Enter up to 20 domains (one per line, e.g. myclinic.com, myclinic.ng, myclinic.org)">${esc(ui.bulkInput)}</textarea>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-primary btn-sm" onclick="window._sh.runBulkSearch()">Check Availability &amp; Bulk Add</button>
-                <a class="btn btn-live btn-sm" href="${esc(GODADDY_RESELLER.bulkUrl)}" target="_blank" rel="noopener">🚀 Open Live Bulk Domain Registration (PLID 603012) ↗</a>
+              <textarea id="bulkArea" class="textarea" style="min-height:110px;margin-bottom:12px;" placeholder="Enter up to 20 domains (one per line, e.g. myclinic.com, myclinic.ng, myclinic.org)">${esc(ui.bulkInput)}</textarea>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="window._sh.runBulkSearch()">Check Availability &amp; Bulk Add</button>
+                <a class="btn btn-live" href="${esc(GODADDY_RESELLER.bulkUrl)}" target="_blank" rel="noopener">🚀 Open Live Bulk Domain Search (PLID 603012) ↗</a>
               </div>
             ` : `
-              <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:9px;margin-bottom:10px;">
+              <div class="store-transfer-bar" style="margin-bottom:12px;">
                 <input id="trDom" class="input" placeholder="Domain to transfer (e.g. yourbrand.com)" />
                 <input id="trEpp" class="input" placeholder="EPP / Transfer Auth Code" />
                 <button class="btn btn-coral" onclick="window._sh.cartTransfer()">Transfer ($12.99 + 1 Free Yr)</button>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                 <button class="btn btn-live btn-sm" onclick="window._sh.openResellerTransfer()">🔁 Transfer Directly via SiraDomains (PLID 603012) ↗</button>
-                <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.emailUrl)}" target="_blank" rel="noopener">✉ Buy Professional Email / Microsoft 365 ↗</a>
+                <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.m365Url)}" target="_blank" rel="noopener">✉ Buy Microsoft 365 Custom Email ↗</a>
+                <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.emailUrl)}" target="_blank" rel="noopener">✉ Buy Professional Email ↗</a>
               </div>
             `}
           </div>
+          ` : ''}
 
+          ${showResSec ? `
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
               <div>
                 <span class="pill pill-green">● ALL 16 OFFICIAL SIRADOMAINS &amp; GODADDY RESELLER SERVICES (PLID 603012)</span>
-                <h2 style="margin:6px 0 2px;font-size:1.22rem;font-weight:900;">Hosting, Microsoft 365, Website Builder, SSL, Security, Backup &amp; SEO</h2>
-                <div style="font-size:12.2px;color:var(--muted);">Order turnkey cPanel, Managed WordPress, Web Hosting Plus, KVM VPS, Microsoft 365 custom domain email, Professional Email, SSL &amp; Security directly under <strong>SiraHost Cloud &amp; SiraDomains</strong>.</div>
+                <h2 style="margin:7px 0 3px;font-size:1.28rem;font-weight:900;">Hosting, Microsoft 365, Website Builder, SSL, Security &amp; SEO</h2>
+                <div style="font-size:12.4px;color:var(--muted);">Order turnkey cPanel, Managed WordPress, Web Hosting Plus, KVM VPS, Microsoft 365 custom domain email, Professional Email, SSL &amp; Website Security directly under <strong>SiraHost Cloud &amp; SiraDomains</strong>.</div>
               </div>
               <a class="btn btn-live btn-sm" href="${esc(GODADDY_RESELLER.storefrontUrl)}" target="_blank" rel="noopener">Open Complete Storefront ↗</a>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+            <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px;">
               ${['All','Domains','Hosting & VPS','Websites','Microsoft 365 & Email','Security & SSL','Marketing & SEO'].map((c) => `<button class="btn btn-sm ${(ui.gdCat || 'All') === c ? 'btn-primary' : ''}" onclick="window._sh.setGdCat('${c}')">${c}</button>`).join('')}
             </div>
-            <div class="grid-3">
+            <div class="dom-results-grid">
               ${GODADDY_RESELLER_CATALOG.filter((item) => (ui.gdCat || 'All') === 'All' || item.cat === ui.gdCat).map((item) => `
-                <div class="card-alt" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                <div class="plan-card">
                   <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                      <span class="pill pill-blue">${esc(item.cat)}</span>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <span class="svc-cat-ico">${catIcon(item.cat)}</span>
+                        <span class="pill pill-blue">${esc(item.cat)}</span>
+                      </div>
                       <span class="pill pill-green">${esc(item.badge)}</span>
                     </div>
-                    <div style="font-size:14.2px;font-weight:860;margin-top:8px;">${esc(item.name)}</div>
-                    <p style="font-size:11.6px;color:var(--muted);margin:6px 0 0;line-height:1.5;">${esc(item.desc)}</p>
+                    <div style="font-family:var(--font-display);font-size:1.05rem;font-weight:850;margin-top:12px;color:var(--ink);">${esc(item.name)}</div>
+                    <p style="font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.55;">${esc(item.desc)}</p>
                   </div>
-                  <div style="display:flex;gap:7px;flex-wrap:wrap;">
-                    <a class="btn btn-live btn-sm" style="flex:1;text-align:center;" href="${esc(item.url)}" target="_blank" rel="noopener">Order Live (PLID 603012) ↗</a>
-                    <button class="btn btn-sm" onclick="window._sh.copyText('${esc(item.url)}','${esc(item.name)} Link')">📋 Copy</button>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border);">
+                    <a class="btn btn-live btn-sm" style="flex:1;" href="${esc(item.url)}" target="_blank" rel="noopener">Order Live ↗</a>
+                    <button class="btn btn-sm" onclick="window._sh.copyText('${esc(item.url)}','${esc(item.name)} Link')">📋 Copy Link</button>
                   </div>
                 </div>
               `).join('')}
             </div>
           </div>
+          ` : ''}
 
+          ${showHostSec ? `
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-              <div><h2 style="margin:0;font-size:1.22rem;font-weight:900;">🚀 7 Hosting Types · Cloud Web, WordPress, KVM VPS, Dedicated Servers &amp; WHM</h2><div style="font-size:12.4px;color:var(--muted);">Settled through the unified <strong>Official siraOS Website Payment Gateway</strong> &amp; database.</div></div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+              <div>
+                <span class="pill pill-coral">🚀 SOVEREIGN CLOUD, WORDPRESS, VPS &amp; DEDICATED SERVERS</span>
+                <h2 style="margin:7px 0 3px;font-size:1.28rem;font-weight:900;">Managed Hosting Plans &amp; Enterprise Compute</h2>
+                <div style="font-size:12.4px;color:var(--muted);">Settled through the unified <strong>Official siraOS Website Payment Gateway</strong> or instant Account Wallet with live SiraPanel provisioning.</div>
+              </div>
               <div class="seg">
                 <button class="${ui.billingCycle === 'monthly' ? 'active' : ''}" onclick="window._sh.setCycle('monthly')">Monthly</button>
                 <button class="${ui.billingCycle === 'annual' ? 'active' : ''}" onclick="window._sh.setCycle('annual')">Annual (-20%)</button>
               </div>
             </div>
-            <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;">
+            <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px;">
               ${cats.map((c) => `<button class="btn btn-sm ${ui.planCat === c ? 'btn-coral' : ''}" onclick="window._sh.setPlanCat('${c}')">${c}</button>`).join('')}
             </div>
-            <div class="grid-3">
+            <div class="dom-results-grid">
               ${HOSTING_PLANS.filter((p) => ui.planCat === 'All' || p.category === ui.planCat).map((p) => {
                 const rate = ui.billingCycle === 'annual' ? p.annual : p.monthly;
                 const charge = ui.billingCycle === 'annual' ? Number((p.annual * 12).toFixed(2)) : p.monthly;
-                return `<div class="card-alt" style="display:flex;flex-direction:column;justify-content:space-between;gap:11px;">
-                  <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span class="pill pill-blue">${esc(p.category)}</span><span class="pill pill-coral">${esc(p.badge)}</span></div>
-                    <div style="font-size:14.8px;font-weight:860;margin-top:8px;">${esc(p.name)}</div>
-                    <div style="font-size:1.35rem;font-weight:900;color:var(--green);margin-top:4px;">$${rate.toFixed(2)}<span style="font-size:11.5px;font-weight:600;color:var(--muted);">/mo</span></div>
-                    <p style="font-size:11.8px;color:var(--muted);margin:6px 0 9px;line-height:1.48;">${esc(p.desc)}</p>
-                    <div style="font-size:11.5px;line-height:1.65;">✓ <strong>${p.diskGb} GB NVMe</strong> · <strong>${p.sites >= 999 ? 'Unlimited' : p.sites} Sites</strong><br>✓ <strong>${esc(p.ssl)}</strong></div>
+                const isPop = p.badge === 'Most Popular' || p.badge === 'Microsoft 365' || p.badge === 'VPS Popular';
+                return `
+                  <div class="plan-card ${isPop ? 'is-featured' : ''}">
+                    <div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                        <span class="pill pill-blue">${esc(p.category)}</span>
+                        <span class="pill ${isPop ? 'pill-green' : 'pill-coral'}">${esc(p.badge)}</span>
+                      </div>
+                      <div style="font-family:var(--font-display);font-size:1.08rem;font-weight:860;margin-top:11px;color:var(--ink);">${esc(p.name)}</div>
+                      <div class="retinal-display" style="font-size:1.55rem;font-weight:900;color:var(--green);margin-top:6px;">
+                        $${rate.toFixed(2)}<span style="font-size:12px;font-weight:650;color:var(--muted);">/mo</span>
+                      </div>
+                      <p style="font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.52;">${esc(p.desc)}</p>
+                      <div class="plan-specs">
+                        <span class="plan-spec-chip">⚡ ${p.diskGb} GB NVMe</span>
+                        <span class="plan-spec-chip">🌐 ${p.sites >= 999 ? 'Unlimited' : p.sites} Site${p.sites === 1 ? '' : 's'}</span>
+                        <span class="plan-spec-chip">🔒 ${esc(p.ssl)}</span>
+                      </div>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border);">
+                      ${p.resellerUrl
+                        ? `<a class="btn btn-live btn-sm" style="flex:1;" href="${esc(p.resellerUrl)}" target="_blank" rel="noopener">Order Live ↗</a><button class="btn btn-primary btn-sm" onclick="window._sh.cartPlan('${p.id}','${esc(p.name)}',${charge})">+ Bag</button>`
+                        : `<button class="btn btn-primary" style="width:100%;" onclick="window._sh.cartPlan('${p.id}','${esc(p.name)}',${charge})">Add to Checkout (${ui.billingCycle === 'annual' ? '$' + charge.toFixed(2) + '/yr' : '$' + charge.toFixed(2) + '/mo'})</button>`}
+                    </div>
                   </div>
-                  <button class="btn btn-primary" onclick="window._sh.cartPlan('${p.id}','${esc(p.name)}',${charge})">Add to Official Checkout (${ui.billingCycle === 'annual' ? '$' + charge.toFixed(2) + '/yr' : '$' + charge.toFixed(2) + '/mo'})</button>
-                </div>`;
+                `;
               }).join('')}
             </div>
           </div>
+          ` : ''}
         `;
       } else if (ui.tab === 'billing') {
         ensureBillingFields(u);
@@ -4725,6 +4881,7 @@
       setCycle(c) { ui.billingCycle = c; render(); },
       setPlanCat(c) { ui.planCat = c; render(); },
       setGdCat(c) { ui.gdCat = c; render(); },
+      setStoreSection(s) { ui.storeSection = s; render(); },
       setSearchMode(m) { ui.searchMode = m; render(); },
       setSearchYears(y) { ui.searchYears = y; render(); },
       async searchDom(overrideQuery) {
@@ -4751,6 +4908,7 @@
         const q = (document.getElementById('dashDomSearchIn')?.value || '').trim();
         ui.dashDomainQuery = q;
         ui.tab = 'store';
+        ui.storeSection = 'all';
         ui.searchMode = 'ai';
         window._sh.searchDom(q || 'mybrand');
       },

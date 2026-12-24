@@ -95,7 +95,7 @@
 
     /* Live Availability Results Panel */
     .dom-results-wrap {
-      max-width: 980px; margin: 34px auto 0; text-align: left;
+      max-width: 1020px; margin: 34px auto 0; text-align: left;
       display: none;
     }
     .dom-results-wrap.is-open { display: block; }
@@ -103,8 +103,22 @@
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
       margin-bottom: 14px;
     }
+    .dom-exact-banner {
+      background: #ffffff; border: 1.5px solid rgba(0, 20, 53, 0.12); border-radius: 22px;
+      padding: 22px 24px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      box-shadow: 0 18px 42px -28px rgba(0, 20, 53, 0.25);
+    }
+    .dom-exact-banner.is-avail {
+      border-color: rgba(16, 185, 129, 0.48);
+      background: linear-gradient(125deg, #f0fdf8 0%, #ffffff 58%, #f4f8ff 100%);
+    }
+    .dom-exact-banner.is-taken {
+      border-color: rgba(239, 68, 68, 0.28);
+      background: linear-gradient(125deg, #fff5f5 0%, #ffffff 65%);
+    }
     .dom-results-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr)); gap: 12px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 13px;
     }
     .dom-res-card {
       background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.10); border-radius: 18px;
@@ -283,6 +297,7 @@
             </div>
             <a id="domViewAllStoreLink" class="btn btn-outline btn-sm" href="https://www.secureserver.net/?pl_id=603012" target="_blank" rel="noopener">View All 500+ Extensions ↗</a>
           </div>
+          <div id="domExactBannerMount"></div>
           <div class="dom-results-grid" id="domResultsGrid"></div>
         </div>
       </div>
@@ -522,6 +537,7 @@
       const resWrap = document.getElementById('domResultsWrap');
       const resTitle = document.getElementById('domResultsTitle');
       const resSub = document.getElementById('domResultsSub');
+      const exactMount = document.getElementById('domExactBannerMount');
       const resGrid = document.getElementById('domResultsGrid');
       const viewAllLink = document.getElementById('domViewAllStoreLink');
 
@@ -537,6 +553,7 @@
         resWrap.classList.add('is-open');
         resTitle.textContent = `Checking live availability for "${q}"…`;
         resSub.textContent = 'Querying authoritative ICANN RDAP & Cloudflare Global DNS';
+        if (exactMount) exactMount.innerHTML = '';
         resGrid.innerHTML = '';
         viewAllLink.href = buyUrl(q);
 
@@ -548,7 +565,37 @@
           }
           resTitle.textContent = `Live Results for "${data.query}"`;
           resSub.textContent = `Verified ${data.results.length} extensions in ${data.latencyMs || 0}ms via live RDAP + DNS · Instant registration via SiraDomains`;
-          resGrid.innerHTML = data.results.map((item) => {
+          const exact = data.results[0];
+          const rest = data.results.slice(1);
+          if (exactMount && exact) {
+            const exAvail = exact.status === 'available';
+            const exTaken = exact.status === 'taken';
+            exactMount.innerHTML = `
+              <div class="dom-exact-banner ${exAvail ? 'is-avail' : exTaken ? 'is-taken' : ''}">
+                <div style="min-width:0;flex:1 1 280px;">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span class="dom-badge ${exAvail ? 'avail' : exTaken ? 'taken' : 'check'}">${exAvail ? '★ Exact Match Available' : exTaken ? 'Already Registered' : 'Check Live'}</span>
+                    <span class="dom-badge" style="background:#eef4ff;color:#0038b8;">Live ICANN Registry</span>
+                  </div>
+                  <div style="font-family:var(--font-display);font-size:1.6rem;font-weight:900;color:#001435;margin-top:8px;word-break:break-word;">${esc(exact.fqdn)}</div>
+                  <div style="font-size:0.84rem;color:#475569;margin-top:4px;">
+                    ${exTaken ? 'This domain is already taken — transfer it to SiraDomains or choose an available extension below.' : 'Free WHOIS privacy · Instant DNSSEC · Ready for SiraHost Web Hosting, Microsoft 365 & siraCloud Email'}
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                  <div style="text-align:right;">
+                    <div class="dom-price" style="font-size:1.5rem;">$${Number(exact.priceUsd || 12.99).toFixed(2)}<small>/yr</small></div>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    ${exTaken
+                      ? `<a class="btn btn-outline btn-sm" href="${esc(exact.transferUrl || transferUrl(exact.fqdn))}" target="_blank" rel="noopener">🔁 Transfer Domain ↗</a>`
+                      : `<a class="btn btn-primary btn-sm" href="${esc(exact.buyUrl || buyUrl(exact.fqdn))}" target="_blank" rel="noopener">🛒 Buy Domain Now ↗</a><a class="btn btn-outline btn-sm" href="../account/?tab=custom-email&amp;domain=${encodeURIComponent(exact.fqdn)}">✉ Custom Email</a>`}
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          resGrid.innerHTML = rest.map((item) => {
             const isAvail = item.status === 'available';
             const isTaken = item.status === 'taken';
             const badgeCls = isAvail ? 'avail' : isTaken ? 'taken' : 'check';
@@ -560,8 +607,8 @@
                     <span class="dom-res-name">${esc(item.fqdn)}</span>
                     <span class="dom-badge ${badgeCls}">${badgeTxt}</span>
                   </div>
-                  <div class="dom-res-meta" style="margin-top:5px;">
-                    ${isTaken ? 'Already registered — transfer it to SiraDomains or pick an open extension.' : 'Free WHOIS privacy · Instant DNS & Custom Email ready'}
+                  <div class="dom-res-meta" style="margin-top:6px;">
+                    ${isTaken ? 'Registered — transfer or pick another extension' : 'Free WHOIS · DNSSEC · Custom Email ready'}
                   </div>
                 </div>
                 <div class="dom-res-foot">
