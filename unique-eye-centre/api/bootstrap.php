@@ -478,6 +478,10 @@ class UecDb
             }
         }
 
+        // Idempotent live MySQL migration: update any legacy @uniqueeyecentreltd.com / @uniqueeyeclinicltd.com emails to @uniqueeyecentres.com
+        @$db->query("UPDATE uec_directory SET email = REPLACE(REPLACE(email, '@uniqueeyecentreltd.com', '@uniqueeyecentres.com'), '@uniqueeyeclinicltd.com', '@uniqueeyecentres.com') WHERE email LIKE '%@uniqueeyecentreltd.com' OR email LIKE '%@uniqueeyeclinicltd.com'");
+        @$db->query("UPDATE IGNORE uec_users SET email = REPLACE(REPLACE(email, '@uniqueeyecentreltd.com', '@uniqueeyecentres.com'), '@uniqueeyeclinicltd.com', '@uniqueeyecentres.com') WHERE email LIKE '%@uniqueeyecentreltd.com' OR email LIKE '%@uniqueeyeclinicltd.com'");
+
         // 5. Seed MD Owner Multi-Business Units (Strictly accessible ONLY by md_owner role!)
         $cntMd = $db->query("SELECT COUNT(*) AS c FROM uec_md_business_units")->fetch_assoc()['c'] ?? 0;
         if ((int)$cntMd === 0) {
