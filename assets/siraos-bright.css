@@ -3662,24 +3662,27 @@ body.home-float-header .site-header:not(.scrolled) .cart-trigger {
 
 .geo-rail-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 11px;
   margin-bottom: 18px;
 }
 .geo-rail-card {
   position: relative;
   text-align: left;
-  padding: 14px 15px;
+  padding: 15px 16px;
   border-radius: 16px;
   background: #f8faff;
   border: 1.5px solid var(--line-strong, #cbd5e1);
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
   transition: all 0.18s ease;
   font-family: inherit;
   min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 .geo-rail-card:hover {
   border-color: #0052ff;
@@ -3703,28 +3706,41 @@ body.home-float-header .site-header:not(.scrolled) .cart-trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  row-gap: 7px;
+  column-gap: 8px;
+  width: 100%;
+  min-width: 0;
 }
 .geo-rail-icons {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 .geo-rail-icons img {
-  height: 20px;
+  height: 19px;
   width: auto;
-  max-width: 66px;
+  max-width: 54px;
   object-fit: contain;
+  flex-shrink: 0;
 }
 .geo-rail-badge {
-  font-size: 0.67rem;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.68rem;
   font-weight: 800;
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
   background: #eff6ff;
   color: #003087;
-  white-space: nowrap;
+  white-space: normal;
+  line-height: 1.25;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 .geo-rail-card.recommended .geo-rail-badge {
   background: #dcfce7;

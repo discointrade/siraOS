@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://www.paypal.com" crossorigin>
   <link rel="preconnect" href="https://web.squarecdn.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/siraos-bright.css?v=13.26">
+  <link rel="stylesheet" href="../assets/siraos-bright.css?v=13.28">
   <style>
     body {
       background:
@@ -481,6 +481,9 @@
             <span style="font-size:0.76rem; font-weight:700; color:var(--paypal-navy);" id="coRegionLabelChip">United States · Stripe PCI-DSS L1</span>
           </div>
 
+          <!-- SIRADOMAINS / GODADDY RESELLER (PLID 603012) OFFICIAL FULFILLMENT GUARD -->
+          <div id="resellerFulfillmentGuard" style="display:none;margin-bottom:18px;"></div>
+
           <!-- DYNAMIC GEO-ADAPTIVE GATEWAY CARDS -->
           <div class="geo-rail-grid" id="geoGatewayGrid" role="tablist" aria-label="Active regional payment gateways"></div>
 
@@ -761,7 +764,7 @@
     <div id="receiptWorkspace" style="display:none;"></div>
   </main>
 
-  <script src="../assets/siraos-commerce.js?v=13.27"></script>
+  <script src="../assets/siraos-commerce.js?v=13.28"></script>
   <script>
     let paypalSdkLoaded = false, paypalSdkLoading = false, lastRenderedTotal = '';
     let stripeSdkPromise = null, stripeInstance = null, stripeElements = null, stripeCard = null, stripeMounted = false, stripeMountPromise = null, stripePrButtonMounted = false;
@@ -1185,8 +1188,77 @@
         if (curG && curG.tab === 'regional') renderRegionalSettlementPanel(curG);
       }
 
+      renderResellerFulfillmentGuard(sum);
       renderInlineCryptoGrid();
       if (paypalSdkLoaded && totalUsd.toFixed(2) !== lastRenderedTotal) renderPayPalMinimalButtons();
+    }
+
+    function resolveResellerUrlForItem(item) {
+      const id = String(item?.id || '').toLowerCase();
+      const p = item?.product || {};
+      if (p.resellerUrl) return p.resellerUrl;
+      const nameStr = String(p.name || '');
+      const domMatch = nameStr.match(/([a-z0-9-]+\.[a-z]{2,}(?:\.[a-z]{2,})?)/i);
+      const fqdn = domMatch ? domMatch[1].toLowerCase() : '';
+      if (id.startsWith('dom-tr-')) return `https://www.secureserver.net/products/domain-transfer?plid=603012${fqdn ? '&domainToCheck=' + encodeURIComponent(fqdn) : ''}`;
+      if (id.startsWith('dom-reg-') || id.startsWith('dom-renew-') || p.cat === 'domains') {
+        return fqdn
+          ? `https://www.secureserver.net/products/domain-registration/find?plid=603012&domainToCheck=${encodeURIComponent(fqdn)}`
+          : 'https://www.secureserver.net/products/domain-registration?plid=603012';
+      }
+      if (id.includes('m365') || /microsoft 365/i.test(nameStr)) return 'https://www.secureserver.net/products/microsoft-365?plid=603012';
+      if (id.includes('pro-email') || /professional.*email/i.test(nameStr)) return 'https://www.secureserver.net/products/professional-email?plid=603012';
+      if (id.includes('gd-builder') || /website builder/i.test(nameStr)) return 'https://www.secureserver.net/products/website-builder?plid=603012';
+      if (id.startsWith('gd-') || id.startsWith('host-gd-')) return 'https://www.secureserver.net/?pl_id=603012';
+      return '';
+    }
+
+    function removeResellerItemsFromSoftwareBag() {
+      const sum = SiraCommerce.getCartSummary();
+      sum.items.forEach((it) => {
+        if (resolveResellerUrlForItem(it)) SiraCommerce.changeQty(it.id, -999);
+      });
+      syncCheckoutUI();
+    }
+
+    function renderResellerFulfillmentGuard(sum) {
+      const box = document.getElementById('resellerFulfillmentGuard');
+      if (!box) return;
+      const resellerItems = (sum?.items || []).map((it) => ({ it, url: resolveResellerUrlForItem(it) })).filter((x) => Boolean(x.url));
+      if (!resellerItems.length) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+      }
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div style="border-radius:18px;padding:18px 20px;background:linear-gradient(135deg,#04132e 0%,#082864 62%,#0052ff 100%);color:#ffffff;box-shadow:0 18px 42px -22px rgba(0,82,255,0.45);">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,0.22);color:#6ee7b7;font-size:0.71rem;font-weight:800;letter-spacing:0.04em;">● SIRADOMAINS OFFICIAL REGISTRAR CHECKOUT (PLID 603012)</span>
+              <h3 style="margin:7px 0 4px;font-size:1.05rem;color:#ffffff;">Complete Domain &amp; Microsoft 365 Orders Directly via SiraDomains</h3>
+              <p style="margin:0;font-size:0.81rem;color:rgba(235,244,255,0.88);line-height:1.52;">
+                ICANN domain registrations, transfers, Microsoft 365 &amp; turnkey hosting plans are fulfilled and provisioned automatically through our branded <strong>SiraHost Cloud &amp; SiraDomains</strong> storefront (40% partner pricing active) so DNS, WHOIS privacy &amp; licenses activate immediately upon payment.
+              </p>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+            ${resellerItems.map(({ it, url }) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 13px;border-radius:12px;background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.18);">
+                <div style="min-width:0;">
+                  <strong style="font-size:0.88rem;color:#ffffff;display:block;">${it.product.name}</strong>
+                  <span style="font-size:0.74rem;color:rgba(219,234,254,0.86);">Official ICANN / Microsoft 365 Provisioning · SiraDomains PLID 603012</span>
+                </div>
+                <a class="btn btn-emerald btn-sm" href="${url}" target="_blank" rel="noopener" style="white-space:nowrap;">Complete Order on SiraDomains ↗</a>
+              </div>
+            `).join('')}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn-sm" href="https://www.secureserver.net/?pl_id=603012" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(255,255,255,0.28);">Open Full SiraDomains Storefront ↗</a>
+            <button type="button" class="btn btn-sm" onclick="removeResellerItemsFromSoftwareBag()" style="background:rgba(255,255,255,0.92);color:#001435;border:0;font-weight:800;">Remove Domain/M365 Items from Software Checkout</button>
+          </div>
+        </div>
+      `;
     }
 
     function getBuyerDetails() {

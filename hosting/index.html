@@ -475,6 +475,30 @@
     .paypal-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; background: #ffffff; border: 1px solid #dbe3ef; }
     .str-bar { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 6px; }
     .str-fill { height: 100%; transition: width 0.2s ease, background 0.2s ease; }
+
+    /* Seamless Embedded Mode inside Sir A Account Central Control Panel (?embed=account) */
+    body.embed-account { background: transparent; }
+    body.embed-account .portal-app { min-height: 100vh; }
+    body.embed-account .sidebar { border-radius: 20px; }
+    body.embed-account .hide-in-account-embed { display: none !important; }
+    .routing-live-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding: 13px 16px; border-radius: 16px; margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(10,132,255,0.09), rgba(16,185,129,0.08));
+      border: 1px solid rgba(10,132,255,0.22);
+    }
+    .m365-inline-card {
+      border-radius: 18px; padding: 18px 20px; margin-bottom: 14px;
+      background: linear-gradient(135deg, #04132e 0%, #092761 58%, #0052ff 100%);
+      color: #ffffff; box-shadow: 0 18px 42px -22px rgba(0, 82, 255, 0.42);
+    }
+    .m365-plan-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 11px; margin: 13px 0;
+    }
+    .m365-plan-tile {
+      background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px; padding: 13px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 9px;
+    }
   </style>
 </head>
 <body>
@@ -520,6 +544,7 @@
 
     const GODADDY_RESELLER = {
       plid: '603012',
+      commissionPct: 40,
       brand: 'SiraHost Cloud & SiraDomains',
       storefrontUrl: 'https://www.secureserver.net/?pl_id=603012',
       customStorefrontUrl: 'https://domains.siraosstudio.com',
@@ -538,8 +563,18 @@
       securityUrl: 'https://www.secureserver.net/products/website-security?plid=603012',
       backupUrl: 'https://www.secureserver.net/products/website-backup?plid=603012',
       marketingUrl: 'https://www.secureserver.net/products/email-marketing?plid=603012',
-      seoUrl: 'https://www.secureserver.net/products/seo?plid=603012'
+      seoUrl: 'https://www.secureserver.net/products/seo?plid=603012',
+      dccSettingsUrl: (fqdn) => `https://dcc.secureserver.net/control/portfolio/${encodeURIComponent(fqdn)}/settings?pl_id=603012`,
+      dccDnsUrl: (fqdn) => `https://dcc.secureserver.net/control/portfolio/${encodeURIComponent(fqdn)}/dns?pl_id=603012`,
+      dccForwardingUrl: (fqdn) => `https://dcc.secureserver.net/control/portfolio/${encodeURIComponent(fqdn)}/forwarding?pl_id=603012`,
+      dccNameserversUrl: (fqdn) => `https://dcc.secureserver.net/control/portfolio/${encodeURIComponent(fqdn)}/nameservers?pl_id=603012`,
+      outlookWebmailUrl: 'https://outlook.office.com/mail/',
+      proWebmailUrl: 'https://email.secureserver.net/'
     };
+    const IS_ACCOUNT_EMBED = (() => {
+      try { return new URLSearchParams(location.search).get('embed') === 'account'; } catch (_) { return false; }
+    })();
+    if (IS_ACCOUNT_EMBED) document.body.classList.add('embed-account');
 
     const GODADDY_RESELLER_CATALOG = [
       { id: 'gd-domains', cat: 'Domains', name: 'Domain Registration (500+ TLDs)', badge: 'Core Flagship', url: 'https://www.secureserver.net/products/domain-registration?plid=603012', desc: 'Instant global ICANN domain search, registration & privacy across .com, .ai, .io, .me, .org & more.' },
@@ -775,10 +810,10 @@
           { id: 'r3', type: 'MX', name: '@', value: '10 mail.' + dom + '.', ttl: 3600 },
           { id: 'r4', type: 'TXT', name: '@', value: 'v=spf1 include:_spf.sirahost.cloud ~all', ttl: 3600 }
         ],
-        subdomains: opts.subdomains || (hasHosting ? [{ id: 's1', host: 'app', fqdn: 'app.' + dom, target: '/public_html/app' }] : []),
-        redirects: [],
-        emailForwarders: opts.emailForwarders || [{ id: 'ef1', from: 'hello@' + dom, to: 'owner@gmail.com' }],
-        mailboxes: hasHosting ? [{ address: 'admin@' + dom, quotaMb: 5120, usedMb: 18 }] : [],
+        subdomains: Array.isArray(opts.subdomains) ? opts.subdomains : [],
+        redirects: Array.isArray(opts.redirects) ? opts.redirects : [],
+        emailForwarders: Array.isArray(opts.emailForwarders) ? opts.emailForwarders : [],
+        mailboxes: Array.isArray(opts.mailboxes) ? opts.mailboxes : (hasHosting && opts.emailSuiteEnabled !== false && opts.hostingMode !== 'cloudflare-edge-shield' && opts.hostingMode !== 'github-free' && opts.hostingMode !== 'freehostia-edge' ? [{ address: 'admin@' + dom, quotaMb: 5120, usedMb: 18 }] : []),
         ftpAccounts: hasHosting ? [{ username: dom.split('.')[0] + '_ftp', password: 'Sira' + randHex(4) + '!', homeDir: '/home/' + dom.split('.')[0] + '/public_html', perm: 'read-write' }] : [],
         databases: hasHosting ? [{ id: 'db1', name: dom.split('.')[0] + '_prod', engine: 'SQLite 3 WAL / PostgreSQL', sizeMb: 14.2 }] : [],
         files: [{ name: 'index.html', size: defHtml.length, content: defHtml }, { name: 'robots.txt', size: 46, content: 'User-agent: *\nAllow: /\nSitemap: https://' + dom + '/sitemap.xml\n' }],
@@ -803,7 +838,7 @@
           enabled: Boolean(hasHosting),
           softwareName: opts.softwareName || (dom + ' Website & Software Admin'),
           softwareType: opts.softwareType || 'Sir A Studios Custom Website & Software Platform',
-          adminPortalUrl: opts.adminPortalUrl || ('https://' + dom + '/admin?embed=sirahost'),
+          adminPortalUrl: opts.adminPortalUrl !== undefined ? opts.adminPortalUrl : (dom === 'siraosstudio.com' ? 'https://siraosstudio.com/account/?embed=sirahost' : (dom === 'uniqueeyecentres.com' ? 'https://uniqueeyecentres.com/admin?embed=sirahost' : '')),
           backendApiBase: opts.backendApiBase || '',
           defaultAdminEmail: opts.defaultAdminEmail || ('admin@' + dom),
           localPaymentGateways: null,
@@ -949,22 +984,37 @@
           securityQuestion: SECURITY_QUESTIONS[0],
           securityAnswerHash: hashStr('abuja'),
           domains: [
-            makeDomain('siraosstudio.com', true, 'Flagship siraOS Global Domain (Cloudflare Edge Shield + WAF + TLS 1.3)', {
+            makeDomain('siraosstudio.com', true, 'Static Edge & Cloudflare Shield (No Native Mail VPS Active)', {
               hostingMode: 'cloudflare-edge-shield',
-              hostingPlan: 'Cloudflare Enterprise Edge Shield (siraos-edge-shield Worker + WAF + Bot Fight Mode + DDoS)',
+              hostingPlan: 'Cloudflare Edge Shield + GitHub Static Origin (No Native Mail VPS Active)',
+              emailSuiteEnabled: false,
+              emailSuiteOverrideByAdmin: false,
+              emailPlanTier: 'Static / Edge Hosting (No Active Email Host Yet — Order Microsoft 365)',
               liveExternalPreviewUrl: 'https://siraosstudio.com',
-              region: 'Cloudflare Global Edge Anycast (330+ PoPs) · Origin 162.210.102.232 / Edge Worker',
+              region: 'Cloudflare Global Edge Anycast (330+ PoPs) · GitHub Pages Origin (Static)',
               nameservers: ['emma.ns.cloudflare.com', 'maciej.ns.cloudflare.com'],
               customSslNote: 'Cloudflare Full TLS 1.3 + HSTS + Sir A Sovereign Edge Anti-Clone Shield v2.1',
+              subdomains: [
+                { id: 'ss-sub-domains', host: 'domains', fqdn: 'domains.siraosstudio.com', target: 'cdrapplication.secureserver.net (SiraDomains Storefront · PLID 603012)' }
+              ],
+              emailForwarders: [],
               dnsRecords: [
                 { id: 'ss-ns1', type: 'NS', name: '@', value: 'emma.ns.cloudflare.com.', ttl: 3600 },
                 { id: 'ss-ns2', type: 'NS', name: '@', value: 'maciej.ns.cloudflare.com.', ttl: 3600 },
                 { id: 'ss-a1', type: 'A', name: '@', value: '162.210.102.232 (Cloudflare Proxied · siraos-edge-shield)', ttl: 300 },
                 { id: 'ss-w', type: 'A', name: 'www', value: '162.210.102.232 (Cloudflare Proxied · 301 → siraosstudio.com)', ttl: 300 },
-                { id: 'ss-mx', type: 'MX', name: '@', value: '10 mbox.freehostia.com.', ttl: 3600 },
-                { id: 'ss-txt', type: 'TXT', name: '@', value: 'v=spf1 include:spf.freehostia.com mx -all', ttl: 3600 },
-                { id: 'ss-dmarc', type: 'TXT', name: '_dmarc', value: 'v=DMARC1; p=quarantine; rua=mailto:nosa.telecom@msn.com', ttl: 3600 }
-              ]
+                { id: 'ss-dom', type: 'CNAME', name: 'domains', value: 'cdrapplication.secureserver.net.', ttl: 300 }
+              ],
+              clientBackend: {
+                enabled: true,
+                softwareName: 'siraOS Online Executive Control Center & Store Admin',
+                softwareType: 'siraOS 10 Kibo Flagship · Release CMS · Gateways · Telemetry',
+                adminPortalUrl: 'https://siraosstudio.com/account/?embed=sirahost',
+                backendApiBase: '',
+                defaultAdminEmail: 'nosa.telecom@msn.com',
+                localPaymentGateways: null,
+                localSiteProfile: null
+              }
             }),
             makeDomain('uniqueeyecentres.com', true, '5-Yr GoDaddy .COM + Cloudflare Proxy/WAF & Freehostia', {
               hostingMode: 'freehostia-edge',
@@ -1207,14 +1257,46 @@
               const isSira = String(d.domain || '').toLowerCase() === 'siraosstudio.com';
               d.clientBackend = {
                 enabled: Boolean(d.hasHosting),
-                softwareName: isUec ? 'Unique Eye Centre Enterprise ERP, Store & Vision AI Admin' : (isSira ? 'Sir A Studios Official Website & Commerce Admin' : (d.domain + ' Website & Software Admin')),
-                softwareType: isUec ? 'Healthcare ERP · E-Commerce · Donation Platform · Vision AI' : (isSira ? 'siraOS Flagship Store & Cloud Platform' : 'Sir A Studios Custom Website & Software Platform'),
-                adminPortalUrl: isUec ? 'https://uniqueeyecentres.com/admin?embed=sirahost' : (isSira ? 'https://siraosstudio.com/account/' : ('https://' + d.domain + '/admin?embed=sirahost')),
+                softwareName: isUec ? 'Unique Eye Centre Enterprise ERP, Store & Vision AI Admin' : (isSira ? 'siraOS Online Executive Control Center & Store Admin' : (d.domain + ' Website & Software Admin')),
+                softwareType: isUec ? 'Healthcare ERP · E-Commerce · Donation Platform · Vision AI' : (isSira ? 'siraOS 10 Kibo Flagship · Release CMS · Gateways · Telemetry' : 'Sir A Studios Custom Website & Software Platform'),
+                adminPortalUrl: isUec ? 'https://uniqueeyecentres.com/admin?embed=sirahost' : (isSira ? 'https://siraosstudio.com/account/?embed=sirahost' : ''),
                 backendApiBase: isUec ? 'https://unique-eye-api.discointrade-378.workers.dev/api/index.php' : '',
                 defaultAdminEmail: isUec ? 'admin@uniqueeyecentres.com' : (isSira ? 'nosa.telecom@msn.com' : ('admin@' + d.domain)),
                 localPaymentGateways: null,
                 localSiteProfile: null
               };
+            }
+            // Auto-migrate stale siraosstudio.com records: fix /admin 404 -> /account/?embed=sirahost, lock static-host email honestly, remove fake placeholders
+            if (d && String(d.domain || '').toLowerCase() === 'siraosstudio.com') {
+              d.hostingMode = 'cloudflare-edge-shield';
+              d.liveExternalPreviewUrl = 'https://siraosstudio.com';
+              d.nameservers = ['emma.ns.cloudflare.com', 'maciej.ns.cloudflare.com'];
+              if (!d.emailSuiteOverrideByAdmin) {
+                d.emailSuiteEnabled = false;
+                d.emailPlanTier = 'Static / Edge Hosting (No Active Email Host Yet — Order Microsoft 365)';
+              }
+              if (d.clientBackend && (!d.clientBackend.adminPortalUrl || /siraosstudio\.com\/admin/i.test(d.clientBackend.adminPortalUrl) || d.clientBackend.adminPortalUrl === 'https://siraosstudio.com/account/')) {
+                d.clientBackend.adminPortalUrl = 'https://siraosstudio.com/account/?embed=sirahost';
+                d.clientBackend.softwareName = 'siraOS Online Executive Control Center & Store Admin';
+                d.clientBackend.softwareType = 'siraOS 10 Kibo Flagship · Release CMS · Gateways · Telemetry';
+                d.clientBackend.defaultAdminEmail = 'nosa.telecom@msn.com';
+              }
+              if (Array.isArray(d.emailForwarders)) {
+                d.emailForwarders = d.emailForwarders.filter((f) => !(f && f.id === 'ef1' && String(f.to || '').toLowerCase() === 'owner@gmail.com'));
+              }
+              if (Array.isArray(d.subdomains)) {
+                d.subdomains = d.subdomains.filter((s) => !(s && s.id === 's1' && s.host === 'app' && s.target === '/public_html/app'));
+                if (!d.subdomains.some((s) => s && s.host === 'domains')) {
+                  d.subdomains.unshift({ id: 'ss-sub-domains', host: 'domains', fqdn: 'domains.siraosstudio.com', target: 'cdrapplication.secureserver.net (SiraDomains Storefront · PLID 603012)' });
+                }
+              }
+            } else if (d) {
+              if (Array.isArray(d.emailForwarders)) {
+                d.emailForwarders = d.emailForwarders.filter((f) => !(f && f.id === 'ef1' && String(f.to || '').toLowerCase() === 'owner@gmail.com'));
+              }
+              if (Array.isArray(d.subdomains)) {
+                d.subdomains = d.subdomains.filter((s) => !(s && s.id === 's1' && s.host === 'app' && s.target === '/public_html/app'));
+              }
             }
             if (d && String(d.domain || '').toLowerCase() === 'uniqueeyecentres.com') {
               d.liveExternalPreviewUrl = 'https://uniqueeyecentres.com';
@@ -1313,27 +1395,68 @@
       if (!d) return false;
       if (d.emailSuiteOverrideByAdmin) return Boolean(d.emailSuiteEnabled);
       if (d.emailSuiteEnabled === false) return false;
-      if (d.hostingMode === 'github-free' || d.hostingMode === 'freehostia-edge') return false;
+      if (d.hostingMode === 'github-free' || d.hostingMode === 'freehostia-edge' || d.hostingMode === 'cloudflare-edge-shield') return false;
       return Boolean(d.hasHosting);
     }
 
     function renderFreeHostEmailBanner(u, d) {
       const isRoot = Boolean(u && (u.isRootAdmin || ui.impersonatedFromRoot));
+      const isStaticHost = d.hostingMode === 'cloudflare-edge-shield' || d.hostingMode === 'github-free';
+      const hostLabel = isStaticHost ? 'Static / Edge Hosting (GitHub Pages + Cloudflare — Not a Mail VPS)' : 'Complimentary Free Cloud Hosting';
       return `
-        <div class="mail-lock-banner" style="margin-bottom:14px;">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+        <div class="m365-inline-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
             <div>
-              <span class="pill pill-amber">📧 FREE CLOUD HOSTING NOTICE · EMAIL SUITE CURRENTLY LOCKED</span>
-              <h4 style="margin:7px 0 4px;font-size:1.02rem;font-weight:880;">Native Email Hosting Is Not Currently Active on Free GitHub / Complimentary Hosting</h4>
-              <div style="font-size:12.2px;color:var(--muted);line-height:1.58;">
-                <strong>${esc(d.domain)}</strong> is currently hosted on our complimentary <strong>GitHub / Free Cloud Hosting</strong> tier, where native <code>@${esc(d.domain)}</code> mailbox creation and IMAP/SMTP servers are disabled by default. You can use <strong>Google Workspace / Microsoft 365</strong> via 1-Click DNS, upgrade to <strong>SiraMail Business Email ($4.99/mo)</strong>, or contact your Sir A Studios Administrator to activate dedicated mail hosting on our SiraServer VPS cluster.
+              <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+                <span class="pill" style="background:rgba(251,191,36,0.22);color:#fde68a;">⚠ NO ACTIVE EMAIL SERVICE ON THIS HOST YET</span>
+                <span class="pill" style="background:rgba(52,211,153,0.22);color:#6ee7b7;">GODADDY MICROSOFT 365 READY · PLID 603012</span>
+              </div>
+              <h4 style="margin:8px 0 4px;font-size:1.1rem;font-weight:900;color:#ffffff;">Email Hosting Is Not Active on ${esc(d.domain)} Yet</h4>
+              <div style="font-size:12.4px;color:rgba(226,238,255,0.9);line-height:1.6;">
+                <strong>${esc(d.domain)}</strong> is hosted on <strong>${esc(hostLabel)}</strong>, which does not include a built-in mail VPS or SMTP/IMAP server.
+                Order official <strong>Microsoft 365 Email</strong> or <strong>Professional Business Email</strong> below to enable <code>@${esc(d.domain)}</code> on this free/static host — then click <strong>Auto-Configure &amp; Activate</strong> to apply all Exchange MX, SPF, Autodiscover &amp; DMARC DNS records automatically!
               </div>
             </div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-primary btn-sm" onclick="window._sh.setDomainSubTab('dns')">☁ Connect Google Workspace / M365 DNS</button>
-            <button class="btn btn-coral btn-sm" onclick="window._sh.cartPlan('host-mail-suite','SiraMail Business Email for ${esc(d.domain)}',4.99)">⚡ Upgrade to SiraMail ($4.99/mo)</button>
-            ${isRoot ? `<button class="btn btn-live btn-sm" onclick="window._sh.adminToggleDomainEmail('${esc(d.domain)}', true)">🔓 Admin: Enable Email Suite &amp; Clear Notice Now</button>` : ''}
+
+          <div class="m365-plan-row">
+            <div class="m365-plan-tile">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <strong style="font-size:0.96rem;color:#ffffff;">📨 Microsoft 365 Email &amp; Office</strong>
+                  <span class="pill" style="background:rgba(16,185,129,0.25);color:#6ee7b7;">Recommended</span>
+                </div>
+                <div style="font-size:11.6px;color:rgba(219,234,254,0.88);margin-top:5px;line-height:1.5;">
+                  Custom <code>@${esc(d.domain)}</code> Exchange Online mailboxes, Outlook Webmail, Microsoft Teams, 1 TB OneDrive &amp; Office apps via SiraDomains (PLID 603012).
+                </div>
+              </div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                <a class="btn btn-live btn-sm" style="flex:1;" href="${esc(GODADDY_RESELLER.m365Url)}" target="_blank" rel="noopener">🛒 1. Order Microsoft 365 ↗</a>
+                <button class="btn btn-sm" style="background:#ffffff;color:#001435;border:none;font-weight:850;" onclick="window._sh.activateM365ForDomain('${d.id}','microsoft-365')">✓ 2. Auto-Configure &amp; Enable</button>
+              </div>
+            </div>
+
+            <div class="m365-plan-tile">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <strong style="font-size:0.96rem;color:#ffffff;">✉ Professional Business Email</strong>
+                  <span class="pill" style="background:rgba(56,189,248,0.22);color:#bae6fd;">Value Plan</span>
+                </div>
+                <div style="font-size:11.6px;color:rgba(219,234,254,0.88);margin-top:5px;line-height:1.5;">
+                  Lightweight <code>@${esc(d.domain)}</code> IMAP/SMTP mailboxes, mobile sync, shared calendar &amp; webmail powered by SiraDomains (PLID 603012).
+                </div>
+              </div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                <a class="btn btn-sm" style="flex:1;background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.32);" href="${esc(GODADDY_RESELLER.emailUrl)}" target="_blank" rel="noopener">🛒 1. Order Pro Email ↗</a>
+                <button class="btn btn-sm" style="background:rgba(255,255,255,0.92);color:#001435;border:none;font-weight:850;" onclick="window._sh.activateM365ForDomain('${d.id}','pro-email')">✓ 2. Auto-Configure &amp; Enable</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:10px;border-top:1px solid rgba(255,255,255,0.15);">
+            <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="window._sh.setDomainSubTab('dns')">🧭 Open Live DNS Zone Editor</button>
+            <a class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">☁ Free Cloudflare Email Routing ↗</a>
+            ${isRoot ? `<button class="btn btn-sm" style="background:rgba(16,185,129,0.22);color:#a7f3d0;border-color:rgba(52,211,153,0.4);" onclick="window._sh.adminToggleDomainEmail('${esc(d.domain)}', true)">🔓 Admin: Enable Native VPS Mail Suite</button>` : ''}
           </div>
         </div>
       `;
@@ -1463,6 +1586,7 @@
       showEpp: false,
       activeFileIdx: 0,
       previewDomId: null,
+      webmailModal: null, // { domId, domain, address, provider }
       scriptOut: '',
       csrResult: '',
       // Multi-Step Add Hosting Wizard state
@@ -1571,14 +1695,39 @@
       }
     });
 
+    function isResellerCartItem(item) {
+      if (!item) return false;
+      if (item.fulfillment === 'godaddy-reseller' || item.resellerUrl) return true;
+      const k = String(item.kind || '').toLowerCase();
+      const id = String(item.skuId || item.planId || '').toLowerCase();
+      return k === 'domain' || id.startsWith('dom-reg-') || id.startsWith('dom-tr-') || id.startsWith('dom-renew-') || id.startsWith('gd-') || id.startsWith('host-m365') || id.startsWith('host-gd-');
+    }
+
+    function resolveItemResellerUrl(item) {
+      if (!item) return GODADDY_RESELLER.storefrontUrl;
+      if (item.resellerUrl) return item.resellerUrl;
+      const dom = String(item.domain || '').trim();
+      const id = String(item.skuId || item.planId || '').toLowerCase();
+      if (id.startsWith('dom-tr-')) return GODADDY_RESELLER.transferUrl(dom);
+      if (item.kind === 'domain' || id.startsWith('dom-reg-') || id.startsWith('dom-renew-')) {
+        return dom ? GODADDY_RESELLER.buyUrl(dom) : GODADDY_RESELLER.storefrontUrl;
+      }
+      if (id.includes('m365')) return GODADDY_RESELLER.m365Url;
+      if (id.includes('pro-email')) return GODADDY_RESELLER.emailUrl;
+      if (id.includes('builder')) return GODADDY_RESELLER.builderUrl;
+      return GODADDY_RESELLER.storefrontUrl;
+    }
+
     function syncItemToOfficialSiteCart(item) {
+      // Never push GoDaddy Reseller (PLID 603012) items into local Stripe software checkout — GoDaddy must fulfill them for ICANN/M365 & 40% commission!
+      if (isResellerCartItem(item)) return;
       try {
         const skuId = item.skuId || ('host-dyn-' + String(item.domain || item.planId || Date.now()).replace(/[^a-z0-9]/gi, '-').toLowerCase());
         const customSkus = JSON.parse(localStorage.getItem('siraos_custom_skus_v1') || '{}');
         customSkus[skuId] = {
-          id: skuId, hiddenInGrid: true, cat: item.kind === 'domain' ? 'domains' : 'hosting',
+          id: skuId, hiddenInGrid: true, cat: 'hosting',
           name: item.title, unit: item.subtitle || 'SiraHost Cloud Service', priceUsd: Number(item.price || 0),
-          badge: item.kind === 'domain' ? 'Domain' : 'Hosting', logo: 'media/apps/sirahost-studio.svg', desc: item.subtitle || item.title
+          badge: 'Hosting', logo: 'media/apps/sirahost-studio.svg', desc: item.subtitle || item.title
         };
         localStorage.setItem('siraos_custom_skus_v1', JSON.stringify(customSkus));
         const siteCart = JSON.parse(localStorage.getItem('siraos_cart_v1') || '[]');
@@ -1591,16 +1740,32 @@
     }
 
     function addToCart(item) {
-      store.cart.push({ id: 'ci-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), ...item });
-      syncItemToOfficialSiteCart(item);
+      const isGd = isResellerCartItem(item);
+      const enriched = {
+        id: 'ci-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        ...item,
+        fulfillment: isGd ? 'godaddy-reseller' : 'siraos-sovereign',
+        resellerUrl: isGd ? resolveItemResellerUrl(item) : (item.resellerUrl || '')
+      };
+      store.cart.push(enriched);
+      if (!isGd) syncItemToOfficialSiteCart(enriched);
       saveStore();
-      showToast('Added "' + item.title + '" to Official siraOS Checkout Bag!');
+      showToast(isGd
+        ? 'Added "' + item.title + '" to SiraDomains Official Checkout Bag (PLID 603012 · 40% Commission)!'
+        : 'Added "' + item.title + '" to Official siraOS Checkout Bag!');
       render();
     }
 
     function proceedToOfficialWebsiteCheckout() {
+      const nonReseller = store.cart.filter((x) => !isResellerCartItem(x));
+      if (!nonReseller.length && store.cart.length) {
+        const firstUrl = resolveItemResellerUrl(store.cart[0]);
+        window.open(firstUrl, '_blank', 'noopener');
+        showToast('Opened SiraDomains Official Checkout (PLID 603012) for instant ICANN / M365 provisioning!');
+        return;
+      }
       try {
-        store.cart.forEach((item) => syncItemToOfficialSiteCart(item));
+        nonReseller.forEach((item) => syncItemToOfficialSiteCart(item));
         if (ui.appliedPromo && ui.appliedPromo.code) localStorage.setItem('siraos_promo_v1', ui.appliedPromo.code);
       } catch (_) {}
       window.location.href = '../checkout/?source=sirahost-portal';
@@ -2543,29 +2708,45 @@
             </div>
 
             ${ui.cpanelToolsTab === 'mail' ? `
-              ${!mailEnabled ? renderFreeHostEmailBanner(u, d) : ''}
-              <div class="grid-2" style="${!mailEnabled ? 'opacity:0.62;pointer-events:none;' : ''}">
-                <div class="card-alt">
+              ${!mailEnabled ? renderFreeHostEmailBanner(u, d) : `
+                <div class="card-alt" style="margin-bottom:12px;border-color:rgba(16,185,129,0.38);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                  <div style="font-size:12.2px;">
+                    <span class="pill pill-green">● EMAIL ACTIVE</span>
+                    <strong style="margin-left:6px;">${esc(d.emailProvider || d.emailPlanTier || 'SiraMail Suite')}</strong> on <code>@${esc(d.domain)}</code>
+                  </div>
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                    <button class="btn btn-live btn-sm" onclick="window._sh.openWebmail('${d.id}')">🌐 Open SiraWebmail Pro</button>
+                    <button class="btn btn-sm" onclick="window._sh.setDomainSubTab('databases')">📧 Manage Mailboxes (${d.mailboxes.length})</button>
+                  </div>
+                </div>
+              `}
+              <div class="grid-2">
+                <div class="card-alt" style="${!mailEnabled ? 'opacity:0.62;' : ''}">
                   <h4 style="margin:0 0 8px;font-size:0.96rem;">Autoresponders (${cp.autoresponders.length})</h4>
                   <div style="display:grid;gap:7px;margin-bottom:10px;">
-                    <input id="cpArEm" class="input" placeholder="info@${esc(d.domain)}" />
-                    <input id="cpArSub" class="input" placeholder="Auto-reply subject" value="Thank you for reaching out!" />
-                    <button class="btn btn-primary btn-sm" onclick="window._sh.cpAddAutoresponder('${d.id}')">+ Add Autoresponder</button>
+                    <input id="cpArEm" class="input" placeholder="info@${esc(d.domain)}" ${!mailEnabled ? 'disabled' : ''} />
+                    <input id="cpArSub" class="input" placeholder="Auto-reply subject" value="Thank you for reaching out!" ${!mailEnabled ? 'disabled' : ''} />
+                    <button class="btn btn-primary btn-sm" onclick="window._sh.cpAddAutoresponder('${d.id}')" ${!mailEnabled ? 'disabled' : ''}>+ Add Autoresponder</button>
                   </div>
                   ${cp.autoresponders.map((a) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:8px;background:var(--card);margin-bottom:5px;font-size:12px;"><span><strong>${esc(a.email)}</strong> — ${esc(a.subject)}</span><button class="btn btn-danger btn-sm" onclick="window._sh.cpDelAutoresponder('${d.id}','${a.id}')">✕</button></div>`).join('') || '<div style="font-size:11.6px;color:var(--muted);">No autoresponders configured yet.</div>'}
                 </div>
                 <div class="card-alt">
-                  <h4 style="margin:0 0 8px;font-size:0.96rem;">Email Routing, SiraGuard Shield &amp; Deliverability</h4>
+                  <h4 style="margin:0 0 8px;font-size:0.96rem;">Email Routing, SiraGuard Shield &amp; Webmail Launcher</h4>
                   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-                    ${[['local','Local SiraMTA Exchanger'],['backup','Backup MX'],['remote','Remote MX (Google/M365)']].map(([m,l]) => `<button class="btn btn-sm ${cp.emailRouting === m ? 'btn-primary' : ''}" onclick="window._sh.cpSetMailRoute('${d.id}','${m}')">${l}</button>`).join('')}
+                    ${[['local','Local SiraMTA Exchanger'],['backup','Backup MX'],['remote','Remote MX (Microsoft 365 / Google)']].map(([m,l]) => `<button class="btn btn-sm ${cp.emailRouting === m ? 'btn-primary' : ''}" onclick="window._sh.cpSetMailRoute('${d.id}','${m}')">${l}</button>`).join('')}
                   </div>
                   <label style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-radius:10px;background:var(--card);font-size:12px;margin-bottom:8px;cursor:pointer;">
                     <span><strong>SiraGuard AI Mail Shield</strong> (Threshold ${cp.spamScore})</span>
                     <input type="checkbox" ${cp.spamAssassin ? 'checked' : ''} onchange="window._sh.cpToggleProp('${d.id}','spamAssassin',this.checked)" />
                   </label>
-                  <div style="padding:9px 11px;border-radius:10px;background:var(--card);font-size:11.8px;">
-                    <strong style="color:var(--green);">✓ SPF · DKIM · DMARC Valid</strong> · Catch-All: <code>${esc(cp.defaultCatchAll)}</code><br/>
-                    <button class="btn btn-live btn-sm" style="margin-top:8px;" onclick="showToast('Launched SiraWebmail Pro session for ${esc(d.domain)}!')">🌐 Open SiraWebmail Pro</button>
+                  <div style="padding:10px 12px;border-radius:10px;background:var(--card);font-size:11.8px;">
+                    ${mailEnabled
+                      ? `<strong style="color:var(--green);">✓ ${esc(d.emailProvider || 'SiraMail')} Active · SPF · DKIM · DMARC Ready</strong> · Catch-All: <code>${esc(cp.defaultCatchAll)}</code>`
+                      : `<strong style="color:var(--amber);">⚠ No Active Email Host on ${esc(d.domain)} Yet</strong> · Order Microsoft 365 above to activate Webmail &amp; Outlook`}
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;">
+                      <button class="btn btn-live btn-sm" onclick="window._sh.openWebmail('${d.id}')">🌐 Open SiraWebmail Pro</button>
+                      ${!mailEnabled ? `<a class="btn btn-primary btn-sm" href="${esc(GODADDY_RESELLER.m365Url)}" target="_blank" rel="noopener">📨 Order Microsoft 365 ↗</a>` : ''}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2652,7 +2833,7 @@
                     <span>Two-Factor Authentication (2FA TOTP)</span>
                     <input type="checkbox" ${cp.twoFactorAuth ? 'checked' : ''} onchange="window._sh.cpToggleProp('${d.id}','twoFactorAuth',this.checked)" />
                   </label>
-                  <button class="btn btn-live btn-sm" onclick="showToast('SiraSentinel Malware & WAF Scan complete on ${esc(d.domain)}: 0 threats found!')">🛡 Run Instant SiraSentinel Scan</button>
+                  <button class="btn btn-live btn-sm" onclick="window._sh.toast('SiraSentinel Malware &amp; WAF Scan complete on ${esc(d.domain)}: 0 threats found!')">🛡 Run Instant SiraSentinel Scan</button>
                 </div>
               </div>
             ` : ''}
@@ -2727,7 +2908,7 @@
                 <button class="btn btn-sm" style="background:linear-gradient(135deg,#F38020,#EA580C);color:#fff;border:none;font-weight:800;" onclick="window._sh.linkCloudflare('${d.id}')">☁ ${d.cloudflare?.linked ? 'Update Cloudflare Link' : 'Link Domain with Cloudflare'}</button>
                 ${d.cloudflare?.linked ? `
                   <button class="btn btn-live btn-sm" onclick="window._sh.toggleCfProxy('${d.id}')">${d.cloudflare.proxyEnabled !== false ? '☁ Proxy: ON (Orange)' : '○ Proxy: DNS Only'}</button>
-                  <button class="btn btn-sm" onclick="showToast('Purged global Cloudflare Edge Cache for ${esc(d.domain)}!')">🧹 Purge Edge Cache</button>
+                  <button class="btn btn-sm" onclick="window._sh.toast('Purged global Cloudflare Edge Cache for ${esc(d.domain)}!')">🧹 Purge Edge Cache</button>
                   <button class="btn btn-danger btn-sm" onclick="window._sh.unlinkCloudflare('${d.id}')">Unlink Cloudflare</button>
                 ` : ''}
               </div>
@@ -2810,14 +2991,93 @@
           </div>
         ` : ''}
 
-        ${sub === 'routing' ? `
-          <div class="grid-2">
-            <div class="card"><h3 style="margin:0 0 8px;font-size:1rem;">Authoritative Nameservers</h3><input id="nsInput" class="input" value="${esc(d.nameservers.join(', '))}" /><div style="display:flex;gap:8px;margin-top:10px;"><button class="btn btn-primary btn-sm" onclick="window._sh.saveNs('${d.id}')">Save NS</button><button class="btn btn-sm" onclick="window._sh.resetNs('${d.id}')">Default ns1/ns2.sirahost.cloud</button></div></div>
-            <div class="card"><h3 style="margin:0 0 8px;font-size:1rem;">Email Forwarding (Free)</h3><div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:10px;"><input id="fwdFrom" class="input" placeholder="info@${esc(d.domain)}" /><input id="fwdTo" class="input" placeholder="you@gmail.com" /><button class="btn btn-primary btn-sm" onclick="window._sh.addFwd('${d.id}')">+ Add</button></div>${d.emailForwarders.map((f) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding:8px 12px;font-size:12px;"><span><code>${esc(f.from)}</code> → <strong>${esc(f.to)}</strong></span><button class="btn btn-danger btn-sm" onclick="window._sh.delFwd('${d.id}','${f.id}')">✕</button></div>`).join('')}</div>
-            <div class="card"><h3 style="margin:0 0 8px;font-size:1rem;">URL Redirects (301 / 302 / Masked)</h3><div style="display:grid;grid-template-columns:95px 1fr auto;gap:8px;margin-bottom:10px;"><select id="rdCode" class="select"><option value="301">301</option><option value="302">302</option><option value="Masked">Masked</option></select><input id="rdTarget" class="input" placeholder="https://target.com" /><button class="btn btn-primary btn-sm" onclick="window._sh.addRedir('${d.id}')">+ Add</button></div>${d.redirects.map((r) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding:8px 12px;font-size:12px;"><span><span class="pill pill-blue">${esc(r.code)}</span> → <strong>${esc(r.target)}</strong></span><button class="btn btn-danger btn-sm" onclick="window._sh.delRedir('${d.id}','${r.id}')">✕</button></div>`).join('') || '<div style="font-size:12px;color:var(--muted);">No redirects yet.</div>'}</div>
-            <div class="card"><h3 style="margin:0 0 8px;font-size:1rem;">Subdomains (${d.subdomains.length})</h3><div style="display:flex;gap:8px;margin-bottom:10px;"><input id="subHost" class="input" placeholder="shop, portal, api..." /><button class="btn btn-primary btn-sm" onclick="window._sh.addSub('${d.id}')">+ Create</button></div>${d.subdomains.map((s) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding:8px 12px;font-size:12px;"><span><strong>${esc(s.fqdn)}</strong></span><button class="btn btn-danger btn-sm" onclick="window._sh.delSub('${d.id}','${s.id}')">✕</button></div>`).join('')}</div>
+        ${sub === 'routing' ? (() => {
+          const onCf = (d.nameservers || []).some((n) => /cloudflare\.com/i.test(n)) || Boolean(d.cloudflare?.linked);
+          const cfZoneUrl = d.cloudflare?.accountId ? `https://dash.cloudflare.com/${encodeURIComponent(d.cloudflare.accountId)}/${encodeURIComponent(d.domain)}` : 'https://dash.cloudflare.com/';
+          return `
+          <div class="routing-live-bar">
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                <span class="pill ${onCf ? 'pill-amber' : 'pill-green'}">${onCf ? '☁ CLOUDFLARE EDGE AUTHORITATIVE' : '● SIRADOMAINS / GODADDY PLID 603012'}</span>
+                <span class="pill pill-blue">LIVE NS: ${esc((d.nameservers || []).join(' · '))}</span>
+              </div>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+                Connected directly to <strong>GoDaddy SiraDomains Control Center (PLID 603012)</strong> &amp; <strong>Cloudflare Global Edge</strong>. Changes below sync to your live DNS zone${d.cloudflare?.tokenMasked ? ' &amp; push via Cloudflare API' : ''}.
+              </div>
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;">
+              <button class="btn btn-live btn-sm" onclick="window._sh.syncLiveCloudflareFreehostia('${d.id}')">${ui.liveSyncing[d.domain] ? '⏳ Syncing Live…' : '↻ Sync Live DNS (DoH)'}</button>
+              <a class="btn btn-primary btn-sm" href="${esc(GODADDY_RESELLER.dccSettingsUrl(d.domain))}" target="_blank" rel="noopener">⚙ GoDaddy Domain Control ↗</a>
+              <a class="btn btn-sm" href="${esc(cfZoneUrl)}" target="_blank" rel="noopener">☁ Cloudflare Zone ↗</a>
+            </div>
           </div>
-        ` : ''}
+
+          <div class="grid-2">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <h3 style="margin:0;font-size:1rem;font-weight:860;">Authoritative Nameservers</h3>
+                <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.dccNameserversUrl(d.domain))}" target="_blank" rel="noopener">GoDaddy NS Settings ↗</a>
+              </div>
+              <div style="font-size:11.6px;color:var(--muted);margin-bottom:8px;">Changes update registrar delegation &amp; synchronize with your live Cloudflare / GoDaddy zone.</div>
+              <input id="nsInput" class="input" value="${esc(d.nameservers.join(', '))}" />
+              <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;">
+                <button class="btn btn-primary btn-sm" onclick="window._sh.saveNs('${d.id}')">Save NS</button>
+                <button class="btn btn-sm" onclick="window._sh.applyNsPreset('${d.id}','cloudflare')">☁ Cloudflare NS</button>
+                <button class="btn btn-sm" onclick="window._sh.applyNsPreset('${d.id}','godaddy')">🌐 GoDaddy NS</button>
+                <button class="btn btn-sm" onclick="window._sh.resetNs('${d.id}')">Default ns1/ns2.sirahost.cloud</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <h3 style="margin:0;font-size:1rem;font-weight:860;">Email Forwarding (Cloudflare &amp; GoDaddy)</h3>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <a class="btn btn-sm" href="${esc(cfZoneUrl)}" target="_blank" rel="noopener">☁ CF Email Routing ↗</a>
+                  <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.dccForwardingUrl(d.domain))}" target="_blank" rel="noopener">GoDaddy Fwd ↗</a>
+                </div>
+              </div>
+              <div style="font-size:11.6px;color:var(--muted);margin-bottom:8px;">Route aliases like <code>info@${esc(d.domain)}</code> to your inbox, or activate full <a href="${esc(GODADDY_RESELLER.m365Url)}" target="_blank" rel="noopener" style="font-weight:800;">Microsoft 365 Mailboxes ↗</a>.</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:10px;">
+                <input id="fwdFrom" class="input" placeholder="info@${esc(d.domain)}" />
+                <input id="fwdTo" class="input" placeholder="destination@email.com" />
+                <button class="btn btn-primary btn-sm" onclick="window._sh.addFwd('${d.id}')">+ Add</button>
+              </div>
+              ${d.emailForwarders.map((f) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding:8px 12px;font-size:12px;"><span><code>${esc(f.from)}</code> → <strong>${esc(f.to)}</strong></span><button class="btn btn-danger btn-sm" onclick="window._sh.delFwd('${d.id}','${f.id}')">✕</button></div>`).join('') || '<div style="font-size:12px;color:var(--muted);padding:8px 10px;border-radius:10px;background:var(--card-alt);">No email forwarders configured yet. Add one above or configure Cloudflare Email Routing.</div>'}
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <h3 style="margin:0;font-size:1rem;font-weight:860;">URL Redirects (301 / 302 / Masked)</h3>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.dccForwardingUrl(d.domain))}" target="_blank" rel="noopener">GoDaddy Forwarding ↗</a>
+                  <a class="btn btn-sm" href="${esc(cfZoneUrl)}" target="_blank" rel="noopener">☁ CF Rules ↗</a>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:95px 1fr auto;gap:8px;margin-bottom:10px;">
+                <select id="rdCode" class="select"><option value="301">301</option><option value="302">302</option><option value="Masked">Masked</option></select>
+                <input id="rdTarget" class="input" placeholder="https://target.com" />
+                <button class="btn btn-primary btn-sm" onclick="window._sh.addRedir('${d.id}')">+ Add</button>
+              </div>
+              ${d.redirects.map((r) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding:8px 12px;font-size:12px;"><span><span class="pill pill-blue">${esc(r.code)}</span> → <strong>${esc(r.target)}</strong></span><button class="btn btn-danger btn-sm" onclick="window._sh.delRedir('${d.id}','${r.id}')">✕</button></div>`).join('') || '<div style="font-size:12px;color:var(--muted);padding:8px 10px;border-radius:10px;background:var(--card-alt);">No URL redirects configured yet.</div>'}
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <h3 style="margin:0;font-size:1rem;font-weight:860;">Subdomains (${d.subdomains.length})</h3>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.dccDnsUrl(d.domain))}" target="_blank" rel="noopener">GoDaddy DNS ↗</a>
+                  <a class="btn btn-sm" href="${esc(cfZoneUrl)}" target="_blank" rel="noopener">☁ Cloudflare DNS ↗</a>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1.2fr auto;gap:8px;margin-bottom:10px;">
+                <input id="subHost" class="input" placeholder="shop, domains, api..." />
+                <input id="subTarget" class="input" placeholder="Target CNAME/IP (default: ${esc(d.domain)})" />
+                <button class="btn btn-primary btn-sm" onclick="window._sh.addSub('${d.id}')">+ Create</button>
+              </div>
+              ${d.subdomains.map((s) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;padding:8px 12px;font-size:12px;"><div style="min-width:0;"><strong>${esc(s.fqdn)}</strong><div style="font-size:10.8px;color:var(--muted);word-break:break-all;">→ ${esc(s.target || d.domain)}</div></div><button class="btn btn-danger btn-sm" onclick="window._sh.delSub('${d.id}','${s.id}')">✕</button></div>`).join('') || '<div style="font-size:12px;color:var(--muted);padding:8px 10px;border-radius:10px;background:var(--card-alt);">No subdomains added yet. Creating one automatically appends a live CNAME record to your DNS zone.</div>'}
+            </div>
+          </div>
+        `; })() : ''}
 
         ${sub === 'files' ? `
           <div class="card">
@@ -2848,7 +3108,7 @@
           </div>
           <div class="grid-2">
             <div class="card"><h3 style="margin:0 0 10px;font-size:1rem;">Environment Variables (<code>.env</code>)</h3><div style="display:grid;grid-template-columns:1fr 1.2fr auto;gap:8px;margin-bottom:10px;"><input id="evK" class="input" placeholder="API_KEY" /><input id="evV" class="input" placeholder="Value" /><button class="btn btn-primary btn-sm" onclick="window._sh.addEnv('${d.id}')">+ Set</button></div>${(d.envVars || []).map((e) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding:7px 10px;font-family:monospace;font-size:12px;"><span><strong>${esc(e.key)}</strong>=${esc(e.value)}</span><button class="btn btn-danger btn-sm" onclick="window._sh.delEnv('${d.id}','${esc(e.key)}')">✕</button></div>`).join('')}</div>
-            <div class="card"><h3 style="margin:0 0 10px;font-size:1rem;">Git CI/CD Deploy &amp; Edge Cache</h3><input id="gitU" class="input" style="margin-bottom:8px;" placeholder="https://github.com/org/repo.git" value="${esc(d.gitRepo || '')}" /><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-coral btn-sm" onclick="window._sh.gitDeploy('${d.id}')">🚀 Pull &amp; Deploy</button><button class="btn btn-sm" onclick="showToast('Purged HTTP/3 Edge & Redis Cache!')">🧹 Purge Cache</button></div></div>
+            <div class="card"><h3 style="margin:0 0 10px;font-size:1rem;">Git CI/CD Deploy &amp; Edge Cache</h3><input id="gitU" class="input" style="margin-bottom:8px;" placeholder="https://github.com/org/repo.git" value="${esc(d.gitRepo || '')}" /><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-coral btn-sm" onclick="window._sh.gitDeploy('${d.id}')">🚀 Pull &amp; Deploy</button><button class="btn btn-sm" onclick="window._sh.toast('Purged HTTP/3 Edge &amp; Redis Cache!')">🧹 Purge Cache</button></div></div>
           </div>
         ` : ''}
 
@@ -3093,46 +3353,68 @@
         ${sub === 'site-admin' ? (() => {
           const cb = d.clientBackend || {};
           const viewKey = ui.backendFrameView[d.domain] || '';
-          const baseUrl = cb.adminPortalUrl || ('https://' + d.domain + '/admin?embed=sirahost');
+          const isSiraDom = String(d.domain || '').toLowerCase() === 'siraosstudio.com';
+          let baseUrl = (cb.adminPortalUrl || '').trim();
+          if (isSiraDom && (!baseUrl || /siraosstudio\.com\/admin/i.test(baseUrl))) {
+            baseUrl = 'https://siraosstudio.com/account/?embed=sirahost';
+          }
+          const hasValidUrl = Boolean(baseUrl && /^https?:\/\//i.test(baseUrl));
           const sep = baseUrl.includes('?') ? '&' : '?';
-          const frameSrc = viewKey ? `${baseUrl}${sep}view=${encodeURIComponent(viewKey)}&_r=${ui.backendFrameRev}` : `${baseUrl}${sep}_r=${ui.backendFrameRev}`;
+          const frameSrc = hasValidUrl ? (viewKey ? `${baseUrl}${sep}view=${encodeURIComponent(viewKey)}&_r=${ui.backendFrameRev}` : `${baseUrl}${sep}_r=${ui.backendFrameRev}`) : '';
+          const standaloneUrl = hasValidUrl ? baseUrl.replace(/[?&]embed=sirahost/i, '').replace(/\?$/, '') : ('https://' + d.domain);
           return `
             <div class="card cf-edge-banner">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;">
                 <div>
                   <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
                     <span class="pill" style="background:rgba(52,211,153,0.22);color:#6ee7b7;">🎛 EMBEDDED CLIENT WEBSITE &amp; SOFTWARE BACKEND</span>
-                    <span class="pill" style="background:rgba(56,189,248,0.22);color:#bae6fd;">UNIVERSAL SIR A STUDIOS CLIENT PORTAL</span>
+                    <span class="pill" style="background:rgba(56,189,248,0.22);color:#bae6fd;">${hasValidUrl ? '● LIVE PORTAL CONNECTED' : '⚙ READY TO CONNECT'}</span>
                   </div>
                   <h3 style="margin:8px 0 4px;font-size:1.18rem;color:#fff;">${esc(cb.softwareName || (d.domain + ' Website & Software Admin'))}</h3>
                   <div style="font-size:12.2px;color:#cbd5e1;">
                     <strong>Platform Stack:</strong> ${esc(cb.softwareType || 'Custom Web Application')} ·
-                    <strong>Embedded Admin URL:</strong> <code>${esc(baseUrl)}</code>
+                    <strong>Embedded Admin URL:</strong> <code>${esc(baseUrl || 'Not configured yet')}</code>
                   </div>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <button class="btn btn-live btn-sm" onclick="window._sh.setDomainSubTab('payment-gateways')">💳 Native Payment Gateways API</button>
-                  <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="window._sh.reloadBackendFrame()">↻ Reload Admin</button>
-                  <a class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" href="${esc(baseUrl.replace(/[?&]embed=sirahost/i, ''))}" target="_blank" rel="noopener">↗ Open Standalone</a>
+                  ${hasValidUrl ? `<button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="window._sh.reloadBackendFrame()">↻ Reload Admin</button>` : ''}
+                  <a class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" href="${esc(standaloneUrl)}" target="_blank" rel="noopener">↗ Open Standalone</a>
                 </div>
               </div>
+              ${hasValidUrl && !isSiraDom ? `
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;">
                 ${[['','📊 Full Backend Home'],['owner','👑 Executive Suite'],['payments','💳 Payment Gateways'],['inventory','📦 Inventory & AI'],['orders','🧾 Orders'],['appointments','📅 Appointments'],['staff','🏢 Staff RBAC']].map(([vk, lbl]) => `
                   <button class="btn btn-sm" style="background:${viewKey === vk ? '#0ea5e9' : 'rgba(255,255,255,0.12)'};color:#fff;border-color:${viewKey === vk ? '#38bdf8' : 'rgba(255,255,255,0.24)'};" onclick="window._sh.setBackendFrameView('${esc(d.domain)}','${vk}')">${lbl}</button>
                 `).join('')}
-              </div>
+              </div>` : ''}
             </div>
 
-            <div class="card" style="padding:0;overflow:hidden;border:1.5px solid var(--border-strong);">
-              <iframe
-                id="clientBackendIframe"
-                src="${esc(frameSrc)}"
-                title="${esc(cb.softwareName || d.domain)} Embedded Admin Backend"
-                style="width:100%;height:820px;border:0;display:block;background:#f8fafc;"
-                allow="clipboard-read; clipboard-write"
-                onload="window._sh.onBackendIframeLoad('${d.id}')"
-              ></iframe>
-            </div>
+            ${hasValidUrl ? `
+              <div class="card" style="padding:0;overflow:hidden;border:1.5px solid var(--border-strong);">
+                <iframe
+                  id="clientBackendIframe"
+                  src="${esc(frameSrc)}"
+                  title="${esc(cb.softwareName || d.domain)} Embedded Admin Backend"
+                  style="width:100%;height:820px;border:0;display:block;background:#f8fafc;"
+                  allow="clipboard-read; clipboard-write"
+                  onload="window._sh.onBackendIframeLoad('${d.id}')"
+                ></iframe>
+              </div>
+            ` : `
+              <div class="card" style="text-align:center;padding:32px 24px;">
+                <span class="pill pill-blue" style="margin-bottom:10px;">NO CUSTOM WEB BACKEND URL ATTACHED YET</span>
+                <h3 style="margin:0 0 6px;font-size:1.18rem;font-weight:900;">Connect ${esc(d.domain)}'s Website or Software Admin Panel</h3>
+                <p style="font-size:12.6px;color:var(--muted);max-width:560px;margin:0 auto 16px;line-height:1.6;">
+                  Attach your live WordPress <code>/wp-admin</code>, custom Sir A Studios ERP/Store dashboard, or siraOS Control Center URL below to manage everything embedded right inside SiraPanel — with zero 404 errors.
+                </p>
+                <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                  <button class="btn btn-primary btn-sm" onclick="document.getElementById('cb_cfg_admin_url').value='https://siraosstudio.com/account/?embed=sirahost';window._sh.saveClientBackendConfig('${d.id}')">⚡ Connect siraOS Control Center</button>
+                  <button class="btn btn-sm" onclick="window._sh.setDomainSubTab('files')">📁 Open SiraPanel File Manager</button>
+                  <button class="btn btn-sm" onclick="window._sh.setDomainSubTab('payment-gateways')">💳 Open Payment Gateways</button>
+                </div>
+              </div>
+            `}
 
             <div class="card">
               <h3 style="margin:0 0 6px;font-size:1.02rem;font-weight:860;">⚙️ Universal Client Software &amp; Backend Integration Settings</h3>
@@ -3140,7 +3422,7 @@
               <div class="grid-2" style="gap:10px;margin-bottom:12px;">
                 <div><label class="field-lbl">Client Software / Admin Name</label><input id="cb_cfg_name" class="input" value="${esc(cb.softwareName || '')}" placeholder="e.g. Acme ERP & Store Admin" /></div>
                 <div><label class="field-lbl">Software / Service Category</label><input id="cb_cfg_type" class="input" value="${esc(cb.softwareType || '')}" placeholder="e.g. Custom ERP, E-Commerce, Clinic Software" /></div>
-                <div><label class="field-lbl">Embedded Admin Portal URL</label><input id="cb_cfg_admin_url" class="input" value="${esc(cb.adminPortalUrl || '')}" placeholder="https://clientdomain.com/admin?embed=sirahost" /></div>
+                <div><label class="field-lbl">Embedded Admin Portal URL</label><input id="cb_cfg_admin_url" class="input" value="${esc(baseUrl || '')}" placeholder="https://siraosstudio.com/account/?embed=sirahost" /></div>
                 <div><label class="field-lbl">Live Payment &amp; Settings Backend API URL</label><input id="cb_cfg_api_url" class="input" value="${esc(cb.backendApiBase || '')}" placeholder="https://api.clientdomain.com/api/index.php" /></div>
                 <div><label class="field-lbl">Default Admin Login Email</label><input id="cb_cfg_email" class="input" value="${esc(cb.defaultAdminEmail || ('admin@' + d.domain))}" /></div>
                 <div style="display:flex;align-items:flex-end;"><button class="btn btn-primary" style="width:100%;" onclick="window._sh.saveClientBackendConfig('${d.id}')">✓ Save Embedded Backend Connection</button></div>
@@ -3206,7 +3488,7 @@
                       <div style="display:flex;gap:6px;flex-wrap:wrap;">
                         <button class="btn btn-sm" onclick="window._sh.startEditMbPass('${esc(m.address)}')">🔑 Change Pass</button>
                         <button class="btn btn-sm" onclick="window._sh.copyText('Email: ${esc(m.address)}\\nIncoming IMAP: mail.${esc(d.domain)} (Port 993 SSL/TLS)\\nOutgoing SMTP: mail.${esc(d.domain)} (Port 465 SSL / 587 STARTTLS)\\nWebmail: https://siraosstudio.com/hosting/','Mail Client Config')">📋 Config</button>
-                        <button class="btn btn-live btn-sm" onclick="showToast('Opened SiraWebmail Pro for ${esc(m.address)}!')">🌐 Webmail</button>
+                        <button class="btn btn-live btn-sm" onclick="window._sh.openWebmail('${d.id}','${esc(m.address)}')">🌐 Webmail</button>
                         <button class="btn btn-danger btn-sm" onclick="window._sh.delMb('${d.id}','${esc(m.address)}')">✕</button>
                       </div>
                     </div>
@@ -3589,7 +3871,7 @@
           ${ui.whmSubTab === 'queue' ? `
             <div class="grid-2">
               <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;"><h3 style="margin:0;font-size:1.02rem;">📬 SiraMTA Mail Queue Manager (${wrc.mailQueue.length})</h3><button class="btn btn-live btn-sm" onclick="showToast('Delivered all queued messages in SiraMTA Mail Queue!')">▶ Deliver All Now</button></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;"><h3 style="margin:0;font-size:1.02rem;">📬 SiraMTA Mail Queue Manager (${wrc.mailQueue.length})</h3><button class="btn btn-live btn-sm" onclick="window._sh.toast('Delivered all queued messages in SiraMTA Mail Queue!')">▶ Deliver All Now</button></div>
                 ${wrc.mailQueue.map((m) => `<div class="card-alt" style="margin-bottom:7px;font-size:12px;"><strong>${esc(m.subject)}</strong> <span class="pill pill-green">${esc(m.status)}</span><div style="color:var(--muted);margin-top:2px;">${esc(m.from)} → ${esc(m.to)} · ${m.sizeKb} KB</div></div>`).join('')}
               </div>
               <div class="card">
@@ -4253,7 +4535,7 @@
               ${(isWebmasterSession() && ui.impersonatedFromRoot) ? `<button class="btn btn-primary btn-sm" style="flex:1;" onclick="window._sh.returnToWhmRoot()">← Root WHM</button>` : ''}
               <button class="btn btn-danger btn-sm" style="${!(isWebmasterSession() && ui.impersonatedFromRoot) ? 'flex:1;' : ''}" onclick="window._sh.logout()">Sign Out</button>
             </div>
-            <a href="../" style="font-size:11.2px;font-weight:720;">← siraOS Main Website</a>
+            <a href="../" class="hide-in-account-embed" style="font-size:11.2px;font-weight:720;">← siraOS Main Website</a>
           </div>
         </aside>
 
@@ -4327,32 +4609,94 @@
         </div>
       ` : ''}
 
-      ${ui.cartOpen ? `
+      ${ui.webmailModal ? (() => {
+        const wm = ui.webmailModal;
+        const dObj = u.domains.find((x) => x.id === wm.domId);
+        return `
+        <div class="modal-backdrop" onclick="if(event.target===this)window._sh.closeWebmail()">
+          <div class="modal-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;">
+              <div>
+                <span class="pill pill-green">● SIRAWEBMAIL PRO · TLS 1.3 ENCRYPTED</span>
+                <h3 style="margin:6px 0 0;font-size:1.18rem;font-weight:900;">${esc(wm.address || ('admin@' + wm.domain))}</h3>
+                <div style="font-size:11.8px;color:var(--muted);">Active Provider: <strong>${esc(wm.provider || 'SiraMail Suite')}</strong></div>
+              </div>
+              <button class="btn btn-sm" onclick="window._sh.closeWebmail()">✕ Close</button>
+            </div>
+            <div class="card-alt" style="margin-bottom:12px;font-size:12.2px;line-height:1.68;">
+              <strong>Incoming IMAP (SSL/TLS):</strong> <code>${wm.provider === 'Microsoft 365' ? 'outlook.office365.com' : 'mail.' + esc(wm.domain)}</code> · Port <code>993</code><br>
+              <strong>Outgoing SMTP (STARTTLS/SSL):</strong> <code>${wm.provider === 'Microsoft 365' ? 'smtp.office365.com' : 'mail.' + esc(wm.domain)}</code> · Port <code>${wm.provider === 'Microsoft 365' ? '587' : '465 / 587'}</code><br>
+              <strong>Mailboxes on ${esc(wm.domain)}:</strong> ${(dObj?.mailboxes || []).map((m) => `<code>${esc(m.address)}</code>`).join(' · ') || `<code>admin@${esc(wm.domain)}</code>`}
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn btn-live" style="flex:1;" href="${esc(wm.provider === 'Microsoft 365' ? GODADDY_RESELLER.outlookWebmailUrl : GODADDY_RESELLER.proWebmailUrl)}" target="_blank" rel="noopener">🌐 Launch Live Webmail Inbox ↗</a>
+              <button class="btn btn-primary btn-sm" onclick="window._sh.copyText('Email: ${esc(wm.address || ('admin@' + wm.domain))}\\nIMAP: ${wm.provider === 'Microsoft 365' ? 'outlook.office365.com:993' : 'mail.' + esc(wm.domain) + ':993'}\\nSMTP: ${wm.provider === 'Microsoft 365' ? 'smtp.office365.com:587' : 'mail.' + esc(wm.domain) + ':465'}','Mail Client Settings')">📋 Copy Client Settings</button>
+              <button class="btn btn-sm" onclick="window._sh.closeWebmail();window._sh.setDomainSubTab('databases');">Manage Mailboxes</button>
+            </div>
+          </div>
+        </div>`;
+      })() : ''}
+
+      ${ui.cartOpen ? (() => {
+        const resellerCart = store.cart.filter((x) => isResellerCartItem(x));
+        const siraCart = store.cart.filter((x) => !isResellerCartItem(x));
+        const siraSubtotal = siraCart.reduce((s, x) => s + Number(x.price || 0), 0);
+        const siraTotal = ui.appliedPromo ? (ui.appliedPromo.type === 'bypass' ? 0 : Math.max(0, siraSubtotal * (1 - ui.appliedPromo.value / 100))) : siraSubtotal;
+        return `
         <div class="modal-backdrop" onclick="if(event.target===this)window._sh.closeCart()">
           <div class="modal-box">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-              <div><h3 style="margin:0;font-size:1.18rem;font-weight:900;">Unified Official siraOS Billing &amp; Checkout</h3><div style="font-size:11.6px;color:var(--muted);">Synced with official siraOS website payment gateway &amp; customer database.</div></div>
+              <div><h3 style="margin:0;font-size:1.18rem;font-weight:900;">Unified SiraHost &amp; SiraDomains Checkout</h3><div style="font-size:11.6px;color:var(--muted);">Official GoDaddy Reseller (PLID 603012 · 40% Partner Markup) + siraOS Sovereign Checkout.</div></div>
               <button class="btn btn-sm" onclick="window._sh.closeCart()">✕</button>
             </div>
             ${store.cart.length === 0 ? '<p style="color:var(--muted);">Your order bag is empty. Visit <strong>AI Domains, VPS &amp; Plans</strong> or click <strong>+ Add Hosting</strong> on any domain.</p>' : `
-              <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
-                ${store.cart.map((c) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><strong>${esc(c.title)}</strong><div style="font-size:11.4px;color:var(--muted);">${esc(c.subtitle || c.kind)}</div></div><div style="display:flex;align-items:center;gap:8px;"><strong>${money(c.price)}</strong><button class="btn btn-danger btn-sm" onclick="window._sh.rmCart('${c.id}')">✕</button></div></div>`).join('')}
-              </div>
-              <div style="display:flex;gap:8px;margin-bottom:12px;"><input id="promoInput" class="input" placeholder="Promo Code (SIRA20, FOUNDER50, SIRAFREE)" value="${esc(ui.promoCode)}" /><button class="btn" onclick="window._sh.applyPromo()">Apply</button></div>
-              ${ui.appliedPromo ? `<div class="pill pill-green" style="margin-bottom:12px;">✓ ${esc(ui.appliedPromo.code)}: ${esc(ui.appliedPromo.label)}</div>` : ''}
-              <div class="card-alt" style="margin-bottom:14px;">
-                <div class="field-lbl">Settlement Method (Unified siraOS Payment Gateway)</div>
-                <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
-                  <label style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:8px;border-radius:10px;border:1px solid ${ui.payMethod === 'official-checkout' ? 'var(--accent)' : 'var(--border)'};"><span style="display:flex;align-items:center;gap:8px;"><input type="radio" name="pm" ${ui.payMethod === 'official-checkout' ? 'checked' : ''} onchange="window._sh.setPm('official-checkout')" /> ${paypalSvg()} <strong>Official siraOS Website Checkout</strong></span><span class="pill pill-blue">PayPal · Card · Square</span></label>
-                  <label style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:8px;border-radius:10px;border:1px solid ${ui.payMethod === 'wallet' ? 'var(--accent)' : 'var(--border)'};"><span style="display:flex;align-items:center;gap:8px;"><input type="radio" name="pm" ${ui.payMethod === 'wallet' ? 'checked' : ''} onchange="window._sh.setPm('wallet')" /> 💼 Instant Account Wallet Credit (${money(u.walletBalance)})</span></label>
+              ${resellerCart.length ? `
+                <div style="padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(4,19,46,0.96),rgba(0,82,255,0.92));color:#fff;margin-bottom:14px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px;">
+                    <span class="pill" style="background:rgba(16,185,129,0.25);color:#6ee7b7;">● SIRADOMAINS OFFICIAL CHECKOUT (PLID 603012)</span>
+                    <span style="font-size:11px;color:#bae6fd;font-weight:750;">Instant ICANN / M365 Provisioning</span>
+                  </div>
+                  <div style="font-size:11.6px;color:rgba(226,238,255,0.88);margin-bottom:10px;line-height:1.48;">
+                    Domains, transfers &amp; Microsoft 365 fulfill automatically on your branded SiraDomains storefront so registration activates immediately and credits your 40% partner commission.
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px;">
+                    ${resellerCart.map((c) => `
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 11px;border-radius:11px;background:rgba(255,255,255,0.11);border:1px solid rgba(255,255,255,0.18);">
+                        <div style="min-width:0;flex:1;">
+                          <strong style="font-size:12.6px;color:#fff;display:block;">${esc(c.title)}</strong>
+                          <span style="font-size:10.8px;color:#bfdbfe;">${esc(c.subtitle || 'PLID 603012 Reseller Fulfillment')}</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:6px;">
+                          <a class="btn btn-live btn-sm" href="${esc(resolveItemResellerUrl(c))}" target="_blank" rel="noopener">Complete Order ↗</a>
+                          <button class="btn btn-danger btn-sm" onclick="window._sh.rmCart('${c.id}')">✕</button>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
                 </div>
-              </div>
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:1.1rem;font-weight:900;margin-bottom:14px;"><span>Total Due Today</span><span style="color:var(--green);">${money(finalTotal)}</span></div>
-              <button class="btn btn-live" style="width:100%;padding:12px;font-size:14px;" onclick="window._sh.checkout()">${finalTotal === 0 ? '✓ Activate Immediately via Promo ($0.00)' : ui.payMethod === 'official-checkout' ? 'Proceed to Official siraOS Website Payment (' + money(finalTotal) + ') →' : 'Pay ' + money(finalTotal) + ' from Wallet & Activate →'}</button>
+              ` : ''}
+
+              ${siraCart.length ? `
+                <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+                  <div class="field-lbl" style="margin:0;">siraOS Sovereign Hosting &amp; Wallet Items</div>
+                  ${siraCart.map((c) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><strong>${esc(c.title)}</strong><div style="font-size:11.4px;color:var(--muted);">${esc(c.subtitle || c.kind)}</div></div><div style="display:flex;align-items:center;gap:8px;"><strong>${money(c.price)}</strong><button class="btn btn-danger btn-sm" onclick="window._sh.rmCart('${c.id}')">✕</button></div></div>`).join('')}
+                </div>
+                <div style="display:flex;gap:8px;margin-bottom:12px;"><input id="promoInput" class="input" placeholder="Promo Code (SIRA20, FOUNDER50, SIRAFREE)" value="${esc(ui.promoCode)}" /><button class="btn" onclick="window._sh.applyPromo()">Apply</button></div>
+                ${ui.appliedPromo ? `<div class="pill pill-green" style="margin-bottom:12px;">✓ ${esc(ui.appliedPromo.code)}: ${esc(ui.appliedPromo.label)}</div>` : ''}
+                <div class="card-alt" style="margin-bottom:14px;">
+                  <div class="field-lbl">Settlement Method (Unified siraOS Payment Gateway)</div>
+                  <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+                    <label style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:8px;border-radius:10px;border:1px solid ${ui.payMethod === 'official-checkout' ? 'var(--accent)' : 'var(--border)'};"><span style="display:flex;align-items:center;gap:8px;"><input type="radio" name="pm" ${ui.payMethod === 'official-checkout' ? 'checked' : ''} onchange="window._sh.setPm('official-checkout')" /> ${paypalSvg()} <strong>Official siraOS Website Checkout</strong></span><span class="pill pill-blue">Stripe · PayPal · Crypto</span></label>
+                    <label style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:8px;border-radius:10px;border:1px solid ${ui.payMethod === 'wallet' ? 'var(--accent)' : 'var(--border)'};"><span style="display:flex;align-items:center;gap:8px;"><input type="radio" name="pm" ${ui.payMethod === 'wallet' ? 'checked' : ''} onchange="window._sh.setPm('wallet')" /> 💼 Instant Account Wallet Credit (${money(u.walletBalance)})</span></label>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:1.1rem;font-weight:900;margin-bottom:14px;"><span>Sovereign Checkout Total</span><span style="color:var(--green);">${money(siraTotal)}</span></div>
+                <button class="btn btn-live" style="width:100%;padding:12px;font-size:14px;" onclick="window._sh.checkout()">${siraTotal === 0 ? '✓ Activate Immediately via Promo ($0.00)' : ui.payMethod === 'official-checkout' ? 'Proceed to Official siraOS Website Payment (' + money(siraTotal) + ') →' : 'Pay ' + money(siraTotal) + ' from Wallet & Activate →'}</button>
+              ` : ''}
             `}
           </div>
         </div>
-      ` : ''}`;
+      `; })() : ''}`;
     }
 
     function render() {
@@ -5069,8 +5413,22 @@
       openTicket() { const s = document.getElementById('tktSubj')?.value.trim(); if (!s) return; curUser().tickets.unshift({ id: 'TKT-' + Math.floor(600 + Math.random() * 399), subject: s, status: 'Open', updated: new Date().toISOString().slice(0, 10) }); saveStore(); showToast('Support ticket submitted!'); render(); },
       toggleDomProp(domId, k, v) { const d = curUser().domains.find((x) => x.id === domId); d[k] = v; saveStore(); showToast('Updated ' + k); render(); },
       regenEpp(domId) { const d = curUser().domains.find((x) => x.id === domId); d.eppCode = 'SIRA-' + randHex(4) + '-' + randHex(4) + '-' + randHex(4); ui.showEpp = true; saveStore(); showToast('Generated new EPP Code'); render(); },
-      saveNs(domId) { const d = curUser().domains.find((x) => x.id === domId); const l = document.getElementById('nsInput').value.split(',').map((s) => s.trim()).filter(Boolean); if (l.length) { d.nameservers = l; saveStore(); showToast('Nameservers saved!'); render(); } },
-      resetNs(domId) { const d = curUser().domains.find((x) => x.id === domId); d.nameservers = ['ns1.sirahost.cloud', 'ns2.sirahost.cloud']; saveStore(); showToast('Restored default ns1/ns2.sirahost.cloud'); render(); },
+      saveNs(domId) { const d = curUser().domains.find((x) => x.id === domId); const l = document.getElementById('nsInput').value.split(',').map((s) => s.trim()).filter(Boolean); if (l.length) { d.nameservers = l; pushAudit(curUser(), 'Updated Authoritative Nameservers for ' + d.domain + ': ' + l.join(', '), 'dns'); saveStore(); showToast('Nameservers saved for ' + d.domain + ' — apply matching NS in GoDaddy DCC if changing registrar delegation!'); render(); } },
+      applyNsPreset(domId, preset) {
+        const d = curUser().domains.find((x) => x.id === domId);
+        if (!d) return;
+        const map = {
+          cloudflare: ['emma.ns.cloudflare.com', 'maciej.ns.cloudflare.com'],
+          godaddy: ['ns73.domaincontrol.com', 'ns74.domaincontrol.com'],
+          sirahost: ['ns1.sirahost.cloud', 'ns2.sirahost.cloud']
+        };
+        d.nameservers = map[preset] || map.sirahost;
+        pushAudit(curUser(), `Applied ${preset.toUpperCase()} Nameservers (${d.nameservers.join(', ')}) to ${d.domain}`, 'dns');
+        saveStore();
+        showToast(`✓ Applied ${preset.toUpperCase()} Nameservers (${d.nameservers.join(' · ')})!`);
+        render();
+      },
+      resetNs(domId) { window._sh.applyNsPreset(domId, 'sirahost'); },
       addDnsRec(domId) { const d = curUser().domains.find((x) => x.id === domId); const v = document.getElementById('dnsVal').value.trim(); if (!v) return; const t = document.getElementById('dnsType').value; d.dnsRecords.push({ id: 'r-' + Date.now(), type: t, name: document.getElementById('dnsName').value.trim() || '@', value: v, ttl: Number(document.getElementById('dnsTtl').value) || 300, proxied: Boolean(d.cloudflare?.linked && d.cloudflare?.proxyEnabled !== false && ['A','AAAA','CNAME'].includes(t)) }); saveStore(); render(); },
       delDnsRec(domId, rid) { const d = curUser().domains.find((x) => x.id === domId); d.dnsRecords = d.dnsRecords.filter((r) => r.id !== rid); saveStore(); render(); },
       toggleRecProxy(domId, rid) { const d = curUser().domains.find((x) => x.id === domId); const r = d.dnsRecords.find((x) => x.id === rid); if (r) { r.proxied = !r.proxied; saveStore(); showToast(r.proxied ? 'Enabled Cloudflare Orange-Cloud Proxy on ' + r.name : 'Switched ' + r.name + ' to DNS Only'); render(); } },
@@ -5231,8 +5589,20 @@
       delFwd(domId, fid) { const d = curUser().domains.find((x) => x.id === domId); d.emailForwarders = d.emailForwarders.filter((x) => x.id !== fid); saveStore(); render(); },
       addRedir(domId) { const d = curUser().domains.find((x) => x.id === domId); const t = document.getElementById('rdTarget').value.trim(); if (!t) return; d.redirects.unshift({ id: 'rd-' + Date.now(), code: document.getElementById('rdCode').value, target: t }); saveStore(); render(); },
       delRedir(domId, rid) { const d = curUser().domains.find((x) => x.id === domId); d.redirects = d.redirects.filter((x) => x.id !== rid); saveStore(); render(); },
-      addSub(domId) { const d = curUser().domains.find((x) => x.id === domId); const h = document.getElementById('subHost').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, ''); if (!h) return; d.subdomains.unshift({ id: 's-' + Date.now(), host: h, fqdn: h + '.' + d.domain, target: '/public_html/' + h }); d.dnsRecords.push({ id: 'rs-' + Date.now(), type: 'CNAME', name: h, value: d.domain + '.', ttl: 300 }); saveStore(); render(); },
-      delSub(domId, sid) { const d = curUser().domains.find((x) => x.id === domId); d.subdomains = d.subdomains.filter((x) => x.id !== sid); saveStore(); render(); },
+      addSub(domId) {
+        const d = curUser().domains.find((x) => x.id === domId);
+        const h = (document.getElementById('subHost')?.value || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+        if (!h) return showToast('Enter a subdomain host (e.g. shop, domains, portal).');
+        const tgt = (document.getElementById('subTarget')?.value || '').trim() || (d.domain + '.');
+        const recType = /^\d{1,3}(\.\d{1,3}){3}$/.test(tgt) ? 'A' : 'CNAME';
+        d.subdomains.unshift({ id: 's-' + Date.now(), host: h, fqdn: h + '.' + d.domain, target: tgt });
+        d.dnsRecords.push({ id: 'rs-' + Date.now(), type: recType, name: h, value: tgt, ttl: 300, proxied: Boolean(d.cloudflare?.linked && recType === 'CNAME' && !/secureserver\.net/i.test(tgt)) });
+        pushAudit(curUser(), `Created subdomain ${h}.${d.domain} (${recType} → ${tgt})`, 'dns');
+        saveStore();
+        showToast(`✓ Created ${h}.${d.domain} & synced ${recType} DNS record!`);
+        render();
+      },
+      delSub(domId, sid) { const d = curUser().domains.find((x) => x.id === domId); const sub = d.subdomains.find((x) => x.id === sid); d.subdomains = d.subdomains.filter((x) => x.id !== sid); if (sub) d.dnsRecords = d.dnsRecords.filter((r) => !(r.name === sub.host && (r.type === 'CNAME' || r.type === 'A'))); saveStore(); showToast('Removed subdomain' + (sub ? ' ' + sub.fqdn : '')); render(); },
       selectFile(idx) { ui.activeFileIdx = idx; render(); },
       saveFile(domId) { const d = curUser().domains.find((x) => x.id === domId); const val = document.getElementById('fileEditorArea').value; if (d.files[ui.activeFileIdx]) { d.files[ui.activeFileIdx].content = val; d.files[ui.activeFileIdx].size = val.length; saveStore(); showToast('Saved ' + d.files[ui.activeFileIdx].name); render(); } },
       restoreDefaultIndex(domId) { const d = curUser().domains.find((x) => x.id === domId); const h = buildBrandedDefaultIndex(d.domain, d.nameservers); d.files[0] = { name: 'index.html', size: h.length, content: h }; ui.activeFileIdx = 0; saveStore(); showToast('Restored branded SiraHost default showcase index.html!'); render(); },
@@ -5519,6 +5889,70 @@
       cpDelCron(domId, id) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.cronJobs = cp.cronJobs.filter((x) => x.id !== id); saveStore(); render(); },
       cpTrackDns(domId) { const d = curUser().domains.find((x) => x.id === domId); ui.cpDnsOut = 'Track DNS Trace: ' + d.domain + '\nAuthoritative NS: ' + d.nameservers.join(', ') + '\nRecords: ' + d.dnsRecords.length + ' active · DNSSEC: ' + (d.dnssecEnabled ? 'SIGNED (Alg 13)' : 'OFF') + ' · Cloudflare: ' + (d.cloudflare?.linked ? 'LINKED' : 'Direct SiraHost'); showToast('Track DNS trace complete!'); render(); },
       cpSaveErr(domId) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.errorPages['404'] = document.getElementById('cpErr404')?.value || '404 Not Found'; saveStore(); showToast('Saved custom Error Pages!'); render(); },
+      toast(msg) { showToast(msg); },
+      openWebmail(domId, addr) {
+        const u = curUser();
+        const d = u?.domains.find((x) => x.id === domId);
+        if (!d) return showToast('Select a domain first.');
+        if (!isDomainEmailEnabled(u, d)) {
+          ui.activeDomainId = d.id;
+          ui.domainSubTab = 'databases';
+          showToast(`No active email service on ${d.domain} yet — order & auto-enable Microsoft 365 Email right here!`);
+          render();
+          return;
+        }
+        const provider = d.emailProvider || d.emailPlanTier || 'SiraMail Suite';
+        ui.webmailModal = {
+          domId: d.id,
+          domain: d.domain,
+          address: addr || (d.mailboxes?.[0]?.address) || ('admin@' + d.domain),
+          provider
+        };
+        pushAudit(u, `Opened SiraWebmail Pro session for ${ui.webmailModal.address} (${provider})`, 'mail');
+        saveStore();
+        showToast(`🌐 SiraWebmail Pro ready for ${ui.webmailModal.address}!`);
+        render();
+      },
+      closeWebmail() { ui.webmailModal = null; render(); },
+      async activateM365ForDomain(domId, mode) {
+        const u = curUser();
+        const d = u?.domains.find((x) => x.id === domId);
+        if (!d) return;
+        const isM365 = mode !== 'pro-email';
+        const providerLabel = isM365 ? 'Microsoft 365' : 'Professional Email';
+        if (isM365) {
+          window._sh.applyDnsPreset(domId, 'microsoft-365', true);
+        } else {
+          d.dnsRecords = d.dnsRecords.filter((r) => !(r.type === 'MX' && r.name === '@'));
+          d.dnsRecords.push(
+            { id: 'gd-mx1-' + Date.now(), type: 'MX', name: '@', value: '0 smtp.secureserver.net.', ttl: 3600 },
+            { id: 'gd-mx2-' + Date.now(), type: 'MX', name: '@', value: '10 mailstore1.secureserver.net.', ttl: 3600 },
+            { id: 'gd-spf-' + Date.now(), type: 'TXT', name: '@', value: 'v=spf1 include:secureserver.net -all', ttl: 3600 }
+          );
+        }
+        d.emailSuiteEnabled = true;
+        d.emailSuiteOverrideByAdmin = true;
+        d.emailProvider = providerLabel;
+        d.emailPlanTier = `${providerLabel} (GoDaddy SiraDomains PLID 603012 · Active)`;
+        const cp = ensureDomainCpanel(d);
+        cp.emailRouting = 'remote';
+        const defAddr = (u.email && u.email.endsWith('@' + d.domain)) ? u.email : ('admin@' + d.domain);
+        if (!d.mailboxes.some((m) => m.address.toLowerCase() === defAddr.toLowerCase())) {
+          d.mailboxes.unshift({ address: defAddr, quotaMb: isM365 ? 51200 : 10240, usedMb: 0, hasPassword: true, provider: providerLabel, createdAt: new Date().toISOString().slice(0, 10) });
+        }
+        pushAudit(u, `Activated ${providerLabel} (PLID 603012) on ${d.domain} & auto-configured MX/SPF/DMARC DNS`, 'mail');
+        saveStore();
+        showToast(`✓ ${providerLabel} enabled on ${d.domain} & Exchange/MX/SPF DNS auto-configured! Verifying live DNS…`);
+        render();
+        try {
+          const vResp = await fetch(`${SIRAHOST_EDGE_API}/api/sirahost/verify-email-dns?domain=${encodeURIComponent(d.domain)}`).then((r) => r.json());
+          if (vResp && vResp.ok) {
+            showToast(vResp.mxReady
+              ? `✓ Live DNS confirmed MX active on ${d.domain} (${vResp.mailProvider})!`
+              : `✓ ${providerLabel} active in SiraPanel — ensure your Cloudflare/GoDaddy zone reflects the new MX records.`);
+          }
+        } catch (_) {}
+      },
       saveProvider(pid) { const u = curUser(); u.providerConfigs = u.providerConfigs || {}; u.providerConfigs[pid] = { endpoint: document.getElementById('ep-' + pid).value.trim(), username: document.getElementById('un-' + pid).value.trim(), apiKey: document.getElementById('ak-' + pid).value.trim(), saved: true }; saveStore(); showToast('Saved API configuration for ' + pid + '!'); render(); },
       async testProvider(pid) {
         const cfg = (curUser().providerConfigs || {})[pid];
@@ -5543,6 +5977,43 @@
         }
       }
     };
+
+    // Seamless Auto-SSO when embedded inside Sir A Account Central Control Panel (?embed=account) or navigated from unified login (?autologin=1)
+    (function autoSsoFromSirAAccount() {
+      try {
+        const sp = new URLSearchParams(location.search);
+        const wantAuto = IS_ACCOUNT_EMBED || sp.get('autologin') === '1';
+        if (!wantAuto) return;
+        const rawSess = localStorage.getItem('siraos_auth_session_v1');
+        const sess = rawSess ? JSON.parse(rawSess) : null;
+        if (!sess || !sess.email) return;
+        const em = String(sess.email).trim().toLowerCase();
+        if (em === WEBMASTER_EMAIL || sess.tier === 'elevated') {
+          if (!store.accounts[WEBMASTER_EMAIL]) {
+            store.accounts[WEBMASTER_EMAIL] = createPresetAccount('whm', WEBMASTER_EMAIL, 'Nosakhare Alex Usiomoifo (Sir A)');
+          }
+          store.user = WEBMASTER_EMAIL;
+          ui.impersonatedFromRoot = false;
+          ui.impersonatedEmail = '';
+          ui.tab = sp.get('tab') || 'dashboard';
+          saveStore();
+          return;
+        }
+        if (!store.accounts[em]) {
+          const newAcc = createPresetAccount('domain-only', em, sess.name || em.split('@')[0]);
+          newAcc.company = sess.company || sess.name || em.split('@')[0];
+          newAcc.planName = 'Unified Sir A Cloud & SiraDomains Workspace';
+          newAcc.domains = [];
+          newAcc.invoices = [];
+          newAcc.tickets = [];
+          newAcc.mustChangePassword = false;
+          store.accounts[em] = newAcc;
+        }
+        store.user = em;
+        ui.tab = sp.get('tab') || 'dashboard';
+        saveStore();
+      } catch (_) {}
+    })();
 
     render();
   })();

@@ -16,54 +16,67 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/siraos-bright.css?v=13.26">
+  <link rel="stylesheet" href="../assets/siraos-bright.css?v=13.28">
   <style>
-    body { background: #f4f7fc; }
+    body { background: radial-gradient(920px 440px at 8% 0%, rgba(0, 82, 255, 0.06), transparent 60%), radial-gradient(820px 400px at 95% 4%, rgba(14, 165, 233, 0.06), transparent 58%), #f4f7fc; }
+    body.embed-sirahost { background: #f4f7fc; }
+    body.embed-sirahost .site-header, body.embed-sirahost .site-footer { display: none !important; }
+    body.embed-sirahost .acc-stage { padding: 18px 0 28px; min-height: 100vh; }
+    body.embed-sirahost .wrap { max-width: 100%; padding-left: 16px; padding-right: 16px; }
     .acc-stage { padding: 108px 0 76px; min-height: calc(100vh - 280px); }
-    .auth-shell { max-width: 490px; margin: 0 auto; background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.11); border-radius: 28px; padding: 34px 32px; box-shadow: 0 26px 64px -26px rgba(0, 20, 53, 0.20); }
+    .auth-shell { max-width: 490px; margin: 0 auto; background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.10); border-radius: 28px; padding: 34px 32px; box-shadow: 0 28px 70px -26px rgba(0, 20, 53, 0.20), 0 1px 3px rgba(0, 20, 53, 0.05); }
     .auth-brand-top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: 999px; background: #eef3fb; margin-bottom: 20px; }
     .auth-tab { border: 0; border-radius: 999px; padding: 10px 14px; font-weight: 800; font-size: 0.86rem; background: transparent; color: var(--muted); cursor: pointer; transition: all .16s ease; }
     .auth-tab.active { background: #ffffff; color: #001435; box-shadow: 0 6px 16px rgba(0, 20, 53, 0.10); }
+    .auth-mode-switch-row { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 14px; padding-top: 13px; border-top: 1px solid rgba(0, 20, 53, 0.08); font-size: 0.8rem; color: var(--muted); }
+    .auth-mode-switch-btn { border: 0; background: none; padding: 0; font: inherit; font-weight: 800; color: #0052ff; cursor: pointer; text-decoration: none; }
+    .auth-mode-switch-btn:hover { text-decoration: underline; }
     .auth-err { display: none; padding: 11px 14px; border-radius: 12px; background: #fff1f2; border: 1px solid #fecdd3; color: #b91c1c; font-size: 0.83rem; font-weight: 700; margin-bottom: 14px; }
-    .acc-member-grid { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 24px; align-items: start; }
-    .acc-rail { background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.10); border-radius: 24px; padding: 22px; box-shadow: var(--shadow-sm); }
-    .acc-av-circle { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #003087, #0052ff); color: #ffffff; font-family: var(--font-display); font-weight: 900; font-size: 1.2rem; display: grid; place-items: center; flex-shrink: 0; }
-    .acc-nav-btn { width: 100%; border: 0; background: transparent; text-align: left; padding: 11px 14px; border-radius: 12px; font-weight: 700; font-size: 0.88rem; color: #1a2947; cursor: pointer; transition: all .15s ease; }
-    .acc-nav-btn:hover { background: #f1f5fb; color: #001435; }
-    .acc-nav-btn.active { background: #001435; color: #ffffff; }
-    .acc-hero-card { background: linear-gradient(135deg, #001435 0%, #003087 65%, #0052ff 100%); color: #ffffff; border-radius: 24px; padding: 26px 28px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .acc-hero-card h2 { color: #ffffff; margin: 0 0 6px; font-size: 1.55rem; }
+    .acc-member-grid { display: grid; grid-template-columns: minmax(0, 286px) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .acc-rail { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px); border: 1px solid rgba(0, 20, 53, 0.09); border-radius: 24px; padding: 22px; box-shadow: 0 18px 46px -28px rgba(0, 20, 53, 0.18); position: sticky; top: 92px; }
+    .acc-av-circle { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #003087, #0052ff); color: #ffffff; font-family: var(--font-display); font-weight: 900; font-size: 1.2rem; display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 10px 22px -10px rgba(0, 82, 255, 0.55); }
+    .acc-nav-btn { width: 100%; border: 0; background: transparent; text-align: left; padding: 11px 14px; border-radius: 13px; font-weight: 700; font-size: 0.87rem; color: #1a2947; cursor: pointer; transition: all .15s ease; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .acc-nav-btn:hover { background: #f0f5ff; color: #001435; }
+    .acc-nav-btn.active { background: linear-gradient(135deg, #001435, #003087); color: #ffffff; box-shadow: 0 10px 24px -12px rgba(0, 48, 135, 0.55); }
+    .acc-hero-card { background: linear-gradient(130deg, #001435 0%, #003087 60%, #0052ff 100%); color: #ffffff; border-radius: 26px; padding: 28px 30px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; box-shadow: 0 24px 56px -26px rgba(0, 48, 135, 0.45); }
+    .acc-hero-card h2 { color: #ffffff; margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.025em; }
     .acc-hero-card p { color: rgba(235, 243, 255, 0.88); margin: 0; font-size: 0.9rem; }
     .acc-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 14px; margin-bottom: 20px; }
-    .acc-kpi-tile { background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.09); border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow-xs); }
-    .acc-kpi-tile strong { display: block; font-family: var(--font-display); font-size: 1.75rem; color: #001435; }
+    .acc-kpi-tile { background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.08); border-radius: 20px; padding: 19px 21px; box-shadow: 0 12px 30px -22px rgba(0, 20, 53, 0.16); transition: transform .16s ease, border-color .16s ease; }
+    .acc-kpi-tile:hover { transform: translateY(-2px); border-color: rgba(0, 82, 255, 0.25); }
+    .acc-kpi-tile strong { display: block; font-family: var(--font-display); font-size: 1.78rem; color: #001435; font-variant-numeric: tabular-nums; }
     .acc-kpi-tile span { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
-    .acc-panel-card { background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.09); border-radius: 22px; padding: 24px; box-shadow: var(--shadow-xs); }
+    .acc-panel-card { background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.09); border-radius: 22px; padding: 24px; box-shadow: 0 14px 36px -26px rgba(0, 20, 53, 0.16); }
     .acc-row-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 13px 16px; border-radius: 14px; background: #f7f9fd; border: 1px solid rgba(0, 20, 53, 0.08); margin-bottom: 10px; }
     .acc-pill { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; background: #eef3fb; color: #003087; }
     .acc-pill.ok { background: #ecfdf5; color: #047857; }
     .acc-empty-box { text-align: center; padding: 30px 18px; background: #f8fafd; border: 1px dashed rgba(0, 20, 53, 0.16); border-radius: 18px; }
     .acc-empty-box p { color: var(--muted); font-size: 0.88rem; margin: 6px auto 16px; max-width: 460px; }
+    .hosting-embed-shell { background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.10); border-radius: 24px; overflow: hidden; box-shadow: 0 22px 54px -28px rgba(0, 20, 53, 0.22); }
+    .hosting-embed-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 20px; background: linear-gradient(125deg, #04132e 0%, #082864 62%, #0052ff 100%); color: #ffffff; }
+    .hosting-embed-iframe { width: 100%; height: 840px; border: 0; display: block; background: #f5f7fb; }
 
     /* Elevated Online Control Center Layout */
-    .ctrl-shell { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 24px; align-items: start; }
-    .ctrl-sidebar { background: #040d24; color: #ffffff; border-radius: 24px; padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 24px 60px -22px rgba(4, 13, 36, 0.45); }
-    .ctrl-id-card { padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); }
+    .ctrl-shell { display: grid; grid-template-columns: minmax(0, 276px) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .ctrl-sidebar { background: linear-gradient(180deg, #040d24 0%, #07193f 100%); color: #ffffff; border-radius: 24px; padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 26px 64px -22px rgba(4, 13, 36, 0.48); position: sticky; top: 92px; }
+    .ctrl-id-card { padding: 15px; border-radius: 16px; background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.15); }
     .ctrl-nav { display: flex; flex-direction: column; gap: 5px; }
-    .ctrl-nav-btn { width: 100%; border: 0; background: transparent; color: rgba(255, 255, 255, 0.80); text-align: left; padding: 10px 13px; border-radius: 12px; font-size: 0.83rem; font-weight: 700; cursor: pointer; transition: all .15s ease; }
+    .ctrl-nav-btn { width: 100%; border: 0; background: transparent; color: rgba(255, 255, 255, 0.82); text-align: left; padding: 10px 13px; border-radius: 12px; font-size: 0.83rem; font-weight: 700; cursor: pointer; transition: all .15s ease; }
     .ctrl-nav-btn:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
-    .ctrl-nav-btn.active { background: #0052ff; color: #ffffff; box-shadow: 0 8px 20px -6px rgba(0, 82, 255, 0.55); }
+    .ctrl-nav-btn.active { background: linear-gradient(135deg, #0052ff, #0ea5e9); color: #ffffff; box-shadow: 0 8px 22px -6px rgba(0, 82, 255, 0.58); }
     .ctrl-main { min-width: 0; }
-    .ctrl-topbar { background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.10); border-radius: 20px; padding: 18px 22px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; box-shadow: var(--shadow-xs); }
-    .ctrl-card { background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.10); border-radius: 22px; padding: 22px 24px; margin-bottom: 18px; box-shadow: var(--shadow-xs); }
+    .ctrl-topbar { background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.09); border-radius: 22px; padding: 20px 24px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; box-shadow: 0 14px 36px -26px rgba(0, 20, 53, 0.18); }
+    .ctrl-card { background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.09); border-radius: 22px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 14px 34px -26px rgba(0, 20, 53, 0.15); }
     .ctrl-card h3 { margin: 0 0 14px; font-size: 1.18rem; color: #001435; }
     .ctrl-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     .ctrl-card-head h3 { margin: 0; }
     .boot-preview-stage { border-radius: 18px; padding: 26px 20px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.14); }
     @media (max-width: 960px) {
       .acc-member-grid, .ctrl-shell { grid-template-columns: 1fr; }
+      .acc-rail, .ctrl-sidebar { position: static; }
       .auth-shell { padding: 24px 20px; }
+      .hosting-embed-iframe { height: 700px; }
     }
     @media print {
       .site-header, .site-footer, .sira-chat-dock, .sira-chat-launcher, .acc-rail, .ctrl-sidebar { display: none !important; }
@@ -109,8 +122,8 @@
           <div class="auth-brand-top">
             <img src="../media/brand/sira-os-mark-black.svg?v=10.16" alt="siraOS" width="38" height="38">
             <div>
-              <h1 style="font-size:1.45rem;margin:0;color:#001435;">Sir A Account</h1>
-              <div style="font-size:0.82rem;color:var(--muted);font-weight:600;">Licenses, siraCloud Vault, Orders &amp; Security</div>
+              <h1 id="authCardHeading" style="font-size:1.45rem;margin:0;color:#001435;">Sir A Account</h1>
+              <div id="authCardSub" style="font-size:0.82rem;color:var(--muted);font-weight:600;">Licenses, siraCloud Vault, Orders &amp; Security</div>
             </div>
           </div>
 
@@ -133,7 +146,11 @@
               </div>
             </div>
             <button type="submit" id="btnSignInSubmit" class="btn btn-primary btn-block" style="margin-top:16px;">Sign In →</button>
-            <p style="text-align:center;font-size:0.78rem;color:var(--muted);margin:14px 0 0;">Protected with end-to-end encrypted authentication · Zero third-party trackers.</p>
+            <div class="auth-mode-switch-row">
+              <span id="authScopePrompt">Managing a Domain or Web Hosting?</span>
+              <button type="button" class="auth-mode-switch-btn" id="btnToggleHostingScope">Domain &amp; Web Hosting Login →</button>
+            </div>
+            <p style="text-align:center;font-size:0.78rem;color:var(--muted);margin:10px 0 0;">Protected with end-to-end encrypted authentication · Zero third-party trackers.</p>
           </form>
 
           <form id="siraRegisterForm" style="display:none;" novalidate>
@@ -172,11 +189,12 @@
               </div>
             </div>
             <div style="display:flex;flex-direction:column;gap:4px;">
-              <button type="button" class="acc-nav-btn active" data-mtab="overview">Account Overview</button>
-              <button type="button" class="acc-nav-btn" data-mtab="custom-email">✉ Custom Domain Email</button>
-              <button type="button" class="acc-nav-btn" data-mtab="licenses">Licenses &amp; Software</button>
-              <button type="button" class="acc-nav-btn" data-mtab="orders">Order History</button>
-              <button type="button" class="acc-nav-btn" data-mtab="profile">Profile &amp; Security</button>
+              <button type="button" class="acc-nav-btn active" data-mtab="overview"><span>Account Overview</span></button>
+              <button type="button" class="acc-nav-btn" data-mtab="hosting-hub"><span>🌐 Domains, Hosting &amp; Backend</span></button>
+              <button type="button" class="acc-nav-btn" data-mtab="custom-email"><span>✉ Custom Domain Email</span></button>
+              <button type="button" class="acc-nav-btn" data-mtab="licenses"><span>Licenses &amp; Software</span></button>
+              <button type="button" class="acc-nav-btn" data-mtab="orders"><span>Order History</span></button>
+              <button type="button" class="acc-nav-btn" data-mtab="profile"><span>Profile &amp; Security</span></button>
             </div>
             <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px;">
               <button type="button" class="btn btn-outline btn-sm btn-block" onclick="window.SiraPlatform?.openChat()">1Passport Support Desk</button>
@@ -203,15 +221,19 @@
                 <div class="acc-kpi-tile"><strong>10.0.0</strong><span>Latest siraOS LTS Release</span></div>
               </div>
               <div class="acc-panel-card">
-                <h3 style="margin:0 0 12px;font-size:1.15rem;">Quick Downloads &amp; Activation</h3>
+                <h3 style="margin:0 0 12px;font-size:1.15rem;">Central Control Panel — Quick Access</h3>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                  <a class="btn btn-primary btn-sm" href="https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso">⬇ Download siraOS 10 Kibo (10.0.7 LTS) ISO</a>
+                  <button type="button" class="btn btn-primary btn-sm" id="mBtnOpenHostingHub">🌐 Open Domains, Hosting &amp; Web Backend</button>
                   <button type="button" class="btn btn-emerald btn-sm" id="mBtnOpenCustomEmail">✉ Set Up Custom Domain Email (Buy or Connect)</button>
-                  <a class="btn btn-outline btn-sm" href="../hosting/">🌐 SiraHost Control Panel</a>
+                  <a class="btn btn-outline btn-sm" href="https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso">⬇ Download siraOS 10 Kibo ISO</a>
                   <a class="btn btn-outline btn-sm" href="../onepassport/">Launch ONE Passport</a>
                   <a class="btn btn-outline btn-sm" href="../pricing/#suites">Explore Cloud &amp; Studio Suites</a>
                 </div>
               </div>
+            </div>
+
+            <div class="member-pane" id="mpane-hosting-hub" style="display:none;">
+              <div id="mHostingHubMount"></div>
             </div>
 
             <div class="member-pane" id="mpane-custom-email" style="display:none;">
@@ -312,9 +334,9 @@
     </div>
   </footer>
 
-  <script src="../assets/siraos-commerce.js?v=13.22"></script>
+  <script src="../assets/siraos-commerce.js?v=13.28"></script>
   <script src="../assets/siraos-platform-ui.js?v=13.22"></script>
-  <script src="../assets/siraos-account-core.js?v=10.21"></script>
+  <script src="../assets/siraos-account-core.js?v=10.22"></script>
   <script>
     document.getElementById('accMenuToggle')?.addEventListener('click', () => {
       document.getElementById('mainNav')?.classList.toggle('open');

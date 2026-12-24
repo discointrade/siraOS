@@ -438,7 +438,7 @@
             regionalKey: 'ng-instant',
             name: 'OPay & Instant NIBSS / Moniepoint Transfer',
             shortName: 'Instant ₦ Transfer',
-            badge: '★ #1 Recommended in Nigeria',
+            badge: '★ #1 in Nigeria',
             subtitle: '0% FX fee · Instant Naira bank transfer (Moniepoint / OPay / GTB / Access / Zenith) with automated receipt verification',
             icon: 'media/brand/opay.svg',
             icons: ['media/brand/opay.svg', 'media/brand/paystack.svg', 'media/brand/bank_wire.svg'],
@@ -467,7 +467,7 @@
             localCurrency: 'NGN',
             active: true
           },
-          { ...G_CRYPTO, badge: '★ Popular in NG · Zero FX Limit', subtitle: 'USDT (TRC-20) · USDC · BTC · ETH · SOL — Instant borderless settlement' },
+          { ...G_CRYPTO, badge: '★ Popular in NG', subtitle: 'USDT (TRC-20) · USDC · BTC · ETH · SOL — Instant borderless settlement' },
           { ...G_PRIMARY_CARD, badge: `USD Intl Card · ${pm.label}` },
           { ...G_PAYPAL, badge: 'Global USD PayPal' }
         ]
@@ -493,7 +493,7 @@
             regionalKey: 'africa-momo',
             name: mpesaTitle,
             shortName: cc === 'KE' ? 'M-Pesa / Flutterwave' : 'Flutterwave / MoMo',
-            badge: `★ #1 Recommended in ${meta.name}`,
+            badge: `★ #1 in ${meta.name}`,
             subtitle: `Pay in ${localCode} via Mobile Money, Instant EFT, or regional Visa/Mastercard`,
             icon: cc === 'KE' ? 'media/brand/mpesa.svg' : 'media/brand/flutterwave.svg',
             icons: ['media/brand/flutterwave.svg', 'media/brand/mpesa.svg', 'media/brand/visa.svg', 'media/brand/mastercard.svg'],
@@ -521,9 +521,9 @@
         defaultTab: hasPrimaryCard ? 'square' : 'paypal',
         defaultSubRail: 'card',
         gateways: [
-          { ...G_PRIMARY_CARD, badge: `★ #1 Recommended in UK (${pm.label})`, recommended: hasPrimaryCard },
+          { ...G_PRIMARY_CARD, badge: `★ #1 in UK · ${pm.label}`, recommended: hasPrimaryCard },
           { ...G_WALLETS, badge: 'Instant Biometric' },
-          { ...G_PAYPAL, name: 'PayPal UK Express', badge: hasPrimaryCard ? 'Popular in UK' : '★ #1 Recommended in UK', recommended: !hasPrimaryCard },
+          { ...G_PAYPAL, name: 'PayPal UK Express', badge: hasPrimaryCard ? 'Popular in UK' : '★ #1 in UK', recommended: !hasPrimaryCard },
           {
             id: 'uk-faster',
             tab: 'regional',
@@ -555,7 +555,7 @@
         defaultTab: hasPrimaryCard ? 'square' : 'paypal',
         defaultSubRail: 'card',
         gateways: [
-          { ...G_PRIMARY_CARD, badge: `★ #1 Recommended in ${meta.name} (${pm.label})`, recommended: hasPrimaryCard },
+          { ...G_PRIMARY_CARD, badge: `★ #1 in ${cc} · ${pm.label}`, recommended: hasPrimaryCard },
           { ...G_WALLETS },
           {
             id: 'sepa-eu',
@@ -595,7 +595,7 @@
             regionalKey: 'upi-in',
             name: 'UPI Instant / IMPS Settlement (INR ₹)',
             shortName: 'UPI Instant',
-            badge: '★ #1 Recommended in India',
+            badge: '★ #1 in India',
             subtitle: 'GPay · PhonePe · Paytm · BHIM UPI instant verification in ₹ INR',
             icon: 'media/brand/upi.svg',
             icons: ['media/brand/upi.svg', 'media/brand/google_pay.svg'],
@@ -629,7 +629,7 @@
             regionalKey: 'pix-br',
             name: 'PIX Instant 24/7 Settlement (BRL R$)',
             shortName: 'PIX Instant',
-            badge: '★ #1 Recommended in Brazil',
+            badge: '★ #1 in Brazil',
             subtitle: 'Zero-fee Banco Central PIX QR & instant license release',
             icon: 'media/brand/pix.svg',
             icons: ['media/brand/pix.svg', 'media/brand/bank_wire.svg'],
@@ -657,9 +657,9 @@
       defaultTab: hasPrimaryCard ? 'square' : 'paypal',
       defaultSubRail: 'card',
       gateways: [
-        { ...G_PRIMARY_CARD, badge: `★ #1 Recommended in ${meta.name} (${pm.label})`, recommended: hasPrimaryCard },
+        { ...G_PRIMARY_CARD, badge: `★ #1 in ${cc} · ${pm.label}`, recommended: hasPrimaryCard },
         { ...G_WALLETS, badge: '1-Tap Biometric' },
-        { ...G_PAYPAL, badge: hasPrimaryCard ? 'Instant Express' : `★ #1 Recommended in ${meta.name}`, recommended: !hasPrimaryCard },
+        { ...G_PAYPAL, badge: hasPrimaryCard ? 'Instant Express' : `★ #1 in ${cc}`, recommended: !hasPrimaryCard },
         { ...G_CRYPTO, badge: 'Live Spot Rates' },
         {
           id: 'wire-ach',

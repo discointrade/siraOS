@@ -8,7 +8,75 @@
   const SESSION_KEY = 'siraos_auth_session_v1';
   const USERS_KEY = 'siraos_local_users_v2';
   const WORKSPACE_KEY = 'siraos_priv_workspace_v4';
+  const SIRAHOST_STORE_KEY = 'sirahost_customer_portal_v4';
   const AUTH_SALT = 'siraOS-v10-enclave-auth-salt-2026';
+  const IS_SIRAHOST_EMBED = (() => {
+    try { return new URLSearchParams(window.location.search).get('embed') === 'sirahost'; } catch (_) { return false; }
+  })();
+  if (IS_SIRAHOST_EMBED) document.body.classList.add('embed-sirahost');
+
+  // Matching lightweight hash used by SiraHost Control Panel for silent cross-portal account detection
+  function siraHostHashStr(s) {
+    let h = 2166136261;
+    const str = String(s || '');
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return 'sh_' + (h >>> 0).toString(16);
+  }
+
+  function findSiraHostAccount(email, password) {
+    try {
+      const raw = localStorage.getItem(SIRAHOST_STORE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const acc = parsed?.accounts?.[email];
+        if (acc) {
+          if (!acc.passwordHash || acc.passwordHash === siraHostHashStr(password)) {
+            parsed.user = email;
+            localStorage.setItem(SIRAHOST_STORE_KEY, JSON.stringify(parsed));
+            return { email: acc.email || email, name: acc.name || acc.company || email.split('@')[0], company: acc.company || '', tier: acc.isRootAdmin ? 'elevated' : 'member', isHostingAccount: true };
+          }
+          return { mismatch: true };
+        }
+      }
+      // Also recognize built-in Unique Eye Centre institutional hosting login seamlessly
+      if (email === 'uniqueeyecustomerservice@gmail.com' && password === 'uniqueeyeweb2026') {
+        return { email, name: 'Dr. Joe Owie, OD, FNOA', company: 'Unique Eye Centre Limited', tier: 'member', isHostingAccount: true };
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function renderEmbeddedHostingHub(mountEl, sess) {
+    if (!mountEl || !sess) return;
+    const targetSrc = '../hosting/?embed=account&autologin=1';
+    mountEl.innerHTML = `
+      <div class="hosting-embed-shell">
+        <div class="hosting-embed-bar">
+          <div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:4px;">
+              <span class="acc-pill" style="background:rgba(16,185,129,0.22);color:#6ee7b7;">● CENTRAL CONTROL PANEL · AUTO-SSO ACTIVE</span>
+              <span class="acc-pill" style="background:rgba(255,255,255,0.16);color:#e0f2fe;">SIRADOMAINS (PLID 603012 · 40% PARTNER MARKUP)</span>
+            </div>
+            <strong style="font-size:1.08rem;color:#ffffff;display:block;">Domains, SiraPanel Web Hosting, Microsoft 365 &amp; Website Backends</strong>
+            <div style="font-size:0.78rem;color:rgba(226,238,255,0.88);">Signed in seamlessly as <strong>${esc(sess.email)}</strong> — manage every domain, Cloudflare/GoDaddy DNS zone, SSL certificate, Microsoft 365 mailbox, and embedded web backend from one workspace.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-white-glow btn-sm" href="${esc(GODADDY_RESELLER.storefrontUrl)}" target="_blank" rel="noopener">🛒 SiraDomains Store ↗</a>
+            <a class="btn btn-glass-light btn-sm" href="../hosting/?autologin=1" target="_blank" rel="noopener">↗ Open Fullscreen</a>
+          </div>
+        </div>
+        <iframe
+          class="hosting-embed-iframe"
+          src="${targetSrc}"
+          title="SiraHost Cloud & SiraPanel Central Control Panel"
+          allow="clipboard-read; clipboard-write"
+        ></iframe>
+      </div>
+    `;
+  }
   const DEFAULT_ID_HASH = 'c4a92cebc1eb6b65c4f17b4e0d12a5d02c315711225a5609da9e16850fdf176f';
   const DEFAULT_CRED_HASH = '0fc7527f6151eaf514cbdc0bebd89e52ef7783964523cdef88c8ccb30e4225a6';
   const API_BASE = 'https://sir-a-studio-payments.discointrade-378.workers.dev';
@@ -563,11 +631,14 @@
     try { localStorage.setItem(USERS_KEY, JSON.stringify(u)); } catch (_) {}
   }
 
-  /* ---------- Cryptographic Unified Sign-In (Regular Customers & Stealth Privileged Session) ---------- */
-  async function signIn(emailRaw, passwordRaw) {
+  /* ---------- Cryptographic Unified Sign-In (Regular Customers, Domain/Hosting Accounts & Stealth Privileged Session) ---------- */
+  let authLoginScope = 'sira'; // 'sira' | 'hosting'
+
+  async function signIn(emailRaw, passwordRaw, scopeOverride) {
     const email = String(emailRaw || '').trim().toLowerCase();
     const password = String(passwordRaw || '');
-    if (!email || !email.includes('@') || password.length < 6) {
+    const scope = scopeOverride || authLoginScope || 'sira';
+    if (!email || !email.includes('@') || password.length < 4) {
       return { ok: false, error: 'Please enter a valid email address and password.' };
     }
 
@@ -585,14 +656,33 @@
         email,
         name: ws.releaseCms.brand.ownerName || 'Sir A Account',
         tier: 'elevated',
+        loginScope: scope,
         signedInAt: new Date().toISOString()
       };
       setSession(sess);
-      await appendAudit(email, 'Authenticated into siraOS Online Control Center');
+      if (scope === 'hosting') activeCtrlTab = 'hosting-hub';
+      await appendAudit(email, scope === 'hosting' ? 'Authenticated via Unified Domain & Hosting Login into Central Control Panel' : 'Authenticated into siraOS Online Control Center');
       return { ok: true, session: sess };
     }
 
-    // 2. Try live Cloudflare Worker auth for standard customer accounts
+    // 2. Silently check SiraHost Domain / Web Hosting accounts seamlessly
+    const hostingMatch = findSiraHostAccount(email, password);
+    if (hostingMatch && !hostingMatch.mismatch) {
+      const sess = {
+        email: hostingMatch.email,
+        name: hostingMatch.name,
+        company: hostingMatch.company || '',
+        tier: 'member',
+        isHostingAccount: true,
+        loginScope: 'hosting',
+        signedInAt: new Date().toISOString()
+      };
+      setSession(sess);
+      activeMemberTab = 'hosting-hub';
+      return { ok: true, session: sess };
+    }
+
+    // 3. Try live Cloudflare Worker auth for standard customer accounts
     try {
       const r = await fetch(`${API_BASE}/api/auth/login`, {
         method: 'POST',
@@ -606,17 +696,19 @@
             email,
             name: d.user?.name || email.split('@')[0],
             tier: 'member',
+            loginScope: scope,
             orders: Array.isArray(d.orders) ? d.orders : [],
             unlockedApps: Array.isArray(d.unlockedApps) ? d.unlockedApps : [],
             signedInAt: new Date().toISOString()
           };
           setSession(sess);
+          if (scope === 'hosting') activeMemberTab = 'hosting-hub';
           return { ok: true, session: sess };
         }
       }
     } catch (_) {}
 
-    // 3. Fallback to registered local customer accounts (hashed passwords)
+    // 4. Fallback to registered local customer accounts (hashed passwords)
     const localUsers = loadLocalUsers();
     const rec = localUsers[email];
     if (rec && rec.pwHash === credHash) {
@@ -625,9 +717,11 @@
         name: rec.name || email.split('@')[0],
         company: rec.company || '',
         tier: 'member',
+        loginScope: scope,
         signedInAt: new Date().toISOString()
       };
       setSession(sess);
+      if (scope === 'hosting') activeMemberTab = 'hosting-hub';
       return { ok: true, session: sess };
     }
 
@@ -824,6 +918,13 @@
     if (cemMount && activeMemberTab === 'custom-email') {
       renderCustomEmailStudio(cemMount, sess);
     }
+    const hhMount = document.getElementById('mHostingHubMount');
+    if (hhMount && activeMemberTab === 'hosting-hub') {
+      if (!hhMount.dataset.renderedFor || hhMount.dataset.renderedFor !== sess.email) {
+        renderEmbeddedHostingHub(hhMount, sess);
+        hhMount.dataset.renderedFor = sess.email;
+      }
+    }
     const openCemBtn = document.getElementById('mBtnOpenCustomEmail');
     if (openCemBtn) {
       openCemBtn.onclick = () => {
@@ -831,9 +932,16 @@
         renderMemberWorkspace(sess);
       };
     }
+    const openHhBtn = document.getElementById('mBtnOpenHostingHub');
+    if (openHhBtn) {
+      openHhBtn.onclick = () => {
+        activeMemberTab = 'hosting-hub';
+        renderMemberWorkspace(sess);
+      };
+    }
   }
 
-  /* ---------- Stealth Online siraOS Executive Control Center (All 7 Native + Cloud Modules!) ---------- */
+  /* ---------- Stealth Online siraOS Executive Control Center (All 10 Native + Cloud Modules!) ---------- */
   function renderElevatedWorkspace(sess) {
     const ws = loadWorkspace();
     const mount = document.getElementById('siraElevatedPortal');
@@ -846,7 +954,8 @@
       { id: 'gov', label: '6. Public Governance & Security' },
       { id: 'audit', label: '7. SHA-256 Audit & Backup' },
       { id: 'telemetry', label: '8. Downloads, Installs & AI Self-Heal' },
-      { id: 'custom-email', label: '9. Custom Domain Email & SiraDomains' }
+      { id: 'custom-email', label: '9. Custom Domain Email & SiraDomains' },
+      { id: 'hosting-hub', label: '10. Domains, Hosting & Client Backends' }
     ];
 
     mount.innerHTML = `
@@ -920,6 +1029,7 @@
     else if (activeCtrlTab === 'gov') renderGovernanceTab(body, ws, sess);
     else if (activeCtrlTab === 'telemetry') renderTelemetryTab(body, ws, sess);
     else if (activeCtrlTab === 'custom-email') renderCustomEmailStudio(body, sess);
+    else if (activeCtrlTab === 'hosting-hub') renderEmbeddedHostingHub(body, sess);
     else renderAuditTab(body, ws, sess);
   }
 
@@ -1677,6 +1787,33 @@
 
     const showErr = (m) => { if (errEl) { errEl.textContent = m || ''; errEl.style.display = m ? 'block' : 'none'; } };
 
+    // Subtle inline switch between Sir A Account Login and Domain & Web Hosting Login (same identical card!)
+    const applyAuthScopeUI = () => {
+      const hEl = document.getElementById('authCardHeading');
+      const sEl = document.getElementById('authCardSub');
+      const btnSub = document.getElementById('btnSignInSubmit');
+      const promptEl = document.getElementById('authScopePrompt');
+      const toggleBtn = document.getElementById('btnToggleHostingScope');
+      if (authLoginScope === 'hosting') {
+        if (hEl) hEl.textContent = 'Domains & Web Hosting';
+        if (sEl) sEl.textContent = 'SiraHost Control Panel, Domains, M365 & Website Backends';
+        if (btnSub) btnSub.textContent = 'Sign In to Domains & Hosting →';
+        if (promptEl) promptEl.textContent = 'Signing in for siraOS licenses or siraCloud?';
+        if (toggleBtn) toggleBtn.textContent = '← Switch to Sir A Account Login';
+      } else {
+        if (hEl) hEl.textContent = 'Sir A Account';
+        if (sEl) sEl.textContent = 'Licenses, siraCloud Vault, Domains, Hosting & Security';
+        if (btnSub) btnSub.textContent = 'Sign In →';
+        if (promptEl) promptEl.textContent = 'Managing a Domain or Web Hosting?';
+        if (toggleBtn) toggleBtn.textContent = 'Domain & Web Hosting Login →';
+      }
+    };
+    document.getElementById('btnToggleHostingScope')?.addEventListener('click', () => {
+      authLoginScope = authLoginScope === 'hosting' ? 'sira' : 'hosting';
+      applyAuthScopeUI();
+      showErr('');
+    });
+
     tabSi?.addEventListener('click', () => {
       tabSi.classList.add('active'); tabReg?.classList.remove('active');
       formSi.style.display = 'block'; formReg.style.display = 'none'; showErr('');
@@ -1691,26 +1828,14 @@
       showErr('');
       const btn = document.getElementById('btnSignInSubmit');
       if (btn) { btn.disabled = true; btn.textContent = 'Signing in…'; }
-      const res = await signIn(document.getElementById('siEmail').value, document.getElementById('siPass').value);
-      if (btn) { btn.disabled = false; btn.textContent = 'Sign In →'; }
+      const res = await signIn(document.getElementById('siEmail').value, document.getElementById('siPass').value, authLoginScope);
+      if (btn) { btn.disabled = false; applyAuthScopeUI(); }
       if (!res.ok) { showErr(res.error); return; }
       formSi.reset();
-      toast('✓ Signed in cleanly.');
-      // Support deep-links like ../account/?tab=custom-email&domain=example.com
-    try {
-      const sp = new URLSearchParams(window.location.search);
-      const reqTab = sp.get('tab');
-      const reqDom = sp.get('domain');
-      if (reqTab === 'custom-email') {
-        activeMemberTab = 'custom-email';
-        activeCtrlTab = 'custom-email';
-      }
-      if (reqDom) {
-        customEmailState.query = reqDom;
-      }
-    } catch (_) {}
-
-    renderPage();
+      toast(res.session?.isHostingAccount || authLoginScope === 'hosting'
+        ? '✓ Signed in to Unified Domains, Hosting & Sir A Central Control Panel.'
+        : '✓ Signed in cleanly.');
+      renderPage();
     });
 
     formReg?.addEventListener('submit', async (e) => {
@@ -1782,17 +1907,44 @@
       renderMemberWorkspace(s);
     });
 
-    // Support deep-links like ../account/?tab=custom-email&domain=example.com
+    // Support deep-links like ../account/?tab=custom-email, ?tab=hosting-hub, ?mode=hosting, or ?embed=sirahost auto-SSO
     try {
       const sp = new URLSearchParams(window.location.search);
       const reqTab = sp.get('tab');
       const reqDom = sp.get('domain');
+      const reqMode = sp.get('mode');
+      if (reqMode === 'hosting') {
+        authLoginScope = 'hosting';
+        applyAuthScopeUI();
+      }
       if (reqTab === 'custom-email') {
         activeMemberTab = 'custom-email';
         activeCtrlTab = 'custom-email';
+      } else if (reqTab === 'hosting-hub' || reqTab === 'hosting' || reqTab === 'domains') {
+        activeMemberTab = 'hosting-hub';
+        activeCtrlTab = 'hosting-hub';
       }
       if (reqDom) {
         customEmailState.query = reqDom;
+      }
+      // Seamless same-origin SSO when embedded inside SiraHost Website & Software Admin (?embed=sirahost)
+      if (IS_SIRAHOST_EMBED && !getSession()) {
+        const shRaw = localStorage.getItem(SIRAHOST_STORE_KEY);
+        if (shRaw) {
+          const sh = JSON.parse(shRaw);
+          if (sh?.user && sh.accounts?.[sh.user]) {
+            const acc = sh.accounts[sh.user];
+            const ws = loadWorkspace();
+            setSession({
+              email: acc.email || sh.user,
+              name: acc.isRootAdmin ? (ws.releaseCms.brand.ownerName || acc.name) : (acc.name || acc.company || sh.user),
+              company: acc.company || '',
+              tier: acc.isRootAdmin ? 'elevated' : 'member',
+              isHostingAccount: true,
+              signedInAt: new Date().toISOString()
+            });
+          }
+        }
       }
     } catch (_) {}
 
