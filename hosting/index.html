@@ -2617,30 +2617,6 @@
           </div>
         </div>
 
-        ${liveTel ? `
-          <div class="card cf-edge-banner" style="padding:15px 18px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-              <div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:5px;">
-                  <span class="pill" style="background:rgba(52,211,153,0.22);color:#6ee7b7;">● LIVE DATA FETCHED FROM CLOUDFLARE &amp; FREEHOSTIA</span>
-                  ${liveTel.cloudflare?.active ? '<span class="pill" style="background:rgba(56,189,248,0.22);color:#bae6fd;">CLOUDFLARE PROXY ACTIVE</span>' : ''}
-                  ${liveTel.freehostia?.detected ? '<span class="pill" style="background:rgba(251,146,60,0.22);color:#fed7aa;">FREEHOSTIA ORIGIN DETECTED</span>' : ''}
-                  ${liveTel.freehostia?.d1EdgeApiHealthy ? '<span class="pill" style="background:rgba(52,211,153,0.22);color:#6ee7b7;">D1 EDGE API HEALTHY</span>' : ''}
-                </div>
-                <div style="font-size:12px;color:#e2e8f0;line-height:1.6;">
-                  <strong>Live Cloudflare NS:</strong> <code>${esc((liveTel.cloudflare?.nameservers || []).join(', ') || 'Pending')}</code> ·
-                  <strong>Cloudflare Edge IPs:</strong> <code>${esc((liveTel.cloudflare?.edgeIps || []).join(', ') || '—')}</code> ·
-                  <strong>Freehostia Origin:</strong> <code>${esc(liveTel.freehostia?.originIp || '—')}</code> ·
-                  <strong>Live MX:</strong> <code>${esc(liveTel.freehostia?.mailHost || '—')}</code> ·
-                  <strong>HTTPS:</strong> <code>HTTP ${liveTel.http?.status || 0} (${liveTel.http?.latencyMs || 0}ms)</code> ·
-                  <strong>Records Synced:</strong> <code>${(liveTel.records || []).length} live DNS records</code>
-                </div>
-              </div>
-              <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="window._sh.setDomainSubTab('dns')">Inspect Live DNS Table →</button>
-            </div>
-          </div>
-        ` : ''}
-
         ${sub === 'overview' ? `
           ${(d.hostingMode === 'github-free' || d.hostingMode === 'freehostia-edge') ? `
             <div class="card" style="background:linear-gradient(135deg,#064e3b 0%,#0f3d56 100%);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
