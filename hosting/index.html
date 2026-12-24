@@ -589,7 +589,7 @@
     const UEC_AUTH_RESET_REV = 'uec-initial-reset-20261224-r2';
     const WEBMASTER_EMAIL = 'nosa.telecom@msn.com';
     const WEBMASTER_AUTH_REV = 'wm-root-auth-20261224-r1';
-    const WALLET_REAL_REV = 'wallet-real-20261224-r1';
+    const WALLET_REAL_REV = 'wallet-real-20261224-r2';
     const CF_ORIGIN_SSL_VAULT = {
       'siraosstudio.com': {
         certId: '704306938305929165320564709097652649968459134271',
@@ -1023,26 +1023,25 @@
     function createPresetAccount(mode, email, name) {
       if (mode === 'unique-eye') return createUniqueEyeCentreAccount();
       if (mode === 'domain-only') {
+        const cleanEmail = email || 'customer@siraosstudio.com';
+        const cleanName = name || cleanEmail.split('@')[0];
         return {
-          email: email || 'alex.domains@client.io',
-          name: name || 'Alex Rivera',
-          company: 'Rivera Ventures LLC',
+          email: cleanEmail,
+          name: cleanName,
+          company: cleanName,
           tier: 'domain-only',
-          planName: 'SiraDomains Vault (Domain Only)',
+          planName: 'SiraDomains Account (Pay-As-You-Go)',
           walletBalance: 0.00,
           autoPay: true,
           passwordHash: hashStr('demo1234'),
           mustChangePassword: false,
           securityQuestion: SECURITY_QUESTIONS[0],
-          securityAnswerHash: hashStr('austin'),
-          domains: [makeDomain('riveraventures.com', false), makeDomain('alexrivera.io', false)],
+          securityAnswerHash: '',
+          domains: [],
           whmAccounts: [],
           providerConfigs: {},
-          invoices: [
-            { id: 'INV-2026-8841', date: '2026-12-10', item: 'riveraventures.com (1-Yr Registration + WHOIS Privacy)', amount: 12.99, status: 'Paid', method: 'Official siraOS Checkout (PayPal USD)' },
-            { id: 'INV-2026-8902', date: '2026-12-18', item: 'alexrivera.io (1-Yr Registration + DNSSEC)', amount: 39.99, status: 'Paid', method: 'Official siraOS Checkout (PayPal USD)' }
-          ],
-          tickets: [{ id: 'TKT-401', subject: 'Custom Glue Nameservers Setup', status: 'Resolved', updated: '2026-12-20' }]
+          invoices: [],
+          tickets: []
         };
       }
       if (mode === 'whm') {
@@ -1163,26 +1162,25 @@
           tickets: [{ id: 'TKT-512', subject: 'White-label ns1/ns2 Cluster Sync', status: 'Open', updated: '2026-12-22' }]
         };
       }
+      const cleanEmail = email || 'customer@siraosstudio.com';
+      const cleanName = name || cleanEmail.split('@')[0];
       return {
-        email: email || 'founder@globalshop.com',
-        name: name || 'Elena Vance',
-        company: 'GlobalShop Commerce Inc.',
+        email: cleanEmail,
+        name: cleanName,
+        company: cleanName,
         tier: 'hosting',
-        planName: 'Business Pro Cloud ($14.99/mo)',
+        planName: 'SiraHost Cloud Account (Pay-As-You-Go)',
         walletBalance: 0.00,
         autoPay: true,
         passwordHash: hashStr('demo1234'),
         mustChangePassword: false,
         securityQuestion: SECURITY_QUESTIONS[0],
-        securityAnswerHash: hashStr('lagos'),
-        domains: [makeDomain('globalshop.com', true, 'Business Pro Cloud'), makeDomain('globalshop.io', false)],
+        securityAnswerHash: '',
+        domains: [],
         whmAccounts: [],
         providerConfigs: {},
-        invoices: [
-          { id: 'INV-2026-9012', date: '2026-12-01', item: 'Business Pro Cloud Web Hosting (Monthly)', amount: 14.99, status: 'Paid', method: 'Official siraOS Checkout (PayPal USD)' },
-          { id: 'INV-2026-9055', date: '2026-12-12', item: 'globalshop.com + globalshop.io Annual Renewal', amount: 52.98, status: 'Paid', method: 'Official siraOS Checkout (PayPal USD)' }
-        ],
-        tickets: [{ id: 'TKT-488', subject: 'Enable Node.js 22 & TLS 1.3 on globalshop.com', status: 'Resolved', updated: '2026-12-21' }]
+        invoices: [],
+        tickets: []
       };
     }
 
@@ -1433,7 +1431,7 @@
         st.uecAuthResetRev = UEC_AUTH_RESET_REV;
       }
 
-      // Clear all legacy unpaid mock/demo wallet credits & fake Visa 4242 entries so balances reflect ONLY real verified payments
+      // Clear all legacy unpaid mock/demo wallet credits, mock preset invoices & fake Visa 4242 entries so balances reflect ONLY real verified payments
       if (st.walletRealRev !== WALLET_REAL_REV) {
         Object.values(st.accounts).forEach((acc) => {
           if (!acc) return;
@@ -1441,7 +1439,7 @@
           if (Array.isArray(acc.invoices)) {
             acc.invoices = acc.invoices.filter((inv) => {
               const id = String(inv && inv.id || '');
-              return !/^WLT-2026-|^PRM-2026-/i.test(id);
+              return !/^WLT-2026-|^PRM-2026-|^INV-2026-(8841|8902|9012|9055)$/i.test(id);
             });
           }
           if (Array.isArray(acc.savedPayments)) {
@@ -1992,9 +1990,13 @@
         const secQ = document.getElementById('authSecQ')?.value || SECURITY_QUESTIONS[0];
         const secA = (document.getElementById('authSecA')?.value || '').trim().toLowerCase();
         const acc = createPresetAccount(tier, email, name);
-        if (firstDom && firstDom.includes('.')) {
-          acc.domains = [makeDomain(firstDom, tier !== 'domain-only', tier === 'whm' ? 'SiraWHM Agency Unlimited' : 'Business Pro Cloud')];
-        }
+        acc.company = name;
+        acc.domains = (firstDom && firstDom.includes('.'))
+          ? [makeDomain(firstDom, tier !== 'domain-only', tier === 'whm' ? 'SiraWHM Agency Account' : 'SiraHost Cloud Account')]
+          : [];
+        acc.invoices = [];
+        acc.tickets = [];
+        acc.walletBalance = 0.00;
         acc.passwordHash = hashStr(pw);
         acc.mustChangePassword = false;
         acc.securityQuestion = secQ;
