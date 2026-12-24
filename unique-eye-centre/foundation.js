@@ -145,8 +145,26 @@
     railKey: 'paypal',
     programRegion: 'Global Relief Pool (Where Most Needed)',
     summary: null,
-    lastDonation: null
+    lastDonation: null,
+    payConfig: null
   };
+
+  function getLivePayCfg() {
+    return state.payConfig || (window.UEC && typeof UEC.getPaymentConfig === 'function' ? UEC.getPaymentConfig() : null);
+  }
+  function getLiveBankInfo() {
+    const b = (getLivePayCfg()?.gateways?.bank_transfer) || {};
+    return {
+      enabled: b.enabled !== false,
+      bankName: b.bank_name || 'Fidelity Bank',
+      acctNo: b.account_number || '4011143531',
+      acctName: b.account_name || 'Unique Eye Centre Ltd',
+      swift: b.swift_bic || '',
+      usd: b.usd_domiciliary_account || '',
+      gbp: b.gbp_domiciliary_account || '',
+      eur: b.eur_domiciliary_account || ''
+    };
+  }
 
   function usdToCur(usd, curr) {
     const c = curr || state.currency;
@@ -509,7 +527,49 @@
       const submitBtn = document.getElementById('ushfSubmitBtn');
       if (!host) return;
 
-      host.innerHTML = RAILS.map((r) => {
+      const gw = getLivePayCfg()?.gateways || {};
+      const bk = getLiveBankInfo();
+      const visibleRails = RAILS.filter((r) => {
+        if (r.key === 'paypal') return gw.paypal?.enabled !== false;
+        if (r.key === 'stripe') return gw.stripe?.enabled !== false;
+        if (r.key === 'wire') return gw.bank_transfer?.enabled !== false;
+        if (r.key === 'africa') return (gw.paystack?.enabled !== false) || (gw.flutterwave?.enabled !== false);
+        return true;
+      });
+      if (visibleRails.length && !visibleRails.some((r) => r.key === state.railKey)) {
+        state.railKey = visibleRails[0].key;
+      }
+
+      // Sync dynamic Bank details inside Donations UI & Certificate Proof card
+      const bnEl = document.getElementById('ushfBankNameVal');
+      const baEl = document.getElementById('ushfBankAcctVal');
+      const anEl = document.getElementById('ushfBankAcctNameVal');
+      const cpBtn = document.getElementById('ushfCopyFidelityBtn');
+      const extraWire = document.getElementById('ushfBankExtraWire');
+      const certBankP = document.getElementById('certBankInstrText');
+      if (bnEl) bnEl.textContent = `${bk.bankName} (SWIFT / NIBSS)`;
+      if (baEl) baEl.textContent = bk.acctNo;
+      if (anEl) anEl.textContent = bk.acctName;
+      if (cpBtn) cpBtn.textContent = `📋 Copy ${bk.acctNo}`;
+      if (extraWire) {
+        const parts = [
+          bk.swift ? `SWIFT/BIC: <code>${escHtml(bk.swift)}</code>` : '',
+          bk.usd ? `USD Wire: <code>${escHtml(bk.usd)}</code>` : '',
+          bk.gbp ? `GBP Wire: <code>${escHtml(bk.gbp)}</code>` : '',
+          bk.eur ? `EUR IBAN: <code>${escHtml(bk.eur)}</code>` : ''
+        ].filter(Boolean);
+        extraWire.innerHTML = parts.length
+          ? `International Wire Details: ${parts.join(' · ')} — Lock your <code>USHF-…</code> Certificate ID below.`
+          : `Lock your <code>USHF-…</code> Certificate ID below — for USD/GBP/EUR SWIFT domiciliary routing instructions, our Global Treasury Desk sends official wire details instantly upon confirmation.`;
+      }
+      if (certBankP) {
+        certBankP.innerHTML = `Transfer your contribution to <strong>${escHtml(bk.bankName)} · ${escHtml(bk.acctNo)} · ${escHtml(bk.acctName)}</strong>, then paste your bank transfer reference below so our Accounts Desk marks your certificate <strong>Verified</strong> immediately:`;
+      }
+
+      host.innerHTML = visibleRails.map((r) => {
+        const subTxt = r.key === 'wire'
+          ? `USD/GBP/EUR international wire or direct 0%-fee NIBSS transfer to ${bk.bankName} ${bk.acctNo} (${bk.acctName}).`
+          : r.sub;
         const logosHtml = r.logos && r.logos.length
           ? `<div class="ushf-rail-logos">${r.logos.map((l) => `<img src="${l.src}" alt="${l.alt}">`).join('')}</div>`
           : `<span style="font-size:1.1rem;">🏛️</span>`;
@@ -520,7 +580,7 @@
               <span class="ushf-rail-badge ${r.badgeType || ''}">${r.badge}</span>
             </div>
             <strong>${r.title}</strong>
-            <span class="sub">${r.sub}</span>
+            <span class="sub">${subTxt}</span>
           </button>`;
       }).join('');
 
@@ -533,6 +593,34 @@
 
       if (ppBox) ppBox.style.display = state.railKey === 'paypal' ? 'block' : 'none';
       if (bankBox) bankBox.style.display = (state.railKey === 'wire' || state.railKey === 'csr') ? 'block' : 'none';
+
+      // Mount real PayPal Smart Donation Buttons when Client ID is configured in Admin!
+      const ppMount = document.getElementById('ushfPaypalSmartMount');
+      if (ppMount && state.railKey === 'paypal' && gw.paypal?.client_id) {
+        ppMount.style.display = 'block';
+        if (ppMount.dataset.clientId !== gw.paypal.client_id) {
+          ppMount.dataset.clientId = gw.paypal.client_id;
+          const sc = document.createElement('script');
+          sc.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(gw.paypal.client_id)}&currency=USD`;
+          sc.onload = () => {
+            if (!window.paypal || !window.paypal.Buttons) return;
+            ppMount.innerHTML = '';
+            window.paypal.Buttons({
+              style: { layout: 'horizontal', color: 'gold', shape: 'pill', label: 'donate', height: 42 },
+              createOrder: (d, actions) => actions.order.create({
+                purchase_units: [{ amount: { currency_code: 'USD', value: Math.max(1, curToUsd(effectiveAmountInput(), state.currency)).toFixed(2) }, description: 'Unique Sight & Hope Foundation Global Eye-Care Donation' }]
+              }),
+              onApprove: async (d, actions) => {
+                await actions.order.capture();
+                document.getElementById('ushfDonationForm')?.requestSubmit();
+              }
+            }).render('#ushfPaypalSmartMount');
+          };
+          document.head.appendChild(sc);
+        }
+      } else if (ppMount) {
+        ppMount.style.display = 'none';
+      }
 
       const ckMain = document.getElementById('ushfCheckoutUsdMain');
       const ckEquiv = document.getElementById('ushfCheckoutEquivSub');
@@ -873,11 +961,12 @@
       });
     }
 
-    // Copy Fidelity Bank Account button
+    // Copy Live Corporate Bank Account button
     document.getElementById('ushfCopyFidelityBtn')?.addEventListener('click', () => {
-      navigator.clipboard?.writeText('4011143531').then(() => {
-        toast('✓ Copied Fidelity Bank Account: 4011143531 (Unique Eye Centre Ltd)');
-      }).catch(() => toast('Fidelity Bank: 4011143531 · Unique Eye Centre Ltd'));
+      const bk = getLiveBankInfo();
+      navigator.clipboard?.writeText(bk.acctNo).then(() => {
+        toast(`✓ Copied ${bk.bankName} Account: ${bk.acctNo} (${bk.acctName})`);
+      }).catch(() => toast(`${bk.bankName}: ${bk.acctNo} · ${bk.acctName}`));
     });
 
     // Social Share & Copy Giving Link
@@ -1094,7 +1183,7 @@
       }
     });
 
-    // Initial render
+    // Initial render + Live Payment Gateway Config Sync
     syncCurrencyPillsUI();
     syncAmountControls();
     renderCauses();
@@ -1102,6 +1191,15 @@
     renderImpactPanel();
     renderSummaryStats(null);
     refreshLiveSummary();
+    apiCall('public/payment-config').then((cfg) => {
+      if (cfg && cfg.ok) {
+        state.payConfig = cfg;
+        renderRails();
+      }
+    }).catch(() => {});
+    window.addEventListener('uec:payment-config-updated', (e) => {
+      if (e && e.detail) { state.payConfig = e.detail; renderRails(); }
+    });
   }
 
   document.addEventListener('DOMContentLoaded', () => {

@@ -406,8 +406,53 @@
       departments: runtime.departments || [],
       products: runtime.inventory,
       inventory: runtime.inventory,
-      directory: runtime.directory
+      directory: runtime.directory,
+      paymentConfig: runtime.paymentConfig || null
     };
+  }
+
+  function applyLivePaymentConfig(cfg) {
+    if (!cfg || typeof cfg !== 'object') return;
+    runtime.paymentConfig = cfg;
+    const sp = cfg.site_profile;
+    if (sp && typeof sp === 'object') {
+      if (sp.company_name) SITE_CONFIG.companyName = sp.company_name;
+      if (sp.front_desk_phone) SITE_CONFIG.frontDeskPhone = sp.front_desk_phone;
+      if (sp.invoice_phone) SITE_CONFIG.invoicePhone = sp.invoice_phone;
+      if (sp.md_phone) SITE_CONFIG.primaryPhone = sp.md_phone;
+      if (sp.support_email) SITE_CONFIG.email = sp.support_email;
+      if (sp.domain_email) SITE_CONFIG.domainEmail = sp.domain_email;
+      const waRaw = String((cfg.gateways && cfg.gateways.bank_transfer && cfg.gateways.bank_transfer.whatsapp_confirmation_phone) || sp.md_phone || '').replace(/[^\d]/g, '');
+      if (waRaw.length >= 10) {
+        SITE_CONFIG.whatsappNumber = waRaw.startsWith('0') ? ('234' + waRaw.slice(1)) : waRaw;
+      }
+      // Live Maintenance / Site-Wide Announcement Banner when configured by Admin
+      const bannerTxt = String(sp.maintenance_banner || '').trim();
+      let bEl = document.getElementById('uecLiveSiteNoticeBar');
+      if (bannerTxt && !/[?&]embed=sirahost/i.test(window.location.search)) {
+        if (!bEl && document.body) {
+          bEl = document.createElement('div');
+          bEl.id = 'uecLiveSiteNoticeBar';
+          bEl.style.cssText = 'position:relative;z-index:999;background:linear-gradient(90deg,#0848a0,#126fac,#0e7c7b);color:#ffffff;text-align:center;padding:8px 16px;font-size:0.8rem;font-weight:800;letter-spacing:0.01em;border-bottom:1px solid rgba(255,255,255,0.2);';
+          document.body.prepend(bEl);
+        }
+        if (bEl) bEl.textContent = '📢 ' + bannerTxt;
+      } else if (bEl) {
+        bEl.remove();
+      }
+    }
+    try { window.dispatchEvent(new CustomEvent('uec:payment-config-updated', { detail: cfg })); } catch (_) {}
+  }
+
+  async function refreshPaymentConfig() {
+    try {
+      const res = await api('public/payment-config');
+      if (res && res.ok) {
+        applyLivePaymentConfig(res);
+        return res;
+      }
+    } catch (_) {}
+    return runtime.paymentConfig || null;
   }
 
   async function refreshBootstrap() {
@@ -416,6 +461,7 @@
       runtime.apiConnected = true;
       runtime.loaded = true;
       runtime.user = res.user || null;
+      if (res.payment_config) applyLivePaymentConfig(res.payment_config);
       if (Array.isArray(res.branches) && res.branches.length) {
         runtime.branches = res.branches.map((b) => {
           const fallback = OFFICIAL_4_BRANCHES.find((x) => x.id === b.id) || {};
@@ -1537,6 +1583,8 @@
     ready: readyPromise,
     api,
     refreshBootstrap,
+    getPaymentConfig: () => runtime.paymentConfig || null,
+    refreshPaymentConfig,
     loadData: getSnapshot,
     onChange(fn) { runtime.listeners.add(fn); },
     getUser: () => runtime.user,
@@ -1571,8 +1619,9 @@
     mountShell
   };
 
-  // Load Welcome Preloader & Luxury Cookie Consent from local self-contained asset (works on BOTH uniqueeyecentres.com & GitHub Pages!)
-  if (!document.getElementById('siraWelcomeCookieScript')) {
+  // Load Welcome Preloader & Luxury Cookie Consent from local self-contained asset (skip when embedded in SiraHost Control Panel!)
+  const isSiraHostEmbed = /[?&]embed=sirahost/i.test(window.location.search || '');
+  if (!isSiraHostEmbed && !document.getElementById('siraWelcomeCookieScript')) {
     const sws = document.createElement('script');
     sws.id = 'siraWelcomeCookieScript';
     sws.src = 'vision-ai/vision-welcome-cookie.js?v=2.1';

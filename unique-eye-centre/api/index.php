@@ -1177,6 +1177,75 @@ try {
         jsonOut(['ok' => true, 'id' => (int)$db->insert_id], 201);
     }
 
+    /* =====================================================================
+       LIVE PAYMENT GATEWAY API SETTINGS & SITE PROFILE (MYSQL PARITY)
+       ===================================================================== */
+    if ($route === 'public/payment-config' && $method === 'GET') {
+        $db->query("CREATE TABLE IF NOT EXISTS uec_site_settings (setting_key VARCHAR(96) PRIMARY KEY, setting_value LONGTEXT NOT NULL, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) ENGINE=InnoDB");
+        $gRow = $db->query("SELECT setting_value FROM uec_site_settings WHERE setting_key='payment_gateways_v1' LIMIT 1")->fetch_assoc();
+        $pRow = $db->query("SELECT setting_value FROM uec_site_settings WHERE setting_key='site_profile_v1' LIMIT 1")->fetch_assoc();
+        $gw = $gRow ? (json_decode((string)$gRow['setting_value'], true) ?: []) : [];
+        $sp = $pRow ? (json_decode((string)$pRow['setting_value'], true) ?: []) : [];
+        // Strip secrets before public output
+        foreach (['paypal' => ['client_secret'], 'paystack' => ['secret_key', 'webhook_secret'], 'flutterwave' => ['secret_key', 'encryption_key', 'secret_hash'], 'stripe' => ['secret_key', 'webhook_secret'], 'square' => ['access_token', 'webhook_signature_key']] as $gk => $secs) {
+            if (isset($gw[$gk]) && is_array($gw[$gk])) {
+                foreach ($secs as $sk) {
+                    $gw[$gk][$sk . '_configured'] = !empty($gw[$gk][$sk]);
+                    unset($gw[$gk][$sk]);
+                }
+            }
+        }
+        jsonOut(['ok' => true, 'gateways' => $gw, 'site_profile' => $sp]);
+    }
+
+    if ($route === 'admin/payment-settings' && ($method === 'GET' || $method === 'POST')) {
+        $actor = requireRoles($cfg, $db, ['md_owner', 'admin']);
+        $db->query("CREATE TABLE IF NOT EXISTS uec_site_settings (setting_key VARCHAR(96) PRIMARY KEY, setting_value LONGTEXT NOT NULL, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) ENGINE=InnoDB");
+        if ($method === 'POST') {
+            $in = bodyJson();
+            $gRow = $db->query("SELECT setting_value FROM uec_site_settings WHERE setting_key='payment_gateways_v1' LIMIT 1")->fetch_assoc();
+            $prevGw = $gRow ? (json_decode((string)$gRow['setting_value'], true) ?: []) : [];
+            $nextGw = is_array($in['gateways'] ?? null) ? $in['gateways'] : $prevGw;
+            foreach (['paypal' => ['client_secret'], 'paystack' => ['secret_key', 'webhook_secret'], 'flutterwave' => ['secret_key', 'encryption_key', 'secret_hash'], 'stripe' => ['secret_key', 'webhook_secret'], 'square' => ['access_token', 'webhook_signature_key']] as $gk => $secs) {
+                if (isset($nextGw[$gk]) && is_array($nextGw[$gk])) {
+                    foreach ($secs as $sk) {
+                        $val = trim((string)($nextGw[$gk][$sk] ?? ''));
+                        if ($val === '__CLEAR__') { $nextGw[$gk][$sk] = ''; }
+                        elseif ($val === '' || str_contains($val, '••••')) { $nextGw[$gk][$sk] = (string)($prevGw[$gk][$sk] ?? ''); }
+                    }
+                }
+            }
+            $gwJson = json_encode($nextGw, JSON_UNESCAPED_UNICODE);
+            $st = $db->prepare("INSERT INTO uec_site_settings (setting_key, setting_value) VALUES ('payment_gateways_v1', ?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)");
+            $st->bind_param('s', $gwJson);
+            $st->execute();
+            $st->close();
+            if (is_array($in['site_profile'] ?? null)) {
+                $spJson = json_encode($in['site_profile'], JSON_UNESCAPED_UNICODE);
+                $st2 = $db->prepare("INSERT INTO uec_site_settings (setting_key, setting_value) VALUES ('site_profile_v1', ?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)");
+                $st2->bind_param('s', $spJson);
+                $st2->execute();
+                $st2->close();
+            }
+            UecDb::audit($db, $actor['email'], $actor['role'], 'Updated live Payment Gateway API settings & site profile');
+        }
+        $gRow = $db->query("SELECT setting_value FROM uec_site_settings WHERE setting_key='payment_gateways_v1' LIMIT 1")->fetch_assoc();
+        $pRow = $db->query("SELECT setting_value FROM uec_site_settings WHERE setting_key='site_profile_v1' LIMIT 1")->fetch_assoc();
+        $gw = $gRow ? (json_decode((string)$gRow['setting_value'], true) ?: []) : [];
+        $sp = $pRow ? (json_decode((string)$pRow['setting_value'], true) ?: []) : [];
+        foreach (['paypal' => ['client_secret'], 'paystack' => ['secret_key', 'webhook_secret'], 'flutterwave' => ['secret_key', 'encryption_key', 'secret_hash'], 'stripe' => ['secret_key', 'webhook_secret'], 'square' => ['access_token', 'webhook_signature_key']] as $gk => $secs) {
+            if (isset($gw[$gk]) && is_array($gw[$gk])) {
+                foreach ($secs as $sk) {
+                    $raw = (string)($gw[$gk][$sk] ?? '');
+                    $gw[$gk][$sk . '_configured'] = $raw !== '';
+                    $gw[$gk][$sk . '_masked'] = $raw !== '' ? (substr($raw, 0, 6) . '••••' . substr($raw, -4)) : '';
+                    unset($gw[$gk][$sk]);
+                }
+            }
+        }
+        jsonOut(['ok' => true, 'gateways' => $gw, 'site_profile' => $sp, 'updated_at' => gmdate('c')]);
+    }
+
     jsonOut(['ok' => false, 'error' => "Endpoint not found: $method /$route"], 404);
 } catch (Throwable $e) {
     jsonOut(['ok' => false, 'error' => 'Server error: ' . $e->getMessage()], 500);

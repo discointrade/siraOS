@@ -330,7 +330,7 @@
     'use strict';
 
     const STORAGE_KEY = 'sirahost_customer_portal_v4';
-    const UEC_AUTH_RESET_REV = 'uec-initial-reset-20261224-r1';
+    const UEC_AUTH_RESET_REV = 'uec-initial-reset-20261224-r2';
     const CF_ORIGIN_SSL_VAULT = {
       'siraosstudio.com': {
         certId: '704306938305929165320564709097652649968459134271',
@@ -589,7 +589,17 @@
         seoVerifyToken: 'sira-verify-' + randHex(10).toLowerCase(),
         indexNowKey: randHex(24).toLowerCase(),
         seoMeta: { title: opts.seoTitle || (dom + ' — Official Website'), desc: opts.seoDesc || ('Official web presence for ' + dom + ', powered by SiraHost Cloud & siraOS 10 Kibo.') },
-        socialPosts: []
+        socialPosts: [],
+        clientBackend: opts.clientBackend || {
+          enabled: Boolean(hasHosting),
+          softwareName: opts.softwareName || (dom + ' Website & Software Admin'),
+          softwareType: opts.softwareType || 'Sir A Studios Custom Website & Software Platform',
+          adminPortalUrl: opts.adminPortalUrl || ('https://' + dom + '/admin?embed=sirahost'),
+          backendApiBase: opts.backendApiBase || '',
+          defaultAdminEmail: opts.defaultAdminEmail || ('admin@' + dom),
+          localPaymentGateways: null,
+          localSiteProfile: null
+        }
       };
     }
 
@@ -633,7 +643,17 @@
         ],
         seoTitle: 'Unique Eye Centre Limited — Nigeria\'s Premier Ophthalmic Hospital & Optical Supplies (Est. 1987)',
         seoDesc: 'Led by Dr. Joe Owie, OD, FNOA across Victoria Island HQ, Fola Agoro, Shomolu & Ajah, Lagos. Vision AI, clinical optometry, surgical instrumentation & Unique Sight & Hope Foundation.',
-        seoSubmissions: { google: '2026-12-24 (Submitted)', bing: '2026-12-24 (Submitted)', indexnow: '2026-12-24 (Pushed)', gbp: 'Verified HQ · Victoria Island', apple: '', yandex: '' }
+        seoSubmissions: { google: '2026-12-24 (Submitted)', bing: '2026-12-24 (Submitted)', indexnow: '2026-12-24 (Pushed)', gbp: 'Verified HQ · Victoria Island', apple: '', yandex: '' },
+        clientBackend: {
+          enabled: true,
+          softwareName: 'Unique Eye Centre Enterprise ERP, Store & Vision AI Admin',
+          softwareType: 'Healthcare ERP · E-Commerce · Donation Platform · Vision AI',
+          adminPortalUrl: 'https://uniqueeyecentres.com/admin?embed=sirahost',
+          backendApiBase: 'https://unique-eye-api.discointrade-378.workers.dev/api/index.php',
+          defaultAdminEmail: 'admin@uniqueeyecentres.com',
+          localPaymentGateways: null,
+          localSiteProfile: null
+        }
       });
 
       return {
@@ -647,7 +667,7 @@
         planName: '5-Yr GoDaddy .COM Domain (uniqueeyecentres.com) + Freehostia & Edge Hosting ($0/yr)',
         walletBalance: 0.00,
         autoPay: true,
-        passwordHash: hashStr('drjoeowie'),
+        passwordHash: hashStr('uniqueeyeweb2026'),
         mustChangePassword: true,
         securityQuestion: '',
         securityAnswerHash: '',
@@ -741,7 +761,17 @@
               hostingMode: 'freehostia-edge',
               expiryDate: '2031-12-24',
               nameservers: ['emma.ns.cloudflare.com', 'maciej.ns.cloudflare.com'],
-              liveExternalPreviewUrl: 'https://uniqueeyecentres.com'
+              liveExternalPreviewUrl: 'https://uniqueeyecentres.com',
+              clientBackend: {
+                enabled: true,
+                softwareName: 'Unique Eye Centre Enterprise ERP, Store & Vision AI Admin',
+                softwareType: 'Healthcare ERP · E-Commerce · Donation Platform · Vision AI',
+                adminPortalUrl: 'https://uniqueeyecentres.com/admin?embed=sirahost',
+                backendApiBase: 'https://unique-eye-api.discointrade-378.workers.dev/api/index.php',
+                defaultAdminEmail: 'admin@uniqueeyecentres.com',
+                localPaymentGateways: null,
+                localSiteProfile: null
+              }
             }),
             makeDomain('sirahost.cloud', true, 'WHM Root Sovereign Cluster'),
             makeDomain('globalshop.com', true, 'Business Pro Cloud (150 GB)'),
@@ -947,9 +977,30 @@
         }
         if (Array.isArray(acc.domains)) {
           acc.domains.forEach((d) => {
+            if (d && !d.clientBackend) {
+              const isUec = String(d.domain || '').toLowerCase() === 'uniqueeyecentres.com';
+              const isSira = String(d.domain || '').toLowerCase() === 'siraosstudio.com';
+              d.clientBackend = {
+                enabled: Boolean(d.hasHosting),
+                softwareName: isUec ? 'Unique Eye Centre Enterprise ERP, Store & Vision AI Admin' : (isSira ? 'Sir A Studios Official Website & Commerce Admin' : (d.domain + ' Website & Software Admin')),
+                softwareType: isUec ? 'Healthcare ERP · E-Commerce · Donation Platform · Vision AI' : (isSira ? 'siraOS Flagship Store & Cloud Platform' : 'Sir A Studios Custom Website & Software Platform'),
+                adminPortalUrl: isUec ? 'https://uniqueeyecentres.com/admin?embed=sirahost' : (isSira ? 'https://siraosstudio.com/account/' : ('https://' + d.domain + '/admin?embed=sirahost')),
+                backendApiBase: isUec ? 'https://unique-eye-api.discointrade-378.workers.dev/api/index.php' : '',
+                defaultAdminEmail: isUec ? 'admin@uniqueeyecentres.com' : (isSira ? 'nosa.telecom@msn.com' : ('admin@' + d.domain)),
+                localPaymentGateways: null,
+                localSiteProfile: null
+              };
+            }
             if (d && String(d.domain || '').toLowerCase() === 'uniqueeyecentres.com') {
               d.liveExternalPreviewUrl = 'https://uniqueeyecentres.com';
               d.nameservers = ['emma.ns.cloudflare.com', 'maciej.ns.cloudflare.com'];
+              if (!d.clientBackend.backendApiBase) {
+                d.clientBackend.backendApiBase = 'https://unique-eye-api.discointrade-378.workers.dev/api/index.php';
+                d.clientBackend.adminPortalUrl = 'https://uniqueeyecentres.com/admin?embed=sirahost';
+                d.clientBackend.softwareName = 'Unique Eye Centre Enterprise ERP, Store & Vision AI Admin';
+                d.clientBackend.softwareType = 'Healthcare ERP · E-Commerce · Donation Platform · Vision AI';
+                d.clientBackend.defaultAdminEmail = 'admin@uniqueeyecentres.com';
+              }
               if (!d.emailSuiteOverrideByAdmin) {
                 d.emailSuiteEnabled = false;
                 d.emailPlanTier = 'Free Cloud Hosting (GitHub / Complimentary Plan)';
@@ -977,11 +1028,11 @@
         }
       });
 
-      // Enforce clean reset of Unique Eye Centre account back to initial setup password + mandatory first-login password & security Q&A
+      // Enforce clean reset of Unique Eye Centre account back to unified initial setup password (uniqueeyeweb2026 — same as Website Admin MD login) + mandatory first-login password & security Q&A
       if (st.uecAuthResetRev !== UEC_AUTH_RESET_REV) {
         const uec = st.accounts['uniqueeyecustomerservice@gmail.com'];
         if (uec) {
-          uec.passwordHash = hashStr('drjoeowie');
+          uec.passwordHash = hashStr('uniqueeyeweb2026');
           uec.mustChangePassword = true;
           uec.securityQuestion = '';
           uec.securityAnswerHash = '';
@@ -989,7 +1040,7 @@
           uec.activityLog = uec.activityLog || [];
           uec.activityLog.unshift({
             ts: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC',
-            event: 'Account reverted to initial setup password — mandatory password & security Q&A required on next sign-in',
+            event: 'Initial setup password unified with Website Backend Admin (uniqueeyeweb2026) — mandatory password & security Q&A armed on next sign-in',
             kind: 'security'
           });
         }
@@ -1116,7 +1167,43 @@
       socialDraft: '',
       utmSource: 'facebook',
       utmCampaign: 'launch2026',
-      secPwDraft: ''
+      secPwDraft: '',
+      // Embedded Client Software Admin & Payment Gateway API state (per domain)
+      backendData: {},      // { [domain]: { gateways, site_profile, updated_at, isAdminView, loading, error } }
+      backendAuth: {},      // { [domain]: { token, email, role, full_name } }
+      backendFrameView: {}, // { [domain]: '' | 'owner' | 'inventory' | 'orders' | 'appointments' | 'payments' | 'staff' }
+      backendFrameRev: 1
+    };
+
+    function getClientBackendToken(domName) {
+      try {
+        const raw = sessionStorage.getItem('sirahost_cb_auth_' + String(domName || '').toLowerCase());
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return ui.backendAuth[domName] || null;
+    }
+    function setClientBackendToken(domName, info) {
+      if (info) {
+        ui.backendAuth[domName] = info;
+        try { sessionStorage.setItem('sirahost_cb_auth_' + String(domName || '').toLowerCase(), JSON.stringify(info)); } catch (_) {}
+      } else {
+        delete ui.backendAuth[domName];
+        try { sessionStorage.removeItem('sirahost_cb_auth_' + String(domName || '').toLowerCase()); } catch (_) {}
+      }
+    }
+    const DEFAULT_CLIENT_GATEWAYS = {
+      paypal: { enabled: true, mode: 'live', client_id: '', merchant_email: '', merchant_id: '', webhook_id: '', currency: 'USD', enable_donations_default: true },
+      paystack: { enabled: true, mode: 'live', public_key: '', subaccount_code: '', callback_url: '', channels: 'card,bank,ussd,bank_transfer,qr' },
+      flutterwave: { enabled: true, mode: 'live', public_key: '', currency: 'NGN', callback_url: '' },
+      stripe: { enabled: true, mode: 'live', publishable_key: '', statement_descriptor: '', apple_pay_enabled: true, google_pay_enabled: true },
+      square: { enabled: false, mode: 'production', application_id: '', location_id: '' },
+      bank_transfer: { enabled: true, bank_name: '', account_number: '', account_name: '', swift_bic: '', usd_domiciliary_account: '', gbp_domiciliary_account: '', eur_domiciliary_account: '', whatsapp_confirmation_phone: '', accounts_email: '', instructions_note: '' },
+      institutional: { hmo_enabled: true, hmo_count_label: '49 Accredited HMOs Accepted', lpo_enabled: true, lpo_terms: '' }
+    };
+    const DEFAULT_CLIENT_PROFILE = {
+      company_name: '', front_desk_phone: '', invoice_phone: '', md_phone: '', support_email: '', domain_email: '',
+      free_shipping_threshold_ngn: 1500000, vat_rate_pct: 7.5, foundation_goal_usd: 1000000,
+      default_shop_currency_mode: 'auto_geo', maintenance_banner: '', checkout_notice: ''
     };
 
     if (store.dark) document.body.classList.add('dark');
@@ -1253,7 +1340,7 @@
         if (acc.securityAnswerHash && hashStr(ans) !== acc.securityAnswerHash) {
           return showToast('Security answer does not match. Please try again.');
         }
-        if (!acc.securityAnswerHash && ans !== 'drjoeowie' && ans !== 'recover' && ans.length < 3) {
+        if (!acc.securityAnswerHash && ans !== 'uniqueeyeweb2026' && ans !== 'drjoeowie' && ans !== 'recover' && ans.length < 3) {
           return showToast('Enter your current temporary password or recovery confirmation phrase.');
         }
         if (newPw.length < 8 || newPw !== conf) return showToast('New password must be at least 8 characters and match confirmation.');
@@ -1870,6 +1957,10 @@
       const cp = ensureDomainCpanel(d);
       const q = (ui.cpanelSearch || '').trim().toLowerCase();
       const cpanelGroups = [
+        { title: 'Website & Software Admin Backend + Payment Gateways (Sir A Embedded)', items: [
+          ['💳', 'Payment Gateways API Manager', 'PayPal, Paystack, Flutterwave, Stripe, Square, Bank Wire & Live Checkout', 'payment-gateways'],
+          ['🎛️', 'Embedded Website & App Admin', 'Manage Inventory, Orders, Staff RBAC, MD Suite & Settings inside SiraHost', 'site-admin']
+        ]},
         { title: 'SiraMail (Complete Branded Email Suite)', items: [
           ['📧', 'Email Accounts & SiraWebmail', mailEnabled ? 'Create mailboxes with password, quota & SiraWebmail Pro' : 'Free Hosting notice · Upgrade or Admin unlock required', 'databases'],
           ['↪️', 'Email Forwarders', 'Forward any address to Gmail or team inboxes', 'routing'],
@@ -2394,6 +2485,255 @@
           <div class="card"><h3 style="margin:0 0 10px;font-size:1.05rem;">SiraFTP / FTPS Accounts for ${esc(d.domain)}</h3><div style="display:grid;grid-template-columns:1fr 1fr 150px auto;gap:8px;margin-bottom:14px;"><input id="ftpU" class="input" placeholder="FTP Username" /><input id="ftpP" class="input" placeholder="Auto-generate if blank" /><select id="ftpPerm" class="select"><option value="read-write">Read &amp; Write</option><option value="read-only">Read-Only</option></select><button class="btn btn-coral" onclick="window._sh.addFtp('${d.id}')">+ Create FTP</button></div>${d.ftpAccounts.map((a) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;"><div><strong>${esc(a.username)}</strong> <span class="pill pill-blue">${esc(a.perm)}</span><div style="font-size:11.8px;color:var(--muted);margin-top:3px;">Host: <code>ftp.${esc(d.domain)}</code> · Port <code>2121</code> · Pass: <code>${esc(a.password)}</code></div></div><div style="display:flex;gap:8px;"><button class="btn btn-sm" onclick="window._sh.copyText('ftp://${esc(a.username)}:${esc(a.password)}@ftp.${esc(d.domain)}:2121/','FTP URI')">Copy URI</button><button class="btn btn-danger btn-sm" onclick="window._sh.delFtp('${d.id}','${esc(a.username)}')">Delete</button></div></div>`).join('')}</div>
         ` : ''}
 
+        ${sub === 'payment-gateways' ? (() => {
+          const cb = d.clientBackend || {};
+          const auth = getClientBackendToken(d.domain);
+          const remoteState = ui.backendData[d.domain] || {};
+          const gw = remoteState.gateways || cb.localPaymentGateways || DEFAULT_CLIENT_GATEWAYS;
+          const sp = remoteState.site_profile || cb.localSiteProfile || DEFAULT_CLIENT_PROFILE;
+          const hasRemoteApi = Boolean(cb.backendApiBase);
+          const secBadge = (configured, masked) => configured
+            ? `<span class="pill pill-green" style="margin-left:5px;">✓ Saved (${esc(masked || '••••')})</span>`
+            : `<span class="pill" style="margin-left:5px;background:var(--card-alt);color:var(--muted);">Not set</span>`;
+          return `
+            <div class="card cf-edge-banner">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;">
+                <div>
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+                    <span class="pill" style="background:rgba(52,211,153,0.22);color:#6ee7b7;">💳 UNIVERSAL CLIENT PAYMENT GATEWAYS API</span>
+                    <span class="pill" style="background:rgba(56,189,248,0.22);color:#bae6fd;">${hasRemoteApi ? (auth ? '● LIVE ADMIN API CONNECTED' : '● LIVE PUBLIC CONFIG LOADED') : 'LOCAL TENANT CONFIG'}</span>
+                  </div>
+                  <h3 style="margin:8px 0 4px;font-size:1.18rem;color:#fff;">Payment Gateways API &amp; Live Store Settings — ${esc(d.domain)}</h3>
+                  <div style="font-size:12.2px;color:#cbd5e1;line-height:1.6;">
+                    Manage every required API key, webhook secret, bank transfer account, VAT rate, and notice for <strong>${esc(cb.softwareName || d.domain)}</strong> directly inside SiraHost.
+                    ${hasRemoteApi ? `Connected Live API: <code>${esc(cb.backendApiBase)}</code>${remoteState.updated_at ? ' · Last synced: ' + esc(remoteState.updated_at) : ''}` : 'Connect a Backend API URL in Website &amp; Software Admin to publish live to your production database.'}
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  ${hasRemoteApi ? `<button class="btn btn-live btn-sm" onclick="window._sh.fetchClientPaymentSettings('${d.id}')">${remoteState.loading ? '⏳ Syncing…' : '↻ Refresh Live DB'}</button>` : ''}
+                  <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="window._sh.setDomainSubTab('site-admin')">🎛 Open Full Software Admin →</button>
+                </div>
+              </div>
+
+              ${hasRemoteApi ? `
+                <div style="margin-top:14px;padding:12px 14px;border-radius:13px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);">
+                  ${auth ? `
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12.2px;color:#e2e8f0;">
+                      <span>🔐 Authenticated Live Backend Session: <strong style="color:#6ee7b7;">${esc(auth.full_name || auth.email)}</strong> (<code>${esc(auth.email)}</code> · ${esc(String(auth.role || '').toUpperCase())}) — Saving below publishes immediately to live Cloudflare Edge D1!</span>
+                      <button class="btn btn-sm" style="background:rgba(239,68,68,0.2);color:#fecaca;border-color:rgba(239,68,68,0.4);" onclick="window._sh.disconnectClientBackend('${d.id}')">Disconnect Session</button>
+                    </div>
+                  ` : `
+                    <div style="font-size:12px;color:#e2e8f0;margin-bottom:8px;">
+                      <strong>🔐 Connect Your Website Backend Admin Account to Save &amp; Publish Live</strong> (uses your real PBKDF2/JWT backend credentials — e.g. <code>${esc(cb.defaultAdminEmail || ('admin@' + d.domain))}</code> or <code>nosa.telecom@msn.com</code>):
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;">
+                      <input id="cbLoginEmail" class="input" style="background:rgba(255,255,255,0.95);color:#0f172a;" type="email" value="${esc(cb.defaultAdminEmail || ('admin@' + d.domain))}" placeholder="Backend Admin Email" />
+                      <input id="cbLoginPass" class="input" style="background:rgba(255,255,255,0.95);color:#0f172a;" type="password" placeholder="Backend Admin Password" />
+                      <button class="btn btn-live btn-sm" onclick="window._sh.connectClientBackend('${d.id}')">🔑 Connect Live API →</button>
+                    </div>
+                  `}
+                </div>
+              ` : ''}
+            </div>
+
+            ${remoteState.error ? `<div class="card" style="border-color:rgba(239,68,68,0.4);background:rgba(239,68,68,0.08);color:var(--red);font-size:12.5px;font-weight:750;">⚠️ ${esc(remoteState.error)}</div>` : ''}
+
+            <div class="grid-2">
+              <!-- PayPal -->
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <div><strong style="font-size:14px;">💳 PayPal Global Express (REST API v2)</strong><div style="font-size:11.4px;color:var(--muted);">Global USD/GBP/EUR Checkout &amp; Foundation Donations Default</div></div>
+                  <label class="switch"><input id="sh_pg_paypal_on" type="checkbox" ${gw.paypal?.enabled !== false ? 'checked' : ''} /><span class="slider"></span></label>
+                </div>
+                <div class="grid-2" style="gap:8px;">
+                  <div><label class="field-lbl">Environment Mode</label><select id="sh_pg_paypal_mode" class="select"><option value="live" ${(gw.paypal?.mode || 'live') === 'live' ? 'selected' : ''}>Live Production</option><option value="sandbox" ${gw.paypal?.mode === 'sandbox' ? 'selected' : ''}>Sandbox Testing</option></select></div>
+                  <div><label class="field-lbl">Settlement Currency</label><select id="sh_pg_paypal_curr" class="select">${['USD','GBP','EUR','CAD'].map((c) => `<option value="${c}" ${(gw.paypal?.currency || 'USD') === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+                  <div style="grid-column:1/-1;"><label class="field-lbl">PayPal Client ID (Live Smart Buttons)</label><input id="sh_pg_paypal_cid" class="input" value="${esc(gw.paypal?.client_id || '')}" placeholder="AYSq3RDGsmBLJE-..." /></div>
+                  <div style="grid-column:1/-1;"><label class="field-lbl">PayPal Client Secret ${secBadge(gw.paypal?.client_secret_configured, gw.paypal?.client_secret_masked)}</label><input id="sh_pg_paypal_csec" type="password" class="input" placeholder="Leave blank to keep saved secret" autocomplete="new-password" /></div>
+                  <div><label class="field-lbl">Merchant Business Email</label><input id="sh_pg_paypal_email" class="input" value="${esc(gw.paypal?.merchant_email || '')}" placeholder="accounts@${esc(d.domain)}" /></div>
+                  <div><label class="field-lbl">Merchant / Payer ID</label><input id="sh_pg_paypal_mid" class="input" value="${esc(gw.paypal?.merchant_id || '')}" placeholder="Optional Merchant ID" /></div>
+                  <div style="grid-column:1/-1;"><label class="field-lbl">Webhook ID</label><input id="sh_pg_paypal_wh" class="input" value="${esc(gw.paypal?.webhook_id || '')}" placeholder="WH-..." /></div>
+                </div>
+                <label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;margin-top:9px;cursor:pointer;"><input id="sh_pg_paypal_don" type="checkbox" ${gw.paypal?.enable_donations_default !== false ? 'checked' : ''} /> PayPal Default for Global Donations</label>
+              </div>
+
+              <!-- Paystack -->
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <div><strong style="font-size:14px;">⚡ Paystack Nigeria &amp; Africa</strong><div style="font-size:11.4px;color:var(--muted);">Cards (Verve/Visa/Mastercard), Instant Bank Transfer &amp; USSD</div></div>
+                  <label class="switch"><input id="sh_pg_ps_on" type="checkbox" ${gw.paystack?.enabled !== false ? 'checked' : ''} /><span class="slider"></span></label>
+                </div>
+                <div class="grid-2" style="gap:8px;">
+                  <div><label class="field-lbl">Mode</label><select id="sh_pg_ps_mode" class="select"><option value="live" ${(gw.paystack?.mode || 'live') === 'live' ? 'selected' : ''}>Live Production</option><option value="test" ${gw.paystack?.mode === 'test' ? 'selected' : ''}>Test Mode</option></select></div>
+                  <div><label class="field-lbl">Subaccount Code</label><input id="sh_pg_ps_sub" class="input" value="${esc(gw.paystack?.subaccount_code || '')}" placeholder="ACCT_xxxx (Optional)" /></div>
+                  <div style="grid-column:1/-1;"><label class="field-lbl">Paystack Public Key (Launches Live Popup)</label><input id="sh_pg_ps_pk" class="input" value="${esc(gw.paystack?.public_key || '')}" placeholder="pk_live_..." /></div>
+                  <div><label class="field-lbl">Secret Key ${secBadge(gw.paystack?.secret_key_configured, gw.paystack?.secret_key_masked)}</label><input id="sh_pg_ps_sk" type="password" class="input" placeholder="sk_live_... (blank keeps)" autocomplete="new-password" /></div>
+                  <div><label class="field-lbl">Webhook Secret ${secBadge(gw.paystack?.webhook_secret_configured, gw.paystack?.webhook_secret_masked)}</label><input id="sh_pg_ps_wh" type="password" class="input" placeholder="Webhook secret" autocomplete="new-password" /></div>
+                  <div><label class="field-lbl">Callback URL</label><input id="sh_pg_ps_cb" class="input" value="${esc(gw.paystack?.callback_url || ('https://' + d.domain + '/orders'))}" /></div>
+                  <div><label class="field-lbl">Channels</label><input id="sh_pg_ps_ch" class="input" value="${esc(gw.paystack?.channels || 'card,bank,ussd,bank_transfer,qr')}" /></div>
+                </div>
+              </div>
+
+              <!-- Flutterwave -->
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <div><strong style="font-size:14px;">🌍 Flutterwave v3 (Africa &amp; Global)</strong><div style="font-size:11.4px;color:var(--muted);">Multi-Currency Cards, Mobile Money &amp; Instant Bank Settlement</div></div>
+                  <label class="switch"><input id="sh_pg_flw_on" type="checkbox" ${gw.flutterwave?.enabled !== false ? 'checked' : ''} /><span class="slider"></span></label>
+                </div>
+                <div class="grid-2" style="gap:8px;">
+                  <div><label class="field-lbl">Mode</label><select id="sh_pg_flw_mode" class="select"><option value="live" ${(gw.flutterwave?.mode || 'live') === 'live' ? 'selected' : ''}>Live Production</option><option value="test" ${gw.flutterwave?.mode === 'test' ? 'selected' : ''}>Test Mode</option></select></div>
+                  <div><label class="field-lbl">Primary Currency</label><select id="sh_pg_flw_curr" class="select">${['NGN','USD','GBP','EUR'].map((c) => `<option value="${c}" ${(gw.flutterwave?.currency || 'NGN') === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+                  <div style="grid-column:1/-1;"><label class="field-lbl">Flutterwave Public Key (Live v3 Checkout)</label><input id="sh_pg_flw_pk" class="input" value="${esc(gw.flutterwave?.public_key || '')}" placeholder="FLWPUBK-..." /></div>
+                  <div><label class="field-lbl">Secret Key ${secBadge(gw.flutterwave?.secret_key_configured, gw.flutterwave?.secret_key_masked)}</label><input id="sh_pg_flw_sk" type="password" class="input" placeholder="FLWSECK-..." autocomplete="new-password" /></div>
+                  <div><label class="field-lbl">Encryption Key ${secBadge(gw.flutterwave?.encryption_key_configured, gw.flutterwave?.encryption_key_masked)}</label><input id="sh_pg_flw_ek" type="password" class="input" placeholder="Encryption key" autocomplete="new-password" /></div>
+                  <div><label class="field-lbl">Webhook Hash ${secBadge(gw.flutterwave?.secret_hash_configured, gw.flutterwave?.secret_hash_masked)}</label><input id="sh_pg_flw_sh" type="password" class="input" placeholder="verif-hash" autocomplete="new-password" /></div>
+                  <div><label class="field-lbl">Callback URL</label><input id="sh_pg_flw_cb" class="input" value="${esc(gw.flutterwave?.callback_url || ('https://' + d.domain + '/orders'))}" /></div>
+                </div>
+              </div>
+
+              <!-- Stripe -->
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <div><strong style="font-size:14px;">💎 Stripe Global 3DS Cards, Apple Pay &amp; Google Pay</strong><div style="font-size:11.4px;color:var(--muted);">International Visa, Mastercard, Amex &amp; Express Wallets</div></div>
+                  <label class="switch"><input id="sh_pg_st_on" type="checkbox" ${gw.stripe?.enabled !== false ? 'checked' : ''} /><span class="slider"></span></label>
+                </div>
+                <div class="grid-2" style="gap:8px;">
+                  <div><label class="field-lbl">Mode</label><select id="sh_pg_st_mode" class="select"><option value="live" ${(gw.stripe?.mode || 'live') === 'live' ? 'selected' : ''}>Live Production</option><option value="test" ${gw.stripe?.mode === 'test' ? 'selected' : ''}>Test Mode</option></select></div>
+                  <div><label class="field-lbl">Statement Descriptor</label><input id="sh_pg_st_desc" class="input" value="${esc(gw.stripe?.statement_descriptor || '')}" placeholder="UNIQUE EYE CENTRE" /></div>
+                  <div style="grid-column:1/-1;"><label class="field-lbl">Stripe Publishable Key</label><input id="sh_pg_st_pk" class="input" value="${esc(gw.stripe?.publishable_key || '')}" placeholder="pk_live_51..." /></div>
+                  <div><label class="field-lbl">Secret Key ${secBadge(gw.stripe?.secret_key_configured, gw.stripe?.secret_key_masked)}</label><input id="sh_pg_st_sk" type="password" class="input" placeholder="sk_live_51..." autocomplete="new-password" /></div>
+                  <div><label class="field-lbl">Webhook Secret ${secBadge(gw.stripe?.webhook_secret_configured, gw.stripe?.webhook_secret_masked)}</label><input id="sh_pg_st_wh" type="password" class="input" placeholder="whsec_..." autocomplete="new-password" /></div>
+                </div>
+                <div style="display:flex;gap:14px;margin-top:9px;font-size:12px;font-weight:700;">
+                  <label style="display:inline-flex;align-items:center;gap:6px;"><input id="sh_pg_st_apple" type="checkbox" ${gw.stripe?.apple_pay_enabled !== false ? 'checked' : ''} /> Apple Pay</label>
+                  <label style="display:inline-flex;align-items:center;gap:6px;"><input id="sh_pg_st_google" type="checkbox" ${gw.stripe?.google_pay_enabled !== false ? 'checked' : ''} /> Google Pay</label>
+                </div>
+              </div>
+
+              <!-- Square -->
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <div><strong style="font-size:14px;">□ Square Payments (Online &amp; POS)</strong><div style="font-size:11.4px;color:var(--muted);">Toggle ON to activate Square on the live checkout page</div></div>
+                  <label class="switch"><input id="sh_pg_sq_on" type="checkbox" ${gw.square?.enabled ? 'checked' : ''} /><span class="slider"></span></label>
+                </div>
+                <div class="grid-2" style="gap:8px;">
+                  <div><label class="field-lbl">Mode</label><select id="sh_pg_sq_mode" class="select"><option value="production" ${(gw.square?.mode || 'production') === 'production' ? 'selected' : ''}>Production</option><option value="sandbox" ${gw.square?.mode === 'sandbox' ? 'selected' : ''}>Sandbox</option></select></div>
+                  <div><label class="field-lbl">Location ID</label><input id="sh_pg_sq_loc" class="input" value="${esc(gw.square?.location_id || '')}" placeholder="LXXXXXXXXXXXX" /></div>
+                  <div style="grid-column:1/-1;"><label class="field-lbl">Square Application ID</label><input id="sh_pg_sq_app" class="input" value="${esc(gw.square?.application_id || '')}" placeholder="sq0idp-..." /></div>
+                  <div><label class="field-lbl">Access Token ${secBadge(gw.square?.access_token_configured, gw.square?.access_token_masked)}</label><input id="sh_pg_sq_tok" type="password" class="input" placeholder="EAAAl..." autocomplete="new-password" /></div>
+                  <div><label class="field-lbl">Webhook Signature ${secBadge(gw.square?.webhook_signature_key_configured, gw.square?.webhook_signature_key_masked)}</label><input id="sh_pg_sq_wh" type="password" class="input" placeholder="Signature key" autocomplete="new-password" /></div>
+                </div>
+              </div>
+
+              <!-- Bank Transfer & SWIFT Wire -->
+              <div class="card" style="border-color:rgba(16,185,129,0.4);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <div><strong style="font-size:14px;">🏦 Corporate Bank Transfer &amp; SWIFT Wire (0% Fee)</strong><div style="font-size:11.4px;color:var(--muted);">Updates Checkout, Donations, Invoices &amp; WhatsApp instantly</div></div>
+                  <label class="switch"><input id="sh_pg_bk_on" type="checkbox" ${gw.bank_transfer?.enabled !== false ? 'checked' : ''} /><span class="slider"></span></label>
+                </div>
+                <div class="grid-2" style="gap:8px;">
+                  <div><label class="field-lbl">Bank Name</label><input id="sh_pg_bk_name" class="input" value="${esc(gw.bank_transfer?.bank_name || '')}" placeholder="Fidelity Bank" /></div>
+                  <div><label class="field-lbl">Account Number</label><input id="sh_pg_bk_no" class="input" value="${esc(gw.bank_transfer?.account_number || '')}" placeholder="4011143531" /></div>
+                  <div style="grid-column:1/-1;"><label class="field-lbl">Beneficiary Account Name</label><input id="sh_pg_bk_acct" class="input" value="${esc(gw.bank_transfer?.account_name || '')}" placeholder="Unique Eye Centre Ltd" /></div>
+                  <div><label class="field-lbl">SWIFT / BIC Code</label><input id="sh_pg_bk_swift" class="input" value="${esc(gw.bank_transfer?.swift_bic || '')}" placeholder="Optional SWIFT/BIC" /></div>
+                  <div><label class="field-lbl">USD Domiciliary / Wire</label><input id="sh_pg_bk_usd" class="input" value="${esc(gw.bank_transfer?.usd_domiciliary_account || '')}" placeholder="Optional USD Account" /></div>
+                  <div><label class="field-lbl">GBP Domiciliary</label><input id="sh_pg_bk_gbp" class="input" value="${esc(gw.bank_transfer?.gbp_domiciliary_account || '')}" placeholder="Optional GBP Account" /></div>
+                  <div><label class="field-lbl">EUR IBAN / SEPA</label><input id="sh_pg_bk_eur" class="input" value="${esc(gw.bank_transfer?.eur_domiciliary_account || '')}" placeholder="Optional EUR IBAN" /></div>
+                  <div><label class="field-lbl">WhatsApp Confirmation Phone</label><input id="sh_pg_bk_wa" class="input" value="${esc(gw.bank_transfer?.whatsapp_confirmation_phone || '')}" placeholder="0803 346 6876" /></div>
+                  <div><label class="field-lbl">Accounts Desk Email</label><input id="sh_pg_bk_em" class="input" value="${esc(gw.bank_transfer?.accounts_email || '')}" /></div>
+                  <div style="grid-column:1/-1;"><label class="field-lbl">Transfer Narration Instructions</label><input id="sh_pg_bk_note" class="input" value="${esc(gw.bank_transfer?.instructions_note || '')}" /></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Institutional & Live Site Settings -->
+            <div class="card">
+              <h3 style="margin:0 0 12px;font-size:1.06rem;font-weight:860;">🏛️ Institutional Billing (HMO / LPO) &amp; Live Website Settings</h3>
+              <div class="grid-3" style="gap:10px;margin-bottom:14px;">
+                <div><label class="field-lbl" style="display:flex;align-items:center;gap:6px;"><input id="sh_pg_hmo_on" type="checkbox" ${gw.institutional?.hmo_enabled !== false ? 'checked' : ''} /> Accredited HMO Billing</label><input id="sh_pg_hmo_lbl" class="input" value="${esc(gw.institutional?.hmo_count_label || '49 Accredited HMOs Accepted')}" /></div>
+                <div><label class="field-lbl" style="display:flex;align-items:center;gap:6px;"><input id="sh_pg_lpo_on" type="checkbox" ${gw.institutional?.lpo_enabled !== false ? 'checked' : ''} /> Hospital LPO / Pro-Forma</label><input id="sh_pg_lpo_terms" class="input" value="${esc(gw.institutional?.lpo_terms || '')}" placeholder="Immediate Wire, 14-Day Credit..." /></div>
+                <div><label class="field-lbl">Company Legal Name</label><input id="sh_sp_company" class="input" value="${esc(sp.company_name || u.company || '')}" /></div>
+                <div><label class="field-lbl">Front Desk Phone</label><input id="sh_sp_front" class="input" value="${esc(sp.front_desk_phone || '')}" /></div>
+                <div><label class="field-lbl">Invoice / Marketing Phone</label><input id="sh_sp_inv" class="input" value="${esc(sp.invoice_phone || '')}" /></div>
+                <div><label class="field-lbl">MD / Executive Hotline</label><input id="sh_sp_md" class="input" value="${esc(sp.md_phone || '')}" /></div>
+                <div><label class="field-lbl">Support / Accounts Email</label><input id="sh_sp_email" class="input" value="${esc(sp.support_email || '')}" /></div>
+                <div><label class="field-lbl">Domain Email</label><input id="sh_sp_dom_email" class="input" value="${esc(sp.domain_email || '')}" /></div>
+                <div><label class="field-lbl">Free Delivery Threshold (₦)</label><input id="sh_sp_ship" type="number" class="input" value="${esc(sp.free_shipping_threshold_ngn ?? 1500000)}" /></div>
+                <div><label class="field-lbl">VAT Rate (%)</label><input id="sh_sp_vat" type="number" step="0.1" class="input" value="${esc(sp.vat_rate_pct ?? 7.5)}" /></div>
+                <div><label class="field-lbl">Foundation Goal (USD $)</label><input id="sh_sp_goal" type="number" class="input" value="${esc(sp.foundation_goal_usd ?? 1000000)}" /></div>
+                <div><label class="field-lbl">Shop Currency Mode</label><select id="sh_sp_curr" class="select">${[['auto_geo','Auto-Detect Country'],['NGN','Force NGN'],['USD','Force USD'],['GBP','Force GBP'],['EUR','Force EUR']].map(([v,l]) => `<option value="${v}" ${(sp.default_shop_currency_mode || 'auto_geo') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+              </div>
+              <div class="grid-2" style="gap:10px;margin-bottom:14px;">
+                <div><label class="field-lbl">Live Site-Wide Announcement Banner (Blank = Hidden)</label><input id="sh_sp_maint" class="input" value="${esc(sp.maintenance_banner || '')}" placeholder="Shown live across all website pages" /></div>
+                <div><label class="field-lbl">Live Checkout Notice Strip (Blank = Hidden)</label><input id="sh_sp_notice" class="input" value="${esc(sp.checkout_notice || '')}" placeholder="Shown live inside Checkout" /></div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                <button class="btn btn-live" style="padding:11px 22px;" onclick="window._sh.saveClientPaymentSettings('${d.id}')">💾 Save &amp; Publish Payment Gateways Live to ${esc(d.domain)} →</button>
+                <a class="btn btn-sm" href="https://${esc(d.domain)}/checkout" target="_blank" rel="noopener">🛒 Verify on Live Checkout ↗</a>
+                <a class="btn btn-sm" href="https://${esc(d.domain)}/outreach#sight-hope-foundation" target="_blank" rel="noopener">❤️ Verify on Live Donations ↗</a>
+              </div>
+            </div>
+          `;
+        })() : ''}
+
+        ${sub === 'site-admin' ? (() => {
+          const cb = d.clientBackend || {};
+          const viewKey = ui.backendFrameView[d.domain] || '';
+          const baseUrl = cb.adminPortalUrl || ('https://' + d.domain + '/admin?embed=sirahost');
+          const sep = baseUrl.includes('?') ? '&' : '?';
+          const frameSrc = viewKey ? `${baseUrl}${sep}view=${encodeURIComponent(viewKey)}&_r=${ui.backendFrameRev}` : `${baseUrl}${sep}_r=${ui.backendFrameRev}`;
+          return `
+            <div class="card cf-edge-banner">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;">
+                <div>
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+                    <span class="pill" style="background:rgba(52,211,153,0.22);color:#6ee7b7;">🎛 EMBEDDED CLIENT WEBSITE &amp; SOFTWARE BACKEND</span>
+                    <span class="pill" style="background:rgba(56,189,248,0.22);color:#bae6fd;">UNIVERSAL SIR A STUDIOS CLIENT PORTAL</span>
+                  </div>
+                  <h3 style="margin:8px 0 4px;font-size:1.18rem;color:#fff;">${esc(cb.softwareName || (d.domain + ' Website & Software Admin'))}</h3>
+                  <div style="font-size:12.2px;color:#cbd5e1;">
+                    <strong>Platform Stack:</strong> ${esc(cb.softwareType || 'Custom Web Application')} ·
+                    <strong>Embedded Admin URL:</strong> <code>${esc(baseUrl)}</code>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-live btn-sm" onclick="window._sh.setDomainSubTab('payment-gateways')">💳 Native Payment Gateways API</button>
+                  <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="window._sh.reloadBackendFrame()">↻ Reload Admin</button>
+                  <a class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" href="${esc(baseUrl.replace(/[?&]embed=sirahost/i, ''))}" target="_blank" rel="noopener">↗ Open Standalone</a>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;">
+                ${[['','📊 Full Backend Home'],['owner','👑 Executive Suite'],['payments','💳 Payment Gateways'],['inventory','📦 Inventory & AI'],['orders','🧾 Orders'],['appointments','📅 Appointments'],['staff','🏢 Staff RBAC']].map(([vk, lbl]) => `
+                  <button class="btn btn-sm" style="background:${viewKey === vk ? '#0ea5e9' : 'rgba(255,255,255,0.12)'};color:#fff;border-color:${viewKey === vk ? '#38bdf8' : 'rgba(255,255,255,0.24)'};" onclick="window._sh.setBackendFrameView('${esc(d.domain)}','${vk}')">${lbl}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="card" style="padding:0;overflow:hidden;border:1.5px solid var(--border-strong);">
+              <iframe
+                id="clientBackendIframe"
+                src="${esc(frameSrc)}"
+                title="${esc(cb.softwareName || d.domain)} Embedded Admin Backend"
+                style="width:100%;height:820px;border:0;display:block;background:#f8fafc;"
+                allow="clipboard-read; clipboard-write"
+              ></iframe>
+            </div>
+
+            <div class="card">
+              <h3 style="margin:0 0 6px;font-size:1.02rem;font-weight:860;">⚙️ Universal Client Software &amp; Backend Integration Settings</h3>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Every website or custom software built/hosted by <strong>Sir A Studios</strong> embeds directly into its client's SiraHost Control Panel using the connection parameters below.</div>
+              <div class="grid-2" style="gap:10px;margin-bottom:12px;">
+                <div><label class="field-lbl">Client Software / Admin Name</label><input id="cb_cfg_name" class="input" value="${esc(cb.softwareName || '')}" placeholder="e.g. Acme ERP & Store Admin" /></div>
+                <div><label class="field-lbl">Software / Service Category</label><input id="cb_cfg_type" class="input" value="${esc(cb.softwareType || '')}" placeholder="e.g. Custom ERP, E-Commerce, Clinic Software" /></div>
+                <div><label class="field-lbl">Embedded Admin Portal URL</label><input id="cb_cfg_admin_url" class="input" value="${esc(cb.adminPortalUrl || '')}" placeholder="https://clientdomain.com/admin?embed=sirahost" /></div>
+                <div><label class="field-lbl">Live Payment &amp; Settings Backend API URL</label><input id="cb_cfg_api_url" class="input" value="${esc(cb.backendApiBase || '')}" placeholder="https://api.clientdomain.com/api/index.php" /></div>
+                <div><label class="field-lbl">Default Admin Login Email</label><input id="cb_cfg_email" class="input" value="${esc(cb.defaultAdminEmail || ('admin@' + d.domain))}" /></div>
+                <div style="display:flex;align-items:flex-end;"><button class="btn btn-primary" style="width:100%;" onclick="window._sh.saveClientBackendConfig('${d.id}')">✓ Save Embedded Backend Connection</button></div>
+              </div>
+            </div>
+          `;
+        })() : ''}
+
         ${sub === 'databases' && hosted ? `
           <div class="grid-2">
             <div class="card"><h3 style="margin:0 0 10px;font-size:1.04rem;font-weight:860;">🗄 SiraDB Databases — ${esc(d.domain)}</h3><div style="display:flex;gap:8px;margin-bottom:12px;"><input id="dbName" class="input" placeholder="New database name (e.g. app_prod)" /><button class="btn btn-coral btn-sm" onclick="window._sh.addDb('${d.id}')">+ Provision DB</button></div>${d.databases.map((db) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div><strong>⛁ ${esc(db.name)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(db.engine)} · ${db.sizeMb} MB</div></div><button class="btn btn-danger btn-sm" onclick="window._sh.delDb('${d.id}','${db.id}')">Delete</button></div>`).join('')}</div>
@@ -2499,6 +2839,8 @@
 
       const domainNav = d ? [
         { id: 'overview', ico: svgIcon('server'), cls: 'ic-coral', label: 'SiraPanel Control Home', show: true },
+        { id: 'payment-gateways', ico: svgIcon('card'), cls: 'ic-green', label: 'Payment Gateways API', show: d.hasHosting },
+        { id: 'site-admin', ico: svgIcon('building'), cls: 'ic-indigo', label: 'Website & Software Admin', show: d.hasHosting },
         { id: 'cpanel-tools', ico: svgIcon('bolt'), cls: 'ic-amber', label: 'SiraPanel Complete Suite', show: true },
         { id: 'seo-social', ico: svgIcon('megaphone'), cls: 'ic-pink', label: 'SiraSEO, Submit & Social', show: true },
         { id: 'dns', ico: svgIcon('globe'), cls: 'ic-blue', label: 'Cloudflare & Live DNS', show: true },
@@ -2607,8 +2949,12 @@
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin-bottom:14px;">
                 <input id="whmCName" class="input" placeholder="Client / Organization Name" />
                 <input id="whmCDom" class="input" placeholder="Primary Domain (e.g. client.com)" />
+                <input id="whmCEmail" class="input" placeholder="Client Admin Email (optional)" />
                 <select id="whmCPkg" class="select">${wpkgs.map((p) => `<option>${esc(p.name)} (${p.diskGb} GB)</option>`).join('')}<option>5-Yr Domain + Free Cloud Host ($0/yr)</option></select>
-                <button class="btn btn-primary" onclick="window._sh.whmAdd()">+ Provision Account</button>
+                <input id="whmCSoft" class="input" placeholder="Software Type (e.g. E-Commerce / Clinic ERP)" />
+                <input id="whmCAdminUrl" class="input" placeholder="Embedded Admin URL (auto /admin?embed=sirahost)" />
+                <input id="whmCApiUrl" class="input" placeholder="Backend API URL (optional live Payment Sync)" />
+                <button class="btn btn-primary" onclick="window._sh.whmAdd()">+ Provision Account &amp; Embedded Backend</button>
               </div>
               <div style="display:flex;flex-direction:column;gap:10px;">
                 ${u.whmAccounts.map((a) => {
@@ -3250,7 +3596,7 @@
         const a = (document.getElementById('firstSecA')?.value || '').trim().toLowerCase();
         const a2 = (document.getElementById('firstSecA2')?.value || '').trim().toLowerCase();
         if (pw.length < 8) return showToast('Please choose a strong password with at least 8 characters.');
-        if (pw.toLowerCase() === 'drjoeowie') return showToast('Please choose a new private password different from your initial temporary password.');
+        if (pw.toLowerCase() === 'uniqueeyeweb2026' || pw.toLowerCase() === 'drjoeowie') return showToast('Please choose a new private password different from your initial temporary password.');
         if (pw !== pw2) return showToast('Password confirmation does not match.');
         if (a.length < 2) return showToast('Please enter a Security Answer for password recovery.');
         if (a !== a2) return showToast('Security Answer confirmation does not match.');
@@ -3331,7 +3677,7 @@
         const key = String(clientEmail || '').trim().toLowerCase();
         const acc = store.accounts[key];
         if (!acc) return showToast('Client account not found for ' + key);
-        const initPw = key === 'uniqueeyecustomerservice@gmail.com' ? 'drjoeowie' : 'SiraInit2026!';
+        const initPw = key === 'uniqueeyecustomerservice@gmail.com' ? 'uniqueeyeweb2026' : 'SiraInit2026!';
         acc.passwordHash = hashStr(initPw);
         acc.mustChangePassword = true;
         acc.securityQuestion = '';
@@ -3367,7 +3713,165 @@
         }
       },
       closeDomain() { ui.activeDomainId = null; render(); },
-      setDomainSubTab(s) { ui.domainSubTab = s; ui.sidebarOpen = false; render(); },
+      setDomainSubTab(s) {
+        ui.domainSubTab = s;
+        ui.sidebarOpen = false;
+        render();
+        const dom = activeDomain();
+        if (s === 'payment-gateways' && dom && dom.clientBackend?.backendApiBase && !ui.backendData[dom.domain]?.loading) {
+          window._sh.fetchClientPaymentSettings(dom.id, true);
+        }
+      },
+      async fetchClientPaymentSettings(domId, silent) {
+        const u = curUser();
+        const d = u.domains.find((x) => x.id === domId);
+        if (!d || !d.clientBackend?.backendApiBase) return;
+        const apiBase = d.clientBackend.backendApiBase;
+        const auth = getClientBackendToken(d.domain);
+        ui.backendData[d.domain] = { ...(ui.backendData[d.domain] || {}), loading: true, error: '' };
+        if (!silent) render();
+        try {
+          const route = auth?.token ? 'admin/payment-settings' : 'public/payment-config';
+          const headers = auth?.token ? { Authorization: 'Bearer ' + auth.token } : {};
+          const res = await fetch(`${apiBase}?route=${encodeURIComponent(route)}`, { headers });
+          const data = await res.json();
+          if (!res.ok || data.ok === false) {
+            if (res.status === 401 || res.status === 403) {
+              setClientBackendToken(d.domain, null);
+              const pubRes = await fetch(`${apiBase}?route=public/payment-config`).then((r) => r.json());
+              ui.backendData[d.domain] = { gateways: pubRes.gateways, site_profile: pubRes.site_profile, updated_at: pubRes.updated_at, isAdminView: false, loading: false, error: data.error || 'Session expired — sign in above to save changes.' };
+            } else {
+              throw new Error(data.error || 'Failed to fetch live payment configuration.');
+            }
+          } else {
+            ui.backendData[d.domain] = { gateways: data.gateways, site_profile: data.site_profile, updated_at: data.updated_at, isAdminView: Boolean(auth?.token), loading: false, error: '' };
+            if (!silent) showToast('✓ Synced live Payment Gateways & Site Settings from ' + d.domain + ' database!');
+          }
+        } catch (err) {
+          ui.backendData[d.domain] = { ...(ui.backendData[d.domain] || {}), loading: false, error: String(err.message || err) };
+          if (!silent) showToast('⚠️ ' + String(err.message || err));
+        }
+        render();
+      },
+      async connectClientBackend(domId) {
+        const d = curUser().domains.find((x) => x.id === domId);
+        if (!d || !d.clientBackend?.backendApiBase) return;
+        const email = (document.getElementById('cbLoginEmail')?.value || '').trim().toLowerCase();
+        const password = document.getElementById('cbLoginPass')?.value || '';
+        if (!email || !password) return showToast('Enter your website backend admin email and password.');
+        showToast('🔐 Authenticating against ' + d.domain + ' live backend…');
+        try {
+          const res = await fetch(`${d.clientBackend.backendApiBase}?route=auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok || !data.token) throw new Error(data.error || 'Authentication failed.');
+          if (data.requires_security_setup) {
+            ui.backendData[d.domain] = { ...(ui.backendData[d.domain] || {}), error: 'This account requires mandatory first-login security hardening. Open the Website & Software Admin tab to complete it first!' };
+            showToast('⚠️ Complete first-login security setup inside the Website & Software Admin tab first!');
+            render();
+            return;
+          }
+          setClientBackendToken(d.domain, { token: data.token, email: data.user?.email || email, role: data.user?.role || 'admin', full_name: data.user?.full_name || email });
+          pushAudit(curUser(), 'Connected live backend admin session for ' + d.domain + ' (' + email + ')', 'security');
+          saveStore();
+          showToast('✓ Connected live backend API session for ' + d.domain + '!');
+          await window._sh.fetchClientPaymentSettings(domId, true);
+        } catch (err) {
+          ui.backendData[d.domain] = { ...(ui.backendData[d.domain] || {}), error: String(err.message || err) };
+          showToast('⚠️ ' + String(err.message || err));
+          render();
+        }
+      },
+      disconnectClientBackend(domId) {
+        const d = curUser().domains.find((x) => x.id === domId);
+        if (!d) return;
+        setClientBackendToken(d.domain, null);
+        showToast('Disconnected live backend session for ' + d.domain);
+        window._sh.fetchClientPaymentSettings(domId, true);
+      },
+      async saveClientPaymentSettings(domId) {
+        const u = curUser();
+        const d = u.domains.find((x) => x.id === domId);
+        if (!d) return;
+        const gv = (id) => (document.getElementById(id)?.value || '').trim();
+        const gc = (id) => Boolean(document.getElementById(id)?.checked);
+        const payload = {
+          gateways: {
+            paypal: { enabled: gc('sh_pg_paypal_on'), mode: gv('sh_pg_paypal_mode') || 'live', currency: gv('sh_pg_paypal_curr') || 'USD', client_id: gv('sh_pg_paypal_cid'), client_secret: gv('sh_pg_paypal_csec'), merchant_email: gv('sh_pg_paypal_email'), merchant_id: gv('sh_pg_paypal_mid'), webhook_id: gv('sh_pg_paypal_wh'), enable_donations_default: gc('sh_pg_paypal_don') },
+            paystack: { enabled: gc('sh_pg_ps_on'), mode: gv('sh_pg_ps_mode') || 'live', public_key: gv('sh_pg_ps_pk'), secret_key: gv('sh_pg_ps_sk'), webhook_secret: gv('sh_pg_ps_wh'), subaccount_code: gv('sh_pg_ps_sub'), callback_url: gv('sh_pg_ps_cb'), channels: gv('sh_pg_ps_ch') },
+            flutterwave: { enabled: gc('sh_pg_flw_on'), mode: gv('sh_pg_flw_mode') || 'live', currency: gv('sh_pg_flw_curr') || 'NGN', public_key: gv('sh_pg_flw_pk'), secret_key: gv('sh_pg_flw_sk'), encryption_key: gv('sh_pg_flw_ek'), secret_hash: gv('sh_pg_flw_sh'), callback_url: gv('sh_pg_flw_cb') },
+            stripe: { enabled: gc('sh_pg_st_on'), mode: gv('sh_pg_st_mode') || 'live', publishable_key: gv('sh_pg_st_pk'), secret_key: gv('sh_pg_st_sk'), webhook_secret: gv('sh_pg_st_wh'), statement_descriptor: gv('sh_pg_st_desc'), apple_pay_enabled: gc('sh_pg_st_apple'), google_pay_enabled: gc('sh_pg_st_google') },
+            square: { enabled: gc('sh_pg_sq_on'), mode: gv('sh_pg_sq_mode') || 'production', application_id: gv('sh_pg_sq_app'), location_id: gv('sh_pg_sq_loc'), access_token: gv('sh_pg_sq_tok'), webhook_signature_key: gv('sh_pg_sq_wh') },
+            bank_transfer: { enabled: gc('sh_pg_bk_on'), bank_name: gv('sh_pg_bk_name'), account_number: gv('sh_pg_bk_no'), account_name: gv('sh_pg_bk_acct'), swift_bic: gv('sh_pg_bk_swift'), usd_domiciliary_account: gv('sh_pg_bk_usd'), gbp_domiciliary_account: gv('sh_pg_bk_gbp'), eur_domiciliary_account: gv('sh_pg_bk_eur'), whatsapp_confirmation_phone: gv('sh_pg_bk_wa'), accounts_email: gv('sh_pg_bk_em'), instructions_note: gv('sh_pg_bk_note') },
+            institutional: { hmo_enabled: gc('sh_pg_hmo_on'), hmo_count_label: gv('sh_pg_hmo_lbl'), lpo_enabled: gc('sh_pg_lpo_on'), lpo_terms: gv('sh_pg_lpo_terms') }
+          },
+          site_profile: {
+            company_name: gv('sh_sp_company'), front_desk_phone: gv('sh_sp_front'), invoice_phone: gv('sh_sp_inv'), md_phone: gv('sh_sp_md'),
+            support_email: gv('sh_sp_email'), domain_email: gv('sh_sp_dom_email'),
+            free_shipping_threshold_ngn: Number(gv('sh_sp_ship') || 1500000), vat_rate_pct: Number(gv('sh_sp_vat') || 7.5),
+            foundation_goal_usd: Number(gv('sh_sp_goal') || 1000000), default_shop_currency_mode: gv('sh_sp_curr') || 'auto_geo',
+            maintenance_banner: gv('sh_sp_maint'), checkout_notice: gv('sh_sp_notice')
+          }
+        };
+        if (d.clientBackend?.backendApiBase) {
+          const auth = getClientBackendToken(d.domain);
+          if (!auth?.token) {
+            ui.backendData[d.domain] = { ...(ui.backendData[d.domain] || {}), error: 'Please sign in with your Backend Admin Account in the blue banner above to publish changes live to ' + d.domain + '!' };
+            showToast('🔐 Sign in to the live Backend Admin session above first to publish changes!');
+            render();
+            return;
+          }
+          try {
+            const res = await fetch(`${d.clientBackend.backendApiBase}?route=admin/payment-settings`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + auth.token },
+              body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) throw new Error(data.error || 'Could not publish payment settings.');
+            ui.backendData[d.domain] = { gateways: data.gateways, site_profile: data.site_profile, updated_at: data.updated_at, isAdminView: true, loading: false, error: '' };
+            pushAudit(u, 'Published live Payment Gateways & Site Settings to ' + d.domain + ' Cloudflare D1', 'settings');
+            saveStore();
+            showToast('✓ Published live! Payment Gateways & Site Settings are now active on ' + d.domain + '!');
+            render();
+          } catch (err) {
+            ui.backendData[d.domain] = { ...(ui.backendData[d.domain] || {}), error: String(err.message || err) };
+            showToast('⚠️ ' + String(err.message || err));
+            render();
+          }
+        } else {
+          d.clientBackend = d.clientBackend || { enabled: true };
+          d.clientBackend.localPaymentGateways = payload.gateways;
+          d.clientBackend.localSiteProfile = payload.site_profile;
+          pushAudit(u, 'Saved Payment Gateways & Site Settings for ' + d.domain + ' inside SiraHost', 'settings');
+          saveStore();
+          showToast('✓ Saved Payment Gateways & Site Settings for ' + d.domain + '!');
+          render();
+        }
+      },
+      setBackendFrameView(domName, vk) { ui.backendFrameView[domName] = vk; ui.backendFrameRev++; render(); },
+      reloadBackendFrame() { ui.backendFrameRev++; render(); },
+      saveClientBackendConfig(domId) {
+        const u = curUser();
+        const d = u.domains.find((x) => x.id === domId);
+        if (!d) return;
+        d.clientBackend = {
+          ...(d.clientBackend || {}),
+          enabled: true,
+          softwareName: (document.getElementById('cb_cfg_name')?.value || '').trim() || (d.domain + ' Website & Software Admin'),
+          softwareType: (document.getElementById('cb_cfg_type')?.value || '').trim() || 'Sir A Studios Custom Software',
+          adminPortalUrl: (document.getElementById('cb_cfg_admin_url')?.value || '').trim() || ('https://' + d.domain + '/admin?embed=sirahost'),
+          backendApiBase: (document.getElementById('cb_cfg_api_url')?.value || '').trim(),
+          defaultAdminEmail: (document.getElementById('cb_cfg_email')?.value || '').trim() || ('admin@' + d.domain)
+        };
+        pushAudit(u, 'Updated embedded Website & Software Admin connection for ' + d.domain, 'settings');
+        saveStore();
+        showToast('✓ Saved Embedded Website & Software Admin configuration for ' + d.domain + '!');
+        render();
+      },
       previewDomain(id) { ui.previewDomId = id; render(); },
       closePreview() { ui.previewDomId = null; render(); },
       openHostingWizard(domId) { openHostingWizardForDomain(domId); },
@@ -3963,7 +4467,33 @@
         }
         render();
       },
-      whmAdd() { const u = curUser(), name = document.getElementById('whmCName').value.trim() || 'New Client', dom = document.getElementById('whmCDom').value.trim().toLowerCase() || (name.toLowerCase().replace(/[^a-z0-9]/g, '') + '.com'), pkg = document.getElementById('whmCPkg').value; u.whmAccounts.unshift({ id: 'whm-' + Date.now(), name, domain: dom, pkg, status: 'Active', diskGb: 0.4 }); if (!u.domains.some((x) => x.domain === dom)) u.domains.unshift(makeDomain(dom, true, pkg)); saveStore(); showToast('Provisioned WHM client & default showcase site for ' + dom); render(); },
+      whmAdd() {
+        const u = curUser();
+        const name = document.getElementById('whmCName').value.trim() || 'New Client';
+        const dom = document.getElementById('whmCDom').value.trim().toLowerCase() || (name.toLowerCase().replace(/[^a-z0-9]/g, '') + '.com');
+        const clientEmail = (document.getElementById('whmCEmail')?.value || '').trim().toLowerCase() || ('admin@' + dom);
+        const pkg = document.getElementById('whmCPkg').value;
+        const softType = (document.getElementById('whmCSoft')?.value || '').trim() || 'Sir A Studios Custom Website & Software Platform';
+        const adminUrl = (document.getElementById('whmCAdminUrl')?.value || '').trim() || ('https://' + dom + '/admin?embed=sirahost');
+        const apiUrl = (document.getElementById('whmCApiUrl')?.value || '').trim();
+        const cbCfg = { enabled: true, softwareName: name + ' Website & Software Admin', softwareType: softType, adminPortalUrl: adminUrl, backendApiBase: apiUrl, defaultAdminEmail: clientEmail, localPaymentGateways: null, localSiteProfile: null };
+        u.whmAccounts.unshift({ id: 'whm-' + Date.now(), name, domain: dom, email: clientEmail, pkg, status: 'Active', diskGb: 0.4 });
+        if (!u.domains.some((x) => x.domain === dom)) u.domains.unshift(makeDomain(dom, true, pkg, { clientBackend: cbCfg }));
+        if (!store.accounts[clientEmail]) {
+          const clientAcc = createPresetAccount('hosting', clientEmail, name);
+          clientAcc.company = name;
+          clientAcc.planName = pkg;
+          clientAcc.passwordHash = hashStr('SiraInit2026!');
+          clientAcc.mustChangePassword = true;
+          clientAcc.securityQuestion = '';
+          clientAcc.securityAnswerHash = '';
+          clientAcc.domains = [makeDomain(dom, true, pkg, { clientBackend: cbCfg })];
+          store.accounts[clientEmail] = clientAcc;
+        }
+        saveStore();
+        showToast('Provisioned client account + embedded Software Admin & Payment Gateways for ' + dom + '!');
+        render();
+      },
       whmToggle(id) { const a = curUser().whmAccounts.find((x) => x.id === id); a.status = a.status === 'Active' ? 'Suspended' : 'Active'; saveStore(); render(); },
       whmAskDel(id) { ui.confirmDelWhmId = id; render(); },
       whmCancelDel() { ui.confirmDelWhmId = null; render(); },

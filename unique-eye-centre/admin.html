@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="sira-shield.js?v=2.0"></script>
+    <script src="sira-shield.js?v=2.1"></script>
 <meta charset="utf-8">
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -43,6 +43,17 @@
     .ops-msg.err { display: block; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
     .md-owner-banner { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; background: linear-gradient(135deg,#040d24 0%,#14285b 55%,#3b1d07 100%); color: #fff; border-radius: 22px; padding: 24px; margin-bottom: 22px; border: 1px solid rgba(251,191,36,0.35); }
     .md-owner-banner img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid #fbbf24; }
+    .gw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; margin-bottom: 20px; }
+    .gw-card { background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: 0 8px 24px rgba(4,13,36,0.04); display: flex; flex-direction: column; gap: 12px; }
+    .gw-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .gw-card-title { display: flex; align-items: center; gap: 10px; }
+    .gw-card-title strong { font-family: var(--font-display); font-size: 1.04rem; color: #040d24; display: block; }
+    .gw-card-title small { font-size: 0.76rem; color: var(--muted); display: block; }
+    .gw-secret-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; margin-left: 6px; }
+    .gw-secret-pill.empty { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; }
+    body.sirahost-embed #uecHeaderHost, body.sirahost-embed #uecFooterHost { display: none !important; }
+    body.sirahost-embed .ops-hero { padding: 22px 0 20px !important; }
+    body.sirahost-embed .ops-gate-wrap { min-height: 100vh; padding: 24px 16px !important; }
   </style>
 </head>
 <body class="co-page-bg">
@@ -188,6 +199,7 @@
             <button type="button" class="ops-tab active" data-tab="inventory">📦 Stock Inventory &amp; AI Studio</button>
             <button type="button" class="ops-tab" data-tab="orders">🧾 Orders &amp; Backorders</button>
             <button type="button" class="ops-tab" data-tab="appointments">📅 4-Branch Appointments</button>
+            <button type="button" class="ops-tab" data-tab="payments" id="tabBtnPayments" style="display:none;">💳 Payment Gateways &amp; Site Settings</button>
             <button type="button" class="ops-tab" data-tab="staff" id="tabBtnStaff" style="display:none;">🏢 Departments &amp; Staff RBAC</button>
             <button type="button" class="ops-tab" data-tab="activity" id="tabBtnActivity">🛡️ Activity &amp; Login Sessions</button>
             <button type="button" class="ops-tab" data-tab="directory">🗂️ Advanced Directory</button>
@@ -463,6 +475,381 @@
             </div>
           </div>
 
+          <!-- ==================== TAB: PAYMENT GATEWAYS API & LIVE SITE SETTINGS ==================== -->
+          <div id="pane-payments" style="display:none;">
+            <div class="ops-card" style="background:linear-gradient(135deg,#071430 0%,#0b2f6a 60%,#0d5c63 100%);color:#fff;border-color:rgba(56,189,248,0.38);">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+                <div>
+                  <span style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(52,211,153,0.2);border:1px solid rgba(52,211,153,0.45);color:#6ee7b7;font-size:0.72rem;font-weight:900;letter-spacing:0.06em;">LIVE CLOUDFLARE EDGE D1 PAYMENT &amp; SITE CONFIGURATION</span>
+                  <h2 style="margin:8px 0 4px;font-size:1.45rem;color:#fff;">Payment Gateways API &amp; Live Website Settings</h2>
+                  <p style="margin:0;font-size:0.84rem;color:#dbeafe;">Every API key, gateway enable/disable toggle, bank account, VAT rate, and notice saved here writes straight to Cloudflare D1 and <strong>instantly takes effect live</strong> across Checkout (<code>uniqueeyecentres.com/checkout</code>) &amp; Donations (<code>uniqueeyecentres.com/outreach</code>). Secret keys are safely masked after save; leave any secret blank to keep its saved value.</p>
+                  <div id="pgUpdatedMeta" style="font-size:0.75rem;color:#93c5fd;margin-top:6px;">Synced with Cloudflare Edge D1</div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <a href="checkout" target="_blank" rel="noopener" class="btn btn-glass-light btn-sm">🛒 Preview Live Checkout ↗</a>
+                  <button type="button" id="pgSaveTopBtn" class="btn btn-white-glow btn-sm" onclick="document.getElementById('paymentSettingsForm').requestSubmit()">💾 Save &amp; Publish Live →</button>
+                </div>
+              </div>
+            </div>
+
+            <form id="paymentSettingsForm">
+              <div class="gw-grid">
+                <!-- 1. PAYPAL GLOBAL EXPRESS -->
+                <div class="gw-card">
+                  <div class="gw-card-head">
+                    <div class="gw-card-title">
+                      <img src="media/brand/paypal-pill.svg" alt="PayPal" style="height:26px;width:auto;">
+                      <div>
+                        <strong>PayPal Global Express (REST API v2)</strong>
+                        <small>Default for Foundation Global Donations &amp; International Checkout</small>
+                      </div>
+                    </div>
+                    <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;font-weight:800;color:#040d24;cursor:pointer;">
+                      <input type="checkbox" id="pg_paypal_enabled" checked> Active
+                    </label>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label>Environment Mode</label>
+                      <select id="pg_paypal_mode"><option value="live">Live Production</option><option value="sandbox">Sandbox Testing</option></select>
+                    </div>
+                    <div class="field">
+                      <label>Default Settlement Currency</label>
+                      <select id="pg_paypal_currency"><option value="USD">USD ($)</option><option value="GBP">GBP (£)</option><option value="EUR">EUR (€)</option><option value="CAD">CAD (CA$)</option></select>
+                    </div>
+                    <div class="field full">
+                      <label>PayPal REST Client ID (Live Smart Buttons)</label>
+                      <input id="pg_paypal_client_id" type="text" placeholder="AYSq3RDGsmBLJE-otTkBtM-jBcU1TCQw...">
+                    </div>
+                    <div class="field full">
+                      <label>PayPal Client Secret <span id="pg_paypal_secret_pill" class="gw-secret-pill empty">Not set</span></label>
+                      <input id="pg_paypal_client_secret" type="password" autocomplete="new-password" placeholder="Leave blank to keep existing secret (or enter __CLEAR__)">
+                    </div>
+                    <div class="field">
+                      <label>Merchant Business Email</label>
+                      <input id="pg_paypal_merchant_email" type="email" placeholder="accounts@uniqueeyecentres.com">
+                    </div>
+                    <div class="field">
+                      <label>Merchant / Payer ID</label>
+                      <input id="pg_paypal_merchant_id" type="text" placeholder="Optional PayPal Merchant ID">
+                    </div>
+                    <div class="field full">
+                      <label>Webhook ID (Instant Order Verification)</label>
+                      <input id="pg_paypal_webhook_id" type="text" placeholder="WH-...">
+                    </div>
+                  </div>
+                  <label style="display:flex;align-items:center;gap:7px;font-size:0.8rem;font-weight:700;color:#003087;">
+                    <input type="checkbox" id="pg_paypal_don_def" checked> Keep PayPal as Global Default on Unique Sight &amp; Hope Foundation Donations
+                  </label>
+                </div>
+
+                <!-- 2. PAYSTACK NIGERIA & AFRICA -->
+                <div class="gw-card">
+                  <div class="gw-card-head">
+                    <div class="gw-card-title">
+                      <img src="media/brand/paystack.svg" alt="Paystack" style="height:26px;width:auto;">
+                      <div>
+                        <strong>Paystack Nigeria &amp; Africa</strong>
+                        <small>Cards (Visa/Mastercard/Verve), Instant Bank Transfer &amp; USSD</small>
+                      </div>
+                    </div>
+                    <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;font-weight:800;color:#040d24;cursor:pointer;">
+                      <input type="checkbox" id="pg_paystack_enabled" checked> Active
+                    </label>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label>Environment Mode</label>
+                      <select id="pg_paystack_mode"><option value="live">Live Production</option><option value="test">Test Mode</option></select>
+                    </div>
+                    <div class="field">
+                      <label>Subaccount Code (Optional Split)</label>
+                      <input id="pg_paystack_subaccount" type="text" placeholder="ACCT_xxxxxxxx">
+                    </div>
+                    <div class="field full">
+                      <label>Paystack Public Key (Launches Live Inline Popup)</label>
+                      <input id="pg_paystack_public_key" type="text" placeholder="pk_live_xxxxxxxxxxxxxxxxxxxxxxxx">
+                    </div>
+                    <div class="field">
+                      <label>Secret Key <span id="pg_paystack_secret_pill" class="gw-secret-pill empty">Not set</span></label>
+                      <input id="pg_paystack_secret_key" type="password" autocomplete="new-password" placeholder="sk_live_... (blank keeps saved)">
+                    </div>
+                    <div class="field">
+                      <label>Webhook Secret <span id="pg_paystack_wh_pill" class="gw-secret-pill empty">Not set</span></label>
+                      <input id="pg_paystack_webhook_secret" type="password" autocomplete="new-password" placeholder="Webhook secret (blank keeps saved)">
+                    </div>
+                    <div class="field">
+                      <label>Callback / Return URL</label>
+                      <input id="pg_paystack_callback" type="url" placeholder="https://uniqueeyecentres.com/orders">
+                    </div>
+                    <div class="field">
+                      <label>Enabled Channels (CSV)</label>
+                      <input id="pg_paystack_channels" type="text" placeholder="card,bank,ussd,bank_transfer,qr">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. FLUTTERWAVE AFRICA & GLOBAL -->
+                <div class="gw-card">
+                  <div class="gw-card-head">
+                    <div class="gw-card-title">
+                      <img src="media/brand/flutterwave.svg" alt="Flutterwave" style="height:26px;width:auto;">
+                      <div>
+                        <strong>Flutterwave v3 (Africa &amp; Multi-Currency)</strong>
+                        <small>NGN / USD / GBP / EUR Cards, Mobile Money &amp; Bank Accounts</small>
+                      </div>
+                    </div>
+                    <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;font-weight:800;color:#040d24;cursor:pointer;">
+                      <input type="checkbox" id="pg_flw_enabled" checked> Active
+                    </label>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label>Environment Mode</label>
+                      <select id="pg_flw_mode"><option value="live">Live Production</option><option value="test">Test / Sandbox</option></select>
+                    </div>
+                    <div class="field">
+                      <label>Primary Currency</label>
+                      <select id="pg_flw_currency"><option value="NGN">NGN (₦)</option><option value="USD">USD ($)</option><option value="GBP">GBP (£)</option><option value="EUR">EUR (€)</option></select>
+                    </div>
+                    <div class="field full">
+                      <label>Flutterwave Public Key (Launches Live v3 Checkout)</label>
+                      <input id="pg_flw_public_key" type="text" placeholder="FLWPUBK-xxxxxxxxxxxxxxxx-X">
+                    </div>
+                    <div class="field">
+                      <label>Secret Key <span id="pg_flw_secret_pill" class="gw-secret-pill empty">Not set</span></label>
+                      <input id="pg_flw_secret_key" type="password" autocomplete="new-password" placeholder="FLWSECK-... (blank keeps saved)">
+                    </div>
+                    <div class="field">
+                      <label>Encryption Key <span id="pg_flw_enc_pill" class="gw-secret-pill empty">Not set</span></label>
+                      <input id="pg_flw_enc_key" type="password" autocomplete="new-password" placeholder="FLWSECK_... (blank keeps saved)">
+                    </div>
+                    <div class="field">
+                      <label>Webhook Secret Hash <span id="pg_flw_hash_pill" class="gw-secret-pill empty">Not set</span></label>
+                      <input id="pg_flw_secret_hash" type="password" autocomplete="new-password" placeholder="verif-hash (blank keeps saved)">
+                    </div>
+                    <div class="field">
+                      <label>Redirect / Callback URL</label>
+                      <input id="pg_flw_callback" type="url" placeholder="https://uniqueeyecentres.com/orders">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4. STRIPE GLOBAL CARDS, APPLE PAY & GOOGLE PAY -->
+                <div class="gw-card">
+                  <div class="gw-card-head">
+                    <div class="gw-card-title">
+                      <img src="media/brand/stripe.svg" alt="Stripe" style="height:26px;width:auto;border-radius:6px;">
+                      <div>
+                        <strong>Stripe Global 3DS Cards, Apple Pay &amp; Google Pay</strong>
+                        <small>International Visa, Mastercard, Amex &amp; Express Wallets (200+ Markets)</small>
+                      </div>
+                    </div>
+                    <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;font-weight:800;color:#040d24;cursor:pointer;">
+                      <input type="checkbox" id="pg_stripe_enabled" checked> Active
+                    </label>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label>Environment Mode</label>
+                      <select id="pg_stripe_mode"><option value="live">Live Production</option><option value="test">Test Mode</option></select>
+                    </div>
+                    <div class="field">
+                      <label>Card Statement Descriptor</label>
+                      <input id="pg_stripe_descriptor" type="text" maxlength="22" placeholder="UNIQUE EYE CENTRE">
+                    </div>
+                    <div class="field full">
+                      <label>Stripe Publishable Key</label>
+                      <input id="pg_stripe_pub_key" type="text" placeholder="pk_live_51...">
+                    </div>
+                    <div class="field">
+                      <label>Stripe Secret Key <span id="pg_stripe_secret_pill" class="gw-secret-pill empty">Not set</span></label>
+                      <input id="pg_stripe_secret_key" type="password" autocomplete="new-password" placeholder="sk_live_51... (blank keeps saved)">
+                    </div>
+                    <div class="field">
+                      <label>Webhook Secret <span id="pg_stripe_wh_pill" class="gw-secret-pill empty">Not set</span></label>
+                      <input id="pg_stripe_wh_secret" type="password" autocomplete="new-password" placeholder="whsec_... (blank keeps saved)">
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:0.8rem;font-weight:700;">
+                    <label style="display:inline-flex;align-items:center;gap:6px;"><input type="checkbox" id="pg_stripe_apple" checked> Apple Pay Express</label>
+                    <label style="display:inline-flex;align-items:center;gap:6px;"><input type="checkbox" id="pg_stripe_google" checked> Google Pay Express</label>
+                  </div>
+                </div>
+
+                <!-- 5. SQUARE PAYMENTS (OPTIONAL GLOBAL POS & ONLINE) -->
+                <div class="gw-card">
+                  <div class="gw-card-head">
+                    <div class="gw-card-title">
+                      <span style="width:32px;height:32px;border-radius:9px;background:#0f172a;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:0.95rem;">□</span>
+                      <div>
+                        <strong>Square Payments (Online &amp; In-Clinic POS)</strong>
+                        <small>Enable to automatically expose Square Card checkout on the website</small>
+                      </div>
+                    </div>
+                    <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;font-weight:800;color:#040d24;cursor:pointer;">
+                      <input type="checkbox" id="pg_square_enabled"> Active
+                    </label>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label>Environment Mode</label>
+                      <select id="pg_square_mode"><option value="production">Production</option><option value="sandbox">Sandbox</option></select>
+                    </div>
+                    <div class="field">
+                      <label>Location ID</label>
+                      <input id="pg_square_loc_id" type="text" placeholder="LXXXXXXXXXXXXXXXX">
+                    </div>
+                    <div class="field full">
+                      <label>Square Application ID</label>
+                      <input id="pg_square_app_id" type="text" placeholder="sq0idp-...">
+                    </div>
+                    <div class="field">
+                      <label>Access Token <span id="pg_square_tok_pill" class="gw-secret-pill empty">Not set</span></label>
+                      <input id="pg_square_token" type="password" autocomplete="new-password" placeholder="EAAAl... (blank keeps saved)">
+                    </div>
+                    <div class="field">
+                      <label>Webhook Signature Key <span id="pg_square_wh_pill" class="gw-secret-pill empty">Not set</span></label>
+                      <input id="pg_square_wh_key" type="password" autocomplete="new-password" placeholder="Signature key (blank keeps saved)">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 6. OFFLINE CORPORATE BANK TRANSFER & INTERNATIONAL WIRE -->
+                <div class="gw-card" style="border-color:rgba(5,150,105,0.38);">
+                  <div class="gw-card-head">
+                    <div class="gw-card-title">
+                      <img src="media/brand/bank_wire.svg" alt="Bank Transfer" style="height:26px;width:auto;">
+                      <div>
+                        <strong>Offline Corporate Bank Transfer &amp; SWIFT Wire (0% Fee)</strong>
+                        <small>Updates Checkout, Donations, Printable Invoices &amp; WhatsApp instantly</small>
+                      </div>
+                    </div>
+                    <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;font-weight:800;color:#040d24;cursor:pointer;">
+                      <input type="checkbox" id="pg_bank_enabled" checked> Active
+                    </label>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label>Primary Bank Name *</label>
+                      <input id="pg_bank_name" type="text" value="Fidelity Bank">
+                    </div>
+                    <div class="field">
+                      <label>Account Number *</label>
+                      <input id="pg_bank_acct_no" type="text" value="4011143531">
+                    </div>
+                    <div class="field full">
+                      <label>Beneficiary Account Name *</label>
+                      <input id="pg_bank_acct_name" type="text" value="Unique Eye Centre Ltd">
+                    </div>
+                    <div class="field">
+                      <label>SWIFT / BIC Code (International Wire)</label>
+                      <input id="pg_bank_swift" type="text" placeholder="e.g. FIDTNGLA">
+                    </div>
+                    <div class="field">
+                      <label>USD Domiciliary / Wire Account</label>
+                      <input id="pg_bank_usd" type="text" placeholder="Optional USD Domiciliary Account / Routing">
+                    </div>
+                    <div class="field">
+                      <label>GBP Domiciliary / Sort Code</label>
+                      <input id="pg_bank_gbp" type="text" placeholder="Optional GBP Account">
+                    </div>
+                    <div class="field">
+                      <label>EUR IBAN / SEPA Account</label>
+                      <input id="pg_bank_eur" type="text" placeholder="Optional EUR Account / IBAN">
+                    </div>
+                    <div class="field">
+                      <label>WhatsApp Accounts Confirmation Phone</label>
+                      <input id="pg_bank_wa" type="text" value="0803 346 6876">
+                    </div>
+                    <div class="field">
+                      <label>Accounts Desk Email</label>
+                      <input id="pg_bank_email" type="email" value="uniqueeyecustomerservice@gmail.com">
+                    </div>
+                    <div class="field full">
+                      <label>Customer Transfer Instructions Note</label>
+                      <input id="pg_bank_note" type="text" placeholder="Include your Order Reference (UEC-...) as transfer narration...">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 7. HMO, HOSPITAL LPO & LIVE SITE PROFILE SETTINGS -->
+              <div class="ops-card">
+                <span class="bento-pill">INSTITUTIONAL BILLING &amp; LIVE WEBSITE PROFILE</span>
+                <h3 style="margin:8px 0 14px;">HMO / Hospital LPO Rails, Phones, Tax, Delivery &amp; Global Site Settings</h3>
+                <div class="form-grid">
+                  <div class="field">
+                    <label style="display:flex;align-items:center;gap:7px;"><input type="checkbox" id="pg_hmo_enabled" checked> Enable Accredited HMO Billing in Checkout</label>
+                    <input id="pg_hmo_label" type="text" value="49 Accredited HMOs Accepted" placeholder="49 Accredited HMOs Accepted">
+                  </div>
+                  <div class="field">
+                    <label style="display:flex;align-items:center;gap:7px;"><input type="checkbox" id="pg_lpo_enabled" checked> Enable Hospital LPO / Pro-Forma Checkout</label>
+                    <input id="pg_lpo_terms" type="text" placeholder="Immediate Wire, 14-Day Hospital Credit, 30-Day Ministry LPO">
+                  </div>
+                  <div class="field">
+                    <label>Company Legal Name</label>
+                    <input id="sp_company_name" type="text" value="Unique Eye Centre Limited">
+                  </div>
+                  <div class="field">
+                    <label>Front Desk / Retail Phone</label>
+                    <input id="sp_front_desk_phone" type="text" value="0805 619 9083">
+                  </div>
+                  <div class="field">
+                    <label>Invoice / Marketing Hotline</label>
+                    <input id="sp_invoice_phone" type="text" value="0805 619 9086">
+                  </div>
+                  <div class="field">
+                    <label>MD Executive Hotline</label>
+                    <input id="sp_md_phone" type="text" value="0803 346 6876">
+                  </div>
+                  <div class="field">
+                    <label>Support / Accounts Email</label>
+                    <input id="sp_support_email" type="email" value="uniqueeyecustomerservice@gmail.com">
+                  </div>
+                  <div class="field">
+                    <label>Domain Email</label>
+                    <input id="sp_domain_email" type="email" value="info@uniqueeyecentres.com">
+                  </div>
+                  <div class="field">
+                    <label>Free Insured Lagos Delivery Threshold (₦)</label>
+                    <input id="sp_free_ship_ngn" type="number" min="0" step="10000" value="1500000">
+                  </div>
+                  <div class="field">
+                    <label>Nigeria VAT Rate (%)</label>
+                    <input id="sp_vat_pct" type="number" min="0" max="30" step="0.1" value="7.5">
+                  </div>
+                  <div class="field">
+                    <label>Foundation 2026–2027 Goal (USD $)</label>
+                    <input id="sp_goal_usd" type="number" min="1000" step="1000" value="1000000">
+                  </div>
+                  <div class="field">
+                    <label>Default Shop Currency Behavior</label>
+                    <select id="sp_shop_curr_mode">
+                      <option value="auto_geo">Auto-Detect Visitor Country Currency (Recommended)</option>
+                      <option value="NGN">Force NGN (₦)</option>
+                      <option value="USD">Force USD ($)</option>
+                      <option value="GBP">Force GBP (£)</option>
+                      <option value="EUR">Force EUR (€)</option>
+                    </select>
+                  </div>
+                  <div class="field full">
+                    <label>Live Site-Wide Announcement Banner (Leave blank to hide)</label>
+                    <input id="sp_maint_banner" type="text" placeholder="Optional announcement shown live at top of all website pages">
+                  </div>
+                  <div class="field full">
+                    <label>Live Checkout Notice Strip (Leave blank to hide)</label>
+                    <input id="sp_checkout_notice" type="text" placeholder="Optional notice displayed live inside the Checkout page">
+                  </div>
+                </div>
+                <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+                  <button type="submit" id="pgSaveBtn" class="btn btn-primary btn-flash">💾 Save All Payment Gateways &amp; Apply Live Across Website →</button>
+                  <span style="font-size:0.78rem;color:var(--muted);">Changes propagate instantly via Cloudflare Edge D1 to Checkout, Donations &amp; SiraHost Control Panel.</span>
+                </div>
+              </div>
+            </form>
+          </div>
+
           <!-- ==================== TAB: DEPARTMENTS & STAFF RBAC PROVISIONING ==================== -->
           <div id="pane-staff" style="display:none;">
             <div class="ops-card">
@@ -710,7 +1097,7 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=8.6"></script>
+  <script src="core.js?v=8.8"></script>
   <script>
     const ALLOWED_OPS_ROLES = ['webmaster', 'md_owner', 'admin', 'sub_admin', 'staff'];
     const ALL_PERMS = [
@@ -727,7 +1114,8 @@
       ['audit_view', '🛡️ View Activity Logs'],
       ['security_admin', '🔐 Revoke Sessions / Unlock'],
       ['export_data', '⬇ Export CSV / Reports'],
-      ['vision_ai_clinic', '👁️ Clinic OS Vision AI']
+      ['vision_ai_clinic', '👁️ Clinic OS Vision AI'],
+      ['payment_settings', '💳 Payment Gateways & Site Settings']
     ];
     let currentInventory = [];
     let currentMdUnits = [];
@@ -763,11 +1151,130 @@
     function switchTab(tab) {
       activeTab = tab;
       document.querySelectorAll('.ops-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
-      ['dev', 'owner', 'inventory', 'orders', 'appointments', 'staff', 'activity', 'directory', 'security'].forEach((id) => {
+      ['dev', 'owner', 'inventory', 'orders', 'appointments', 'payments', 'staff', 'activity', 'directory', 'security'].forEach((id) => {
         const el = document.getElementById('pane-' + id);
         if (el) el.style.display = id === tab ? 'block' : 'none';
       });
       if (tab === 'activity') loadActivityAndSessions();
+      if (tab === 'payments') loadPaymentSettingsForm();
+    }
+
+    function setSecretPill(id, configured, masked) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (configured) {
+        el.className = 'gw-secret-pill';
+        el.textContent = '✓ Saved (' + (masked || '••••') + ')';
+      } else {
+        el.className = 'gw-secret-pill empty';
+        el.textContent = 'Not set';
+      }
+    }
+
+    async function loadPaymentSettingsForm() {
+      try {
+        const res = await UEC.api('admin/payment-settings');
+        const g = res.gateways || {};
+        const sp = res.site_profile || {};
+        const sv = (id, v) => { const e = document.getElementById(id); if (e) e.value = v ?? ''; };
+        const sc = (id, v) => { const e = document.getElementById(id); if (e) e.checked = Boolean(v); };
+
+        // PayPal
+        sc('pg_paypal_enabled', g.paypal?.enabled !== false);
+        sv('pg_paypal_mode', g.paypal?.mode || 'live');
+        sv('pg_paypal_currency', g.paypal?.currency || 'USD');
+        sv('pg_paypal_client_id', g.paypal?.client_id || '');
+        sv('pg_paypal_client_secret', '');
+        setSecretPill('pg_paypal_secret_pill', g.paypal?.client_secret_configured, g.paypal?.client_secret_masked);
+        sv('pg_paypal_merchant_email', g.paypal?.merchant_email || '');
+        sv('pg_paypal_merchant_id', g.paypal?.merchant_id || '');
+        sv('pg_paypal_webhook_id', g.paypal?.webhook_id || '');
+        sc('pg_paypal_don_def', g.paypal?.enable_donations_default !== false);
+
+        // Paystack
+        sc('pg_paystack_enabled', g.paystack?.enabled !== false);
+        sv('pg_paystack_mode', g.paystack?.mode || 'live');
+        sv('pg_paystack_subaccount', g.paystack?.subaccount_code || '');
+        sv('pg_paystack_public_key', g.paystack?.public_key || '');
+        sv('pg_paystack_secret_key', '');
+        sv('pg_paystack_webhook_secret', '');
+        setSecretPill('pg_paystack_secret_pill', g.paystack?.secret_key_configured, g.paystack?.secret_key_masked);
+        setSecretPill('pg_paystack_wh_pill', g.paystack?.webhook_secret_configured, g.paystack?.webhook_secret_masked);
+        sv('pg_paystack_callback', g.paystack?.callback_url || 'https://uniqueeyecentres.com/orders');
+        sv('pg_paystack_channels', g.paystack?.channels || 'card,bank,ussd,bank_transfer,qr');
+
+        // Flutterwave
+        sc('pg_flw_enabled', g.flutterwave?.enabled !== false);
+        sv('pg_flw_mode', g.flutterwave?.mode || 'live');
+        sv('pg_flw_currency', g.flutterwave?.currency || 'NGN');
+        sv('pg_flw_public_key', g.flutterwave?.public_key || '');
+        sv('pg_flw_secret_key', '');
+        sv('pg_flw_enc_key', '');
+        sv('pg_flw_secret_hash', '');
+        setSecretPill('pg_flw_secret_pill', g.flutterwave?.secret_key_configured, g.flutterwave?.secret_key_masked);
+        setSecretPill('pg_flw_enc_pill', g.flutterwave?.encryption_key_configured, g.flutterwave?.encryption_key_masked);
+        setSecretPill('pg_flw_hash_pill', g.flutterwave?.secret_hash_configured, g.flutterwave?.secret_hash_masked);
+        sv('pg_flw_callback', g.flutterwave?.callback_url || 'https://uniqueeyecentres.com/orders');
+
+        // Stripe
+        sc('pg_stripe_enabled', g.stripe?.enabled !== false);
+        sv('pg_stripe_mode', g.stripe?.mode || 'live');
+        sv('pg_stripe_descriptor', g.stripe?.statement_descriptor || 'UNIQUE EYE CENTRE');
+        sv('pg_stripe_pub_key', g.stripe?.publishable_key || '');
+        sv('pg_stripe_secret_key', '');
+        sv('pg_stripe_wh_secret', '');
+        setSecretPill('pg_stripe_secret_pill', g.stripe?.secret_key_configured, g.stripe?.secret_key_masked);
+        setSecretPill('pg_stripe_wh_pill', g.stripe?.webhook_secret_configured, g.stripe?.webhook_secret_masked);
+        sc('pg_stripe_apple', g.stripe?.apple_pay_enabled !== false);
+        sc('pg_stripe_google', g.stripe?.google_pay_enabled !== false);
+
+        // Square
+        sc('pg_square_enabled', Boolean(g.square?.enabled));
+        sv('pg_square_mode', g.square?.mode || 'production');
+        sv('pg_square_loc_id', g.square?.location_id || '');
+        sv('pg_square_app_id', g.square?.application_id || '');
+        sv('pg_square_token', '');
+        sv('pg_square_wh_key', '');
+        setSecretPill('pg_square_tok_pill', g.square?.access_token_configured, g.square?.access_token_masked);
+        setSecretPill('pg_square_wh_pill', g.square?.webhook_signature_key_configured, g.square?.webhook_signature_key_masked);
+
+        // Bank Transfer
+        sc('pg_bank_enabled', g.bank_transfer?.enabled !== false);
+        sv('pg_bank_name', g.bank_transfer?.bank_name || 'Fidelity Bank');
+        sv('pg_bank_acct_no', g.bank_transfer?.account_number || '4011143531');
+        sv('pg_bank_acct_name', g.bank_transfer?.account_name || 'Unique Eye Centre Ltd');
+        sv('pg_bank_swift', g.bank_transfer?.swift_bic || '');
+        sv('pg_bank_usd', g.bank_transfer?.usd_domiciliary_account || '');
+        sv('pg_bank_gbp', g.bank_transfer?.gbp_domiciliary_account || '');
+        sv('pg_bank_eur', g.bank_transfer?.eur_domiciliary_account || '');
+        sv('pg_bank_wa', g.bank_transfer?.whatsapp_confirmation_phone || '0803 346 6876');
+        sv('pg_bank_email', g.bank_transfer?.accounts_email || 'uniqueeyecustomerservice@gmail.com');
+        sv('pg_bank_note', g.bank_transfer?.instructions_note || '');
+
+        // Institutional & Site Profile
+        sc('pg_hmo_enabled', g.institutional?.hmo_enabled !== false);
+        sv('pg_hmo_label', g.institutional?.hmo_count_label || '49 Accredited HMOs Accepted');
+        sc('pg_lpo_enabled', g.institutional?.lpo_enabled !== false);
+        sv('pg_lpo_terms', g.institutional?.lpo_terms || '');
+
+        sv('sp_company_name', sp.company_name || 'Unique Eye Centre Limited');
+        sv('sp_front_desk_phone', sp.front_desk_phone || '0805 619 9083');
+        sv('sp_invoice_phone', sp.invoice_phone || '0805 619 9086');
+        sv('sp_md_phone', sp.md_phone || '0803 346 6876');
+        sv('sp_support_email', sp.support_email || 'uniqueeyecustomerservice@gmail.com');
+        sv('sp_domain_email', sp.domain_email || 'info@uniqueeyecentres.com');
+        sv('sp_free_ship_ngn', sp.free_shipping_threshold_ngn ?? 1500000);
+        sv('sp_vat_pct', sp.vat_rate_pct ?? 7.5);
+        sv('sp_goal_usd', sp.foundation_goal_usd ?? 1000000);
+        sv('sp_shop_curr_mode', sp.default_shop_currency_mode || 'auto_geo');
+        sv('sp_maint_banner', sp.maintenance_banner || '');
+        sv('sp_checkout_notice', sp.checkout_notice || '');
+
+        const meta = document.getElementById('pgUpdatedMeta');
+        if (meta) meta.textContent = res.updated_at ? ('Last published to Cloudflare D1: ' + res.updated_at) : 'Default live configuration active — save below to customize instantly.';
+      } catch (err) {
+        flashMsg('Could not load payment settings: ' + err.message, true);
+      }
     }
 
     function renderInventoryTable() {
@@ -1017,13 +1524,16 @@
 
       document.getElementById('tabBtnDev').style.display = isWebmaster ? 'inline-flex' : 'none';
       document.getElementById('tabBtnOwner').style.display = isMd ? 'inline-flex' : 'none';
+      document.getElementById('tabBtnPayments').style.display = (isMd || u.role === 'admin' || (u.permissions && u.permissions.payment_settings)) ? 'inline-flex' : 'none';
       document.getElementById('tabBtnStaff').style.display = isAdmin ? 'inline-flex' : 'none';
       document.getElementById('optRoleAdmin').style.display = isMd ? '' : 'none';
       document.getElementById('excelImportCard').style.display = canMutateInv ? 'block' : 'none';
       document.getElementById('btnExportCsv').href = `${UEC.API_BASE}?route=inventory/export-csv`;
 
       const params = new URLSearchParams(window.location.search);
-      if (isWebmaster && (params.get('view') === 'dev' || activeTab === 'inventory')) {
+      if (params.get('view') === 'payments' && (isMd || u.role === 'admin' || (u.permissions && u.permissions.payment_settings))) {
+        switchTab('payments');
+      } else if (isWebmaster && (params.get('view') === 'dev' || activeTab === 'inventory')) {
         switchTab('dev');
       } else if (isMd && !isWebmaster && params.get('view') === 'owner') {
         switchTab('owner');
@@ -1103,7 +1613,7 @@
           try {
             await UEC.api('orders/offline-admin', { method: 'POST', body: { order_ref: orderRef, action: 'send_account', account_instructions: txt.trim() } });
             UEC.showToast(`✓ Receiving account details published to ${orderRef}`);
-            loadAdminWorkspace();
+            loadAllOpsData();
           } catch (err) {
             UEC.showToast(`⚠️ ${err.message}`);
           }
@@ -1113,7 +1623,7 @@
           try {
             await UEC.api('orders/offline-admin', { method: 'POST', body: { order_ref: orderRef, action: 'approve_payment' } });
             UEC.showToast(`✓ Order ${orderRef} marked Paid & Verified for Dispatch!`);
-            loadAdminWorkspace();
+            loadAllOpsData();
           } catch (err) {
             UEC.showToast(`⚠️ ${err.message}`);
           }
@@ -1226,7 +1736,115 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      const isEmbed = /[?&]embed=sirahost/i.test(window.location.search || '');
+      if (isEmbed) document.body.classList.add('sirahost-embed');
       UEC.mountShell('admin', { darkHeroTop: true, hideFab: true });
+
+      document.getElementById('paymentSettingsForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('pgSaveBtn');
+        const gv = (id) => (document.getElementById(id)?.value || '').trim();
+        const gc = (id) => Boolean(document.getElementById(id)?.checked);
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ Publishing Live to Cloudflare Edge D1…'; }
+        try {
+          const res = await UEC.api('admin/payment-settings', {
+            method: 'POST',
+            body: {
+              gateways: {
+                paypal: {
+                  enabled: gc('pg_paypal_enabled'),
+                  mode: gv('pg_paypal_mode') || 'live',
+                  currency: gv('pg_paypal_currency') || 'USD',
+                  client_id: gv('pg_paypal_client_id'),
+                  client_secret: gv('pg_paypal_client_secret'),
+                  merchant_email: gv('pg_paypal_merchant_email'),
+                  merchant_id: gv('pg_paypal_merchant_id'),
+                  webhook_id: gv('pg_paypal_webhook_id'),
+                  enable_donations_default: gc('pg_paypal_don_def')
+                },
+                paystack: {
+                  enabled: gc('pg_paystack_enabled'),
+                  mode: gv('pg_paystack_mode') || 'live',
+                  public_key: gv('pg_paystack_public_key'),
+                  secret_key: gv('pg_paystack_secret_key'),
+                  webhook_secret: gv('pg_paystack_webhook_secret'),
+                  subaccount_code: gv('pg_paystack_subaccount'),
+                  callback_url: gv('pg_paystack_callback'),
+                  channels: gv('pg_paystack_channels')
+                },
+                flutterwave: {
+                  enabled: gc('pg_flw_enabled'),
+                  mode: gv('pg_flw_mode') || 'live',
+                  currency: gv('pg_flw_currency') || 'NGN',
+                  public_key: gv('pg_flw_public_key'),
+                  secret_key: gv('pg_flw_secret_key'),
+                  encryption_key: gv('pg_flw_enc_key'),
+                  secret_hash: gv('pg_flw_secret_hash'),
+                  callback_url: gv('pg_flw_callback')
+                },
+                stripe: {
+                  enabled: gc('pg_stripe_enabled'),
+                  mode: gv('pg_stripe_mode') || 'live',
+                  publishable_key: gv('pg_stripe_pub_key'),
+                  secret_key: gv('pg_stripe_secret_key'),
+                  webhook_secret: gv('pg_stripe_wh_secret'),
+                  statement_descriptor: gv('pg_stripe_descriptor') || 'UNIQUE EYE CENTRE',
+                  apple_pay_enabled: gc('pg_stripe_apple'),
+                  google_pay_enabled: gc('pg_stripe_google')
+                },
+                square: {
+                  enabled: gc('pg_square_enabled'),
+                  mode: gv('pg_square_mode') || 'production',
+                  application_id: gv('pg_square_app_id'),
+                  location_id: gv('pg_square_loc_id'),
+                  access_token: gv('pg_square_token'),
+                  webhook_signature_key: gv('pg_square_wh_key')
+                },
+                bank_transfer: {
+                  enabled: gc('pg_bank_enabled'),
+                  bank_name: gv('pg_bank_name') || 'Fidelity Bank',
+                  account_number: gv('pg_bank_acct_no') || '4011143531',
+                  account_name: gv('pg_bank_acct_name') || 'Unique Eye Centre Ltd',
+                  swift_bic: gv('pg_bank_swift'),
+                  usd_domiciliary_account: gv('pg_bank_usd'),
+                  gbp_domiciliary_account: gv('pg_bank_gbp'),
+                  eur_domiciliary_account: gv('pg_bank_eur'),
+                  whatsapp_confirmation_phone: gv('pg_bank_wa') || '0803 346 6876',
+                  accounts_email: gv('pg_bank_email') || 'uniqueeyecustomerservice@gmail.com',
+                  instructions_note: gv('pg_bank_note')
+                },
+                institutional: {
+                  hmo_enabled: gc('pg_hmo_enabled'),
+                  hmo_count_label: gv('pg_hmo_label') || '49 Accredited HMOs Accepted',
+                  lpo_enabled: gc('pg_lpo_enabled'),
+                  lpo_terms: gv('pg_lpo_terms')
+                }
+              },
+              site_profile: {
+                company_name: gv('sp_company_name') || 'Unique Eye Centre Limited',
+                front_desk_phone: gv('sp_front_desk_phone') || '0805 619 9083',
+                invoice_phone: gv('sp_invoice_phone') || '0805 619 9086',
+                md_phone: gv('sp_md_phone') || '0803 346 6876',
+                support_email: gv('sp_support_email') || 'uniqueeyecustomerservice@gmail.com',
+                domain_email: gv('sp_domain_email') || 'info@uniqueeyecentres.com',
+                free_shipping_threshold_ngn: Number(gv('sp_free_ship_ngn') || 1500000),
+                vat_rate_pct: Number(gv('sp_vat_pct') || 7.5),
+                foundation_goal_usd: Number(gv('sp_goal_usd') || 1000000),
+                default_shop_currency_mode: gv('sp_shop_curr_mode') || 'auto_geo',
+                maintenance_banner: gv('sp_maint_banner'),
+                checkout_notice: gv('sp_checkout_notice')
+              }
+            }
+          });
+          await UEC.refreshPaymentConfig();
+          await loadPaymentSettingsForm();
+          flashMsg('✓ ' + (res.message || 'Payment Gateways & Site Settings published live!'));
+        } catch (err) {
+          flashMsg(err.message || 'Failed to save payment gateway settings.', true);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = '💾 Save All Payment Gateways & Apply Live Across Website →'; }
+        }
+      });
 
       document.querySelectorAll('.ops-tab').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));

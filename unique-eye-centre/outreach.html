@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="sira-shield.js?v=2.0"></script>
+    <script src="sira-shield.js?v=2.1"></script>
 <meta charset="utf-8">
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -379,6 +379,7 @@
                   <div class="ushf-paypal-mini"><b>🔒 Protected</b>256-bit TLS &amp; cryptographic SHA-256 receipt seal.</div>
                   <div class="ushf-paypal-mini"><b>🏆 Instant PDF</b>Embossed Certificate of Sight &amp; Hope issued immediately.</div>
                 </div>
+                <div id="ushfPaypalSmartMount" style="display:none; margin-top:12px;"></div>
               </div>
 
               <!-- Official International SWIFT Wire & Fidelity Bank Details Box -->
@@ -390,22 +391,22 @@
                 <div class="bank-detail-grid" style="margin:6px 0 4px;">
                   <div class="bank-detail-cell">
                     <small>Direct Corporate Bank</small>
-                    <strong>Fidelity Bank PLC (SWIFT / NIBSS)</strong>
+                    <strong id="ushfBankNameVal">Fidelity Bank PLC (SWIFT / NIBSS)</strong>
                   </div>
                   <div class="bank-detail-cell">
                     <small>Account Number</small>
-                    <strong style="font-family:var(--mono); font-size:1.05rem; color:#126fac;">4011143531</strong>
+                    <strong id="ushfBankAcctVal" style="font-family:var(--mono); font-size:1.05rem; color:#126fac;">4011143531</strong>
                   </div>
                   <div class="bank-detail-cell">
                     <small>Account Name</small>
-                    <strong>Unique Eye Centre Ltd</strong>
+                    <strong id="ushfBankAcctNameVal">Unique Eye Centre Ltd</strong>
                   </div>
                   <div class="bank-detail-cell">
                     <small>Narration Tag</small>
                     <strong>USHF Global Sight Gift</strong>
                   </div>
                 </div>
-                <div style="font-size:0.74rem; color:#047857; font-weight:700; margin-top:4px;">
+                <div id="ushfBankExtraWire" style="font-size:0.74rem; color:#047857; font-weight:700; margin-top:4px;">
                   Lock your <code>USHF-…</code> Certificate ID below — for USD/GBP/EUR SWIFT domiciliary routing instructions, our Global Treasury Desk sends official wire details instantly upon confirmation.
                 </div>
               </div>
@@ -524,8 +525,8 @@
 
           <!-- Inline Bank Transfer Proof Submission Card -->
           <div id="certBankProofCard" class="ushf-card ushf-no-print" style="margin-top:18px; border-color:rgba(5,150,105,0.3); background:linear-gradient(145deg,#f0fdf4,#ffffff);">
-            <h4 style="margin:0 0 6px; font-family:var(--font-display); color:#065f46;">🏦 Complete Fidelity Bank Transfer &amp; Submit Proof</h4>
-            <p style="margin:0 0 12px; font-size:0.83rem; color:#334155;">Transfer your contribution to <strong>Fidelity Bank · 4011143531 · Unique Eye Centre Ltd</strong>, then paste your bank transfer reference below so our Accounts Desk marks your certificate <strong>Verified</strong> immediately:</p>
+            <h4 style="margin:0 0 6px; font-family:var(--font-display); color:#065f46;">🏦 Complete Bank Transfer &amp; Submit Proof</h4>
+            <p id="certBankInstrText" style="margin:0 0 12px; font-size:0.83rem; color:#334155;">Transfer your contribution to <strong>Fidelity Bank · 4011143531 · Unique Eye Centre Ltd</strong>, then paste your bank transfer reference below so our Accounts Desk marks your certificate <strong>Verified</strong> immediately:</p>
             <form id="certProofForm" style="display:flex; gap:10px; flex-wrap:wrap;">
               <input id="certProofBankInput" type="text" placeholder="Your Bank (e.g. GTBank / Access / OPay)" style="flex:1 1 190px; padding:10px 13px; border-radius:11px; border:1.5px solid #cbd5e1; font-size:0.84rem;">
               <input id="certProofRefInput" type="text" required placeholder="Transfer Session / Reference ID *" style="flex:1 1 220px; padding:10px 13px; border-radius:11px; border:1.5px solid #cbd5e1; font-size:0.84rem; font-family:var(--mono);">
@@ -805,8 +806,8 @@
 
   <div id="uecFooterHost"></div>
 
-  <script src="core.js?v=8.6"></script>
-  <script src="foundation.js?v=2.6"></script></script>
+  <script src="core.js?v=8.8"></script>
+  <script src="foundation.js?v=2.8"></script>
   <script>
     function evaluateVisionCheck() {
       const score =

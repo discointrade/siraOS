@@ -5850,3 +5850,103 @@ html.sira-a11y-contrast .sira-clarity-opt:not(.active) {
     grid-template-columns: 88px minmax(0, 1fr) 32px;
   }
 }
+
+/* ==========================================================================
+   v13.24 HEADER ZERO-OVERLAP LAYOUT LOCK (siraosstudio.com)
+   • Guarantees generous breathing space between "Founder" nav link and the
+     Currency / Language Translator dropdown across all desktop & laptop widths
+     (1081px–2560px) and clean mobile drawer handoff at <= 1080px.
+   ========================================================================== */
+.site-header .header-inner {
+  width: min(1248px, calc(100% - 32px)) !important;
+  max-width: 1248px !important;
+  padding: 8px 14px 8px 18px !important;
+  gap: 10px !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+}
+.site-header .brand {
+  flex: 0 0 auto !important;
+  gap: 9px !important;
+  font-size: 1.18rem !important;
+  white-space: nowrap !important;
+}
+.site-header .brand-logo-wrap,
+.site-header .brand-logo-wrap img,
+.site-header .brand-logo {
+  width: 34px !important;
+  height: 34px !important;
+}
+.site-header .brand-sub {
+  display: none !important;
+}
+.site-header .nav-links {
+  flex: 0 0 auto !important;
+  display: flex;
+  align-items: center;
+  gap: 2px !important;
+  min-width: 0;
+}
+.site-header .nav-links a {
+  padding: 6px 9px !important;
+  font-size: 0.845rem !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+.site-header .header-actions {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-left: auto !important;
+  white-space: nowrap !important;
+}
+.site-header .sv-locale-btn {
+  padding: 6px 10px !important;
+  font-size: 0.76rem !important;
+  gap: 4px !important;
+}
+.site-header .cart-trigger {
+  padding: 6px 10px !important;
+  font-size: 0.78rem !important;
+  gap: 5px !important;
+}
+.site-header .account-nav-pill {
+  padding: 4px 10px 4px 5px !important;
+  font-size: 0.76rem !important;
+}
+.site-header .header-actions .btn-black {
+  padding: 7px 14px !important;
+  font-size: 0.78rem !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 1260px) {
+  .site-header .header-actions .btn-black,
+  .site-header .header-actions .btn-sm {
+    display: none !important;
+  }
+  .site-header .account-nav-pill span:last-child {
+    display: none !important;
+  }
+  .site-header .account-nav-pill {
+    padding: 4px !important;
+  }
+  .site-header .nav-links a {
+    padding: 6px 8px !important;
+    font-size: 0.825rem !important;
+  }
+}
+@media (max-width: 1080px) {
+  .site-header .nav-links {
+    display: none !important;
+  }
+  .site-header .nav-links.open {
+    display: flex !important;
+  }
+  .site-header .menu-toggle {
+    display: inline-flex !important;
+  }
+}
+

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="sira-shield.js?v=2.0"></script>
+    <script src="sira-shield.js?v=2.1"></script>
 <meta charset="utf-8">
   <script>if(location.protocol!=='file:'){var _p=location.pathname;if(/\/index\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/index\.html$/i,'')+location.search+location.hash);else if(/\.html$/i.test(_p))history.replaceState(null,'',_p.replace(/\.html$/i,'')+location.search+location.hash);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1036,6 +1036,9 @@
               </span>
             </div>
 
+            <!-- LIVE ADMIN CHECKOUT NOTICE (SHOWN WHEN CONFIGURED) -->
+            <div id="coLiveCheckoutNotice" style="display:none; padding:11px 14px; border-radius:13px; background:#eff6ff; border:1px solid #bfdbfe; color:#0848a0; font-size:0.8rem; font-weight:800; margin-bottom:12px;"></div>
+
             <!-- 5-CARD VISUAL PAYMENT RAIL MATRIX -->
             <div class="geo-rail-grid" id="uecRailGrid" role="tablist" aria-label="Payment gateway options"></div>
 
@@ -1076,18 +1079,18 @@
                     <div class="bank-detail-grid">
                       <div class="bank-detail-cell">
                         <small>Bank / Instant NIBSS Rail</small>
-                        <strong>Fidelity Bank</strong>
+                        <strong id="coBankNameVal">Fidelity Bank</strong>
                       </div>
                       <div class="bank-detail-cell">
                         <small>Official Account Number</small>
                         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                          <strong style="font-family:var(--mono); font-size:1.08rem; color:#059669;">4011143531</strong>
-                          <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.72rem;" onclick="navigator.clipboard?.writeText('4011143531'); UEC.showToast('Fidelity Bank Account 4011143531 copied!')">Copy</button>
+                          <strong id="coBankAcctVal" style="font-family:var(--mono); font-size:1.08rem; color:#059669;">4011143531</strong>
+                          <button type="button" id="coCopyBankAcctBtn" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.72rem;" onclick="window.copyLiveBankAccount()">Copy</button>
                         </div>
                       </div>
                       <div class="bank-detail-cell">
                         <small>Beneficiary Account Name</small>
-                        <strong>Unique Eye Centre Ltd</strong>
+                        <strong id="coBankAcctNameVal">Unique Eye Centre Ltd</strong>
                       </div>
                       <div class="bank-detail-cell">
                         <small>Transfer Narration / Reference</small>
@@ -1097,7 +1100,7 @@
                         </div>
                       </div>
                     </div>
-                    <div style="font-size:0.76rem; color:#475569; line-height:1.48; margin-bottom:12px;">
+                    <div id="coBankNoteLine" style="font-size:0.76rem; color:#475569; line-height:1.48; margin-bottom:12px;">
                       <strong>Supported Instant Apps:</strong> Fidelity Mobile · OPay · GTBank · Zenith · Access · UBA · FirstBank · PalmPay · Kuda · Moniepoint · All Nigerian Banks (0% surcharge — confirms within seconds).
                     </div>
                   </div>
@@ -1105,7 +1108,7 @@
 
                 <!-- Sub-Tab 1B: International USD/GBP/EUR Domiciliary & Diaspora Wire -->
                 <div id="offSubIntl" style="display:none;">
-                  <div class="rail-info-strip">
+                  <div class="rail-info-strip" id="coIntlWireDetails">
                     <strong>🌍 International &amp; Diaspora Settlement (Wise · Zelle · SWIFT / Domiciliary):</strong><br>
                     Select your preferred foreign currency below and lock your order — Unique Eye Centre’s Victoria Island Accounts Desk immediately dispatches official receiving wire details to your email &amp; WhatsApp while reserving your warehouse stock.
                   </div>
@@ -1123,7 +1126,7 @@
 
                 <!-- Sub-Tab 1C: Direct WhatsApp / VI HQ Desk -->
                 <div id="offSubDesk" style="display:none;">
-                  <div class="rail-info-strip">
+                  <div class="rail-info-strip" id="coDeskWireDetails">
                     <strong>💬 Guided Settlement with Victoria Island HQ &amp; Accounts Desk:</strong><br>
                     Lock your warehouse allocation now and complete confirmation live with our Accounts &amp; Procurement Desk on <strong>WhatsApp 0803 346 6876</strong> or <strong>Front Desk 0805 619 9083</strong>. Transfers settle directly to <strong>Fidelity Bank · 4011143531 · Unique Eye Centre Ltd</strong>.
                   </div>
@@ -1138,24 +1141,28 @@
               <!-- PANEL 2: PAYSTACK & FLUTTERWAVE -->
               <div id="railPanelLocalCards" style="display:none;">
                 <div class="sub-rail-tabs two-col" role="tablist" aria-label="Nigerian instant card rail">
-                  <button type="button" class="sub-rail-btn active" data-local-tab="paystack" onclick="selectLocalSubTab('paystack')">⚡ Paystack Nigeria (Cards · USSD)</button>
-                  <button type="button" class="sub-rail-btn" data-local-tab="flutterwave" onclick="selectLocalSubTab('flutterwave')">🌍 Flutterwave Africa (NGN/USD/GBP)</button>
+                  <button type="button" class="sub-rail-btn active" id="subTabPaystack" data-local-tab="paystack" onclick="selectLocalSubTab('paystack')">⚡ Paystack Nigeria (Cards · USSD)</button>
+                  <button type="button" class="sub-rail-btn" id="subTabFlutterwave" data-local-tab="flutterwave" onclick="selectLocalSubTab('flutterwave')">🌍 Flutterwave Africa (NGN/USD/GBP)</button>
                 </div>
+                <div id="coLocalApiBadge" style="font-size:0.74rem;font-weight:800;margin-bottom:8px;color:#065f46;display:none;"></div>
                 <div class="rail-info-strip" id="localRailDesc">
                   <strong>Paystack Nigeria Instant Settlement:</strong> Pay seamlessly using Nigerian Verve, Visa, Mastercard, Apple Pay, GTBank/Zenith/Access Instant Bank Transfer, or USSD — your order is logged live into Cloudflare Edge D1 with immediate warehouse dispatch allocation.
                 </div>
               </div>
 
-              <!-- PANEL 3: INTERNATIONAL CARDS, APPLE PAY & PAYPAL -->
+              <!-- PANEL 3: INTERNATIONAL CARDS, APPLE PAY, PAYPAL & SQUARE -->
               <div id="railPanelGlobalPay" style="display:none;">
-                <div class="sub-rail-tabs two-col" role="tablist" aria-label="International card and PayPal rail">
-                  <button type="button" class="sub-rail-btn active" data-global-tab="stripe" onclick="selectGlobalSubTab('stripe')">
+                <div class="sub-rail-tabs two-col" id="globalSubTabsWrap" role="tablist" aria-label="International card and PayPal rail">
+                  <button type="button" class="sub-rail-btn active" id="subTabStripe" data-global-tab="stripe" onclick="selectGlobalSubTab('stripe')">
                     <img src="media/brand/stripe.svg" alt="Stripe" style="height:16px; width:auto; border-radius:4px;">
                     <span>International Cards &amp; Apple Pay</span>
                   </button>
-                  <button type="button" class="sub-rail-btn" data-global-tab="paypal" onclick="selectGlobalSubTab('paypal')">
+                  <button type="button" class="sub-rail-btn" id="subTabPaypal" data-global-tab="paypal" onclick="selectGlobalSubTab('paypal')">
                     <img src="media/brand/paypal-full.svg" alt="PayPal" style="height:16px; width:auto;">
                     <span>PayPal Express</span>
+                  </button>
+                  <button type="button" class="sub-rail-btn" id="subTabSquare" data-global-tab="square" style="display:none;" onclick="selectGlobalSubTab('square')">
+                    <span>□ Square Payments</span>
                   </button>
                 </div>
                 <div class="paypal-express-showcase" id="paypalShowcaseBox">
@@ -1165,11 +1172,12 @@
                       <img src="media/brand/mastercard.svg" alt="Mastercard" style="height:22px; width:auto;">
                       <img src="media/brand/apple_pay.svg" alt="Apple Pay" style="height:22px; width:auto;">
                     </span>
-                    <span class="paypal-protect-pill">🛡️ 256-Bit 3D-Secure · 200+ Countries</span>
+                    <span class="paypal-protect-pill" id="coGlobalApiPill">🛡️ 256-Bit 3D-Secure · 200+ Countries</span>
                   </div>
                   <div id="globalRailDesc" style="font-size:0.81rem; color:#1e293b; line-height:1.52;">
                     <strong>Stripe 3D-Secure International Cards &amp; Apple/Google Pay:</strong> Pay directly in your local currency (USD, GBP, EUR, CAD) with Visa, Mastercard, American Express, Apple Pay, or Google Pay — or switch to the PayPal Express tab above.
                   </div>
+                  <div id="coPaypalSmartMount" style="display:none; margin-top:12px;"></div>
                   <div class="paypal-benefits-row">
                     <div class="paypal-benefit-chip"><b>🌍 200+ Markets</b>Local currency settlement worldwide.</div>
                     <div class="paypal-benefit-chip"><b>💳 Cards &amp; Wallets</b>Visa, Mastercard, Amex, Apple Pay, Google Pay &amp; PayPal.</div>
@@ -1201,7 +1209,7 @@
 
               <!-- PANEL 5: HOSPITAL LPO & PRO-FORMA INVOICE -->
               <div id="railPanelLpo" style="display:none;">
-                <div class="rail-info-strip">
+                <div class="rail-info-strip" id="coLpoBankLine">
                   <strong>🧾 Institutional LPO &amp; Stamped Pro-Forma Invoice:</strong> Immediately locks available warehouse stock and backorder slots while generating a formal Pro-Forma Invoice displaying <strong>Unique Eye Centre Ltd · Fidelity Bank · 4011143531</strong> for Bursary / Procurement sign-off.
                 </div>
                 <div class="form-grid" style="margin-bottom:14px;">
@@ -1365,7 +1373,7 @@
         </div>
 
         <div style="padding:14px 16px; border-radius:14px; background:#eff6ff; border:1px solid #cce0ff; font-size:0.8rem; color:var(--navy); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <span>✓ Logged directly in Unique Eye Centre Cloudflare Edge D1 ERP · Front Desk: <strong>0805 619 9086</strong> · MD: <strong>0803 346 6876</strong></span>
+          <span id="coInvFooterContacts">✓ Logged directly in Unique Eye Centre Cloudflare Edge D1 ERP · Front Desk: <strong>0805 619 9086</strong> · MD: <strong>0803 346 6876</strong></span>
           <strong style="color:var(--emerald);">Authentic OEM Warranty Guaranteed</strong>
         </div>
       </div>
@@ -1382,7 +1390,7 @@
   </main>
 
   <div id="uecFooterHost"></div>
-  <script src="core.js?v=8.6"></script>
+  <script src="core.js?v=8.8"></script>
   <script>
     /* ── Payment Rail Matrix Definitions (Geo-Adaptive Regional Default — PayPal Exclusive Default Is For Donations Only) ── */
     const RAIL_DEFS = [
@@ -1482,6 +1490,151 @@
     let activeLocalSubTab = 'paystack';
     let activeGlobalSubTab = 'stripe';
     let fxLockSeconds = 15 * 60;
+    let livePayCfg = null;
+
+    function getLiveGateways() { return (livePayCfg && livePayCfg.gateways) || {}; }
+    function getLiveSiteProfile() { return (livePayCfg && livePayCfg.site_profile) || {}; }
+    function getLiveBank() {
+      const b = getLiveGateways().bank_transfer || {};
+      return {
+        enabled: b.enabled !== false,
+        bankName: b.bank_name || 'Fidelity Bank',
+        acctNo: b.account_number || '4011143531',
+        acctName: b.account_name || 'Unique Eye Centre Ltd',
+        swift: b.swift_bic || '',
+        usd: b.usd_domiciliary_account || '',
+        gbp: b.gbp_domiciliary_account || '',
+        eur: b.eur_domiciliary_account || '',
+        wa: b.whatsapp_confirmation_phone || '0803 346 6876',
+        email: b.accounts_email || (UEC.SITE_CONFIG && UEC.SITE_CONFIG.email) || 'uniqueeyecustomerservice@gmail.com',
+        note: b.instructions_note || ''
+      };
+    }
+
+    window.copyLiveBankAccount = function () {
+      const bk = getLiveBank();
+      navigator.clipboard?.writeText(bk.acctNo);
+      UEC.showToast(`${bk.bankName} Account ${bk.acctNo} copied!`);
+    };
+
+    function loadExternalSdk(src, globalCheck) {
+      if (globalCheck && window[globalCheck]) return Promise.resolve();
+      const existing = document.querySelector(`script[src="${src}"]`);
+      if (existing) return new Promise((res) => { existing.addEventListener('load', () => res(), { once: true }); setTimeout(res, 1200); });
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('Could not load payment provider SDK: ' + src));
+        document.head.appendChild(s);
+      });
+    }
+
+    function applyLivePaymentConfigToUi(cfg) {
+      if (!cfg) return;
+      livePayCfg = cfg;
+      const gw = getLiveGateways();
+      const sp = getLiveSiteProfile();
+      const bk = getLiveBank();
+
+      // Update live Checkout Notice strip if configured
+      const noticeEl = document.getElementById('coLiveCheckoutNotice');
+      if (noticeEl) {
+        if (sp.checkout_notice) {
+          noticeEl.style.display = 'block';
+          noticeEl.textContent = '📢 ' + sp.checkout_notice;
+        } else {
+          noticeEl.style.display = 'none';
+        }
+      }
+
+      // Update live Bank Transfer card, International Wire details, Desk, LPO & Invoice contacts
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setTxt('coBankNameVal', bk.bankName);
+      setTxt('coBankAcctVal', bk.acctNo);
+      setTxt('coBankAcctNameVal', bk.acctName);
+      const bankNoteEl = document.getElementById('coBankNoteLine');
+      if (bankNoteEl) {
+        bankNoteEl.innerHTML = bk.note
+          ? `<strong>Transfer Note:</strong> ${bk.note}<br><strong>Supported Instant Apps:</strong> Fidelity Mobile · OPay · GTBank · Zenith · Access · UBA · FirstBank · PalmPay · Kuda · Moniepoint (0% surcharge).`
+          : `<strong>Supported Instant Apps:</strong> Fidelity Mobile · OPay · GTBank · Zenith · Access · UBA · FirstBank · PalmPay · Kuda · Moniepoint · All Nigerian Banks (0% surcharge — confirms within seconds).`;
+      }
+      const intlEl = document.getElementById('coIntlWireDetails');
+      if (intlEl) {
+        const wireLines = [
+          bk.swift ? `<div><strong>SWIFT / BIC:</strong> <code>${bk.swift}</code></div>` : '',
+          bk.usd ? `<div><strong>USD Wire / Domiciliary:</strong> <code>${bk.usd}</code></div>` : '',
+          bk.gbp ? `<div><strong>GBP Wire / Sort Code:</strong> <code>${bk.gbp}</code></div>` : '',
+          bk.eur ? `<div><strong>EUR IBAN / SEPA:</strong> <code>${bk.eur}</code></div>` : ''
+        ].filter(Boolean).join('');
+        intlEl.innerHTML = `<strong>🌍 International &amp; Diaspora Settlement (${bk.bankName} · Wise · SWIFT / Domiciliary):</strong><br>` +
+          (wireLines || 'Select your preferred foreign currency below and lock your order — Unique Eye Centre’s Victoria Island Accounts Desk immediately dispatches official receiving wire details to your email &amp; WhatsApp while reserving your warehouse stock.');
+      }
+      const deskEl = document.getElementById('coDeskWireDetails');
+      if (deskEl) {
+        deskEl.innerHTML = `<strong>💬 Guided Settlement with Victoria Island HQ &amp; Accounts Desk:</strong><br>Lock your warehouse allocation now and complete confirmation live on <strong>WhatsApp ${bk.wa}</strong> or <strong>Front Desk ${sp.front_desk_phone || '0805 619 9083'}</strong>. Transfers settle directly to <strong>${bk.bankName} · ${bk.acctNo} · ${bk.acctName}</strong>.`;
+      }
+      const lpoEl = document.getElementById('coLpoBankLine');
+      if (lpoEl) {
+        lpoEl.innerHTML = `<strong>🧾 Institutional LPO &amp; Stamped Pro-Forma Invoice:</strong> Immediately locks available warehouse stock and backorder slots while generating a formal Pro-Forma Invoice displaying <strong>${bk.acctName} · ${bk.bankName} · ${bk.acctNo}</strong> for Bursary / Procurement sign-off.`;
+      }
+      const invFoot = document.getElementById('coInvFooterContacts');
+      if (invFoot) {
+        invFoot.innerHTML = `✓ Logged directly in ${sp.company_name || 'Unique Eye Centre'} Cloudflare Edge D1 ERP · Front Desk: <strong>${sp.invoice_phone || '0805 619 9086'}</strong> · MD: <strong>${sp.md_phone || '0803 346 6876'}</strong>`;
+      }
+      const ngnOpt = document.querySelector('#coOfflineCurrency option[value="NGN"]');
+      if (ngnOpt) ngnOpt.textContent = `🇳🇬 NGN — ${bk.bankName} (${bk.acctNo})`;
+
+      // Update sub-tabs visibility based on live enabled flags
+      const psOn = gw.paystack?.enabled !== false;
+      const fwOn = gw.flutterwave?.enabled !== false;
+      const stOn = gw.stripe?.enabled !== false;
+      const ppOn = gw.paypal?.enabled !== false;
+      const sqOn = Boolean(gw.square?.enabled);
+
+      const psBtn = document.getElementById('subTabPaystack');
+      const fwBtn = document.getElementById('subTabFlutterwave');
+      if (psBtn) psBtn.style.display = psOn ? '' : 'none';
+      if (fwBtn) fwBtn.style.display = fwOn ? '' : 'none';
+      if (activeLocalSubTab === 'paystack' && !psOn && fwOn) activeLocalSubTab = 'flutterwave';
+      if (activeLocalSubTab === 'flutterwave' && !fwOn && psOn) activeLocalSubTab = 'paystack';
+
+      const stBtn = document.getElementById('subTabStripe');
+      const ppBtn = document.getElementById('subTabPaypal');
+      const sqBtn = document.getElementById('subTabSquare');
+      if (stBtn) stBtn.style.display = stOn ? '' : 'none';
+      if (ppBtn) ppBtn.style.display = ppOn ? '' : 'none';
+      if (sqBtn) sqBtn.style.display = sqOn ? '' : 'none';
+      const gWrap = document.getElementById('globalSubTabsWrap');
+      if (gWrap) gWrap.style.gridTemplateColumns = `repeat(${[stOn, ppOn, sqOn].filter(Boolean).length || 1}, minmax(0, 1fr))`;
+      if (activeGlobalSubTab === 'stripe' && !stOn) activeGlobalSubTab = ppOn ? 'paypal' : (sqOn ? 'square' : 'stripe');
+      if (activeGlobalSubTab === 'paypal' && !ppOn) activeGlobalSubTab = stOn ? 'stripe' : (sqOn ? 'square' : 'paypal');
+      if (activeGlobalSubTab === 'square' && !sqOn) activeGlobalSubTab = stOn ? 'stripe' : 'paypal';
+
+      // Refresh rail definitions dynamically with live bank name/account & HMO label
+      const fidDef = RAIL_DEFS.find((r) => r.key === 'fidelity');
+      if (fidDef) {
+        fidDef.name = `${bk.bankName} & Direct Wire`;
+        fidDef.sub = `0%-fee instant NIBSS transfer to ${bk.bankName} (${bk.acctNo} · ${bk.acctName}) or USD/GBP/EUR international wire.`;
+        fidDef.termTitle = `${bk.bankName} Corporate Settlement & International Wire`;
+        fidDef.termSub = `0% surcharge direct bank transfer — pay instant ${bk.bankName} NIBSS (${bk.acctNo}) or request USD/GBP/EUR receiving wire.`;
+      }
+      const hmoDef = RAIL_DEFS.find((r) => r.key === 'hmo');
+      if (hmoDef && gw.institutional?.hmo_count_label) {
+        hmoDef.badge = gw.institutional.hmo_count_label;
+      }
+
+      // Refresh enabled rail list & fallback activeRail if admin disabled current rail
+      const allowedRails = getOrderedRails();
+      if (allowedRails.length && !allowedRails.some((r) => r.key === activeRail)) {
+        activeRail = allowedRails[0].key;
+      }
+      renderRailGrid();
+      selectLocalSubTab(activeLocalSubTab);
+      selectGlobalSubTab(activeGlobalSubTab);
+      renderCheckoutSummary();
+    }
 
     function isNigeriaSession() {
       return (window.UEC ? UEC.getCurrency() : 'NGN') === 'NGN';
@@ -1492,11 +1645,20 @@
     }
 
     function getOrderedRails() {
+      const gw = getLiveGateways();
       const ngMode = isNigeriaSession();
       const order = ngMode
         ? ['fidelity', 'local_cards', 'hmo', 'lpo', 'global_pay']
         : ['global_pay', 'fidelity', 'local_cards', 'hmo', 'lpo'];
-      return order.map((k) => {
+      const isRailEnabled = (k) => {
+        if (k === 'fidelity') return gw.bank_transfer?.enabled !== false;
+        if (k === 'local_cards') return (gw.paystack?.enabled !== false) || (gw.flutterwave?.enabled !== false);
+        if (k === 'global_pay') return (gw.stripe?.enabled !== false) || (gw.paypal?.enabled !== false) || Boolean(gw.square?.enabled);
+        if (k === 'hmo') return gw.institutional?.hmo_enabled !== false;
+        if (k === 'lpo') return gw.institutional?.lpo_enabled !== false;
+        return true;
+      };
+      return order.filter(isRailEnabled).map((k) => {
         const base = RAIL_DEFS.find((r) => r.key === k);
         const r = { ...base };
         if (ngMode && k === 'fidelity') {
@@ -1625,19 +1787,22 @@
       if (activeRail === 'global_pay') {
         if (activeGlobalSubTab === 'paypal') {
           btn.innerHTML = `<span>Pay ${fmtMain} ${cur} with</span><img src="media/brand/paypal-full.svg" alt="PayPal" style="height:20px; width:auto;"><span>→</span>`;
+        } else if (activeGlobalSubTab === 'square') {
+          btn.textContent = `□ Confirm & Pay ${fmtMain} ${cur} via Square Payments →`;
         } else {
           btn.textContent = `🔒 Confirm & Pay ${fmtMain} ${cur} via Stripe 3DS Global Card →`;
         }
       } else if (activeRail === 'fidelity') {
+        const bk = getLiveBank();
         if (activeOfflineSubTab === 'zelle_wise') {
           const curSel = document.getElementById('coOfflineCurrency')?.value || 'USD';
           btn.textContent = curSel === 'NGN'
-            ? `🏦 Complete Order & Lock Fidelity Bank Transfer (${fmtMain}) →`
+            ? `🏦 Complete Order & Lock ${bk.bankName} Transfer (${fmtMain}) →`
             : `🌍 Complete Order & Request ${curSel} Receiving Wire (${fmtMain}) →`;
         } else if (activeOfflineSubTab === 'whatsapp_assisted') {
           btn.textContent = `💬 Reserve Order (${fmtMain}) & Connect Global Accounts Desk →`;
         } else {
-          btn.textContent = `🏦 Complete Order & Lock Fidelity Bank Transfer — ${fmtMain} →`;
+          btn.textContent = `🏦 Complete Order & Lock ${bk.bankName} Transfer — ${fmtMain} →`;
         }
       } else if (activeRail === 'local_cards') {
         btn.textContent = activeLocalSubTab === 'paystack'
@@ -1677,6 +1842,19 @@
       document.querySelectorAll('#railPanelLocalCards [data-local-tab]').forEach((b) => {
         b.classList.toggle('active', b.getAttribute('data-local-tab') === tab);
       });
+      const gw = getLiveGateways();
+      const apiBadge = document.getElementById('coLocalApiBadge');
+      if (apiBadge) {
+        if (tab === 'paystack' && gw.paystack?.public_key) {
+          apiBadge.style.display = 'block';
+          apiBadge.textContent = `✓ Paystack ${(gw.paystack.mode || 'live').toUpperCase()} API Connected — Launches Real Paystack Inline Checkout`;
+        } else if (tab === 'flutterwave' && gw.flutterwave?.public_key) {
+          apiBadge.style.display = 'block';
+          apiBadge.textContent = `✓ Flutterwave ${(gw.flutterwave.mode || 'live').toUpperCase()} API Connected — Launches Real Flutterwave v3 Checkout`;
+        } else {
+          apiBadge.style.display = 'none';
+        }
+      }
       const desc = document.getElementById('localRailDesc');
       if (desc) {
         desc.innerHTML = tab === 'paystack'
@@ -1691,19 +1869,61 @@
       document.querySelectorAll('#railPanelGlobalPay [data-global-tab]').forEach((b) => {
         b.classList.toggle('active', b.getAttribute('data-global-tab') === tab);
       });
+      const gw = getLiveGateways();
       const box = document.getElementById('uecActiveTerminal');
       if (box) box.classList.toggle('paypal-rail', activeRail === 'global_pay' && tab === 'paypal');
       const logoEl = document.getElementById('globalShowcaseLogo');
       if (logoEl) {
         logoEl.innerHTML = tab === 'paypal'
           ? `<img src="media/brand/paypal-full.svg" alt="PayPal Official Logo" style="height:26px; width:auto;">`
-          : `<img src="media/brand/visa.svg" alt="Visa" style="height:22px; width:auto;"><img src="media/brand/mastercard.svg" alt="Mastercard" style="height:22px; width:auto;"><img src="media/brand/apple_pay.svg" alt="Apple Pay" style="height:22px; width:auto;">`;
+          : (tab === 'square'
+            ? `<strong style="font-size:0.98rem;color:#0f172a;">□ Square Payments</strong>`
+            : `<img src="media/brand/visa.svg" alt="Visa" style="height:22px; width:auto;"><img src="media/brand/mastercard.svg" alt="Mastercard" style="height:22px; width:auto;"><img src="media/brand/apple_pay.svg" alt="Apple Pay" style="height:22px; width:auto;">`);
+      }
+      const apiPill = document.getElementById('coGlobalApiPill');
+      if (apiPill) {
+        if (tab === 'paypal' && gw.paypal?.client_id) apiPill.textContent = `✓ PayPal ${(gw.paypal.mode || 'live').toUpperCase()} API Connected`;
+        else if (tab === 'stripe' && gw.stripe?.publishable_key) apiPill.textContent = `✓ Stripe ${(gw.stripe.mode || 'live').toUpperCase()} 3DS API Connected`;
+        else if (tab === 'square' && gw.square?.application_id) apiPill.textContent = `✓ Square ${(gw.square.mode || 'production').toUpperCase()} Connected`;
+        else apiPill.textContent = '🛡️ 256-Bit 3D-Secure · 200+ Countries';
       }
       const desc = document.getElementById('globalRailDesc');
       if (desc) {
         desc.innerHTML = tab === 'paypal'
-          ? '<strong>PayPal Express Checkout:</strong> Pay globally with your PayPal balance, Pay in 4, or linked debit/credit card — locked quote with immediate ERP invoice generation.'
-          : '<strong>Stripe 3D-Secure Global Cards &amp; Apple/Google Pay:</strong> Direct international Visa, Mastercard, American Express, Apple Pay &amp; Google Pay processing protected by 256-bit 3D-Secure verification.';
+          ? `<strong>PayPal Express Checkout${gw.paypal?.merchant_email ? ' (' + gw.paypal.merchant_email + ')' : ''}:</strong> Pay globally with your PayPal balance, Pay in 4, or linked debit/credit card — locked quote with immediate ERP invoice generation.`
+          : (tab === 'square'
+            ? `<strong>Square Payments (${(gw.square?.mode || 'production').toUpperCase()}):</strong> Process global card &amp; digital wallet transactions directly through Unique Eye Centre’s connected Square merchant location.`
+            : `<strong>Stripe 3D-Secure Global Cards &amp; Apple/Google Pay:</strong> Direct international Visa, Mastercard, American Express, Apple Pay &amp; Google Pay processing (${gw.stripe?.statement_descriptor || 'UNIQUE EYE CENTRE'}).`);
+      }
+      const ppMount = document.getElementById('coPaypalSmartMount');
+      if (ppMount) {
+        if (tab === 'paypal' && gw.paypal?.client_id) {
+          ppMount.style.display = 'block';
+          if (!ppMount.dataset.renderedFor || ppMount.dataset.renderedFor !== gw.paypal.client_id) {
+            ppMount.dataset.renderedFor = gw.paypal.client_id;
+            const ppCur = gw.paypal.currency || 'USD';
+            loadExternalSdk(`https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(gw.paypal.client_id)}&currency=${encodeURIComponent(ppCur)}`, 'paypal').then(() => {
+              if (!window.paypal || !window.paypal.Buttons) return;
+              ppMount.innerHTML = '';
+              window.paypal.Buttons({
+                style: { layout: 'horizontal', color: 'gold', shape: 'pill', label: 'paypal', height: 42 },
+                createOrder: (data, actions) => {
+                  const t = computeTotals();
+                  const rate = (UEC.CURRENCY_RATES[ppCur] || UEC.CURRENCY_RATES.USD).rate;
+                  const val = Math.max(1, (t.grandNgn * rate)).toFixed(2);
+                  return actions.order.create({ purchase_units: [{ amount: { currency_code: ppCur, value: val }, description: 'Unique Eye Centre Order' }] });
+                },
+                onApprove: async (data, actions) => {
+                  const cap = await actions.order.capture();
+                  window.__uecLiveGatewayRef = 'PAYPAL:' + (cap?.id || data.orderID);
+                  document.getElementById('checkoutForm')?.requestSubmit();
+                }
+              }).render('#coPaypalSmartMount');
+            }).catch(() => { ppMount.style.display = 'none'; });
+          }
+        } else {
+          ppMount.style.display = 'none';
+        }
       }
       updateTerminalTotalsAndCta();
     };
@@ -1761,18 +1981,21 @@
 
     function computeTotals() {
       const det = UEC.getCartDetails();
+      const sp = getLiveSiteProfile();
+      const freeThresh = Number(sp.free_shipping_threshold_ngn ?? 1500000);
+      const vatPct = Number(sp.vat_rate_pct ?? 7.5);
       const stSel = document.getElementById('coState');
       let shipFee = Number(stSel.options[stSel.selectedIndex]?.dataset.fee || 0);
-      if (det.subNgn >= 1500000 && (shipFee === 6500 || shipFee === 8500)) shipFee = 0;
+      if (det.subNgn >= freeThresh && (shipFee === 6500 || shipFee === 8500)) shipFee = 0;
       const installFee = Number(document.getElementById('coInstall').value || 0);
       const vatOn = document.getElementById('coVatToggle').checked;
-      const vatNgn = vatOn ? Math.round(det.subNgn * 0.075) : 0;
+      const vatNgn = vatOn ? Math.round(det.subNgn * (vatPct / 100)) : 0;
       const grandNgn = det.subNgn + shipFee + installFee + vatNgn;
-      return { det, shipFee, installFee, vatNgn, grandNgn };
+      return { det, shipFee, installFee, vatNgn, grandNgn, freeThresh, vatPct };
     }
 
     function renderCheckoutSummary() {
-      const { det, shipFee, installFee, vatNgn, grandNgn } = computeTotals();
+      const { det, shipFee, installFee, vatNgn, grandNgn, freeThresh } = computeTotals();
       document.getElementById('coItemCount').textContent = String(det.count);
       document.getElementById('emptyCartCard').style.display = det.lines.length ? 'none' : 'block';
       document.getElementById('coBackorderSummaryBanner').style.display = det.hasBackorder ? 'block' : 'none';
@@ -1785,7 +2008,7 @@
       }
 
       const fsBar = document.getElementById('coFreeShipBar');
-      const thresh = 1500000;
+      const thresh = freeThresh > 0 ? freeThresh : 1500000;
       const pct = Math.min(100, Math.round((det.subNgn / thresh) * 100));
       fsBar.innerHTML = det.subNgn >= thresh
         ? `<div class="free-ship-msg" style="color:var(--emerald);">✓ Unlocked FREE Insured Lagos Delivery!</div><div class="free-ship-track"><div class="free-ship-fill" style="width:100%;"></div></div>`
@@ -1916,23 +2139,24 @@
             }).catch(() => {});
           } catch (_) {}
 
+          const bk = getLiveBank();
           offBox.style.display = 'block';
           offBox.innerHTML = `
             <div style="background:linear-gradient(180deg,#ffffff 0%,#f5fbf8 100%); border:1.5px solid rgba(5,150,105,0.32); border-radius:20px; padding:20px; margin-bottom:16px;">
               <div style="font-weight:900; font-size:0.96rem; color:#065f46; margin-bottom:4px;">🏦 Official Corporate Bank Account — Pay Now via Instant NIBSS Transfer</div>
               <p style="margin:0 0 10px; font-size:0.83rem; color:#047857; line-height:1.5;">
-                Your order <code>${ref}</code> is reserved in our warehouse ERP. Complete your transfer to <strong>Unique Eye Centre Ltd</strong> using the official Fidelity Bank corporate details below (include <code>${ref}</code> as narration), then submit your transfer reference beneath:
+                Your order <code>${ref}</code> is reserved in our warehouse ERP. Complete your transfer to <strong>${bk.acctName}</strong> using the official ${bk.bankName} corporate details below (include <code>${ref}</code> as narration), then submit your transfer reference beneath:
               </p>
               <div class="bank-detail-grid">
-                <div class="bank-detail-cell"><small>Bank / Instant NIBSS Rail</small><strong>Fidelity Bank</strong></div>
+                <div class="bank-detail-cell"><small>Bank / Instant NIBSS Rail</small><strong>${bk.bankName}</strong></div>
                 <div class="bank-detail-cell">
                   <small>Official Account Number</small>
                   <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                    <strong style="font-family:var(--mono); font-size:1.08rem; color:#059669;">4011143531</strong>
-                    <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.72rem;" onclick="navigator.clipboard?.writeText('4011143531'); UEC.showToast('Fidelity Bank Account 4011143531 copied!')">Copy</button>
+                    <strong style="font-family:var(--mono); font-size:1.08rem; color:#059669;">${bk.acctNo}</strong>
+                    <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.72rem;" onclick="window.copyLiveBankAccount()">Copy</button>
                   </div>
                 </div>
-                <div class="bank-detail-cell"><small>Beneficiary Account Name</small><strong>Unique Eye Centre Ltd</strong></div>
+                <div class="bank-detail-cell"><small>Beneficiary Account Name</small><strong>${bk.acctName}</strong></div>
                 <div class="bank-detail-cell">
                   <small>Transfer Narration / Reference</small>
                   <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
@@ -1942,11 +2166,11 @@
                 </div>
               </div>
               <div style="font-size:0.78rem; color:#334155; margin-bottom:12px;">
-                <strong>Paying in USD / GBP / EUR?</strong> Tap below to receive Unique Eye Centre Ltd’s international domiciliary / SWIFT wire details directly on WhatsApp or email.
+                <strong>Paying in USD / GBP / EUR?</strong> Tap below to receive ${bk.acctName}’s international domiciliary / SWIFT wire details directly on WhatsApp or email.${bk.swift ? ` (SWIFT: <code>${bk.swift}</code>)` : ''}
               </div>
               <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <a href="https://wa.me/${UEC.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">💬 Confirm Transfer / Request Wire on WhatsApp (0803 346 6876) →</a>
-                <a href="mailto:${UEC.SITE_CONFIG.email}?subject=${encodeURIComponent('Payment Confirmation / Account Request — ' + ref)}&body=${encodeURIComponent(waMsg)}" class="btn btn-navy btn-sm">✉ Email Accounts Desk (${UEC.SITE_CONFIG.email})</a>
+                <a href="https://wa.me/${UEC.SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">💬 Confirm Transfer / Request Wire on WhatsApp (${bk.wa}) →</a>
+                <a href="mailto:${bk.email}?subject=${encodeURIComponent('Payment Confirmation / Account Request — ' + ref)}&body=${encodeURIComponent(waMsg)}" class="btn btn-navy btn-sm">✉ Email Accounts Desk (${bk.email})</a>
               </div>
             </div>
             <div style="background:#f5f9ff; border:1.5px solid rgba(11,31,77,0.18); border-radius:20px; padding:20px;">
@@ -2081,9 +2305,12 @@
 
       UEC.ready.then(() => {
         syncUserPrefill();
+        if (UEC.getPaymentConfig && UEC.getPaymentConfig()) applyLivePaymentConfigToUi(UEC.getPaymentConfig());
+        if (UEC.refreshPaymentConfig) UEC.refreshPaymentConfig().then(applyLivePaymentConfigToUi);
         updateDeliveryOptionLabels();
         renderCheckoutSummary();
       });
+      window.addEventListener('uec:payment-config-updated', (e) => applyLivePaymentConfigToUi(e.detail));
       UEC.geoReady.then(applyGeoCheckoutUi);
       window.addEventListener('uec:geo-ready', (e) => applyGeoCheckoutUi(e.detail));
 
@@ -2114,13 +2341,17 @@
         let extraNote = '';
 
         if (activeRail === 'fidelity') {
+          const bk = getLiveBank();
           offlineSelected = true;
           offChannel = activeOfflineSubTab;
           offCurr = activeOfflineSubTab === 'zelle_wise'
             ? (document.getElementById('coOfflineCurrency')?.value || 'USD')
             : 'NGN';
           extraNote = (document.getElementById('coOfflineNote')?.value || '').trim();
-          finalGateway = `Offline / Manual Payment — ${UEC_OFFLINE_LABELS[offChannel] || 'Fidelity Bank Transfer'} (${offCurr})`;
+          const chLbl = offChannel === 'bank_transfer'
+            ? `${bk.bankName} Direct NIBSS Transfer (${bk.acctNo})`
+            : (UEC_OFFLINE_LABELS[offChannel] || `${bk.bankName} Transfer`);
+          finalGateway = `Offline / Manual Payment — ${chLbl} (${offCurr})`;
         } else if (activeRail === 'local_cards') {
           finalGateway = activeLocalSubTab === 'paystack'
             ? 'Paystack Nigeria (Cards · Bank Transfer · USSD)'
@@ -2128,7 +2359,7 @@
         } else if (activeRail === 'global_pay') {
           finalGateway = activeGlobalSubTab === 'paypal'
             ? 'PayPal Global Checkout (Diaspora & USD)'
-            : 'Stripe 3DS Global Card Rail';
+            : (activeGlobalSubTab === 'square' ? 'Square Global Payments (Cards & Wallet)' : 'Stripe 3DS Global Card Rail');
         } else if (activeRail === 'hmo') {
           const hmoP = document.getElementById('coHmoProvider')?.value || '';
           const hmoE = (document.getElementById('coHmoEnrollee')?.value || '').trim();
@@ -2140,14 +2371,70 @@
           }
           finalGateway = `Accredited HMO — ${hmoP}${hmoE ? ' (ID: ' + hmoE + ')' : ''}${hmoPa ? ' [PA: ' + hmoPa + ']' : ''}`;
         } else if (activeRail === 'lpo') {
+          const bk = getLiveBank();
           offlineSelected = true;
           offChannel = 'hospital_lpo_proforma';
           offCurr = 'NGN';
           const lpoRef = (document.getElementById('coLpoRef')?.value || '').trim();
-          const lpoTerms = document.getElementById('coLpoTerms')?.value || 'Immediate Fidelity Bank Wire';
+          const lpoTerms = document.getElementById('coLpoTerms')?.value || `Immediate ${bk.bankName} Wire`;
           extraNote = [lpoRef ? 'LPO: ' + lpoRef : '', 'Terms: ' + lpoTerms].filter(Boolean).join(' · ');
-          finalGateway = `Hospital LPO / Pro-Forma Invoice (Fidelity Bank 4011143531 · ${lpoTerms})`;
+          finalGateway = `Hospital LPO / Pro-Forma Invoice (${bk.bankName} ${bk.acctNo} · ${lpoTerms})`;
         }
+
+        // Launch LIVE Paystack / Flutterwave Inline SDK if admin has configured live public keys!
+        const gwLive = getLiveGateways();
+        let liveTxRef = window.__uecLiveGatewayRef || '';
+        window.__uecLiveGatewayRef = '';
+        if (activeRail === 'local_cards' && activeLocalSubTab === 'paystack' && gwLive.paystack?.public_key && !liveTxRef) {
+          try {
+            await loadExternalSdk('https://js.paystack.co/v1/inline.js', 'PaystackPop');
+            if (window.PaystackPop) {
+              liveTxRef = await new Promise((resolve, reject) => {
+                const handler = window.PaystackPop.setup({
+                  key: gwLive.paystack.public_key,
+                  email: document.getElementById('coEmail').value.trim(),
+                  amount: Math.max(10000, Math.round(totals.grandNgn * 100)),
+                  currency: 'NGN',
+                  ref: 'UEC-PS-' + Date.now(),
+                  subaccount: gwLive.paystack.subaccount_code || undefined,
+                  callback: (resp) => resolve('PAYSTACK:' + (resp.reference || 'VERIFIED')),
+                  onClose: () => reject(new Error('Paystack payment window closed before completion.'))
+                });
+                handler.openIframe();
+              });
+            }
+          } catch (sdkErr) {
+            errBox.textContent = '⚠️ ' + sdkErr.message;
+            errBox.style.display = 'block';
+            return;
+          }
+        } else if (activeRail === 'local_cards' && activeLocalSubTab === 'flutterwave' && gwLive.flutterwave?.public_key && !liveTxRef) {
+          try {
+            await loadExternalSdk('https://checkout.flutterwave.com/v3.js', 'FlutterwaveCheckout');
+            if (window.FlutterwaveCheckout) {
+              const flwCur = gwLive.flutterwave.currency || UEC.getCurrency() || 'NGN';
+              const flwAmt = flwCur === 'NGN' ? Math.round(totals.grandNgn) : Number((totals.grandNgn * (UEC.CURRENCY_RATES[flwCur]?.rate || (1 / 1540))).toFixed(2));
+              liveTxRef = await new Promise((resolve, reject) => {
+                let settled = false;
+                window.FlutterwaveCheckout({
+                  public_key: gwLive.flutterwave.public_key,
+                  tx_ref: 'UEC-FLW-' + Date.now(),
+                  amount: Math.max(1, flwAmt),
+                  currency: flwCur,
+                  customer: { email: document.getElementById('coEmail').value.trim(), phone_number: document.getElementById('coPhone').value.trim(), name: document.getElementById('coName').value.trim() },
+                  customizations: { title: getLiveSiteProfile().company_name || 'Unique Eye Centre Ltd', description: 'Ophthalmic Equipment & Optical Order' },
+                  callback: (data) => { settled = true; resolve('FLUTTERWAVE:' + (data.transaction_id || data.tx_ref)); },
+                  onclose: () => { if (!settled) reject(new Error('Flutterwave checkout closed before completion.')); }
+                });
+              });
+            }
+          } catch (sdkErr) {
+            errBox.textContent = '⚠️ ' + sdkErr.message;
+            errBox.style.display = 'block';
+            return;
+          }
+        }
+        if (liveTxRef) extraNote = [extraNote, 'Gateway TxRef: ' + liveTxRef].filter(Boolean).join(' · ');
 
         const btn = document.getElementById('placeOrderBtn');
         btn.disabled = true;
