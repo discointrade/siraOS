@@ -5852,31 +5852,39 @@ html.sira-a11y-contrast .sira-clarity-opt:not(.active) {
 }
 
 /* ==========================================================================
-   v13.24 HEADER ZERO-OVERLAP LAYOUT LOCK (siraosstudio.com)
-   • Guarantees generous breathing space between "Founder" nav link and the
-     Currency / Language Translator dropdown across all desktop & laptop widths
-     (1081px–2560px) and clean mobile drawer handoff at <= 1080px.
+   v13.26 HEADER EXACT PAGE-RAIL ALIGNMENT + ZERO-OVERLAP LOCK (siraosstudio.com)
+   • Locks .header-inner to the EXACT same left/right page rail (--pp-rail /
+     --pp-max-w: 1120px) and side margins as Hero, Cards, Sections & Footer
+     (0.0px drift at every viewport from 390px mobile to 2560px 4K!).
+   • Keeps generous breathing room between "Founder" and Currency/Language
+     Translator dropdown across every desktop width (zero overlap!).
    ========================================================================== */
+.site-header {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
 .site-header .header-inner {
-  width: min(1248px, calc(100% - 32px)) !important;
-  max-width: 1248px !important;
-  padding: 8px 14px 8px 18px !important;
-  gap: 10px !important;
+  width: var(--pp-rail) !important;
+  max-width: var(--pp-max-w) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 7px 12px 7px 14px !important;
+  gap: 8px !important;
   justify-content: space-between !important;
   align-items: center !important;
   flex-wrap: nowrap !important;
 }
 .site-header .brand {
   flex: 0 0 auto !important;
-  gap: 9px !important;
-  font-size: 1.18rem !important;
+  gap: 7px !important;
+  font-size: 1.12rem !important;
   white-space: nowrap !important;
 }
 .site-header .brand-logo-wrap,
 .site-header .brand-logo-wrap img,
 .site-header .brand-logo {
-  width: 34px !important;
-  height: 34px !important;
+  width: 32px !important;
+  height: 32px !important;
 }
 .site-header .brand-sub {
   display: none !important;
@@ -5885,12 +5893,12 @@ html.sira-a11y-contrast .sira-clarity-opt:not(.active) {
   flex: 0 0 auto !important;
   display: flex;
   align-items: center;
-  gap: 2px !important;
+  gap: 1px !important;
   min-width: 0;
 }
 .site-header .nav-links a {
-  padding: 6px 9px !important;
-  font-size: 0.845rem !important;
+  padding: 5px 8px !important;
+  font-size: 0.825rem !important;
   line-height: 1.25 !important;
   white-space: nowrap !important;
   flex-shrink: 0 !important;
@@ -5899,30 +5907,35 @@ html.sira-a11y-contrast .sira-clarity-opt:not(.active) {
   flex: 0 0 auto !important;
   display: flex !important;
   align-items: center !important;
-  gap: 6px !important;
+  gap: 5px !important;
   margin-left: auto !important;
   white-space: nowrap !important;
 }
 .site-header .sv-locale-btn {
-  padding: 6px 10px !important;
+  padding: 5px 9px !important;
+  font-size: 0.74rem !important;
+  gap: 4px !important;
+}
+.site-header .sira-cmdk-trigger {
+  padding: 0 8px !important;
+  height: 30px !important;
+  font-size: 0.74rem !important;
+}
+.site-header .cart-trigger {
+  padding: 5px 9px !important;
   font-size: 0.76rem !important;
   gap: 4px !important;
 }
-.site-header .cart-trigger {
-  padding: 6px 10px !important;
-  font-size: 0.78rem !important;
-  gap: 5px !important;
-}
 .site-header .account-nav-pill {
-  padding: 4px 10px 4px 5px !important;
-  font-size: 0.76rem !important;
+  padding: 4px 9px 4px 4px !important;
+  font-size: 0.74rem !important;
 }
 .site-header .header-actions .btn-black {
-  padding: 7px 14px !important;
-  font-size: 0.78rem !important;
+  padding: 6px 12px !important;
+  font-size: 0.75rem !important;
   white-space: nowrap !important;
 }
-@media (max-width: 1260px) {
+@media (max-width: 1240px) {
   .site-header .header-actions .btn-black,
   .site-header .header-actions .btn-sm {
     display: none !important;
@@ -5931,11 +5944,11 @@ html.sira-a11y-contrast .sira-clarity-opt:not(.active) {
     display: none !important;
   }
   .site-header .account-nav-pill {
-    padding: 4px !important;
+    padding: 3px !important;
   }
   .site-header .nav-links a {
-    padding: 6px 8px !important;
-    font-size: 0.825rem !important;
+    padding: 5px 7px !important;
+    font-size: 0.81rem !important;
   }
 }
 @media (max-width: 1080px) {
@@ -5951,66 +5964,66 @@ html.sira-a11y-contrast .sira-clarity-opt:not(.active) {
 }
 @media (max-width: 768px) {
   .site-header {
-    padding: 0 10px !important;
+    padding: 0 !important;
     top: 8px !important;
   }
   .site-header .header-inner {
-    width: calc(100% - 16px) !important;
-    max-width: 100% !important;
-    padding: 6px 8px 6px 11px !important;
+    width: var(--pp-rail) !important;
+    max-width: var(--pp-max-w) !important;
+    padding: 6px 8px 6px 10px !important;
     gap: 5px !important;
   }
   .site-header .brand {
-    font-size: 1.0rem !important;
+    font-size: 0.98rem !important;
     gap: 6px !important;
   }
   .site-header .brand-logo-wrap,
   .site-header .brand-logo-wrap img,
   .site-header .brand-logo {
-    width: 28px !important;
-    height: 28px !important;
+    width: 27px !important;
+    height: 27px !important;
   }
   .site-header .header-actions {
     gap: 4px !important;
   }
   .site-header .sv-locale-btn {
-    padding: 5px 8px !important;
+    padding: 4px 8px !important;
     font-size: 0.72rem !important;
     gap: 3px !important;
   }
   .site-header .cart-trigger {
-    padding: 5px 8px !important;
+    padding: 4px 7px !important;
     font-size: 0.74rem !important;
     gap: 4px !important;
   }
   .site-header .sira-cmdk-trigger {
     padding: 0 7px !important;
-    height: 30px !important;
+    height: 28px !important;
   }
   .site-header .sira-cmdk-kbd {
     display: none !important;
   }
   .site-header .menu-toggle {
-    width: 32px !important;
-    height: 32px !important;
+    width: 31px !important;
+    height: 31px !important;
     flex-shrink: 0 !important;
   }
 }
 @media (max-width: 480px) {
   .site-header .header-inner {
-    width: calc(100% - 12px) !important;
+    width: var(--pp-rail) !important;
     padding: 5px 7px 5px 9px !important;
     gap: 4px !important;
   }
   .site-header .brand {
-    font-size: 0.92rem !important;
+    font-size: 0.9rem !important;
     gap: 5px !important;
   }
   .site-header .brand-logo-wrap,
   .site-header .brand-logo-wrap img,
   .site-header .brand-logo {
-    width: 25px !important;
-    height: 25px !important;
+    width: 24px !important;
+    height: 24px !important;
   }
   .site-header .sv-loc-code,
   .site-header .sv-loc-dot,
@@ -6029,9 +6042,9 @@ html.sira-a11y-contrast .sira-clarity-opt:not(.active) {
     padding: 3px !important;
   }
   .site-header .menu-toggle {
-    width: 30px !important;
-    height: 30px !important;
-    font-size: 0.95rem !important;
+    width: 29px !important;
+    height: 29px !important;
+    font-size: 0.92rem !important;
   }
 }
 

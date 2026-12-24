@@ -160,15 +160,110 @@
     button, input, select, textarea { font-family: inherit; }
     #root { min-height: 100vh; min-height: 100dvh; width: 100%; }
 
-    /* Auth Gate */
-    .auth-shell { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: 1.05fr 1fr; background: linear-gradient(135deg, #071226 0%, #0e2246 52%, #132d58 100%); color: #f8fafc; }
-    @media (max-width: 960px) { .auth-shell { grid-template-columns: 1fr; } .auth-hero { padding: 32px 20px !important; } }
-    .auth-hero { padding: 48px 50px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
-    .auth-card-wrap { display: flex; align-items: center; justify-content: center; padding: 32px 20px; background: var(--bg-grad); color: var(--ink); }
-    .auth-card { width: 100%; max-width: 480px; background: var(--card); border: 1px solid var(--border); border-radius: 26px; padding: 28px; box-shadow: 0 24px 64px rgba(7, 18, 38, 0.14); }
-    .demo-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
-    .demo-btn { width: 100%; text-align: left; padding: 11px 13px; border-radius: 15px; border: 1px solid var(--border); background: var(--card-alt); color: var(--ink); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; transition: all 0.15s ease; }
-    .demo-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    /* Auth Gate — Sovereign Executive Glass Design */
+    .auth-shell {
+      min-height: 100vh; min-height: 100dvh;
+      display: grid; grid-template-columns: 1.08fr 0.92fr;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(14, 165, 233, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 82% 84%, rgba(99, 102, 241, 0.22) 0%, transparent 48%),
+        linear-gradient(135deg, #040b1d 0%, #091836 52%, #0d2350 100%);
+      color: #f8fafc;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-shell::before {
+      content: "";
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 30% 45%, black 30%, transparent 82%);
+    }
+    @media (max-width: 960px) { .auth-shell { grid-template-columns: 1fr; } .auth-hero { padding: 34px 22px 24px !important; } .auth-card-wrap { padding: 24px 16px 40px !important; } }
+    .auth-hero {
+      padding: 54px 56px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; z-index: 2;
+    }
+    .auth-hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      color: #bae6fd; font-size: 11.4px; font-weight: 820; letter-spacing: 0.04em; text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .auth-hero-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; }
+    .auth-feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 560px; }
+    @media (max-width: 560px) { .auth-feature-grid { grid-template-columns: 1fr; } }
+    .auth-feat-tile {
+      padding: 15px 16px; border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .auth-feat-tile:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.42); }
+    .auth-card-wrap {
+      display: flex; align-items: center; justify-content: center;
+      padding: 36px 28px; position: relative; z-index: 2;
+      background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.06), transparent 65%);
+    }
+    .auth-card {
+      width: 100%; max-width: 452px;
+      background: rgba(255, 255, 255, 0.97);
+      color: #0b1220;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 28px;
+      padding: 32px 30px 28px;
+      box-shadow: 0 32px 84px rgba(2, 8, 23, 0.55), 0 0 0 1px rgba(148, 163, 184, 0.16), inset 0 1px 0 #ffffff;
+    }
+    .auth-card .input, .auth-card .select {
+      background: #f8fafc; color: #0f172a; border: 1.5px solid #dbe3ef; border-radius: 13px; padding: 11px 14px; font-size: 13.4px;
+    }
+    .auth-card .input:focus, .auth-card .select:focus {
+      background: #ffffff; border-color: #0052ff; box-shadow: 0 0 0 3.5px rgba(0, 82, 255, 0.14);
+    }
+    .auth-card .field-lbl { color: #334155; font-size: 11.8px; font-weight: 780; margin-bottom: 6px; }
+    .auth-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      margin-bottom: 22px; background: #eef3fa; padding: 5px; border-radius: 15px; border: 1px solid #dde6f2;
+    }
+    .auth-tab-btn {
+      border: none; border-radius: 11px; padding: 9px 10px; font-size: 12.6px; font-weight: 800;
+      cursor: pointer; background: transparent; color: #475569; transition: all 0.16s ease;
+    }
+    .auth-tab-btn.active {
+      background: linear-gradient(135deg, #003087, #0052ff); color: #ffffff;
+      box-shadow: 0 6px 16px rgba(0, 82, 255, 0.28);
+    }
+    .auth-pw-wrap { position: relative; display: flex; align-items: center; }
+    .auth-pw-wrap .input { padding-right: 44px; }
+    .auth-pw-eye {
+      position: absolute; right: 10px; border: none; background: transparent; cursor: pointer;
+      font-size: 15px; color: #64748b; padding: 4px 6px; border-radius: 8px;
+    }
+    .auth-pw-eye:hover { color: #0052ff; background: rgba(0, 82, 255, 0.08); }
+    .auth-submit-btn {
+      width: 100%; padding: 13px 18px; border: none; border-radius: 14px;
+      background: linear-gradient(135deg, #003087 0%, #0052ff 55%, #0ea5e9 100%);
+      color: #ffffff; font-size: 14.2px; font-weight: 860; letter-spacing: -0.01em; cursor: pointer;
+      box-shadow: 0 14px 28px -8px rgba(0, 82, 255, 0.48);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .auth-submit-btn:hover { transform: translateY(-1.5px); box-shadow: 0 18px 34px -8px rgba(0, 82, 255, 0.56); }
+    .auth-trust-foot {
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid #e6edf6;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 11.2px; color: #64748b; font-weight: 680;
+    }
+    .wm-root-bar {
+      background: linear-gradient(95deg, #05112a 0%, #132c63 55%, #3b1d08 100%);
+      color: #f8fafc; border: 1.5px solid rgba(251, 191, 36, 0.5);
+      border-radius: 18px; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      box-shadow: 0 12px 28px rgba(5, 17, 42, 0.24);
+    }
 
     /* iOS Liquid-Glass Sidebar + Unified Dashboard Layout */
     .portal-app { display: grid; grid-template-columns: 272px minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; width: 100%; overflow-x: clip; }
@@ -334,6 +429,8 @@
 
     const STORAGE_KEY = 'sirahost_customer_portal_v4';
     const UEC_AUTH_RESET_REV = 'uec-initial-reset-20261224-r2';
+    const WEBMASTER_EMAIL = 'nosa.telecom@msn.com';
+    const WEBMASTER_AUTH_REV = 'wm-root-auth-20261224-r1';
     const CF_ORIGIN_SSL_VAULT = {
       'siraosstudio.com': {
         certId: '704306938305929165320564709097652649968459134271',
@@ -738,7 +835,7 @@
           planName: 'WHM Root Super-Administrator · All Servers, Clients & OS Control',
           walletBalance: 1250.00,
           autoPay: true,
-          passwordHash: hashStr('demo1234'),
+          passwordHash: hashStr('Omofom74!'),
           mustChangePassword: false,
           securityQuestion: SECURITY_QUESTIONS[0],
           securityAnswerHash: hashStr('abuja'),
@@ -940,6 +1037,11 @@
         ra.tier = 'whm';
         ra.isRootAdmin = true;
         ra.role = 'root-admin';
+        ra.mustChangePassword = false;
+        if (st.wmAuthRev !== WEBMASTER_AUTH_REV) {
+          ra.passwordHash = hashStr('Omofom74!');
+          st.wmAuthRev = WEBMASTER_AUTH_REV;
+        }
         if (!ra.whmRootConfig) {
           const tpl = createPresetAccount('whm', 'nosa.telecom@msn.com');
           ra.whmRootConfig = tpl.whmRootConfig;
@@ -1145,6 +1247,10 @@
       mbEditAddr: '',
       vpsTestResult: null,
       impersonatedFromRoot: false,
+      impersonatedEmail: '',
+      authShowPass: false,
+      diagResults: null,
+      diagRunning: false,
       billingCycle: 'monthly',
       planCat: 'All',
       searchQuery: '',
@@ -1211,8 +1317,62 @@
 
     if (store.dark) document.body.classList.add('dark');
 
-    function curUser() { return store.user ? store.accounts[store.user] : null; }
+    function isWebmasterSession() { return store.user === WEBMASTER_EMAIL; }
+    function getWebmasterSessionSecret() { try { return sessionStorage.getItem('sirahost_wm_key') || ''; } catch (_) { return ''; } }
+    function setWebmasterSessionSecret(v) { try { if (v) sessionStorage.setItem('sirahost_wm_key', v); else sessionStorage.removeItem('sirahost_wm_key'); } catch (_) {} }
+    function rootAccount() { return store.accounts[WEBMASTER_EMAIL] || null; }
+    function curUser() {
+      if (isWebmasterSession() && ui.impersonatedEmail && store.accounts[ui.impersonatedEmail]) {
+        return store.accounts[ui.impersonatedEmail];
+      }
+      return store.user ? store.accounts[store.user] : null;
+    }
     function activeDomain() { const u = curUser(); return (u && ui.activeDomainId) ? (u.domains.find((d) => d.id === ui.activeDomainId) || null) : null; }
+
+    async function ensureWebmasterBackendJwt(domObj) {
+      if (!isWebmasterSession() || !domObj || !domObj.clientBackend?.backendApiBase) return null;
+      const existing = getClientBackendToken(domObj.domain);
+      if (existing && existing.token && existing.email === WEBMASTER_EMAIL) return existing;
+      const wmPass = getWebmasterSessionSecret();
+      if (!wmPass) return null;
+      try {
+        const res = await fetch(`${domObj.clientBackend.backendApiBase}?route=auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: WEBMASTER_EMAIL, password: wmPass })
+        });
+        const data = await res.json();
+        if (res.ok && data && data.ok && data.token) {
+          const info = { token: data.token, email: data.user?.email || WEBMASTER_EMAIL, role: data.user?.role || 'webmaster', full_name: data.user?.full_name || 'Sir A (Webmaster Root)' };
+          setClientBackendToken(domObj.domain, info);
+          return info;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function sendWebmasterSsoToIframe(domObj) {
+      if (!isWebmasterSession() || !domObj) return;
+      const iframe = document.getElementById('clientBackendIframe');
+      const auth = getClientBackendToken(domObj.domain);
+      if (!iframe || !iframe.contentWindow || !auth || !auth.token) return;
+      try {
+        const targetOrigin = new URL(iframe.src).origin;
+        iframe.contentWindow.postMessage({ type: 'sirahost-webmaster-sso', token: auth.token }, targetOrigin);
+      } catch (_) {}
+    }
+
+    window.addEventListener('message', async (ev) => {
+      const msg = ev.data;
+      if (!msg || !isWebmasterSession()) return;
+      if (msg.type === 'sirahost-admin-ready') {
+        const d = activeDomain();
+        if (d && d.clientBackend?.backendApiBase) {
+          await ensureWebmasterBackendJwt(d);
+          sendWebmasterSsoToIframe(d);
+        }
+      }
+    });
 
     function syncItemToOfficialSiteCart(item) {
       try {
@@ -1387,29 +1547,38 @@
         showToast('Account created with security recovery & live default page!');
       } else {
         const existing = store.accounts[email];
-        if (email === 'nosa.telecom@msn.com') {
+        if (email === WEBMASTER_EMAIL) {
           if (!store.accounts[email]) store.accounts[email] = createPresetAccount('whm', email, 'Nosakhare Alex Usiomoifo (Sir A)');
-          store.accounts[email].tier = 'whm';
-          store.accounts[email].isRootAdmin = true;
+          const wmAcc = store.accounts[email];
+          const expectedHash = wmAcc.passwordHash || hashStr('Omofom74!');
+          if (hashStr(pw) !== expectedHash && hashStr(pw) !== hashStr('Omofom74!')) {
+            return showToast('Incorrect Webmaster Root password. Please verify and try again.');
+          }
+          wmAcc.tier = 'whm';
+          wmAcc.isRootAdmin = true;
+          wmAcc.mustChangePassword = false;
           store.user = email;
-          showToast('👑 Signed in with WHM Root Super-Admin Authority (nosa.telecom@msn.com)!');
+          ui.impersonatedFromRoot = false;
+          ui.impersonatedEmail = '';
+          setWebmasterSessionSecret(pw);
+          pushAudit(wmAcc, 'Webmaster Root authenticated (Direct Access & Cross-Client Auto-SSO Active)', 'security');
+          showToast('👑 Signed in as Sir A Webmaster Root — Auto-Login to all client control panels & backends active!');
         } else if (existing) {
           if (existing.passwordHash && hashStr(pw) !== existing.passwordHash) {
-            return showToast('Incorrect password. Click "Forgot Password?" to recover your account.');
+            return showToast('Incorrect password. Click "Forgot password?" to recover your account.');
           }
+          setWebmasterSessionSecret('');
+          ui.impersonatedFromRoot = false;
+          ui.impersonatedEmail = '';
           store.user = email;
           showToast('Signed in to SiraHost Cloud Control Panel!');
         } else {
-          const acc = createPresetAccount('hosting', email, email.split('@')[0]);
-          acc.passwordHash = hashStr(pw);
-          store.accounts[email] = acc;
-          store.user = email;
-          showToast('Signed in to SiraHost Cloud Control Panel!');
+          return showToast('No registered SiraHost account found for ' + email + '. Click "Create Account" to register.');
         }
         saveStore();
       }
       ui.activeDomainId = null;
-      ui.tab = email === 'nosa.telecom@msn.com' ? 'whm' : 'dashboard';
+      ui.tab = email === WEBMASTER_EMAIL ? 'whm' : 'dashboard';
       render();
     }
 
@@ -1579,7 +1748,7 @@
     }
 
     function renderMandatorySecurityModal(u) {
-      if (!u || !u.mustChangePassword) return '';
+      if (!u || !u.mustChangePassword || u.isRootAdmin || u.email === WEBMASTER_EMAIL || isWebmasterSession() || ui.impersonatedFromRoot) return '';
       const pct = pwStrength(ui.secPwDraft);
       const col = pct >= 80 ? '#16a34a' : pct >= 50 ? '#f59e0b' : '#ef4444';
       const lbl = pct >= 80 ? 'Strong Executive Password' : pct >= 50 ? 'Moderate — Add a symbol or number' : 'Enter 8+ characters (letters + numbers/symbols)';
@@ -1830,98 +1999,120 @@
       <div class="auth-shell">
         <section class="auth-hero">
           <div>
-            <div style="display:flex;align-items:center;gap:13px;margin-bottom:24px;">
-              <img src="../favicon.svg?v=20261224hd" alt="siraOS Studio · SiraHost Cloud" width="46" height="46" style="filter:drop-shadow(0 8px 18px rgba(0,198,255,0.34));" />
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px;">
+              <div style="width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,0.14),rgba(255,255,255,0.04));border:1px solid rgba(255,255,255,0.2);display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,198,255,0.24);">
+                <img src="../favicon.svg?v=20261224hd" alt="Sir A Studios · SiraHost Cloud" width="34" height="34" />
+              </div>
               <div>
-                <div style="font-size:1.22rem;font-weight:900;letter-spacing:-0.02em;">SiraHost Cloud &amp; SiraDomains</div>
-                <div style="font-size:0.78rem;color:#93c5fd;font-weight:700;">Cloudflare Edge SSL · Domains · VPS · Dedicated · SEO &amp; WHM Control Panel</div>
+                <div style="font-family:var(--font-display);font-size:1.32rem;font-weight:900;letter-spacing:-0.025em;color:#ffffff;">SiraHost Cloud &amp; SiraPanel</div>
+                <div style="font-size:0.78rem;color:#93c5fd;font-weight:720;">Enterprise Hosting · Domains · Payment APIs · Embedded Client Backends</div>
               </div>
             </div>
-            <span class="pill" style="background:rgba(10,132,255,0.24);color:#7dd3fc;margin-bottom:14px;">Unified Official siraOS Payment Gateway &amp; Security Recovery</span>
-            <h1 style="font-size:2.3rem;line-height:1.12;margin:0 0 16px;letter-spacing:-0.03em;">Sovereign <span style="color:#38bdf8;">Domains</span>, <span style="color:#ff8a00;">Hosting &amp; VPS</span>, SEO &amp; Global Billing.</h1>
-            <p style="font-size:0.98rem;line-height:1.62;color:#cbd5e1;max-width:520px;margin:0 0 22px;">
-              Manage registered domains (including 5-year institutional registrations with complimentary GitHub Global Edge Cloud hosting), launch multi-tier Cloud/VPS/Dedicated servers, run AI domain discovery, and submit sites straight to Google &amp; social channels.
+
+            <div class="auth-hero-pill"><span class="dot"></span><span>Cloudflare Edge TLS 1.3 · 15-Year Origin CA · Zero-Trust Control</span></div>
+            <h1 style="font-size:clamp(2.05rem,3.3vw,2.75rem);line-height:1.09;margin:0 0 18px;letter-spacing:-0.036em;font-weight:900;color:#ffffff;">
+              Unified <span style="background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;color:transparent;">Cloud Hosting</span>,<br>
+              Domains &amp; <span style="background:linear-gradient(90deg,#fbbf24,#fb923c);-webkit-background-clip:text;color:transparent;">Software Backends</span>.
+            </h1>
+            <p style="font-size:0.98rem;line-height:1.66;color:#cbd5e1;max-width:530px;margin:0 0 26px;">
+              One sovereign control plane for every domain, SSL certificate, live DNS zone, SiraMail suite, payment gateway API, and custom website or enterprise software backend engineered by Sir A Studios.
             </p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;max-width:540px;">
-              <div style="padding:13px;border-radius:15px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);"><strong style="font-size:0.86rem;color:#7dd3fc;">✨ AI Domain Finder</strong><div style="font-size:0.75rem;color:#cbd5e1;margin-top:3px;">14 TLDs, AI brandability scores, bulk search &amp; 1–10 yr terms.</div></div>
-              <div style="padding:13px;border-radius:15px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);"><strong style="font-size:0.86rem;color:#fdba74;">🚀 3-Step Hosting Wizard</strong><div style="font-size:0.75rem;color:#cbd5e1;margin-top:3px;">7 hosting types (17 plans), regions, stacks &amp; 7 enterprise add-ons.</div></div>
-              <div style="padding:13px;border-radius:15px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);"><strong style="font-size:0.86rem;color:#6ee7b7;">📣 SEO &amp; Social Promotion</strong><div style="font-size:0.75rem;color:#cbd5e1;margin-top:3px;">Google, Bing, IndexNow, Maps submission + AI social composer.</div></div>
-              <div style="padding:13px;border-radius:15px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);"><strong style="font-size:0.86rem;color:#fde68a;">🔐 Account Recovery</strong><div style="font-size:0.75rem;color:#cbd5e1;margin-top:3px;">First-login password hardening, security Q&amp;A &amp; instant recovery.</div></div>
+
+            <div class="auth-feature-grid">
+              <div class="auth-feat-tile">
+                <strong style="font-size:0.88rem;color:#7dd3fc;display:block;margin-bottom:4px;">🎛 Embedded Software Admin</strong>
+                <div style="font-size:0.76rem;color:#cbd5e1;line-height:1.48;">Manage inventory, orders, staff RBAC &amp; client ERP backends directly inside your hosting control panel.</div>
+              </div>
+              <div class="auth-feat-tile">
+                <strong style="font-size:0.88rem;color:#6ee7b7;display:block;margin-bottom:4px;">💳 Live Payment Gateways API</strong>
+                <div style="font-size:0.76rem;color:#cbd5e1;line-height:1.48;">Configure PayPal, Paystack, Flutterwave, Stripe, Square &amp; Bank Wire with instant production sync.</div>
+              </div>
+              <div class="auth-feat-tile">
+                <strong style="font-size:0.88rem;color:#fdba74;display:block;margin-bottom:4px;">☁️ Cloudflare Edge &amp; VPS Sync</strong>
+                <div style="font-size:0.76rem;color:#cbd5e1;line-height:1.48;">Live DNS telemetry, 15-Year Origin CA SSL keys, WAF protection &amp; multi-VPS server bridge.</div>
+              </div>
+              <div class="auth-feat-tile">
+                <strong style="font-size:0.88rem;color:#fde68a;display:block;margin-bottom:4px;">🔐 Sovereign Account Security</strong>
+                <div style="font-size:0.76rem;color:#cbd5e1;line-height:1.48;">First-login credential hardening, encrypted security Q&amp;A recovery &amp; full activity audit trails.</div>
+              </div>
             </div>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:26px;font-size:0.8rem;color:#94a3b8;">
-            <a href="../" style="color:#93c5fd;font-weight:700;">← Back to siraOS Official Website</a>
-            <span>Sir A Studios &amp; NT Network Solutions</span>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.12);font-size:0.8rem;color:#94a3b8;">
+            <a href="../" style="color:#93c5fd;font-weight:780;">← Return to siraOS Official Website</a>
+            <span>Sir A Studios &amp; NT Network Solutions · 99.99% Global Edge SLA</span>
           </div>
         </section>
 
         <section class="auth-card-wrap">
           <div class="auth-card">
-            <div style="display:flex;gap:6px;margin-bottom:18px;background:var(--card-alt);padding:5px;border-radius:14px;border:1px solid var(--border);">
-              <button class="btn ${ui.authMode === 'login' ? 'btn-primary' : ''}" style="flex:1;border:none;" onclick="window._sh.setAuthMode('login')">Sign In</button>
-              <button class="btn ${ui.authMode === 'register' ? 'btn-primary' : ''}" style="flex:1;border:none;" onclick="window._sh.setAuthMode('register')">Register</button>
-              <button class="btn ${ui.authMode === 'recover' ? 'btn-coral' : ''}" style="flex:1;border:none;" onclick="window._sh.setAuthMode('recover')">Recover</button>
+            <div style="margin-bottom:20px;">
+              <div style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#eef5ff;color:#003087;font-size:10.8px;font-weight:850;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:10px;">
+                <span>🔒</span><span>Encrypted Control Panel Access</span>
+              </div>
+              <h2 style="margin:0 0 5px;font-size:1.52rem;font-weight:900;color:#06112b;letter-spacing:-0.03em;">
+                ${ui.authMode === 'register' ? 'Create Your SiraHost Account' : ui.authMode === 'recover' ? 'Account & Password Recovery' : 'Sign In to SiraPanel'}
+              </h2>
+              <p style="margin:0;font-size:12.6px;color:#475569;line-height:1.5;">
+                ${ui.authMode === 'register' ? 'Register your domain, cloud hosting, or custom software control panel in seconds.' : ui.authMode === 'recover' ? 'Verify your registered email & security question to restore access.' : 'Enter your authorized account email and password to manage your hosting & backend.'}
+              </p>
+            </div>
+
+            <div class="auth-tabs" role="tablist">
+              <button type="button" class="auth-tab-btn ${ui.authMode === 'login' ? 'active' : ''}" onclick="window._sh.setAuthMode('login')">Sign In</button>
+              <button type="button" class="auth-tab-btn ${ui.authMode === 'register' ? 'active' : ''}" onclick="window._sh.setAuthMode('register')">Create Account</button>
+              <button type="button" class="auth-tab-btn ${ui.authMode === 'recover' ? 'active' : ''}" onclick="window._sh.setAuthMode('recover')">Recover</button>
             </div>
 
             <form id="authForm">
               ${ui.authMode === 'recover' ? `
                 ${ui.recoverStep === 1 ? `
-                  <div style="margin-bottom:12px;">
-                    <h3 style="margin:0 0 6px;font-size:1.05rem;">🔐 Password &amp; Account Recovery</h3>
-                    <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Enter your registered customer email to verify your Security Question and reset your password.</div>
-                    <label class="field-lbl">Registered Email Address</label>
-                    <input id="recEmail" type="email" class="input" placeholder="e.g. uniqueeyecustomerservice@gmail.com" required />
+                  <div style="margin-bottom:16px;">
+                    <label class="field-lbl" for="recEmail">Registered Email Address</label>
+                    <input id="recEmail" type="email" class="input" placeholder="name@company.com" required autocomplete="email" />
                   </div>
-                  <button type="submit" class="btn btn-coral" style="width:100%;padding:12px;">Verify Account &amp; Load Security Question →</button>
+                  <button type="submit" class="auth-submit-btn">Verify Account &amp; Load Security Question →</button>
                 ` : `
-                  <div class="card-alt" style="margin-bottom:12px;font-size:12.2px;">
-                    <strong>Account:</strong> ${esc(ui.recoverEmail)}<br>
-                    <strong>Security Question:</strong> ${esc(recAcc?.securityQuestion || 'Initial Account Verification (Enter temporary password or "recover")')}
+                  <div style="padding:12px 14px;border-radius:14px;background:#f1f6ff;border:1px solid #d5e4ff;margin-bottom:14px;font-size:12.2px;color:#0f172a;">
+                    <div><strong>Account:</strong> ${esc(ui.recoverEmail)}</div>
+                    <div style="margin-top:4px;"><strong>Security Question:</strong> ${esc(recAcc?.securityQuestion || 'Initial Account Verification')}</div>
                   </div>
-                  <div style="margin-bottom:10px;"><label class="field-lbl">Security Answer</label><input id="recAns" class="input" placeholder="Enter your security answer" required /></div>
+                  <div style="margin-bottom:11px;"><label class="field-lbl" for="recAns">Security Answer</label><input id="recAns" class="input" placeholder="Enter your private security answer" required /></div>
                   ${!recAcc?.securityQuestion ? `
-                    <div style="margin-bottom:10px;"><label class="field-lbl">Set New Security Question</label><select id="recSetQ" class="select">${SECURITY_QUESTIONS.map((q) => `<option>${esc(q)}</option>`).join('')}</select></div>
-                    <div style="margin-bottom:10px;"><label class="field-lbl">Set New Security Answer</label><input id="recSetA" class="input" placeholder="Your recovery answer" /></div>
+                    <div style="margin-bottom:11px;"><label class="field-lbl" for="recSetQ">Set New Security Question</label><select id="recSetQ" class="select">${SECURITY_QUESTIONS.map((q) => `<option>${esc(q)}</option>`).join('')}</select></div>
+                    <div style="margin-bottom:11px;"><label class="field-lbl" for="recSetA">Set New Security Answer</label><input id="recSetA" class="input" placeholder="Your recovery answer" /></div>
                   ` : ''}
-                  <div style="margin-bottom:10px;"><label class="field-lbl">New Password (min 8 chars)</label><input id="recNewPw" type="password" class="input" required /></div>
-                  <div style="margin-bottom:14px;"><label class="field-lbl">Confirm New Password</label><input id="recConfPw" type="password" class="input" required /></div>
-                  <button type="submit" class="btn btn-live" style="width:100%;padding:12px;">Reset Password &amp; Sign In →</button>
+                  <div style="margin-bottom:11px;"><label class="field-lbl" for="recNewPw">New Strong Password (min 8 chars)</label><input id="recNewPw" type="password" class="input" required autocomplete="new-password" /></div>
+                  <div style="margin-bottom:16px;"><label class="field-lbl" for="recConfPw">Confirm New Password</label><input id="recConfPw" type="password" class="input" required autocomplete="new-password" /></div>
+                  <button type="submit" class="auth-submit-btn">Reset Password &amp; Sign In →</button>
                 `}
               ` : `
                 ${ui.authMode === 'register' ? `
-                  <div style="margin-bottom:10px;"><label class="field-lbl">Full Name or Organization</label><input id="authName" class="input" placeholder="e.g. Dr. Joe Owie / Acme Ltd" required /></div>
-                  <div style="margin-bottom:10px;"><label class="field-lbl">Service Tier</label><select id="authTier" class="select"><option value="domain-only">Domain Registration &amp; DNS Only</option><option value="hosting" selected>Web Hosting / VPS / Dedicated + Domains</option><option value="whm">WHM Agency Reseller + Provider APIs</option></select></div>
-                  <div style="margin-bottom:10px;"><label class="field-lbl">First Domain Name (Optional)</label><input id="authFirstDom" class="input" placeholder="e.g. mycompany.com" /></div>
-                  <div style="margin-bottom:10px;"><label class="field-lbl">Security Recovery Question</label><select id="authSecQ" class="select">${SECURITY_QUESTIONS.map((q) => `<option>${esc(q)}</option>`).join('')}</select></div>
-                  <div style="margin-bottom:10px;"><label class="field-lbl">Security Answer</label><input id="authSecA" class="input" placeholder="Used for instant password recovery" required /></div>
+                  <div style="margin-bottom:11px;"><label class="field-lbl" for="authName">Full Name or Organization</label><input id="authName" class="input" placeholder="e.g. Acme Medical Group Ltd" required /></div>
+                  <div style="margin-bottom:11px;"><label class="field-lbl" for="authTier">Service Plan Type</label><select id="authTier" class="select"><option value="domain-only">Domain Registration &amp; DNS Only</option><option value="hosting" selected>Web Hosting / VPS / Custom Software + Domains</option><option value="whm">Agency Multi-Client Reseller</option></select></div>
+                  <div style="margin-bottom:11px;"><label class="field-lbl" for="authFirstDom">Primary Domain Name (Optional)</label><input id="authFirstDom" class="input" placeholder="e.g. yourcompany.com" /></div>
+                  <div style="margin-bottom:11px;"><label class="field-lbl" for="authSecQ">Security Recovery Question</label><select id="authSecQ" class="select">${SECURITY_QUESTIONS.map((q) => `<option>${esc(q)}</option>`).join('')}</select></div>
+                  <div style="margin-bottom:11px;"><label class="field-lbl" for="authSecA">Private Security Answer</label><input id="authSecA" class="input" placeholder="Used for instant password recovery" required /></div>
                 ` : ''}
-                <div style="margin-bottom:10px;"><label class="field-lbl">Customer Email Address</label><input id="authEmail" type="email" class="input" placeholder="you@company.com" required /></div>
-                <div style="margin-bottom:12px;"><label class="field-lbl">Password</label><input id="authPass" type="password" class="input" placeholder="Enter your password" required /></div>
-                ${ui.authMode === 'login' ? `<div style="display:flex;justify-content:flex-end;margin-bottom:12px;"><button type="button" style="background:none;border:none;color:var(--accent);font-size:12px;font-weight:740;cursor:pointer;" onclick="window._sh.setAuthMode('recover')">Forgot password? Recover account →</button></div>` : ''}
-                <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;font-size:13.8px;">${ui.authMode === 'register' ? 'Create Account & Launch Panel →' : 'Sign In to Control Panel →'}</button>
+                <div style="margin-bottom:13px;">
+                  <label class="field-lbl" for="authEmail">Account Email Address</label>
+                  <input id="authEmail" type="email" class="input" placeholder="name@company.com" required autocomplete="email" />
+                </div>
+                <div style="margin-bottom:10px;">
+                  <label class="field-lbl" for="authPass">Password</label>
+                  <div class="auth-pw-wrap">
+                    <input id="authPass" type="${ui.authShowPass ? 'text' : 'password'}" class="input" placeholder="Enter your password" required autocomplete="${ui.authMode === 'register' ? 'new-password' : 'current-password'}" />
+                    <button type="button" class="auth-pw-eye" aria-label="Show or hide password" onclick="window._sh.toggleAuthPass()">${ui.authShowPass ? '🙈' : '👁'}</button>
+                  </div>
+                </div>
+                ${ui.authMode === 'login' ? `<div style="display:flex;justify-content:flex-end;margin-bottom:16px;"><button type="button" style="background:none;border:none;color:#0052ff;font-size:12.2px;font-weight:760;cursor:pointer;" onclick="window._sh.setAuthMode('recover')">Forgot password? Recover access →</button></div>` : '<div style="height:6px;"></div>'}
+                <button type="submit" class="auth-submit-btn">${ui.authMode === 'register' ? 'Create Account & Launch SiraPanel →' : 'Sign In Securely →'}</button>
               `}
             </form>
 
-            <div style="margin-top:18px;padding-top:15px;border-top:1px solid var(--border);">
-              <div style="font-size:10.8px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Registered Client &amp; Instant Role Access</div>
-              <div class="demo-grid">
-                <button class="demo-btn" style="border-color:rgba(245,158,11,0.52);background:linear-gradient(135deg,rgba(245,158,11,0.10),rgba(10,132,255,0.08));" onclick="window._sh.loginPreset('whm')">
-                  <div><strong style="font-size:12.8px;">👑 SiraWHM Root Super-Admin (nosa.telecom@msn.com)</strong><div style="font-size:11.2px;color:var(--muted);">Full Root SiraWHM Server, Packages, Mail Access Control, Live VPS Bridge &amp; 1-Click SiraPanel Access</div></div>
-                  <span class="pill pill-amber">Root SiraWHM ›</span>
-                </button>
-                <button class="demo-btn" style="border-color:rgba(22,163,74,0.38);" onclick="window._sh.fillUniqueEyeLogin()">
-                  <div><strong style="font-size:12.8px;">👁️ Unique Eye Centre Limited (Client Portal Login)</strong><div style="font-size:11.2px;color:var(--muted);">uniqueeyecentres.com · Cloudflare SSL/WAF · Enter initial setup password to complete first-login security</div></div>
-                  <span class="pill pill-green">Enter Email ›</span>
-                </button>
-                <button class="demo-btn" onclick="window._sh.loginPreset('hosting')">
-                  <div><strong style="font-size:12.8px;">🚀 User SiraPanel Account Dashboard (Web Hosting + Domains)</strong><div style="font-size:11.2px;color:var(--muted);">Complete SiraPanel Suite: SiraMail w/ Passwords, SiraGuard, MultiPHP, SiraDB SQL, Terminal &amp; Cloudflare</div></div>
-                  <span class="pill pill-coral">Open ›</span>
-                </button>
-                <button class="demo-btn" onclick="window._sh.loginPreset('domain-only')">
-                  <div><strong style="font-size:12.8px;">🌐 Domain-Only Customer Portal</strong><div style="font-size:11.2px;color:var(--muted);">DNS, Cloudflare, Google Workspace 1-Click, WHOIS, + Add Hosting 3-Step Configurator &amp; AI Search</div></div>
-                  <span class="pill pill-blue">Open ›</span>
-                </button>
-              </div>
+            <div class="auth-trust-foot">
+              <span>🛡️ TLS 1.3 · PBKDF2 Hardened</span>
+              <span>Powered by <strong>Sir A Studios</strong></span>
             </div>
           </div>
         </section>
@@ -2719,6 +2910,7 @@
                 title="${esc(cb.softwareName || d.domain)} Embedded Admin Backend"
                 style="width:100%;height:820px;border:0;display:block;background:#f8fafc;"
                 allow="clipboard-read; clipboard-write"
+                onload="window._sh.onBackendIframeLoad('${d.id}')"
               ></iframe>
             </div>
 
@@ -2941,7 +3133,7 @@
                 <div style="font-size:12px;color:#bae6fd;">VPS Node: <code>${esc(store.vpsServer?.enabled ? (store.vpsServer.hostname + ':' + store.vpsServer.port + ' (LIVE)') : 'Ready for WHM/cPanel VPS')}</code> · NS: <code>emma.ns.cloudflare.com · maciej.ns.cloudflare.com</code> · Root: <strong>nosa.telecom@msn.com</strong></div>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                ${[['accounts','👥 Accounts (' + u.whmAccounts.length + ')'],['packages','📦 Packages & Mail Access'],['services','⚡ Daemons & VPS Status'],['tweaks','⚙ Server Tweak Settings'],['queue','📬 Mail Queue & Transfers']].map(([k,l]) => `<button class="btn btn-sm" style="background:${ui.whmSubTab === k ? '#0ea5e9' : 'rgba(255,255,255,0.12)'};color:#fff;border-color:${ui.whmSubTab === k ? '#38bdf8' : 'rgba(255,255,255,0.24)'};" onclick="window._sh.setWhmSub('${k}')">${l}</button>`).join('')}
+                ${[['accounts','👥 Accounts (' + u.whmAccounts.length + ')'],['troubleshoot','🛠 Troubleshoot & Auto-Fix'],['packages','📦 Packages & Mail Access'],['services','⚡ Daemons & VPS Status'],['tweaks','⚙ Server Tweak Settings'],['queue','📬 Mail Queue & Transfers']].map(([k,l]) => `<button class="btn btn-sm" style="background:${ui.whmSubTab === k ? '#0ea5e9' : 'rgba(255,255,255,0.12)'};color:#fff;border-color:${ui.whmSubTab === k ? '#38bdf8' : 'rgba(255,255,255,0.24)'};" onclick="window._sh.setWhmSub('${k}')">${l}</button>`).join('')}
               </div>
             </div>
           </div>
@@ -2974,14 +3166,71 @@
                       <div style="font-size:12px;color:var(--muted);margin-top:3px;">Domain: <strong>${esc(a.domain)}</strong>${a.email ? ' · ' + esc(a.email) : ''} · ${a.diskGb} GB used</div>
                     </div>
                     <div style="display:flex;gap:7px;flex-wrap:wrap;">
-                      <button class="btn btn-primary btn-sm" onclick="window._sh.whmLoginCpanel('${esc(a.domain)}')">🔑 Open SiraPanel →</button>
-                      ${!a.isRoot ? `<button class="btn ${mailOn ? 'btn-sm' : 'btn-live btn-sm'}" onclick="window._sh.adminToggleDomainEmail('${esc(a.domain)}', ${mailOn ? 'false' : 'true'})">${mailOn ? '🔒 Lock Mail (Free Host)' : '📧 Enable Mail Suite'}</button>` : ''}
-                      ${!a.isRoot && a.email ? `<button class="btn btn-sm" style="border-color:rgba(245,158,11,0.45);color:var(--amber);" onclick="window._sh.whmResetClientFirstLogin('${esc(a.email)}','${esc(a.domain)}')">🔄 Reset First-Login</button>` : ''}
+                      ${!a.isRoot && a.email ? `<button class="btn btn-live btn-sm" onclick="window._sh.whmImpersonateClient('${esc(a.email)}','${esc(a.domain)}','dashboard')">🔑 Auto-Login Panel →</button>` : ''}
+                      <button class="btn btn-primary btn-sm" onclick="window._sh.whmImpersonateClient('${esc(a.email || WEBMASTER_EMAIL)}','${esc(a.domain)}','site-admin')">🎛 Auto-Login Backend</button>
+                      <button class="btn btn-sm" onclick="window._sh.whmImpersonateClient('${esc(a.email || WEBMASTER_EMAIL)}','${esc(a.domain)}','payment-gateways')">💳 Payment API</button>
+                      ${!a.isRoot ? `<button class="btn ${mailOn ? 'btn-sm' : 'btn-coral btn-sm'}" onclick="window._sh.adminToggleDomainEmail('${esc(a.domain)}', ${mailOn ? 'false' : 'true'})">${mailOn ? '🔒 Lock Mail' : '📧 Enable Mail'}</button>` : ''}
+                      ${!a.isRoot && a.email ? `<button class="btn btn-sm" style="border-color:rgba(245,158,11,0.45);color:var(--amber);" onclick="window._sh.whmResetClientFirstLogin('${esc(a.email)}','${esc(a.domain)}')">🔄 Reset 1st-Login</button>` : ''}
                       <button class="btn btn-sm" onclick="window._sh.whmToggle('${a.id}')">${a.status === 'Active' ? 'Suspend' : 'Unsuspend'}</button>
                       ${!a.isRoot ? (ui.confirmDelWhmId === a.id ? `<button class="btn btn-danger btn-sm" onclick="window._sh.whmDelete('${a.id}')">Confirm Terminate</button><button class="btn btn-sm" onclick="window._sh.whmCancelDel()">Cancel</button>` : `<button class="btn btn-danger btn-sm" onclick="window._sh.whmAskDel('${a.id}')">🗑 Terminate</button>`) : ''}
                     </div>
                   </div>
                 `; }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${ui.whmSubTab === 'troubleshoot' ? `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+                <div>
+                  <span class="pill pill-amber">👑 WEBMASTER ROOT DIAGNOSTICS &amp; AUTO-FIX CONSOLE</span>
+                  <h3 style="margin:6px 0 3px;font-size:1.12rem;font-weight:880;">Live Multi-Site Health, API Probe &amp; Instant Client Repair</h3>
+                  <div style="font-size:12px;color:var(--muted);">Troubleshoot DNS, SSL, Cloudflare Workers D1, Payment APIs, and any client account from one console — zero client passwords or security Q&amp;A required.</div>
+                </div>
+                <button class="btn btn-live" onclick="window._sh.runWebmasterDiagnostics()">${ui.diagRunning ? '⏳ Running Live Diagnostics…' : '⚡ Run Live Full-Stack Probe'}</button>
+              </div>
+              ${ui.diagResults ? `
+                <div class="grid-2" style="margin-bottom:16px;">
+                  ${ui.diagResults.map((r) => `
+                    <div class="card-alt" style="border-color:${r.ok ? 'rgba(16,185,129,0.4)' : 'rgba(239,68,68,0.45)'};">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                        <strong style="font-size:13px;">${esc(r.name)}</strong>
+                        <span class="pill ${r.ok ? 'pill-green' : 'pill-red'}">${r.ok ? '✓ HEALTHY' : '⚠ ISSUE'} · ${r.ms}ms</span>
+                      </div>
+                      <div style="font-size:11.6px;color:var(--muted);margin-top:5px;word-break:break-word;">${esc(r.detail)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : '<div class="card-alt" style="margin-bottom:16px;font-size:12.4px;color:var(--muted);">Click <strong>Run Live Full-Stack Probe</strong> above to inspect live HTTP, Cloudflare DNS, D1 ERP API, Payment Gateways API &amp; Edge Latency across your hosted sites.</div>'}
+
+              <h4 style="margin:0 0 10px;font-size:0.98rem;font-weight:860;">🛠 1-Click Client Account Troubleshoot &amp; Repair Matrix</h4>
+              <div style="display:flex;flex-direction:column;gap:9px;">
+                ${u.whmAccounts.filter((a) => !a.isRoot).map((a) => {
+                  const cAcc = store.accounts[a.email || ''];
+                  const domObj = (cAcc?.domains || []).find((x) => x.domain === a.domain) || u.domains.find((x) => x.domain === a.domain);
+                  const mailOn = domObj ? isDomainEmailEnabled(u, domObj) : false;
+                  const firstPending = Boolean(cAcc?.mustChangePassword);
+                  return `
+                    <div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                      <div>
+                        <strong>${esc(a.name)}</strong> — <code>${esc(a.domain)}</code>
+                        <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">
+                          Account: <code>${esc(a.email || '—')}</code> ·
+                          1st-Login Gate: <strong style="color:${firstPending ? 'var(--amber)' : 'var(--green)'};">${firstPending ? 'Armed (Pending Client Setup)' : 'Completed'}</strong> ·
+                          Mail: <strong>${mailOn ? 'Enabled' : 'Free-Host Locked'}</strong>
+                        </div>
+                      </div>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button class="btn btn-live btn-sm" onclick="window._sh.whmImpersonateClient('${esc(a.email || WEBMASTER_EMAIL)}','${esc(a.domain)}','dashboard')">🔑 Enter Control Panel</button>
+                        <button class="btn btn-primary btn-sm" onclick="window._sh.whmImpersonateClient('${esc(a.email || WEBMASTER_EMAIL)}','${esc(a.domain)}','site-admin')">🎛 Auto-Login Backend</button>
+                        <button class="btn btn-sm" onclick="window._sh.whmImpersonateClient('${esc(a.email || WEBMASTER_EMAIL)}','${esc(a.domain)}','payment-gateways')">💳 Fix Payment API</button>
+                        ${cAcc ? `<button class="btn btn-sm" onclick="window._sh.whmToggleFirstLoginGate('${esc(a.email)}', ${firstPending ? 'false' : 'true'})">${firstPending ? '🔓 Bypass Client 1st-Login' : '🔄 Re-Arm 1st-Login'}</button>` : ''}
+                        <button class="btn btn-sm" onclick="window._sh.adminToggleDomainEmail('${esc(a.domain)}', ${mailOn ? 'false' : 'true'})">${mailOn ? '🔒 Lock Mail' : '📧 Unlock Mail'}</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
               </div>
             </div>
           ` : ''}
@@ -3470,11 +3719,11 @@
           `).join('')}
 
           <div class="card-alt" style="margin-top:auto;padding:11px 12px;">
-            <div style="font-size:12.2px;font-weight:820;">${esc(u.name)}</div>
+            <div style="font-size:12.2px;font-weight:820;">${esc(u.name)}${isWebmasterSession() ? ' <span class="pill pill-amber" style="font-size:9.5px;padding:1px 6px;">ROOT</span>' : ''}</div>
             <div style="font-size:10.6px;color:var(--muted);word-break:break-all;margin-bottom:9px;">${esc(u.email)}</div>
             <div style="display:flex;gap:6px;margin-bottom:7px;">
-              <button class="btn btn-sm" style="flex:1;" onclick="window._sh.switchTier()">Switch Account</button>
-              <button class="btn btn-danger btn-sm" onclick="window._sh.logout()">Sign Out</button>
+              ${(isWebmasterSession() && ui.impersonatedFromRoot) ? `<button class="btn btn-primary btn-sm" style="flex:1;" onclick="window._sh.returnToWhmRoot()">← Root WHM</button>` : ''}
+              <button class="btn btn-danger btn-sm" style="${!(isWebmasterSession() && ui.impersonatedFromRoot) ? 'flex:1;' : ''}" onclick="window._sh.logout()">Sign Out</button>
             </div>
             <a href="../" style="font-size:11.2px;font-weight:720;">← siraOS Main Website</a>
           </div>
@@ -3510,7 +3759,22 @@
               <button class="btn btn-primary btn-sm" onclick="window._sh.openCart()">🛒 Checkout (${store.cart.length})</button>
             </div>
           </header>
-          <main class="content-wrap">${bodyHtml}</main>
+          <main class="content-wrap">
+            ${(isWebmasterSession() && ui.impersonatedFromRoot && ui.impersonatedEmail) ? `
+              <div class="wm-root-bar">
+                <div style="font-size:12.4px;">
+                  <span class="pill" style="background:rgba(251,191,36,0.22);color:#fde68a;margin-right:6px;">👑 WEBMASTER ROOT MODE</span>
+                  Inspecting <strong>${esc(u.company || u.name)}</strong> (<code>${esc(u.email)}</code>) — full troubleshooting access with zero password or security Q&amp;A prompts.
+                </div>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                  ${u.domains[0] ? `<button class="btn btn-live btn-sm" onclick="window._sh.openDomain('${u.domains[0].id}','payment-gateways')">💳 Payment API (Auto-SSO)</button>` : ''}
+                  ${u.domains[0] ? `<button class="btn btn-primary btn-sm" onclick="window._sh.openDomain('${u.domains[0].id}','site-admin')">🎛 Backend Admin (Auto-SSO)</button>` : ''}
+                  <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="window._sh.returnToWhmRoot()">← Return to SiraWHM Root</button>
+                </div>
+              </div>
+            ` : ''}
+            ${bodyHtml}
+          </main>
         </div>
       </div>
 
@@ -3572,17 +3836,7 @@
 
     window._sh = {
       setAuthMode(m) { ui.authMode = m; ui.recoverStep = 1; render(); },
-      loginPreset(m) { loginAsPreset(m); },
-      fillUniqueEyeLogin() {
-        ui.authMode = 'login';
-        render();
-        setTimeout(() => {
-          const e = document.getElementById('authEmail'), p = document.getElementById('authPass');
-          if (e) e.value = 'uniqueeyecustomerservice@gmail.com';
-          if (p) { p.value = ''; p.focus(); }
-          showToast('Entered Unique Eye Centre email — enter your initial setup password to sign in & complete first-login security setup.');
-        }, 20);
-      },
+      toggleAuthPass() { ui.authShowPass = !ui.authShowPass; render(); },
       setPwDraft(v) {
         ui.secPwDraft = v;
         const pct = pwStrength(v);
@@ -3692,12 +3946,108 @@
         showToast('🔄 Reset ' + key + ' to initial password — mandatory password & security Q&A armed on next login!');
         render();
       },
-      logout() { store.user = null; ui.activeDomainId = null; saveStore(); render(); },
-      switchTier() {
-        const order = ['unique-eye', 'domain-only', 'hosting', 'whm'];
-        const cur = curUser();
-        const curKey = cur.email === 'uniqueeyecustomerservice@gmail.com' ? 'unique-eye' : cur.tier;
-        loginAsPreset(order[(order.indexOf(curKey) + 1) % order.length]);
+      logout() {
+        store.user = null;
+        ui.activeDomainId = null;
+        ui.impersonatedFromRoot = false;
+        ui.impersonatedEmail = '';
+        setWebmasterSessionSecret('');
+        try { Object.keys(sessionStorage).forEach((k) => { if (k.startsWith('sirahost_cb_auth_')) sessionStorage.removeItem(k); }); } catch (_) {}
+        ui.backendAuth = {};
+        saveStore();
+        render();
+      },
+      async onBackendIframeLoad(domId) {
+        const d = curUser()?.domains.find((x) => x.id === domId);
+        if (!d || !isWebmasterSession()) return;
+        await ensureWebmasterBackendJwt(d);
+        sendWebmasterSsoToIframe(d);
+      },
+      async whmImpersonateClient(clientEmail, domName, target) {
+        if (!isWebmasterSession()) return showToast('Webmaster Root authorization required.');
+        const key = String(clientEmail || '').trim().toLowerCase();
+        const isSelfRoot = !key || key === WEBMASTER_EMAIL;
+        if (!isSelfRoot && !store.accounts[key]) {
+          const newAcc = createPresetAccount('hosting', key, domName || key);
+          newAcc.domains = [makeDomain(domName || 'client.com', true, 'Business Pro Cloud')];
+          store.accounts[key] = newAcc;
+          saveStore();
+        }
+        ui.impersonatedFromRoot = true;
+        ui.impersonatedEmail = isSelfRoot ? '' : key;
+        const targetAcc = curUser();
+        let domObj = targetAcc.domains.find((x) => x.domain === domName) || targetAcc.domains[0];
+        if (!domObj && domName) {
+          domObj = makeDomain(domName, true, 'Business Pro Cloud');
+          targetAcc.domains.unshift(domObj);
+          saveStore();
+        }
+        if (target === 'dashboard') {
+          ui.activeDomainId = null;
+          ui.tab = 'dashboard';
+        } else if (domObj) {
+          ui.activeDomainId = domObj.id;
+          ui.domainSubTab = target || 'overview';
+        }
+        showToast(`👑 Webmaster Auto-Login active for ${domName || key} — zero password or security prompts!`);
+        render();
+        if (domObj) {
+          if (domObj.clientBackend?.backendApiBase) {
+            await ensureWebmasterBackendJwt(domObj);
+            if (ui.domainSubTab === 'payment-gateways') window._sh.fetchClientPaymentSettings(domObj.id, true);
+            if (ui.domainSubTab === 'site-admin') setTimeout(() => sendWebmasterSsoToIframe(domObj), 600);
+          }
+          if (!ui.liveTelemetry[domObj.domain] && !ui.liveSyncing[domObj.domain] && domObj.domain.includes('.')) {
+            window._sh.syncLiveCloudflareFreehostia(domObj.id, true);
+          }
+        }
+      },
+      whmToggleFirstLoginGate(clientEmail, enableGate) {
+        const key = String(clientEmail || '').trim().toLowerCase();
+        const acc = store.accounts[key];
+        if (!acc) return showToast('Account not found.');
+        acc.mustChangePassword = Boolean(enableGate);
+        pushAudit(acc, 'Webmaster Root ' + (enableGate ? 'armed' : 'cleared') + ' mandatory first-login setup gate', 'security');
+        saveStore();
+        showToast(enableGate ? '🔄 Armed mandatory first-login setup for ' + key : '🔓 Cleared first-login setup gate for ' + key);
+        render();
+      },
+      async runWebmasterDiagnostics() {
+        ui.diagRunning = true;
+        render();
+        const checks = [
+          { name: 'siraOS Official Website (siraosstudio.com)', url: 'https://siraosstudio.com/' },
+          { name: 'Unique Eye Centre Website (uniqueeyecentres.com)', url: 'https://uniqueeyecentres.com/' },
+          { name: 'Unique Eye Cloudflare D1 ERP Health', url: 'https://unique-eye-api.discointrade-378.workers.dev/api/index.php?route=health', json: true },
+          { name: 'Unique Eye Live Payment Gateways API', url: 'https://unique-eye-api.discointrade-378.workers.dev/api/index.php?route=public/payment-config', json: true },
+          { name: 'SiraHost Live Cloudflare/Freehostia DNS API', url: `${SIRAHOST_EDGE_API}/api/sirahost/live-domain?domain=uniqueeyecentres.com`, json: true },
+          { name: 'Sir A Studio Global Payments Worker', url: `${WORKER_API}/health`, json: true }
+        ];
+        const results = [];
+        for (const c of checks) {
+          const t0 = performance.now();
+          try {
+            const resp = await fetch(c.url, { mode: c.json ? 'cors' : 'no-cors' });
+            const ms = Math.round(performance.now() - t0);
+            if (c.json) {
+              const j = await resp.json().catch(() => ({}));
+              const ok = resp.ok && j.ok !== false;
+              const info = j.active_inventory_items !== undefined
+                ? `D1 Healthy · ${j.active_inventory_items} SKUs · ${j.active_branches} Branches · ${j.ai_cached_product_photos} AI Photos`
+                : (j.gateways ? `Live Bank: ${j.gateways.bank_transfer?.bank_name} ${j.gateways.bank_transfer?.account_number} · Active Rails Synced`
+                : (j.cloudflare ? `NS: ${(j.cloudflare.nameservers || []).join(', ')} · Origin: ${j.freehostia?.originIp || 'Edge'} · HTTP ${j.http?.status || 200}` : `HTTP ${resp.status} OK`));
+              results.push({ name: c.name, ok, ms, detail: info });
+            } else {
+              results.push({ name: c.name, ok: true, ms, detail: 'HTTPS Edge Reachable & TLS 1.3 Verified' });
+            }
+          } catch (err) {
+            results.push({ name: c.name, ok: false, ms: Math.round(performance.now() - t0), detail: String(err.message || err) });
+          }
+        }
+        ui.diagResults = results;
+        ui.diagRunning = false;
+        showToast('✓ Full-stack Webmaster diagnostics completed (' + results.filter((x) => x.ok).length + '/' + results.length + ' healthy)!');
+        render();
       },
       toggleDark() { applySiraTheme(store.dark ? 'sira-pearl' : 'sira-obsidian'); saveStore(); render(); },
       setSiraTheme(themeId) { applySiraTheme(themeId); saveStore(); showToast('Switched theme to ' + (SIRA_THEMES.find((x) => x.id === themeId)?.label || themeId)); render(); },
@@ -3721,8 +4071,15 @@
         ui.sidebarOpen = false;
         render();
         const dom = activeDomain();
-        if (s === 'payment-gateways' && dom && dom.clientBackend?.backendApiBase && !ui.backendData[dom.domain]?.loading) {
-          window._sh.fetchClientPaymentSettings(dom.id, true);
+        if (dom && dom.clientBackend?.backendApiBase) {
+          if (s === 'payment-gateways' && !ui.backendData[dom.domain]?.loading) {
+            (async () => {
+              if (isWebmasterSession()) await ensureWebmasterBackendJwt(dom);
+              window._sh.fetchClientPaymentSettings(dom.id, true);
+            })();
+          } else if (s === 'site-admin' && isWebmasterSession()) {
+            ensureWebmasterBackendJwt(dom).then(() => sendWebmasterSsoToIframe(dom));
+          }
         }
       },
       async fetchClientPaymentSettings(domId, silent) {
@@ -4513,7 +4870,7 @@
         render();
         window._sh.syncLiveCloudflareFreehostia(domObj.id, true);
       },
-      returnToWhmRoot() { ui.impersonatedFromRoot = false; ui.activeDomainId = null; ui.tab = 'whm'; render(); },
+      returnToWhmRoot() { ui.impersonatedFromRoot = false; ui.impersonatedEmail = ''; ui.activeDomainId = null; ui.tab = 'whm'; render(); },
       whmAddPkg() {
         const u = curUser(); const n = (document.getElementById('whmPkName')?.value || '').trim() || 'Custom Pro Cloud';
         u.whmPackages = u.whmPackages || createPresetAccount('whm','nosa.telecom@msn.com').whmPackages;

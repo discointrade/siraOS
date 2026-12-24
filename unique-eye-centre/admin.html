@@ -1737,7 +1737,36 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       const isEmbed = /[?&]embed=sirahost/i.test(window.location.search || '');
-      if (isEmbed) document.body.classList.add('sirahost-embed');
+      if (isEmbed) {
+        document.body.classList.add('sirahost-embed');
+        const TRUSTED_SIRAHOST_ORIGINS = new Set(['https://siraosstudio.com', 'https://www.siraosstudio.com', 'https://discointrade.github.io']);
+        window.addEventListener('message', async (ev) => {
+          if (!TRUSTED_SIRAHOST_ORIGINS.has(ev.origin)) return;
+          const msg = ev.data;
+          if (msg && msg.type === 'sirahost-webmaster-sso' && typeof msg.token === 'string' && msg.token.split('.').length === 3) {
+            try {
+              UEC.setToken(msg.token);
+              await UEC.refreshBootstrap();
+              const u = UEC.getUser();
+              if (u && ALLOWED_OPS_ROLES.includes(u.role)) {
+                const wantView = new URLSearchParams(window.location.search).get('view');
+                if (wantView && ['dev','owner','inventory','orders','appointments','payments','staff','activity','directory','security'].includes(wantView)) {
+                  switchTab(wantView);
+                } else if (u.role === 'webmaster') {
+                  switchTab('dev');
+                }
+                await loadAllOpsData();
+                try { ev.source?.postMessage({ type: 'sirahost-webmaster-sso-ack', ok: true, email: u.email, role: u.role }, ev.origin); } catch (_) {}
+              }
+            } catch (_) {}
+          }
+        });
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'sirahost-admin-ready', path: window.location.pathname }, '*');
+          }
+        } catch (_) {}
+      }
       UEC.mountShell('admin', { darkHeroTop: true, hideFab: true });
 
       document.getElementById('paymentSettingsForm')?.addEventListener('submit', async (e) => {
