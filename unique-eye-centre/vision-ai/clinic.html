@@ -42,9 +42,19 @@
       <button class="nav-item" data-nav="doctor"><span class="nav-icon">🩺</span><span>Doctor EHR &amp; Telemed</span></button>
       <button class="nav-item" data-nav="appts"><span class="nav-icon">📅</span><span>Branch Appointments</span></button>
 
-      <div class="side-group-label">Enterprise &amp; Platform HQ</div>
-      <button class="nav-item" data-nav="inventory"><span class="nav-icon">📦</span><span>Keeler OEM &amp; Biomed</span></button>
-      <button class="nav-item" data-nav="ops"><span class="nav-icon">📊</span><span>Staff RBAC &amp; Revenue</span></button>
+      <div class="side-group-label">Enterprise Admin Backend (Live ERP)</div>
+      <button class="nav-item" data-nav="erp_inventory"><span class="nav-icon">📦</span><span>Stock ERP, Excel &amp; Photos</span><span class="nav-badge emerald">Live DB</span></button>
+      <button class="nav-item" data-nav="erp_orders"><span class="nav-icon">🧾</span><span>Orders &amp; Backorders</span></button>
+      <button class="nav-item" data-nav="erp_appointments"><span class="nav-icon">🗓️</span><span>Live Web Appointments</span></button>
+      <button class="nav-item" data-nav="erp_payments"><span class="nav-icon">💳</span><span>Payment Gateways &amp; NGO</span></button>
+      <button class="nav-item" data-nav="erp_staff"><span class="nav-icon">🏢</span><span>Staff RBAC &amp; Departments</span></button>
+      <button class="nav-item" data-nav="erp_activity"><span class="nav-icon">🛡️</span><span>Audit Logs &amp; Sessions</span></button>
+      <button class="nav-item" data-nav="erp_directory"><span class="nav-icon">🗂️</span><span>Advanced Directory</span></button>
+      <button class="nav-item" data-nav="erp_security"><span class="nav-icon">🔐</span><span>My Security &amp; 6-Digit PIN</span></button>
+
+      <div class="side-group-label">Clinical Telemetry &amp; SaaS HQ</div>
+      <button class="nav-item" data-nav="inventory"><span class="nav-icon">🔧</span><span>Keeler OEM &amp; Biomed</span></button>
+      <button class="nav-item" data-nav="ops"><span class="nav-icon">📊</span><span>Branch Revenue Analytics</span></button>
       <button class="nav-item" data-nav="partners"><span class="nav-icon">🌐</span><span>Partner Clinics Oversight</span><span class="nav-badge cyan">SaaS</span></button>
       <button class="nav-item" data-nav="devices"><span class="nav-icon">🔬</span><span>FHIR Devices &amp; Audit</span></button>
 
@@ -56,8 +66,7 @@
             <small style="display:block;font-size:0.68rem;color:var(--text-muted);">Sir A Studios · System Info</small>
           </span>
         </button>
-        <a class="btn btn-sm btn-cyan btn-block" href="./download">📲 App Suite Downloads</a>
-        <a class="btn btn-sm btn-block" href="../admin">↗ Web Operations &amp; Excel ERP</a>
+        <a class="btn btn-sm btn-cyan btn-block" href="./download">💻 Windows, Android &amp; iOS Apps</a>
       </div>
     </aside>
 
@@ -106,8 +115,8 @@
       <button class="dock-btn" data-dock="command"><span class="dock-ico">🏛️</span><span>Command</span></button>
       <button class="dock-btn" data-dock="inbox"><span class="dock-ico">📷</span><span>Inbox</span></button>
       <button class="dock-btn scan-highlight" data-dock="doctor"><span class="dock-ico">🩺</span><span>Doctor</span></button>
-      <button class="dock-btn" data-dock="appts"><span class="dock-ico">📅</span><span>Appts</span></button>
-      <button class="dock-btn" data-dock="inventory"><span class="dock-ico">📦</span><span>Stock</span></button>
+      <button class="dock-btn" data-dock="erp_inventory"><span class="dock-ico">📦</span><span>Admin ERP</span></button>
+      <button class="dock-btn" data-dock="erp_orders"><span class="dock-ico">🧾</span><span>Orders</span></button>
     </nav>
   </div>
 
@@ -178,8 +187,8 @@
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- Physically isolated scripts: ZERO web preloader / cookie banner, ONLY Unique Eye Clinic OS engine -->
-  <script src="./vision-engine.js?v=2.1.0"></script>
-  <script src="./vision-clinic-os.js?v=6.0.0"></script>
+  <script src="./vision-engine.js?v=2.2.0"></script>
+  <script src="./vision-clinic-os.js?v=6.2.0"></script>
   <script>
     (function () {
       'use strict';
@@ -215,7 +224,8 @@
         }
 
         const tab = V.state.activeTab;
-        if (tab === 'md_owner') C.renderMdOwnerView(viewStage);
+        if (tab && tab.startsWith('erp_')) C.renderAdminBackendView(viewStage, tab.slice(4));
+        else if (tab === 'md_owner') C.renderMdOwnerView(viewStage);
         else if (tab === 'command') C.renderClinicCommandView(viewStage);
         else if (tab === 'inbox') C.renderClinicInboxView(viewStage);
         else if (tab === 'doctor') C.renderClinicDoctorView(viewStage);

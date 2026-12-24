@@ -12,6 +12,7 @@
   const API_BASE = 'https://unique-eye-api.discointrade-378.workers.dev/api/index.php';
 
   const JWT_KEY = 'uec_clinic_jwt_v5';
+  const WEB_ADMIN_JWT_KEY = 'uec_jwt_ephemeral_v5';
 
   const cliRt = {
     selectedBranch: 'ALL',
@@ -20,17 +21,36 @@
     passSearch: '',
     invFilter: 'ALL',
     authUser: null,
-    mdOverview: null
+    mdOverview: null,
+    activeErpTab: 'inventory'
   };
 
   function getJwt() {
-    try { return sessionStorage.getItem(JWT_KEY) || ''; } catch { return ''; }
+    try { return sessionStorage.getItem(JWT_KEY) || sessionStorage.getItem(WEB_ADMIN_JWT_KEY) || ''; } catch { return ''; }
   }
   function setJwt(tok) {
     try {
-      if (!tok) sessionStorage.removeItem(JWT_KEY);
-      else sessionStorage.setItem(JWT_KEY, tok);
+      if (!tok) {
+        sessionStorage.removeItem(JWT_KEY);
+        sessionStorage.removeItem(WEB_ADMIN_JWT_KEY);
+      } else {
+        sessionStorage.setItem(JWT_KEY, tok);
+        sessionStorage.setItem(WEB_ADMIN_JWT_KEY, tok);
+      }
     } catch {}
+  }
+
+  // Listen for live login events emitted from embedded Admin ERP Backend so Clinic OS stays 100% synced
+  if (typeof window !== 'undefined') {
+    window.addEventListener('message', (ev) => {
+      if (!ev.data || typeof ev.data !== 'object') return;
+      if (ev.data.type === 'visionai-admin-logged-in' && typeof ev.data.token === 'string') {
+        setJwt(ev.data.token);
+        restoreJwtSession().then(() => {
+          if (window.UECVision) window.UECVision.emit();
+        });
+      }
+    });
   }
 
   async function clinicApi(route, opts = {}) {
@@ -152,10 +172,11 @@
           Patient App Sync Code: <code>${V.esc(tenant.inviteCode)}</code> · All 4 official Lagos hubs wired live.
         </p>
         <div class="cta-row">
-          <button class="btn btn-primary" data-goto="inbox">📷 Screening &amp; Triage Inbox (${pendingScans + triage.length})</button>
-          <button class="btn btn-cyan" data-goto="doctor">🩺 Doctor EHR &amp; Telemed</button>
-          <button class="btn btn-emerald" data-goto="appts">📅 4-Branch Appointments (${appts.length})</button>
-          <button class="btn" data-goto="inventory">📦 Keeler OEM &amp; Optical Stock</button>
+          <button class="btn btn-primary" data-goto="erp_inventory">📦 Full Admin Backend &amp; Stock ERP</button>
+          <button class="btn btn-cyan" data-goto="inbox">📷 Screening &amp; Triage Inbox (${pendingScans + triage.length})</button>
+          <button class="btn btn-emerald" data-goto="doctor">🩺 Doctor EHR &amp; Telemed</button>
+          <button class="btn" data-goto="erp_orders">🧾 Live Orders &amp; Backorders</button>
+          <button class="btn" data-goto="erp_payments">💳 Payment Gateways &amp; Settings</button>
           ${isMdOwnerAuthenticated() ? `<button class="btn btn-primary" style="background:linear-gradient(135deg,#b45309,#d97706);" data-goto="md_owner">👑 MD Owner Executive Suite</button>` : ''}
         </div>
       </section>
@@ -1076,6 +1097,102 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     10. INTEGRATED FULL ENTERPRISE ADMIN BACKEND (100% LIVE CLOUDFLARE D1 ERP)
+     Embeds every single live backend module natively inside Unique Eye Vision AI:
+       • Stock Inventory, Excel (.xlsx/.csv) Import, AI Studio Photo & Local Folder Photo Upload
+       • Live Orders & Backorder Dispatch · 4-Branch Website Appointments
+       • Payment Gateways (PayPal USD, Paystack, Flutterwave, Fidelity Bank) & Site Settings
+       • Staff RBAC Accounts & Departments · Security Audit & Sessions · Directory · 6-Digit PIN
+     ------------------------------------------------------------------------ */
+  function renderAdminBackendView(container, requestedTab) {
+    const V = window.UECVision;
+    const validTabs = ['inventory', 'orders', 'appointments', 'payments', 'staff', 'activity', 'directory', 'security', 'owner', 'dev'];
+    const subTab = validTabs.includes(requestedTab) ? requestedTab : 'inventory';
+    cliRt.activeErpTab = subTab;
+    const tabMeta = {
+      inventory: { icon: '📦', title: 'Stock Inventory, Excel (.xlsx/.csv) Import & Local Photo Upload', desc: 'Import Excel stock sheets, auto-generate real AI studio photos, or click Upload to pick product pictures directly from your local machine folder.' },
+      orders: { icon: '🧾', title: 'Live Orders, Backorder Fulfillment & Invoices', desc: 'Track paid, pending, and backorder orders across Nigeria & worldwide shipments in real time.' },
+      appointments: { icon: '🗓️', title: '4-Branch Website & Clinical Appointments ERP', desc: 'Confirm, reschedule, or complete live patient and hospital showroom bookings across Victoria Island HQ, Fola Agoro, Shomolu & Ajah.' },
+      payments: { icon: '💳', title: 'Payment Gateways, Currencies, NGO Donations & Site Settings', desc: 'Configure live PayPal (USD default), Paystack, Flutterwave, Stripe, Fidelity Bank NIBSS, and Unique Sight & Hope Foundation settings.' },
+      staff: { icon: '🏢', title: 'Departments & Staff Role-Based Access Control (RBAC)', desc: 'Create staff accounts, assign branch permissions, and manage clinical/admin departments.' },
+      activity: { icon: '🛡️', title: 'Security Audit Trail & Active Login Sessions', desc: 'Monitor every inventory edit, photo upload, staff sign-in, and active JWT device session.' },
+      directory: { icon: '🗂️', title: 'Advanced Customer, Hospital & Staff Directory', desc: 'Search verified clients, institutional LPO contacts, and branch staff records.' },
+      security: { icon: '🔐', title: 'Account Security, Password & 6-Digit Recovery PIN', desc: 'Update your executive password, private security question, and 6-digit recovery PIN.' },
+      owner: { icon: '👑', title: 'MD Owner Executive Suite', desc: 'Multi-business revenue, net profit, and live D1 warehouse valuation.' },
+      dev: { icon: '🛠️', title: 'Sir A Developer Root Console', desc: 'System-level diagnostics and platform controls.' }
+    }[subTab] || { icon: '⚙️', title: 'Enterprise Admin Backend', desc: 'Full live Cloudflare Edge D1 ERP.' };
+
+    const adminUrl = `../admin?embed=visionai&view=${encodeURIComponent(subTab)}`;
+    const pills = [
+      ['inventory', '📦 Stock & Photos'],
+      ['orders', '🧾 Orders'],
+      ['appointments', '🗓️ Appointments'],
+      ['payments', '💳 Payments & NGO'],
+      ['staff', '🏢 Staff & Depts'],
+      ['activity', '🛡️ Audit Logs'],
+      ['directory', '🗂️ Directory'],
+      ['security', '🔐 Security']
+    ];
+    if (isMdOwnerAuthenticated()) pills.push(['owner', '👑 MD Owner']);
+    if (cliRt.authUser && cliRt.authUser.role === 'webmaster') pills.push(['dev', '🛠️ Sir A Root']);
+
+    container.innerHTML = `
+      <section class="hero-banner" style="padding:18px 20px;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:220px;">
+            <div class="eyebrow"><span class="pulse-dot"></span> UNIQUE EYE VISION AI · FULL ADMIN BACKEND (LIVE D1 + MYSQL ERP)</div>
+            <h1 class="hero-title" style="font-size:clamp(1.15rem,2.2vw,1.55rem);margin-bottom:4px;">${tabMeta.icon} ${tabMeta.title}</h1>
+            <p class="hero-lead" style="margin:0;font-size:0.82rem;">${tabMeta.desc}</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn btn-sm btn-cyan" id="btnReloadAdminFrame">↻ Sync Live ERP</button>
+            <a class="btn btn-sm" href="../admin?view=${encodeURIComponent(subTab)}" target="_blank" rel="noopener">↗ Open Full Tab</a>
+          </div>
+        </div>
+        <div class="tab-bar" style="margin:12px 0 0;gap:6px;">
+          ${pills.map(([id, lbl]) => `
+            <button type="button" class="pill-btn ${subTab === id ? 'active' : ''}" data-erp-sub="${id}">${lbl}</button>
+          `).join('')}
+        </div>
+      </section>
+
+      <div class="card" style="padding:0;overflow:hidden;border-radius:20px;background:#f8fafc;min-height:calc(100vh - 265px);">
+        <iframe
+          id="visionAiAdminFrame"
+          src="${adminUrl}"
+          title="Unique Eye Enterprise Admin Backend"
+          style="width:100%;height:calc(100vh - 250px);min-height:740px;border:0;display:block;background:#f8fafc;"
+          allow="clipboard-read; clipboard-write"
+        ></iframe>
+      </div>
+    `;
+
+    const frame = document.getElementById('visionAiAdminFrame');
+    const pushTokenToFrame = () => {
+      const tok = getJwt();
+      if (!tok || !frame || !frame.contentWindow) return;
+      try {
+        frame.contentWindow.postMessage({ type: 'visionai-sso', token: tok, tab: subTab }, window.location.origin);
+      } catch {}
+    };
+    if (frame) {
+      frame.addEventListener('load', () => {
+        pushTokenToFrame();
+        setTimeout(pushTokenToFrame, 350);
+      });
+    }
+    document.getElementById('btnReloadAdminFrame')?.addEventListener('click', () => {
+      if (frame) frame.src = `../admin?embed=visionai&view=${encodeURIComponent(subTab)}&_t=${Date.now()}`;
+    });
+    container.querySelectorAll('[data-erp-sub]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const nextTab = b.dataset.erpSub;
+        V.setTab('erp_' + nextTab);
+      });
+    });
+  }
+
   window.UECClinicOS = {
     renderClinicCommandView,
     renderClinicInboxView,
@@ -1086,6 +1203,7 @@
     renderClinicPartnersView,
     renderClinicDevicesView,
     renderMdOwnerView,
+    renderAdminBackendView,
     restoreJwtSession,
     loginClinicAccount,
     logoutClinicAccount,

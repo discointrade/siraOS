@@ -316,12 +316,15 @@
             <div class="ops-card" id="excelImportCard">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
                 <div>
-                  <span class="bento-pill">EXACT COMPANY EXCEL FORMAT</span>
+                  <span class="bento-pill">EXACT COMPANY EXCEL FORMAT · AI + MANUAL LOCAL PHOTO OVERRIDE</span>
                   <h2 style="margin:6px 0 4px; font-size:1.25rem;">Import Stock Inventory (.xlsx / .csv) &amp; Auto-Generate Product Images</h2>
-                  <p style="margin:0; font-size:0.84rem; color:var(--muted);">Matches columns <code>S/N | DESCRIPTION | QUANTITY | UNIT PRICE | LINE TOTAL | BACKORDER LEAD TIME</code>. Every newly imported item receives an instant high-DPI product visual automatically.</p>
+                  <p style="margin:0; font-size:0.84rem; color:var(--muted);">Matches columns <code>S/N | DESCRIPTION | QUANTITY | UNIT PRICE | LINE TOTAL | BACKORDER LEAD TIME</code>. Newly imported items auto-generate AI studio photos — and if any AI image looks different, click <strong>📁 Upload</strong> beside the <strong>📷</strong> AI icon on any row (or batch-upload from your local folder) to replace it with your exact product picture.</p>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                   <button type="button" class="btn btn-primary btn-sm" id="btnShowAddItem">+ Add Single Product</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnBatchLocalPhotos" title="Select multiple local product photos from a folder — filenames auto-match SKUs or product names">📁 Batch Upload Local Photos</button>
+                  <input type="file" id="batchLocalPhotoInput" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" multiple style="display:none;">
+                  <input type="file" id="rowPhotoUploadInput" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" style="display:none;">
                   <a id="btnExportCsv" href="api/index.php?route=inventory/export-csv" class="btn btn-navy btn-sm">⬇ Export Stock Report (.CSV)</a>
                 </div>
               </div>
@@ -397,12 +400,23 @@
                     </select>
                   </div>
                   <div class="field"><label>Brand / OEM</label><input id="fBrand" type="text" placeholder="Auto-detected (Keeler, Heine, Labomed...)"></div>
-                  <div class="field">
-                    <label>Product Photo (Auto-Detects &amp; Generates Real Studio Photo when blank)</label>
-                    <div style="display:flex; gap:8px; align-items:center;">
-                      <img id="fImgPreview" src="" alt="" style="width:46px; height:46px; object-fit:contain; border-radius:10px; border:1px solid var(--line); background:#fff; padding:2px; display:none; flex-shrink:0;">
-                      <input id="fImg" type="text" placeholder="Leave blank to auto-detect & generate real AI photo" style="flex:1; min-width:0;">
-                      <button type="button" id="btnGenRealPhoto" class="btn btn-outline btn-sm" style="white-space:nowrap; font-size:0.76rem; padding:8px 11px;">✨ Auto AI Photo</button>
+                  <div class="field" style="grid-column:1 / -1;">
+                    <label>Product Photo / Media — Upload Directly from Local Folder or Auto-Generate AI Studio Photo</label>
+                    <div id="fImgDropzone" style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; padding:14px; border-radius:14px; border:1.5px dashed rgba(14,165,233,0.55); background:linear-gradient(135deg,rgba(14,165,233,0.06),rgba(15,23,42,0.03)); cursor:pointer; transition:border-color 0.18s, background 0.18s;">
+                      <div id="fImgThumbBox" title="Click to choose product photo from your computer" style="width:76px; height:76px; border-radius:12px; border:1px solid var(--line); background:#fff; display:grid; place-items:center; overflow:hidden; flex-shrink:0; position:relative;">
+                        <img id="fImgPreview" src="" alt="Product preview" style="width:100%; height:100%; object-fit:contain; padding:3px; display:none;">
+                        <span id="fImgPlaceholder" style="font-size:1.55rem; opacity:0.55;">🖼️</span>
+                      </div>
+                      <div style="flex:1; min-width:220px; display:grid; gap:8px;">
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                          <button type="button" id="btnPickLocalPhoto" class="btn btn-primary btn-sm" style="white-space:nowrap; font-size:0.78rem; padding:8px 13px;">📁 Select Image / Media from Computer</button>
+                          <button type="button" id="btnGenRealPhoto" class="btn btn-outline btn-sm" style="white-space:nowrap; font-size:0.78rem; padding:8px 12px;">✨ Auto AI Photo</button>
+                          <button type="button" id="btnClearLocalPhoto" class="btn btn-outline btn-sm" style="white-space:nowrap; font-size:0.76rem; padding:8px 10px; color:var(--crimson); display:none;">✕ Reset</button>
+                          <input id="fImgFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" style="display:none;">
+                        </div>
+                        <div id="fImgFileStatus" style="font-size:0.76rem; color:var(--muted); font-weight:600;">Click anywhere here or drag &amp; drop a PNG, JPG, WEBP, GIF, or AVIF picture directly from your computer folder (overrides AI image immediately).</div>
+                        <input id="fImg" type="text" placeholder="Or paste direct image URL (leave blank to auto-detect & generate real AI studio photo)" style="width:100%; font-size:0.8rem;" onclick="event.stopPropagation();">
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -986,17 +1000,52 @@
 
           <!-- ==================== TAB: ACTIVITY LOG & LOGIN SESSIONS ==================== -->
           <div id="pane-activity" style="display:none;">
+            <div class="kpi-grid" id="auditKpiRow" style="margin-bottom:16px;">
+              <div class="kpi-card"><span>Active Sessions Now</span><strong id="kpiAuditActive">—</strong></div>
+              <div class="kpi-card"><span>Total Login Sessions</span><strong id="kpiAuditTotalSess">—</strong></div>
+              <div class="kpi-card"><span>Staff &amp; Admin Activities</span><strong id="kpiAuditStaffActs">—</strong></div>
+              <div class="kpi-card"><span>Security Alerts &amp; Fails</span><strong id="kpiAuditAlerts">—</strong></div>
+            </div>
+
             <div class="ops-card">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
                 <div>
-                  <span class="bento-pill">LIVE SECURITY TELEMETRY</span>
-                  <h3 style="margin:6px 0 0;">Active Device Login Sessions</h3>
+                  <span class="bento-pill">LIVE ACCESS &amp; SESSION TELEMETRY</span>
+                  <h3 style="margin:6px 0 0;">Complete Login / Logout History &amp; Active Device Sessions</h3>
                 </div>
-                <button type="button" class="btn btn-outline btn-sm" id="btnRevokeOtherSessions">🚫 Sign Out All Other Devices</button>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <select id="sessRoleFilter" style="padding:7px 12px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:700; font-size:0.8rem;">
+                    <option value="all">All Account Roles</option>
+                    <option value="md_owner">MD / Owner</option>
+                    <option value="admin">Admins</option>
+                    <option value="sub_admin">Sub-Admins</option>
+                    <option value="staff">Staff</option>
+                    <option value="customer">Customers</option>
+                    <option value="partner_clinic">Partner Clinics</option>
+                    <option value="agent">Agents</option>
+                  </select>
+                  <select id="sessStatusFilter" style="padding:7px 12px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:700; font-size:0.8rem;">
+                    <option value="all">Active &amp; Ended</option>
+                    <option value="active">Active Now Only</option>
+                    <option value="ended">Signed Out / Revoked</option>
+                  </select>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnRevokeOtherSessions">🚫 Sign Out Other Devices</button>
+                </div>
               </div>
               <div class="admin-table-wrap">
                 <table class="admin-table">
-                  <thead><tr><th>Account</th><th>Device / Browser</th><th>IP Address</th><th>Signed In</th><th>Status</th><th>Action</th></tr></thead>
+                  <thead>
+                    <tr>
+                      <th>Account &amp; Role</th>
+                      <th>Device &amp; Location</th>
+                      <th>IP Address</th>
+                      <th>Login Time</th>
+                      <th>Logout / Last Active</th>
+                      <th>Duration</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
                   <tbody id="sessionsTableBody"></tbody>
                 </table>
               </div>
@@ -1004,21 +1053,46 @@
 
             <div class="ops-card">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-                <h3 style="margin:0;">Complete User &amp; System Activity Log</h3>
-                <select id="actCatFilter" style="padding:8px 14px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:700;">
+                <div>
+                  <span class="bento-pill">STAFF &amp; CUSTOMER COMPLIANCE LEDGER</span>
+                  <h3 style="margin:6px 0 0;">Complete Staff, Admin &amp; Customer Activity Audit Log</h3>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <button type="button" class="btn btn-outline btn-sm" id="btnExportAuditCsv">⬇ Export CSV Audit</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnExportAuditJson">⬇ Export JSON</button>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
+                <input id="actSearchInput" type="search" placeholder="Search email, name, staff action, IP or department..." style="flex:1; min-width:220px; padding:8px 14px; border-radius:999px; border:1.5px solid var(--line-strong); font-size:0.82rem;">
+                <select id="actCatFilter" style="padding:8px 14px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:700; font-size:0.8rem;">
                   <option value="all">All Categories</option>
                   <option value="auth">Sign-Ins &amp; Sign-Outs</option>
                   <option value="security">Security, Lockouts &amp; Passwords</option>
-                  <option value="inventory">Inventory &amp; Excel Imports</option>
-                  <option value="orders">Orders &amp; Backorders</option>
-                  <option value="appointments">Appointments</option>
                   <option value="staff">Departments &amp; Staff RBAC</option>
+                  <option value="inventory">Inventory &amp; Excel Imports</option>
+                  <option value="orders">Orders, Offline Approvals &amp; Backorders</option>
+                  <option value="settings">Payment Gateways &amp; Settings</option>
+                  <option value="appointments">Appointments</option>
                   <option value="ai">AI Studio &amp; Photo Generation</option>
+                  <option value="general">Profile &amp; General</option>
                 </select>
+                <select id="actRoleFilter" style="padding:8px 14px; border-radius:999px; border:1.5px solid var(--line-strong); font-weight:700; font-size:0.8rem;">
+                  <option value="all">All Roles</option>
+                  <option value="md_owner">MD / Owner</option>
+                  <option value="admin">Admin</option>
+                  <option value="sub_admin">Sub-Admin</option>
+                  <option value="staff">Staff</option>
+                  <option value="customer">Customer</option>
+                  <option value="partner_clinic">Partner Clinic</option>
+                  <option value="agent">Agent</option>
+                </select>
+                <input id="actDateFrom" type="date" title="From Date" style="padding:7px 10px; border-radius:999px; border:1.5px solid var(--line-strong); font-size:0.78rem;">
+                <input id="actDateTo" type="date" title="To Date" style="padding:7px 10px; border-radius:999px; border:1.5px solid var(--line-strong); font-size:0.78rem;">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRefreshAudit">↻ Refresh</button>
               </div>
               <div class="admin-table-wrap">
                 <table class="admin-table">
-                  <thead><tr><th>Timestamp</th><th>Actor</th><th>Category</th><th>Action</th><th>IP Address</th></tr></thead>
+                  <thead><tr><th>Timestamp</th><th>Actor, Role &amp; Dept</th><th>Category</th><th>Detailed Activity</th><th>Device &amp; Location</th><th>IP Address</th></tr></thead>
                   <tbody id="activityTableBody"></tbody>
                 </table>
               </div>
@@ -1309,7 +1383,7 @@
           : `<strong style="color:#065f46;">${it.quantity}</strong>`;
         return `<tr>
           <td><strong>${it.sn}</strong></td>
-          <td><img class="inv-thumb" src="${it.image_url}" alt="${it.description}" onerror="this.src=UEC.generateProductImageDataUri('${it.description.replace(/'/g, '')}','${(it.brand || '').replace(/'/g, '')}','${it.category}','${it.sku}')"></td>
+          <td><img class="inv-thumb" src="${it.image_url}" alt="${it.description}" title="${canEdit ? 'Click to upload local product photo from your computer' : it.description}" style="${canEdit ? 'cursor:pointer;' : ''}" ${canEdit ? `onclick="triggerRowPhotoUpload(${it.id}, null)"` : ''} onerror="this.src=UEC.generateProductImageDataUri('${it.description.replace(/'/g, '')}','${(it.brand || '').replace(/'/g, '')}','${it.category}','${it.sku}')"></td>
           <td><strong>${it.description}</strong><div style="font-size:0.74rem; color:var(--muted);">${it.brand} · <code>${it.sku}</code></div></td>
           <td>${qtyBadge}</td>
           <td>${UEC.formatMoney(it.unit_price, 'NGN')}</td>
@@ -1317,12 +1391,95 @@
           <td><span style="font-size:0.8rem; font-weight:800; color:#92400e; background:#fef3c7; padding:3px 9px; border-radius:999px;">⏳ ${it.backorder_lead_time}</span></td>
           <td style="white-space:nowrap;">
             ${canEdit ? `<button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.75rem;" onclick="editItem(${it.id})">Edit</button>` : '<span style="color:var(--muted);font-size:0.76rem;">View</span>'}
+            ${canEdit ? `<button type="button" class="btn btn-outline btn-sm" title="Upload product picture manually from local folder" style="padding:4px 8px; font-size:0.75rem; margin-left:4px; border-color:rgba(14,165,233,0.5); color:#0284c7;" onclick="triggerRowPhotoUpload(${it.id}, this)">📁 Upload</button>` : ''}
             ${canEdit ? `<button type="button" class="btn btn-outline btn-sm" title="Auto-detect & regenerate real AI studio photo" style="padding:4px 8px; font-size:0.75rem; margin-left:4px;" onclick="regenProductPhoto(${it.id}, this)">📷</button>` : ''}
             ${canDel ? `<button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.75rem; color:var(--crimson); margin-left:4px;" onclick="deleteItem(${it.id}, '${it.description.replace(/'/g, '')}')">✕</button>` : ''}
           </td>
         </tr>`;
       }).join('');
     }
+
+    function updateFormImgPreview(url, statusText) {
+      const prev = document.getElementById('fImgPreview');
+      const ph = document.getElementById('fImgPlaceholder');
+      const clr = document.getElementById('btnClearLocalPhoto');
+      const st = document.getElementById('fImgFileStatus');
+      if (prev) {
+        prev.src = url || '';
+        prev.style.display = url ? 'block' : 'none';
+      }
+      if (ph) ph.style.display = url ? 'none' : 'inline';
+      if (clr) clr.style.display = url ? 'inline-flex' : 'none';
+      if (st && statusText !== undefined) st.textContent = statusText;
+    }
+
+    // Optimize huge local photos on client canvas (<= 1200px, crisp quality) while preserving PNG transparency
+    function optimizeLocalProductPhoto(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !/^image\//i.test(file.type || '') && !/\.(png|jpe?g|webp|gif|avif)$/i.test(file.name || '')) {
+          reject(new Error('Please select a valid image file (PNG, JPG, WEBP, GIF, or AVIF).'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read the selected image file.'));
+        reader.onload = () => {
+          const origDataUrl = String(reader.result || '');
+          const isGif = (file.type || '').toLowerCase() === 'image/gif';
+          if (isGif && file.size <= 1_800_000) {
+            resolve({ dataUrl: origDataUrl, mimeType: 'image/gif', width: 0, height: 0, filename: file.name });
+            return;
+          }
+          const img = new Image();
+          img.onerror = () => resolve({ dataUrl: origDataUrl, mimeType: file.type || 'image/jpeg', width: 0, height: 0, filename: file.name });
+          img.onload = () => {
+            const maxDim = 1200;
+            let w = img.naturalWidth || img.width || 800;
+            let h = img.naturalHeight || img.height || 800;
+            if (w > maxDim || h > maxDim) {
+              const scale = Math.min(maxDim / w, maxDim / h);
+              w = Math.max(1, Math.round(w * scale));
+              h = Math.max(1, Math.round(h * scale));
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              resolve({ dataUrl: origDataUrl, mimeType: file.type || 'image/jpeg', width: w, height: h, filename: file.name });
+              return;
+            }
+            const keepPng = (file.type || '').toLowerCase() === 'image/png' || /\.png$/i.test(file.name || '');
+            if (!keepPng) {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+            }
+            ctx.drawImage(img, 0, 0, w, h);
+            let outMime = keepPng ? 'image/png' : 'image/jpeg';
+            let dataUrl = canvas.toDataURL(outMime, 0.88);
+            if (dataUrl.length > 900_000) {
+              outMime = 'image/jpeg';
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            }
+            resolve({ dataUrl, mimeType: outMime, width: w, height: h, filename: file.name });
+          };
+          img.src = origDataUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    let pendingRowUploadTarget = { id: 0, btn: null };
+
+    window.triggerRowPhotoUpload = function (id, btnEl) {
+      const inp = document.getElementById('rowPhotoUploadInput');
+      if (!inp) return;
+      pendingRowUploadTarget = { id, btn: btnEl || null };
+      inp.value = '';
+      inp.click();
+    };
 
     window.editItem = function (id) {
       const it = currentInventory.find((x) => x.id === id);
@@ -1338,8 +1495,12 @@
       document.getElementById('fCat').value = it.category || 'diagnostics';
       document.getElementById('fBrand').value = it.brand || '';
       document.getElementById('fImg').value = it.image_url || '';
-      const prev = document.getElementById('fImgPreview');
-      if (prev) { prev.src = it.image_url || ''; prev.style.display = it.image_url ? 'block' : 'none'; }
+      updateFormImgPreview(
+        it.image_url || '',
+        it.image_url
+          ? 'Current live photo loaded. Click "Select Image / Media from Computer" or drag & drop a new picture to replace it.'
+          : 'Click anywhere here or drag & drop a PNG, JPG, WEBP, GIF, or AVIF picture from your computer folder.'
+      );
       document.getElementById('fAllowBo').checked = it.allow_backorder !== false;
       document.getElementById('fFeatured').checked = !!it.featured;
       document.getElementById('itemFormCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1421,31 +1582,97 @@
     async function loadActivityAndSessions() {
       const u = UEC.getUser();
       if (!u || u.must_complete_security) return;
-      const scope = (['webmaster','md_owner','admin'].includes(u.role) || (u.permissions && u.permissions.audit_view)) ? 'all' : 'mine';
+      const scope = (['webmaster','md_owner','admin'].includes(u.role) || (u.permissions && (u.permissions.audit_view || u.permissions.security_admin))) ? 'all' : 'mine';
       const cat = document.getElementById('actCatFilter')?.value || 'all';
+      const actRole = document.getElementById('actRoleFilter')?.value || 'all';
+      const q = (document.getElementById('actSearchInput')?.value || '').trim();
+      const dFrom = document.getElementById('actDateFrom')?.value || '';
+      const dTo = document.getElementById('actDateTo')?.value || '';
+      const sessRole = document.getElementById('sessRoleFilter')?.value || 'all';
+      const sessStatus = document.getElementById('sessStatusFilter')?.value || 'all';
+      const actQs = new URLSearchParams({ scope, category: cat, role: actRole, limit: '200' });
+      if (q) actQs.set('q', q);
+      if (dFrom) actQs.set('date_from', dFrom);
+      if (dTo) actQs.set('date_to', dTo);
+      const sessQs = new URLSearchParams({ scope, role: sessRole, status: sessStatus });
+      const reasonLabels = {
+        manual_logout: 'Signed Out',
+        manual_revoke: 'User Revoked',
+        admin_revoked: 'Admin Revoked',
+        revoked_all_others: 'Remote Sign-Out',
+        password_reset: 'Password Reset',
+        security_setup_completed: 'Setup Completed',
+        account_suspended: 'Account Suspended',
+        active: 'Active Now'
+      };
       try {
         const [sessRes, actRes] = await Promise.all([
-          UEC.api(`auth/sessions?scope=${scope}`),
-          UEC.api(`activity?scope=${scope}&category=${encodeURIComponent(cat)}`)
+          UEC.api(`auth/sessions?${sessQs.toString()}`),
+          UEC.api(`activity?${actQs.toString()}`)
         ]);
         const curSid = sessRes.current_session_id;
-        document.getElementById('sessionsTableBody').innerHTML = (sessRes.sessions || []).map((s) => `<tr>
-          <td><strong>${s.full_name || s.email}</strong><div style="font-size:0.74rem;color:var(--muted);">${s.email} · ${s.role}</div></td>
-          <td>${s.device_label || 'Browser'}${s.session_id === curSid ? ' <span class="stock-pill" style="margin-left:4px;">This Device</span>' : ''}</td>
-          <td><code>${s.ip_address || '—'}</code></td>
-          <td style="font-size:0.78rem;">${s.created_at || ''}</td>
-          <td>${Number(s.revoked) ? '<span class="bo-split-pill">Revoked</span>' : '<span class="stock-ok-pill">Active</span>'}</td>
-          <td>${Number(s.revoked) ? '—' : `<button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px;font-size:0.74rem;color:var(--crimson);" onclick="revokeSession('${s.session_id}')">Revoke</button>`}</td>
-        </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:16px;">No active sessions recorded yet.</td></tr>';
+        const sessions = sessRes.sessions || [];
+        const logs = actRes.logs || [];
+        const sumS = sessRes.summary || { total: sessions.length, active: sessions.filter((x) => !Number(x.revoked)).length };
+        const sumA = actRes.summary || { staff_actions: 0, failed_or_security: 0 };
+        const elAct = document.getElementById('kpiAuditActive'); if (elAct) elAct.textContent = sumS.active ?? 0;
+        const elTot = document.getElementById('kpiAuditTotalSess'); if (elTot) elTot.textContent = sumS.total ?? sessions.length;
+        const elStf = document.getElementById('kpiAuditStaffActs'); if (elStf) elStf.textContent = sumA.staff_actions ?? 0;
+        const elAlr = document.getElementById('kpiAuditAlerts'); if (elAlr) elAlr.textContent = sumA.failed_or_security ?? 0;
 
-        document.getElementById('activityTableBody').innerHTML = (actRes.logs || []).map((l) => `<tr>
-          <td style="font-size:0.76rem;white-space:nowrap;">${l.created_at || ''}</td>
-          <td><strong>${l.actor_email}</strong><div style="font-size:0.72rem;color:var(--muted);">${(l.actor_role || '').toUpperCase()}</div></td>
-          <td><span class="bento-pill">${(l.category || 'general').toUpperCase()}</span></td>
-          <td style="font-size:0.82rem;">${l.action_text}</td>
-          <td><code style="font-size:0.76rem;">${l.ip_address || '—'}</code></td>
-        </tr>`).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:16px;">No activity logs matching filter.</td></tr>';
+        document.getElementById('sessionsTableBody').innerHTML = sessions.map((s) => {
+          const isRev = Number(s.revoked) === 1;
+          const loc = s.location_label || [s.city, s.country].filter(Boolean).join(', ');
+          const reasonTxt = reasonLabels[s.logout_reason] || (isRev ? 'Ended' : 'Active');
+          return `<tr>
+            <td><strong>${s.full_name || s.email}</strong><div style="font-size:0.74rem;color:var(--muted);">${s.email} · ${(s.role || '').toUpperCase()}${s.department ? ' · ' + s.department : ''}</div></td>
+            <td>${s.device_label || 'Browser'}${s.session_id === curSid ? ' <span class="stock-pill" style="margin-left:4px;">This Device</span>' : ''}${loc ? `<div style="font-size:0.72rem;color:var(--muted);">📍 ${loc}</div>` : ''}</td>
+            <td><code style="font-size:0.76rem;">${s.ip_address || '—'}</code></td>
+            <td style="font-size:0.76rem;white-space:nowrap;">${s.login_at || s.created_at || '—'}</td>
+            <td style="font-size:0.76rem;white-space:nowrap;">${isRev ? (s.logout_at || 'Recorded') : `<span style="color:#047857;font-weight:700;">Active</span><div style="font-size:0.7rem;color:var(--muted);">Seen ${s.last_seen_at || s.created_at || ''}</div>`}</td>
+            <td style="font-size:0.76rem;font-weight:700;white-space:nowrap;">${s.duration_human || '0s'}</td>
+            <td>${isRev ? `<span class="bo-split-pill">${reasonTxt}</span>` : '<span class="stock-ok-pill">● Active</span>'}</td>
+            <td>${isRev ? '—' : `<button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px;font-size:0.74rem;color:var(--crimson);" onclick="revokeSession('${s.session_id}')">Revoke</button>`}</td>
+          </tr>`;
+        }).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:16px;">No login sessions matching filter.</td></tr>';
+
+        document.getElementById('activityTableBody').innerHTML = logs.map((l) => {
+          const isWarn = l.severity === 'warning' || /fail|lock|revok|suspend/i.test(String(l.action_text || ''));
+          return `<tr>
+            <td style="font-size:0.75rem;white-space:nowrap;">${l.created_at || ''}</td>
+            <td><strong>${l.actor_name || l.actor_email}</strong><div style="font-size:0.72rem;color:var(--muted);">${l.actor_email} · ${(l.actor_role || '').toUpperCase()}${l.department ? ' · ' + l.department : ''}</div></td>
+            <td><span class="bento-pill" style="${isWarn ? 'background:#fef2f2;color:#b91c1c;border-color:#fecaca;' : ''}">${(l.category || 'general').toUpperCase()}</span></td>
+            <td style="font-size:0.82rem;${isWarn ? 'color:#991b1b;font-weight:700;' : ''}">${l.action_text}</td>
+            <td style="font-size:0.74rem;color:var(--muted);">${l.device_label || 'Browser'}${l.country ? `<div>📍 ${l.country}</div>` : ''}</td>
+            <td><code style="font-size:0.75rem;">${l.ip_address || '—'}</code></td>
+          </tr>`;
+        }).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:16px;">No activity logs matching filter.</td></tr>';
       } catch (err) { flashMsg(err.message, true); }
+    }
+
+    async function exportAuditReport(fmt) {
+      const u = UEC.getUser();
+      if (!u) return;
+      const scope = (['webmaster','md_owner','admin'].includes(u.role) || (u.permissions && (u.permissions.audit_view || u.permissions.security_admin))) ? 'all' : 'mine';
+      try {
+        const tok = UEC.getToken ? UEC.getToken() : (localStorage.getItem('uec_auth_token_v1') || '');
+        const base = UEC.API_BASE || 'https://unique-eye-api.discointrade-378.workers.dev/api';
+        const res = await fetch(`${base}/activity/export?scope=${scope}&format=${encodeURIComponent(fmt)}`, {
+          headers: tok ? { Authorization: 'Bearer ' + tok } : {},
+          credentials: 'include'
+        });
+        if (!res.ok) throw new Error('Export failed (' + res.status + ')');
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `unique-eye-audit-report-${new Date().toISOString().slice(0,10)}.${fmt}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        flashMsg(`✓ Downloaded ${fmt.toUpperCase()} Access & Activity Audit Report!`);
+      } catch (err) { flashMsg(err.message || 'Audit export failed.', true); }
     }
 
     async function runAiExecutiveBrief(targetBoxId, btnEl) {
@@ -1736,27 +1963,52 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      const isEmbed = /[?&]embed=sirahost/i.test(window.location.search || '');
+      const params = new URLSearchParams(window.location.search || '');
+      const isEmbed = /[?&]embed=(sirahost|visionai|app)/i.test(window.location.search || '');
+      // Seamless bi-directional JWT sync with Unique Eye Vision AI Clinic OS App (zero double login!)
+      try {
+        const clinicTok = sessionStorage.getItem('uec_clinic_jwt_v5') || '';
+        if (!UEC.getToken() && clinicTok) UEC.setToken(clinicTok);
+        else if (UEC.getToken() && !clinicTok) sessionStorage.setItem('uec_clinic_jwt_v5', UEC.getToken());
+      } catch (_) {}
+      const initView = (params.get('view') || '').toLowerCase();
+      if (initView && ['dev','owner','inventory','orders','appointments','payments','staff','activity','directory','security'].includes(initView)) {
+        switchTab(initView);
+      }
       if (isEmbed) {
         document.body.classList.add('sirahost-embed');
-        const TRUSTED_SIRAHOST_ORIGINS = new Set(['https://siraosstudio.com', 'https://www.siraosstudio.com', 'https://discointrade.github.io']);
+        const TRUSTED_EMBED_ORIGINS = new Set([
+          window.location.origin,
+          'https://uniqueeyecentres.com',
+          'https://www.uniqueeyecentres.com',
+          'https://siraosstudio.com',
+          'https://www.siraosstudio.com',
+          'https://discointrade.github.io'
+        ]);
         window.addEventListener('message', async (ev) => {
-          if (!TRUSTED_SIRAHOST_ORIGINS.has(ev.origin)) return;
+          if (!TRUSTED_EMBED_ORIGINS.has(ev.origin)) return;
           const msg = ev.data;
-          if (msg && msg.type === 'sirahost-webmaster-sso' && typeof msg.token === 'string' && msg.token.split('.').length === 3) {
+          if (msg && msg.type === 'visionai-switch-tab' && typeof msg.tab === 'string') {
+            if (['dev','owner','inventory','orders','appointments','payments','staff','activity','directory','security'].includes(msg.tab)) {
+              switchTab(msg.tab);
+            }
+            return;
+          }
+          if (msg && (msg.type === 'sirahost-webmaster-sso' || msg.type === 'visionai-sso') && typeof msg.token === 'string' && msg.token.split('.').length === 3) {
             try {
               UEC.setToken(msg.token);
+              try { sessionStorage.setItem('uec_clinic_jwt_v5', msg.token); } catch (_) {}
               await UEC.refreshBootstrap();
               const u = UEC.getUser();
               if (u && ALLOWED_OPS_ROLES.includes(u.role)) {
-                const wantView = new URLSearchParams(window.location.search).get('view');
+                const wantView = msg.tab || new URLSearchParams(window.location.search).get('view');
                 if (wantView && ['dev','owner','inventory','orders','appointments','payments','staff','activity','directory','security'].includes(wantView)) {
                   switchTab(wantView);
                 } else if (u.role === 'webmaster') {
                   switchTab('dev');
                 }
                 await loadAllOpsData();
-                try { ev.source?.postMessage({ type: 'sirahost-webmaster-sso-ack', ok: true, email: u.email, role: u.role }, ev.origin); } catch (_) {}
+                try { ev.source?.postMessage({ type: msg.type + '-ack', ok: true, email: u.email, role: u.role }, ev.origin); } catch (_) {}
               }
             } catch (_) {}
           }
@@ -1764,6 +2016,7 @@
         try {
           if (window.parent && window.parent !== window) {
             window.parent.postMessage({ type: 'sirahost-admin-ready', path: window.location.pathname }, '*');
+            window.parent.postMessage({ type: 'visionai-admin-ready', path: window.location.pathname }, '*');
           }
         } catch (_) {}
       }
@@ -1893,7 +2146,15 @@
               password: document.getElementById('gatePass').value
             }
           });
-          if (res.token) UEC.setToken(res.token);
+          if (res.token) {
+            UEC.setToken(res.token);
+            try { sessionStorage.setItem('uec_clinic_jwt_v5', res.token); } catch (_) {}
+            try {
+              if (window.parent && window.parent !== window) {
+                window.parent.postMessage({ type: 'visionai-admin-logged-in', token: res.token, user: res.user }, '*');
+              }
+            } catch (_) {}
+          }
           await UEC.refreshBootstrap();
           if (res.requires_security_setup) {
             await loadAllOpsData();
@@ -1928,13 +2189,183 @@
         document.getElementById('invItemForm').reset();
         document.getElementById('fId').value = '0';
         document.getElementById('fLead').value = '2–3 Weeks';
-        const prev = document.getElementById('fImgPreview');
-        if (prev) { prev.src = ''; prev.style.display = 'none'; }
-        document.getElementById('itemFormTitle').textContent = 'Add New Stock Product (Auto-Detects & Generates Real Studio Photo)';
+        updateFormImgPreview('', 'Click "Select Image / Media from Computer" or drag & drop a local product picture — or leave blank for AI Studio photo.');
+        document.getElementById('itemFormTitle').textContent = 'Add New Stock Product (Upload Local Picture or Auto-Generate AI Photo)';
         document.getElementById('itemFormCard').style.display = 'block';
+        document.getElementById('itemFormCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
 
-      document.getElementById('btnGenRealPhoto')?.addEventListener('click', async () => {
+      // Row-level 1-click Local Photo Upload (beside Edit & AI Photo Regen icon!)
+      document.getElementById('rowPhotoUploadInput')?.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const { id, btn } = pendingRowUploadTarget;
+        const it = currentInventory.find((x) => x.id === id);
+        if (!it) return;
+        const prevTxt = btn ? btn.textContent : '';
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ Uploading...'; }
+        try {
+          const opt = await optimizeLocalProductPhoto(file);
+          const res = await UEC.api('inventory/upload-image', {
+            method: 'POST',
+            body: {
+              id: it.id,
+              sku: it.sku,
+              description: it.description,
+              brand: it.brand,
+              category: it.category,
+              filename: opt.filename,
+              mime_type: opt.mimeType,
+              data_url: opt.dataUrl,
+              update_db: true
+            }
+          });
+          flashMsg(`✓ Uploaded local picture "${opt.filename}" for ${it.description}!`);
+          if (Number(document.getElementById('fId').value || 0) === it.id && res.image_url) {
+            document.getElementById('fImg').value = res.image_url;
+            updateFormImgPreview(res.image_url, `✓ Uploaded "${opt.filename}" (${opt.width}×${opt.height}) and saved live!`);
+          }
+          await UEC.refreshBootstrap();
+          await loadAllOpsData();
+        } catch (err) {
+          flashMsg(err.message || 'Local product photo upload failed.', true);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = prevTxt || '📁 Upload'; }
+          e.target.value = '';
+        }
+      });
+
+      // Batch Match Local Product Photos from a folder (matches filenames against SKU or Description)
+      document.getElementById('btnBatchLocalPhotos')?.addEventListener('click', () => {
+        document.getElementById('batchLocalPhotoInput')?.click();
+      });
+      document.getElementById('batchLocalPhotoInput')?.addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        const btn = document.getElementById('btnBatchLocalPhotos');
+        const origTxt = btn.textContent;
+        btn.disabled = true;
+        let matched = 0, skipped = 0;
+        const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+        try {
+          for (let i = 0; i < files.length; i++) {
+            const f = files[i];
+            btn.textContent = `⏳ Matching ${i + 1}/${files.length}...`;
+            const base = norm(f.name.replace(/\.[^.]+$/, ''));
+            if (!base) { skipped++; continue; }
+            const target = currentInventory.find((it) => {
+              const sk = norm(it.sku), ds = norm(it.description), sn = String(it.sn || '');
+              return (sk && (base === sk || base.includes(sk) || sk.includes(base))) ||
+                     (ds && (base === ds || ds.includes(base) || base.includes(ds))) ||
+                     (sn && (base === sn || base === 'sn' + sn));
+            });
+            if (!target) { skipped++; continue; }
+            const opt = await optimizeLocalProductPhoto(f);
+            await UEC.api('inventory/upload-image', {
+              method: 'POST',
+              body: {
+                id: target.id, sku: target.sku, description: target.description,
+                brand: target.brand, category: target.category,
+                filename: opt.filename, mime_type: opt.mimeType, data_url: opt.dataUrl, update_db: true
+              }
+            });
+            matched++;
+          }
+          flashMsg(`✓ Batch local photo upload complete: ${matched} product(s) updated${skipped ? `, ${skipped} unmatched filename(s)` : ''}.`);
+          await UEC.refreshBootstrap();
+          await loadAllOpsData();
+        } catch (err) {
+          flashMsg(err.message || 'Batch photo upload error.', true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origTxt;
+          e.target.value = '';
+        }
+      });
+
+      // Edit / Add Product Form: Click-to-Select & Drag-and-Drop Local Media Picker
+      async function handleFormLocalImageFile(file) {
+        if (!file) return;
+        const btn = document.getElementById('btnPickLocalPhoto');
+        const origTxt = btn ? btn.textContent : '';
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ Uploading Photo...'; }
+        try {
+          const opt = await optimizeLocalProductPhoto(file);
+          updateFormImgPreview(opt.dataUrl, `⏳ Uploading "${opt.filename}" (${opt.width}×${opt.height}) to live product catalog...`);
+          const curId = Number(document.getElementById('fId').value || 0);
+          const curItem = curId > 0 ? currentInventory.find((x) => x.id === curId) : null;
+          const desc = document.getElementById('fDesc').value.trim() || (curItem && curItem.description) || opt.filename.replace(/\.[^.]+$/, '');
+          const res = await UEC.api('inventory/upload-image', {
+            method: 'POST',
+            body: {
+              id: curId,
+              sku: curItem ? curItem.sku : '',
+              description: desc,
+              brand: document.getElementById('fBrand').value.trim() || (curItem && curItem.brand) || '',
+              category: document.getElementById('fCat').value || (curItem && curItem.category) || 'diagnostics',
+              filename: opt.filename,
+              mime_type: opt.mimeType,
+              data_url: opt.dataUrl,
+              update_db: curId > 0
+            }
+          });
+          const liveUrl = res.image_url || opt.dataUrl;
+          document.getElementById('fImg').value = liveUrl;
+          updateFormImgPreview(liveUrl, `✓ Selected "${opt.filename}" (${opt.width}×${opt.height}) — ${curId > 0 ? 'Saved live to product!' : 'Ready! Click Save Inventory Item to publish.'}`);
+          flashMsg(`✓ Local product picture "${opt.filename}" uploaded cleanly!`);
+          if (curId > 0) {
+            await UEC.refreshBootstrap();
+            await loadAllOpsData();
+          }
+        } catch (err) {
+          flashMsg(err.message || 'Could not upload local product photo.', true);
+          updateFormImgPreview(document.getElementById('fImg').value.trim(), 'Upload failed — please try another PNG, JPG, or WEBP image.');
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = origTxt || '📁 Select Image / Media from Computer'; }
+        }
+      }
+
+      document.getElementById('btnPickLocalPhoto')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('fImgFileInput')?.click();
+      });
+      document.getElementById('fImgDropzone')?.addEventListener('click', (e) => {
+        if (e.target.closest('button, input')) return;
+        document.getElementById('fImgFileInput')?.click();
+      });
+      document.getElementById('fImgDropzone')?.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        e.currentTarget.style.borderColor = '#0284c7';
+        e.currentTarget.style.background = 'rgba(14,165,233,0.14)';
+      });
+      document.getElementById('fImgDropzone')?.addEventListener('dragleave', (e) => {
+        e.currentTarget.style.borderColor = 'rgba(14,165,233,0.55)';
+        e.currentTarget.style.background = 'linear-gradient(135deg,rgba(14,165,233,0.06),rgba(15,23,42,0.03))';
+      });
+      document.getElementById('fImgDropzone')?.addEventListener('drop', (e) => {
+        e.preventDefault();
+        e.currentTarget.style.borderColor = 'rgba(14,165,233,0.55)';
+        e.currentTarget.style.background = 'linear-gradient(135deg,rgba(14,165,233,0.06),rgba(15,23,42,0.03))';
+        const f = e.dataTransfer?.files && e.dataTransfer.files[0];
+        if (f) handleFormLocalImageFile(f);
+      });
+      document.getElementById('fImgFileInput')?.addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) handleFormLocalImageFile(f);
+        e.target.value = '';
+      });
+      document.getElementById('btnClearLocalPhoto')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('fImg').value = '';
+        updateFormImgPreview('', 'Photo cleared. Choose a picture from your computer or click ✨ Auto AI Photo.');
+      });
+      document.getElementById('fImg')?.addEventListener('input', (e) => {
+        const v = e.target.value.trim();
+        updateFormImgPreview(v);
+      });
+
+      document.getElementById('btnGenRealPhoto')?.addEventListener('click', async (e) => {
+        e.stopPropagation();
         const desc = document.getElementById('fDesc').value.trim();
         if (!desc) { flashMsg('Enter the product DESCRIPTION first so AI can detect the exact instrument.', true); return; }
         const btn = document.getElementById('btnGenRealPhoto');
@@ -1952,8 +2383,7 @@
             }
           });
           document.getElementById('fImg').value = res.image_url;
-          const prev = document.getElementById('fImgPreview');
-          if (prev) { prev.src = res.image_url; prev.style.display = 'block'; }
+          updateFormImgPreview(res.image_url, `✓ AI Studio photo generated for "${desc}". You can replace it anytime with 📁 Select Image from Computer.`);
           flashMsg(`Auto-detected "${desc}" and generated real studio product photograph!`);
         } catch (err) {
           flashMsg(err.message || 'Auto AI photo generation failed.', true);
@@ -2053,7 +2483,15 @@
               twofa_enabled: document.getElementById('secTwofa').checked
             }
           });
-          if (res.token) UEC.setToken(res.token);
+          if (res.token) {
+            UEC.setToken(res.token);
+            try { sessionStorage.setItem('uec_clinic_jwt_v5', res.token); } catch (_) {}
+            try {
+              if (window.parent && window.parent !== window) {
+                window.parent.postMessage({ type: 'visionai-admin-logged-in', token: res.token, user: res.user }, '*');
+              }
+            } catch (_) {}
+          }
           await UEC.refreshBootstrap();
           switchTab('owner');
           await loadAllOpsData();
@@ -2098,6 +2536,19 @@
       document.getElementById('btnRunMdAiBrief')?.addEventListener('click', (e) => runAiExecutiveBrief('mdAiBriefBox', e.currentTarget));
       document.getElementById('btnRunDevBrief')?.addEventListener('click', (e) => runAiExecutiveBrief('devAiBox', e.currentTarget));
       document.getElementById('actCatFilter')?.addEventListener('change', loadActivityAndSessions);
+      document.getElementById('actRoleFilter')?.addEventListener('change', loadActivityAndSessions);
+      document.getElementById('sessRoleFilter')?.addEventListener('change', loadActivityAndSessions);
+      document.getElementById('sessStatusFilter')?.addEventListener('change', loadActivityAndSessions);
+      document.getElementById('actDateFrom')?.addEventListener('change', loadActivityAndSessions);
+      document.getElementById('actDateTo')?.addEventListener('change', loadActivityAndSessions);
+      document.getElementById('btnRefreshAudit')?.addEventListener('click', loadActivityAndSessions);
+      let _actSearchT = 0;
+      document.getElementById('actSearchInput')?.addEventListener('input', () => {
+        clearTimeout(_actSearchT);
+        _actSearchT = setTimeout(loadActivityAndSessions, 260);
+      });
+      document.getElementById('btnExportAuditCsv')?.addEventListener('click', () => exportAuditReport('csv'));
+      document.getElementById('btnExportAuditJson')?.addEventListener('click', () => exportAuditReport('json'));
       document.getElementById('btnRevokeOtherSessions')?.addEventListener('click', async () => {
         if (!confirm('Sign out all other active devices on your account?')) return;
         try {
@@ -2177,7 +2628,15 @@
               twofa_enabled: document.getElementById('myTwofa').checked
             }
           });
-          if (res.token) UEC.setToken(res.token);
+          if (res.token) {
+            UEC.setToken(res.token);
+            try { sessionStorage.setItem('uec_clinic_jwt_v5', res.token); } catch (_) {}
+            try {
+              if (window.parent && window.parent !== window) {
+                window.parent.postMessage({ type: 'visionai-admin-logged-in', token: res.token, user: res.user }, '*');
+              }
+            } catch (_) {}
+          }
           document.getElementById('myCurPass').value = '';
           document.getElementById('myNewPass').value = '';
           document.getElementById('mySecA').value = '';

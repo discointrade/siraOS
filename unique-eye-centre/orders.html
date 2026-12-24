@@ -781,31 +781,53 @@
             }).join('')}</div>`
           : `<div class="co-section-card" style="text-align:center;"><h3>Your Wishlist Is Empty</h3><p style="color:var(--muted); margin:0 0 14px;">Click "Save to Wishlist" on any product page to keep equipment or optical frames bookmarked to your cloud account.</p><a href="shop" class="btn btn-primary btn-sm">Explore Catalog →</a></div>`;
 
-        // Active sessions pane
+        // Complete login/logout session history pane (Login Time, Logout Time, Duration, Device, Location, IP)
         document.getElementById('acctSessionsList').innerHTML = sessions.length
           ? sessions.map((s) => {
               const isCur = du.session_id && du.session_id === s.session_id;
               const isRev = Number(s.revoked) === 1;
+              const loc = s.location_label || [s.city, s.country].filter(Boolean).join(', ');
+              const dur = s.duration_human || '0s';
+              const reasonMap = {
+                manual_logout: 'Signed Out',
+                manual_revoke: 'Revoked by You',
+                admin_revoked: 'Revoked by Admin',
+                revoked_all_others: 'Signed Out Remotely',
+                password_reset: 'Password Reset',
+                security_setup_completed: 'Setup Completed',
+                account_suspended: 'Suspended',
+                active: 'Active Now'
+              };
+              const statusTxt = isRev ? (reasonMap[s.logout_reason] || 'Ended') : 'Active Now';
               return `
                 <div class="session-row">
                   <div>
-                    <div style="font-weight:800;font-size:0.86rem;color:#000;">${s.device_label || 'Web Browser'} ${isCur ? '<span class="stock-pill" style="margin-left:6px;font-size:0.68rem;">This Device</span>' : ''} ${isRev ? '<span class="stock-pill backorder" style="margin-left:6px;font-size:0.68rem;">Revoked</span>' : ''}</div>
-                    <div style="font-size:0.76rem;color:var(--muted);">IP ${s.ip_address || '—'} · Signed in ${s.created_at || ''}</div>
+                    <div style="font-weight:800;font-size:0.86rem;color:#000;">
+                      ${s.device_label || 'Web Browser'}${loc ? ` <span style="font-weight:600;color:var(--muted);">· ${loc}</span>` : ''}
+                      ${isCur ? '<span class="stock-pill" style="margin-left:6px;font-size:0.68rem;">This Device</span>' : ''}
+                      ${isRev ? `<span class="stock-pill backorder" style="margin-left:6px;font-size:0.68rem;">${statusTxt}</span>` : '<span class="stock-pill" style="margin-left:6px;font-size:0.68rem;background:#ecfdf5;color:#047857;">● Active</span>'}
+                    </div>
+                    <div style="font-size:0.75rem;color:var(--muted);margin-top:3px;">
+                      <strong>Login:</strong> ${s.login_at || s.created_at || '—'} ·
+                      <strong>Logout:</strong> ${isRev ? (s.logout_at || 'Recorded') : ('Active · Last seen ' + (s.last_seen_at || s.created_at || 'now'))} ·
+                      <strong>Duration:</strong> ${dur} ·
+                      <strong>IP:</strong> <code>${s.ip_address || '—'}</code>
+                    </div>
                   </div>
                   ${(!isCur && !isRev) ? `<button type="button" class="btn btn-outline btn-sm" style="color:var(--crimson);" onclick="revokeMySession('${s.session_id}')">Revoke</button>` : ''}
                 </div>`;
             }).join('')
-          : `<div style="font-size:0.84rem;color:var(--muted);">No active sessions logged.</div>`;
+          : `<div style="font-size:0.84rem;color:var(--muted);">No login sessions recorded yet.</div>`;
 
-        // Full personal activity log
+        // Full personal login, logout & account activity log
         document.getElementById('acctActivityList').innerHTML = activity.length
           ? activity.map((a) => `
               <div class="activity-row">
                 <div>
                   <strong style="color:#000;">${a.action_text}</strong>
-                  <div style="font-size:0.74rem;color:var(--muted);">${a.created_at || ''} · IP ${a.ip_address || '—'}</div>
+                  <div style="font-size:0.74rem;color:var(--muted);">${a.created_at || ''}${a.device_label ? ' · ' + a.device_label : ''}${a.country ? ' · ' + a.country : ''} · IP ${a.ip_address || '—'}</div>
                 </div>
-                <span class="bento-pill" style="font-size:0.64rem;">${(a.category || 'general').toUpperCase()}</span>
+                <span class="bento-pill" style="font-size:0.64rem;${a.severity === 'warning' ? 'background:#fef2f2;color:#b91c1c;border-color:#fecaca;' : ''}">${(a.category || 'general').toUpperCase()}</span>
               </div>`).join('')
           : `<div style="font-size:0.84rem;color:var(--muted);">No audit events logged yet.</div>`;
       } catch (err) {

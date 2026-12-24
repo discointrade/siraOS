@@ -1,4 +1,4 @@
-const CACHE_NAME = 'uec-vision-ai-v6.1.0';
+const CACHE_NAME = 'uec-vision-ai-v6.3.0';
 const ASSETS = [
   './',
   './patient',

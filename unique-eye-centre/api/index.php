@@ -575,6 +575,49 @@ try {
         }
     }
 
+    if ($route === 'inventory/upload-image' && $method === 'POST') {
+        $actor = requireRoles($cfg, $db, ['md_owner', 'admin', 'sub_admin']);
+        $id = 0; $sku = ''; $desc = ''; $updateDb = true; $rawBytes = ''; $ext = 'jpg';
+        if (!empty($_FILES['file']) && $_FILES['file']['error'] === UPLOAD_ERR_OK) {
+            $id = (int)($_POST['id'] ?? 0);
+            $sku = trim((string)($_POST['sku'] ?? ''));
+            $desc = trim((string)($_POST['description'] ?? ''));
+            $updateDb = (($_POST['update_db'] ?? '1') !== '0');
+            $rawBytes = (string)file_get_contents($_FILES['file']['tmp_name']);
+            $mime = mime_content_type($_FILES['file']['tmp_name']) ?: (string)($_FILES['file']['type'] ?? 'image/jpeg');
+            $ext = match (strtolower($mime)) { 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif', default => 'jpg' };
+        } else {
+            $in = bodyJson();
+            $id = (int)($in['id'] ?? 0);
+            $sku = trim((string)($in['sku'] ?? ''));
+            $desc = trim((string)($in['description'] ?? ''));
+            $updateDb = ($in['update_db'] ?? true) !== false;
+            $rawB64 = trim((string)($in['image_b64'] ?? $in['data_url'] ?? ''));
+            if (preg_match('#^data:image/([a-z0-9.+-]+);base64,(.+)$#i', $rawB64, $m)) {
+                $sub = strtolower($m[1]);
+                $ext = in_array($sub, ['png', 'webp', 'gif'], true) ? $sub : 'jpg';
+                $rawBytes = (string)base64_decode(preg_replace('/\s+/', '', $m[2]), true);
+            }
+        }
+        if ($rawBytes === '' || strlen($rawBytes) > 4500000) {
+            jsonOut(['ok' => false, 'error' => 'Please upload a valid product image under 4.5 MB.'], 422);
+        }
+        $uploadDir = dirname(__DIR__) . '/media/uploads';
+        if (!is_dir($uploadDir)) @mkdir($uploadDir, 0755, true);
+        $safeSku = preg_replace('/[^A-Za-z0-9_-]+/', '', $sku ?: ('item-' . ($id ?: time())));
+        $fname = $safeSku . '-' . time() . '.' . $ext;
+        file_put_contents($uploadDir . '/' . $fname, $rawBytes);
+        $relUrl = 'media/uploads/' . $fname;
+        if ($id > 0 && $updateDb) {
+            $stmt = $db->prepare("UPDATE uec_inventory SET image_url=? WHERE id=?");
+            $stmt->bind_param('si', $relUrl, $id);
+            $stmt->execute();
+            $stmt->close();
+        }
+        UecDb::audit($db, $actor['email'], $actor['role'], "Uploaded manual local product photo ($fname) for #$id $desc");
+        jsonOut(['ok' => true, 'id' => $id, 'sku' => $safeSku, 'image_url' => $relUrl, 'source' => 'manual-local-upload', 'message' => 'Product photo uploaded from local folder!']);
+    }
+
     if ($route === 'inventory/delete' && $method === 'POST') {
         $actor = requireRoles($cfg, $db, ['md_owner', 'admin']);
         $in = bodyJson();
