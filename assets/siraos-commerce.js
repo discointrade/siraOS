@@ -22,8 +22,8 @@
   } catch (_) {}
 
   const IS_SAME_ORIGIN_WORKER =
-    location.hostname === 'sechvault.com' ||
-    location.hostname === 'www.sechvault.com' ||
+    location.hostname === 'siraosstudio.com' ||
+    location.hostname === 'www.siraosstudio.com' ||
     location.hostname.endsWith('.workers.dev');
   const API_BASE = IS_SAME_ORIGIN_WORKER ? '' : WORKER_ORIGIN;
 
@@ -3019,4 +3019,4 @@
 })();
 
 /* Sir A Sovereign Anti-Clone Shield v2.0 Auto-Loader + Origin Integrity Coupling */
-(function(){try{var h=String(location.hostname||'').toLowerCase(),ok=/^(discointrade\.github\.io|([a-z0-9-]+\.)?siraos\.org|([a-z0-9-]+\.)?discointrade-378\.workers\.dev|([a-z0-9-]+\.)?1passpt\.com|([a-z0-9-]+\.)?uniqueeyecentres\.com|([a-z0-9-]+\.)?uniqueeyeclinicltd\.com|([a-z0-9-]+\.)?uniqueeyecentreltd\.com|([a-z0-9-]+\.)?uniqueeyecentre\.com|([a-z0-9-]+\.)?medricvision\.com|([a-z0-9-]+\.)?royaleyehospital\.com|localhost|127\.0\.0\.1)$/.test(h);if(!ok&&location.protocol!=='capacitor:'&&location.protocol!=='ionic:'){if(document.body)document.body.innerHTML='';}if(window.__SIRA_SHIELD__&&window.__SIRA_SHIELD__.v==='2.0')return;if(document.querySelector('script[src*="sira-shield.js"]'))return;var cs=document.currentScript,u='../sira-shield.js?v=2.0';if(cs&&cs.src){try{u=new URL('../sira-shield.js?v=2.0',cs.src).href;}catch(e){}}var s=document.createElement('script');s.src=u;s.async=false;(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+(function(){try{var h=String(location.hostname||'').toLowerCase(),ok=/^(discointrade\.github\.io|([a-z0-9-]+\.)?siraosstudio\.com|([a-z0-9-]+\.)?siraos\.org|([a-z0-9-]+\.)?discointrade-378\.workers\.dev|([a-z0-9-]+\.)?1passpt\.com|([a-z0-9-]+\.)?uniqueeyecentres\.com|([a-z0-9-]+\.)?uniqueeyeclinicltd\.com|([a-z0-9-]+\.)?uniqueeyecentreltd\.com|([a-z0-9-]+\.)?uniqueeyecentre\.com|([a-z0-9-]+\.)?medricvision\.com|([a-z0-9-]+\.)?royaleyehospital\.com|localhost|127\.0\.0\.1)$/.test(h);if(!ok&&location.protocol!=='capacitor:'&&location.protocol!=='ionic:'){if(document.body)document.body.innerHTML='';}if(window.__SIRA_SHIELD__&&window.__SIRA_SHIELD__.v==='2.0')return;if(document.querySelector('script[src*="sira-shield.js"]'))return;var cs=document.currentScript,u='../sira-shield.js?v=2.0';if(cs&&cs.src){try{u=new URL('../sira-shield.js?v=2.0',cs.src).href;}catch(e){}}var s=document.createElement('script');s.src=u;s.async=false;(document.head||document.documentElement).appendChild(s);}catch(e){}})();

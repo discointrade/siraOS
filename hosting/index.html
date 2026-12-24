@@ -474,16 +474,17 @@
 
     // Pre-Built Real Institutional Account: UNIQUE EYE CENTRE LIMITED (Dr. Joe Owie, OD, FNOA)
     function createUniqueEyeCentreAccount() {
-      const dom = makeDomain('uniqueeyecentres.com', true, '5-Year Managed Cloud Hosting (GoDaddy + Freehostia + Cloudflare Edge D1)', {
+      const dom = makeDomain('uniqueeyecentres.com', true, '5-Year Managed Cloud Hosting (GoDaddy + Cloudflare Proxy/WAF + Freehostia)', {
         hostingMode: 'freehostia-edge',
-        hostingPlan: '5-Year Managed Enterprise Cloud Hosting (Freehostia + Cloudflare Edge D1 + GitHub Mirror)',
+        hostingPlan: '5-Year Managed Enterprise Cloud Hosting (Cloudflare Edge WAF/SSL + Freehostia + Cloudflare D1 AI)',
         liveExternalPreviewUrl: 'https://uniqueeyecentres.com',
-        region: 'Freehostia US Cluster (162.210.102.231) · Cloudflare Global Edge D1',
+        region: 'Cloudflare Global Edge Proxy (WAF · Bot Fight Mode · TLS 1.3) → Freehostia US (162.210.102.231)',
         termYears: 5,
         registeredDate: '2026-12-24',
         expiryDate: '2031-12-24',
-        runtime: 'PHP 8.2 / MySQL 8.4 + Cloudflare Workers D1 AI + GitHub Global Edge Mirror',
-        customSslNote: 'Mandatory Let\'s Encrypt 256-Bit TLS 1.3 + HSTS (Auto-Renewing on Freehostia)',
+        nameservers: ['emma.ns.cloudflare.com', 'maciej.ns.cloudflare.com'],
+        runtime: 'PHP 8.2 / MySQL 8.4 + Cloudflare Edge WAF/TLS 1.3 & Workers D1 AI',
+        customSslNote: 'Cloudflare Universal Edge TLS 1.3 + HSTS + WAF Custom Anti-Clone Shield + Bot Fight Mode (Active)',
         diskLimitGb: 100,
         gitRepo: 'https://github.com/discointrade/siraOS.git',
         whoisContact: {
@@ -493,13 +494,13 @@
           phone: '+234 803 346 6876 / +234 805 619 9086'
         },
         dnsRecords: [
-          { id: 'u-ns1', type: 'NS', name: '@', value: 'dns1.freehostia.com.', ttl: 3600 },
-          { id: 'u-ns2', type: 'NS', name: '@', value: 'dns2.freehostia.com.', ttl: 3600 },
-          { id: 'u-a1', type: 'A', name: '@', value: '162.210.102.231', ttl: 300 },
-          { id: 'u-w', type: 'A', name: 'www', value: '162.210.102.231', ttl: 300 },
+          { id: 'u-ns1', type: 'NS', name: '@', value: 'emma.ns.cloudflare.com.', ttl: 3600 },
+          { id: 'u-ns2', type: 'NS', name: '@', value: 'maciej.ns.cloudflare.com.', ttl: 3600 },
+          { id: 'u-a1', type: 'A', name: '@', value: '162.210.102.231 (Cloudflare Proxied)', ttl: 300 },
+          { id: 'u-w', type: 'A', name: 'www', value: '162.210.102.231 (Cloudflare Proxied)', ttl: 300 },
           { id: 'u-mx', type: 'MX', name: '@', value: '10 mbox.freehostia.com.', ttl: 3600 },
           { id: 'u-txt', type: 'TXT', name: '@', value: 'v=spf1 include:spf.freehostia.com mx -all', ttl: 3600 },
-          { id: 'u-caa', type: 'CAA', name: '@', value: '0 issue "letsencrypt.org"', ttl: 3600 }
+          { id: 'u-dmarc', type: 'TXT', name: '_dmarc', value: 'v=DMARC1; p=quarantine; rua=mailto:admin@uniqueeyecentres.com', ttl: 3600 }
         ],
         emailForwarders: [
           { id: 'ue-f1', from: 'info@uniqueeyecentres.com', to: 'uniqueeyecustomerservice@gmail.com' },
@@ -542,7 +543,7 @@
             method: 'Moniepoint 8034598539 · NT Network Solutions / Official USD ($210.00)',
             guaranteeCertificate: true,
             lineItems: [
-              { code: '01', title: '5-Year .COM Domain Registration — uniqueeyecentres.com (Dec 2026 – Dec 2031)', detail: 'Continuous 5-year ICANN registration (GoDaddy Registrar), Registrar Transfer Lock, WHOIS Privacy Shield, DNSSEC, Freehostia authoritative DNS (dns1/dns2.freehostia.com · 162.210.102.231) & MX mbox.freehostia.com.', duration: '5 Years', rate: '₦63,756.00/yr ($42.00)', total: '₦318,780.00 ($210.00 USD)' },
+              { code: '01', title: '5-Year .COM Domain Registration — uniqueeyecentres.com (Dec 2026 – Dec 2031)', detail: 'Continuous 5-year ICANN registration (GoDaddy Registrar), Registrar Transfer Lock, WHOIS Privacy Shield, DNSSEC, Cloudflare Edge DNS & WAF (emma/maciej.ns.cloudflare.com → 162.210.102.231) & MX mbox.freehostia.com.', duration: '5 Years', rate: '₦63,756.00/yr ($42.00)', total: '₦318,780.00 ($210.00 USD)' },
               { code: '02', title: '5-Year Enterprise Cloud Web Hosting — Strictly on Sir A Studios (Freehostia + Cloudflare Edge D1 + GitHub CDN)', detail: 'Freehostia PHP 8.2/MySQL 8.4 + Cloudflare Workers D1 AI Edge API, Forced TLS 1.3 / 256-Bit Let\'s Encrypt AutoSSL, Always-On DDoS Mitigation, 99.9%+ Uptime & Zero Bandwidth Caps.', duration: '5 Years Guaranteed', rate: '₦0.00 Waived/yr', total: 'FREE · $0.00 (₦0.00)' },
               { code: '03', title: '5-Year Free Maintenance, Security Monitoring & Engineering Support', detail: 'Proactive SSL & DNS health monitoring, security header & integrity audits, routine UI refinements & direct founder-level technical assistance by Nosakhare Alex Usiomoifo.', duration: '5 Years Guaranteed', rate: '₦0.00 Waived/yr', total: 'FREE · $0.00 (₦0.00)' }
             ]
@@ -595,14 +596,36 @@
           securityQuestion: SECURITY_QUESTIONS[0],
           securityAnswerHash: hashStr('abuja'),
           domains: [
-            makeDomain('uniqueeyecentres.com', true, '5-Yr GoDaddy .COM + Freehostia & Edge Hosting', { hostingMode: 'freehostia-edge', expiryDate: '2031-12-24', liveExternalPreviewUrl: 'https://uniqueeyecentres.com' }),
+            makeDomain('siraosstudio.com', true, 'Flagship siraOS Global Domain (Cloudflare Edge Shield + WAF + TLS 1.3)', {
+              hostingMode: 'cloudflare-edge-shield',
+              hostingPlan: 'Cloudflare Enterprise Edge Shield (siraos-edge-shield Worker + WAF + Bot Fight Mode + DDoS)',
+              liveExternalPreviewUrl: 'https://siraosstudio.com',
+              region: 'Cloudflare Global Edge Anycast (330+ PoPs) · Origin 162.210.102.232 / Edge Worker',
+              nameservers: ['emma.ns.cloudflare.com', 'maciej.ns.cloudflare.com'],
+              customSslNote: 'Cloudflare Full TLS 1.3 + HSTS + Sir A Sovereign Edge Anti-Clone Shield v2.1',
+              dnsRecords: [
+                { id: 'ss-ns1', type: 'NS', name: '@', value: 'emma.ns.cloudflare.com.', ttl: 3600 },
+                { id: 'ss-ns2', type: 'NS', name: '@', value: 'maciej.ns.cloudflare.com.', ttl: 3600 },
+                { id: 'ss-a1', type: 'A', name: '@', value: '162.210.102.232 (Cloudflare Proxied · siraos-edge-shield)', ttl: 300 },
+                { id: 'ss-w', type: 'A', name: 'www', value: '162.210.102.232 (Cloudflare Proxied · 301 → siraosstudio.com)', ttl: 300 },
+                { id: 'ss-mx', type: 'MX', name: '@', value: '10 mbox.freehostia.com.', ttl: 3600 },
+                { id: 'ss-txt', type: 'TXT', name: '@', value: 'v=spf1 include:spf.freehostia.com mx -all', ttl: 3600 },
+                { id: 'ss-dmarc', type: 'TXT', name: '_dmarc', value: 'v=DMARC1; p=quarantine; rua=mailto:nosa.telecom@msn.com', ttl: 3600 }
+              ]
+            }),
+            makeDomain('uniqueeyecentres.com', true, '5-Yr GoDaddy .COM + Cloudflare Proxy/WAF & Freehostia', {
+              hostingMode: 'freehostia-edge',
+              expiryDate: '2031-12-24',
+              nameservers: ['emma.ns.cloudflare.com', 'maciej.ns.cloudflare.com'],
+              liveExternalPreviewUrl: 'https://uniqueeyecentres.com'
+            }),
             makeDomain('sirahost.cloud', true, 'WHM Root Sovereign Cluster'),
             makeDomain('globalshop.com', true, 'Business Pro Cloud (150 GB)'),
             makeDomain('fintech-hub.io', false)
           ],
           whmAccounts: [
-            { id: 'whm-root', name: 'Nosakhare Alex Usiomoifo (Sir A · Root)', domain: 'sirahost.cloud', pkg: 'WHM Root Unlimited (2 TB NVMe)', status: 'Active', diskGb: 4.2, email: 'nosa.telecom@msn.com', isRoot: true },
-            { id: 'whm-uec', name: 'Unique Eye Centre Limited (Dr. Joe Owie)', domain: 'uniqueeyecentres.com', pkg: '5-Yr GoDaddy .COM + Freehostia & Edge Host ($0/yr)', status: 'Active', diskGb: 1.8, email: 'uniqueeyecustomerservice@gmail.com' },
+            { id: 'whm-root', name: 'Nosakhare Alex Usiomoifo (Sir A · Root)', domain: 'siraosstudio.com', pkg: 'WHM Root Unlimited (Cloudflare Edge Shield + 2 TB NVMe)', status: 'Active', diskGb: 4.2, email: 'nosa.telecom@msn.com', isRoot: true },
+            { id: 'whm-uec', name: 'Unique Eye Centre Limited (Dr. Joe Owie)', domain: 'uniqueeyecentres.com', pkg: '5-Yr GoDaddy .COM + Cloudflare Proxy/WAF & Freehostia ($0/yr)', status: 'Active', diskGb: 1.8, email: 'uniqueeyecustomerservice@gmail.com' },
             { id: 'whm-1', name: 'GlobalShop Retail Ltd', domain: 'globalshop.com', pkg: 'Business Pro Cloud (150 GB)', status: 'Active', diskGb: 18.4, email: 'founder@globalshop.com' },
             { id: 'whm-2', name: 'MedricVision Clinic', domain: 'medricvision-cloud.com', pkg: 'KVM Cloud VPS Power (160 GB)', status: 'Active', diskGb: 42.1, email: 'admin@medricvision.com' }
           ],
@@ -782,20 +805,36 @@
       };
       Object.values(st.accounts).forEach((acc) => {
         migrateLegacyUecObj(acc);
+        if (acc && acc.isRootAdmin && Array.isArray(acc.domains) && !acc.domains.some((d) => String(d && d.domain || '').toLowerCase() === 'siraosstudio.com')) {
+          acc.domains.unshift(makeDomain('siraosstudio.com', true, 'Flagship siraOS Global Domain (Cloudflare Edge Shield + WAF + TLS 1.3)', {
+            hostingMode: 'cloudflare-edge-shield',
+            liveExternalPreviewUrl: 'https://siraosstudio.com',
+            nameservers: ['emma.ns.cloudflare.com', 'maciej.ns.cloudflare.com'],
+            dnsRecords: [
+              { id: 'ss-ns1', type: 'NS', name: '@', value: 'emma.ns.cloudflare.com.', ttl: 3600 },
+              { id: 'ss-ns2', type: 'NS', name: '@', value: 'maciej.ns.cloudflare.com.', ttl: 3600 },
+              { id: 'ss-a1', type: 'A', name: '@', value: '162.210.102.232 (Cloudflare Proxied · siraos-edge-shield)', ttl: 300 },
+              { id: 'ss-w', type: 'A', name: 'www', value: '162.210.102.232 (Cloudflare Proxied · 301 → siraosstudio.com)', ttl: 300 },
+              { id: 'ss-mx', type: 'MX', name: '@', value: '10 mbox.freehostia.com.', ttl: 3600 },
+              { id: 'ss-txt', type: 'TXT', name: '@', value: 'v=spf1 include:spf.freehostia.com mx -all', ttl: 3600 },
+              { id: 'ss-dmarc', type: 'TXT', name: '_dmarc', value: 'v=DMARC1; p=quarantine; rua=mailto:nosa.telecom@msn.com', ttl: 3600 }
+            ]
+          }));
+        }
         if (Array.isArray(acc.domains)) {
           acc.domains.forEach((d) => {
             if (d && String(d.domain || '').toLowerCase() === 'uniqueeyecentres.com') {
               d.liveExternalPreviewUrl = 'https://uniqueeyecentres.com';
-              d.nameservers = ['dns1.freehostia.com', 'dns2.freehostia.com'];
-              if (Array.isArray(d.dnsRecords) && d.dnsRecords.some((r) => String(r.value || '').includes('185.199.') || String(r.value || '').includes('sirahost.cloud'))) {
+              d.nameservers = ['emma.ns.cloudflare.com', 'maciej.ns.cloudflare.com'];
+              if (Array.isArray(d.dnsRecords) && d.dnsRecords.some((r) => String(r.value || '').includes('185.199.') || String(r.value || '').includes('sirahost.cloud') || String(r.value || '').includes('dns1.freehostia.com'))) {
                 d.dnsRecords = [
-                  { id: 'u-ns1', type: 'NS', name: '@', value: 'dns1.freehostia.com.', ttl: 3600 },
-                  { id: 'u-ns2', type: 'NS', name: '@', value: 'dns2.freehostia.com.', ttl: 3600 },
-                  { id: 'u-a1', type: 'A', name: '@', value: '162.210.102.231', ttl: 300 },
-                  { id: 'u-w', type: 'A', name: 'www', value: '162.210.102.231', ttl: 300 },
+                  { id: 'u-ns1', type: 'NS', name: '@', value: 'emma.ns.cloudflare.com.', ttl: 3600 },
+                  { id: 'u-ns2', type: 'NS', name: '@', value: 'maciej.ns.cloudflare.com.', ttl: 3600 },
+                  { id: 'u-a1', type: 'A', name: '@', value: '162.210.102.231 (Cloudflare Proxied)', ttl: 300 },
+                  { id: 'u-w', type: 'A', name: 'www', value: '162.210.102.231 (Cloudflare Proxied)', ttl: 300 },
                   { id: 'u-mx', type: 'MX', name: '@', value: '10 mbox.freehostia.com.', ttl: 3600 },
                   { id: 'u-txt', type: 'TXT', name: '@', value: 'v=spf1 include:spf.freehostia.com mx -all', ttl: 3600 },
-                  { id: 'u-caa', type: 'CAA', name: '@', value: '0 issue "letsencrypt.org"', ttl: 3600 }
+                  { id: 'u-dmarc', type: 'TXT', name: '_dmarc', value: 'v=DMARC1; p=quarantine; rua=mailto:admin@uniqueeyecentres.com', ttl: 3600 }
                 ];
               }
             }
