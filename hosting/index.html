@@ -3431,9 +3431,9 @@
           `;
         })() : ''}
 
-        ${sub === 'databases' && hosted ? `
-          <div class="grid-2">
-            <div class="card"><h3 style="margin:0 0 10px;font-size:1.04rem;font-weight:860;">🗄 SiraDB Databases — ${esc(d.domain)}</h3><div style="display:flex;gap:8px;margin-bottom:12px;"><input id="dbName" class="input" placeholder="New database name (e.g. app_prod)" /><button class="btn btn-coral btn-sm" onclick="window._sh.addDb('${d.id}')">+ Provision DB</button></div>${d.databases.map((db) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div><strong>⛁ ${esc(db.name)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(db.engine)} · ${db.sizeMb} MB</div></div><button class="btn btn-danger btn-sm" onclick="window._sh.delDb('${d.id}','${db.id}')">Delete</button></div>`).join('')}</div>
+        ${sub === 'databases' ? `
+          <div class="${hosted ? 'grid-2' : ''}">
+            ${hosted ? `<div class="card"><h3 style="margin:0 0 10px;font-size:1.04rem;font-weight:860;">🗄 SiraDB Databases — ${esc(d.domain)}</h3><div style="display:flex;gap:8px;margin-bottom:12px;"><input id="dbName" class="input" placeholder="New database name (e.g. app_prod)" /><button class="btn btn-coral btn-sm" onclick="window._sh.addDb('${d.id}')">+ Provision DB</button></div>${d.databases.map((db) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div><strong>⛁ ${esc(db.name)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(db.engine)} · ${db.sizeMb} MB</div></div><button class="btn btn-danger btn-sm" onclick="window._sh.delDb('${d.id}','${db.id}')">Delete</button></div>`).join('')}</div>` : ''}
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
                 <div>
@@ -4612,27 +4612,48 @@
       ${ui.webmailModal ? (() => {
         const wm = ui.webmailModal;
         const dObj = u.domains.find((x) => x.id === wm.domId);
+        const isLiveMail = dObj ? isDomainEmailEnabled(u, dObj) : !wm.inactive;
         return `
         <div class="modal-backdrop" onclick="if(event.target===this)window._sh.closeWebmail()">
           <div class="modal-box">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;">
               <div>
-                <span class="pill pill-green">● SIRAWEBMAIL PRO · TLS 1.3 ENCRYPTED</span>
+                <span class="pill ${isLiveMail ? 'pill-green' : 'pill-amber'}">${isLiveMail ? '● SIRAWEBMAIL PRO · TLS 1.3 ENCRYPTED' : '⚠ NO ACTIVE EMAIL HOST YET · MICROSOFT 365 READY'}</span>
                 <h3 style="margin:6px 0 0;font-size:1.18rem;font-weight:900;">${esc(wm.address || ('admin@' + wm.domain))}</h3>
-                <div style="font-size:11.8px;color:var(--muted);">Active Provider: <strong>${esc(wm.provider || 'SiraMail Suite')}</strong></div>
+                <div style="font-size:11.8px;color:var(--muted);">${isLiveMail ? 'Active Provider: <strong>' + esc(wm.provider || 'SiraMail Suite') + '</strong>' : 'Static / Free Host — Activate Microsoft 365 or Pro Email (PLID 603012) to unlock Webmail.'}</div>
               </div>
               <button class="btn btn-sm" onclick="window._sh.closeWebmail()">✕ Close</button>
             </div>
-            <div class="card-alt" style="margin-bottom:12px;font-size:12.2px;line-height:1.68;">
-              <strong>Incoming IMAP (SSL/TLS):</strong> <code>${wm.provider === 'Microsoft 365' ? 'outlook.office365.com' : 'mail.' + esc(wm.domain)}</code> · Port <code>993</code><br>
-              <strong>Outgoing SMTP (STARTTLS/SSL):</strong> <code>${wm.provider === 'Microsoft 365' ? 'smtp.office365.com' : 'mail.' + esc(wm.domain)}</code> · Port <code>${wm.provider === 'Microsoft 365' ? '587' : '465 / 587'}</code><br>
-              <strong>Mailboxes on ${esc(wm.domain)}:</strong> ${(dObj?.mailboxes || []).map((m) => `<code>${esc(m.address)}</code>`).join(' · ') || `<code>admin@${esc(wm.domain)}</code>`}
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="btn btn-live" style="flex:1;" href="${esc(wm.provider === 'Microsoft 365' ? GODADDY_RESELLER.outlookWebmailUrl : GODADDY_RESELLER.proWebmailUrl)}" target="_blank" rel="noopener">🌐 Launch Live Webmail Inbox ↗</a>
-              <button class="btn btn-primary btn-sm" onclick="window._sh.copyText('Email: ${esc(wm.address || ('admin@' + wm.domain))}\\nIMAP: ${wm.provider === 'Microsoft 365' ? 'outlook.office365.com:993' : 'mail.' + esc(wm.domain) + ':993'}\\nSMTP: ${wm.provider === 'Microsoft 365' ? 'smtp.office365.com:587' : 'mail.' + esc(wm.domain) + ':465'}','Mail Client Settings')">📋 Copy Client Settings</button>
-              <button class="btn btn-sm" onclick="window._sh.closeWebmail();window._sh.setDomainSubTab('databases');">Manage Mailboxes</button>
-            </div>
+            ${!isLiveMail ? `
+              <div class="m365-inline-card" style="margin-bottom:12px;">
+                <div style="font-size:12.4px;color:rgba(230,240,255,0.92);line-height:1.58;margin-bottom:12px;">
+                  <strong>${esc(wm.domain)}</strong> does not have an active mail VPS yet. Order official <strong>Microsoft 365 Email</strong> or <strong>Professional Business Email</strong> via SiraDomains (PLID 603012), then click <strong>Auto-Configure &amp; Enable</strong> below to configure Exchange MX/SPF/DMARC DNS and unlock Webmail instantly!
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                  <a class="btn btn-live btn-sm" style="flex:1;" href="${esc(GODADDY_RESELLER.m365Url)}" target="_blank" rel="noopener">🛒 1. Order Microsoft 365 ↗</a>
+                  <a class="btn btn-sm" style="flex:1;background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.32);" href="${esc(GODADDY_RESELLER.emailUrl)}" target="_blank" rel="noopener">✉ Order Pro Email ↗</a>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-sm" style="flex:1;background:#ffffff;color:#001435;border:none;font-weight:860;" onclick="window._sh.activateM365ForDomain('${esc(wm.domId)}','microsoft-365')">✓ 2. Order Complete — Auto-Configure Microsoft 365 &amp; Enable</button>
+                  <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="window._sh.activateM365ForDomain('${esc(wm.domId)}','pro-email')">Enable Pro Email</button>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+                <button class="btn btn-sm" onclick="window._sh.closeWebmail();window._sh.setDomainSubTab('databases');">Open SiraMail &amp; M365 Settings</button>
+                <button class="btn btn-sm" onclick="window._sh.closeWebmail();window._sh.setDomainSubTab('dns');">Open DNS Zone</button>
+              </div>
+            ` : `
+              <div class="card-alt" style="margin-bottom:12px;font-size:12.2px;line-height:1.68;">
+                <strong>Incoming IMAP (SSL/TLS):</strong> <code>${wm.provider === 'Microsoft 365' ? 'outlook.office365.com' : 'mail.' + esc(wm.domain)}</code> · Port <code>993</code><br>
+                <strong>Outgoing SMTP (STARTTLS/SSL):</strong> <code>${wm.provider === 'Microsoft 365' ? 'smtp.office365.com' : 'mail.' + esc(wm.domain)}</code> · Port <code>${wm.provider === 'Microsoft 365' ? '587' : '465 / 587'}</code><br>
+                <strong>Mailboxes on ${esc(wm.domain)}:</strong> ${(dObj?.mailboxes || []).map((m) => `<code>${esc(m.address)}</code>`).join(' · ') || `<code>admin@${esc(wm.domain)}</code>`}
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="btn btn-live" style="flex:1;" href="${esc(wm.provider === 'Microsoft 365' ? GODADDY_RESELLER.outlookWebmailUrl : GODADDY_RESELLER.proWebmailUrl)}" target="_blank" rel="noopener">🌐 Launch Live Webmail Inbox ↗</a>
+                <button class="btn btn-primary btn-sm" onclick="window._sh.copyText('Email: ${esc(wm.address || ('admin@' + wm.domain))}\\nIMAP: ${wm.provider === 'Microsoft 365' ? 'outlook.office365.com:993' : 'mail.' + esc(wm.domain) + ':993'}\\nSMTP: ${wm.provider === 'Microsoft 365' ? 'smtp.office365.com:587' : 'mail.' + esc(wm.domain) + ':465'}','Mail Client Settings')">📋 Copy Client Settings</button>
+                <button class="btn btn-sm" onclick="window._sh.closeWebmail();window._sh.setDomainSubTab('databases');">Manage Mailboxes</button>
+              </div>
+            `}
           </div>
         </div>`;
       })() : ''}
@@ -4668,7 +4689,7 @@
                         </div>
                         <div style="display:flex;align-items:center;gap:6px;">
                           <a class="btn btn-live btn-sm" href="${esc(resolveItemResellerUrl(c))}" target="_blank" rel="noopener">Complete Order ↗</a>
-                          <button class="btn btn-danger btn-sm" onclick="window._sh.rmCart('${c.id}')">✕</button>
+                          <button class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#ffffff;border-color:rgba(255,255,255,0.32);" onclick="window._sh.rmCart('${c.id}')">✕</button>
                         </div>
                       </div>
                     `).join('')}
@@ -5894,23 +5915,22 @@
         const u = curUser();
         const d = u?.domains.find((x) => x.id === domId);
         if (!d) return showToast('Select a domain first.');
-        if (!isDomainEmailEnabled(u, d)) {
-          ui.activeDomainId = d.id;
-          ui.domainSubTab = 'databases';
-          showToast(`No active email service on ${d.domain} yet — order & auto-enable Microsoft 365 Email right here!`);
-          render();
-          return;
-        }
+        const mailActive = isDomainEmailEnabled(u, d);
         const provider = d.emailProvider || d.emailPlanTier || 'SiraMail Suite';
         ui.webmailModal = {
           domId: d.id,
           domain: d.domain,
           address: addr || (d.mailboxes?.[0]?.address) || ('admin@' + d.domain),
-          provider
+          provider: mailActive ? provider : 'none',
+          inactive: !mailActive
         };
-        pushAudit(u, `Opened SiraWebmail Pro session for ${ui.webmailModal.address} (${provider})`, 'mail');
-        saveStore();
-        showToast(`🌐 SiraWebmail Pro ready for ${ui.webmailModal.address}!`);
+        if (mailActive) {
+          pushAudit(u, `Opened SiraWebmail Pro session for ${ui.webmailModal.address} (${provider})`, 'mail');
+          saveStore();
+          showToast(`🌐 SiraWebmail Pro ready for ${ui.webmailModal.address}!`);
+        } else {
+          showToast(`No active email host on ${d.domain} yet — order & auto-enable Microsoft 365 Email right inside this window!`);
+        }
         render();
       },
       closeWebmail() { ui.webmailModal = null; render(); },
@@ -5941,6 +5961,9 @@
           d.mailboxes.unshift({ address: defAddr, quotaMb: isM365 ? 51200 : 10240, usedMb: 0, hasPassword: true, provider: providerLabel, createdAt: new Date().toISOString().slice(0, 10) });
         }
         pushAudit(u, `Activated ${providerLabel} (PLID 603012) on ${d.domain} & auto-configured MX/SPF/DMARC DNS`, 'mail');
+        if (ui.webmailModal && ui.webmailModal.domId === d.id) {
+          ui.webmailModal = { domId: d.id, domain: d.domain, address: defAddr, provider: providerLabel, inactive: false };
+        }
         saveStore();
         showToast(`✓ ${providerLabel} enabled on ${d.domain} & Exchange/MX/SPF DNS auto-configured! Verifying live DNS…`);
         render();
