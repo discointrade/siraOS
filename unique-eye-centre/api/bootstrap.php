@@ -60,6 +60,12 @@ class UecDb
         $chk = $db->query("SELECT id FROM uec_migrations WHERE id = 'v2_core_schema_74_excel'");
         if ($chk && $chk->num_rows > 0) {
             self::applyV3WebmasterAndFramesMigration($db);
+            $chkV4 = $db->query("SELECT id FROM uec_migrations WHERE id = 'v4_domain_uniqueeyecentres'");
+            if (!$chkV4 || $chkV4->num_rows === 0) {
+                @$db->query("UPDATE uec_directory SET email = REPLACE(REPLACE(email, '@uniqueeyecentreltd.com', '@uniqueeyecentres.com'), '@uniqueeyeclinicltd.com', '@uniqueeyecentres.com') WHERE email LIKE '%@uniqueeyecentreltd.com' OR email LIKE '%@uniqueeyeclinicltd.com'");
+                @$db->query("UPDATE IGNORE uec_users SET email = REPLACE(REPLACE(email, '@uniqueeyecentreltd.com', '@uniqueeyecentres.com'), '@uniqueeyeclinicltd.com', '@uniqueeyecentres.com') WHERE email LIKE '%@uniqueeyecentreltd.com' OR email LIKE '%@uniqueeyeclinicltd.com'");
+                @$db->query("INSERT IGNORE INTO uec_migrations (id) VALUES ('v4_domain_uniqueeyecentres')");
+            }
             return;
         }
 
