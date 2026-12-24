@@ -10,8 +10,78 @@
 (function () {
   const WORKER_ORIGIN = 'https://sir-a-studio-payments.discointrade-378.workers.dev';
   const PAYPAL_LIVE_CLIENT_ID = 'AT0qwFYSEt_bnxjRJMq3m7WXGyqh4Gk65zh9fvFh9Wcc4MhQ9X3IX99uVPEPNtlG8dol7ww1Z3fwxkjQ';
+  const STRIPE_LIVE_PUBLISHABLE_KEY = 'pk_live_51URDL908AUDVpzmig07bHXQjHZVTheEWSUimj4ekGnCPswlqPNwLJZKc4BLfPY0E4aqXHoeX80CRwrm09ZdGjtaI00S2ehPTg9';
   const SQUARE_LIVE_APP_ID = 'sq0idp-2YkICXtZYu0MsHTqx2pJjw';
   const SQUARE_LIVE_LOC_ID = 'LJ0JSXRCSKM79';
+
+  // Live Active Payment Gateway Config synced directly from Admin Dashboard (Cloudflare D1 /api/pay/config)
+  let liveGatewayConfig = {
+    loaded: false,
+    activePrimaryGateway: 'stripe',
+    defaultGateway: 'stripe',
+    cardGateway: 'stripe',
+    secondGateway: 'paypal',
+    thirdGateway: 'crypto',
+    gateways: {
+      stripe: { enabled: true, mode: 'live', publishableKey: STRIPE_LIVE_PUBLISHABLE_KEY, wallets: { applePay: true, googlePay: true } },
+      paypal: { enabled: true, mode: 'live', clientId: PAYPAL_LIVE_CLIENT_ID },
+      crypto: { enabled: true, mode: 'live' }
+    }
+  };
+  let liveGatewayConfigPromise = null;
+
+  function normalizePrimaryGatewayId(raw) {
+    const v = String(raw || '').trim();
+    if (v === 'stripe') return 'stripe';
+    if (v === 'square') return 'square';
+    if (v === 'authorizeNet' || v === 'authorize_net' || v === 'authnet') return 'authorizeNet';
+    if (v === 'none' || v === 'paypal') return 'none';
+    return 'stripe';
+  }
+
+  function getActivePrimaryGateway() {
+    return normalizePrimaryGatewayId(liveGatewayConfig.activePrimaryGateway || liveGatewayConfig.defaultGateway || 'stripe');
+  }
+
+  function getLiveGatewayConfig() {
+    return liveGatewayConfig;
+  }
+
+  async function refreshLiveGatewayConfig(force = false) {
+    if (liveGatewayConfig.loaded && !force) return liveGatewayConfig;
+    if (liveGatewayConfigPromise && !force) return liveGatewayConfigPromise;
+    liveGatewayConfigPromise = (async () => {
+      const urls = API_BASE ? [`${API_BASE}/api/pay/config`, `${WORKER_ORIGIN}/api/pay/config`] : ['/api/pay/config', `${WORKER_ORIGIN}/api/pay/config`];
+      for (const u of urls) {
+        try {
+          const r = await fetch(`${u}?_=${Date.now()}`, { cache: 'no-store' });
+          if (!r.ok) continue;
+          const d = await r.json();
+          if (d && (d.ok || d.defaultGateway || d.activePrimaryGateway)) {
+            const primary = normalizePrimaryGatewayId(d.activePrimaryGateway || d.defaultGateway || d.cardGateway || 'stripe');
+            liveGatewayConfig = {
+              loaded: true,
+              activePrimaryGateway: primary,
+              defaultGateway: primary,
+              cardGateway: primary === 'none' ? '' : primary,
+              secondGateway: d.secondGateway || (d.gateways?.paypal?.enabled ? 'paypal' : ''),
+              thirdGateway: d.thirdGateway || (d.gateways?.crypto?.enabled !== false ? 'crypto' : ''),
+              gateways: d.gateways || liveGatewayConfig.gateways
+            };
+            try { window.dispatchEvent(new CustomEvent('sira-gateway-config-ready', { detail: liveGatewayConfig })); } catch (_) {}
+            return liveGatewayConfig;
+          }
+        } catch (_) {}
+      }
+      liveGatewayConfig.loaded = true;
+      return liveGatewayConfig;
+    })();
+    try {
+      return await liveGatewayConfigPromise;
+    } finally {
+      liveGatewayConfigPromise = null;
+    }
+  }
 
   // Clean extensionless URL bar (strip trailing index.html cleanly on live web hosts)
   try {
@@ -221,48 +291,92 @@
     const cc = (countryCode && COUNTRY_MAP[countryCode]) ? countryCode : (visitorGeo.code || 'US');
     const meta = COUNTRY_MAP[cc] || COUNTRY_MAP.US;
     const localCode = (meta.currency && CURRENCIES[meta.currency]) ? meta.currency : 'USD';
+    const activePrimary = getActivePrimaryGateway();
+    const gwCfg = liveGatewayConfig.gateways || {};
+    const paypalActive = activePrimary === 'none' || gwCfg.paypal?.enabled !== false;
+    const cryptoActive = gwCfg.crypto?.enabled !== false;
 
-    const G_SQUARE_CARD = {
-      id: 'square-card',
+    const PRIMARY_META = {
+      stripe: {
+        label: 'Stripe',
+        name: 'Stripe Live Card',
+        shortName: 'Stripe Card',
+        badge: 'PCI-DSS L1 · Stripe',
+        subtitle: 'Visa · Mastercard · Amex · Discover · 3DS2 inline capture via Stripe Live',
+        icon: 'media/brand/stripe.svg',
+        icons: ['media/brand/stripe.svg', 'media/brand/visa.svg', 'media/brand/mastercard.svg', 'media/brand/american_express.svg'],
+        regionTag: 'Stripe PCI-DSS L1',
+        walletSub: '1-tap Apple Pay / Google Pay / Link checkout via Stripe Live'
+      },
+      square: {
+        label: 'Square',
+        name: 'Square Live Card',
+        shortName: 'Square Card',
+        badge: 'PCI-DSS L1 · Square',
+        subtitle: 'Visa · Mastercard · Amex · Discover inline capture via Square Live',
+        icon: 'media/brand/square.svg',
+        icons: ['media/brand/square.svg', 'media/brand/visa.svg', 'media/brand/mastercard.svg', 'media/brand/american_express.svg'],
+        regionTag: 'Square PCI-DSS L1',
+        walletSub: '1-tap Touch ID / Face ID / Google Wallet settlement via Square Live'
+      },
+      authorizeNet: {
+        label: 'Authorize.Net',
+        name: 'Authorize.Net Live Card',
+        shortName: 'Authorize.Net Card',
+        badge: 'PCI-DSS L1 · Auth.Net',
+        subtitle: 'Visa · Mastercard · Amex · Discover encrypted Accept.js live capture',
+        icon: 'media/brand/authorize_net.svg',
+        icons: ['media/brand/authorize_net.svg', 'media/brand/visa.svg', 'media/brand/mastercard.svg', 'media/brand/american_express.svg'],
+        regionTag: 'Authorize.Net PCI-DSS L1',
+        walletSub: 'Express encrypted wallet checkout via Authorize.Net Live'
+      }
+    };
+    const pm = PRIMARY_META[activePrimary] || PRIMARY_META.stripe;
+    const hasPrimaryCard = activePrimary !== 'none';
+
+    const G_PRIMARY_CARD = {
+      id: 'primary-card',
       tab: 'square',
       subRail: 'card',
-      name: 'Square Live Card',
-      shortName: 'Square Card',
-      badge: 'PCI-DSS L1',
-      subtitle: 'Visa · Mastercard · Amex · Discover inline capture',
-      icon: 'media/brand/square.svg',
-      icons: ['media/brand/visa.svg', 'media/brand/mastercard.svg', 'media/brand/american_express.svg', 'media/brand/discover.svg'],
+      providerKey: activePrimary,
+      name: pm.name,
+      shortName: pm.shortName,
+      badge: pm.badge,
+      subtitle: pm.subtitle,
+      icon: pm.icon,
+      icons: pm.icons,
       instant: true,
       localCurrency: 'USD',
-      active: true
+      active: hasPrimaryCard
     };
     const G_WALLETS = {
       id: 'apple-google-pay',
       tab: 'square',
       subRail: 'wallets',
+      providerKey: activePrimary,
       name: 'Apple Pay & Google Pay',
       shortName: 'Apple / Google Pay',
       badge: 'Biometric',
-      subtitle: '1-tap Touch ID / Face ID / Google Wallet settlement',
+      subtitle: pm.walletSub,
       icon: 'media/brand/apple_pay.svg',
       icons: ['media/brand/apple_pay.svg', 'media/brand/google_pay.svg'],
       instant: true,
       localCurrency: 'USD',
-      active: true
+      active: hasPrimaryCard && activePrimary !== 'authorizeNet'
     };
     const G_PAYPAL = {
       id: 'paypal-global',
       tab: 'paypal',
       subRail: 'paypal',
-      name: 'PayPal Express',
+      name: activePrimary === 'none' ? 'PayPal Express & Debit/Credit Card' : 'PayPal Express',
       shortName: 'PayPal',
-      badge: 'Buyer Protection',
+      badge: activePrimary === 'none' ? '★ Primary · Buyer Protection' : 'Buyer Protection',
       subtitle: 'Official PayPal Minimal SDK · Instant Live Capture',
       icon: 'media/brand/paypal.svg',
       icons: ['media/brand/paypal.svg', 'media/brand/visa.svg', 'media/brand/mastercard.svg'],
       instant: true,
       localCurrency: 'USD',
-      active: true
+      active: paypalActive
     };
     const G_CRYPTO = {
       id: 'crypto-global',
@@ -276,7 +390,7 @@
       icons: ['media/brand/usdt.svg', 'media/brand/usdc.svg', 'media/brand/bitcoin.svg', 'media/brand/solana.svg'],
       instant: true,
       localCurrency: 'USD',
-      active: true
+      active: cryptoActive
     };
 
     const G_OFFLINE = {
@@ -294,22 +408,27 @@
       active: true
     };
 
-    const withOffline = (profile) => {
+    const finalizeProfile = (profile) => {
+      profile.activePrimaryGateway = activePrimary;
+      profile.gateways = (profile.gateways || []).filter(g => g && g.active !== false);
       if (!profile.gateways.some(g => g.id === 'offline-manual')) {
         profile.gateways = [...profile.gateways, G_OFFLINE];
+      }
+      if (!profile.gateways.some(g => g.recommended) && profile.gateways.length > 0) {
+        profile.gateways[0] = { ...profile.gateways[0], recommended: true };
       }
       return profile;
     };
 
     if (cc === 'NG') {
-      return withOffline({
+      return finalizeProfile({
         countryCode: cc,
         countryName: meta.name,
         flag: meta.flag,
         localCurrency: 'NGN',
-        regionLabel: 'West Africa · Nigeria Sovereign Rail',
+        regionLabel: `West Africa · Nigeria Sovereign Rail (${hasPrimaryCard ? pm.label : 'PayPal'})`,
         headline: '🇳🇬 Nigeria ISP Detected — Local Naira (₦), Instant NIBSS/Moniepoint & Global Rails Active',
-        settlementNote: 'Zero dollar-card declines: Pay locally in ₦ NGN via Instant Moniepoint/NIBSS Bank Transfer, OPay, Paystack/Flutterwave, or settle globally with USDT/USDC & International Cards.',
+        settlementNote: `Zero dollar-card declines: Pay locally in ₦ NGN via Instant Moniepoint/NIBSS Bank Transfer, OPay, Paystack/Flutterwave, or settle globally with ${hasPrimaryCard ? pm.name : 'PayPal'} & USDT/USDC.`,
         defaultTab: 'regional',
         defaultRegionalKey: 'ng-instant',
         gateways: [
@@ -349,7 +468,7 @@
             active: true
           },
           { ...G_CRYPTO, badge: '★ Popular in NG · Zero FX Limit', subtitle: 'USDT (TRC-20) · USDC · BTC · ETH · SOL — Instant borderless settlement' },
-          { ...G_SQUARE_CARD, badge: 'USD Domiciliary / Intl Card' },
+          { ...G_PRIMARY_CARD, badge: `USD Intl Card · ${pm.label}` },
           { ...G_PAYPAL, badge: 'Global USD PayPal' }
         ]
       });
@@ -357,14 +476,14 @@
 
     if (AFRICA_MOMO_SET.has(cc)) {
       const mpesaTitle = cc === 'KE' ? 'M-Pesa & Flutterwave Kenya (KES)' : cc === 'GH' ? 'MTN MoMo & Flutterwave Ghana (GHS)' : 'Instant EFT & Flutterwave South Africa (ZAR)';
-      return withOffline({
+      return finalizeProfile({
         countryCode: cc,
         countryName: meta.name,
         flag: meta.flag,
         localCurrency: localCode,
         regionLabel: `Pan-African Gateway · ${meta.name}`,
-        headline: `${meta.flag} ${meta.name} ISP Detected — Mobile Money, Flutterwave & Global Cards Enabled`,
-        settlementNote: `Optimized for ${meta.name}: Local ${localCode} mobile money & card routing alongside live Square International Cards and USDT/USDC Web3 settlement.`,
+        headline: `${meta.flag} ${meta.name} ISP Detected — Mobile Money, Flutterwave & ${hasPrimaryCard ? pm.label : 'PayPal'} Enabled`,
+        settlementNote: `Optimized for ${meta.name}: Local ${localCode} mobile money & card routing alongside live ${hasPrimaryCard ? pm.name : 'PayPal'} and USDT/USDC Web3 settlement.`,
         defaultTab: 'regional',
         defaultRegionalKey: 'africa-momo',
         gateways: [
@@ -383,7 +502,7 @@
             recommended: true,
             active: true
           },
-          { ...G_SQUARE_CARD, badge: 'Global Card' },
+          { ...G_PRIMARY_CARD, badge: `Global Card · ${pm.label}` },
           { ...G_CRYPTO, badge: 'Instant Web3' },
           { ...G_PAYPAL }
         ]
@@ -391,20 +510,20 @@
     }
 
     if (cc === 'GB') {
-      return withOffline({
+      return finalizeProfile({
         countryCode: cc,
         countryName: meta.name,
         flag: meta.flag,
         localCurrency: 'GBP',
-        regionLabel: 'United Kingdom · FCA & 3DS2 Ready',
-        headline: '🇬🇧 United Kingdom ISP Detected — Square UK Card, Apple Pay, PayPal & Faster Payments Active',
-        settlementNote: 'Optimized for UK cards with SCA/3DS2 compliance, biometric Apple/Google Pay, PayPal UK, and direct Faster Payments corporate wire.',
-        defaultTab: 'square',
+        regionLabel: `United Kingdom · ${hasPrimaryCard ? pm.regionTag : 'PayPal UK'} & 3DS2 Ready`,
+        headline: `🇬🇧 United Kingdom ISP Detected — ${hasPrimaryCard ? pm.label + ' UK Card, Apple Pay,' : 'PayPal UK Card,'} PayPal & Faster Payments Active`,
+        settlementNote: `Optimized for UK cards with SCA/3DS2 compliance via ${hasPrimaryCard ? pm.name : 'PayPal Live'}, biometric Apple/Google Pay, PayPal UK, and direct Faster Payments corporate wire.`,
+        defaultTab: hasPrimaryCard ? 'square' : 'paypal',
         defaultSubRail: 'card',
         gateways: [
-          { ...G_SQUARE_CARD, badge: '★ #1 Recommended in UK', recommended: true },
+          { ...G_PRIMARY_CARD, badge: `★ #1 Recommended in UK (${pm.label})`, recommended: hasPrimaryCard },
           { ...G_WALLETS, badge: 'Instant Biometric' },
-          { ...G_PAYPAL, name: 'PayPal UK Express', badge: 'Popular in UK' },
+          { ...G_PAYPAL, name: 'PayPal UK Express', badge: hasPrimaryCard ? 'Popular in UK' : '★ #1 Recommended in UK', recommended: !hasPrimaryCard },
           {
             id: 'uk-faster',
             tab: 'regional',
@@ -425,18 +544,18 @@
     }
 
     if (EU_SEPA_SET.has(cc)) {
-      return withOffline({
+      return finalizeProfile({
         countryCode: cc,
         countryName: meta.name,
         flag: meta.flag,
         localCurrency: localCode,
-        regionLabel: `Europe & EEA · PSD2 / SEPA Instant`,
-        headline: `${meta.flag} ${meta.name} ISP Detected — 3DS2 Card, Apple Pay, SEPA Instant & PayPal Active`,
-        settlementNote: `Full European PSD2/SCA readiness for ${meta.name} with live Square Card, SEPA Instant / iDEAL wire dispatch, PayPal Europe, and Web3 Crypto.`,
-        defaultTab: 'square',
+        regionLabel: `Europe & EEA · ${hasPrimaryCard ? pm.regionTag : 'PayPal EU'} / SEPA`,
+        headline: `${meta.flag} ${meta.name} ISP Detected — ${hasPrimaryCard ? pm.label + ' 3DS2 Card, Apple Pay,' : 'PayPal Europe,'} SEPA Instant & Crypto Active`,
+        settlementNote: `Full European PSD2/SCA readiness for ${meta.name} with live ${hasPrimaryCard ? pm.name : 'PayPal'}, SEPA Instant wire dispatch, PayPal Europe, and Web3 Crypto.`,
+        defaultTab: hasPrimaryCard ? 'square' : 'paypal',
         defaultSubRail: 'card',
         gateways: [
-          { ...G_SQUARE_CARD, badge: `★ #1 Recommended in ${meta.name}`, recommended: true },
+          { ...G_PRIMARY_CARD, badge: `★ #1 Recommended in ${meta.name} (${pm.label})`, recommended: hasPrimaryCard },
           { ...G_WALLETS },
           {
             id: 'sepa-eu',
@@ -452,21 +571,21 @@
             localCurrency: localCode,
             active: true
           },
-          { ...G_PAYPAL, name: 'PayPal Europe Express' },
+          { ...G_PAYPAL, name: 'PayPal Europe Express', recommended: !hasPrimaryCard },
           G_CRYPTO
         ]
       });
     }
 
     if (cc === 'IN') {
-      return withOffline({
+      return finalizeProfile({
         countryCode: cc,
         countryName: meta.name,
         flag: meta.flag,
         localCurrency: 'INR',
-        regionLabel: 'South Asia · India UPI & Global Cards',
-        headline: '🇮🇳 India ISP Detected — UPI Instant Bridge, International Cards & Web3 Active',
-        settlementNote: 'Optimized for Indian developers and studios: UPI / IMPS settlement reference, international Visa/Mastercard via Square Live, PayPal, and USDT/USDC.',
+        regionLabel: `South Asia · India UPI & ${hasPrimaryCard ? pm.label : 'PayPal'}`,
+        headline: `🇮🇳 India ISP Detected — UPI Instant Bridge, ${hasPrimaryCard ? pm.label + ' Cards' : 'PayPal'} & Web3 Active`,
+        settlementNote: `Optimized for Indian developers and studios: UPI / IMPS settlement reference, international Visa/Mastercard via ${hasPrimaryCard ? pm.name : 'PayPal'}, PayPal, and USDT/USDC.`,
         defaultTab: 'regional',
         defaultRegionalKey: 'upi-in',
         gateways: [
@@ -485,7 +604,7 @@
             recommended: true,
             active: true
           },
-          { ...G_SQUARE_CARD, badge: 'Intl Visa / MC' },
+          { ...G_PRIMARY_CARD, badge: `Intl Card · ${pm.label}` },
           G_PAYPAL,
           G_CRYPTO
         ]
@@ -493,14 +612,14 @@
     }
 
     if (cc === 'BR') {
-      return withOffline({
+      return finalizeProfile({
         countryCode: cc,
         countryName: meta.name,
         flag: meta.flag,
         localCurrency: 'BRL',
-        regionLabel: 'Latin America · Brazil PIX 24/7 Rail',
-        headline: '🇧🇷 Brazil ISP Detected — PIX 24/7 Instant, International Cards & Web3 Active',
-        settlementNote: 'Optimized for Brazil with 24/7 PIX BRL settlement guidance alongside Square Live international cards, PayPal, and Crypto.',
+        regionLabel: `Latin America · Brazil PIX & ${hasPrimaryCard ? pm.label : 'PayPal'}`,
+        headline: `🇧🇷 Brazil ISP Detected — PIX 24/7 Instant, ${hasPrimaryCard ? pm.label + ' Cards' : 'PayPal'} & Web3 Active`,
+        settlementNote: `Optimized for Brazil with 24/7 PIX BRL settlement guidance alongside ${hasPrimaryCard ? pm.name : 'PayPal'} international cards, PayPal, and Crypto.`,
         defaultTab: 'regional',
         defaultRegionalKey: 'pix-br',
         gateways: [
@@ -519,7 +638,7 @@
             recommended: true,
             active: true
           },
-          G_SQUARE_CARD,
+          G_PRIMARY_CARD,
           G_PAYPAL,
           G_CRYPTO
         ]
@@ -527,20 +646,20 @@
     }
 
     // Default: United States, Canada, Australia, UAE, Japan, Singapore & Global
-    return withOffline({
+    return finalizeProfile({
       countryCode: cc,
       countryName: meta.name,
       flag: meta.flag,
       localCurrency: localCode,
-      regionLabel: `${cc === 'US' || cc === 'CA' ? 'North America' : 'Global Direct'} · Square PCI-DSS L1`,
-      headline: `${meta.flag} ${meta.name} ISP Detected — Square Live Card, Apple/Google Pay, PayPal & Crypto Active`,
-      settlementNote: `Direct low-latency routing for ${meta.name}: instant inline Square Live Card capture, biometric Apple/Google Pay, PayPal Express, live Crypto, and Enterprise Wire/LPO.`,
-      defaultTab: 'square',
+      regionLabel: `${cc === 'US' || cc === 'CA' ? 'North America' : 'Global Direct'} · ${hasPrimaryCard ? pm.regionTag : 'PayPal Global'}`,
+      headline: `${meta.flag} ${meta.name} ISP Detected — ${hasPrimaryCard ? pm.name + ', Apple/Google Pay,' : 'PayPal Card & Wallet,'} PayPal & Crypto Active`,
+      settlementNote: `Direct low-latency routing for ${meta.name}: instant inline ${hasPrimaryCard ? pm.name : 'PayPal Express & Card'} capture, biometric Apple/Google Pay, PayPal Express, live Crypto, and Enterprise Wire/LPO.`,
+      defaultTab: hasPrimaryCard ? 'square' : 'paypal',
       defaultSubRail: 'card',
       gateways: [
-        { ...G_SQUARE_CARD, badge: `★ #1 Recommended in ${meta.name}`, recommended: true },
+        { ...G_PRIMARY_CARD, badge: `★ #1 Recommended in ${meta.name} (${pm.label})`, recommended: hasPrimaryCard },
         { ...G_WALLETS, badge: '1-Tap Biometric' },
-        { ...G_PAYPAL, badge: 'Instant Express' },
+        { ...G_PAYPAL, badge: hasPrimaryCard ? 'Instant Express' : `★ #1 Recommended in ${meta.name}`, recommended: !hasPrimaryCard },
         { ...G_CRYPTO, badge: 'Live Spot Rates' },
         {
           id: 'wire-ach',
@@ -2553,10 +2672,14 @@
     CURRENCIES,
     PROMO_CODES,
     PAYPAL_LIVE_CLIENT_ID,
+    STRIPE_LIVE_PUBLISHABLE_KEY,
     SQUARE_LIVE_APP_ID,
     SQUARE_LIVE_LOC_ID,
     WORKER_ORIGIN,
     API_BASE,
+    getActivePrimaryGateway,
+    getLiveGatewayConfig,
+    refreshLiveGatewayConfig,
     getSiteRoot,
     getProductUrl,
     loadDatabase,

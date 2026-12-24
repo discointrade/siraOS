@@ -206,6 +206,26 @@
     #sqSubCard #square-card-container .sq-card-message.sq-msg-empty {
       display: none !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important;
     }
+    #stripe-card-container {
+      min-height: 48px; padding: 13px 14px; border: 1.5px solid #cbd5e1; border-radius: 13px;
+      background: #ffffff; box-shadow: 0 2px 6px rgba(0, 20, 53, 0.04);
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    #stripe-card-container.StripeElement--focus {
+      border-color: #635BFF; box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.16);
+    }
+    #stripe-card-container.StripeElement--invalid {
+      border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14);
+    }
+    #anet-card-form {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px;
+      border: 1.5px solid #cbd5e1; border-radius: 13px; background: #ffffff;
+    }
+    #anet-card-form .anet-full { grid-column: 1 / -1; }
+    #anet-card-form input {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
+      font: inherit; font-size: 0.9rem; color: #0f172a; background: #f8fafc;
+    }
     .co-alert:empty { display: none !important; margin: 0 !important; padding: 0 !important; }
 
     .crypto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
@@ -458,7 +478,7 @@
 
           <div class="live-pill-bar">
             <span class="live-dot" id="coLiveRailBadge">ISP-Optimized Live Rails Active</span>
-            <span style="font-size:0.76rem; font-weight:700; color:var(--paypal-navy);" id="coRegionLabelChip">United States · Square PCI-DSS L1</span>
+            <span style="font-size:0.76rem; font-weight:700; color:var(--paypal-navy);" id="coRegionLabelChip">United States · Stripe PCI-DSS L1</span>
           </div>
 
           <!-- DYNAMIC GEO-ADAPTIVE GATEWAY CARDS -->
@@ -467,15 +487,15 @@
           <!-- PANEL R: DEDICATED REGIONAL INSTANT SETTLEMENT TERMINAL (NG Moniepoint/OPay/Paystack · M-Pesa/Flutterwave · SEPA · Faster Payments · UPI · PIX · Corporate Wire) -->
           <div id="panelRegionalRail" class="regional-settle-box" style="display:none;"></div>
 
-          <!-- PANEL A: FAST INLINE SQUARE LIVE CARD + APPLE/GOOGLE PAY + LIVE CRYPTO -->
+          <!-- PANEL A: DYNAMIC PRIMARY CARD TERMINAL (STRIPE / SQUARE / AUTHORIZE.NET — SYNCED LIVE WITH ADMIN DASHBOARD) + WALLETS + CRYPTO -->
           <div id="panelSquareCrypto" class="sovereign-pay-box">
             <div class="card-brand-row">
               <div>
-                <div style="font-size:0.93rem; font-weight:800; color:var(--ink);">Direct Inline Square Live Terminal &amp; Web3 Settlement</div>
-                <div style="font-size:0.78rem; color:var(--muted);">Encrypted end-to-end right on this page — card details never touch our servers.</div>
+                <div id="primaryTerminalTitle" style="font-size:0.93rem; font-weight:800; color:var(--ink);">Direct Inline Stripe Live Terminal &amp; Web3 Settlement</div>
+                <div id="primaryTerminalSub" style="font-size:0.78rem; color:var(--muted);">Encrypted end-to-end right on this page — card details never touch our servers.</div>
               </div>
               <div class="card-brand-icons">
-                <img src="../media/brand/square.svg" alt="Square">
+                <img id="primaryBrandImg" src="../media/brand/stripe.svg" alt="Stripe">
                 <img src="../media/brand/visa.svg" alt="Visa">
                 <img src="../media/brand/mastercard.svg" alt="Mastercard">
                 <img src="../media/brand/american_express.svg" alt="Amex">
@@ -493,39 +513,50 @@
             </div>
 
             <div class="sub-rail-tabs" role="tablist" aria-label="Inline payment rail">
-              <button type="button" class="sub-rail-btn active" id="subRailCard" onclick="selectSquareSubRail('card')">💳 Card (Square Live)</button>
+              <button type="button" class="sub-rail-btn active" id="subRailCard" onclick="selectSquareSubRail('card')">💳 Card (Stripe Live)</button>
               <button type="button" class="sub-rail-btn" id="subRailWallets" onclick="selectSquareSubRail('wallets')">📱 Apple / Google Pay</button>
               <button type="button" class="sub-rail-btn" id="subRailCrypto" onclick="selectSquareSubRail('crypto')">₿ Live Crypto</button>
             </div>
 
-            <!-- SUB-RAIL 1: REAL INLINE SQUARE LIVE CARD FORM -->
+            <!-- SUB-RAIL 1: DYNAMIC INLINE LIVE CARD FORM (STRIPE / SQUARE / AUTHORIZE.NET) -->
             <div id="sqSubCard">
               <div style="font-size:0.8rem; font-weight:700; color:var(--ink-2); margin-bottom:7px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span>Card Number, Expiration, CVV &amp; Postal</span>
                 <span id="sqMountBadge" style="font-size:0.73rem; color:var(--blue); font-weight:800;">Ready to Mount…</span>
               </div>
               <div class="sq-card-stage">
-                <div id="square-card-container">
+                <div id="stripe-card-container">
+                  <div class="sdk-loading" style="padding:8px;">
+                    <span class="spinner"></span>
+                    <span>Mounting Encrypted Stripe Live Card Input…</span>
+                  </div>
+                </div>
+                <div id="square-card-container" style="display:none;">
                   <div class="sdk-loading" style="padding:12px;">
                     <span class="spinner"></span>
                     <span>Mounting Encrypted Square Live Card Input…</span>
                   </div>
                 </div>
+                <div id="anet-card-form" style="display:none;">
+                  <div class="anet-full"><input id="anetCardNum" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="Card Number (•••• •••• •••• ••••)"></div>
+                  <div><input id="anetCardExp" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY"></div>
+                  <div><input id="anetCardCvc" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="CVV / CVC"></div>
+                </div>
               </div>
-              <button type="button" id="sqCardPayBtn" class="btn btn-black btn-block btn-lg" onclick="submitInlineSquareCard()" style="margin-top:2px;">
+              <button type="button" id="sqCardPayBtn" class="btn btn-black btn-block btn-lg" onclick="submitInlinePrimaryCard()" style="margin-top:2px;">
                 <span>🔒 Pay <strong id="sqBtnAmt" style="font-weight:900;">$0.00</strong> Securely</span>
               </button>
               <div id="squareCardAlert" class="co-alert"></div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px; padding-top:9px; border-top:1px solid #edf1f7; font-size:0.75rem; font-weight:600; color:var(--muted);">
-                <span>🛡️ Square Live PCI-DSS Level 1 Tokenization</span>
+                <span id="primaryCardSecurityFooter">🛡️ Stripe Live PCI-DSS Level 1 · 3DS2 Tokenization</span>
                 <span>Instant Capture &amp; SHA-256 Order Passport</span>
               </div>
             </div>
 
             <!-- SUB-RAIL 2: INLINE APPLE PAY & GOOGLE PAY -->
             <div id="sqSubWallets" style="display:none;">
-              <p style="font-size:0.85rem; color:var(--muted); margin:0 0 14px;">
-                Express biometric checkout powered by Square Live Web Payments right on this page.
+              <p id="walletsRailDesc" style="font-size:0.85rem; color:var(--muted); margin:0 0 14px;">
+                Express biometric checkout powered by Stripe Live Payment Request right on this page.
               </p>
               <div id="sqApplePayWrap" style="margin-bottom:10px; display:none;">
                 <button type="button" id="sqApplePayBtn" class="btn btn-block btn-lg" style="background:#000; color:#fff; border-radius:14px;" onclick="submitSquareWallet('apple')">
@@ -730,9 +761,11 @@
     <div id="receiptWorkspace" style="display:none;"></div>
   </main>
 
-  <script src="../assets/siraos-commerce.js?v=13.23"></script>
+  <script src="../assets/siraos-commerce.js?v=13.27"></script>
   <script>
     let paypalSdkLoaded = false, paypalSdkLoading = false, lastRenderedTotal = '';
+    let stripeSdkPromise = null, stripeInstance = null, stripeElements = null, stripeCard = null, stripeMounted = false, stripeMountPromise = null, stripePrButtonMounted = false;
+    let anetSdkPromise = null;
     let squareSdkPromise = null, squarePayments = null, squareCard = null, squareMounted = false, squareMountPromise = null;
     let squareApplePay = null, squareGooglePay = null, walletsInitialized = false;
     let selectedCoin = 'USDT', liveRatesUsd = { USDT: 1, USDC: 1, BTC: 96500, ETH: 3450, SOL: 215 };
@@ -791,8 +824,9 @@
       document.getElementById('coGatewaySubhead').textContent = `${profile.gateways.length} active payment gateways enabled for ${profile.countryName}. Recommended #1 rail highlighted.`;
 
       if (forceResetSelection || !activeGatewayId || !profile.gateways.some(g => g.id === activeGatewayId)) {
-        activeGatewayId = profile.gateways[0]?.id || 'square-card';
+        activeGatewayId = profile.gateways[0]?.id || 'primary-card';
       }
+      syncPrimaryCardTerminalBranding();
 
       const grid = document.getElementById('geoGatewayGrid');
       grid.innerHTML = profile.gateways.map(g => {
@@ -983,7 +1017,7 @@
     function selectPayTab(tab) {
       if (tab === 'paypal') selectGeoGateway('paypal-global', true);
       else if (tab === 'offline') selectGeoGateway('offline-manual', true);
-      else selectGeoGateway('square-card', true);
+      else selectGeoGateway(SiraCommerce.getActivePrimaryGateway() === 'none' ? 'paypal-global' : 'primary-card', true);
     }
 
     let selectedOfflineChannel = 'bank_transfer';
@@ -1003,7 +1037,57 @@
       return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
+    function getPrimaryCardProvider() {
+      return SiraCommerce.getActivePrimaryGateway ? SiraCommerce.getActivePrimaryGateway() : 'stripe';
+    }
+
+    function syncPrimaryCardTerminalBranding() {
+      const p = getPrimaryCardProvider();
+      const titleEl = document.getElementById('primaryTerminalTitle');
+      const brandImg = document.getElementById('primaryBrandImg');
+      const tabCard = document.getElementById('subRailCard');
+      const tabWallets = document.getElementById('subRailWallets');
+      const footerEl = document.getElementById('primaryCardSecurityFooter');
+      const walletsDesc = document.getElementById('walletsRailDesc');
+      const stripeHost = document.getElementById('stripe-card-container');
+      const squareHost = document.getElementById('square-card-container');
+      const anetForm = document.getElementById('anet-card-form');
+
+      if (stripeHost) stripeHost.style.display = p === 'stripe' ? 'block' : 'none';
+      if (squareHost) squareHost.style.display = p === 'square' ? 'block' : 'none';
+      if (anetForm) anetForm.style.display = p === 'authorizeNet' ? 'grid' : 'none';
+
+      if (p === 'stripe') {
+        if (titleEl) titleEl.textContent = 'Direct Inline Stripe Live Terminal & Web3 Settlement';
+        if (brandImg) { brandImg.src = '../media/brand/stripe.svg'; brandImg.alt = 'Stripe'; }
+        if (tabCard) { tabCard.style.display = ''; tabCard.textContent = '💳 Card (Stripe Live)'; }
+        if (tabWallets) tabWallets.style.display = '';
+        if (footerEl) footerEl.textContent = '🛡️ Stripe Live PCI-DSS Level 1 · 3DS2 Tokenization';
+        if (walletsDesc) walletsDesc.textContent = 'Express biometric checkout powered by Stripe Live Payment Request right on this page.';
+      } else if (p === 'square') {
+        if (titleEl) titleEl.textContent = 'Direct Inline Square Live Terminal & Web3 Settlement';
+        if (brandImg) { brandImg.src = '../media/brand/square.svg'; brandImg.alt = 'Square'; }
+        if (tabCard) { tabCard.style.display = ''; tabCard.textContent = '💳 Card (Square Live)'; }
+        if (tabWallets) tabWallets.style.display = '';
+        if (footerEl) footerEl.textContent = '🛡️ Square Live PCI-DSS Level 1 Tokenization';
+        if (walletsDesc) walletsDesc.textContent = 'Express biometric checkout powered by Square Live Web Payments right on this page.';
+      } else if (p === 'authorizeNet') {
+        if (titleEl) titleEl.textContent = 'Direct Inline Authorize.Net Live Terminal & Web3 Settlement';
+        if (brandImg) { brandImg.src = '../media/brand/authorize_net.svg'; brandImg.alt = 'Authorize.Net'; }
+        if (tabCard) { tabCard.style.display = ''; tabCard.textContent = '💳 Card (Authorize.Net Live)'; }
+        if (tabWallets) tabWallets.style.display = 'none';
+        if (footerEl) footerEl.textContent = '🛡️ Authorize.Net Accept.js PCI-DSS Level 1 Encryption';
+      } else {
+        if (titleEl) titleEl.textContent = 'Direct Live Web3 Crypto Settlement';
+        if (tabCard) tabCard.style.display = 'none';
+        if (tabWallets) tabWallets.style.display = 'none';
+      }
+    }
+
     function selectSquareSubRail(rail) {
+      const p = getPrimaryCardProvider();
+      if (p === 'none' && rail !== 'crypto') rail = 'crypto';
+      syncPrimaryCardTerminalBranding();
       document.getElementById('subRailCard').classList.toggle('active', rail === 'card');
       document.getElementById('subRailWallets').classList.toggle('active', rail === 'wallets');
       document.getElementById('subRailCrypto').classList.toggle('active', rail === 'crypto');
@@ -1011,9 +1095,9 @@
       document.getElementById('sqSubWallets').style.display = rail === 'wallets' ? 'block' : 'none';
       document.getElementById('sqSubCrypto').style.display = rail === 'crypto' ? 'block' : 'none';
       if (rail === 'card') {
-        requestAnimationFrame(() => mountSquareInlineCard());
+        requestAnimationFrame(() => mountPrimaryInlineCard());
       }
-      if (rail === 'wallets') mountSquareWallets();
+      if (rail === 'wallets') mountPrimaryWallets();
       if (rail === 'crypto') { renderInlineCryptoGrid(); fetchLiveCryptoRates(); }
     }
 
@@ -1231,8 +1315,250 @@
     }
 
     /* ========================================================================
-       RAIL 1: INLINE SQUARE WEB PAYMENTS SDK (CARD + APPLE PAY + GOOGLE PAY)
+       RAIL 1: DYNAMIC PRIMARY CARD SDK (STRIPE LIVE / SQUARE LIVE / AUTHORIZE.NET)
+       Strictly driven by Admin Dashboard Active Primary Card Gateway (/api/pay/config)
        ======================================================================== */
+    function loadStripeSdk() {
+      if (window.Stripe) return Promise.resolve(window.Stripe);
+      if (stripeSdkPromise) return stripeSdkPromise;
+      stripeSdkPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://js.stripe.com/v3/';
+        s.async = true;
+        s.onload = () => window.Stripe ? resolve(window.Stripe) : reject(new Error('Stripe.js unavailable'));
+        s.onerror = () => reject(new Error('Could not load Stripe.js v3 SDK'));
+        document.head.appendChild(s);
+      });
+      return stripeSdkPromise;
+    }
+
+    async function getStripeLiveInstance() {
+      if (stripeInstance) return stripeInstance;
+      const StripeCtor = await loadStripeSdk();
+      const cfg = SiraCommerce.getLiveGatewayConfig();
+      const pk = cfg?.gateways?.stripe?.publishableKey || SiraCommerce.STRIPE_LIVE_PUBLISHABLE_KEY;
+      if (!pk) throw new Error('Stripe publishable key is not configured.');
+      stripeInstance = StripeCtor(pk);
+      return stripeInstance;
+    }
+
+    async function mountStripeInlineCard() {
+      const badge = document.getElementById('sqMountBadge');
+      const host = document.getElementById('stripe-card-container');
+      const panel = document.getElementById('panelSquareCrypto');
+      const subCard = document.getElementById('sqSubCard');
+      if (!host) return;
+      const isVisible = panel && panel.style.display !== 'none' && subCard && subCard.style.display !== 'none';
+      if (!isVisible) return;
+      if (stripeMounted && stripeCard) {
+        if (badge) { badge.textContent = '● Live Stripe Card Ready'; badge.style.color = 'var(--emerald)'; }
+        return;
+      }
+      if (stripeMountPromise) return stripeMountPromise;
+      stripeMountPromise = (async () => {
+        try {
+          if (badge) { badge.textContent = 'Initializing Stripe Live…'; badge.style.color = '#635BFF'; }
+          const stripe = await getStripeLiveInstance();
+          host.innerHTML = '';
+          stripeElements = stripe.elements();
+          stripeCard = stripeElements.create('card', {
+            hidePostalCode: false,
+            style: {
+              base: {
+                color: '#0f172a',
+                fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif',
+                fontSize: '15px',
+                fontWeight: '600',
+                '::placeholder': { color: '#94a3b8' }
+              },
+              invalid: { color: '#dc2626', iconColor: '#dc2626' }
+            }
+          });
+          stripeCard.mount('#stripe-card-container');
+          stripeCard.on('change', (ev) => {
+            if (ev.error) setAlert('squareCardAlert', ev.error.message, 'err');
+            else setAlert('squareCardAlert', '');
+          });
+          stripeMounted = true;
+          setAlert('squareCardAlert', '');
+          if (badge) { badge.textContent = '● Live Stripe Card Ready'; badge.style.color = 'var(--emerald)'; }
+        } catch (err) {
+          if (badge) { badge.textContent = 'Unavailable'; badge.style.color = 'var(--danger)'; }
+          setAlert('squareCardAlert', `Could not initialize Stripe Live Card input: ${String(err?.message || err)}. Try PayPal Express above.`, 'err');
+        } finally {
+          stripeMountPromise = null;
+        }
+      })();
+      return stripeMountPromise;
+    }
+
+    function loadAnetSdk() {
+      if (window.Accept) return Promise.resolve(window.Accept);
+      if (anetSdkPromise) return anetSdkPromise;
+      anetSdkPromise = new Promise((resolve, reject) => {
+        const cfg = SiraCommerce.getLiveGatewayConfig();
+        const mode = cfg?.gateways?.authorizeNet?.mode === 'sandbox' ? 'sandbox' : 'live';
+        const s = document.createElement('script');
+        s.src = mode === 'sandbox' ? 'https://jstest.authorize.net/v1/Accept.js' : 'https://js.authorize.net/v1/Accept.js';
+        s.async = true;
+        s.onload = () => window.Accept ? resolve(window.Accept) : reject(new Error('Authorize.Net Accept.js unavailable'));
+        s.onerror = () => reject(new Error('Could not load Authorize.Net Accept.js'));
+        document.head.appendChild(s);
+      });
+      return anetSdkPromise;
+    }
+
+    async function mountPrimaryInlineCard() {
+      syncPrimaryCardTerminalBranding();
+      const p = getPrimaryCardProvider();
+      if (p === 'stripe') return mountStripeInlineCard();
+      if (p === 'square') return mountSquareInlineCard();
+      if (p === 'authorizeNet') {
+        const badge = document.getElementById('sqMountBadge');
+        try {
+          if (badge) { badge.textContent = 'Initializing Authorize.Net…'; badge.style.color = 'var(--blue)'; }
+          await loadAnetSdk();
+          if (badge) { badge.textContent = '● Live Authorize.Net Ready'; badge.style.color = 'var(--emerald)'; }
+        } catch (err) {
+          if (badge) { badge.textContent = 'Unavailable'; badge.style.color = 'var(--danger)'; }
+          setAlert('squareCardAlert', String(err?.message || err), 'err');
+        }
+      }
+    }
+
+    async function submitInlinePrimaryCard() {
+      const p = getPrimaryCardProvider();
+      if (p === 'stripe') return submitInlineStripeCard();
+      if (p === 'square') return submitInlineSquareCard();
+      if (p === 'authorizeNet') return submitInlineAnetCard();
+      selectPayTab('paypal');
+    }
+
+    async function submitInlineStripeCard() {
+      setAlert('squareCardAlert', '');
+      const sum = SiraCommerce.getCartSummary();
+      const totalUsd = sum.netUsd;
+      if (!sum.items.length || totalUsd < 1) { setAlert('squareCardAlert', 'Add at least one product to your order first.', 'err'); return; }
+      const b = validateBuyerForDirectRail('squareCardAlert');
+      if (!b) return;
+      if (!stripeCard || !stripeInstance) { await mountStripeInlineCard(); if (!stripeCard || !stripeInstance) return; }
+
+      const btn = document.getElementById('sqCardPayBtn');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner" style="border-color:rgba(255,255,255,0.3); border-top-color:#fff;"></span> Authorizing Live Card with Stripe…`;
+
+      try {
+        const ord = await createWorkerOrder('stripe');
+        const intentRes = await fetch(`${getWorkerApiBase()}/api/pay/stripe/intent`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ref: ord.ref })
+        });
+        const intentData = await intentRes.json().catch(() => ({ ok: false }));
+        if (!intentRes.ok || !intentData.ok || !intentData.clientSecret) {
+          throw new Error(intentData?.decline?.exactMessage || intentData?.error || 'Could not initialize Stripe Live PaymentIntent. Nothing was charged.');
+        }
+
+        const confirmed = await stripeInstance.confirmCardPayment(intentData.clientSecret, {
+          payment_method: {
+            card: stripeCard,
+            billing_details: {
+              name: b.name,
+              email: b.email,
+              address: {
+                country: b.countryCode || 'US',
+                city: b.city || undefined,
+                state: b.state || undefined,
+                postal_code: b.postal || undefined
+              }
+            }
+          }
+        });
+        if (confirmed.error) {
+          setAlert('squareCardAlert', confirmed.error.message || 'Stripe declined this card. Nothing was charged.', 'err');
+          btn.disabled = false; btn.innerHTML = origHtml;
+          return;
+        }
+
+        const piId = confirmed.paymentIntent?.id || intentData.paymentIntentId;
+        const verifyRes = await fetch(`${getWorkerApiBase()}/api/pay/stripe/confirm`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ref: ord.ref, paymentIntentId: piId })
+        });
+        const verifyData = await verifyRes.json().catch(() => ({ ok: false }));
+        if (!verifyRes.ok || !verifyData.ok) {
+          throw new Error(verifyData?.error || 'Stripe confirmation is finalizing — check your email receipt.');
+        }
+
+        await finalizeOrderSuccess({
+          orderCode: ord.ref,
+          captureId: verifyData.transactionId || piId || ord.ref,
+          paidAmount: totalUsd.toFixed(2),
+          payerName: b.name,
+          payerEmail: b.email,
+          country: b.country,
+          provider: verifyData.card?.brand ? `Stripe Live (${verifyData.card.brand} •••• ${verifyData.card.last4})` : 'Stripe Live Card',
+          status: String(verifyData.status || 'PAID').toUpperCase()
+        });
+      } catch (err) {
+        setAlert('squareCardAlert', String(err?.message || err), 'err');
+      } finally {
+        btn.disabled = false; btn.innerHTML = origHtml;
+      }
+    }
+
+    async function submitInlineAnetCard() {
+      setAlert('squareCardAlert', '');
+      const sum = SiraCommerce.getCartSummary();
+      const totalUsd = sum.netUsd;
+      if (!sum.items.length || totalUsd < 1) { setAlert('squareCardAlert', 'Add at least one product to your order first.', 'err'); return; }
+      const b = validateBuyerForDirectRail('squareCardAlert');
+      if (!b) return;
+      const num = (document.getElementById('anetCardNum')?.value || '').replace(/\D/g, '');
+      const expRaw = (document.getElementById('anetCardExp')?.value || '').replace(/\s+/g, '');
+      const [mm, yyRaw] = expRaw.split('/');
+      const cvc = (document.getElementById('anetCardCvc')?.value || '').replace(/\D/g, '');
+      if (num.length < 13 || !mm || !yyRaw || cvc.length < 3) {
+        setAlert('squareCardAlert', 'Enter a valid card number, MM/YY expiry, and CVV.', 'err');
+        return;
+      }
+      const btn = document.getElementById('sqCardPayBtn');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner" style="border-color:rgba(255,255,255,0.3); border-top-color:#fff;"></span> Authorizing via Authorize.Net…`;
+      try {
+        await loadAnetSdk();
+        const cfg = SiraCommerce.getLiveGatewayConfig()?.gateways?.authorizeNet || {};
+        const opaque = await new Promise((resolve, reject) => {
+          window.Accept.dispatchData({
+            authData: { clientKey: cfg.clientKey, apiLoginID: cfg.apiLoginId },
+            cardData: { cardNumber: num, month: mm.padStart(2, '0'), year: yyRaw.length === 2 ? '20' + yyRaw : yyRaw, cardCode: cvc }
+          }, (resp) => {
+            if (resp?.messages?.resultCode === 'Error') reject(new Error(resp.messages.message?.[0]?.text || 'Card tokenization failed'));
+            else resolve(resp.opaqueData);
+          });
+        });
+        const ord = await createWorkerOrder('authorizeNet');
+        const payRes = await fetch(`${getWorkerApiBase()}/api/pay/anet`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ref: ord.ref, dataDescriptor: opaque.dataDescriptor, dataValue: opaque.dataValue, billing: { name: b.name, city: b.city, state: b.state, postal: b.postal, country: b.countryCode } })
+        });
+        const payData = await payRes.json().catch(() => ({ ok: false }));
+        if (!payRes.ok || !payData.ok) throw new Error(payData?.decline?.exactMessage || payData?.error || 'Authorize.Net declined this card.');
+        await finalizeOrderSuccess({
+          orderCode: ord.ref, captureId: payData.transactionId || ord.ref, paidAmount: totalUsd.toFixed(2),
+          payerName: b.name, payerEmail: b.email, country: b.country, provider: 'Authorize.Net Live Card', status: 'PAID'
+        });
+      } catch (err) {
+        setAlert('squareCardAlert', String(err?.message || err), 'err');
+      } finally {
+        btn.disabled = false; btn.innerHTML = origHtml;
+      }
+    }
+
     function loadSquareSdk() {
       if (window.Square) return Promise.resolve(window.Square);
       if (squareSdkPromise) return squareSdkPromise;
@@ -1250,7 +1576,8 @@
     async function getSquarePaymentsInstance() {
       if (squarePayments) return squarePayments;
       const Square = await loadSquareSdk();
-      squarePayments = Square.payments(SiraCommerce.SQUARE_LIVE_APP_ID, SiraCommerce.SQUARE_LIVE_LOC_ID);
+      const sqCfg = SiraCommerce.getLiveGatewayConfig()?.gateways?.square || {};
+      squarePayments = Square.payments(sqCfg.applicationId || SiraCommerce.SQUARE_LIVE_APP_ID, sqCfg.locationId || SiraCommerce.SQUARE_LIVE_LOC_ID);
       return squarePayments;
     }
 
@@ -1424,6 +1751,68 @@
         }
       } finally {
         btn.disabled = false; btn.innerHTML = origHtml;
+      }
+    }
+
+    async function mountPrimaryWallets() {
+      const p = getPrimaryCardProvider();
+      if (p === 'square') return mountSquareWallets();
+      if (p !== 'stripe' || stripePrButtonMounted) return;
+      stripePrButtonMounted = true;
+      const note = document.getElementById('sqWalletNote');
+      const host = document.getElementById('sqGooglePayContainer');
+      try {
+        const stripe = await getStripeLiveInstance();
+        const totalCents = Math.max(100, Math.round(SiraCommerce.cartSubtotalUsd() * 100));
+        const pr = stripe.paymentRequest({
+          country: document.getElementById('coCountry')?.value || 'US',
+          currency: 'usd',
+          total: { label: 'Sir A Studios · siraOS Order', amount: totalCents },
+          requestPayerName: true,
+          requestPayerEmail: true
+        });
+        const canPay = await pr.canMakePayment();
+        if (canPay && host) {
+          const els = stripe.elements();
+          const prBtn = els.create('paymentRequestButton', { paymentRequest: pr, style: { paymentRequestButton: { type: 'buy', theme: 'dark', height: '48px' } } });
+          host.innerHTML = '';
+          prBtn.mount('#sqGooglePayContainer');
+          pr.on('paymentmethod', async (ev) => {
+            try {
+              const ord = await createWorkerOrder('stripe');
+              const intentRes = await fetch(`${getWorkerApiBase()}/api/pay/stripe/intent`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: ord.ref })
+              });
+              const intentData = await intentRes.json();
+              if (!intentData.ok || !intentData.clientSecret) { ev.complete('fail'); return; }
+              const res = await stripe.confirmCardPayment(intentData.clientSecret, { payment_method: ev.paymentMethod.id }, { handleActions: false });
+              if (res.error) { ev.complete('fail'); setAlert('squareWalletAlert', res.error.message, 'err'); return; }
+              ev.complete('success');
+              const verifyRes = await fetch(`${getWorkerApiBase()}/api/pay/stripe/confirm`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ref: ord.ref, paymentIntentId: res.paymentIntent?.id || intentData.paymentIntentId })
+              });
+              const vData = await verifyRes.json().catch(() => ({ ok: false }));
+              await finalizeOrderSuccess({
+                orderCode: ord.ref, captureId: vData.transactionId || intentData.paymentIntentId,
+                paidAmount: SiraCommerce.cartSubtotalUsd().toFixed(2),
+                payerName: ev.payerName || getBuyerDetails().name || 'Customer',
+                payerEmail: ev.payerEmail || getBuyerDetails().email || '',
+                country: getBuyerDetails().country,
+                provider: canPay.applePay ? 'Apple Pay (Stripe Live)' : 'Google Pay / Link (Stripe Live)',
+                status: 'PAID'
+              });
+            } catch (err) {
+              ev.complete('fail');
+              setAlert('squareWalletAlert', String(err?.message || err), 'err');
+            }
+          });
+          if (note) note.textContent = '✓ Express Apple Pay / Google Pay / Link ready via Stripe Live.';
+        } else if (note) {
+          note.textContent = 'Apple Pay requires Safari on macOS/iOS, and Google Pay requires a saved card in Chrome. Use Stripe Live Card or PayPal Express above.';
+        }
+      } catch (_) {
+        if (note) note.textContent = 'Digital wallets are unavailable in this browser session. Use Stripe Live Card or PayPal Express above.';
       }
     }
 
@@ -1608,7 +1997,8 @@
     function loadLivePayPalSdk() {
       if (paypalSdkLoaded || paypalSdkLoading) return;
       paypalSdkLoading = true;
-      const src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(SiraCommerce.PAYPAL_LIVE_CLIENT_ID)}&currency=USD&intent=capture&components=buttons`;
+      const ppClientId = SiraCommerce.getLiveGatewayConfig()?.gateways?.paypal?.clientId || SiraCommerce.PAYPAL_LIVE_CLIENT_ID;
+      const src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(ppClientId)}&currency=USD&intent=capture&components=buttons`;
       const s = document.createElement('script');
       s.src = src; s.async = true;
       s.onload = () => { paypalSdkLoaded = true; paypalSdkLoading = false; renderPayPalMinimalButtons(); };
@@ -2030,7 +2420,10 @@
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
-      await SiraCommerce.loadDatabase();
+      await Promise.all([
+        SiraCommerce.loadDatabase(),
+        SiraCommerce.refreshLiveGatewayConfig(true)
+      ]);
       const savedName = localStorage.getItem('siraos_buyer_name') || '';
       const savedEmail = localStorage.getItem('siraos_buyer_email') || '';
       if (savedName) document.getElementById('buyerName').value = savedName;
@@ -2083,9 +2476,16 @@
         }
       }
 
-      // Pre-download Square SDK silently in background; mount card iframe ONLY when panel is visible!
-      loadSquareSdk().catch(() => {});
-      requestAnimationFrame(() => mountSquareInlineCard());
+      // Pre-load ONLY the Active Primary Card Gateway configured on Admin Dashboard (never Square when Stripe is active!)
+      const activePrimary = getPrimaryCardProvider();
+      if (activePrimary === 'stripe') {
+        loadStripeSdk().catch(() => {});
+      } else if (activePrimary === 'square') {
+        loadSquareSdk().catch(() => {});
+      } else if (activePrimary === 'authorizeNet') {
+        loadAnetSdk().catch(() => {});
+      }
+      requestAnimationFrame(() => mountPrimaryInlineCard());
       loadLivePayPalSdk();
       fetchLiveCryptoRates();
 

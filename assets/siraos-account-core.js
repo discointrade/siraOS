@@ -1282,8 +1282,36 @@
       next.gateways.pricing.enterpriseSeat = Number(document.getElementById('prEnt').value || 99);
       next.gateways.pricing.trialDays = Number(document.getElementById('prTrial').value || 15);
       saveWorkspace(next);
-      await appendAudit(sess.email, `Updated Payment Gateways (primary: ${next.gateways.activePrimary}) & Store Pricing`);
-      toast('✓ Payment Gateway Vault & Pricing saved (write-only secrets masked).');
+      // Immediately sync Active Primary Card Gateway to Cloudflare D1 so online checkout matches Admin Dashboard live!
+      let cloudSynced = false;
+      try {
+        const normPrimary = next.gateways.activePrimary === 'authnet' ? 'authorizeNet' : next.gateways.activePrimary;
+        const syncRes = await fetch(`${API_BASE}/api/owner/gateway-sync`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            activePrimaryGateway: normPrimary,
+            paypalSecondOptionEnabled: Boolean(next.gateways.paypalSecondOption),
+            gateways: {
+              stripe: { enabled: normPrimary === 'stripe', mode: 'live' },
+              square: { enabled: normPrimary === 'square', mode: 'live' },
+              authorizeNet: { enabled: normPrimary === 'authorizeNet', mode: 'live' },
+              paypal: { enabled: Boolean(next.gateways.paypalSecondOption), mode: 'live' },
+              crypto: { enabled: true, mode: 'live' }
+            },
+            publicKeys: {
+              stripe: next.gateways.stripe.pubKey,
+              square: next.gateways.square.appId,
+              paypal: next.gateways.paypal.clientId
+            }
+          })
+        });
+        const sd = await syncRes.json().catch(() => ({ ok: false }));
+        cloudSynced = Boolean(syncRes.ok && sd.ok);
+      } catch (_) {}
+      await appendAudit(sess.email, `Updated Payment Gateways (primary: ${next.gateways.activePrimary}, cloudSynced: ${cloudSynced}) & Store Pricing`);
+      toast(cloudSynced ? '✓ Payment Gateway Vault synced live to Cloudflare Checkout & Store!' : '✓ Payment Gateway Vault saved locally (sign in as admin to sync cloud).');
       renderElevatedWorkspace(sess);
     });
   }
