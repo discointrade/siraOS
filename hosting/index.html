@@ -459,6 +459,18 @@
     const SIRAHOST_EDGE_API = (location.hostname === 'siraosstudio.com' || location.hostname === 'www.siraosstudio.com')
       ? ''
       : 'https://siraosstudio.com';
+
+    const GODADDY_RESELLER = {
+      plid: '603012',
+      brand: 'SiraHost Cloud & SiraDomains',
+      storefrontUrl: 'https://www.secureserver.net/?pl_id=603012',
+      customStorefrontUrl: 'https://domains.siraosstudio.com',
+      buyUrl: (fqdn) => `https://www.secureserver.net/products/domain-registration/find?plid=603012&domainToCheck=${encodeURIComponent(fqdn)}`,
+      bulkUrl: 'https://www.secureserver.net/products/domain-registration/bulk-domain-search?plid=603012',
+      transferUrl: (fqdn) => `https://www.secureserver.net/products/domain-transfer?plid=603012${fqdn ? '&domainToCheck=' + encodeURIComponent(fqdn) : ''}`,
+      emailUrl: 'https://www.secureserver.net/products/professional-email?plid=603012',
+      m365Url: 'https://www.secureserver.net/products/email?plid=603012'
+    };
     const SIRA_THEMES = [
       { id: 'sira-pearl', label: '✦ Sira Pearl Glass' },
       { id: 'sira-obsidian', label: '☾ Sira Obsidian Titanium' },
@@ -556,11 +568,11 @@
       { id: 'cyberpanel-vps', kind: 'hosting', name: 'CyberPanel / HestiaCP / Custom Linux KVM VPS', badge: 'Any 3rd-Party VPS', endpoint: 'https://vps.siraosstudio.com:8090/cloudAPI/', authMode: 'Bearer / API Key', authType: 'bearer', signupUrl: 'https://hetzner.com/cloud', signupLabel: 'Hetzner · Vultr · Contabo · Lightsail VPS →', docsUrl: 'https://cyberpanel.net/docs/', caps: ['Works with Any KVM VPS', 'OpenLiteSpeed / Nginx', 'Full Mail, DNS & SSL'] },
       { id: 'cloudflare-edge', kind: 'hosting', name: 'Cloudflare Global Edge DNS, SSL & Workers API', badge: 'Live Edge Active', endpoint: 'https://api.cloudflare.com/client/v4/user/tokens/verify', authMode: 'Bearer Token', authType: 'bearer', signupUrl: 'https://dash.cloudflare.com/profile/api-tokens', signupLabel: 'Manage Cloudflare API Tokens →', docsUrl: 'https://developers.cloudflare.com/api/', caps: ['Live DNS Zone Sync', 'Universal & 15-Yr Origin SSL', 'WAF & Cache Purge'] },
       { id: 'digitalocean', kind: 'hosting', name: 'DigitalOcean / Vultr / Hetzner Cloud Compute API', badge: 'Cloud VPS Fleet', endpoint: 'https://api.digitalocean.com/v2/account', authMode: 'Bearer Token', authType: 'bearer', signupUrl: 'https://www.digitalocean.com/partners', signupLabel: 'Apply for Cloud VPS Partner Program →', docsUrl: 'https://docs.digitalocean.com/reference/api/', caps: ['1-Click VPS Provisioning', 'Managed Databases', 'Floating IPs & Backups'] },
+      { id: 'godaddy', kind: 'domain', name: 'SiraDomains · GoDaddy Reseller Storefront & Domain API (PLID 603012)', badge: '● LIVE CONNECTED · Primary Registrar', endpoint: 'https://www.secureserver.net/?pl_id=603012', authMode: 'Live Reseller PLID 603012', authType: 'sso-key', signupUrl: 'https://www.secureserver.net/?pl_id=603012', signupLabel: 'Open Live SiraDomains Storefront (PLID 603012) ↗', docsUrl: 'https://reseller.godaddy.com/', caps: ['LIVE PLID 603012 Storefront', 'domains.siraosstudio.com Active', 'Real-Time RDAP Availability', 'Instant ICANN Checkout & M365 Email'] },
       { id: 'resellerclub', kind: 'domain', name: 'ResellerClub (LogicBoxes) Domain Reseller API', badge: 'Top Domain Reseller', endpoint: 'https://httpapi.com/api/domains/available.json', authMode: 'Reseller ID + Key', signupUrl: 'https://www.resellerclub.com/reseller-program', signupLabel: 'Open Branded ResellerClub Domain Account →', docsUrl: 'https://manage.resellerclub.com/kb/node/744', caps: ['500+ Wholesale TLDs', 'Automated NS & DNSSEC', 'White-Label Storefront'] },
       { id: 'namecheap', kind: 'domain', name: 'Namecheap Domain Reseller XML API', badge: 'Top Domain Reseller', endpoint: 'https://api.sandbox.namecheap.com/xml.response', authMode: 'API User + Key', signupUrl: 'https://www.namecheap.com/support/api/intro/', signupLabel: 'Enable Namecheap Reseller API Account →', docsUrl: 'https://www.namecheap.com/support/api/methods/', caps: ['Wholesale Registration', 'Free WHOIS Privacy', 'DNS & SSL Reselling'] },
       { id: 'opensrs', kind: 'domain', name: 'OpenSRS (Tucows) White-Label Registrar API', badge: 'White-Label Wholesale', endpoint: 'https://horizon.opensrs.net:55443/', authMode: 'Reseller Key', signupUrl: 'https://opensrs.com/sign-up/', signupLabel: 'Sign Up for White-Label OpenSRS Registrar →', docsUrl: 'https://domains.opensrs.guide/docs', caps: ['100% Invisible White-Label', 'EPP & Transfers', 'Wholesale Email & SSL'] },
       { id: 'enom', kind: 'domain', name: 'Enom (Tucows) Branded Reseller API', badge: 'White-Label Wholesale', endpoint: 'https://resellertest.enom.com/interface.asp', authMode: 'UID + Token', signupUrl: 'https://www.enom.com/resellers/', signupLabel: 'Open Enom Branded Reseller Account →', docsUrl: 'https://api.enom.com/docs', caps: ['Global TLD Registry', 'NS Glue Records', 'Auto Renewals'] },
-      { id: 'godaddy', kind: 'domain', name: 'GoDaddy Reseller & Domain API', badge: 'Global Registrar API', endpoint: 'https://api.ote-godaddy.com/v1/domains/tlds', authMode: 'SSO Key:Secret', signupUrl: 'https://www.godaddy.com/reseller-program', signupLabel: 'Launch GoDaddy Branded Reseller Program →', docsUrl: 'https://developer.godaddy.com/doc', caps: ['Instant Domain API', 'Turnkey Storefront', 'DNS & SSL API'] },
       { id: 'cloudflare-reg', kind: 'domain', name: 'Cloudflare At-Cost Wholesale Registrar API', badge: 'Zero-Markup Wholesale', endpoint: 'https://api.cloudflare.com/client/v4/user/tokens/verify', authMode: 'Bearer Token', signupUrl: 'https://www.cloudflare.com/products/registrar/', signupLabel: 'Set Up Cloudflare Registrar Account →', docsUrl: 'https://developers.cloudflare.com/registrar/', caps: ['At-Cost ICANN Renewal', '1-Click DNSSEC', 'Anycast NS'] },
       { id: 'namesilo', kind: 'domain', name: 'NameSilo Wholesale Domain Reseller API', badge: 'Wholesale Registrar', endpoint: 'https://www.namesilo.com/api/getAccountBalance', authMode: 'API Key', signupUrl: 'https://www.namesilo.com/account_api.php', signupLabel: 'Create NameSilo Reseller API Account →', docsUrl: 'https://www.namesilo.com/api-reference', caps: ['Low Wholesale Rates', 'Free WHOIS Privacy', 'Bulk Domain API'] }
     ];
@@ -952,6 +964,17 @@
 
     function ensureBillingFields(u) {
       if (!u) return u;
+      u.providerConfigs = u.providerConfigs || {};
+      if (!u.providerConfigs.godaddy || !u.providerConfigs.godaddy.saved) {
+        u.providerConfigs.godaddy = {
+          endpoint: GODADDY_RESELLER.storefrontUrl,
+          username: 'PLID ' + GODADDY_RESELLER.plid,
+          apiKey: 'LIVE-RESELLER-STOREFRONT-603012',
+          customDomain: GODADDY_RESELLER.customStorefrontUrl,
+          saved: true,
+          liveStorefront: true
+        };
+      }
       if (typeof u.autoTopup !== 'boolean') u.autoTopup = false;
       if (typeof u.autoTopupThreshold !== 'number') u.autoTopupThreshold = 15;
       if (typeof u.autoTopupAmount !== 'number') u.autoTopupAmount = 50;
@@ -1328,6 +1351,10 @@
       searchMode: 'ai', // ai | bulk | transfer
       searchYears: 1,
       bulkInput: '',
+      liveDomainResults: null,
+      liveDomainSearching: false,
+      liveDomainError: '',
+      dashDomainQuery: '',
       cartOpen: false,
       promoCode: '',
       appliedPromo: null,
@@ -3084,6 +3111,7 @@
     }
 
     function renderPortal(u) {
+      ensureBillingFields(u);
       const d = activeDomain();
       const isHostingTier = u.tier !== 'domain-only';
       const isWhm = u.tier === 'whm';
@@ -3158,6 +3186,27 @@
             <div class="card"><div class="field-lbl">SECURITY &amp; RECOVERY</div><div style="font-size:1.05rem;font-weight:850;color:${u.securityQuestion ? 'var(--green)' : 'var(--amber)'};">${u.securityQuestion ? '✓ Hardened & Active' : '⚠ First-Login Required'}</div><div style="font-size:11.4px;color:var(--muted);margin-top:3px;">Wallet: ${money(u.walletBalance)}</div></div>
           </div>
 
+          <div class="card" style="background:linear-gradient(115deg,#04132e 0%,#082864 55%,#0052ff 100%);color:#f8fafc;border:1px solid rgba(56,189,248,0.38);">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+              <div>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+                  <span class="pill" style="background:rgba(16,185,129,0.22);color:#6ee7b7;">● LIVE REGISTRAR CONNECTED · SIRADOMAINS (PLID 603012)</span>
+                  <span class="pill" style="background:rgba(255,255,255,0.14);color:#e0f2fe;">REAL-TIME ICANN AVAILABILITY</span>
+                </div>
+                <h3 style="margin:7px 0 3px;font-size:1.18rem;font-weight:900;color:#fff;">Search &amp; Buy a New Domain Instantly — Ready for Hosting or Custom Email</h3>
+                <div style="font-size:12px;color:#dbeafe;">Check real-time availability across <code>.com</code>, <code>.io</code>, <code>.ai</code>, <code>.cloud</code>, <code>.me</code>, <code>.org</code> &amp; <code>.ng</code> and register directly via <strong>SiraHost Cloud &amp; SiraDomains</strong> (<code>domains.siraosstudio.com</code>).</div>
+              </div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                <a class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.28);" href="${esc(GODADDY_RESELLER.storefrontUrl)}" target="_blank" rel="noopener">🌐 Open SiraDomains Store ↗</a>
+                <a class="btn btn-sm" style="background:rgba(16,185,129,0.22);color:#6ee7b7;border-color:rgba(52,211,153,0.4);" href="../account/?tab=custom-email">✉ Custom Domain Email</a>
+              </div>
+            </div>
+            <div style="display:flex;gap:9px;flex-wrap:wrap;">
+              <input id="dashDomSearchIn" class="input" style="flex:1 1 260px;background:rgba(255,255,255,0.96);color:#0f172a;border:none;font-weight:600;" placeholder="Search your next domain (e.g. mybrand.com, acme.ai, johndoe.me)..." value="${esc(ui.dashDomainQuery || ui.searchQuery)}" onkeydown="if(event.key==='Enter')window._sh.dashSearchDomain()" />
+              <button class="btn btn-live" onclick="window._sh.dashSearchDomain()">${ui.liveDomainSearching ? '⏳ Checking Live Registry…' : '🔍 Check Live Availability & Buy →'}</button>
+            </div>
+          </div>
+
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
               <div>
@@ -3165,9 +3214,9 @@
                 <div style="font-size:12px;color:var(--muted);">Click any domain for full SiraPanel, Cloudflare SSL Keys, Live DNS Zone Editor, SiraMail Suite, or SiraSEO Submission.</div>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <input id="quickAddDom" class="input" style="width:215px;" placeholder="Add domain (e.g. brand.com)" />
+                <input id="quickAddDom" class="input" style="width:215px;" placeholder="Add existing domain (e.g. brand.com)" />
                 <button class="btn btn-live btn-sm" onclick="window._sh.quickAddDomain()">+ Add Domain Live</button>
-                <button class="btn btn-primary btn-sm" onclick="window._sh.setTab('store')">✨ AI Domain Search</button>
+                <button class="btn btn-primary btn-sm" onclick="window._sh.setTab('store')">✨ Domain Store &amp; Plans</button>
               </div>
             </div>
             <div class="domain-deck">${u.domains.map(renderDomainCard).join('')}</div>
@@ -3468,35 +3517,75 @@
         `;
       } else if (ui.tab === 'store') {
         const aiResults = generateAiDomainResults(ui.searchQuery || 'mybrand', ui.searchYears);
+        const liveRes = ui.liveDomainResults;
+        const mult = ui.searchYears === 10 ? 8.0 : ui.searchYears === 5 ? 4.4 : ui.searchYears === 2 ? 1.9 : 1;
         const cats = ['All', 'Cloud Web', 'WordPress', 'VPS Servers', 'Dedicated Servers', 'WHM Reseller', 'App & K8s', 'Email & Storage'];
         bodyHtml = `
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
               <div>
-                <span class="pill pill-green">✨ SIRA-AI DOMAIN INTELLIGENCE ENGINE · 14 GLOBAL TLDS</span>
-                <h2 style="margin:6px 0 2px;font-size:1.25rem;font-weight:900;">AI-Powered Domain Search, Bulk Finder &amp; Transfers</h2>
-                <div style="font-size:12.2px;color:var(--muted);">Describe your business or enter keywords — AI generates high-scoring brandable names with instant multi-year pricing (1–10 Years), auto-wired to <code>ns1/ns2.sirahost.cloud</code>.</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                  <span class="pill pill-green">● LIVE REGISTRAR: SIRADOMAINS (GODADDY PLID 603012)</span>
+                  <span class="pill pill-blue">REAL-TIME RDAP + DNS AVAILABILITY</span>
+                </div>
+                <h2 style="margin:6px 0 2px;font-size:1.25rem;font-weight:900;">Live Domain Search, Instant Purchase, Bulk Finder &amp; Transfers</h2>
+                <div style="font-size:12.2px;color:var(--muted);">Search real-time ICANN availability and complete instant purchase through your branded <strong>SiraHost Cloud &amp; SiraDomains</strong> storefront (<code>domains.siraosstudio.com</code>) or add directly to SiraHost Checkout.</div>
               </div>
-              <div class="seg">
-                <button class="${ui.searchMode === 'ai' ? 'active' : ''}" onclick="window._sh.setSearchMode('ai')">✨ AI Finder</button>
-                <button class="${ui.searchMode === 'bulk' ? 'active' : ''}" onclick="window._sh.setSearchMode('bulk')">📋 Bulk Search</button>
-                <button class="${ui.searchMode === 'transfer' ? 'active' : ''}" onclick="window._sh.setSearchMode('transfer')">🔁 Transfer In</button>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <a class="btn btn-live btn-sm" href="${esc(GODADDY_RESELLER.storefrontUrl)}" target="_blank" rel="noopener">🛒 Full SiraDomains Storefront ↗</a>
+                <div class="seg">
+                  <button class="${ui.searchMode === 'ai' ? 'active' : ''}" onclick="window._sh.setSearchMode('ai')">✨ Live Search</button>
+                  <button class="${ui.searchMode === 'bulk' ? 'active' : ''}" onclick="window._sh.setSearchMode('bulk')">📋 Bulk Search</button>
+                  <button class="${ui.searchMode === 'transfer' ? 'active' : ''}" onclick="window._sh.setSearchMode('transfer')">🔁 Transfer In</button>
+                </div>
               </div>
             </div>
 
             ${ui.searchMode === 'ai' ? `
               <div style="display:grid;grid-template-columns:1fr 160px auto;gap:9px;margin-bottom:14px;">
-                <input id="domSearchInput" class="input" placeholder="Enter brand name or business idea (e.g. eye clinic lagos, apexcloud, fintech)" value="${esc(ui.searchQuery)}" onkeydown="if(event.key==='Enter')window._sh.searchDom()" />
+                <input id="domSearchInput" class="input" placeholder="Enter domain or brand name (e.g. apexcloud.com, myfamily.me, eyeclinic)" value="${esc(ui.searchQuery)}" onkeydown="if(event.key==='Enter')window._sh.searchDom()" />
                 <select class="select" onchange="window._sh.setSearchYears(Number(this.value))">
                   <option value="1" ${ui.searchYears === 1 ? 'selected' : ''}>1 Year Term</option>
                   <option value="2" ${ui.searchYears === 2 ? 'selected' : ''}>2 Years (-5%)</option>
                   <option value="5" ${ui.searchYears === 5 ? 'selected' : ''}>5 Years (-12%)</option>
                   <option value="10" ${ui.searchYears === 10 ? 'selected' : ''}>10 Years (-20%)</option>
                 </select>
-                <button class="btn btn-primary" onclick="window._sh.searchDom()">✨ AI Generate &amp; Search</button>
+                <button class="btn btn-primary" onclick="window._sh.searchDom()">${ui.liveDomainSearching ? '⏳ Checking Live…' : '🔍 Check Live Availability'}</button>
               </div>
+              ${ui.liveDomainError ? `<div class="card-alt" style="margin-bottom:12px;border-color:rgba(245,158,11,0.45);font-size:12px;color:var(--amber);">⚠ ${esc(ui.liveDomainError)} — showing instant purchase links below.</div>` : ''}
+              ${liveRes && Array.isArray(liveRes.results) && liveRes.results.length ? `
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                  <div style="font-size:12.2px;font-weight:800;">Live Registry Results for <code>${esc(liveRes.query)}</code> <span style="color:var(--muted);font-weight:600;">(Verified in ${liveRes.latencyMs || 0}ms via RDAP + Cloudflare DNS)</span></div>
+                  <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.buyUrl(liveRes.query))}" target="_blank" rel="noopener">Open All Extensions on SiraDomains ↗</a>
+                </div>
+                <div class="grid-2" style="margin-bottom:16px;">
+                  ${liveRes.results.map((r) => {
+                    const yrPrice = Number(((r.priceUsd || 12.99) * mult).toFixed(2));
+                    const isAvail = r.status === 'available';
+                    const isTaken = r.status === 'taken';
+                    return `
+                      <div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-color:${isAvail ? 'rgba(16,185,129,0.45)' : isTaken ? 'rgba(239,68,68,0.25)' : 'var(--border)'};">
+                        <div style="min-width:0;">
+                          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                            <strong style="font-size:14.4px;">${esc(r.fqdn)}</strong>
+                            <span class="pill ${isAvail ? 'pill-green' : isTaken ? 'pill-red' : 'pill-amber'}">${isAvail ? '✓ AVAILABLE LIVE' : isTaken ? '✕ REGISTERED' : 'CHECK LIVE'}</span>
+                          </div>
+                          <div style="font-size:11.2px;color:var(--muted);margin-top:3px;">Source: ${esc(r.source)} · Free WHOIS Privacy &amp; DNSSEC · Ready for siraCloud Custom Email</div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;">
+                          <div style="text-align:right;"><strong>$${yrPrice.toFixed(2)}</strong><div style="font-size:10.3px;color:var(--muted);">${ui.searchYears} yr${ui.searchYears > 1 ? 's' : ''}</div></div>
+                          ${isTaken
+                            ? `<a class="btn btn-sm" href="${esc(r.transferUrl || GODADDY_RESELLER.transferUrl(r.fqdn))}" target="_blank" rel="noopener">🔁 Transfer ↗</a>`
+                            : `<a class="btn btn-live btn-sm" href="${esc(r.buyUrl || GODADDY_RESELLER.buyUrl(r.fqdn))}" target="_blank" rel="noopener">🛒 Buy Now ↗</a><button class="btn btn-primary btn-sm" onclick="window._sh.cartDomain('${esc(r.fqdn)}',${yrPrice},${ui.searchYears})">+ Bag</button>`}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+              <div style="font-size:11.6px;font-weight:800;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;">✨ AI Brandable Suggestions (1-Click SiraDomains Checkout or SiraHost Bag)</div>
               <div class="grid-2">
-                ${aiResults.slice(0, 16).map((r) => `
+                ${aiResults.slice(0, 12).map((r) => `
                   <div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-color:${r.kind === 'ai' ? 'rgba(10,132,255,0.28)' : 'var(--border)'};">
                     <div style="min-width:0;">
                       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -3505,21 +3594,29 @@
                       </div>
                       <div style="font-size:11.2px;color:var(--muted);margin-top:3px;">AI Brand Score: <strong>${r.score}/100</strong> · ${ui.searchYears}-Yr Reg · Free WHOIS &amp; DNSSEC</div>
                     </div>
-                    <div style="display:flex;align-items:center;gap:9px;flex-shrink:0;">
+                    <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
                       <div style="text-align:right;"><strong>$${r.price.toFixed(2)}</strong><div style="font-size:10.5px;color:var(--muted);">${ui.searchYears} yr${ui.searchYears > 1 ? 's' : ''}</div></div>
-                      <button class="btn btn-primary btn-sm" onclick="window._sh.cartDomain('${esc(r.fqdn)}',${r.price},${ui.searchYears})">+ Add</button>
+                      <a class="btn btn-live btn-sm" href="${esc(GODADDY_RESELLER.buyUrl(r.fqdn))}" target="_blank" rel="noopener">Buy ↗</a>
+                      <button class="btn btn-primary btn-sm" onclick="window._sh.cartDomain('${esc(r.fqdn)}',${r.price},${ui.searchYears})">+ Bag</button>
                     </div>
                   </div>
                 `).join('')}
               </div>
             ` : ui.searchMode === 'bulk' ? `
               <textarea id="bulkArea" class="textarea" style="min-height:110px;margin-bottom:10px;" placeholder="Enter up to 20 domains (one per line, e.g. myclinic.com, myclinic.ng, myclinic.org)">${esc(ui.bulkInput)}</textarea>
-              <button class="btn btn-primary btn-sm" onclick="window._sh.runBulkSearch()">Check Availability &amp; Bulk Add</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="window._sh.runBulkSearch()">Check Availability &amp; Bulk Add</button>
+                <a class="btn btn-live btn-sm" href="${esc(GODADDY_RESELLER.bulkUrl)}" target="_blank" rel="noopener">🚀 Open Live Bulk Domain Registration (PLID 603012) ↗</a>
+              </div>
             ` : `
-              <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:9px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:9px;margin-bottom:10px;">
                 <input id="trDom" class="input" placeholder="Domain to transfer (e.g. yourbrand.com)" />
                 <input id="trEpp" class="input" placeholder="EPP / Transfer Auth Code" />
                 <button class="btn btn-coral" onclick="window._sh.cartTransfer()">Transfer ($12.99 + 1 Free Yr)</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <button class="btn btn-live btn-sm" onclick="window._sh.openResellerTransfer()">🔁 Transfer Directly via SiraDomains (PLID 603012) ↗</button>
+                <a class="btn btn-sm" href="${esc(GODADDY_RESELLER.emailUrl)}" target="_blank" rel="noopener">✉ Buy Professional Email / Microsoft 365 ↗</a>
               </div>
             `}
           </div>
@@ -4489,7 +4586,37 @@
       setPlanCat(c) { ui.planCat = c; render(); },
       setSearchMode(m) { ui.searchMode = m; render(); },
       setSearchYears(y) { ui.searchYears = y; render(); },
-      searchDom() { ui.searchQuery = document.getElementById('domSearchInput')?.value || ''; render(); },
+      async searchDom(overrideQuery) {
+        const q = String(overrideQuery !== undefined ? overrideQuery : (document.getElementById('domSearchInput')?.value || ui.searchQuery || '')).trim();
+        ui.searchQuery = q;
+        if (!q || q.length < 2) { render(); return; }
+        ui.liveDomainSearching = true;
+        ui.liveDomainError = '';
+        render();
+        try {
+          const resp = await fetch(`${SIRAHOST_EDGE_API}/api/sirahost/domain-availability?q=${encodeURIComponent(q)}&tlds=com,net,org,io,ai,co,app,cloud,me,store,dev,ng`);
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) throw new Error(data.error || ('HTTP ' + resp.status));
+          ui.liveDomainResults = data;
+          showToast(`✓ Checked ${data.results.length} domains live in ${data.latencyMs}ms (PLID 603012 ready)`);
+        } catch (err) {
+          ui.liveDomainError = String(err && err.message || 'Live availability check unavailable');
+        } finally {
+          ui.liveDomainSearching = false;
+          render();
+        }
+      },
+      dashSearchDomain() {
+        const q = (document.getElementById('dashDomSearchIn')?.value || '').trim();
+        ui.dashDomainQuery = q;
+        ui.tab = 'store';
+        ui.searchMode = 'ai';
+        window._sh.searchDom(q || 'mybrand');
+      },
+      openResellerTransfer() {
+        const dom = (document.getElementById('trDom')?.value || '').trim().toLowerCase();
+        window.open(GODADDY_RESELLER.transferUrl(dom), '_blank', 'noopener');
+      },
       runBulkSearch() {
         ui.bulkInput = document.getElementById('bulkArea')?.value || '';
         const list = ui.bulkInput.split(/[\n,]+/).map((x) => x.trim().toLowerCase()).filter((x) => x.includes('.')).slice(0, 20);

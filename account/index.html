@@ -173,6 +173,7 @@
             </div>
             <div style="display:flex;flex-direction:column;gap:4px;">
               <button type="button" class="acc-nav-btn active" data-mtab="overview">Account Overview</button>
+              <button type="button" class="acc-nav-btn" data-mtab="custom-email">✉ Custom Domain Email</button>
               <button type="button" class="acc-nav-btn" data-mtab="licenses">Licenses &amp; Software</button>
               <button type="button" class="acc-nav-btn" data-mtab="orders">Order History</button>
               <button type="button" class="acc-nav-btn" data-mtab="profile">Profile &amp; Security</button>
@@ -205,10 +206,16 @@
                 <h3 style="margin:0 0 12px;font-size:1.15rem;">Quick Downloads &amp; Activation</h3>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
                   <a class="btn btn-primary btn-sm" href="https://github.com/discointrade/siraOS/releases/download/v10.0-lts/siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso">⬇ Download siraOS 10 Kibo (10.0.7 LTS) ISO</a>
+                  <button type="button" class="btn btn-emerald btn-sm" id="mBtnOpenCustomEmail">✉ Set Up Custom Domain Email (Buy or Connect)</button>
+                  <a class="btn btn-outline btn-sm" href="../hosting/">🌐 SiraHost Control Panel</a>
                   <a class="btn btn-outline btn-sm" href="../onepassport/">Launch ONE Passport</a>
                   <a class="btn btn-outline btn-sm" href="../pricing/#suites">Explore Cloud &amp; Studio Suites</a>
                 </div>
               </div>
+            </div>
+
+            <div class="member-pane" id="mpane-custom-email" style="display:none;">
+              <div id="mCustomEmailMount"></div>
             </div>
 
             <div class="member-pane" id="mpane-licenses" style="display:none;">
@@ -307,7 +314,7 @@
 
   <script src="../assets/siraos-commerce.js?v=13.22"></script>
   <script src="../assets/siraos-platform-ui.js?v=13.22"></script>
-  <script src="../assets/siraos-account-core.js?v=10.20"></script>
+  <script src="../assets/siraos-account-core.js?v=10.21"></script>
   <script>
     document.getElementById('accMenuToggle')?.addEventListener('click', () => {
       document.getElementById('mainNav')?.classList.toggle('open');

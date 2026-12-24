@@ -12,6 +12,320 @@
   const DEFAULT_ID_HASH = 'c4a92cebc1eb6b65c4f17b4e0d12a5d02c315711225a5609da9e16850fdf176f';
   const DEFAULT_CRED_HASH = '0fc7527f6151eaf514cbdc0bebd89e52ef7783964523cdef88c8ccb30e4225a6';
   const API_BASE = 'https://sir-a-studio-payments.discointrade-378.workers.dev';
+  const EDGE_API = (location.hostname === 'siraosstudio.com' || location.hostname === 'www.siraosstudio.com') ? '' : 'https://siraosstudio.com';
+  const GODADDY_RESELLER = {
+    plid: '603012',
+    brand: 'SiraHost Cloud & SiraDomains',
+    storefrontUrl: 'https://www.secureserver.net/?pl_id=603012',
+    customStorefrontUrl: 'https://domains.siraosstudio.com',
+    buyUrl: (fqdn) => `https://www.secureserver.net/products/domain-registration/find?plid=603012&domainToCheck=${encodeURIComponent(fqdn)}`,
+    transferUrl: (fqdn) => `https://www.secureserver.net/products/domain-transfer?plid=603012&domainToCheck=${encodeURIComponent(fqdn)}`,
+    emailUrl: 'https://www.secureserver.net/products/email?plid=603012'
+  };
+
+  /* ---------- Apple iCloud+ / Microsoft 365-Style Custom Domain Email Engine ---------- */
+  const customEmailState = {
+    subTab: 'buy', // buy | own
+    query: '',
+    searching: false,
+    searchResults: [],
+    searchLatency: 0,
+    searchError: '',
+    selectedDomain: '',
+    verifyingDomain: ''
+  };
+
+  function customDomStorageKey(email) {
+    return 'siraos_custom_email_domains_v1::' + String(email || 'guest').toLowerCase();
+  }
+  function loadCustomEmailDomains(email) {
+    try {
+      const arr = JSON.parse(localStorage.getItem(customDomStorageKey(email)) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+  function saveCustomEmailDomains(email, list) {
+    try { localStorage.setItem(customDomStorageKey(email), JSON.stringify(list)); } catch (_) {}
+  }
+
+  function renderCustomEmailStudio(mountEl, sess) {
+    if (!mountEl || !sess) return;
+    const domains = loadCustomEmailDomains(sess.email);
+    if (!customEmailState.selectedDomain && domains.length) customEmailState.selectedDomain = domains[0].domain;
+    const activeDom = domains.find((d) => d.domain === customEmailState.selectedDomain) || domains[0] || null;
+
+    mountEl.innerHTML = `
+      <div class="acc-panel-card" style="margin-bottom:18px;background:linear-gradient(125deg,#04132e 0%,#082864 58%,#0052ff 100%);color:#ffffff;border:none;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;">
+          <div style="max-width:640px;">
+            <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="acc-pill" style="background:rgba(16,185,129,0.22);color:#6ee7b7;">● SIRACLOUD+ CUSTOM DOMAIN EMAIL</span>
+              <span class="acc-pill" style="background:rgba(255,255,255,0.16);color:#e0f2fe;">POWERED BY SIRADOMAINS (PLID 603012)</span>
+            </div>
+            <h3 style="margin:0 0 6px;font-size:1.35rem;color:#ffffff;">Personalize Your siraCloud Mail with Your Own Domain</h3>
+            <p style="margin:0;font-size:0.86rem;color:rgba(235,244,255,0.9);line-height:1.55;">
+              Use a custom email address like <code>you@yourdomain.com</code> across siraOS, Sir A Mail, and Hide My Email — just like Apple iCloud+ &amp; Microsoft 365 Custom Domain Email. Buy a new domain directly below or connect up to 5 domains you already own.
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-white-glow btn-sm" href="${esc(GODADDY_RESELLER.storefrontUrl)}" target="_blank" rel="noopener">🛒 SiraDomains Storefront ↗</a>
+            <a class="btn btn-glass-light btn-sm" href="../hosting/">🌐 SiraHost Control Panel</a>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
+          <button type="button" class="btn btn-sm ${customEmailState.subTab === 'buy' ? 'btn-white-glow' : 'btn-glass-light'}" data-cem-tab="buy">🛒 Buy a New Domain for Email</button>
+          <button type="button" class="btn btn-sm ${customEmailState.subTab === 'own' ? 'btn-white-glow' : 'btn-glass-light'}" data-cem-tab="own">🌐 Use a Domain I Already Own (${domains.length}/5)</button>
+        </div>
+      </div>
+
+      ${customEmailState.subTab === 'buy' ? `
+        <div class="acc-panel-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <h3 style="margin:0;font-size:1.14rem;">Search &amp; Buy Your Custom Email Domain Live</h3>
+              <div style="font-size:0.82rem;color:var(--muted);margin-top:2px;">Real-time RDAP + Cloudflare DNS availability across <code>.com</code>, <code>.me</code>, <code>.io</code>, <code>.ai</code>, <code>.cloud</code>, <code>.org</code> &amp; <code>.ng</code> with instant registration via <strong>SiraHost Cloud &amp; SiraDomains</strong> (<code>domains.siraosstudio.com</code>).</div>
+            </div>
+            <a class="btn btn-outline btn-sm" href="${esc(GODADDY_RESELLER.emailUrl)}" target="_blank" rel="noopener">Microsoft 365 / Pro Email Plans ↗</a>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+            <input id="cemBuyQuery" type="text" placeholder="Type your name, family, or business (e.g. johndoe.me, smithfamily.com, apex.ai)" value="${esc(customEmailState.query)}" style="flex:1 1 260px;padding:11px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:0.9rem;">
+            <button type="button" class="btn btn-primary btn-sm" id="cemBuySearchBtn">${customEmailState.searching ? '⏳ Checking Live Registry…' : '🔍 Check Availability & Buy →'}</button>
+          </div>
+          ${customEmailState.searchError ? `<div class="acc-row-card" style="background:#fff7ed;border-color:#fed7aa;color:#9a3412;font-size:0.82rem;">⚠ ${esc(customEmailState.searchError)}</div>` : ''}
+          ${customEmailState.searchResults.length ? `
+            <div style="font-size:0.8rem;color:var(--muted);font-weight:700;margin-bottom:10px;">
+              Live ICANN Registry Results for <code>${esc(customEmailState.query)}</code> (${customEmailState.searchLatency}ms)
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;">
+              ${customEmailState.searchResults.map((r) => {
+                const isAvail = r.status === 'available';
+                const isTaken = r.status === 'taken';
+                return `
+                  <div style="padding:14px 16px;border-radius:16px;border:1px solid ${isAvail ? '#a7f3d0' : 'rgba(0,20,53,0.1)'};background:${isAvail ? '#f0fdf9' : '#f8fafd'};display:flex;flex-direction:column;gap:8px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                      <strong style="font-size:0.98rem;color:#001435;">${esc(r.fqdn)}</strong>
+                      <span class="acc-pill ${isAvail ? 'ok' : ''}" style="${isTaken ? 'background:#fee2e2;color:#991b1b;' : ''}">${isAvail ? '✓ AVAILABLE' : isTaken ? '✕ REGISTERED' : 'CHECK LIVE'}</span>
+                    </div>
+                    <div style="font-size:0.78rem;color:var(--muted);">Custom Email: <code>you@${esc(r.fqdn)}</code> · <strong>$${Number(r.priceUsd || 12.99).toFixed(2)}/yr</strong></div>
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:2px;">
+                      ${isTaken
+                        ? `<a class="btn btn-outline btn-sm" href="${esc(r.transferUrl || GODADDY_RESELLER.transferUrl(r.fqdn))}" target="_blank" rel="noopener">🔁 Transfer Domain ↗</a>`
+                        : `<a class="btn btn-primary btn-sm" href="${esc(r.buyUrl || GODADDY_RESELLER.buyUrl(r.fqdn))}" target="_blank" rel="noopener">🛒 Buy Domain Now ↗</a><button type="button" class="btn btn-outline btn-sm" data-cem-adopt="${esc(r.fqdn)}">+ Set Up Email</button>`}
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          ` : `<div class="acc-empty-box"><strong>Find your personal or brand email domain</strong><p>Search any name above to verify real-time availability, register it through SiraDomains (PLID 603012), and connect it to your siraCloud Mail &amp; Hide My Email.</p></div>`}
+        </div>
+      ` : `
+        <div class="acc-panel-card" style="margin-bottom:16px;">
+          <h3 style="margin:0 0 8px;font-size:1.12rem;">Connect a Domain You Already Own (Up to 5 Domains)</h3>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;">
+            <input id="cemOwnInput" type="text" placeholder="Enter your domain (e.g. myfamily.com, siraosstudio.com)" style="flex:1 1 230px;padding:10px 13px;border:1px solid #cbd5e1;border-radius:12px;font-size:0.88rem;">
+            <select id="cemOwnScope" style="padding:10px 12px;border:1px solid #cbd5e1;border-radius:12px;font-size:0.86rem;">
+              <option value="personal">Personal (Only You)</option>
+              <option value="family">Family &amp; Team (Up to 5 Members)</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="cemAddOwnBtn">+ Add Domain</button>
+          </div>
+          ${domains.length ? `
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+              ${domains.map((d) => `<button type="button" class="btn btn-sm ${activeDom?.domain === d.domain ? 'btn-navy' : 'btn-outline'}" data-cem-pick="${esc(d.domain)}">${d.verified ? '● ' : '○ '}@${esc(d.domain)} (${d.addresses.length})</button>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+
+        ${activeDom ? `
+          <div class="acc-panel-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+              <div>
+                <h3 style="margin:0;font-size:1.16rem;">@${esc(activeDom.domain)} <span class="acc-pill ${activeDom.verified ? 'ok' : ''}" style="margin-left:6px;">${activeDom.verified ? '✓ DNS VERIFIED LIVE' : 'AWAITING DNS RECORDS'}</span></h3>
+                <div style="font-size:0.8rem;color:var(--muted);margin-top:3px;">${activeDom.scope === 'family' ? 'Family / Team Sharing (5 members)' : 'Personal Account'} · Default Send-As: <code>${esc(activeDom.defaultAddress)}</code></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-emerald btn-sm" id="cemVerifyBtn">${customEmailState.verifyingDomain === activeDom.domain ? '⏳ Verifying Live DNS…' : '⚡ Verify Live DNS'}</button>
+                <button type="button" class="btn btn-outline btn-sm" style="color:#b91c1c;" id="cemRemoveDomBtn">Remove Domain</button>
+              </div>
+            </div>
+
+            <div style="padding:14px;border-radius:14px;background:#f8fafd;border:1px solid rgba(0,20,53,0.08);margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                <strong style="font-size:0.88rem;">Custom Email Addresses (${activeDom.addresses.length}/5)</strong>
+                <label style="font-size:0.8rem;font-weight:700;cursor:pointer;"><input type="checkbox" id="cemCatchAllChk" ${activeDom.catchAll ? 'checked' : ''}> Enable Catch-All (Receive mail sent to any @${esc(activeDom.domain)})</label>
+              </div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;">
+                ${activeDom.addresses.map((a) => `<span class="acc-pill" style="gap:6px;font-family:monospace;">${esc(a)} ${activeDom.defaultAddress === a ? '<strong style="color:#047857;">DEFAULT</strong>' : `<button type="button" data-cem-def="${esc(a)}" style="border:0;background:none;color:#0052ff;font-weight:800;cursor:pointer;padding:0;font-size:0.72rem;">Set Default</button>`} ${activeDom.addresses.length > 1 ? `<button type="button" data-cem-deladdr="${esc(a)}" style="border:0;background:none;color:#b91c1c;font-weight:800;cursor:pointer;padding:0;">✕</button>` : ''}</span>`).join('')}
+              </div>
+              <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
+                <input id="cemNewAddrIn" type="text" placeholder="alias (e.g. alex, billing, family)" style="padding:8px 11px;border:1px solid #cbd5e1;border-radius:10px;font-size:0.84rem;width:200px;">
+                <span style="font-family:monospace;font-size:0.86rem;color:var(--muted);">@${esc(activeDom.domain)}</span>
+                <button type="button" class="btn btn-primary btn-sm" id="cemAddAddrBtn">+ Add Email Address</button>
+              </div>
+            </div>
+
+            <div style="font-size:0.86rem;font-weight:800;margin-bottom:8px;color:#001435;">Required DNS Records (Add in SiraHost DNS, GoDaddy, or Cloudflare)</div>
+            <div style="display:grid;gap:7px;">
+              ${[
+                { t: 'TXT (Verify)', h: '@', v: activeDom.verifyToken, ok: activeDom.dnsCheck?.txtVerified },
+                { t: 'MX (Pri 10)', h: '@', v: 'mbox.freehostia.com', ok: activeDom.dnsCheck?.mxReady },
+                { t: 'MX (Pri 20)', h: '@', v: 'mx02.mail.siraosstudio.com', ok: activeDom.dnsCheck?.mxReady },
+                { t: 'TXT (SPF)', h: '@', v: 'v=spf1 include:spf.freehostia.com include:_spf.siraosstudio.com ~all', ok: activeDom.dnsCheck?.spfReady },
+                { t: 'CNAME (DKIM)', h: 'sira1._domainkey', v: 'sira1.dkim.siraosstudio.com', ok: activeDom.dnsCheck?.dkimReady },
+                { t: 'TXT (DMARC)', h: '_dmarc', v: `v=DMARC1; p=quarantine; rua=mailto:${activeDom.defaultAddress}`, ok: activeDom.dnsCheck?.dmarcReady }
+              ].map((rec) => `
+                <div class="acc-row-card" style="margin:0;padding:9px 13px;font-size:0.8rem;">
+                  <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;">
+                    <span class="acc-pill ${rec.ok ? 'ok' : ''}" style="margin-right:6px;">${rec.ok ? '✓ ' : ''}${esc(rec.t)}</span>
+                    <strong>${esc(rec.h)}</strong> → <code style="word-break:break-all;">${esc(rec.v)}</code>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" data-cem-copy="${esc(rec.v)}">Copy</button>
+                </div>
+              `).join('')}
+            </div>
+            ${activeDom.dnsCheck ? `<div style="margin-top:10px;font-size:0.8rem;color:var(--muted);">Last Verified: <strong>${esc(new Date(activeDom.dnsCheck.checkedAt).toLocaleString())}</strong> · Detected Mail Provider: <strong>${esc(activeDom.dnsCheck.mailProvider)}</strong>${activeDom.dnsCheck.mxRecords?.length ? ' · Live MX: <code>' + esc(activeDom.dnsCheck.mxRecords.join(', ')) + '</code>' : ''}</div>` : ''}
+          </div>
+        ` : `<div class="acc-empty-box"><strong>No custom email domains connected yet</strong><p>Add a domain you already own above, or switch to "Buy a New Domain for Email" to register one instantly via SiraDomains (PLID 603012).</p></div>`}
+      `}
+    `;
+
+    mountEl.querySelectorAll('[data-cem-tab]').forEach((b) => {
+      b.addEventListener('click', () => {
+        customEmailState.subTab = b.dataset.cemTab;
+        renderCustomEmailStudio(mountEl, sess);
+      });
+    });
+
+    const doBuySearch = async () => {
+      const q = (mountEl.querySelector('#cemBuyQuery')?.value || '').trim();
+      if (q.length < 2) { toast('Enter at least 2 characters to search.'); return; }
+      customEmailState.query = q;
+      customEmailState.searching = true;
+      customEmailState.searchError = '';
+      renderCustomEmailStudio(mountEl, sess);
+      try {
+        const res = await fetch(`${EDGE_API}/api/sirahost/domain-availability?q=${encodeURIComponent(q)}&tlds=com,me,io,ai,cloud,org,net,co,app,ng`);
+        const d = await res.json().catch(() => ({}));
+        if (!res.ok || !d.ok) throw new Error(d.error || ('HTTP ' + res.status));
+        customEmailState.searchResults = d.results || [];
+        customEmailState.searchLatency = d.latencyMs || 0;
+        toast(`✓ Checked ${customEmailState.searchResults.length} domains live!`);
+      } catch (err) {
+        customEmailState.searchError = String(err && err.message || 'Live availability check unavailable');
+      } finally {
+        customEmailState.searching = false;
+        renderCustomEmailStudio(mountEl, sess);
+      }
+    };
+    mountEl.querySelector('#cemBuySearchBtn')?.addEventListener('click', doBuySearch);
+    mountEl.querySelector('#cemBuyQuery')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') doBuySearch(); });
+
+    const adoptDomain = (rawDom, scope) => {
+      const dom = String(rawDom || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
+      if (!dom || !/^[a-z0-9-]+(\.[a-z]{2,12})+$/.test(dom)) { toast('Enter a valid domain (e.g. mybrand.com).'); return; }
+      const list = loadCustomEmailDomains(sess.email);
+      if (list.some((x) => x.domain === dom)) {
+        customEmailState.selectedDomain = dom;
+        customEmailState.subTab = 'own';
+        renderCustomEmailStudio(mountEl, sess);
+        return;
+      }
+      if (list.length >= 5) { toast('Maximum 5 custom email domains per siraCloud account.'); return; }
+      const localPart = (sess.email || 'hello').split('@')[0].replace(/[^a-z0-9._-]/gi, '').toLowerCase() || 'hello';
+      const token = `sira-cloud-verify=${Math.abs(dom.split('').reduce((a, c) => ((a << 5) - a + c.charCodeAt(0)) | 0, 7)).toString(36)}${Date.now().toString(36).slice(-4)}`;
+      list.unshift({ domain: dom, scope: scope || 'personal', verifyToken: token, addresses: [`${localPart}@${dom}`], defaultAddress: `${localPart}@${dom}`, catchAll: false, verified: false });
+      saveCustomEmailDomains(sess.email, list);
+      customEmailState.selectedDomain = dom;
+      customEmailState.subTab = 'own';
+      toast(`✓ Connected @${dom} — add the DNS records & click Verify Live DNS.`);
+      renderCustomEmailStudio(mountEl, sess);
+    };
+
+    mountEl.querySelectorAll('[data-cem-adopt]').forEach((b) => {
+      b.addEventListener('click', () => adoptDomain(b.dataset.cemAdopt, 'personal'));
+    });
+    mountEl.querySelector('#cemAddOwnBtn')?.addEventListener('click', () => {
+      adoptDomain(mountEl.querySelector('#cemOwnInput')?.value, mountEl.querySelector('#cemOwnScope')?.value);
+    });
+    mountEl.querySelectorAll('[data-cem-pick]').forEach((b) => {
+      b.addEventListener('click', () => { customEmailState.selectedDomain = b.dataset.cemPick; renderCustomEmailStudio(mountEl, sess); });
+    });
+    mountEl.querySelector('#cemVerifyBtn')?.addEventListener('click', async () => {
+      if (!activeDom) return;
+      customEmailState.verifyingDomain = activeDom.domain;
+      renderCustomEmailStudio(mountEl, sess);
+      try {
+        const r = await fetch(`${EDGE_API}/api/sirahost/verify-email-dns?domain=${encodeURIComponent(activeDom.domain)}&token=${encodeURIComponent(activeDom.verifyToken)}`);
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.ok) throw new Error(d.error || 'DNS verification failed');
+        const list = loadCustomEmailDomains(sess.email).map((x) => x.domain === activeDom.domain ? {
+          ...x,
+          verified: Boolean(d.verified),
+          dnsCheck: { checkedAt: d.checkedAt || new Date().toISOString(), mxReady: d.mxReady, spfReady: d.spfReady, dkimReady: d.dkimReady, dmarcReady: d.dmarcReady, txtVerified: d.txtVerified, mailProvider: d.mailProvider, mxRecords: d.records?.mx || [] }
+        } : x);
+        saveCustomEmailDomains(sess.email, list);
+        toast(d.verified ? `✓ @${activeDom.domain} verified live (${d.mailProvider})!` : `DNS checked — add MX & SPF records then verify again.`);
+      } catch (err) {
+        toast('DNS verification error: ' + String(err && err.message || err));
+      } finally {
+        customEmailState.verifyingDomain = '';
+        renderCustomEmailStudio(mountEl, sess);
+      }
+    });
+    mountEl.querySelector('#cemRemoveDomBtn')?.addEventListener('click', () => {
+      if (!activeDom) return;
+      const next = loadCustomEmailDomains(sess.email).filter((x) => x.domain !== activeDom.domain);
+      saveCustomEmailDomains(sess.email, next);
+      customEmailState.selectedDomain = next[0]?.domain || '';
+      toast(`Removed @${activeDom.domain}.`);
+      renderCustomEmailStudio(mountEl, sess);
+    });
+    mountEl.querySelector('#cemCatchAllChk')?.addEventListener('change', (e) => {
+      if (!activeDom) return;
+      const next = loadCustomEmailDomains(sess.email).map((x) => x.domain === activeDom.domain ? { ...x, catchAll: e.target.checked } : x);
+      saveCustomEmailDomains(sess.email, next);
+      toast(`${e.target.checked ? 'Enabled' : 'Disabled'} Catch-All for @${activeDom.domain}`);
+    });
+    mountEl.querySelector('#cemAddAddrBtn')?.addEventListener('click', () => {
+      if (!activeDom) return;
+      const lp = (mountEl.querySelector('#cemNewAddrIn')?.value || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+      if (!lp) return;
+      const full = `${lp}@${activeDom.domain}`;
+      const next = loadCustomEmailDomains(sess.email).map((x) => {
+        if (x.domain !== activeDom.domain || x.addresses.includes(full) || x.addresses.length >= 5) return x;
+        return { ...x, addresses: [...x.addresses, full] };
+      });
+      saveCustomEmailDomains(sess.email, next);
+      toast(`✓ Added ${full}`);
+      renderCustomEmailStudio(mountEl, sess);
+    });
+    mountEl.querySelectorAll('[data-cem-def]').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (!activeDom) return;
+        const next = loadCustomEmailDomains(sess.email).map((x) => x.domain === activeDom.domain ? { ...x, defaultAddress: b.dataset.cemDef } : x);
+        saveCustomEmailDomains(sess.email, next);
+        toast(`Default Send-As set to ${b.dataset.cemDef}`);
+        renderCustomEmailStudio(mountEl, sess);
+      });
+    });
+    mountEl.querySelectorAll('[data-cem-deladdr]').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (!activeDom) return;
+        const next = loadCustomEmailDomains(sess.email).map((x) => {
+          if (x.domain !== activeDom.domain) return x;
+          const filtered = x.addresses.filter((a) => a !== b.dataset.cemDeladdr);
+          return { ...x, addresses: filtered, defaultAddress: filtered.includes(x.defaultAddress) ? x.defaultAddress : filtered[0] };
+        });
+        saveCustomEmailDomains(sess.email, next);
+        renderCustomEmailStudio(mountEl, sess);
+      });
+    });
+    mountEl.querySelectorAll('[data-cem-copy]').forEach((b) => {
+      b.addEventListener('click', () => {
+        navigator.clipboard?.writeText(b.dataset.cemCopy);
+        toast('✓ Copied DNS record!');
+      });
+    });
+  }
 
   /* ---------- Pure SHA-256 (Web Crypto + Fallback) ---------- */
   async function sha256Hex(str) {
@@ -505,6 +819,18 @@
     const pfComp = document.getElementById('mProfCompany');
     if (pfName) pfName.value = sess.name || '';
     if (pfComp) pfComp.value = sess.company || '';
+
+    const cemMount = document.getElementById('mCustomEmailMount');
+    if (cemMount && activeMemberTab === 'custom-email') {
+      renderCustomEmailStudio(cemMount, sess);
+    }
+    const openCemBtn = document.getElementById('mBtnOpenCustomEmail');
+    if (openCemBtn) {
+      openCemBtn.onclick = () => {
+        activeMemberTab = 'custom-email';
+        renderMemberWorkspace(sess);
+      };
+    }
   }
 
   /* ---------- Stealth Online siraOS Executive Control Center (All 7 Native + Cloud Modules!) ---------- */
@@ -519,7 +845,8 @@
       { id: 'users', label: '5. Users, Licenses & AppPool' },
       { id: 'gov', label: '6. Public Governance & Security' },
       { id: 'audit', label: '7. SHA-256 Audit & Backup' },
-      { id: 'telemetry', label: '8. Downloads, Installs & AI Self-Heal' }
+      { id: 'telemetry', label: '8. Downloads, Installs & AI Self-Heal' },
+      { id: 'custom-email', label: '9. Custom Domain Email & SiraDomains' }
     ];
 
     mount.innerHTML = `
@@ -567,7 +894,21 @@
     document.getElementById('ctrlSignOutBtn')?.addEventListener('click', () => {
       setSession(null);
       toast('Signed out cleanly.');
-      renderPage();
+      // Support deep-links like ../account/?tab=custom-email&domain=example.com
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const reqTab = sp.get('tab');
+      const reqDom = sp.get('domain');
+      if (reqTab === 'custom-email') {
+        activeMemberTab = 'custom-email';
+        activeCtrlTab = 'custom-email';
+      }
+      if (reqDom) {
+        customEmailState.query = reqDom;
+      }
+    } catch (_) {}
+
+    renderPage();
     });
 
     const body = document.getElementById('ctrlBodyMount');
@@ -578,6 +919,7 @@
     else if (activeCtrlTab === 'users') renderUsersTab(body, ws, sess);
     else if (activeCtrlTab === 'gov') renderGovernanceTab(body, ws, sess);
     else if (activeCtrlTab === 'telemetry') renderTelemetryTab(body, ws, sess);
+    else if (activeCtrlTab === 'custom-email') renderCustomEmailStudio(body, sess);
     else renderAuditTab(body, ws, sess);
   }
 
@@ -1326,7 +1668,21 @@
       if (!res.ok) { showErr(res.error); return; }
       formSi.reset();
       toast('✓ Signed in cleanly.');
-      renderPage();
+      // Support deep-links like ../account/?tab=custom-email&domain=example.com
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const reqTab = sp.get('tab');
+      const reqDom = sp.get('domain');
+      if (reqTab === 'custom-email') {
+        activeMemberTab = 'custom-email';
+        activeCtrlTab = 'custom-email';
+      }
+      if (reqDom) {
+        customEmailState.query = reqDom;
+      }
+    } catch (_) {}
+
+    renderPage();
     });
 
     formReg?.addEventListener('submit', async (e) => {
@@ -1341,7 +1697,21 @@
       if (!res.ok) { showErr(res.error); return; }
       formReg.reset();
       toast('✓ Sir A Account created & signed in.');
-      renderPage();
+      // Support deep-links like ../account/?tab=custom-email&domain=example.com
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const reqTab = sp.get('tab');
+      const reqDom = sp.get('domain');
+      if (reqTab === 'custom-email') {
+        activeMemberTab = 'custom-email';
+        activeCtrlTab = 'custom-email';
+      }
+      if (reqDom) {
+        customEmailState.query = reqDom;
+      }
+    } catch (_) {}
+
+    renderPage();
     });
 
     // Member tabs & profile save
@@ -1356,7 +1726,21 @@
     document.getElementById('mSignOutBtn')?.addEventListener('click', () => {
       setSession(null);
       toast('Signed out.');
-      renderPage();
+      // Support deep-links like ../account/?tab=custom-email&domain=example.com
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const reqTab = sp.get('tab');
+      const reqDom = sp.get('domain');
+      if (reqTab === 'custom-email') {
+        activeMemberTab = 'custom-email';
+        activeCtrlTab = 'custom-email';
+      }
+      if (reqDom) {
+        customEmailState.query = reqDom;
+      }
+    } catch (_) {}
+
+    renderPage();
     });
 
     document.getElementById('mProfileForm')?.addEventListener('submit', (e) => {
@@ -1369,6 +1753,20 @@
       toast('✓ Account profile updated.');
       renderMemberWorkspace(s);
     });
+
+    // Support deep-links like ../account/?tab=custom-email&domain=example.com
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const reqTab = sp.get('tab');
+      const reqDom = sp.get('domain');
+      if (reqTab === 'custom-email') {
+        activeMemberTab = 'custom-email';
+        activeCtrlTab = 'custom-email';
+      }
+      if (reqDom) {
+        customEmailState.query = reqDom;
+      }
+    } catch (_) {}
 
     renderPage();
   });
