@@ -220,7 +220,7 @@
               Loading your branded <strong>SiraHost Cloud &amp; SiraDomains</strong> catalog right inside siraOS.
             </div>
           </div>
-          <iframe class="sdlb-iframe" id="sdlbIframe" title="SiraDomains Branded Storefront" allow="payment; clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <iframe class="sdlb-iframe" id="sdlbIframe" title="SiraDomains Branded Storefront" allow="payment; clipboard-read; clipboard-write; accelerometer" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
         <div class="sdlb-footer">
           <div>
