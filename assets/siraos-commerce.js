@@ -2411,23 +2411,39 @@
         window.addEventListener(ev, unlockVideosOnGesture, { once: true, passive: true });
       });
 
-      // Single clean IntersectionObserver: pre-rolls 420px before entering view, pauses cleanly when >420px offscreen
+      // Single clean IntersectionObserver: hero plays immediately; below-the-fold videos debounce 110ms
+      // so fast scrolling past 7 videos NEVER triggers synchronous VP8/H.264 keyframe decode stalls mid-scroll!
       if ('IntersectionObserver' in window) {
         const containerToVideo = new Map();
+        const playTimers = new WeakMap();
+        const scheduleSafePlay = (v) => {
+          const prev = playTimers.get(v);
+          if (prev) clearTimeout(prev);
+          if (v.id === 'heroLiveBgVideo') {
+            safePlay(v);
+            return;
+          }
+          playTimers.set(v, setTimeout(() => {
+            playTimers.delete(v);
+            if (visibleVideos.has(v) && !document.hidden) safePlay(v);
+          }, 110));
+        };
         const vio = new IntersectionObserver((entries) => {
           entries.forEach(en => {
             const list = containerToVideo.get(en.target) || [];
             list.forEach((v) => {
               if (en.isIntersecting && !document.hidden) {
                 visibleVideos.add(v);
-                safePlay(v);
+                scheduleSafePlay(v);
               } else {
                 visibleVideos.delete(v);
+                const prev = playTimers.get(v);
+                if (prev) { clearTimeout(prev); playTimers.delete(v); }
                 if (!v.paused) { try { v.pause(); } catch (_) {} }
               }
             });
           });
-        }, { rootMargin: '60px 0px 60px 0px', threshold: 0.01 });
+        }, { rootMargin: '40px 0px 40px 0px', threshold: 0.02 });
         bgVideos.forEach((v) => {
           const hostEl = v.closest('section, .stack-card, .hero-slider-wrap') || v.parentElement || v;
           if (!containerToVideo.has(hostEl)) {
