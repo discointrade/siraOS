@@ -2369,22 +2369,22 @@
         if (bkpRes.status === 'fulfilled' && bkpRes.value?.ok) {
           const b = bkpRes.value;
           fs.backups = Array.isArray(b.backups) ? b.backups : [];
-          fs.autoSchedule = b.autoSchedule || 'Daily Automatic Snapshot (Webroot + MySQL 8.4)';
-          fs.lastAutoBackup = fs.backups[0]?.createdAt || new Date().toISOString().slice(0, 10);
+          fs.autoSchedule = b.autoSchedule || 'Automatic Daily 24h Freehostia Files + MySQL Snapshot';
+          fs.lastAutoBackup = fs.backups[0]?.date || new Date().toISOString().slice(0, 10);
           // Mirror real Freehostia backup archive list locally into SiraHost store!
           if (fs.backups.length) {
             cp.backups = fs.backups.map((item) => ({
-              id: item.name,
-              kind: item.kindLabel || (item.kind === 'auto' ? 'Auto Daily Full Backup (Files + MySQL)' : item.kind === 'database' ? 'Live MySQL 8.4 SQL Dump' : item.kind === 'files' ? 'Live Webroot Files Backup' : 'Full Live Freehostia Backup'),
-              sizeMb: Number((Number(item.size || 0) / 1048576).toFixed(2)),
-              date: String(item.createdAt || '').slice(0, 16).replace('T', ' '),
+              id: item.filename || item.id,
+              kind: item.kind || 'Live Freehostia Snapshot',
+              sizeMb: Number(item.sizeMb ?? (Number(item.sizeBytes || 0) / 1048576).toFixed(2)),
+              date: String(item.date || '').slice(0, 20),
               liveFreehostia: true,
               restorable: Boolean(item.restorable)
             }));
             mutated = true;
           }
           if (b.autoTriggeredNow) {
-            pushAudit(u, `Auto-backed up live Freehostia site & MySQL for ${d.domain} (${fs.backups[0]?.name || 'daily archive'})`, 'files');
+            pushAudit(u, `Auto-backed up live Freehostia site & MySQL for ${d.domain} (${fs.backups[0]?.filename || 'daily archive'})`, 'files');
             mutated = true;
           }
         }
@@ -2470,7 +2470,7 @@
         const data = await res.json().catch(() => ({}));
         if (res.ok && data && (data.token || data.ok)) return true;
         const errTxt = String(data?.error || data?.message || '').toLowerCase();
-        if (errTxt && (errTxt.includes('wrong password') || errTxt.includes('incorrect password') || errTxt.includes('invalid password') || errTxt.includes('invalid credentials') && res.status === 401 && data.accountExists)) {
+        if (errTxt && !errTxt.includes('no account') && !errTxt.includes('not found') && (errTxt.includes('password') || errTxt.includes('credential') || errTxt.includes('locked') || errTxt.includes('verify'))) {
           return true;
         }
       } catch (_) {}
@@ -3659,7 +3659,7 @@
                   <div class="fh-live-stat">
                     <div style="font-size:10px;font-weight:800;letter-spacing:0.06em;color:#fde68a;text-transform:uppercase;">DAILY AUTO-BACKUP VAULT</div>
                     <div style="font-size:13px;font-weight:850;color:#fff;margin-top:4px;">${fs.backups?.length ? `${fs.backups.length} Live Archive${fs.backups.length > 1 ? 's' : ''}` : `${cp.backups?.length || 1} Mirrored`}</div>
-                    <div style="font-size:11.2px;color:#cbd5e1;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${latestBkp ? esc(latestBkp.name || latestBkp.id) : 'Auto-Backup Scheduled'}</div>
+                    <div style="font-size:11.2px;color:#cbd5e1;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${latestBkp ? esc(latestBkp.filename || latestBkp.id || latestBkp.name) : 'Auto-Backup Scheduled'}</div>
                   </div>
                 </div>
               </div>
@@ -3991,24 +3991,30 @@
                   <button class="btn btn-sm" ${fs.backupCreating ? 'disabled' : ''} onclick="window._sh.createLiveFreehostiaBackup('${d.id}','database')">🗄 Live MySQL 8.4 Dump (.sql)</button>
                 </div>
                 ${fs.backupsLoading && !liveList.length ? '<div class="card-alt" style="font-size:12.4px;color:var(--muted);">⏳ Syncing live Freehostia backup archives &amp; checking daily auto-backup…</div>' : ''}
-                ${liveList.length ? liveList.map((b) => `
+                ${liveList.length ? liveList.map((b) => {
+                  const fn = b.filename || b.id || b.name || '';
+                  const isAuto = Boolean(b.auto) || /^auto-/i.test(fn);
+                  const isDb = /\.sql$/i.test(fn) || /mysql|database|sql/i.test(String(b.kind || '')) && !isAuto && !/files/i.test(String(b.kind || ''));
+                  const isFiles = !isAuto && !isDb && /files/i.test(String(b.kind || ''));
+                  const sizeLabel = b.sizeMb ? (Number(b.sizeMb).toFixed(2) + ' MB') : fmtBytes(b.sizeBytes || b.size || 0);
+                  return `
                   <div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:9px;font-size:12.4px;">
                     <div style="min-width:0;flex:1 1 260px;">
                       <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-                        <span class="pill ${b.kind === 'auto' ? 'pill-green' : b.kind === 'database' ? 'pill-blue' : 'pill-amber'}">${b.kind === 'auto' ? '⚡ AUTO DAILY' : b.kind === 'database' ? '🗄 SQL DUMP' : b.kind === 'files' ? '📁 FILES ZIP' : '💾 FULL ZIP'}</span>
-                        <code style="font-weight:780;font-size:12.5px;">${esc(b.name)}</code>
+                        <span class="pill ${isAuto ? 'pill-green' : isDb ? 'pill-blue' : 'pill-amber'}">${isAuto ? '⚡ AUTO DAILY' : isDb ? '🗄 SQL DUMP' : isFiles ? '📁 FILES ZIP' : '💾 FULL ZIP'}</span>
+                        <code style="font-weight:780;font-size:12.5px;">${esc(fn)}</code>
                       </div>
                       <div style="font-size:11.2px;color:var(--muted);margin-top:4px;">
-                        ${esc(b.kindLabel || 'Live Freehostia Snapshot')} · <strong>${esc(fmtBytes(b.size || 0))}</strong> · Created: ${esc(b.createdAt || '')} · Mirrored in SiraHost Local Vault
+                        ${esc(b.kind || 'Live Freehostia Snapshot')} · <strong>${esc(sizeLabel)}</strong> · Created: ${esc(b.date || '')} · Mirrored in SiraHost Local Vault
                       </div>
                     </div>
                     <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                      <button class="btn btn-primary btn-sm" onclick="window._sh.downloadLiveFreehostiaBackup('${d.id}','${esc(b.name)}')">⬇ Download Real File</button>
-                      ${b.restorable ? `<button class="btn btn-live btn-sm" ${fs.backupRestoring === b.name ? 'disabled' : ''} onclick="window._sh.restoreLiveFreehostiaBackup('${d.id}','${esc(b.name)}')">${fs.backupRestoring === b.name ? '⏳ Restoring…' : '♻ Restore'}</button>` : ''}
-                      <button class="btn btn-danger btn-sm" onclick="window._sh.deleteLiveFreehostiaBackup('${d.id}','${esc(b.name)}')">🗑</button>
+                      <button class="btn btn-primary btn-sm" onclick="window._sh.downloadLiveFreehostiaBackup('${d.id}','${esc(fn)}')">⬇ Download Real File</button>
+                      ${b.restorable ? `<button class="btn btn-live btn-sm" ${fs.backupRestoring === fn ? 'disabled' : ''} onclick="window._sh.restoreLiveFreehostiaBackup('${d.id}','${esc(fn)}')">${fs.backupRestoring === fn ? '⏳ Restoring…' : '♻ Restore'}</button>` : ''}
+                      <button class="btn btn-danger btn-sm" onclick="window._sh.deleteLiveFreehostiaBackup('${d.id}','${esc(fn)}')">🗑</button>
                     </div>
                   </div>
-                `).join('') : mirroredList.map((b) => `
+                `; }).join('') : mirroredList.map((b) => `
                   <div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:12.4px;">
                     <div><code>${esc(b.id)}</code><div style="font-size:11px;color:var(--muted);margin-top:2px;">${esc(b.kind)} · ${b.sizeMb} MB · ${esc(b.date)} · Local SiraHost Mirror</div></div>
                     <button class="btn btn-sm" onclick="window._sh.loadLiveFreehostiaBackups('${d.id}',true)">↻ Sync Live Download</button>
@@ -4049,12 +4055,14 @@
                 </div>
                 <div style="display:flex;flex-direction:column;gap:11px;">
                   ${liveRows.map((row) => {
-                    const pct = Math.max(2, Math.min(100, Math.round((Number(row.mb || 0) / Math.max(0.01, totalMb)) * 100)));
+                    const rowBytes = Number(row.bytes ?? (Number(row.mb || 0) * 1048576));
+                    const totalBytesRef = Number(ac.totalBytes || (totalMb * 1048576) || 1);
+                    const pct = Math.max(1, Math.min(100, Math.round((rowBytes / Math.max(1, totalBytesRef)) * 100)));
                     return `
                       <div class="card-alt">
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.4px;">
                           <span><code>${esc(row.path)}</code> <span style="font-size:11px;color:var(--muted);">(${row.files} files)</span></span>
-                          <strong>${row.mb} MB (${pct}%)</strong>
+                          <strong>${esc(fmtBytes(rowBytes))} (${pct}%)</strong>
                         </div>
                         <div class="sg-disk-bar"><div class="sg-disk-fill" style="width:${pct}%;"></div></div>
                       </div>
@@ -4113,7 +4121,7 @@
               ${isFh ? `
                 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
                   <span class="pill pill-green">● LIVE MYSQL ${esc(fs?.dbInfo?.version || '8.4')} · ${esc(fs?.dbInfo?.database || 'joeowi_uniqueyeclinic')}</span>
-                  ${['SHOW TABLES', 'SELECT id, name, city, phone FROM uec_branches', 'SELECT id, sku, name, category, price_ngn FROM uec_inventory LIMIT 12', 'SELECT COUNT(*) AS total_inventory FROM uec_inventory'].map((preset) => `<button type="button" class="btn btn-sm" style="font-size:11px;padding:4px 9px;" onclick="document.getElementById('cpSqlIn').value='${preset.replace(/'/g,"\\'")}';window._sh.cpRunSql('${d.id}')">${esc(preset.slice(0, 36))}${preset.length > 36 ? '…' : ''}</button>`).join('')}
+                  ${['SHOW TABLES', 'SELECT id, name, state, phone, hours FROM uec_branches', 'SELECT id, sku, description, category, quantity, unit_price FROM uec_inventory LIMIT 12', 'SELECT COUNT(*) AS total_inventory FROM uec_inventory'].map((preset) => `<button type="button" class="btn btn-sm" style="font-size:11px;padding:4px 9px;" onclick="document.getElementById('cpSqlIn').value='${preset.replace(/'/g,"\\'")}';window._sh.cpRunSql('${d.id}')">${esc(preset.slice(0, 36))}${preset.length > 36 ? '…' : ''}</button>`).join('')}
                 </div>
               ` : ''}
               <textarea id="cpSqlIn" class="textarea" style="min-height:110px;font-family:var(--mono);font-size:12.2px;">${isFh ? (fs?.lastSql || 'SHOW TABLES') : 'SHOW TABLES; SELECT COUNT(*) AS active_rows FROM users;'}</textarea>
@@ -4859,7 +4867,7 @@
                             <td><code style="font-weight:780;color:var(--accent);">${esc(t.name)}</code></td>
                             <td>${esc(t.engine || 'InnoDB')}</td>
                             <td><strong>${Number(t.rows || 0).toLocaleString()}</strong></td>
-                            <td>${Number(t.sizeKb || 0).toFixed(1)} KB</td>
+                            <td>${esc(fmtBytes(t.totalBytes || (Number(t.sizeKb || 0) * 1024)))}</td>
                             <td><button class="btn btn-sm" onclick="window._sh.inspectLiveDbTable('${d.id}','${esc(t.name)}')">🔍 Inspect Rows</button></td>
                           </tr>
                         `).join('')}
@@ -7535,10 +7543,10 @@
           const cp = ensureDomainCpanel(d);
           if (fs.backups.length) {
             cp.backups = fs.backups.map((item) => ({
-              id: item.name,
-              kind: item.kindLabel || item.kind,
-              sizeMb: Number((Number(item.size || 0) / 1048576).toFixed(2)),
-              date: String(item.createdAt || '').slice(0, 16).replace('T', ' '),
+              id: item.filename || item.id,
+              kind: item.kind || 'Live Freehostia Snapshot',
+              sizeMb: Number(item.sizeMb ?? (Number(item.sizeBytes || 0) / 1048576).toFixed(2)),
+              date: String(item.date || '').slice(0, 20),
               liveFreehostia: true,
               restorable: Boolean(item.restorable)
             }));
@@ -7561,9 +7569,11 @@
         const res = await freehostiaFsFetch(d, 'action=backup-create', { method: 'POST', body: { type: kind || 'full' } });
         fs.backupCreating = false;
         if (res && res.ok) {
-          pushAudit(curUser(), 'Generated live Freehostia backup ' + (res.backup?.name || kind) + ' for ' + d.domain, 'files');
+          const createdName = res.filename || res.backup?.filename || res.backup?.id || kind;
+          if (Array.isArray(res.backups)) fs.backups = res.backups;
+          pushAudit(curUser(), 'Generated live Freehostia backup ' + createdName + ' for ' + d.domain, 'files');
           saveStore();
-          showToast('✓ Live Freehostia backup created & mirrored: ' + (res.backup?.name || 'Ready!'));
+          showToast('✓ Live Freehostia backup created & mirrored: ' + createdName);
           await window._sh.loadLiveFreehostiaBackups(domId, false);
         } else {
           showToast('⚠ ' + ((res && res.error) || 'Failed to generate live backup'));
@@ -7586,7 +7596,7 @@
         const fs = getLiveFsState(d.domain);
         fs.backupRestoring = filename;
         render();
-        const res = await freehostiaFsFetch(d, 'action=backup-restore', { method: 'POST', body: { file: filename } });
+        const res = await freehostiaFsFetch(d, 'action=backup-restore', { method: 'POST', body: { filename } });
         fs.backupRestoring = '';
         if (res && res.ok) {
           pushAudit(curUser(), 'Restored live Freehostia files from backup ' + filename + ' (' + (res.restoredFiles || 0) + ' files)', 'files');
@@ -7601,7 +7611,7 @@
         const d = curUser()?.domains.find((x) => x.id === domId);
         if (!isFreehostiaDomain(d)) return;
         if (!confirm('Delete backup archive "' + filename + '" from Freehostia vault?')) return;
-        const res = await freehostiaFsFetch(d, 'action=backup-delete', { method: 'POST', body: { file: filename } });
+        const res = await freehostiaFsFetch(d, 'action=backup-delete', { method: 'POST', body: { filename } });
         if (res && res.ok) {
           pushAudit(curUser(), 'Deleted Freehostia backup archive ' + filename, 'files');
           saveStore();
