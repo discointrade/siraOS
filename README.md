@@ -1,34 +1,46 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25105582.svg)](https://doi.org/10.5281/zenodo.25105582)
 
-![siraOS 10 Kibo (10.0.7 LTS) Sovereign Ecosystem Banner](./assets/siraos-ecosystem-banner.png)
+![siraOS 10 Kibo (10.0.7 LTS · Build r333) Sovereign Ecosystem Banner](./assets/siraos-ecosystem-banner.png)
 
-# siraOS 10 Kibo (`10.0.7 LTS · Build r325`)
+# siraOS 10 Kibo (`10.0.7 LTS · Build r333`)
 
-**Linux 7.0-Based POSIX Workstation Operating System with Pure C++20/GTK4 Desktop (`0%` Electron), 4-Stage Nyquist Liquid Glass, Tri-Engine Sovereign Browser (`SiraEngine™ 2.0` + `CEF 158` + Mozilla `Gecko 162` Financial Vault), Post-Quantum `SQOV-1024`, Offline Local AI & Vulkan 1.4**
+**Linux 7.0-Based POSIX Workstation Operating System · Pure C++20/GTK4 Desktop Shell (`0%` Electron) · Tri-Engine Hybrid Sir A Browser (`SiraEngine™ 2.0` + Upstream `CEF 158` + Isolated Mozilla `Gecko 162` Financial Environment) · On-Device Local AI (`llama.cpp` / ONNX) · `106` Cataloged Applications**
 
-**Created, Owned & Architected by [Nosakhare Alex Usiomoifo (Sir A)](https://siraosstudio.com/founder/)** — Founder of **Sir A Studios.** & **NT Network Solutions.** (Benin City heritage · Abuja, Nigeria · Global Operations)
+**Created & Architected by [Nosakhare Alex Usiomoifo (Sir A)](https://siraosstudio.com/founder/)** — Founder of **Sir A Studios.** & **NT Network Solutions.** (Benin City heritage · Abuja, Nigeria · Global Operations)
 
 [![Official Website](https://img.shields.io/badge/Official_Website-siraosstudio.com-003087?style=for-the-badge)](https://siraosstudio.com/)
-[![Latest Release](https://img.shields.io/badge/Release-siraOS_10_Kibo_(10.0.7_LTS)-15803d?style=for-the-badge)](https://github.com/discointrade/siraOS/releases/tag/v10.0-lts)
+[![Latest Release](https://img.shields.io/badge/Release-siraOS_10_Kibo_(10.0.7_LTS_r333)-15803d?style=for-the-badge)](https://github.com/discointrade/siraOS/releases/tag/v10.0-lts)
 [![Architecture Provenance](https://img.shields.io/badge/Architecture-Original_vs_Inherited-0f766e?style=for-the-badge)](#architecture-provenance-original-vs-inherited-components)
-[![QA Certified](https://img.shields.io/badge/siraos--qa-40%2F40_PASS_(99.9%2F100)-059669?style=for-the-badge)](#reproducible-verification--cryptographic-audit)
-[![Ed25519 Sealed](https://img.shields.io/badge/Ed25519_Integrity-183%2F183_Verified-0f766e?style=for-the-badge)](#reproducible-verification--cryptographic-audit)
-[![Wikidata siraOS](https://img.shields.io/badge/Wikidata_siraOS-Q142464120-006699?style=for-the-badge)](https://www.wikidata.org/wiki/Q142464120)
-[![Wikidata Founder](https://img.shields.io/badge/Wikidata_Founder-Q142464121-006699?style=for-the-badge)](https://www.wikidata.org/wiki/Q142464121)
+[![Internal Conformance](https://img.shields.io/badge/Internal_Self--Checks-41%2F41_PASS-059669?style=for-the-badge)](#independent-verification--reproducible-benchmarks)
+[![Ed25519 Sealed](https://img.shields.io/badge/Ed25519_Integrity-184%2F184_Verified-0f766e?style=for-the-badge)](#independent-verification--reproducible-benchmarks)
+[![Independent Audit Guide](https://img.shields.io/badge/Verify_Independently-Evaluator_Kit-1e3a8a?style=for-the-badge)](./docs/INDEPENDENT_VERIFICATION_AND_BENCHMARKS.md)
+
+---
+
+## Live Workstation Evidence (`siraOS 10 Kibo · 10.0.7 LTS · Build r333`)
+
+Unedited 2× Retina captures taken directly from a live booted `siraOS 10 Kibo (10.0.7 LTS · Build r333)` ARM64 workstation:
+
+| **Sir A Browser (Tri-Engine · SiraHyperCore CEF 158 + Isolated Gecko 162)** | **AppPool Store (`106` Cataloged Apps + Universal App Bridge)** |
+| :---: | :---: |
+| ![Sir A Browser live on siraOS 10.0.7 LTS](./assets/live-proof/siraos-10.0.7-browser-live.jpg) | ![AppPool Store 106 apps on siraOS 10.0.7 LTS](./assets/live-proof/siraos-10.0.7-apppool-106.jpg) |
+| **siraHost Studio (Native SiraWHM Server & Domain Control)** | **System Settings & AI System Diagnostics (`10.0.7 LTS`)** |
+| ![siraHost Studio on siraOS 10.0.7 LTS](./assets/live-proof/siraos-10.0.7-sirahost-whm.jpg) | ![System Settings on siraOS 10.0.7 LTS](./assets/live-proof/siraos-10.0.7-settings-diagnostics.jpg) |
 
 ---
 
 ## Architecture Provenance: Original vs. Inherited Components
 
-> **Full Engineering Transparency:** `siraOS 10 Kibo` and `Sir A Browser` combine **original systems engineering by Sir A Studios / NT Network Solutions** with **explicitly credited upstream open-source foundations** (Linux 7.0, Chromium/CEF 158, Mozilla Gecko 162, GTK4, Cairo/Pango, OpenSSL 3.5.5, `llama.cpp`, ONNX Runtime, Btrfs, AppArmor, PipeWire, Mesa/Vulkan).
+> **Full Engineering Transparency Statement:** `siraOS 10 Kibo` and `Sir A Browser` combine **original systems engineering by Sir A Studios / NT Network Solutions** with **explicitly credited upstream open-source foundations** (Linux 7.0 LTS kernel, Chromium Embedded Framework `CEF 158`, Mozilla `Gecko 162`, GTK4, WebKitGTK 6.0 for native app host surfaces, Cairo/Pango, OpenSSL 3.5.5, `llama.cpp`, ONNX Runtime, Btrfs, LUKS2, AppArmor, PipeWire, and Mesa/Vulkan).
 >
-> **Important Browser Clarification:**
-> - **`SiraEngine™ 2.0`** ([`engine/`](./engine/), `6,460` lines of Apache-2.0 C++20) is our **independently developed clean-room lightweight rendering & AI-DOM core** verified via `ldd` to have **zero Chromium, Blink, V8, WebKit, or Mozilla Gecko linkage** (built atop standard OS libraries: `libcurl`, `OpenSSL`, `Cairo`, `Pango`, `GdkPixbuf/librsvg`, `X11`).
-> - **`Sir A Browser`** (the complete consumer web browser shipping in `siraOS`) is **not** solely SiraEngine and is **not** independent of existing browser engines — it is a **Tri-Engine Hybrid Browser** uniting our **original C++20 UI shell & `SiraEngine™ 2.0`** with **inherited upstream Chromium `CEF 158` (Blink + V8)** for complex SPAs/WebGL/DRM/MV3 extensions and **inherited upstream Mozilla `Gecko 162`** for the permanently locked **Verified Financial Vault** (`SIRAOS-BROWSER-VAULT-LOCK-V1`: PayPal, banking, 3-D Secure, strict WAF portals).
+> **Explicit Browser Architecture Disclosure (Tri-Engine Hybrid):**
+> - **`SiraEngine™ 2.0`** ([`engine/`](./engine/), `6,460` lines of Apache-2.0 C++20) is our independently authored lightweight rendering & `SiraAI-DOM` core. `ldd /usr/bin/siraos-siraengine` confirms **`SiraEngine™ 2.0` itself** links zero Chromium, Blink, V8, WebKit, or Gecko libraries (using standard POSIX/OS libraries: `libcurl`, `OpenSSL`, `Cairo`, `Pango`, `GdkPixbuf/librsvg`, `X11`).
+> - **`Sir A Browser` as a complete shipping browser is NOT independent of Chromium or Gecko** — and is **not** a "dual-engine" browser. It is a **Tri-Engine Hybrid Browser** (`0%` Electron) uniting our original C++20 shell & `SiraEngine™ 2.0` with **upstream `CEF 158` (Chromium/Blink/V8)** for modern SPAs, WebGL, DRM, and extensions, plus **upstream Mozilla `Gecko 162`** in an isolated, policy-locked profile (`SIRAOS-BROWSER-VAULT-LOCK-V1`) for banking portals, PayPal, 3-D Secure, and strict WAF sites.
+> - **Financial Isolation Clarification:** Our Gecko 162 Financial Isolation Environment (`SIRAOS-BROWSER-VAULT-LOCK-V1`) is **Ed25519 binary-integrity verified internally** (`siraos-enforce-browser-vault --check`, zero script injection, isolated profile). It is an engineering isolation architecture and is **not** yet certified by an external banking regulator, PCI-DSS auditor, or SOC 2 assessor (see [`audit/EXTERNAL_SECURITY_AUDIT_SCOPE.md`](./audit/EXTERNAL_SECURITY_AUDIT_SCOPE.md)).
 >
-> Full deep-dive & provenance matrix: **[`docs/ARCHITECTURE_ORIGINAL_VS_INHERITED.md`](./docs/ARCHITECTURE_ORIGINAL_VS_INHERITED.md)**
+> Full architectural provenance & diagrams: **[`docs/ARCHITECTURE_ORIGINAL_VS_INHERITED.md`](./docs/ARCHITECTURE_ORIGINAL_VS_INHERITED.md)**
 
-### Sir A Browser — Tri-Engine Hybrid Architecture (Original vs. Inherited)
+### Sir A Browser — Tri-Engine Hybrid Architecture
 
 ```mermaid
 flowchart TD
@@ -36,95 +48,93 @@ flowchart TD
     classDef inherited fill:#334155,stroke:#94a3b8,stroke-width:2px,color:#f8fafc
     classDef router fill:#0f766e,stroke:#34d399,stroke-width:2px,color:#ffffff
 
-    SHELL["Sir A Browser Native Shell & UI<br/>ORIGINAL · C++20/X11 · Frameless Liquid Glass, Vertical Tabs,<br/>PDF Annotations, Zero-Reload Persistence & AI RAM Governor"]:::original
+    SHELL["Sir A Browser Native Shell & UI<br/>ORIGINAL · C++20/X11 (0% Electron) · Frameless Liquid Glass,<br/>Vertical Tabs, Zero-Reload Persistence & AI RAM Governor"]:::original
     ROUTER{"Adaptive Security & Policy Router<br/>ORIGINAL · SIRAOS-BROWSER-VAULT-LOCK-V1"}:::router
 
-    T1["Tier 1: SiraEngine™ 2.0<br/>ORIGINAL · 6,460 LOC Clean-Room C++20 (engine/)<br/>SiraNet · SiraDOM · SiraStyle · SiraLayout (Flex/Grid)<br/>SiraJS AST VM · SiraPaint (Cairo/Pango) · SiraAI-DOM<br/>ldd Verified: 0% Chromium / Blink / WebKit / Gecko"]:::original
-    T2["Tier 2: CEF 158 — Blink + V8<br/>INHERITED UPSTREAM · Chromium / CEF<br/>Heavy SPAs · WebGL/WebGPU · WebRTC<br/>Widevine DRM · Chrome MV3 Extensions · OOPIF Parity"]:::inherited
-    T3["Tier 3: Mozilla Gecko 162 Financial Vault<br/>INHERITED UPSTREAM · Mozilla Gecko<br/>Permanently Locked Universal Default<br/>PayPal · Global Banking · 3DS · Strict WAF<br/>Zero Script Injection · Chromeless XShape Viewport"]:::inherited
+    T1["Engine 1: SiraEngine™ 2.0<br/>ORIGINAL · 6,460 LOC Clean-Room C++20 (engine/)<br/>SiraNet · SiraDOM · SiraStyle · SiraLayout · SiraJS · SiraAI-DOM<br/>ldd verified: SiraEngine binary has 0% Chromium/WebKit/Gecko linkage"]:::original
+    T2["Engine 2: Chromium Embedded Framework (CEF 158)<br/>INHERITED UPSTREAM · Blink + V8 (158.0.8127.108)<br/>Modern SPAs · WebGL/WebGPU · WebRTC · DRM · MV3 Extensions"]:::inherited
+    T3["Engine 3: Mozilla Gecko 162 Financial Isolation<br/>INHERITED UPSTREAM · Mozilla Gecko (Chromeless Profile)<br/>Policy-Locked Universal Default for PayPal, Banking, 3DS & Strict WAF<br/>Zero Script Injection · Ed25519 Binary-Integrity Verified Internally"]:::inherited
 
     SHELL --> ROUTER
-    ROUTER -->|"Reader / Lightweight /<br/>Tracker-Free / AI-DOM"| T1
+    ROUTER -->|"Reader / Lightweight /<br/>AI-DOM Extraction"| T1
     ROUTER -->|"General Web / SPAs /<br/>Media / DRM / MV3"| T2
     ROUTER -->|"PayPal / Banking / 3DS /<br/>Strict WAF / Auto-Promoted"| T3
 ```
 
-### siraOS 10 Kibo — System Layer Provenance Summary
+### System Layer Provenance Summary
 
-| System Layer | Original (Sir A Studios / NT Network Solutions) | Inherited Upstream Open-Source Foundations |
+| System Layer | Original Engineering (Sir A Studios / NT Network Solutions) | Inherited Upstream Open-Source Foundations |
 | :--- | :--- | :--- |
-| **Kernel & Hardware** | Ring-0 PKCS#7-signed **`siraos_platform.ko`** module, 5 EEVDF/TCP BBR+fq patches, and **`SiraCore™` C17 microkernel research core** ([`kernel/`](./kernel/), standalone capability-IPC/RT verification runtime — does *not* replace Linux in production) | **Linux `7.0` (`7.0.0-44-generic` SMP `PREEMPT_DYNAMIC`)** production kernel + Debian/Ubuntu POSIX userland (`237` tracked packages in SPDX 2.3 SBOM) |
-| **Graphics, Compositor & Shell** | Pure C++20 **`siraos-wm`** (4-Stage Nyquist Liquid Glass X11/XRender compositor), **`siraos-shell`** (`0%` Electron on native siraOS), and **106 first-party desktop apps** | **GTK4**, **Cairo**, **Pango**, **HarfBuzz**, **Xorg/XRender/XDamage**, **Mesa / Vulkan 1.4**, **PipeWire** |
-| **Browser Subsystem** | **`SiraEngine™ 2.0`** ([`engine/`](./engine/), `6,460` LOC clean-room C++20 rendering & AI-DOM core), Sir A Browser native C++20 shell, policy router & AI RAM hibernator | **Chromium Embedded Framework (`CEF 158` / Blink + V8)** for general web/SPA/DRM/MV3; **Mozilla `Gecko 162`** for the locked **Verified Financial Vault** & Social Studio Hub |
-| **Local AI & Orchestration** | **`SiraHyperCore™`**, **`SiraNeurald`**, **`siraos-jit-host`** (`0.088 ms` GTK4 UI compiler), **`SiraChronos`**, **`siraos-ai-governor`**, **Living Sentinel** | **`llama.cpp`**, **Ollama**, **ONNX Runtime `1.23`**, open-weight models (**Qwen**, **DeepSeek**) |
-| **Security, Storage & Apps** | **`SQOV-1024`** vault layer, **`siraos-integrity`** (`183/183` Ed25519 seal), **`siraos-mdmctl`**, **`siraos-threatctl`**, **`siraos-appbridge`**, **`siraos-sdk v2.0`** | **OpenSSL `3.5.5`** (NIST FIPS 203 `ML-KEM-1024` / FIPS 204 `ML-DSA-87`), **Btrfs**, **LUKS2**, **TPM 2.0**, **AppArmor**, **nftables**, **Flatpak**, **Podman**, **Distrobox**, **Wine/Box64/Proton** |
+| **Kernel & Hardware** | DKMS Ring-0 PKCS#7-signed **`siraos_platform.ko`**, 5 EEVDF/TCP BBR+fq patches, and standalone **`SiraCore™` C17 microkernel research core** ([`kernel/`](./kernel/) — does *not* replace Linux in production) | **Linux `7.0` (`7.0.0-44-generic` SMP `PREEMPT_DYNAMIC`)** production kernel + Debian/Ubuntu POSIX userland (`237` tracked packages in SPDX 2.3 SBOM) |
+| **Desktop Compositor & Shell** | Pure C++20 **`siraos-wm`** (`198 KB`, 4-Stage Nyquist Liquid Glass XRender compositor), **`siraos-shell`** (`2.2 MB`, `0%` Electron), **`siraos-apphost`** (`1.8 MB`) | **GTK4**, **WebKitGTK 6.0** (app host webview runtime), **Cairo**, **Pango**, **Xorg/XRender/XDamage**, **Mesa/Vulkan 1.4**, **PipeWire** |
+| **Tri-Engine Browser** | **`SiraEngine™ 2.0`** ([`engine/`](./engine/), `6,460` LOC C++20), Sir A Browser native C++20 shell, policy router & AI RAM governor | **Chromium `CEF 158`** (`siraos-hyperengine` links `libcef`) + **Mozilla `Gecko 162`** (isolated financial profile) |
+| **Local AI & Automation** | **`SiraHyperCore™`**, **`SiraNeurald`**, **`siraos-jit-host`**, **`SiraChronos`**, **`siraos-ai-governor`**, **Living Sentinel** | **`llama.cpp`** (loopback `127.0.0.1:11435`), **Ollama**, **ONNX Runtime 1.23**, open-weight models (**Qwen 2.5**, **DeepSeek**) |
+| **Security, Storage & Enterprise** | **`SQOV-1024`** vault layer, **`siraos-integrity`** (`184/184` Ed25519 seal), **`siraos-mdmctl`**, **`siraos-threatctl`**, **`siraos-hostctl`**, **`siraos-appbridge`** | **OpenSSL `3.5.5`** (NIST FIPS 203 `ML-KEM-1024` / FIPS 204 `ML-DSA-87`), **Btrfs**, **LUKS2**, **TPM 2.0**, **AppArmor**, **nftables**, **Flatpak**, **Podman**, **Wine/Box64** |
+
+---
+
+## Independent Verification & Reproducible Benchmarks
+
+> **No Self-Published Comparative OS Scores:** We intentionally do **not** present internal QA pass percentages or weighted self-scores (e.g., `9.9/10`) as objective comparisons against macOS, Windows, or Linux distributions. Instead, we publish **raw unedited measurements**, **open-source reproduction scripts**, and an explicit boundary between **internally verified capabilities** and **items awaiting external third-party audit**.
+
+### Raw Live Measurements (`siraOS 10 Kibo · 10.0.7 LTS · Build r333`)
+
+Collected directly on a booted `siraOS 10 Kibo (10.0.7 LTS · r333)` ARM64 workstation (`Parallels VM on Apple Silicon, 6 vCPU, 12 GB RAM, LUKS2 AES-256-XTS + Btrfs`) — raw JSON in [`benchmarks/siraos-10.0.7-r333-live-benchmarks.json`](./benchmarks/siraos-10.0.7-r333-live-benchmarks.json):
+
+| Subsystem / Measurement | Raw Measured Result (`r333`) | Verification Command / Tool |
+| :--- | :--- | :--- |
+| **Cold Boot (LUKS2 + Graphical Target)** | `9.79s` kernel + `14.85s` userspace = **`24.64s`** (`graphical.target` at `14.61s` userspace) | `systemd-analyze` |
+| **Core Desktop Shell + WM + Xorg RSS** | **`387.6 MB`** loaded 2× Retina session *(~240 MB minimal idle shell baseline)* | `ps -eo rss,comm,args` |
+| **Full Active Multi-App + AI + Browser RAM** | **`7,056 MB` used / `4,864 MB` available** on 12 GB RAM (`10 MB` swap) — includes Local LLM (`730.8 MB`), CEF 158 (`1,407.7 MB`), AppHost/WebKitGTK (`2,239.9 MB`), Local App Engine (`630.4 MB`), Native Daemons (`336.3 MB`) | `free -m` + per-subsystem RSS audit |
+| **OpenSSL 3.5.5 AES-256-GCM (16 KB)** | **`6,013.24 MB/s`** | `openssl speed -seconds 1 -evp aes-256-gcm` |
+| **OpenSSL 3.5.5 SHA-256 (16 KB)** | **`1,993.31 MB/s`** | `openssl speed -seconds 1 -evp sha256` |
+| **OpenSSL 3.5.5 Ed25519** | **`25,784.8` signs/s · `11,055.0` verifies/s** | `openssl speed -seconds 1 ed25519` |
+| **SQLite3 WAL Bulk Write + Scan** | **`788,227` rows/s** (`100,000` inserts in `0.1269s`, `4.12 ms` indexed scan) | `sqlite3` WAL (`synchronous=NORMAL`) |
+| **On-Device Offline LLM (`127.0.0.1:11435`)** | **`177.55` prompt tok/s · `62.69` decode tok/s** (`sira-slm-qwen2.5-0.5b-q4_k_m.gguf` via `llama.cpp`, `0` internet calls) | `POST http://127.0.0.1:11435/v1/chat/completions` |
+| **Local AppServer & Static Chunk MIME** | **`8.55 ms` TTFB · `13/13` static JS/CSS chunks verified · `0` `nosniff` errors** | `siraos-qa` Gate 41 |
+| **Binary Linkage Audit (`ldd`)** | `siraos-siraengine`, `siraos-wm`, `siraos-shell`, `siraos-siracore`: **0% CEF/WebKit/Gecko/Electron** · `siraos-hyperengine`: links `libcef` (`0%` Electron) | `ldd /usr/bin/siraos-*` |
+| **Internal Integrity & Conformance** | **`184/184` Ed25519+SHA-256 verified** · **`41/41` internal self-checks PASS** · **`4/4` `SIRAOS-BROWSER-VAULT-LOCK-V1`** | `siraos-integrity verify` · `siraos-qa` |
+
+### Transparent Verification & Maturity Status
+
+| Capability Domain | Verified Internally & Reproducible Today | Still Requires External Third-Party Validation |
+| :--- | :--- | :--- |
+| **Bootable OS, ISO & Cloud OTA** | Signed `233.6 MB` UEFI Secure Boot base ISO (`SHA-256` + GPG) + Zero-Leak `r333` Cloud OTA bundles (`arm64` & `all`) | Independent bare-metal installs across diverse third-party x86_64/ARM64 laptops & desktops |
+| **Tri-Engine Browser & Financial Isolation** | Live `CEF 158` + isolated `Gecko 162` running on booted VM; `ldd` audit of `SiraEngine™ 2.0`; `SIRAOS-BROWSER-VAULT-LOCK-V1` enforced | Independent Speedometer 3.0 / JetStream 2 / Web Platform Tests lab runs & external bank/PCI-DSS security audit |
+| **Security & Cryptography** | `184/184` Ed25519 artifact seal, OpenSSL 3.5.5 FIPS 203/204, LUKS2/TPM 2.0, AppArmor, `nftables`, SPDX 2.3 SBOM | Independent third-party penetration test, formal SOC 2 Type II / ISO 27001 certification, public CVE history |
+| **106-App Ecosystem & Commercial Adoption** | Live 106-app catalog ([`docs/APPS_DIRECTORY_106.md`](./docs/APPS_DIRECTORY_106.md)), live screenshots, native `siraHost Studio` & enterprise suite | Public independent user reviews, multi-seat enterprise customer deployments & OEM factory preload agreements |
+
+### Run Independent Verification Yourself (1 Command)
+
+Boot the signed UEFI Secure Boot ISO in QEMU, VirtualBox, Parallels, or bare metal (full guide in [`docs/INDEPENDENT_VERIFICATION_AND_BENCHMARKS.md`](./docs/INDEPENDENT_VERIFICATION_AND_BENCHMARKS.md)), upgrade to `r333` via `sudo siraos-updatectl upgrade`, and run:
+
+```bash
+bash scripts/independent-auditor-verify.sh
+```
 
 ---
 
 ## Official siraOS Version Naming Lineage — *Sovereign Landmarks & Great Summits Series*
 
-Every major generation of **siraOS** carries a landmark name rooted in the Founder's Benin City heritage and ascending Africa's and the world's iconic monoliths, highlands, rivers, and summits:
-
 | Gen | Release Name | Version / Era | Landmark Origin | Defining Milestone |
 | :---: | :--- | :--- | :--- | :--- |
-| 1 | **siraOS 1 Benin** | `1.0 – 1.9` | Benin City, Edo State — Royal Bini Heritage Origin | Genesis POSIX workstation blueprint & architecture foundation. |
-| 2 | **siraOS 2 Olumo** | `2.0 – 2.9` | Olumo Rock, Abeokuta — Ancient Granite Fortress | Immutable filesystem hardening, encrypted vaults & sandboxing. |
-| 3 | **siraOS 3 Idanre** | `3.0 – 3.9` | Idanre Hills — The 660 Steps Above the Clouds | First unified native graphical shell, Dock & window compositing. |
-| 4 | **siraOS 4 Obudu** | `4.0 – 4.9` | Obudu Mountain Plateau — High-Altitude Sanctuary | Native office productivity (`SiraWork`), media & studio roots. |
-| 5 | **siraOS 5 Yankari** | `5.0 – 5.9` | Yankari Warm Springs — Perpetual Living Flow | Zero-trust Continuity, cloud relay mesh & cross-device sync. |
-| 6 | **siraOS 6 Aso** | `6.0 – 6.9` | Aso Rock, Abuja — Sovereign Capital Monolith | Enterprise security enclave, LUKS2 + TPM 2.0 & OEM readiness. |
-| 7 | **siraOS 7 Zuma** | `7.0 – 7.9` | Zuma Rock — The Great Monolith Gateway | Pure C++20/GTK4 native desktop rewrite (`0%` Electron) & 2× Retina. |
-| 8 | **siraOS 8 Ruwenzori** | `8.0 – 8.9` | Ruwenzori Range — Mountains of the Moon | On-device `SiraNeurald` AI daemon, offline RAG & silicon governor. |
-| 9 | **siraOS 9 Simien** | `9.0 – 9.9 LTS` | Simien Mountains — Roof of Africa | Ring-0 signed `siraos_platform.ko`, clean-room `SiraEngine™ 1.0`, `SiraCore™` C17 research core, `SQOV-1024` & Vulkan gaming. |
-| **10** | **siraOS 10 Kibo** *(Current Flagship)* | **`10.0.7 LTS (Build r325)`** | **Kibo Summit (5,895 m) — Crown of Kilimanjaro** | **4-Stage Nyquist Liquid Glass compositor, Tri-Engine Sir A Browser (`SiraEngine™ 2.0` + `CEF 158` + Locked Mozilla `Gecko 162` Financial Vault), Zero-Reload Tab/Form Persistence, `siraOS Neural Continuum™`, Enterprise MDM/UEM, 106 Native Apps & `183/183` Ed25519 Seal.** |
-| 11 | **siraOS 11 Atlas** | `11.0 LTS` (2027) | Atlas Mountains — The Titan Range | Distributed Multi-Node Neural Mesh, `SiraEngine™` WPT expansion & SiraOrbit DTN. |
-| 12 | **siraOS 12 Serengeti** | `12.0 LTS` (2028) | Serengeti Plains — Endless Living Ecosystem | Autonomous Multi-Device Cognitive Fabric & Spatial Desktop. |
-| 13 | **siraOS 13 Zambezi** | `13.0 LTS` (2029) | Zambezi River & Falls — Unstoppable Kinetic Force | Low-Latency Edge Interconnects & High-Compute Workstations. |
-| 14 | **siraOS 14 Sahara** | `14.0 LTS` (2030) | The Sahara — Infinite Horizon | Zero-Trust Sovereign Compute Grid & Post-Quantum Mesh. |
-| 15 | **siraOS 15 Victoria** | `15.0 LTS` (2031+) | Lake Victoria & Mosi-oa-Tunya — Sovereign Crown | Next-Decade Sovereign AI Operating Fabric. |
+| 1–8 | **Benin → Olumo → Idanre → Obudu → Yankari → Aso → Zuma → Ruwenzori** | `1.0 – 8.9` | West & East African Monoliths & Highlands | Genesis POSIX base through C++20/GTK4 desktop rewrite & on-device AI daemon |
+| 9 | **siraOS 9 Simien** | `9.0 – 9.9 LTS` | Simien Mountains — Roof of Africa | Ring-0 `siraos_platform.ko`, clean-room `SiraEngine™ 1.0`, `SiraCore™` C17 research core, `SQOV-1024` |
+| **10** | **siraOS 10 Kibo** *(Current Flagship)* | **`10.0.7 LTS (Build r333)`** | **Kibo Summit (5,895 m) — Kilimanjaro** | **4-Stage Nyquist Liquid Glass, Tri-Engine Sir A Browser (`SiraEngine™ 2.0` + `CEF 158` + Isolated `Gecko 162` Financial Environment), Atomic Checksum-Verified App Engine, 12-App Enterprise Financial/Web Suite (`106` total cataloged apps), `184/184` Ed25519 Seal & `41/41` Internal Conformance** |
+| 11–15 | **Atlas → Serengeti → Zambezi → Sahara → Victoria** | `11.0 – 15.0 LTS` (2027+) | Continental Summits, Rivers & Plains | Distributed Multi-Node Neural Mesh, WPT expansion, Spatial Desktop & Sovereign Compute Grid |
 
 ---
 
-## Benchmarks & Engineering Evaluation Methodology
+## Key Repository Artifacts & Portals
 
-We separate **independently reproducible hardware measurements** from our **internal comparative rubric**:
-1. **Reproducible Live Hardware Telemetry:** Run `python3 benchmarks/siraos-verify-benchmark.py` on any booted x86_64 or ARM64 machine to reproduce OpenSSL 3.5.5 AES-256-GCM (`5,999 MB/s`), SQLite3 WAL (`587,264 writes/s`), ONNX Runtime 1.23 (`222,385 inf/s`), offline `llama.cpp` (`55.6 tok/s`), `siraos-wm` frame pacing (`0.09–0.16 ms`), `ldd` linkage of `SiraEngine™ 2.0`, and `40/40` `siraos-qa` functional gates.
-2. **10-Pillar Internal Weighted Rubric vs. Top 6 Operating Systems:** Our self-published engineering feature & telemetry comparison matrix ([`benchmarks/siraos-10-kibo-vs-top6-os-benchmark.json`](./benchmarks/siraos-10-kibo-vs-top6-os-benchmark.json) · [CSV](./benchmarks/siraos-10-kibo-vs-top6-os-benchmark.csv)) — openly published so external reviewers can inspect or re-weight every pillar independently.
-
-| # | Evaluation Pillar (Internal Weighted Rubric) | `siraOS 10 Kibo (10.0.7 LTS · r325)` Evidence | **siraOS 10 Kibo** | macOS 26 Tahoe | Windows 11 25H2 | Ubuntu 26.04 | ChromeOS | Fedora 43 | FreeBSD 14 |
-| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | **Compositor Speed, 60 FPS & 4-Stage Liquid Glass** | 4-Stage Nyquist Liquid Glass XRender pyramid · 0.09–0.16 ms WM avg · ~202 MB core WM+Shell RSS | **9.9** | 9.7 | 8.8 | 8.7 | 9.0 | 8.9 | 7.5 |
-| 2 | **Visual Craft & Liquid Retina Desktop Polish** | 2× Liquid Retina XDR Sovereign Graphite · Pure C++20/GTK4 shell + Symmetrically Cushioned Dock | **9.9** | 9.8 | 8.9 | 8.7 | 8.5 | 8.8 | 6.8 |
-| 3 | **Process Isolation, Living Sentinel & Persistence** | 6 cgroups v2 QoS slices · Living Sentinel GTK4 AI Self-Heal · Zero-Reload Tab & Form Persistence | **10.0** | 9.6 | 8.7 | 9.2 | 9.4 | 9.2 | 9.4 |
-| 4 | **Kernel, Ring-0 Module & Research Microkernel** | Inherited Linux 7.0 PREEMPT_DYNAMIC + Original `siraos_platform.ko` + `SiraCore™` C17 research core (109.8 ns IPC) | **9.9** | 9.6 | 9.2 | 9.3 | 9.1 | 9.4 | 9.5 |
-| 5 | **Security, Rapid Patching & 183/183 Ed25519 Seal** | `183/183` Ed25519+SHA-256 sealed · `SQOV-1024` (OpenSSL 3.5.5 ML-KEM-1024/ML-DSA-87) · LUKS2/TPM 2.0 · SIEM OCSF/CEF | **10.0** | 9.6 | 9.0 | 8.8 | 9.5 | 9.2 | 9.3 |
-| 6 | **Tri-Engine Hybrid Browser & Financial Vault** | Original `SiraEngine™ 2.0` (`engine/`, 0% Chromium/Gecko) + Inherited `CEF 158` + Locked Mozilla `Gecko 162` Financial Vault | **10.0** | 9.5 | 8.9 | 8.6 | 9.3 | 8.6 | 7.8 |
-| 7 | **AI-First OS Core, Offline Inference & Continuum™** | Original `SiraHyperCore™`/`SiraNeurald` + `0.088 ms` JIT UI over upstream `llama.cpp` & ONNX Runtime 1.23 | **10.0** | 9.0 | 8.6 | 6.9 | 8.2 | 6.7 | 5.5 |
-| 8 | **Built-In First-Party Suite (106 Apps) & AppBridge** | 106 first-party native apps + 7-runtime AppBridge (`.deb`, Flatpak, Podman, Distrobox, Wine/Box64, Android LXC, AppImage) | **9.9** | 9.5 | 9.4 | 8.2 | 7.9 | 8.1 | 6.5 |
-| 9 | **Enterprise MDM/UEM, Paid SLAs & Atomic Btrfs** | `siraos-mdmctl` (CIS/NIST/SOC2/ISO27001/HIPAA) · 21 atomic Btrfs subvolumes · Paid 99.9%–99.999% SLAs | **10.0** | 9.5 | 9.3 | 8.9 | 9.1 | 9.3 | 9.5 |
-| 10 | **Developer SDK, SBOM & Incident Telemetry** | `siraos-sdk v2.0` + Ed25519 `.siraapp` signing + `237`-pkg SPDX 2.3 SBOM + SIEM OCSF/CEF + OEM Kit | **10.0** | 9.8 | 9.4 | 9.5 | 8.0 | 9.4 | 8.8 |
-| **∑** | **Internal Weighted Rubric Score (`/10`)** | **`40/40` `siraos-qa` PASS · `183/183` Ed25519 Sealed · `4/4` Financial Vault Lock · `237`-pkg SPDX 2.3 SBOM** | **9.96** | **9.56** | **9.02** | **8.68** | **8.80** | **8.76** | **8.06** |
-
----
-
-## Reproducible Verification & Cryptographic Audit
-
-- **Architecture Provenance & Diagrams (Original vs. Inherited):** [`docs/ARCHITECTURE_ORIGINAL_VS_INHERITED.md`](./docs/ARCHITECTURE_ORIGINAL_VS_INHERITED.md)
-- **Complete Clean-Room `SiraEngine™ 2.0` C++20 Source (`6,460` lines + `Makefile`):** [`engine/`](./engine/)
-- **Signed Universal UEFI Secure Boot ISO (`233.6 MB`, auto-updates via Cloud OTA to `10.0.7 LTS Kibo`):** [GitHub Release `v10.0-lts`](https://github.com/discointrade/siraOS/releases/tag/v10.0-lts) · [Live OTA Feed JSON](https://siraosstudio.com/downloads/siraos-ota-feed.json)
-- **Open-Source Apache-2.0 Benchmark Harness:** [`benchmarks/siraos-verify-benchmark.py`](./benchmarks/siraos-verify-benchmark.py)
-- **SPDX 2.3 SBOM (`237` tracked components / `2,486` OS packages):** [`audit/SBOM_siraOS_10.0.6_LTS.spdx.json`](./audit/SBOM_siraOS_10.0.6_LTS.spdx.json)
+- **Architecture Provenance (Original vs. Inherited):** [`docs/ARCHITECTURE_ORIGINAL_VS_INHERITED.md`](./docs/ARCHITECTURE_ORIGINAL_VS_INHERITED.md)
+- **Independent Verification & Benchmarks Guide:** [`docs/INDEPENDENT_VERIFICATION_AND_BENCHMARKS.md`](./docs/INDEPENDENT_VERIFICATION_AND_BENCHMARKS.md) · [`scripts/independent-auditor-verify.sh`](./scripts/independent-auditor-verify.sh)
+- **Raw `r333` Live Benchmark JSON:** [`benchmarks/siraos-10.0.7-r333-live-benchmarks.json`](./benchmarks/siraos-10.0.7-r333-live-benchmarks.json) · [`benchmarks/siraos-verify-benchmark.py`](./benchmarks/siraos-verify-benchmark.py)
+- **Complete `106`-App Catalog Directory:** [`docs/APPS_DIRECTORY_106.md`](./docs/APPS_DIRECTORY_106.md)
+- **Cryptographic & Security Audit Pack (`10.0.7 LTS`):** [`audit/CRYPTOGRAPHIC_SECURITY_AUDIT_10.0.7.md`](./audit/CRYPTOGRAPHIC_SECURITY_AUDIT_10.0.7.md) · [`audit/EXTERNAL_SECURITY_AUDIT_SCOPE.md`](./audit/EXTERNAL_SECURITY_AUDIT_SCOPE.md) · [`SECURITY.md`](./SECURITY.md)
+- **Evaluator & OEM Kit (`41/41` Live Output):** [`evaluator-kit/EVALUATOR_AND_OEM_TRYOUT_GUIDE.md`](./evaluator-kit/EVALUATOR_AND_OEM_TRYOUT_GUIDE.md) · [`evaluator-kit/siraos-qa-live-41of41.json`](./evaluator-kit/siraos-qa-live-41of41.json)
 - **Open-Source Core Code:** [`engine/`](./engine/) (`SiraEngine™ 2.0` C++20) · [`kernel/`](./kernel/) (`SiraCore™` C17 Research Core) · [`jit-ui/`](./jit-ui/) (`siraos-jit-host`) · [`scripts/`](./scripts/) · [`oem/oem-autoinstall.yaml`](./oem/oem-autoinstall.yaml)
+- **Official Website & OTA Feed:** https://siraosstudio.com/ · [Live OTA Feed JSON](https://siraosstudio.com/downloads/siraos-ota-feed.json) · [GitHub Release `v10.0-lts`](https://github.com/discointrade/siraOS/releases/tag/v10.0-lts)
+- **Founder & Direct Audit / OEM Contact:** [Nosakhare Alex Usiomoifo (Sir A)](https://siraosstudio.com/founder/) · `info@siraosstudio.com` · `nosa.telecom@msn.com`
 
----
-
-## Authoritative Global Portals & Knowledge Graph
-
-- **Official Website & Store:** https://siraosstudio.com/ · https://discointrade.github.io/siraOS/ · https://siraos.netlify.app/
-- **Architecture & Provenance Spec:** https://siraosstudio.com/siraos/#architecture-provenance
-- **Founder Dossier (`Nosakhare Alex Usiomoifo · Sir A`):** https://siraosstudio.com/founder/ · https://nosakhare-alex-usiomoifo.netlify.app/
-- **Wikidata Q-IDs:** [siraOS (`Q142464120`)](https://www.wikidata.org/wiki/Q142464120) · [Founder (`Q142464121`)](https://www.wikidata.org/wiki/Q142464121) · [Sir A Studios (`Q142464119`)](https://www.wikidata.org/wiki/Q142464119) · [NT Network Solutions (`Q142464122`)](https://www.wikidata.org/wiki/Q142464122)
-- **Archival DOI & Mirrors:** [Zenodo `10.5281/zenodo.25105582`](https://doi.org/10.5281/zenodo.25105582) · [SourceForge](https://sourceforge.net/projects/siraos/) · [YouTube `@siraOS_official`](https://www.youtube.com/@siraOS_official)
-- **Direct Contact (OEM, Enterprise, Press & Technical Audit):** `info@siraosstudio.com` · `nosa.telecom@msn.com`
-
-© 2026 Nosakhare Alex Usiomoifo (Sir A) · Sir A Studios. & NT Network Solutions. Public documentation, benchmark datasets, `SiraEngine™ 2.0` (`engine/`), and `SiraCore™` (`kernel/`) licensed under Apache-2.0 / CC-BY-4.0 / CC0 as noted per directory.
+© 2026 Nosakhare Alex Usiomoifo (Sir A) · Sir A Studios. & NT Network Solutions. Public documentation, verification scripts, `SiraEngine™ 2.0` (`engine/`), and `SiraCore™` (`kernel/`) licensed under Apache-2.0 / CC-BY-4.0 / CC0 as noted per directory.

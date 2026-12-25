@@ -1,3 +1,5 @@
+> **Historical Archive Notice (v9.9 Era):** This document is preserved as a historical record from the `siraOS 9.9` era. For the current flagship **`siraOS 10 Kibo (10.0.7 LTS · Build r333)`** — including the transparent **Tri-Engine Hybrid Sir A Browser** (`SiraEngine™ 2.0` + upstream `CEF 158` + isolated Mozilla `Gecko 162` Financial Environment), honest Core Shell vs. Active Workstation RAM breakdown, 106-app directory, and reproducible raw hardware benchmarks — see [`README.md`](../README.md), [`docs/ARCHITECTURE_ORIGINAL_VS_INHERITED.md`](./ARCHITECTURE_ORIGINAL_VS_INHERITED.md), and [`docs/INDEPENDENT_VERIFICATION_AND_BENCHMARKS.md`](./INDEPENDENT_VERIFICATION_AND_BENCHMARKS.md).
+
 # Nosakhare Alex Usiomoifo (Sir A): Engineering siraOS 10 Kibo, SiraEngine™ 1.0, SiraCore™ & a Sovereign AI Ecosystem for Humanity
 
 *How a Nigerian operating system architect from Benin City — equal parts kernel builder, post-quantum security engineer, acoustic mastering creator, and author — built a 35/35 QA-certified bare-metal OS scoring 9.91/10 in technical benchmarks alongside the world’s top 6 operating systems.*

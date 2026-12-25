@@ -1,35 +1,33 @@
-# Security Policy — siraOS 10 Kibo (10.0.6 LTS) (Sovereign Quartz)
+# Security Policy — siraOS 10 Kibo (`10.0.7 LTS · Build r333`)
 
 ## Supported Releases
 
 | Release | Status | Security & Cryptographic Support |
 | :--- | :--- | :--- |
-| **siraOS 10 Kibo (10.0.6 LTS)** | Active LTS | Full UEFI Secure Boot, Ed25519 OS integrity seal, SQOV-1024 post-quantum updates, Linux 7.0 LTS kernel patches |
-| **siraOS 10.0.0 / 10.0.0 LTS** | Active LTS | Supported via atomic Btrfs OTA updates (`siraos-updatectl`) |
+| **siraOS 10 Kibo (`10.0.7 LTS · Build r333`)** | **Active Flagship LTS** | Full UEFI Secure Boot, `184/184` Ed25519+SHA-256 OS integrity seal, `SQOV-1024` (OpenSSL 3.5.5 FIPS 203/204), `SIRAOS-BROWSER-VAULT-LOCK-V1` Gecko 162 Financial Isolation, Linux `7.0` LTS kernel patches, Zero-Leak atomic Cloud OTA (`siraos-updatectl`) |
+| **siraOS 10.0.0 – 10.0.6 LTS** | Upgrade via Cloud OTA | Supported via atomic Btrfs OTA upgrade (`sudo siraos-updatectl upgrade`) to `10.0.7 LTS (r333)` |
+| **siraOS 9.9.x LTS (Simien)** | Maintenance / Upgrade Path | Supported via migration & upgrade path to `10.0.7 LTS` |
+| **< 9.9.0** | End of Life | Upgrade to `siraOS 10 Kibo (10.0.7 LTS)` |
 
-## Verifying Official Release Artifacts
+## Security Threat Model & Audit Transparency
 
-Every official `siraOS` Public Edition ISO and binary bundle is signed with multiple independent verification layers:
+- `siraOS` assumes **global high-value targeting** (ransomware, credential theft, browser exploitation, and supply-chain attacks) and defends with signed system components, LUKS2 + TPM 2.0 full-disk encryption, AppArmor MAC, `nftables` default-drop inbound firewall, loopback-isolated local AI (`127.0.0.1`), and atomic Btrfs rollback snapshots.
+- **Third-Party Audit Status:** While `184/184` internal Ed25519 integrity verification and `41/41` internal conformance checks are open and reproducible on every installation (`bash scripts/independent-auditor-verify.sh`), `siraOS` has **not yet completed an independent third-party penetration test, SOC 2 Type II audit, or external banking-regulator certification**. The complete external audit scope is published in [`audit/EXTERNAL_SECURITY_AUDIT_SCOPE.md`](./audit/EXTERNAL_SECURITY_AUDIT_SCOPE.md).
 
-1. **ISO SHA-256 & Detached GPG Signature:**
-   ```bash
-   sha256sum -c siraOS-9.9.1-LTS-Public-Universal-SecureBoot.iso.sha256
-   gpg --verify siraOS-9.9.1-LTS-Public-Universal-SecureBoot.iso.sha256.asc
-   ```
-2. **UEFI Secure Boot Chain (`Shim -> MOK -> sbsign GRUB -> sbsign Linux 7.0`):**
-   Verified via `sbverify` against the published `siraOS-SB.crt` certificate (`SHA-256: C9:2C:33:42:A9:CC:44:50:90:42:96:30:6C:55:6F:1E:64:A3:38:3C:0D:FF:D7:6D:81:48:3E:79:8D:DD:38:A5`).
-3. **Runtime Ed25519 + SHA-256 OS Binary Integrity Seal:**
-   ```bash
-   /usr/local/sbin/siraos-integrity verify
-   ```
-4. **Reproducible Benchmark & Security Self-Audit:**
-   ```bash
-   python3 benchmarks/siraos-verify-benchmark.py --out-dir /tmp/siraos-audit
-   ```
+## Reporting a Vulnerability (Coordinated Disclosure)
 
-## Reporting a Vulnerability
+Please report security vulnerabilities responsibly and **do not** open public GitHub issues for unpatched exploits.
 
-Security researchers, cryptographers, and independent audit firms can report vulnerabilities responsibly to:
-- **Security Contact:** `security@siraos.org` / `discointrade@gmail.com` (Sir A Studios & NT Network Solutions)
-- **Scope:** `SiraCore™` microkernel (`kernel/`), `SiraEngine™ 1.0` (`engine/`), `SQOV-1024` post-quantum vault, `siraos-wm`, `siraos-shell`, `siraos-apphost`, `siraos-neurald`, `siraos-llm-server`, `siraos-os-migrate`, and UEFI Secure Boot / LUKS2+TPM2 provisioning scripts.
-- **Response SLA:** Acknowledgment within 24 hours; critical cryptographic or privilege-escalation fixes prioritized with atomic Btrfs OTA delivery.
+- **Security Contact:** `info@siraosstudio.com` · `nosa.telecom@msn.com`
+- **Target Acknowledgement:** Within 24 hours
+- **Target Critical Patch Window:** Rapid patch & signed Cloud OTA release (`siraos-updatectl`) with public credit in release notes upon coordinated disclosure.
+
+## Verifying Official Downloads
+
+Every official ISO and Cloud OTA bundle is accompanied by SHA-256 checksums and GPG/Ed25519 verification metadata in [GitHub Release `v10.0-lts`](https://github.com/discointrade/siraOS/releases/tag/v10.0-lts):
+
+```bash
+sha256sum -c siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso.sha256
+gpg --verify siraOS-10.0.0-LTS-Public-Universal-SecureBoot.iso.sha256.asc
+sudo siraos-integrity verify
+```

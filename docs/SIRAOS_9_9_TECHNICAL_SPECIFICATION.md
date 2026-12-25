@@ -1,3 +1,5 @@
+> **Historical Archive Notice (v9.9 Era):** This document is preserved as a historical record from the `siraOS 9.9` era. For the current flagship **`siraOS 10 Kibo (10.0.7 LTS · Build r333)`** — including the transparent **Tri-Engine Hybrid Sir A Browser** (`SiraEngine™ 2.0` + upstream `CEF 158` + isolated Mozilla `Gecko 162` Financial Environment), honest Core Shell vs. Active Workstation RAM breakdown, 106-app directory, and reproducible raw hardware benchmarks — see [`README.md`](../README.md), [`docs/ARCHITECTURE_ORIGINAL_VS_INHERITED.md`](./ARCHITECTURE_ORIGINAL_VS_INHERITED.md), and [`docs/INDEPENDENT_VERIFICATION_AND_BENCHMARKS.md`](./INDEPENDENT_VERIFICATION_AND_BENCHMARKS.md).
+
 # siraOS 10 Kibo (`10.0.7 LTS · Build r325`) — Complete Live Technical Specification
 
 > For the complete Original vs. Inherited component boundary & Mermaid diagrams, see [`ARCHITECTURE_ORIGINAL_VS_INHERITED.md`](./ARCHITECTURE_ORIGINAL_VS_INHERITED.md).
