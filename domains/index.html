@@ -5,97 +5,172 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#001435">
-  <title>SiraDomains &amp; Web Hosting — Domains, cPanel, WordPress, VPS, Microsoft 365 &amp; SSL | SiraHost</title>
+  <title>SiraDomains &amp; Web Hosting — Domains, SiraCloud NVMe, WordPress, KVM VPS, SiraPanel, M365 &amp; SSL | SiraHost</title>
   <link rel="icon" href="../favicon.svg?v=20261224hd" type="image/svg+xml" sizes="any">
   <link rel="icon" href="../favicon-64x64.png?v=20261224hd" type="image/png" sizes="64x64">
   <link rel="icon" href="../favicon-32x32.png?v=20261224hd" type="image/png" sizes="32x32">
   <link rel="shortcut icon" href="../favicon.ico?v=20261224hd">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=20261224hd">
-  <meta name="description" content="Get a domain for yourself or your business with SiraHost today. Real-time domain availability, cPanel hosting, Managed WordPress, KVM VPS, Microsoft 365 custom email, SSL & Website Security.">
+  <meta name="description" content="Register domains across 500+ extensions and launch SiraCloud NVMe Web Hosting, Managed WordPress, KVM Cloud VPS, SiraWHM Reseller, Microsoft 365 Custom Email, and Cloudflare Edge SSL — all powered by SiraPanel iOS 27.">
   <link rel="canonical" href="https://siraosstudio.com/domains/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/siraos-bright.css?v=13.30">
   <style>
-    html, body { max-width: 100%; overflow-x: clip; background: #f7f9fc; color: #001435; }
-    .dom-hero {
-      padding: 122px 0 68px;
-      background:
-        radial-gradient(900px 460px at 88% -8%, rgba(0, 82, 255, 0.08), transparent 62%),
-        radial-gradient(760px 420px at 10% 10%, rgba(14, 165, 233, 0.08), transparent 60%),
-        #ffffff;
-      border-bottom: 1px solid rgba(0, 20, 53, 0.07);
+    html, body { max-width: 100%; overflow-x: clip; background: #f4f7fe; color: #001435; }
+
+    /* Stylish Crisp White Flat Login CTA Button */
+    .btn-flat-white {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      background: #ffffff !important; color: #001435 !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.96) !important;
+      border-radius: 12px; padding: 10px 18px;
+      font-size: 0.86rem; font-weight: 850; letter-spacing: -0.01em;
+      text-decoration: none; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 8px 22px -10px rgba(0, 20, 53, 0.42);
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease;
     }
-    .dom-hero-inner { max-width: 860px; margin: 0 auto; text-align: center; }
+    .btn-flat-white:hover {
+      background: #eef5ff !important; color: #0038b8 !important;
+      transform: translateY(-1.5px);
+      box-shadow: 0 14px 28px -10px rgba(0, 20, 53, 0.48);
+    }
+
+    /* Vibrant Colorful Aurora Hero Banner */
+    .dom-hero {
+      position: relative; overflow: hidden;
+      padding: 124px 0 74px;
+      background:
+        radial-gradient(960px 540px at 8% -12%, rgba(56, 189, 248, 0.36), transparent 60%),
+        radial-gradient(880px 520px at 94% -4%, rgba(168, 85, 247, 0.38), transparent 58%),
+        radial-gradient(760px 480px at 52% 108%, rgba(16, 185, 129, 0.28), transparent 62%),
+        linear-gradient(135deg, #031238 0%, #07246e 44%, #10329e 76%, #1d1b6e 100%);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .dom-hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(460px 240px at 20% 72%, rgba(251, 146, 60, 0.18), transparent 70%),
+        radial-gradient(420px 240px at 80% 76%, rgba(236, 72, 153, 0.18), transparent 70%);
+    }
+    .dom-hero-inner { position: relative; z-index: 2; max-width: 920px; margin: 0 auto; text-align: center; }
     .dom-eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      background: #eef4ff; border: 1px solid rgba(0, 82, 255, 0.14);
-      color: #0038b8; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.02em;
-      margin-bottom: 18px;
+      padding: 6px 15px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13); border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #e0f2fe; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.02em;
+      margin-bottom: 18px; backdrop-filter: blur(10px);
     }
-    .dom-eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block; }
+    .dom-eyebrow-light {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 15px; border-radius: 999px;
+      background: linear-gradient(120deg, #eff6ff, #f5f3ff);
+      border: 1px solid rgba(79, 70, 229, 0.18);
+      color: #3730a3; font-size: 0.78rem; font-weight: 850; letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+    .dom-eyebrow i, .dom-eyebrow-light i { width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
     .dom-hero h1 {
-      font-family: var(--font-display); font-size: clamp(2.1rem, 4.5vw, 3.35rem);
-      line-height: 1.09; letter-spacing: -0.035em; color: #001435; margin: 0 0 14px;
+      font-family: var(--font-display); font-size: clamp(2.2rem, 4.7vw, 3.55rem);
+      line-height: 1.07; letter-spacing: -0.036em; color: #ffffff; margin: 0 0 15px;
     }
     .dom-hero h1 span {
-      background: linear-gradient(120deg, #003087 0%, #0052ff 55%, #0ea5e9 100%);
+      background: linear-gradient(95deg, #38bdf8 0%, #6ee7b7 38%, #fde047 72%, #f472b6 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .dom-hero-sub {
-      font-size: 1.04rem; line-height: 1.65; color: #475569;
-      max-width: 660px; margin: 0 auto 28px; font-weight: 500;
+      font-size: 1.04rem; line-height: 1.65; color: rgba(226, 238, 255, 0.90);
+      max-width: 700px; margin: 0 auto 28px; font-weight: 500;
     }
     .dom-search-shell {
       display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
-      max-width: 720px; margin: 0 auto;
+      max-width: 750px; margin: 0 auto;
       padding: 7px 7px 7px 20px;
-      background: #ffffff; border: 1.5px solid rgba(0, 20, 53, 0.14);
+      background: #ffffff; border: 2px solid rgba(255, 255, 255, 0.85);
       border-radius: 999px;
-      box-shadow: 0 18px 44px -22px rgba(0, 20, 53, 0.24), 0 2px 6px rgba(0, 20, 53, 0.04);
+      box-shadow: 0 24px 56px -18px rgba(0, 10, 38, 0.56), 0 0 0 5px rgba(56, 189, 248, 0.18);
       transition: border-color .18s ease, box-shadow .18s ease;
     }
     .dom-search-shell:focus-within {
-      border-color: #0052ff;
-      box-shadow: 0 22px 52px -22px rgba(0, 82, 255, 0.30), 0 0 0 4px rgba(0, 82, 255, 0.10);
+      border-color: #38bdf8;
+      box-shadow: 0 26px 62px -16px rgba(0, 10, 38, 0.62), 0 0 0 6px rgba(56, 189, 248, 0.34);
     }
-    .dom-search-icon { color: #64748b; display: inline-flex; flex-shrink: 0; }
+    .dom-search-icon { color: #0052ff; display: inline-flex; flex-shrink: 0; }
     .dom-search-input {
       flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
-      font-size: 1rem; font-weight: 600; color: #001435; padding: 10px 6px;
+      font-size: 1rem; font-weight: 650; color: #001435; padding: 10px 6px;
     }
     .dom-search-input::placeholder { color: #94a3b8; font-weight: 500; }
     .dom-search-btn {
-      border: 0; border-radius: 999px; padding: 12px 24px;
-      background: #001435; color: #ffffff; font-weight: 800; font-size: 0.9rem;
+      border: 0; border-radius: 999px; padding: 13px 26px;
+      background: linear-gradient(125deg, #0052ff 0%, #6366f1 55%, #ec4899 100%);
+      color: #ffffff; font-weight: 850; font-size: 0.92rem;
       cursor: pointer; white-space: nowrap; flex-shrink: 0;
-      transition: transform .15s ease, background .15s ease;
+      box-shadow: 0 10px 24px -8px rgba(99, 102, 241, 0.65);
+      transition: transform .15s ease, filter .15s ease;
     }
-    .dom-search-btn:hover { background: #0052ff; transform: translateY(-1px); }
+    .dom-search-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .dom-search-btn:disabled { opacity: 0.65; cursor: wait; }
+
+    /* Colorful TLD Pill Strip */
     .dom-tld-strip {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
-      margin: 18px auto 0; max-width: 720px;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 9px;
+      margin: 20px auto 0; max-width: 780px;
     }
     .dom-tld-pill {
-      border: 1px solid rgba(0, 20, 53, 0.10); background: #ffffff; color: #1e293b;
-      padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
-      cursor: pointer; transition: all .15s ease; display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.11); color: #ffffff;
+      padding: 7px 14px; border-radius: 999px; font-size: 0.81rem; font-weight: 800;
+      cursor: pointer; transition: all .16s ease; display: inline-flex; align-items: center; gap: 7px;
+      backdrop-filter: blur(10px);
     }
-    .dom-tld-pill small { color: #0052ff; font-weight: 800; }
-    .dom-tld-pill:hover { border-color: #0052ff; background: #eff6ff; transform: translateY(-1px); }
-    .dom-quick-actions {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 14px;
-      margin-top: 22px; font-size: 0.84rem; font-weight: 700; color: #475569;
+    .dom-tld-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dom-tld-pill small { color: #fde047; font-weight: 850; }
+    .dom-tld-pill:hover { background: #ffffff; color: #001435; border-color: #ffffff; transform: translateY(-2px); box-shadow: 0 10px 22px -10px rgba(0,0,0,0.4); }
+    .dom-tld-pill:hover small { color: #0052ff; }
+
+    .dom-hero-cta-bar {
+      display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px;
+      margin-top: 24px;
     }
-    .dom-quick-actions a { color: #0038b8; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
-    .dom-quick-actions a:hover { text-decoration: underline; }
+    .dom-hero-link-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 15px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e0f2fe; font-size: 0.83rem; font-weight: 760; text-decoration: none;
+      backdrop-filter: blur(8px); transition: all .16s ease;
+    }
+    .dom-hero-link-pill:hover { background: rgba(255, 255, 255, 0.22); color: #ffffff; transform: translateY(-1px); }
+
+    /* Colorful Infrastructure Feature Banner Ribbon */
+    .dom-tech-ribbon {
+      background: linear-gradient(90deg, #ffffff 0%, #f0f9ff 34%, #f5f3ff 68%, #ecfdf5 100%);
+      border-bottom: 1px solid rgba(0, 20, 53, 0.08);
+      padding: 18px 0;
+    }
+    .dom-tech-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr)); gap: 12px;
+    }
+    .dom-tech-badge {
+      display: flex; align-items: center; gap: 10px;
+      background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.08); border-radius: 15px;
+      padding: 10px 12px; box-shadow: 0 8px 20px -16px rgba(0, 20, 53, 0.24);
+    }
+    .dom-tech-ico {
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .dom-tech-badge strong { display: block; font-size: 0.78rem; font-weight: 850; color: #001435; line-height: 1.2; }
+    .dom-tech-badge span { display: block; font-size: 0.69rem; font-weight: 650; color: #64748b; margin-top: 1px; }
 
     /* Live Availability Results Panel */
     .dom-results-wrap {
-      max-width: 1020px; margin: 34px auto 0; text-align: left;
+      position: relative; z-index: 2;
+      max-width: 1040px; margin: 34px auto 0; text-align: left;
+      background: rgba(255, 255, 255, 0.97); color: #001435;
+      border-radius: 26px; padding: 22px;
+      box-shadow: 0 28px 66px -22px rgba(0, 10, 38, 0.54);
       display: none;
     }
     .dom-results-wrap.is-open { display: block; }
@@ -104,102 +179,247 @@
       margin-bottom: 14px;
     }
     .dom-exact-banner {
-      background: #ffffff; border: 1.5px solid rgba(0, 20, 53, 0.12); border-radius: 22px;
-      padding: 22px 24px; margin-bottom: 16px;
+      background: #ffffff; border: 1.5px solid rgba(0, 20, 53, 0.12); border-radius: 20px;
+      padding: 20px 22px; margin-bottom: 16px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
       box-shadow: 0 18px 42px -28px rgba(0, 20, 53, 0.25);
     }
     .dom-exact-banner.is-avail {
-      border-color: rgba(16, 185, 129, 0.48);
-      background: linear-gradient(125deg, #f0fdf8 0%, #ffffff 58%, #f4f8ff 100%);
+      border-color: rgba(16, 185, 129, 0.52);
+      background: linear-gradient(125deg, #ecfdf5 0%, #ffffff 56%, #eff6ff 100%);
     }
     .dom-exact-banner.is-taken {
-      border-color: rgba(239, 68, 68, 0.28);
-      background: linear-gradient(125deg, #fff5f5 0%, #ffffff 65%);
+      border-color: rgba(239, 68, 68, 0.30);
+      background: linear-gradient(125deg, #fff1f2 0%, #ffffff 65%);
     }
     .dom-results-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 13px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 12px;
     }
     .dom-res-card {
       background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.10); border-radius: 18px;
-      padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      padding: 15px 17px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
       box-shadow: 0 8px 24px -18px rgba(0, 20, 53, 0.18);
       transition: transform .16s ease, border-color .16s ease;
     }
-    .dom-res-card.is-avail { border-color: rgba(16, 185, 129, 0.42); background: linear-gradient(180deg, #ffffff 0%, #f5fdf9 100%); }
+    .dom-res-card.is-avail { border-color: rgba(16, 185, 129, 0.44); background: linear-gradient(180deg, #ffffff 0%, #f0fdf8 100%); }
     .dom-res-card:hover { transform: translateY(-2px); }
     .dom-res-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .dom-res-name { font-family: var(--font-display); font-size: 1.08rem; font-weight: 800; color: #001435; word-break: break-word; }
+    .dom-res-name { font-family: var(--font-display); font-size: 1.06rem; font-weight: 850; color: #001435; word-break: break-word; }
     .dom-badge {
-      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
-      font-size: 0.7rem; font-weight: 800; white-space: nowrap;
+      display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.71rem; font-weight: 850; white-space: nowrap;
     }
     .dom-badge.avail { background: #dcfce7; color: #047857; }
     .dom-badge.taken { background: #fee2e2; color: #b91c1c; }
     .dom-badge.check { background: #fef3c7; color: #b45309; }
     .dom-res-meta { font-size: 0.78rem; color: #64748b; }
     .dom-res-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid rgba(0, 20, 53, 0.06); }
-    .dom-price { font-family: var(--font-display); font-size: 1.15rem; font-weight: 900; color: #001435; }
-    .dom-price small { font-size: 0.74rem; font-weight: 600; color: #64748b; }
+    .dom-price { font-family: var(--font-display); font-size: 1.18rem; font-weight: 900; color: #001435; }
+    .dom-price small { font-size: 0.74rem; font-weight: 650; color: #64748b; }
 
-    /* Unified Services Sections */
-    .dom-sec { padding: 68px 0; }
-    .dom-sec-white { background: #ffffff; border-top: 1px solid rgba(0, 20, 53, 0.06); border-bottom: 1px solid rgba(0, 20, 53, 0.06); }
-    .dom-sec-head { max-width: 720px; margin: 0 auto 30px; text-align: center; }
-    .dom-sec-head h2 { font-family: var(--font-display); font-size: clamp(1.65rem, 3.2vw, 2.35rem); letter-spacing: -0.03em; margin: 8px 0 10px; color: #001435; }
+    /* Sections & Headers */
+    .dom-sec { padding: 72px 0; }
+    .dom-sec-white { background: #ffffff; border-top: 1px solid rgba(0, 20, 53, 0.07); border-bottom: 1px solid rgba(0, 20, 53, 0.07); }
+    .dom-sec-tinted {
+      background:
+        radial-gradient(680px 360px at 8% 12%, rgba(14, 165, 233, 0.10), transparent 62%),
+        radial-gradient(640px 360px at 92% 85%, rgba(168, 85, 247, 0.10), transparent 62%),
+        #f4f7fe;
+    }
+    .dom-sec-head { max-width: 760px; margin: 0 auto 30px; text-align: center; }
+    .dom-sec-head h2 { font-family: var(--font-display); font-size: clamp(1.75rem, 3.4vw, 2.45rem); letter-spacing: -0.032em; margin: 8px 0 10px; color: #001435; }
     .dom-sec-head p { color: #475569; font-size: 0.96rem; line-height: 1.62; margin: 0; }
 
+    /* Colorful Hosting Types Showcase + Billing Cycle + AI Recommender */
+    .dom-controls-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      margin-bottom: 24px; padding: 14px 18px; border-radius: 20px;
+      background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.09);
+      box-shadow: 0 12px 30px -22px rgba(0, 20, 53, 0.22);
+    }
+    .dom-cycle-seg {
+      display: inline-flex; gap: 4px; background: #eef3fb; padding: 4px; border-radius: 14px;
+    }
+    .dom-cycle-btn {
+      border: 0; border-radius: 10px; padding: 8px 14px; font-size: 0.8rem; font-weight: 820;
+      color: #475569; background: transparent; cursor: pointer; transition: all .15s ease;
+    }
+    .dom-cycle-btn.active {
+      background: linear-gradient(125deg, #0038b8, #6366f1); color: #ffffff;
+      box-shadow: 0 8px 18px -8px rgba(0, 56, 184, 0.55);
+    }
+    .dom-ai-pills { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .dom-ai-chip {
+      border: 1px solid rgba(79, 70, 229, 0.18); background: #f8faff; color: #334155;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 780; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .dom-ai-chip.active {
+      background: linear-gradient(125deg, #7c3aed, #ec4899); color: #ffffff; border-color: transparent;
+      box-shadow: 0 8px 18px -8px rgba(124, 58, 237, 0.55);
+    }
+
+    .dom-hosting-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 272px), 1fr)); gap: 18px;
+    }
+    .dom-host-card {
+      position: relative; overflow: hidden;
+      background: #ffffff; border: 1.5px solid rgba(0, 20, 53, 0.09); border-radius: 24px;
+      padding: 24px 22px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 15px;
+      box-shadow: 0 16px 38px -26px rgba(0, 20, 53, 0.25);
+      transition: transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease, border-color .2s ease;
+    }
+    .dom-host-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: var(--card-accent, linear-gradient(90deg, #0052ff, #06b6d4));
+    }
+    .dom-host-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 26px 52px -24px rgba(0, 20, 53, 0.30);
+      border-color: rgba(0, 82, 255, 0.34);
+    }
+    .dom-host-card.is-ai-pick {
+      border-color: #8b5cf6;
+      box-shadow: 0 24px 54px -20px rgba(124, 58, 237, 0.38), 0 0 0 3px rgba(139, 92, 246, 0.16);
+      transform: translateY(-3px);
+    }
+    .dom-host-logo {
+      width: 54px; height: 54px; border-radius: 16px;
+      display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 12px 24px -10px rgba(0, 20, 53, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+    .dom-host-card h3 { font-family: var(--font-display); font-size: 1.15rem; margin: 12px 0 5px; color: #001435; }
+    .dom-host-card p { font-size: 0.85rem; line-height: 1.56; color: #475569; margin: 0; }
+    .dom-host-specs { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; font-size: 0.8rem; color: #1e293b; font-weight: 650; }
+    .dom-host-specs li { display: flex; align-items: center; gap: 7px; }
+    .dom-host-specs li::before { content: "✦"; color: #0052ff; font-size: 0.76rem; font-weight: 900; }
+
+    /* Interactive SiraPanel Control Panel Live Demo Showcase */
+    .sp-demo-shell {
+      border-radius: 28px; overflow: hidden;
+      background: linear-gradient(140deg, #061332 0%, #0d2154 52%, #131c4e 100%);
+      border: 1px solid rgba(99, 102, 241, 0.32);
+      box-shadow: 0 32px 72px -26px rgba(3, 12, 42, 0.56);
+      color: #ffffff;
+    }
+    .sp-demo-topbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding: 15px 22px; background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .sp-demo-dots { display: inline-flex; gap: 7px; align-items: center; }
+    .sp-demo-dots i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .sp-demo-tabs {
+      display: flex; gap: 8px; flex-wrap: wrap; padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .sp-demo-tab {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.07);
+      color: #dbeafe; padding: 9px 14px; border-radius: 13px; font-size: 0.8rem; font-weight: 800;
+      cursor: pointer; transition: all .16s ease;
+    }
+    .sp-demo-tab:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+    .sp-demo-tab.active {
+      background: linear-gradient(125deg, #0052ff, #06b6d4); color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 10px 24px -8px rgba(6, 182, 212, 0.65);
+    }
+    .sp-demo-stage {
+      padding: 24px 22px;
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: 20px; align-items: stretch;
+    }
+    @media (max-width: 880px) { .sp-demo-stage { grid-template-columns: 1fr; } }
+    .sp-demo-screen {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px; padding: 20px; backdrop-filter: blur(14px);
+    }
+    .sp-mini-tools {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 10px; margin-top: 14px;
+    }
+    .sp-mini-tile {
+      background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 15px; padding: 12px; display: flex; align-items: center; gap: 10px;
+    }
+    .sp-mini-ico {
+      width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0; font-size: 16px;
+    }
+    .sp-demo-aside {
+      background: linear-gradient(155deg, rgba(56, 189, 248, 0.15), rgba(168, 85, 247, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 20px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+
+    /* Unified 16-Service Colorful Catalog */
     .dom-filter-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
     .dom-filter-btn {
       border: 1px solid rgba(0, 20, 53, 0.12); background: #ffffff; color: #334155;
-      padding: 8px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+      padding: 9px 17px; border-radius: 999px; font-size: 0.82rem; font-weight: 820; cursor: pointer;
       transition: all .15s ease;
     }
-    .dom-filter-btn.active { background: #001435; color: #ffffff; border-color: #001435; box-shadow: 0 8px 20px -10px rgba(0, 20, 53, 0.45); }
+    .dom-filter-btn:hover { border-color: #0052ff; color: #0052ff; }
+    .dom-filter-btn.active {
+      background: linear-gradient(125deg, #001435, #0052ff); color: #ffffff; border-color: transparent;
+      box-shadow: 0 10px 22px -10px rgba(0, 82, 255, 0.52);
+    }
 
     .dom-catalog-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px;
     }
     .dom-svc-card {
+      position: relative; overflow: hidden;
       background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.09); border-radius: 22px;
       padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
       box-shadow: 0 14px 36px -26px rgba(0, 20, 53, 0.22);
       transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
     }
-    .dom-svc-card:hover { transform: translateY(-3px); border-color: rgba(0, 82, 255, 0.28); box-shadow: 0 22px 46px -26px rgba(0, 82, 255, 0.24); }
+    .dom-svc-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: var(--svc-grad, linear-gradient(90deg, #0052ff, #06b6d4));
+    }
+    .dom-svc-card:hover { transform: translateY(-3px); border-color: rgba(0, 82, 255, 0.30); box-shadow: 0 22px 46px -24px rgba(0, 82, 255, 0.24); }
     .dom-svc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .dom-svc-ico {
-      width: 42px; height: 42px; border-radius: 13px;
-      display: grid; place-items: center; font-size: 1.15rem; font-weight: 800;
-      background: #eef4ff; color: #0052ff; flex-shrink: 0;
+      width: 46px; height: 46px; border-radius: 14px;
+      display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 10px 20px -10px rgba(0, 20, 53, 0.30);
     }
     .dom-svc-card h3 { font-family: var(--font-display); font-size: 1.15rem; margin: 12px 0 6px; color: #001435; }
     .dom-svc-card p { font-size: 0.87rem; line-height: 1.58; color: #475569; margin: 0; }
-    .dom-svc-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; font-size: 0.81rem; color: #334155; font-weight: 600; }
+    .dom-svc-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; font-size: 0.81rem; color: #334155; font-weight: 620; }
     .dom-svc-list li::before { content: "✓ "; color: #10b981; font-weight: 900; }
 
-    /* Custom Domain Email Comparison Strip */
+    /* Custom Domain Email Colorful Showcase Band */
     .dom-email-band {
-      background: linear-gradient(130deg, #001435 0%, #002b75 56%, #0052ff 100%);
-      border-radius: 28px; padding: 38px 34px; color: #ffffff;
-      box-shadow: 0 26px 64px -26px rgba(0, 20, 53, 0.42);
+      background:
+        radial-gradient(620px 320px at 90% 10%, rgba(236, 72, 153, 0.34), transparent 60%),
+        radial-gradient(560px 320px at 10% 90%, rgba(16, 185, 129, 0.28), transparent 60%),
+        linear-gradient(130deg, #061438 0%, #0d2b7a 52%, #1d4ed8 100%);
+      border-radius: 28px; padding: 40px 34px; color: #ffffff;
+      box-shadow: 0 28px 66px -24px rgba(6, 20, 56, 0.48);
     }
     .dom-email-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin-top: 24px; }
     .dom-email-tile {
-      background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 20px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      backdrop-filter: blur(12px);
     }
     .dom-email-tile h3 { color: #ffffff; margin: 0 0 6px; font-size: 1.08rem; }
-    .dom-email-tile p { color: rgba(235, 244, 255, 0.86); font-size: 0.84rem; line-height: 1.56; margin: 0; }
+    .dom-email-tile p { color: rgba(235, 244, 255, 0.88); font-size: 0.84rem; line-height: 1.56; margin: 0; }
 
-    /* Control Panel & Reseller Unified CTA Bar */
+    /* Colorful Unified Portal Strip */
     .dom-portal-strip {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 18px;
     }
     .dom-portal-box {
-      background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.10); border-radius: 22px; padding: 26px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      position: relative; overflow: hidden;
+      background: #ffffff; border: 1px solid rgba(0, 20, 53, 0.10); border-radius: 24px; padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 15px;
+      box-shadow: 0 16px 36px -26px rgba(0, 20, 53, 0.22);
+    }
+    .dom-portal-box::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: var(--p-accent, linear-gradient(90deg, #0052ff, #06b6d4));
     }
     .dom-portal-box h3 { font-family: var(--font-display); font-size: 1.18rem; margin: 0 0 6px; color: #001435; }
     .dom-portal-box p { font-size: 0.87rem; color: #475569; line-height: 1.58; margin: 0; }
@@ -211,6 +431,7 @@
       .dom-search-input { text-align: center; padding: 8px; }
       .dom-search-btn { width: 100%; }
       .dom-email-band { padding: 26px 20px; }
+      .dom-controls-bar { flex-direction: column; align-items: stretch; }
     }
   </style>
 </head>
@@ -227,12 +448,14 @@
       </a>
       <nav class="nav-links" id="mainNav" aria-label="Main navigation">
         <a href="../domains/" class="active">Domains</a>
+        <a href="#hosting-types">Hosting</a>
+        <a href="#sirapanel-demo">SiraPanel</a>
         <a href="../apps/">Apps</a>
         <a href="../pricing/">Store</a>
         <a href="../account/">Account</a>
       </nav>
       <div class="header-actions">
-        <a class="btn btn-outline btn-sm" href="../hosting/">Control Panel</a>
+        <a class="btn btn-outline btn-sm" href="../hosting/">Domain &amp; Web Hosting Login →</a>
         <a class="btn btn-black btn-sm" href="https://www.secureserver.net/?pl_id=603012" target="_blank" rel="noopener">Full Storefront ↗</a>
         <button type="button" class="menu-toggle" id="domMenuToggle" aria-label="Toggle menu">☰</button>
       </div>
@@ -240,19 +463,19 @@
   </header>
 
   <main>
-    <!-- HERO: CLEAN, UNIFIED LIVE DOMAIN FINDER -->
+    <!-- 1. VIBRANT AURORA HERO BANNER WITH LIVE ICANN DOMAIN FINDER -->
     <section class="dom-hero">
       <div class="wrap">
         <div class="dom-hero-inner">
-          <div class="dom-eyebrow"><i></i> SiraDomains &amp; SiraHost Cloud · Real-Time Global ICANN Registry</div>
-          <h1>Get a domain for yourself or <span>your business today.</span></h1>
+          <div class="dom-eyebrow"><i></i> SiraDomains &amp; SiraHost Cloud · Global ICANN Registry + iOS 27 SiraPanel</div>
+          <h1>Launch your domain, cloud hosting &amp; <span>global brand in seconds.</span></h1>
           <p class="dom-hero-sub">
-            Search live availability across 500+ domain extensions and launch cPanel Hosting, Managed WordPress, KVM VPS, Microsoft 365 Custom Email, and SSL Security — all unified under SiraHost Cloud.
+            Search live availability across 500+ domain extensions and deploy NVMe SiraCloud Web Hosting, Managed WordPress, KVM Cloud VPS, SiraWHM Reseller, Microsoft 365 Custom Email &amp; Cloudflare Edge SSL — managed seamlessly in one next-generation control panel.
           </p>
 
           <form class="dom-search-shell" id="domHeroSearchForm" novalidate>
             <span class="dom-search-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             </span>
             <input
               id="domHeroInput"
@@ -263,26 +486,25 @@
               placeholder="Enter your name, brand, or domain (e.g. yourname.com, apex.ai, clinic.org)"
               aria-label="Search domain name"
             >
-            <button type="submit" class="dom-search-btn" id="domHeroSearchBtn">Search Domain →</button>
+            <button type="submit" class="dom-search-btn" id="domHeroSearchBtn">Search Live Domain →</button>
           </form>
 
           <div class="dom-tld-strip" aria-label="Popular domain extensions">
-            <button type="button" class="dom-tld-pill" data-tld=".com">.com <small>$12.99</small></button>
-            <button type="button" class="dom-tld-pill" data-tld=".ai">.ai <small>$69.99</small></button>
-            <button type="button" class="dom-tld-pill" data-tld=".io">.io <small>$39.99</small></button>
-            <button type="button" class="dom-tld-pill" data-tld=".me">.me <small>$11.99</small></button>
-            <button type="button" class="dom-tld-pill" data-tld=".cloud">.cloud <small>$9.99</small></button>
-            <button type="button" class="dom-tld-pill" data-tld=".org">.org <small>$11.99</small></button>
-            <button type="button" class="dom-tld-pill" data-tld=".app">.app <small>$16.99</small></button>
-            <button type="button" class="dom-tld-pill" data-tld=".ng">.ng <small>$18.99</small></button>
+            <button type="button" class="dom-tld-pill" data-tld=".com"><span class="dom-tld-dot" style="background:#38bdf8;"></span>.com <small>$12.99</small></button>
+            <button type="button" class="dom-tld-pill" data-tld=".ai"><span class="dom-tld-dot" style="background:#c084fc;"></span>.ai <small>$69.99</small></button>
+            <button type="button" class="dom-tld-pill" data-tld=".io"><span class="dom-tld-dot" style="background:#34d399;"></span>.io <small>$39.99</small></button>
+            <button type="button" class="dom-tld-pill" data-tld=".cloud"><span class="dom-tld-dot" style="background:#60a5fa;"></span>.cloud <small>$9.99</small></button>
+            <button type="button" class="dom-tld-pill" data-tld=".app"><span class="dom-tld-dot" style="background:#f472b6;"></span>.app <small>$16.99</small></button>
+            <button type="button" class="dom-tld-pill" data-tld=".store"><span class="dom-tld-dot" style="background:#fbbf24;"></span>.store <small>$14.99</small></button>
+            <button type="button" class="dom-tld-pill" data-tld=".org"><span class="dom-tld-dot" style="background:#818cf8;"></span>.org <small>$11.99</small></button>
+            <button type="button" class="dom-tld-pill" data-tld=".ng"><span class="dom-tld-dot" style="background:#4ade80;"></span>.ng <small>$18.99</small></button>
           </div>
 
-          <div class="dom-quick-actions">
-            <a href="https://www.secureserver.net/products/domain-transfer?plid=603012" target="_blank" rel="noopener">🔁 Transfer an existing domain ↗</a>
-            <span>·</span>
-            <a href="https://www.secureserver.net/products/domain-registration/bulk-domain-search?plid=603012" target="_blank" rel="noopener">📋 Bulk domain search ↗</a>
-            <span>·</span>
-            <a href="../account/?tab=custom-email">✉ Set up siraCloud Custom Domain Email →</a>
+          <div class="dom-hero-cta-bar">
+            <a href="../hosting/" class="btn-flat-white">🌐 Domain &amp; Web Hosting Login →</a>
+            <a class="dom-hero-link-pill" href="https://www.secureserver.net/products/domain-transfer?plid=603012" target="_blank" rel="noopener">🔁 Transfer Domain ↗</a>
+            <a class="dom-hero-link-pill" href="https://www.secureserver.net/products/domain-registration/bulk-domain-search?plid=603012" target="_blank" rel="noopener">📋 Bulk Search ↗</a>
+            <a class="dom-hero-link-pill" href="#sirapanel-demo">🎛 Interactive Control Panel Demo ↓</a>
           </div>
         </div>
 
@@ -290,7 +512,7 @@
         <div class="dom-results-wrap" id="domResultsWrap">
           <div class="dom-results-head">
             <div>
-              <strong id="domResultsTitle" style="font-size:1.02rem;color:#001435;">Live Registry Availability</strong>
+              <strong id="domResultsTitle" style="font-size:1.05rem;color:#001435;">Live Registry Availability</strong>
               <div id="domResultsSub" style="font-size:0.8rem;color:#64748b;margin-top:2px;"></div>
             </div>
             <a id="domViewAllStoreLink" class="btn btn-outline btn-sm" href="https://www.secureserver.net/?pl_id=603012" target="_blank" rel="noopener">View All 500+ Extensions ↗</a>
@@ -301,14 +523,129 @@
       </div>
     </section>
 
-    <!-- COMPLETE UNIFIED SERVICES CATALOG (ALL 16 LIVE SIRADOMAINS & SIRAHOST SERVICES) -->
-    <section class="dom-sec" id="services">
+    <!-- 2. COLORFUL CLOUD INFRASTRUCTURE & FEATURE LOGO STRIP -->
+    <section class="dom-tech-ribbon" aria-label="Included cloud platform features">
+      <div class="wrap">
+        <div class="dom-tech-grid">
+          <div class="dom-tech-badge">
+            <div class="dom-tech-ico" style="background:linear-gradient(135deg,#f97316,#fbbf24);color:#fff;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            </div>
+            <div><strong>Cloudflare Edge</strong><span>330+ Global Anycast PoPs</span></div>
+          </div>
+          <div class="dom-tech-badge">
+            <div class="dom-tech-ico" style="background:linear-gradient(135deg,#0052ff,#06b6d4);color:#fff;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div><strong>NVMe Gen5 RAID</strong><span>Up to 20x Faster IOPS</span></div>
+          </div>
+          <div class="dom-tech-badge">
+            <div class="dom-tech-ico" style="background:linear-gradient(135deg,#10b981,#14b8a6);color:#fff;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div><strong>15-Yr Origin SSL</strong><span>TLS 1.3 + Automated WAF</span></div>
+          </div>
+          <div class="dom-tech-badge">
+            <div class="dom-tech-ico" style="background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            </div>
+            <div><strong>MySQL 8.4 &amp; SiraDB</strong><span>Live SQL Studio Built-In</span></div>
+          </div>
+          <div class="dom-tech-badge">
+            <div class="dom-tech-ico" style="background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <div><strong>Daily Auto-Backup</strong><span>1-Click Files + DB Restore</span></div>
+          </div>
+          <div class="dom-tech-badge">
+            <div class="dom-tech-ico" style="background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            </div>
+            <div><strong>SiraPanel iOS 27</strong><span>37 Isolated Control Modules</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COLORFUL HOSTING TYPES & CLOUD STACKS SHOWCASE (8 CUSTOM SVG LOGOS + AI PLAN MATCHER) -->
+    <section class="dom-sec dom-sec-tinted" id="hosting-types">
       <div class="wrap">
         <div class="dom-sec-head">
-          <div class="dom-eyebrow"><i></i> Complete Cloud, Hosting, Email &amp; Security Catalog</div>
+          <div class="dom-eyebrow-light"><i></i> 8 Specialized Hosting &amp; Cloud Architectures</div>
+          <h2>Choose the exact hosting engine built for your vision</h2>
+          <p>
+            From ultra-fast NVMe websites and Managed WordPress to full-root KVM Cloud VPS, Agency SiraWHM Reseller clusters, and Microsoft 365 Business Email — toggle billing cycles or let our AI matcher highlight your ideal stack.
+          </p>
+        </div>
+
+        <div class="dom-controls-bar">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span style="font-size:0.78rem;font-weight:850;color:#475569;text-transform:uppercase;letter-spacing:0.05em;">Billing Cycle:</span>
+            <div class="dom-cycle-seg" id="domCycleSeg" role="tablist" aria-label="Select billing cycle">
+              <button type="button" class="dom-cycle-btn" data-cycle="monthly">Monthly</button>
+              <button type="button" class="dom-cycle-btn active" data-cycle="annual">Annual · Save 20%</button>
+              <button type="button" class="dom-cycle-btn" data-cycle="biennial">2-Year · Save 30%</button>
+            </div>
+          </div>
+          <div class="dom-ai-pills" id="domAiMatcher" aria-label="AI Hosting Recommender">
+            <span style="font-size:0.78rem;font-weight:850;color:#6d28d9;">✦ AI Matcher:</span>
+            <button type="button" class="dom-ai-chip active" data-pick="all">Show All</button>
+            <button type="button" class="dom-ai-chip" data-pick="cloud-web">Business Site</button>
+            <button type="button" class="dom-ai-chip" data-pick="wordpress">WordPress / Shop</button>
+            <button type="button" class="dom-ai-chip" data-pick="kvm-vps">SaaS / Full Root</button>
+            <button type="button" class="dom-ai-chip" data-pick="reseller">Agency / Reseller</button>
+            <button type="button" class="dom-ai-chip" data-pick="email-m365">Company Email</button>
+          </div>
+        </div>
+
+        <div class="dom-hosting-grid" id="domHostingGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE SIRAPANEL iOS 27 CONTROL PANEL LIVE DEMO SHOWCASE -->
+    <section class="dom-sec dom-sec-white" id="sirapanel-demo">
+      <div class="wrap">
+        <div class="dom-sec-head">
+          <div class="dom-eyebrow-light"><i></i> Live Interactive Control Panel Preview</div>
+          <h2>Experience SiraPanel iOS 27 — 37 Modular Tools in Liquid Glass</h2>
+          <p>
+            Every domain and hosting package unlocks our signature isolated-panel SiraPanel Control Center — featuring live Webroot File Manager, Explicit FTPS auto-login, Cloudflare Edge DNS, Daily Auto-Backups, Live MySQL 8.4 SQL Studio, and SiraMail. Click any module tab below to preview it live!
+          </p>
+        </div>
+
+        <div class="sp-demo-shell">
+          <div class="sp-demo-topbar">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="sp-demo-dots"><i style="background:#fb7185;"></i><i style="background:#fbbf24;"></i><i style="background:#34d399;"></i></span>
+              <span style="font-size:0.82rem;font-weight:800;color:#e0f2fe;font-family:ui-monospace,Menlo,monospace;">https://siraosstudio.com/hosting/ · SiraPanel iOS 27 Liquid Glass</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="dom-badge" style="background:rgba(52,211,153,0.22);color:#6ee7b7;">● LIVE AUTO-SYNC ACTIVE</span>
+              <a href="../hosting/" class="btn-flat-white" style="padding:7px 14px;font-size:0.78rem;border-radius:10px;">Open Full Control Panel →</a>
+            </div>
+          </div>
+
+          <div class="sp-demo-tabs" id="spDemoTabs" role="tablist" aria-label="SiraPanel Live Demo Views">
+            <button type="button" class="sp-demo-tab active" data-demo="home">🎛 Control Home (37 Tools)</button>
+            <button type="button" class="sp-demo-tab" data-demo="files">📁 Live Files &amp; Auto-FTPS</button>
+            <button type="button" class="sp-demo-tab" data-demo="backups">💾 Daily Auto-Backup Vault</button>
+            <button type="button" class="sp-demo-tab" data-demo="mysql">🗄 Live MySQL 8.4 &amp; SQL</button>
+            <button type="button" class="sp-demo-tab" data-demo="dns">☁ Cloudflare DNS &amp; 15-Yr SSL</button>
+          </div>
+
+          <div class="sp-demo-stage" id="spDemoStage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COMPLETE UNIFIED 16-SERVICE COLORFUL CATALOG -->
+    <section class="dom-sec dom-sec-tinted" id="services">
+      <div class="wrap">
+        <div class="dom-sec-head">
+          <div class="dom-eyebrow-light"><i></i> Complete Cloud, Hosting, Email &amp; Security Catalog</div>
           <h2>Everything to launch, host &amp; protect your brand online</h2>
           <p>
-            Every domain, hosting package, Microsoft 365 suite, SSL certificate, and security shield below is provisioned live with 24/7 support, transparent USD pricing, and instant access in your SiraHost Control Panel.
+            Every domain, hosting package, Microsoft 365 suite, SSL certificate, and security shield below is provisioned live with 24/7 support, transparent USD pricing, and instant management in SiraPanel.
           </p>
         </div>
 
@@ -326,36 +663,36 @@
       </div>
     </section>
 
-    <!-- CUSTOM DOMAIN EMAIL SHOWCASE (MICROSOFT 365, PRO EMAIL & SIRACLOUD+) -->
+    <!-- 6. CUSTOM DOMAIN EMAIL COLORFUL SHOWCASE -->
     <section class="dom-sec dom-sec-white" id="custom-email">
       <div class="wrap">
         <div class="dom-email-band">
           <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
             <div style="max-width:660px;">
-              <div style="font-size:0.74rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#93c5fd;margin-bottom:8px;">Custom Domain Email · Personal, Family &amp; Enterprise</div>
-              <h2 style="font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.25rem);color:#ffffff;margin:0 0 10px;line-height:1.15;">
+              <div style="font-size:0.76rem;font-weight:850;letter-spacing:0.08em;text-transform:uppercase;color:#fde047;margin-bottom:8px;">✦ Custom Domain Email · Personal, Family &amp; Enterprise</div>
+              <h2 style="font-family:var(--font-display);font-size:clamp(1.65rem,3.1vw,2.3rem);color:#ffffff;margin:0 0 10px;line-height:1.14;">
                 Use <code>you@yourdomain.com</code> across Microsoft 365, SiraHost &amp; siraCloud
               </h2>
-              <p style="margin:0;color:rgba(235,244,255,0.88);font-size:0.94rem;line-height:1.6;">
-                Whether you want full Microsoft 365 with Teams &amp; Office, lightweight Professional Business Email, or Apple iCloud+–style personal &amp; family custom email directly inside your siraOS Cloud Account — set it up in minutes.
+              <p style="margin:0;color:rgba(235,244,255,0.90);font-size:0.94rem;line-height:1.6;">
+                Deploy full Microsoft 365 Exchange Online with Teams &amp; Office, lightweight Professional Business Email, or personal &amp; family custom domain email inside your Sir A Cloud Account — with automated MX, SPF, DKIM &amp; DMARC verification.
               </p>
             </div>
-            <a class="btn btn-white-glow btn-sm" href="../account/?tab=custom-email">Open siraCloud Custom Email →</a>
+            <a class="btn-flat-white" href="../account/?tab=custom-email">✉ Open siraCloud Custom Email →</a>
           </div>
 
           <div class="dom-email-grid">
             <article class="dom-email-tile">
               <div>
-                <span class="dom-badge avail" style="margin-bottom:10px;">Enterprise Standard</span>
+                <span class="dom-badge" style="background:rgba(52,211,153,0.24);color:#6ee7b7;margin-bottom:10px;">Enterprise Standard</span>
                 <h3>Microsoft 365 Email &amp; Office</h3>
                 <p>Custom <code>@yourdomain.com</code> Exchange Online mailboxes, Microsoft Teams, 1 TB OneDrive cloud storage, plus Word, Excel &amp; PowerPoint.</p>
               </div>
-              <a class="btn btn-white-glow btn-sm" href="https://www.secureserver.net/products/microsoft-365?plid=603012" target="_blank" rel="noopener">Order Microsoft 365 ↗</a>
+              <a class="btn-flat-white" style="padding:9px 14px;font-size:0.82rem;" href="https://www.secureserver.net/products/microsoft-365?plid=603012" target="_blank" rel="noopener">Order Microsoft 365 ↗</a>
             </article>
 
             <article class="dom-email-tile">
               <div>
-                <span class="dom-badge" style="background:rgba(56,189,248,0.22);color:#bae6fd;margin-bottom:10px;">Business Value</span>
+                <span class="dom-badge" style="background:rgba(56,189,248,0.24);color:#bae6fd;margin-bottom:10px;">Business Value</span>
                 <h3>Professional Business Email</h3>
                 <p>Clean domain-branded mailboxes with mobile &amp; desktop IMAP/SMTP sync, shared calendars, contacts, and enterprise anti-spam protection.</p>
               </div>
@@ -364,9 +701,9 @@
 
             <article class="dom-email-tile">
               <div>
-                <span class="dom-badge" style="background:rgba(167,243,208,0.22);color:#a7f3d0;margin-bottom:10px;">Personal &amp; Family</span>
+                <span class="dom-badge" style="background:rgba(244,114,182,0.24);color:#fbcfe8;margin-bottom:10px;">Personal &amp; Family</span>
                 <h3>siraCloud+ Custom Domain Email</h3>
-                <p>Connect up to 5 domains directly in your Sir A Account with personalized addresses, Catch-All routing, Hide My Email aliases &amp; live MX/SPF/DKIM verification.</p>
+                <p>Connect up to 5 domains directly in your Sir A Account with personalized addresses, Catch-All routing, Hide My Email aliases &amp; live DNS verification.</p>
               </div>
               <a class="btn btn-glass-light btn-sm" href="../account/?tab=custom-email">Configure in Sir A Account →</a>
             </article>
@@ -375,29 +712,29 @@
       </div>
     </section>
 
-    <!-- UNIFIED PORTAL ENTRY CARDS -->
-    <section class="dom-sec">
+    <!-- 7. UNIFIED PORTAL ENTRY CARDS -->
+    <section class="dom-sec dom-sec-tinted">
       <div class="wrap">
         <div class="dom-portal-strip">
-          <div class="dom-portal-box">
+          <div class="dom-portal-box" style="--p-accent:linear-gradient(90deg,#0052ff,#06b6d4);">
             <div>
-              <span class="dom-badge avail" style="margin-bottom:10px;">Customer &amp; WHM Portal</span>
+              <span class="dom-badge avail" style="margin-bottom:10px;">Customer &amp; SiraWHM Portal</span>
               <h3>SiraHost Cloud Control Panel</h3>
-              <p>Manage your registered domains, Cloudflare Edge DNS, 15-Year Origin SSL, SiraPanel hosting workspaces, client accounts, invoices, and reseller links in one unified console.</p>
+              <p>Manage registered domains, Cloudflare Edge DNS, 15-Year Origin SSL, Live Webroot Files, Automatic Backups, Live MySQL 8.4, client accounts &amp; invoices in one unified iOS 27 console.</p>
             </div>
-            <a class="btn btn-primary btn-sm" href="../hosting/">Open SiraHost Control Panel →</a>
+            <a class="btn btn-primary btn-sm" href="../hosting/">Domain &amp; Web Hosting Login →</a>
           </div>
 
-          <div class="dom-portal-box">
+          <div class="dom-portal-box" style="--p-accent:linear-gradient(90deg,#7c3aed,#ec4899);">
             <div>
-              <span class="dom-badge" style="background:#eef4ff;color:#0038b8;margin-bottom:10px;">Live Domain &amp; Product Store</span>
+              <span class="dom-badge" style="background:#f3e8ff;color:#6d28d9;margin-bottom:10px;">Live Domain &amp; Product Store</span>
               <h3>Full SiraDomains Storefront</h3>
-              <p>Browse all 500+ domain extensions, domain auctions/transfers, cPanel, Managed WordPress, VPS servers, SSL certificates, and Microsoft 365 bundles directly in our storefront.</p>
+              <p>Browse all 500+ domain extensions, domain transfers, SiraCloud Linux Hosting, Managed WordPress, KVM VPS servers, SSL certificates, and Microsoft 365 bundles directly in our storefront.</p>
             </div>
             <a class="btn btn-navy btn-sm" href="https://www.secureserver.net/?pl_id=603012" target="_blank" rel="noopener">Visit SiraDomains Storefront ↗</a>
           </div>
 
-          <div class="dom-portal-box">
+          <div class="dom-portal-box" style="--p-accent:linear-gradient(90deg,#10b981,#f59e0b);">
             <div>
               <span class="dom-badge" style="background:#fef3c7;color:#92400e;margin-bottom:10px;">siraOS Native Integration</span>
               <h3>Integrated Across siraOS 10 Kibo</h3>
@@ -470,40 +807,337 @@
       const buyUrl = (fqdn) => `https://www.secureserver.net/products/domain-registration/find?plid=${PLID}&domainToCheck=${encodeURIComponent(fqdn)}`;
       const transferUrl = (fqdn) => `https://www.secureserver.net/products/domain-transfer?plid=${PLID}&domainToCheck=${encodeURIComponent(fqdn)}`;
 
-      const SERVICES = [
-        { cat: 'Domains', ico: '🌐', badge: '500+ TLDs', name: 'Domain Registration', url: `https://www.secureserver.net/products/domain-registration?plid=${PLID}`, desc: 'Register memorable personal, brand, and AI domains with instant DNS setup and privacy protection.', feats: ['Real-time global ICANN registration', 'Free WHOIS privacy & domain lock', 'Ready for SiraHost & siraCloud Mail'] },
-        { cat: 'Domains', ico: '📋', badge: 'Portfolio', name: 'Bulk Domain Registration', url: `https://www.secureserver.net/products/domain-registration/bulk-domain-search?plid=${PLID}`, desc: 'Search and secure up to 500 domains simultaneously to protect your brand across every extension.', feats: ['Up to 500 domains per search', 'Multi-extension brand protection', 'Unified portfolio renewals'] },
-        { cat: 'Domains', ico: '🔁', badge: '+1 Free Yr', name: 'Domain Transfers', url: `https://www.secureserver.net/products/domain-transfer?plid=${PLID}`, desc: 'Consolidate your existing domains into SiraDomains with zero downtime and an automatic 1-year extension.', feats: ['Zero-downtime DNS preservation', 'Adds +1 year to existing term', 'Simple EPP auth code flow'] },
-        { cat: 'Hosting & VPS', ico: '⚡', badge: 'Most Popular', name: 'cPanel Web Hosting', url: `https://www.secureserver.net/products/cpanel?plid=${PLID}`, desc: 'Fast, reliable Linux cPanel hosting with 1-click app installs, NVMe storage, MySQL databases & 99.9% uptime.', feats: ['Industry-standard cPanel dashboard', '150+ 1-click apps & PHP/Node support', 'Unmetered bandwidth & daily security'] },
-        { cat: 'Hosting & VPS', ico: 'W', badge: 'Managed WP', name: 'Managed WordPress Hosting', url: `https://www.secureserver.net/products/wordpress?plid=${PLID}`, desc: 'Purpose-built WordPress hosting with automatic core updates, daily backups, staging & built-in CDN.', feats: ['Automatic core & security updates', 'Built-in global CDN acceleration', '1-click staging & WooCommerce ready'] },
-        { cat: 'Hosting & VPS', ico: '🚀', badge: 'Dedicated Power', name: 'Web Hosting Plus (Business)', url: `https://www.secureserver.net/products/business?plid=${PLID}`, desc: 'Dedicated CPU and RAM resources combined with the simplicity of cPanel for high-traffic stores and agencies.', feats: ['Dedicated RAM & vCPU allocation', 'Handles high-concurrency traffic', 'Free SSL & simple cPanel controls'] },
-        { cat: 'Hosting & VPS', ico: '🖥', badge: 'Full Root KVM', name: 'VPS Hosting Servers', url: `https://www.secureserver.net/products/vps?plid=${PLID}`, desc: 'High-performance NVMe KVM virtual private servers with full root SSH access, dedicated IPs & automated snapshots.', feats: ['Full root SSH & OS choice', 'NVMe SSD storage & dedicated IPv4', 'On-demand snapshots & scaling'] },
-        { cat: 'Microsoft 365 & Email', ico: '✉', badge: 'Microsoft 365', name: 'Microsoft 365 Email & Office', url: `https://www.secureserver.net/products/microsoft-365?plid=${PLID}`, desc: 'Official domain-branded Exchange email (@yourdomain.com), Microsoft Teams, 1 TB OneDrive & Office apps.', feats: ['Custom @yourdomain.com email', 'Word, Excel, PowerPoint & Teams', '1 TB secure OneDrive cloud storage'] },
-        { cat: 'Microsoft 365 & Email', ico: '@', badge: 'Custom @Domain', name: 'Professional Business Email', url: `https://www.secureserver.net/products/professional-email?plid=${PLID}`, desc: 'Build instant trust with affordable custom-domain email, shared calendars, contacts & mobile sync.', feats: ['Clean webmail + iOS/Android sync', 'Advanced spam & phishing defense', 'Scale mailboxes as your team grows'] },
-        { cat: 'Websites', ico: '✦', badge: 'No-Code Studio', name: 'Website Builder + Store', url: `https://www.secureserver.net/products/website-builder?plid=${PLID}`, desc: 'Launch a polished responsive website, online appointment booking, or e-commerce store in minutes.', feats: ['Mobile-optimized modern templates', 'Built-in appointments & payments', 'Integrated SEO & social tools'] },
-        { cat: 'Security & SSL', ico: '🔒', badge: '256-Bit TLS', name: 'SSL Certificates (DV / OV / EV)', url: `https://www.secureserver.net/products/ssl?plid=${PLID}`, desc: 'Protect visitor data, activate HTTPS padlock trust, and boost Google rankings across single or wildcard domains.', feats: ['256-bit SHA-256 encryption', 'Single, Wildcard (*.domain) & SAN', 'Trusted across every modern browser'] },
-        { cat: 'Security & SSL', ico: '🛡', badge: 'Hands-Free SSL', name: 'Managed SSL Service', url: `https://www.secureserver.net/products/ssl-managed?plid=${PLID}`, desc: 'Let specialists handle SSL installation, renewals, HTTPS redirects, and ongoing security maintenance.', feats: ['Zero technical setup required', 'Automatic lifecycle renewals', 'Continuous HTTPS health checks'] },
-        { cat: 'Security & SSL', ico: '⚡', badge: 'WAF + Cleanup', name: 'Website Security & Malware Shield', url: `https://www.secureserver.net/products/website-security?plid=${PLID}`, desc: 'Proactive cloud Web Application Firewall (WAF), daily malware scanning, DDoS defense & guaranteed cleanup.', feats: ['Daily automated malware scans', 'Cloud WAF & DDoS mitigation', 'Priority malware removal included'] },
-        { cat: 'Security & SSL', ico: '💾', badge: '1-Click Restore', name: 'Automated Website Backup', url: `https://www.secureserver.net/products/website-backup?plid=${PLID}`, desc: 'Automatic daily cloud backups for your website files and databases with instant 1-click disaster recovery.', feats: ['Automated daily cloud snapshots', 'Protects files & SQL databases', '1-click full or partial restore'] },
-        { cat: 'Marketing & SEO', ico: '📣', badge: 'Campaigns', name: 'Email Marketing Studio', url: `https://www.secureserver.net/products/email-marketing?plid=${PLID}`, desc: 'Design clean campaigns, automate customer follow-ups, and monitor open/click performance from one place.', feats: ['Responsive campaign templates', 'Subscriber lists & automations', 'Real-time open & click insights'] },
-        { cat: 'Marketing & SEO', ico: '📈', badge: 'Search Rank', name: 'Search Engine Visibility (SEO)', url: `https://www.secureserver.net/products/seo?plid=${PLID}`, desc: 'Step-by-step keyword suggestions, site audit tips, and search engine submission to grow organic traffic.', feats: ['Guided keyword optimization', 'Google & Bing sitemap submission', 'Live ranking progress dashboard'] }
-      ];
-
       function esc(s) {
         return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
-      // 1. Render Services Catalog
+      // 1. Custom Vibrant Multi-Tone SVG Logos for All 8 Hosting & Cloud Types
+      const HOSTING_TYPES = [
+        {
+          id: 'cloud-web',
+          name: 'SiraCloud NVMe Hosting',
+          badge: 'Most Popular',
+          badgeBg: '#dbeafe', badgeColor: '#1d4ed8',
+          grad: 'linear-gradient(135deg,#0052ff,#06b6d4)',
+          monthly: 6.99, annual: 5.59, biennial: 4.89,
+          url: `https://www.secureserver.net/products/cpanel?plid=${PLID}`,
+          desc: 'Ultra-fast Linux NVMe hosting powered by SiraPanel iOS 27, 150+ 1-click apps, PHP 8.5, MySQL 8.4 & daily auto-backups.',
+          specs: ['100 GB NVMe Gen5 SSD', 'Free 15-Yr Cloudflare Origin SSL', 'SiraPanel 37 Modular Tools'],
+          svg: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M13 11l-3 5h4l-2 4"/></svg>'
+        },
+        {
+          id: 'wordpress',
+          name: 'Managed WordPress Turbo',
+          badge: 'WP + WooCommerce',
+          badgeBg: '#e0e7ff', badgeColor: '#4338ca',
+          grad: 'linear-gradient(135deg,#4f46e5,#38bdf8)',
+          monthly: 9.99, annual: 7.99, biennial: 6.99,
+          url: `https://www.secureserver.net/products/wordpress?plid=${PLID}`,
+          desc: 'Purpose-built WordPress cloud with global CDN acceleration, 1-click staging, auto security patching & WooCommerce caching.',
+          specs: ['Built-in Global Edge CDN', 'Automated Core & Plugin Guard', '1-Click Staging & Cloning'],
+          svg: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m7.5 9.5 2.5 7 2-5.5 2 5.5 2.5-7"/></svg>'
+        },
+        {
+          id: 'kvm-vps',
+          name: 'KVM Cloud VPS Servers',
+          badge: 'Full Root SSH',
+          badgeBg: '#f3e8ff', badgeColor: '#7e22ce',
+          grad: 'linear-gradient(135deg,#7c3aed,#ec4899)',
+          monthly: 19.99, annual: 15.99, biennial: 13.99,
+          url: `https://www.secureserver.net/products/vps?plid=${PLID}`,
+          desc: 'Dedicated vCPU, ECC RAM & NVMe virtual private servers with full root SSH, dedicated IPv4/IPv6 & instant OS snapshots.',
+          specs: ['4–16 Dedicated vCPU Cores', 'Full Root SSH + SiraWHM Ready', 'Instant Live Snapshots'],
+          svg: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>'
+        },
+        {
+          id: 'business-plus',
+          name: 'Business Dedicated Cloud',
+          badge: 'High Concurrency',
+          badgeBg: '#ffedd5', badgeColor: '#c2410c',
+          grad: 'linear-gradient(135deg,#f97316,#ef4444)',
+          monthly: 24.99, annual: 19.99, biennial: 17.49,
+          url: `https://www.secureserver.net/products/business?plid=${PLID}`,
+          desc: 'Guaranteed isolated RAM & CPU power with effortless SiraPanel simplicity for busy hospitals, clinics, e-commerce & portals.',
+          specs: ['Dedicated RAM & vCPU Pool', 'Zero Noisy-Neighbor Throttling', 'Priority Malware Shield + WAF'],
+          svg: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/></svg>'
+        },
+        {
+          id: 'reseller',
+          name: 'SiraWHM Agency Reseller',
+          badge: 'Multi-Client Hub',
+          badgeBg: '#dcfce7', badgeColor: '#047857',
+          grad: 'linear-gradient(135deg,#059669,#14b8a6)',
+          monthly: 34.99, annual: 27.99, biennial: 24.49,
+          url: '../hosting/',
+          desc: 'Host unlimited client websites with isolated SiraPanel workspaces, custom branding, embedded client backends & root auto-SSO.',
+          specs: ['Unlimited Isolated Client Panels', 'White-Label Nameservers & Billing', 'Embedded Payment API Manager'],
+          svg: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M10.5 7.5 6.5 16.5"/><path d="M13.5 7.5 17.5 16.5"/></svg>'
+        },
+        {
+          id: 'containers',
+          name: 'App & AI Edge Containers',
+          badge: 'Node / Python / Go',
+          badgeBg: '#cffafe', badgeColor: '#0e7490',
+          grad: 'linear-gradient(135deg,#0284c7,#2563eb)',
+          monthly: 14.99, annual: 11.99, biennial: 10.49,
+          url: `https://www.secureserver.net/products/vps?plid=${PLID}`,
+          desc: 'Deploy Node.js 22, Python 3.14 ASGI, Docker & Cloudflare Workers edge APIs with Git CI/CD push-to-deploy pipelines.',
+          specs: ['GitHub / GitLab Auto-Deploy', 'PostgreSQL, MySQL 8.4 & Redis', 'Zero-Downtime Rolling Releases'],
+          svg: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>'
+        },
+        {
+          id: 'email-m365',
+          name: 'Microsoft 365 & Pro Mail',
+          badge: '@yourdomain.com',
+          badgeBg: '#fef3c7', badgeColor: '#b45309',
+          grad: 'linear-gradient(135deg,#f59e0b,#ea580c)',
+          monthly: 5.99, annual: 4.79, biennial: 4.19,
+          url: `https://www.secureserver.net/products/microsoft-365?plid=${PLID}`,
+          desc: 'Enterprise Exchange Online mailboxes matching your domain, 1 TB OneDrive, Teams, plus 1-click SPF/DKIM/DMARC DNS wiring.',
+          specs: ['50 GB Domain Mailboxes', 'Microsoft Teams + Office Suite', '99.9% Spam & Phishing Shield'],
+          svg: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>'
+        },
+        {
+          id: 'ssl-waf',
+          name: 'SSL, WAF & Daily Vault',
+          badge: 'Zero-Trust Shield',
+          badgeBg: '#fce7f3', badgeColor: '#be185d',
+          grad: 'linear-gradient(135deg,#e11d48,#8b5cf6)',
+          monthly: 7.99, annual: 6.39, biennial: 5.59,
+          url: `https://www.secureserver.net/products/website-security?plid=${PLID}`,
+          desc: 'Complete TLS 1.3 SSL encryption, Cloud Web Application Firewall (WAF), DDoS defense, daily malware scanning & 1-click backup restore.',
+          specs: ['Single, Wildcard & EV SSL', 'Enterprise DDoS + Bot Defense', 'Automated Daily Cloud Vault'],
+          svg: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10 10V8a2 2 0 1 1 4 0v2"/></svg>'
+        }
+      ];
+
+      let activeCycle = 'annual';
+      let activeAiPick = 'all';
+      const hostingGrid = document.getElementById('domHostingGrid');
+
+      function renderHostingTypes() {
+        hostingGrid.innerHTML = HOSTING_TYPES.map((h) => {
+          const price = activeCycle === 'biennial' ? h.biennial : activeCycle === 'annual' ? h.annual : h.monthly;
+          const isPick = activeAiPick !== 'all' && activeAiPick === h.id;
+          const isExternal = /^https?:\/\//i.test(h.url);
+          return `
+            <article class="dom-host-card ${isPick ? 'is-ai-pick' : ''}" style="--card-accent:${h.grad};">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                  <div class="dom-host-logo" style="background:${h.grad};" aria-hidden="true">${h.svg}</div>
+                  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                    <span class="dom-badge" style="background:${h.badgeBg};color:${h.badgeColor};">${esc(h.badge)}</span>
+                    ${isPick ? '<span class="dom-badge" style="background:linear-gradient(125deg,#7c3aed,#ec4899);color:#fff;">✦ AI Top Match</span>' : ''}
+                  </div>
+                </div>
+                <h3>${esc(h.name)}</h3>
+                <p>${esc(h.desc)}</p>
+                <ul class="dom-host-specs">
+                  ${h.specs.map((sp) => `<li>${esc(sp)}</li>`).join('')}
+                </ul>
+              </div>
+              <div style="padding-top:14px;border-top:1px solid rgba(0,20,53,0.07);">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:11px;">
+                  <div>
+                    <span style="font-size:0.72rem;font-weight:750;color:#64748b;">Starting at</span>
+                    <div class="dom-price" style="font-size:1.45rem;">$${price.toFixed(2)}<small>/mo USD</small></div>
+                  </div>
+                  <span style="font-size:0.71rem;font-weight:800;color:#059669;">${activeCycle === 'biennial' ? 'Save 30%' : activeCycle === 'annual' ? 'Save 20%' : 'Cancel Anytime'}</span>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <a class="btn btn-primary btn-sm" style="flex:1;justify-content:center;background:${h.grad};border-color:transparent;" href="${esc(h.url)}" ${isExternal ? 'target="_blank" rel="noopener"' : ''}>Deploy Now ${isExternal ? '↗' : '→'}</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+      renderHostingTypes();
+
+      document.querySelectorAll('#domCycleSeg .dom-cycle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCycle = btn.dataset.cycle || 'annual';
+          document.querySelectorAll('#domCycleSeg .dom-cycle-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderHostingTypes();
+        });
+      });
+      document.querySelectorAll('#domAiMatcher .dom-ai-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeAiPick = chip.dataset.pick || 'all';
+          document.querySelectorAll('#domAiMatcher .dom-ai-chip').forEach((c) => c.classList.toggle('active', c === chip));
+          renderHostingTypes();
+        });
+      });
+
+      // 2. Interactive SiraPanel iOS 27 Control Panel Live Demo Showcase
+      const SP_DEMOS = {
+        home: {
+          title: 'SiraPanel Control Home — 37 Modular Liquid Glass Tools',
+          sub: 'Clean isolated workspaces organized into Domains & DNS, Files & Backups, SiraDB Databases, SiraMail, Runtime & Security. Domain-only accounts intelligently dim hosting tools until activated.',
+          tiles: [
+            { ico: '🧭', bg: 'linear-gradient(135deg,#0052ff,#38bdf8)', name: 'DNS Zone Editor', meta: 'A · AAAA · MX · TXT · SRV' },
+            { ico: '📁', bg: 'linear-gradient(135deg,#f59e0b,#ea580c)', name: 'Live SiraFiles', meta: 'Auto-Synced Webroot Editor' },
+            { ico: '💾', bg: 'linear-gradient(135deg,#10b981,#14b8a6)', name: 'SiraBackup Vault', meta: 'Daily .ZIP + MySQL Restore' },
+            { ico: '🗄', bg: 'linear-gradient(135deg,#7c3aed,#a855f7)', name: 'MySQL 8.4 Studio', meta: 'Live Tables & SQL Runner' },
+            { ico: '🔐', bg: 'linear-gradient(135deg,#06b6d4,#2563eb)', name: 'AutoSSL TLS 1.3', meta: '15-Year Cloudflare Origin CA' },
+            { ico: '📧', bg: 'linear-gradient(135deg,#ec4899,#f43f5e)', name: 'SiraMail & M365', meta: 'Custom @Domain Mailboxes' }
+          ],
+          sideTitle: 'Why SiraPanel Beats Legacy Panels',
+          sidePoints: [
+            '5 Pure Sir A iOS 27 Liquid Glass Themes (Pearl, Obsidian, Cobalt, Midnight, Velvet)',
+            'Zero cluttered tables — every feature opens in its own dedicated clean panel',
+            'Built-in Embedded Software Admin & Payment Gateway API Sync for client sites',
+            'Real-time Cloudflare Edge + Live Hosting Origin auto-synchronization'
+          ]
+        },
+        files: {
+          title: 'Live Webroot File Manager & Explicit FTPS Auto-Login',
+          sub: 'Edit HTML, PHP, JS, CSS, JSON & .htaccess directly in your browser, preview live images, upload files, and copy or export FileZilla Explicit FTPS TLS 1.3 credentials — auto-authenticated silently in the background.',
+          tiles: [
+            { ico: '🌐', bg: 'linear-gradient(135deg,#0052ff,#06b6d4)', name: 'index.html', meta: 'Live Production Webroot · 0644' },
+            { ico: '📁', bg: 'linear-gradient(135deg,#f59e0b,#f97316)', name: 'api/ & media/', meta: '328 Real Production Files' },
+            { ico: '🛡', bg: 'linear-gradient(135deg,#10b981,#059669)', name: '.htaccess', meta: 'HTTPS 301 + Cache Headers' },
+            { ico: '📡', bg: 'linear-gradient(135deg,#6366f1,#8b5cf6)', name: 'Explicit FTPS TLS 1.3', meta: 'Auto-Loaded · FileZilla XML' }
+          ],
+          sideTitle: 'Zero-Friction File Operations',
+          sidePoints: [
+            'Silent background auto-login with 30-day renewable signed session tokens',
+            'Instant inline code editor with live save directly to origin webroot',
+            '1-click FileZilla XML configuration export & FTPS URI copy',
+            'Multi-origin isolation: Freehostia, SiraVPS & GoDaddy Cloud supported'
+          ]
+        },
+        backups: {
+          title: 'SiraBackup & Restore Wizard — Daily Automated Snapshots',
+          sub: 'Automatically backs up your live webroot files and MySQL 8.4 database every day into an HTTP-protected vault, mirroring archive metadata directly into SiraHost Control Panel with 1-click download & restore.',
+          tiles: [
+            { ico: '⚡', bg: 'linear-gradient(135deg,#10b981,#06b6d4)', name: 'Daily Auto-Snapshot', meta: 'Full Webroot + MySQL .ZIP' },
+            { ico: '📁', bg: 'linear-gradient(135deg,#3b82f6,#6366f1)', name: 'Webroot Files Backup', meta: 'On-Demand Instant Archive' },
+            { ico: '🗄', bg: 'linear-gradient(135deg,#8b5cf6,#ec4899)', name: 'Live MySQL .SQL Dump', meta: 'Complete Schema & Rows' },
+            { ico: '♻', bg: 'linear-gradient(135deg,#f59e0b,#ef4444)', name: '1-Click Safe Restore', meta: 'Preserves Vault & Secrets' }
+          ],
+          sideTitle: 'Bulletproof Disaster Recovery',
+          sidePoints: [
+            'Daily automatic backup triggers silently & updates local SiraHost mirror',
+            'Download real .zip archives or pure .sql dumps anytime with 1 click',
+            'Protected behind .htaccess Deny from all — never exposed publicly',
+            'Instant rollback restores production files in seconds'
+          ]
+        },
+        mysql: {
+          title: 'Live MySQL 8.4 & SiraDB Interactive SQL Studio',
+          sub: 'Inspect live production tables, row counts, InnoDB storage footprints, and run real-time read/write SQL queries directly from your control panel with millisecond telemetry.',
+          tiles: [
+            { ico: '⛁', bg: 'linear-gradient(135deg,#7c3aed,#4f46e5)', name: 'MySQL 8.4.7 Engine', meta: 'Live Connected · 6.8 ms Query' },
+            { ico: '📊', bg: 'linear-gradient(135deg,#06b6d4,#0052ff)', name: 'Live Table Inspector', meta: 'Row Counts, Engines & KB Size' },
+            { ico: '🧮', bg: 'linear-gradient(135deg,#10b981,#14b8a6)', name: 'Interactive SQL Runner', meta: '1-Click Table Row Preview' },
+            { ico: '🌐', bg: 'linear-gradient(135deg,#f97316,#ec4899)', name: 'Remote DB Allowlist', meta: 'Encrypted TLS Connections' }
+          ],
+          sideTitle: 'Enterprise Database Power',
+          sidePoints: [
+            'Real-time schema inspection across all production tables',
+            'Run SHOW TABLES, SELECT, EXPLAIN & maintenance queries live',
+            'Export full database .sql dumps directly from SiraPanel',
+            'Zero external tools required — works on desktop, tablet & mobile'
+          ]
+        },
+        dns: {
+          title: 'Cloudflare Global Edge DNS & 15-Year Origin CA SSL Vault',
+          sub: 'Live Cloudflare DNS record synchronization, 1-click presets for Microsoft 365 & Google Workspace, DNSSEC cryptographic signing, WAF Bot Fight Mode, and 15-Year Origin CA certificates.',
+          tiles: [
+            { ico: '☁', bg: 'linear-gradient(135deg,#f97316,#fbbf24)', name: 'Cloudflare Anycast', meta: '330+ Cities · < 18ms TTFB' },
+            { ico: '🔒', bg: 'linear-gradient(135deg,#10b981,#059669)', name: '15-Yr Origin CA SSL', meta: 'TLS 1.3 Strict + HSTS Preload' },
+            { ico: '🛡', bg: 'linear-gradient(135deg,#0052ff,#6366f1)', name: 'DNSSEC Alg 13', meta: 'Signed & Registrar Locked' },
+            { ico: '⚡', bg: 'linear-gradient(135deg,#ec4899,#8b5cf6)', name: '1-Click Mail DNS', meta: 'MX + SPF + DKIM + DMARC' }
+          ],
+          sideTitle: 'Instant Edge Security & Speed',
+          sidePoints: [
+            'Live DoH verification proves active nameservers & edge IPs in 1 click',
+            'Automatic HTTPS 301 redirect & OCSP stapling enabled by default',
+            'Download verified Origin CA .crt certificates straight from the vault',
+            '1-click DNS presets for Microsoft 365, Google Workspace & SiraMail'
+          ]
+        }
+      };
+
+      let activeDemoKey = 'home';
+      const demoStage = document.getElementById('spDemoStage');
+
+      function renderDemoStage() {
+        const d = SP_DEMOS[activeDemoKey] || SP_DEMOS.home;
+        demoStage.innerHTML = `
+          <div class="sp-demo-screen">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <h3 style="margin:0;font-family:var(--font-display);font-size:1.18rem;color:#ffffff;">${esc(d.title)}</h3>
+              <span class="dom-badge" style="background:rgba(56,189,248,0.22);color:#bae6fd;">iOS 27 Glass Preview</span>
+            </div>
+            <p style="margin:0;font-size:0.86rem;line-height:1.58;color:rgba(219,234,254,0.88);">${esc(d.sub)}</p>
+            <div class="sp-mini-tools">
+              ${d.tiles.map((t) => `
+                <div class="sp-mini-tile">
+                  <div class="sp-mini-ico" style="background:${t.bg};">${t.ico}</div>
+                  <div style="min-width:0;">
+                    <div style="font-size:0.8rem;font-weight:820;color:#ffffff;line-height:1.25;">${esc(t.name)}</div>
+                    <div style="font-size:0.69rem;color:#bae6fd;margin-top:2px;">${esc(t.meta)}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="sp-demo-aside">
+            <div>
+              <div style="font-size:0.72rem;font-weight:850;letter-spacing:0.08em;text-transform:uppercase;color:#fde047;margin-bottom:8px;">✦ Included With Every Plan</div>
+              <h4 style="margin:0 0 12px;font-family:var(--font-display);font-size:1.12rem;color:#ffffff;">${esc(d.sideTitle)}</h4>
+              <ul style="list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:0.83rem;color:#e0f2fe;line-height:1.45;">
+                ${d.sidePoints.map((pt) => `<li style="display:flex;gap:8px;"><span style="color:#34d399;font-weight:900;">✓</span><span>${esc(pt)}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid rgba(255,255,255,0.16);">
+              <a href="../hosting/" class="btn-flat-white" style="flex:1;padding:10px 14px;font-size:0.83rem;">🌐 Open SiraPanel Control Panel →</a>
+            </div>
+          </div>
+        `;
+      }
+      renderDemoStage();
+
+      document.querySelectorAll('#spDemoTabs .sp-demo-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeDemoKey = tab.dataset.demo || 'home';
+          document.querySelectorAll('#spDemoTabs .sp-demo-tab').forEach((b) => b.classList.toggle('active', b === tab));
+          renderDemoStage();
+        });
+      });
+
+      // 3. Complete 16-Service Colorful Catalog (Zero Third-Party Panel Names)
+      const SERVICES = [
+        { cat: 'Domains', grad: 'linear-gradient(135deg,#0052ff,#06b6d4)', badgeBg: '#dbeafe', badgeCol: '#1d4ed8', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>', badge: '500+ TLDs', name: 'Domain Registration', url: `https://www.secureserver.net/products/domain-registration?plid=${PLID}`, desc: 'Register memorable personal, brand, and AI domains with instant DNS setup and privacy protection.', feats: ['Real-time global ICANN registration', 'Free WHOIS privacy & domain lock', 'Ready for SiraHost & siraCloud Mail'] },
+        { cat: 'Domains', grad: 'linear-gradient(135deg,#2563eb,#7c3aed)', badgeBg: '#e0e7ff', badgeCol: '#4338ca', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>', badge: 'Portfolio', name: 'Bulk Domain Registration', url: `https://www.secureserver.net/products/domain-registration/bulk-domain-search?plid=${PLID}`, desc: 'Search and secure up to 500 domains simultaneously to protect your brand across every extension.', feats: ['Up to 500 domains per search', 'Multi-extension brand protection', 'Unified portfolio renewals'] },
+        { cat: 'Domains', grad: 'linear-gradient(135deg,#059669,#14b8a6)', badgeBg: '#dcfce7', badgeCol: '#047857', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>', badge: '+1 Free Yr', name: 'Domain Transfers', url: `https://www.secureserver.net/products/domain-transfer?plid=${PLID}`, desc: 'Consolidate your existing domains into SiraDomains with zero downtime and an automatic 1-year extension.', feats: ['Zero-downtime DNS preservation', 'Adds +1 year to existing term', 'Simple EPP auth code flow'] },
+        { cat: 'Hosting & VPS', grad: 'linear-gradient(135deg,#0052ff,#38bdf8)', badgeBg: '#dbeafe', badgeCol: '#1d4ed8', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>', badge: 'Most Popular', name: 'SiraCloud Linux Web Hosting', url: `https://www.secureserver.net/products/cpanel?plid=${PLID}`, desc: 'Fast, reliable Linux NVMe web hosting with SiraPanel controls, 150+ 1-click apps, MySQL 8.4 & 99.9% uptime.', feats: ['Intuitive SiraPanel iOS 27 dashboard', '150+ 1-click apps & PHP/Node support', 'Unmetered bandwidth & daily security'] },
+        { cat: 'Hosting & VPS', grad: 'linear-gradient(135deg,#4f46e5,#06b6d4)', badgeBg: '#e0e7ff', badgeCol: '#4338ca', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><path d="m7.5 9.5 2.5 7 2-5.5 2 5.5 2.5-7"/></svg>', badge: 'Managed WP', name: 'Managed WordPress Hosting', url: `https://www.secureserver.net/products/wordpress?plid=${PLID}`, desc: 'Purpose-built WordPress hosting with automatic core updates, daily backups, staging & built-in global CDN.', feats: ['Automatic core & security updates', 'Built-in global CDN acceleration', '1-click staging & WooCommerce ready'] },
+        { cat: 'Hosting & VPS', grad: 'linear-gradient(135deg,#f97316,#ef4444)', badgeBg: '#ffedd5', badgeCol: '#c2410c', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>', badge: 'Dedicated Power', name: 'Web Hosting Plus (Business)', url: `https://www.secureserver.net/products/business?plid=${PLID}`, desc: 'Dedicated CPU and RAM resources combined with the simplicity of SiraPanel for high-traffic stores and agencies.', feats: ['Dedicated RAM & vCPU allocation', 'Handles high-concurrency traffic', 'Free SSL & streamlined SiraPanel controls'] },
+        { cat: 'Hosting & VPS', grad: 'linear-gradient(135deg,#7c3aed,#ec4899)', badgeBg: '#f3e8ff', badgeCol: '#7e22ce', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>', badge: 'Full Root KVM', name: 'VPS Hosting Servers', url: `https://www.secureserver.net/products/vps?plid=${PLID}`, desc: 'High-performance NVMe KVM virtual private servers with full root SSH access, dedicated IPs & automated snapshots.', feats: ['Full root SSH & OS choice', 'NVMe SSD storage & dedicated IPv4', 'On-demand snapshots & scaling'] },
+        { cat: 'Microsoft 365 & Email', grad: 'linear-gradient(135deg,#f59e0b,#ea580c)', badgeBg: '#fef3c7', badgeCol: '#b45309', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>', badge: 'Microsoft 365', name: 'Microsoft 365 Email & Office', url: `https://www.secureserver.net/products/microsoft-365?plid=${PLID}`, desc: 'Official domain-branded Exchange email (@yourdomain.com), Microsoft Teams, 1 TB OneDrive & Office apps.', feats: ['Custom @yourdomain.com email', 'Word, Excel, PowerPoint & Teams', '1 TB secure OneDrive cloud storage'] },
+        { cat: 'Microsoft 365 & Email', grad: 'linear-gradient(135deg,#0ea5e9,#2563eb)', badgeBg: '#e0f2fe', badgeCol: '#0369a1', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>', badge: 'Custom @Domain', name: 'Professional Business Email', url: `https://www.secureserver.net/products/professional-email?plid=${PLID}`, desc: 'Build instant trust with affordable custom-domain email, shared calendars, contacts & mobile sync.', feats: ['Clean webmail + iOS/Android sync', 'Advanced spam & phishing defense', 'Scale mailboxes as your team grows'] },
+        { cat: 'Websites', grad: 'linear-gradient(135deg,#ec4899,#f97316)', badgeBg: '#fce7f3', badgeCol: '#be185d', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>', badge: 'No-Code Studio', name: 'Website Builder + Store', url: `https://www.secureserver.net/products/website-builder?plid=${PLID}`, desc: 'Launch a polished responsive website, online appointment booking, or e-commerce store in minutes.', feats: ['Mobile-optimized modern templates', 'Built-in appointments & payments', 'Integrated SEO & social tools'] },
+        { cat: 'Security & SSL', grad: 'linear-gradient(135deg,#10b981,#059669)', badgeBg: '#dcfce7', badgeCol: '#047857', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>', badge: '256-Bit TLS', name: 'SSL Certificates (DV / OV / EV)', url: `https://www.secureserver.net/products/ssl?plid=${PLID}`, desc: 'Protect visitor data, activate HTTPS padlock trust, and boost Google rankings across single or wildcard domains.', feats: ['256-bit SHA-256 encryption', 'Single, Wildcard (*.domain) & SAN', 'Trusted across every modern browser'] },
+        { cat: 'Security & SSL', grad: 'linear-gradient(135deg,#06b6d4,#0052ff)', badgeBg: '#cffafe', badgeCol: '#0e7490', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>', badge: 'Hands-Free SSL', name: 'Managed SSL Service', url: `https://www.secureserver.net/products/ssl-managed?plid=${PLID}`, desc: 'Let specialists handle SSL installation, renewals, HTTPS redirects, and ongoing security maintenance.', feats: ['Zero technical setup required', 'Automatic lifecycle renewals', 'Continuous HTTPS health checks'] },
+        { cat: 'Security & SSL', grad: 'linear-gradient(135deg,#e11d48,#8b5cf6)', badgeBg: '#ffe4e6', badgeCol: '#be123c', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>', badge: 'WAF + Cleanup', name: 'Website Security & Malware Shield', url: `https://www.secureserver.net/products/website-security?plid=${PLID}`, desc: 'Proactive cloud Web Application Firewall (WAF), daily malware scanning, DDoS defense & guaranteed cleanup.', feats: ['Daily automated malware scans', 'Cloud WAF & DDoS mitigation', 'Priority malware removal included'] },
+        { cat: 'Security & SSL', grad: 'linear-gradient(135deg,#f59e0b,#10b981)', badgeBg: '#fef3c7', badgeCol: '#b45309', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', badge: '1-Click Restore', name: 'Automated Website Backup', url: `https://www.secureserver.net/products/website-backup?plid=${PLID}`, desc: 'Automatic daily cloud backups for your website files and databases with instant 1-click disaster recovery.', feats: ['Automated daily cloud snapshots', 'Protects files & SQL databases', '1-click full or partial restore'] },
+        { cat: 'Marketing & SEO', grad: 'linear-gradient(135deg,#a855f7,#ec4899)', badgeBg: '#f3e8ff', badgeCol: '#7e22ce', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>', badge: 'Campaigns', name: 'Email Marketing Studio', url: `https://www.secureserver.net/products/email-marketing?plid=${PLID}`, desc: 'Design clean campaigns, automate customer follow-ups, and monitor open/click performance from one place.', feats: ['Responsive campaign templates', 'Subscriber lists & automations', 'Real-time open & click insights'] },
+        { cat: 'Marketing & SEO', grad: 'linear-gradient(135deg,#10b981,#2563eb)', badgeBg: '#dcfce7', badgeCol: '#047857', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>', badge: 'Search Rank', name: 'Search Engine Visibility (SEO)', url: `https://www.secureserver.net/products/seo?plid=${PLID}`, desc: 'Step-by-step keyword suggestions, site audit tips, and search engine submission to grow organic traffic.', feats: ['Guided keyword optimization', 'Google & Bing sitemap submission', 'Live ranking progress dashboard'] }
+      ];
+
       let activeCat = 'All';
       const catalogGrid = document.getElementById('domCatalogGrid');
       function renderCatalog() {
         const list = activeCat === 'All' ? SERVICES : SERVICES.filter((s) => s.cat === activeCat);
         catalogGrid.innerHTML = list.map((s) => `
-          <article class="dom-svc-card">
+          <article class="dom-svc-card" style="--svc-grad:${s.grad};">
             <div>
               <div class="dom-svc-top">
-                <div class="dom-svc-ico" aria-hidden="true">${esc(s.ico)}</div>
-                <span class="dom-badge" style="background:#eef4ff;color:#0038b8;">${esc(s.badge)}</span>
+                <div class="dom-svc-ico" style="background:${s.grad};" aria-hidden="true">${s.svg}</div>
+                <span class="dom-badge" style="background:${s.badgeBg};color:${s.badgeCol};">${esc(s.badge)}</span>
               </div>
               <h3>${esc(s.name)}</h3>
               <p>${esc(s.desc)}</p>
@@ -511,8 +1145,8 @@
                 ${s.feats.map((f) => `<li>${esc(f)}</li>`).join('')}
               </ul>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid rgba(0,20,53,0.06);">
-              <a class="btn btn-primary btn-sm" style="flex:1;justify-content:center;" href="${esc(s.url)}" target="_blank" rel="noopener">Get Started ↗</a>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid rgba(0,20,53,0.06);">
+              <a class="btn btn-primary btn-sm" style="flex:1;justify-content:center;background:${s.grad};border-color:transparent;" href="${esc(s.url)}" target="_blank" rel="noopener">Get Started ↗</a>
               <a class="btn btn-outline btn-sm" href="../hosting/">Control Panel</a>
             </div>
           </article>
@@ -528,7 +1162,7 @@
         });
       });
 
-      // 2. Live Domain Search Engine
+      // 4. Live Domain Search Engine
       const form = document.getElementById('domHeroSearchForm');
       const input = document.getElementById('domHeroInput');
       const searchBtn = document.getElementById('domHeroSearchBtn');
@@ -633,7 +1267,7 @@
           `;
         } finally {
           searchBtn.disabled = false;
-          searchBtn.textContent = 'Search Domain →';
+          searchBtn.textContent = 'Search Live Domain →';
         }
       }
 
@@ -661,7 +1295,6 @@
         document.getElementById('mainNav')?.classList.toggle('open');
       });
 
-      // Auto-search when navigated from the siraOS home page domain banner (?q=...)
       try {
         const sp = new URLSearchParams(location.search);
         const initQ = (sp.get('q') || '').trim();
@@ -672,6 +1305,6 @@
       } catch (_) {}
     })();
   </script>
-  <script defer src="../assets/sira-domains-lightbox.js?v=2.0"></script>
+  <script defer src="../assets/sira-domains-lightbox.js?v=3.0"></script>
 </body>
 </html>

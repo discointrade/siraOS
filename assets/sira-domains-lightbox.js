@@ -1,15 +1,16 @@
 /* ==========================================================================
-   SiraDomains Lightbox & Centered Secure Checkout Popup (v2.0)
-   PayPal / Apple-style floating centered checkout popup + branded siraOS
-   backdrop lightbox. Eliminates blank white pages caused by GoDaddy Cart's
-   X-Frame-Options: DENY while keeping visitors seamlessly anchored on siraOS.
+   SiraDomains Lightbox & Centered Secure Checkout Popup (v3.0)
+   - Top-Left Close Button (never closes on outside click!)
+   - Clear floating notice & pulse highlight pointing to Top-Left Close button
+     whenever a visitor clicks outside the modal backdrop.
+   - Pure Sir A / SiraHost / SiraDomains branding (zero 3rd-party panel names).
    ========================================================================== */
 (function () {
   'use strict';
 
-  if (window.SiraDomainsLightbox && window.SiraDomainsLightbox.__v === 2) return;
+  if (window.SiraDomainsLightbox && window.SiraDomainsLightbox.__v === 3) return;
 
-  const STYLE_ID = 'sira-domains-lightbox-css-v2';
+  const STYLE_ID = 'sira-domains-lightbox-css-v3';
   const MODAL_ID = 'siraDomainsLightboxBackdrop';
   const RESELLER_RE = /^https?:\/\/(?:www\.)?(?:secureserver\.net|domains\.siraosstudio\.com)\//i;
 
@@ -31,7 +32,7 @@
   function inferOrderMeta(url, fallback) {
     let title = String(fallback || '').replace(/[↗→🛒🔁📋✉⚡🌐🔒]/g, '').trim();
     let badge = 'SiraDomains Official Checkout · PLID 603012';
-    let desc = 'Complete your live domain registration, hosting plan, or Microsoft 365 order inside the secure SiraDomains window.';
+    let desc = 'Complete your live domain registration, cloud hosting plan, or Microsoft 365 order inside the secure SiraDomains window.';
     try {
       const u = new URL(url);
       const dom = u.searchParams.get('domainToCheck');
@@ -51,9 +52,9 @@
         badge = 'Custom @Domain Mail · PLID 603012';
         desc = 'Order lightweight custom-domain email with mobile IMAP/SMTP sync, calendars, contacts, and anti-spam protection.';
       } else if (u.pathname.includes('cpanel')) {
-        title = 'cPanel Web Hosting';
-        badge = 'Linux cPanel Hosting · PLID 603012';
-        desc = 'Launch turnkey cPanel NVMe web hosting with 1-click apps, MySQL databases, and automatic SSL.';
+        title = 'SiraCloud Linux Web Hosting';
+        badge = 'NVMe Linux Cloud Hosting · PLID 603012';
+        desc = 'Launch turnkey Linux NVMe web hosting with 1-click apps, MySQL databases, and automatic SSL.';
       } else if (u.pathname.includes('wordpress')) {
         title = 'Managed WordPress Hosting';
         badge = 'Managed WordPress · PLID 603012';
@@ -61,7 +62,7 @@
       } else if (u.pathname.includes('business')) {
         title = 'Web Hosting Plus (Business)';
         badge = 'Dedicated Power Hosting · PLID 603012';
-        desc = 'Dedicated CPU & RAM performance paired with simple cPanel management for growing e-commerce and agency sites.';
+        desc = 'Dedicated CPU & RAM performance paired with SiraPanel simplicity for growing e-commerce and agency sites.';
       } else if (u.pathname.includes('vps')) {
         title = 'KVM VPS Hosting Servers';
         badge = 'Full Root KVM VPS · PLID 603012';
@@ -93,14 +94,16 @@
 
   function injectStyles() {
     if (document.getElementById(STYLE_ID)) return;
+    const old = document.getElementById('sira-domains-lightbox-css-v2');
+    if (old) old.remove();
     const style = document.createElement('style');
     style.id = STYLE_ID;
     style.textContent = `
       .sdlb-backdrop {
         position: fixed; inset: 0; z-index: 99998;
-        background: rgba(15, 23, 36, 0.72);
-        -webkit-backdrop-filter: blur(10px);
-        backdrop-filter: blur(10px);
+        background: rgba(8, 16, 36, 0.76);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        backdrop-filter: blur(14px) saturate(160%);
         display: none; align-items: center; justify-content: center;
         padding: 18px;
         box-sizing: border-box;
@@ -109,51 +112,86 @@
       .sdlb-backdrop.is-open { display: flex; }
       @keyframes sdlbFade { from { opacity: 0; } to { opacity: 1; } }
       @keyframes sdlbPop { from { opacity: 0; transform: translateY(12px) scale(0.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
+      @keyframes sdlbNudge {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        50% { transform: translateX(5px); }
+        75% { transform: translateX(-3px); }
+      }
+      @keyframes sdlbClosePulse {
+        0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.92), 0 0 18px rgba(251, 191, 36, 0.65); }
+        70% { box-shadow: 0 0 0 12px rgba(251, 191, 36, 0), 0 0 22px rgba(251, 191, 36, 0.35); }
+        100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+      }
       .sdlb-card {
-        width: min(560px, 100%);
+        width: min(580px, 100%);
         background: #ffffff;
         color: #18212c;
-        border-radius: 20px;
-        border: 1px solid rgba(15, 23, 42, 0.12);
-        box-shadow: 0 32px 84px -18px rgba(8, 15, 32, 0.58);
+        border-radius: 24px;
+        border: 1.5px solid rgba(255, 255, 255, 0.72);
+        box-shadow: 0 36px 90px -18px rgba(4, 10, 28, 0.64), 0 0 0 1px rgba(15, 23, 42, 0.08);
         overflow: hidden;
         animation: sdlbPop .2s cubic-bezier(.22, 1, .36, 1);
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        position: relative;
       }
+      .sdlb-card.is-nudged { animation: sdlbNudge .32s ease; }
       .sdlb-head {
-        background: linear-gradient(125deg, #162231 0%, #1d3557 58%, #0066cc 100%);
+        background: linear-gradient(125deg, #06163a 0%, #0f2d6e 52%, #0066ff 100%);
         color: #ffffff;
-        padding: 18px 22px;
-        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 16px 20px;
+        display: flex; align-items: center; justify-content: flex-start; gap: 14px;
       }
-      .sdlb-brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
-      .sdlb-brand img { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; }
-      .sdlb-head-title { font-weight: 800; font-size: 0.98rem; color: #ffffff; line-height: 1.25; }
-      .sdlb-head-sub { font-size: 0.72rem; color: rgba(219, 234, 254, 0.9); margin-top: 2px; }
-      .sdlb-close {
-        width: 32px; height: 32px; border-radius: 999px;
-        border: 1px solid rgba(255,255,255,0.24); background: rgba(255,255,255,0.12);
-        color: #ffffff; cursor: pointer; font-size: 0.95rem; font-weight: 700;
-        display: grid; place-items: center; flex-shrink: 0;
+      .sdlb-close-left {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 7px 13px; border-radius: 999px;
+        border: 1.5px solid rgba(255, 255, 255, 0.42);
+        background: rgba(255, 255, 255, 0.16);
+        color: #ffffff; cursor: pointer; font-size: 0.8rem; font-weight: 850;
+        flex-shrink: 0; font-family: inherit;
+        transition: background .15s ease, transform .15s ease, border-color .15s ease;
       }
-      .sdlb-close:hover { background: rgba(255,255,255,0.22); }
+      .sdlb-close-left:hover { background: #ef4444; border-color: #fca5a5; transform: scale(1.03); }
+      .sdlb-close-left.is-highlighted {
+        background: #f59e0b; color: #091224; border-color: #fef08a;
+        animation: sdlbClosePulse 1.1s ease-out 2;
+      }
+      .sdlb-brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+      .sdlb-brand img { width: 30px; height: 30px; object-fit: contain; flex-shrink: 0; }
+      .sdlb-head-title { font-weight: 850; font-size: 0.96rem; color: #ffffff; line-height: 1.25; }
+      .sdlb-head-sub { font-size: 0.71rem; color: rgba(219, 234, 254, 0.92); margin-top: 2px; }
+      .sdlb-outside-notice {
+        display: none;
+        align-items: center; gap: 10px;
+        padding: 11px 18px;
+        background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+        border-bottom: 1.5px solid #f59e0b;
+        color: #78350f;
+        font-size: 0.81rem; font-weight: 780; line-height: 1.42;
+      }
+      .sdlb-outside-notice.is-visible { display: flex; }
+      .sdlb-outside-arrow {
+        display: inline-grid; place-items: center;
+        width: 26px; height: 26px; border-radius: 999px;
+        background: #f59e0b; color: #ffffff; font-size: 0.95rem; font-weight: 900; flex-shrink: 0;
+      }
       .sdlb-body { padding: 22px 24px 20px; }
       .sdlb-badge {
         display: inline-flex; align-items: center; gap: 6px;
-        padding: 4px 11px; border-radius: 999px;
+        padding: 4px 12px; border-radius: 999px;
         background: #ecfdf5; border: 1px solid #a7f3d0;
-        color: #047857; font-size: 0.72rem; font-weight: 800;
+        color: #047857; font-size: 0.72rem; font-weight: 820;
         margin-bottom: 10px; max-width: 100%;
       }
       .sdlb-item-title {
         font-family: 'Outfit', 'Inter', sans-serif;
-        font-size: 1.28rem; font-weight: 850; color: #0f172a;
-        margin: 0 0 8px; line-height: 1.25; word-break: break-word;
+        font-size: 1.32rem; font-weight: 880; color: #0f172a;
+        margin: 0 0 8px; line-height: 1.24; word-break: break-word;
       }
       .sdlb-desc { font-size: 0.86rem; color: #475569; line-height: 1.58; margin: 0 0 16px; }
       .sdlb-status-box {
         display: flex; align-items: center; gap: 12px;
-        padding: 13px 15px; border-radius: 13px;
+        padding: 13px 15px; border-radius: 14px;
         background: #f4f7fb; border: 1px solid #dbe4ef;
         margin-bottom: 18px; font-size: 0.82rem; color: #1e293b; line-height: 1.48;
       }
@@ -164,20 +202,20 @@
       .sdlb-pulse.blocked { background: #f59e0b; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22); }
       .sdlb-actions { display: flex; flex-direction: column; gap: 9px; }
       .sdlb-btn-primary {
-        width: 100%; border: 0; border-radius: 12px; padding: 13px 18px;
+        width: 100%; border: 0; border-radius: 13px; padding: 13px 18px;
         background: linear-gradient(135deg, #059669, #10b981); color: #ffffff;
-        font-size: 0.9rem; font-weight: 800; cursor: pointer; font-family: inherit;
-        box-shadow: 0 10px 24px -10px rgba(5, 150, 105, 0.55);
+        font-size: 0.9rem; font-weight: 840; cursor: pointer; font-family: inherit;
+        box-shadow: 0 12px 26px -10px rgba(5, 150, 105, 0.55);
         transition: filter .15s ease, transform .15s ease;
       }
-      .sdlb-btn-primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
+      .sdlb-btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
       .sdlb-btn-row { display: flex; gap: 9px; flex-wrap: wrap; }
       .sdlb-btn-sec {
-        flex: 1 1 180px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a;
-        border-radius: 11px; padding: 10px 14px; font-size: 0.82rem; font-weight: 700;
+        flex: 1 1 180px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f172a;
+        border-radius: 12px; padding: 10px 14px; font-size: 0.82rem; font-weight: 760;
         cursor: pointer; font-family: inherit; text-align: center; text-decoration: none;
       }
-      .sdlb-btn-sec:hover { border-color: #0066cc; color: #0066cc; background: #f8fbff; }
+      .sdlb-btn-sec:hover { border-color: #0066ff; color: #0066ff; background: #f4f8ff; }
       .sdlb-foot {
         padding: 12px 24px; background: #f8fafc; border-top: 1px solid #e2e8f0;
         display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -190,6 +228,28 @@
   let currentUrl = '';
   let popupWin = null;
   let pollTimer = null;
+  let noticeTimer = null;
+
+  function showTopLeftCloseNotice() {
+    const notice = document.getElementById('sdlbOutsideNotice');
+    const closeBtn = document.getElementById('sdlbCloseBtn');
+    const card = document.querySelector('#' + MODAL_ID + ' .sdlb-card');
+    if (notice) notice.classList.add('is-visible');
+    if (closeBtn) {
+      closeBtn.classList.remove('is-highlighted');
+      void closeBtn.offsetWidth;
+      closeBtn.classList.add('is-highlighted');
+    }
+    if (card) {
+      card.classList.remove('is-nudged');
+      void card.offsetWidth;
+      card.classList.add('is-nudged');
+    }
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => {
+      if (closeBtn) closeBtn.classList.remove('is-highlighted');
+    }, 2600);
+  }
 
   function ensureMarkup() {
     injectStyles();
@@ -204,6 +264,7 @@
     el.innerHTML = `
       <div class="sdlb-card">
         <div class="sdlb-head">
+          <button type="button" class="sdlb-close-left" id="sdlbCloseBtn" aria-label="Close Order Window">✕ Close</button>
           <div class="sdlb-brand">
             <img src="${getLogoSrc()}" alt="siraOS">
             <div style="min-width:0;">
@@ -211,7 +272,10 @@
               <div class="sdlb-head-sub">domains.siraosstudio.com · Official Branded Checkout · 256-Bit SSL</div>
             </div>
           </div>
-          <button type="button" class="sdlb-close" id="sdlbCloseBtn" aria-label="Close">✕</button>
+        </div>
+        <div class="sdlb-outside-notice" id="sdlbOutsideNotice" role="status" aria-live="polite">
+          <span class="sdlb-outside-arrow" aria-hidden="true">↖</span>
+          <span>To close this order popup, please click the <strong>"✕ Close"</strong> button in the <strong>top-left corner</strong> of this window (or use your browser window's top-left close control).</span>
         </div>
         <div class="sdlb-body">
           <div class="sdlb-badge" id="sdlbBadge">● SiraDomains Official Checkout · PLID 603012</div>
@@ -230,18 +294,28 @@
           </div>
         </div>
         <div class="sdlb-foot">
-          <span>🔒 PCI-DSS L1 Checkout · Live Cart &amp; Payment</span>
+          <span>🔒 PCI-DSS L1 Checkout · Protected Order Modal</span>
           <span>Powered by <strong>SiraHost Cloud</strong></span>
         </div>
       </div>
     `;
     document.body.appendChild(el);
-    el.addEventListener('click', (e) => { if (e.target === el) closeLightbox(); });
+    // NEVER close when clicking outside the popup — notify user to use the top-left Close button!
+    el.addEventListener('click', (e) => {
+      if (e.target === el) {
+        e.preventDefault();
+        e.stopPropagation();
+        showTopLeftCloseNotice();
+      }
+    });
     document.getElementById('sdlbCloseBtn').addEventListener('click', closeLightbox);
     document.getElementById('sdlbDoneBtn').addEventListener('click', closeLightbox);
     document.getElementById('sdlbLaunchBtn').addEventListener('click', () => launchCenteredPopup(currentUrl));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && el.classList.contains('is-open')) closeLightbox();
+      if (e.key === 'Escape' && el.classList.contains('is-open')) {
+        e.preventDefault();
+        showTopLeftCloseNotice();
+      }
     });
     return el;
   }
@@ -263,12 +337,12 @@
       popupWin = win;
       try { win.focus(); } catch (_) {}
       if (pulse) pulse.classList.remove('blocked');
-      if (stText) stText.innerHTML = '<strong>Centered SiraDomains Cart &amp; Checkout Window Active.</strong> Complete your selection and payment in the popup window — your siraOS page stays right here.';
+      if (stText) stText.innerHTML = '<strong>Centered SiraDomains Cart &amp; Checkout Window Active.</strong> Complete your selection and payment in the popup window — your siraOS page stays safely locked behind it until you click <strong>✕ Close</strong> in the top-left corner.';
       clearInterval(pollTimer);
       pollTimer = setInterval(() => {
         if (!popupWin || popupWin.closed) {
           clearInterval(pollTimer);
-          if (stText) stText.innerHTML = '<strong>Checkout window closed.</strong> Need to continue or add another item? Click the green button below, or click <em>Done</em> to return to your dashboard.';
+          if (stText) stText.innerHTML = '<strong>Checkout window closed.</strong> Need to continue or add another item? Click the green button below, or click <strong>✕ Close</strong> in the top-left corner to return.';
         }
       }, 700);
       return true;
@@ -288,18 +362,22 @@
     const tEl = document.getElementById('sdlbTitle');
     const dEl = document.getElementById('sdlbDesc');
     const fbEl = document.getElementById('sdlbTabFallback');
+    const notice = document.getElementById('sdlbOutsideNotice');
+    const closeBtn = document.getElementById('sdlbCloseBtn');
     if (bEl) bEl.textContent = '● ' + meta.badge;
     if (tEl) tEl.textContent = meta.title;
     if (dEl) dEl.textContent = meta.desc;
     if (fbEl) fbEl.href = url;
+    if (notice) notice.classList.remove('is-visible');
+    if (closeBtn) closeBtn.classList.remove('is-highlighted');
     el.classList.add('is-open');
     document.body.style.overflow = 'hidden';
-    // Immediately launch the real top-level centered popup window (guaranteed full Cart + Payment support!)
     launchCenteredPopup(url);
   }
 
   function closeLightbox() {
     clearInterval(pollTimer);
+    clearTimeout(noticeTimer);
     const el = document.getElementById(MODAL_ID);
     if (el) el.classList.remove('is-open');
     document.body.style.overflow = '';
@@ -313,12 +391,12 @@
     const href = a.href || a.getAttribute('href') || '';
     if (!isResellerOrderUrl(href)) return;
     e.preventDefault();
-    const cardTitle = a.closest('article, .dom-res-card, .dom-exact-banner, .plan-card, .dom-svc-card, .dom-email-tile, .m365-plan-tile')?.querySelector('h3, .dom-res-name, .dom-res-fqdn, strong')?.textContent;
+    const cardTitle = a.closest('article, .dom-res-card, .dom-exact-banner, .plan-card, .dom-svc-card, .dom-email-tile, .m365-plan-tile, .dom-host-card')?.querySelector('h3, .dom-res-name, .dom-res-fqdn, strong')?.textContent;
     openLightbox(href, cardTitle || a.textContent);
   }, true);
 
   window.SiraDomainsLightbox = {
-    __v: 2,
+    __v: 3,
     open: openLightbox,
     openPopup: launchCenteredPopup,
     close: closeLightbox

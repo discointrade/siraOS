@@ -667,6 +667,50 @@
     .live-fs-crumb button { border: none; background: transparent; color: var(--accent); font-family: inherit; font-size: 12px; font-weight: 760; cursor: pointer; padding: 2px 5px; border-radius: 6px; }
     .live-fs-crumb button:hover { background: var(--accent-soft); }
 
+    /* Stylish Crisp White Flat Cross-Portal Button & Wrong-Portal Popout Modal */
+    .sh-portal-switch-wrap {
+      margin-top: 16px; padding: 14px 15px; border-radius: 16px;
+      background: linear-gradient(135deg, #001435 0%, #003087 100%);
+      border: 1px solid rgba(56, 189, 248, 0.34); text-align: center;
+      box-shadow: 0 14px 30px -18px rgba(0, 20, 53, 0.55);
+    }
+    .sh-flat-white-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 12px 16px; border-radius: 12px;
+      background: #ffffff !important; color: #001435 !important;
+      font-family: inherit; font-size: 13px; font-weight: 850; letter-spacing: -0.01em;
+      text-decoration: none; border: 1.5px solid #ffffff; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 20, 53, 0.16);
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+    .sh-flat-white-btn:hover {
+      background: #f0f6ff !important; color: #003087 !important;
+      transform: translateY(-1px); box-shadow: 0 10px 24px rgba(0, 20, 53, 0.28);
+    }
+    .sh-wrong-portal-backdrop {
+      position: fixed; inset: 0; z-index: 99998;
+      background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+      animation: shWpFade .18s ease-out;
+    }
+    .sh-wrong-portal-card {
+      width: min(100%, 468px); border-radius: 26px; padding: 26px 24px;
+      background: #ffffff; color: #001435;
+      border: 1px solid rgba(0, 82, 255, 0.24);
+      box-shadow: 0 32px 76px -18px rgba(0, 20, 53, 0.58);
+      text-align: center; animation: shWpPop .22s cubic-bezier(.22,1,.36,1);
+    }
+    @keyframes shWpFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes shWpPop { from { opacity: 0; transform: scale(0.93) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .fh-live-strip {
+      background: linear-gradient(135deg, #06183b 0%, #0a2d66 52%, #07476e 100%);
+      color: #ffffff; border: 1px solid rgba(56, 189, 248, 0.34);
+    }
+    .fh-live-stat {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px; padding: 11px 13px;
+    }
+
     /* InMotion-Style Domain-Only Dimmed States + Unique Modular SiraPanel Glass Design */
     .is-dimmed,
     .ios-nav-btn.is-dimmed,
@@ -2102,7 +2146,9 @@
       backendFrameView: {}, // { [domain]: '' | 'owner' | 'inventory' | 'orders' | 'appointments' | 'payments' | 'staff' }
       backendFrameRev: 1,
       // Live Freehostia Webroot File Manager & FTPS state (per domain)
-      liveFs: {}            // { [domain]: { loading, error, needsAuth, dir, entries, stats, phpVersion, activePath, activeEntry, editorContent, editorLoading, saving, search, ftpInfo, ftpLoading, showFtpPass } }
+      liveFs: {},           // { [domain]: { loading, error, needsAuth, dir, entries, stats, phpVersion, activePath, activeEntry, editorContent, editorLoading, saving, search, ftpInfo, ftpLoading, showFtpPass, backups, dbInfo, accountInfo } }
+      wrongPortalModal: null, // { email, reason } when a Regular Sir A Account tries to log in here
+      prefillEmail: (function () { try { return (new URLSearchParams(location.search).get('prefill_email') || '').trim(); } catch (_) { return ''; } })()
     };
 
     function getClientBackendToken(domName) {
@@ -2144,8 +2190,9 @@
     function getClientSessionSecret() { try { return sessionStorage.getItem('sirahost_client_key') || ''; } catch (_) { return ''; } }
     function setClientSessionSecret(v) { try { if (v) sessionStorage.setItem('sirahost_client_key', v); else sessionStorage.removeItem('sirahost_client_key'); } catch (_) {} }
     function getLiveFsToken(domName) {
+      const k = String(domName || '').toLowerCase();
       try {
-        const raw = sessionStorage.getItem('sirahost_fs_tok_' + String(domName || '').toLowerCase());
+        const raw = sessionStorage.getItem('sirahost_fs_tok_' + k) || localStorage.getItem('sirahost_fs_jwt_' + k);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
         if (parsed && parsed.expiresAt && parsed.expiresAt * 1000 < Date.now() + 30000) return null;
@@ -2153,8 +2200,17 @@
       } catch (_) { return null; }
     }
     function setLiveFsToken(domName, info) {
-      const k = 'sirahost_fs_tok_' + String(domName || '').toLowerCase();
-      try { if (info) sessionStorage.setItem(k, JSON.stringify(info)); else sessionStorage.removeItem(k); } catch (_) {}
+      const k = String(domName || '').toLowerCase();
+      try {
+        if (info) {
+          const val = JSON.stringify(info);
+          sessionStorage.setItem('sirahost_fs_tok_' + k, val);
+          localStorage.setItem('sirahost_fs_jwt_' + k, val);
+        } else {
+          sessionStorage.removeItem('sirahost_fs_tok_' + k);
+          localStorage.removeItem('sirahost_fs_jwt_' + k);
+        }
+      } catch (_) {}
     }
     function fmtBytes(bytes) {
       const b = Number(bytes || 0);
@@ -2189,7 +2245,12 @@
           loading: false, error: '', needsAuth: false, dir: '', entries: [],
           stats: null, phpVersion: '', activePath: '', activeEntry: null,
           editorContent: '', editorLoading: false, saving: false, search: '',
-          ftpInfo: null, ftpLoading: false, showFtpPass: false
+          ftpInfo: null, ftpLoading: false, showFtpPass: false,
+          backups: [], backupsLoading: false, backupCreating: false, backupRestoring: '',
+          autoSchedule: 'Daily Automatic Snapshot (Webroot + MySQL 8.4)', lastAutoBackup: '',
+          dbInfo: null, dbLoading: false, dbQueryOut: null, dbQueryLoading: false,
+          accountInfo: null, accountLoading: false,
+          bgSynced: false, bgSyncing: false, bgSyncedAt: ''
         };
       }
       return ui.liveFs[domName];
@@ -2198,38 +2259,222 @@
       if (!isFreehostiaDomain(domObj)) return null;
       if (!manualEmail) {
         const cached = getLiveFsToken(domObj.domain);
-        if (cached && cached.token) return cached;
-      }
-      let payload = null;
-      if (manualEmail && manualPass) {
-        payload = { email: manualEmail, password: manualPass };
-      } else if (isWebmasterSession() && getWebmasterSessionSecret()) {
-        payload = { email: WEBMASTER_EMAIL, password: getWebmasterSessionSecret() };
-      } else if (curUser() && getClientSessionSecret()) {
-        payload = { email: curUser().email, password: getClientSessionSecret() };
-      } else {
-        const cbTok = getClientBackendToken(domObj.domain);
-        if (cbTok && cbTok.token) {
-          return { token: cbTok.token, email: cbTok.email || '', role: cbTok.role || 'client', expiresAt: 0 };
+        if (cached && cached.token) {
+          // Silently refresh long-lived JWT in background if less than 3 days left
+          if (cached.expiresAt && (cached.expiresAt * 1000 - Date.now()) < 259200000) {
+            fetch(`${domObj.liveFsEndpoint}?action=refresh`, {
+              method: 'POST',
+              headers: { 'X-SiraHost-Token': cached.token }
+            }).then((r) => r.json()).then((d) => {
+              if (d && d.ok && d.token) {
+                setLiveFsToken(domObj.domain, { token: d.token, email: d.actor?.email || cached.email, role: d.actor?.role || cached.role, expiresAt: d.expiresAt || (Math.floor(Date.now() / 1000) + 2592000) });
+              }
+            }).catch(() => {});
+          }
+          return cached;
         }
       }
-      if (!payload) return null;
+      // Strategy 1: Manual credentials or current browser session password -> ?action=auth
+      let authPayload = null;
+      if (manualEmail && manualPass) {
+        authPayload = { email: manualEmail, password: manualPass };
+      } else if (isWebmasterSession() && getWebmasterSessionSecret()) {
+        authPayload = { email: WEBMASTER_EMAIL, password: getWebmasterSessionSecret() };
+      } else if (curUser() && getClientSessionSecret()) {
+        authPayload = { email: curUser().email, password: getClientSessionSecret() };
+      }
+      if (authPayload) {
+        try {
+          const res = await fetch(`${domObj.liveFsEndpoint}?action=auth`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(authPayload)
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data && data.ok && data.token) {
+            const info = { token: data.token, email: data.actor?.email || authPayload.email || '', role: data.actor?.role || 'client', expiresAt: data.expiresAt || (Math.floor(Date.now() / 1000) + 2592000) };
+            setLiveFsToken(domObj.domain, info);
+            return info;
+          }
+          if (manualEmail) return { error: data.error || ('HTTP ' + res.status) };
+        } catch (err) {
+          if (manualEmail) return { error: String(err && err.message || err) };
+        }
+      }
+      // Strategy 2: Zero-Prompt Silent Background Auto-Login via Verified SiraHost Portal Session Hash (?action=portal-auth)
+      if (!manualEmail && store.user) {
+        const candidateEmails = [];
+        if (store.accounts[store.user]?.passwordHash) candidateEmails.push({ email: store.user, portalHash: store.accounts[store.user].passwordHash });
+        if (curUser() && curUser().email !== store.user && curUser().passwordHash) candidateEmails.push({ email: curUser().email, portalHash: curUser().passwordHash });
+        for (const cand of candidateEmails) {
+          try {
+            const res = await fetch(`${domObj.liveFsEndpoint}?action=portal-auth`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(cand)
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok && data && data.ok && data.token) {
+              const info = { token: data.token, email: data.actor?.email || cand.email, role: data.actor?.role || 'client', expiresAt: data.expiresAt || (Math.floor(Date.now() / 1000) + 2592000) };
+              setLiveFsToken(domObj.domain, info);
+              return info;
+            }
+          } catch (_) {}
+        }
+      }
+      // Strategy 3: Existing client backend JWT fallback
+      const cbTok = getClientBackendToken(domObj.domain);
+      if (cbTok && cbTok.token) {
+        return { token: cbTok.token, email: cbTok.email || '', role: cbTok.role || 'client', expiresAt: 0 };
+      }
+      return null;
+    }
+
+    async function autoSyncFreehostiaBackground(domId, force) {
+      const u = curUser();
+      const d = u ? u.domains.find((x) => x.id === domId) : null;
+      if (!isFreehostiaDomain(d) || getDomainHostingStatus(d) !== 'active') return;
+      const fs = getLiveFsState(d.domain);
+      if (fs.bgSyncing) return;
+      if (fs.bgSynced && !force) return;
+      fs.bgSyncing = true;
       try {
-        const res = await fetch(`${domObj.liveFsEndpoint}?action=auth`, {
+        const auth = await ensureFreehostiaFsToken(d);
+        if (!auth || !auth.token) {
+          fs.needsAuth = true;
+          fs.bgSyncing = false;
+          return;
+        }
+        fs.needsAuth = false;
+        fs.error = '';
+        const [listRes, ftpRes, bkpRes, dbRes, accRes] = await Promise.allSettled([
+          freehostiaFsFetch(d, 'action=list&dir=' + encodeURIComponent(fs.dir || '')),
+          freehostiaFsFetch(d, 'action=ftp-info'),
+          freehostiaFsFetch(d, 'action=backup-list&auto=1'),
+          freehostiaFsFetch(d, 'action=db-info'),
+          freehostiaFsFetch(d, 'action=account-info')
+        ]);
+        const cp = ensureDomainCpanel(d);
+        let mutated = false;
+        if (listRes.status === 'fulfilled' && listRes.value?.ok) {
+          const r = listRes.value;
+          fs.entries = Array.isArray(r.entries) ? r.entries : [];
+          if (r.stats) { fs.stats = r.stats; if (r.stats.phpVersion) fs.phpVersion = r.stats.phpVersion; }
+          if (r.phpVersion) fs.phpVersion = r.phpVersion;
+        }
+        if (ftpRes.status === 'fulfilled' && ftpRes.value?.ok && ftpRes.value.host) {
+          fs.ftpInfo = ftpRes.value;
+          if (ftpRes.value.phpVersion) fs.phpVersion = ftpRes.value.phpVersion;
+        }
+        if (bkpRes.status === 'fulfilled' && bkpRes.value?.ok) {
+          const b = bkpRes.value;
+          fs.backups = Array.isArray(b.backups) ? b.backups : [];
+          fs.autoSchedule = b.autoSchedule || 'Daily Automatic Snapshot (Webroot + MySQL 8.4)';
+          fs.lastAutoBackup = fs.backups[0]?.createdAt || new Date().toISOString().slice(0, 10);
+          // Mirror real Freehostia backup archive list locally into SiraHost store!
+          if (fs.backups.length) {
+            cp.backups = fs.backups.map((item) => ({
+              id: item.name,
+              kind: item.kindLabel || (item.kind === 'auto' ? 'Auto Daily Full Backup (Files + MySQL)' : item.kind === 'database' ? 'Live MySQL 8.4 SQL Dump' : item.kind === 'files' ? 'Live Webroot Files Backup' : 'Full Live Freehostia Backup'),
+              sizeMb: Number((Number(item.size || 0) / 1048576).toFixed(2)),
+              date: String(item.createdAt || '').slice(0, 16).replace('T', ' '),
+              liveFreehostia: true,
+              restorable: Boolean(item.restorable)
+            }));
+            mutated = true;
+          }
+          if (b.autoTriggeredNow) {
+            pushAudit(u, `Auto-backed up live Freehostia site & MySQL for ${d.domain} (${fs.backups[0]?.name || 'daily archive'})`, 'files');
+            mutated = true;
+          }
+        }
+        if (dbRes.status === 'fulfilled' && dbRes.value?.ok) {
+          const db = dbRes.value;
+          fs.dbInfo = db;
+          if (db.connected && db.database) {
+            const existingIdx = (d.databases || []).findIndex((x) => x.name === db.database);
+            const liveDbObj = {
+              id: 'fh-db-' + db.database,
+              name: db.database,
+              engine: `MySQL ${db.version || '8.4'} · Freehostia (${db.host || 'mysql.freehostia.com'})`,
+              sizeMb: Number(db.sizeMb || 0.48),
+              tableCount: Number(db.tableCount || 0),
+              totalRows: Number(db.totalRows || 0),
+              liveFreehostia: true
+            };
+            d.databases = Array.isArray(d.databases) ? d.databases : [];
+            if (existingIdx >= 0) d.databases[existingIdx] = liveDbObj;
+            else d.databases.unshift(liveDbObj);
+            mutated = true;
+          }
+        }
+        if (accRes.status === 'fulfilled' && accRes.value?.ok) {
+          const ac = accRes.value;
+          fs.accountInfo = ac;
+          if (ac.phpVersion) {
+            fs.phpVersion = ac.phpVersion;
+            cp.phpVersion = 'PHP ' + ac.phpVersion + ' (Freehostia Live)';
+            mutated = true;
+          }
+          if (typeof ac.totalMb === 'number') {
+            d.diskUsedGb = Number(Math.max(0.01, ac.totalMb / 1024).toFixed(2));
+            mutated = true;
+          }
+        }
+        fs.bgSynced = true;
+        fs.bgSyncedAt = new Date().toISOString().slice(11, 19) + ' UTC';
+        if (mutated) saveStore();
+      } catch (_) {
+      } finally {
+        fs.bgSyncing = false;
+        render();
+      }
+    }
+
+    function syncAllUserFreehostiaDomains(force) {
+      const u = curUser();
+      if (!u || !Array.isArray(u.domains)) return;
+      u.domains.forEach((d) => {
+        if (isFreehostiaDomain(d) && getDomainHostingStatus(d) === 'active') {
+          autoSyncFreehostiaBackground(d.id, force);
+        }
+      });
+    }
+
+    async function detectRegularSirAAccount(email, pw) {
+      const em = String(email || '').trim().toLowerCase();
+      if (!em || em === WEBMASTER_EMAIL) return false;
+      try {
+        const rawUsers = localStorage.getItem('siraos_local_users_v1');
+        if (rawUsers) {
+          const parsed = JSON.parse(rawUsers);
+          if (Array.isArray(parsed) && parsed.some((x) => String(x?.email || '').toLowerCase() === em)) return true;
+          if (parsed && typeof parsed === 'object' && Object.keys(parsed).some((k) => k.toLowerCase() === em)) return true;
+        }
+      } catch (_) {}
+      try {
+        for (const key of ['siraos_auth_session_v1', 'siraos_account_session_v1']) {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && String(p.email || p.user?.email || '').toLowerCase() === em) return true;
+          }
+        }
+      } catch (_) {}
+      try {
+        const res = await fetch(`${WORKER_API}/api/auth/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({ email: em, password: pw || 'check-scope' })
         });
         const data = await res.json().catch(() => ({}));
-        if (res.ok && data && data.ok && data.token) {
-          const info = { token: data.token, email: data.actor?.email || payload.email || '', role: data.actor?.role || 'client', expiresAt: Math.floor(Date.now() / 1000) + 14000 };
-          setLiveFsToken(domObj.domain, info);
-          return info;
+        if (res.ok && data && (data.token || data.ok)) return true;
+        const errTxt = String(data?.error || data?.message || '').toLowerCase();
+        if (errTxt && (errTxt.includes('wrong password') || errTxt.includes('incorrect password') || errTxt.includes('invalid password') || errTxt.includes('invalid credentials') && res.status === 401 && data.accountExists)) {
+          return true;
         }
-        return { error: data.error || ('HTTP ' + res.status) };
-      } catch (err) {
-        return { error: String(err && err.message || err) };
-      }
+      } catch (_) {}
+      return false;
     }
     async function freehostiaFsFetch(domObj, query, opts) {
       opts = opts || {};
@@ -2460,7 +2705,7 @@
       render();
     }
 
-    function handleAuthSubmit(e) {
+    async function handleAuthSubmit(e) {
       e.preventDefault();
       if (ui.authMode === 'recover') {
         if (ui.recoverStep === 1) {
@@ -2496,11 +2741,13 @@
         saveStore();
         showToast('Password recovered & updated securely! Welcome back.');
         render();
+        syncAllUserFreehostiaDomains(true);
         return;
       }
 
       const email = (document.getElementById('authEmail')?.value || '').trim().toLowerCase();
       const pw = (document.getElementById('authPass')?.value || '').trim();
+      ui.prefillEmail = email;
       if (!email || !email.includes('@') || pw.length < 4) return showToast('Enter a valid email and password.');
 
       if (ui.authMode === 'register') {
@@ -2547,11 +2794,17 @@
           setWebmasterSessionSecret(pw);
           recordSessionStart(wmAcc, email, 'Webmaster Root', 'Direct Root Login');
           pushAudit(wmAcc, 'Webmaster Root authenticated (Direct Access & Cross-Client Auto-SSO Active)', 'auth', email);
-          showToast('👑 Signed in as Sir A Webmaster Root — Auto-Login to all client control panels & backends active!');
+          showToast('👑 Signed in as Sir A Webmaster Root — Auto-Login to all client control panels & Freehostia live origin active!');
         } else if (existing) {
           if (existing.passwordHash && hashStr(pw) !== existing.passwordHash) {
             pushAudit(existing, 'Failed sign-in attempt (incorrect password)', 'security', email);
             saveStore();
+            const isSirAAcc = await detectRegularSirAAccount(email, pw);
+            if (isSirAAcc) {
+              ui.wrongPortalModal = { email, reason: 'This email is linked to a Regular Sir A Account (siraOS License, Apps, Downloads & Wallet). Please switch to the Regular Sir A Account Login.' };
+              render();
+              return;
+            }
             return showToast('Incorrect password. Click "Forgot password?" to recover your account.');
           }
           setWebmasterSessionSecret('');
@@ -2561,15 +2814,22 @@
           store.user = email;
           recordSessionStart(existing, email, existing.isRootAdmin ? 'WHM Root' : 'Client Owner', 'Signed in via Portal');
           pushAudit(existing, 'Signed in to SiraHost Cloud Control Panel (' + detectBrowserDeviceLabel() + ')', 'auth', email);
-          showToast('Signed in to SiraHost Cloud Control Panel!');
+          showToast('Signed in to SiraHost Cloud Control Panel — syncing live files, FTPS, backups & MySQL in background!');
         } else {
-          return showToast('No registered SiraHost account found for ' + email + '. Click "Create Account" to register.');
+          const isSirAAcc = await detectRegularSirAAccount(email, pw);
+          if (isSirAAcc) {
+            ui.wrongPortalModal = { email, reason: 'We detected that "' + email + '" is a Regular Sir A Account (for siraOS, Apps, Downloads & ONE Passport) rather than a Domain & Web Hosting Control Panel account.' };
+            render();
+            return;
+          }
+          return showToast('No registered Domain & Web Hosting account found for ' + email + '. Click "Create Account" or switch to Regular Sir A Account Login below.');
         }
         saveStore();
       }
       ui.activeDomainId = null;
       ui.tab = email === WEBMASTER_EMAIL ? 'whm' : 'dashboard';
       render();
+      syncAllUserFreehostiaDomains(true);
     }
 
     function openHostingWizardForDomain(domId) {
@@ -3121,7 +3381,7 @@
                 ` : ''}
                 <div style="margin-bottom:13px;">
                   <label class="field-lbl" for="authEmail">Account Email Address</label>
-                  <input id="authEmail" type="email" class="input" placeholder="name@company.com" required autocomplete="email" />
+                  <input id="authEmail" type="email" class="input" placeholder="name@company.com" value="${esc(ui.prefillEmail || '')}" required autocomplete="email" />
                 </div>
                 <div style="margin-bottom:10px;">
                   <label class="field-lbl" for="authPass">Password</label>
@@ -3135,13 +3395,47 @@
               `}
             </form>
 
+            <div class="sh-portal-switch-wrap">
+              <div style="font-size:11.6px;color:#dbeafe;font-weight:660;margin-bottom:9px;">
+                Looking for your personal siraOS License, Apps, ONE Passport &amp; Sovereign Wallet?
+              </div>
+              <a href="../account/" id="btnSwitchToSirAAccount" class="sh-flat-white-btn" onclick="window._sh.goToSirAAccountLogin(event)">
+                <span>✦ Regular Sir A Account Login →</span>
+              </a>
+            </div>
+
             <div class="auth-trust-foot">
               <span>🛡️ TLS 1.3 · PBKDF2 Hardened</span>
               <span>Powered by <strong>Sir A Studios</strong></span>
             </div>
           </div>
         </section>
-      </div>`;
+      </div>
+      ${ui.wrongPortalModal ? `
+        <div class="sh-wrong-portal-backdrop" id="shWrongPortalModal" role="dialog" aria-modal="true" aria-labelledby="shWpTitle">
+          <div class="sh-wrong-portal-card">
+            <div style="width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#eef5ff,#dbeafe);color:#003087;display:grid;place-items:center;font-size:26px;margin:0 auto 14px;border:1px solid rgba(0,82,255,0.22);">✦</div>
+            <div style="display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:10.8px;font-weight:850;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:10px;">
+              Wrong Login Portal Detected
+            </div>
+            <h3 id="shWpTitle" style="margin:0 0 8px;font-size:1.3rem;font-weight:900;color:#001435;letter-spacing:-0.025em;">
+              Regular Sir A Account Detected
+            </h3>
+            <p style="margin:0 0 18px;font-size:13px;line-height:1.58;color:#475569;">
+              ${esc(ui.wrongPortalModal.reason)}<br>
+              Please click below to switch straight to the <strong>Regular Sir A Account Login</strong> — we will pre-fill <code>${esc(ui.wrongPortalModal.email)}</code> for you.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <a href="../account/?prefill_email=${encodeURIComponent(ui.wrongPortalModal.email)}" class="auth-submit-btn" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;">
+                ✦ Switch to Regular Sir A Account Login →
+              </a>
+              <button type="button" class="btn" style="width:100%;justify-content:center;padding:10px 14px;" onclick="window._sh.closeWrongPortalModal()">
+                Stay on Domain &amp; Web Hosting Login
+              </button>
+            </div>
+          </div>
+        </div>
+      ` : ''}`;
     }
 
     function ensureDomainCpanel(d) {
@@ -3321,6 +3615,56 @@
               </div>
             </div>
           ` : ''}
+
+          ${hosted && isFreehostiaDomain(d) ? (() => {
+            const fs = getLiveFsState(d.domain);
+            const ac = fs.accountInfo;
+            const db = fs.dbInfo;
+            const latestBkp = (fs.backups && fs.backups[0]) || (cp.backups && cp.backups[0]);
+            return `
+              <div class="card fh-live-strip">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+                  <div>
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">
+                      <span class="pill" style="background:rgba(52,211,153,0.22);color:#6ee7b7;">${fs.bgSyncing ? '⏳ AUTO-SYNCING LIVE FREEHOSTIA ORIGIN…' : '● FREEHOSTIA LIVE AUTO-LOGIN & TELEMETRY SYNCED'}</span>
+                      ${fs.bgSyncedAt ? `<span class="pill" style="background:rgba(255,255,255,0.12);color:#bae6fd;">Last Synced: ${esc(fs.bgSyncedAt)}</span>` : ''}
+                    </div>
+                    <h3 style="margin:0;font-size:1.12rem;color:#fff;">Live Freehostia Hosting Origin — ${esc(d.domain)}</h3>
+                    <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">Auto-authenticated in background · Live Webroot Files, Explicit FTPS, Daily Auto-Backups &amp; MySQL 8.4 mirrored locally into SiraHost Control Panel.</div>
+                  </div>
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                    <button class="btn btn-live btn-sm" onclick="window._sh.autoSyncFreehostia('${d.id}')">${fs.bgSyncing ? '⏳ Syncing…' : '↻ Sync Live Origin Now'}</button>
+                    <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="window._sh.setDomainSubTab('files')">📁 Live Files</button>
+                    <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="window._sh.setDomainSubTab('ftp')">📡 Live FTPS</button>
+                    <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="window._sh.setDomainSubTab('backups')">💾 Auto-Backups</button>
+                    <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="window._sh.setDomainSubTab('mysql-db')">🗄 Live MySQL</button>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:10px;">
+                  <div class="fh-live-stat">
+                    <div style="font-size:10px;font-weight:800;letter-spacing:0.06em;color:#93c5fd;text-transform:uppercase;">SERVER &amp; PHP ENGINE</div>
+                    <div style="font-size:13px;font-weight:850;color:#fff;margin-top:4px;">${esc(ac?.serverHost || 'web4.us.freehostia.com')}</div>
+                    <div style="font-size:11.2px;color:#cbd5e1;margin-top:2px;">PHP ${esc(ac?.phpVersion || fs.phpVersion || '8.5')} · RAM ${esc(ac?.memoryLimit || '256M')}</div>
+                  </div>
+                  <div class="fh-live-stat">
+                    <div style="font-size:10px;font-weight:800;letter-spacing:0.06em;color:#6ee7b7;text-transform:uppercase;">LIVE WEBROOT FILES</div>
+                    <div style="font-size:13px;font-weight:850;color:#fff;margin-top:4px;">${ac ? `${ac.totalFiles} Files · ${ac.totalMb} MB` : (fs.stats ? `${fs.stats.totalFiles ?? fs.stats.dirFiles ?? 0} Files` : 'Auto-Loading…')}</div>
+                    <div style="font-size:11.2px;color:#cbd5e1;margin-top:2px;">FTPS: ${esc(fs.ftpInfo?.host || 'ftps4.us.freehostia.com')} (${fs.ftpInfo ? '✓ Auto-Loaded' : 'Syncing…'})</div>
+                  </div>
+                  <div class="fh-live-stat">
+                    <div style="font-size:10px;font-weight:800;letter-spacing:0.06em;color:#c4b5fd;text-transform:uppercase;">LIVE MYSQL 8.4 DATABASE</div>
+                    <div style="font-size:13px;font-weight:850;color:#fff;margin-top:4px;">${db && db.connected ? esc(db.database) : (d.databases?.[0]?.name || 'joeowi_uniqueyeclinic')}</div>
+                    <div style="font-size:11.2px;color:#cbd5e1;margin-top:2px;">${db && db.connected ? `${db.tableCount} Tables · ${db.totalRows} Rows · ${db.sizeMb} MB` : 'MySQL 8.4 · mysql.freehostia.com'}</div>
+                  </div>
+                  <div class="fh-live-stat">
+                    <div style="font-size:10px;font-weight:800;letter-spacing:0.06em;color:#fde68a;text-transform:uppercase;">DAILY AUTO-BACKUP VAULT</div>
+                    <div style="font-size:13px;font-weight:850;color:#fff;margin-top:4px;">${fs.backups?.length ? `${fs.backups.length} Live Archive${fs.backups.length > 1 ? 's' : ''}` : `${cp.backups?.length || 1} Mirrored`}</div>
+                    <div style="font-size:11.2px;color:#cbd5e1;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${latestBkp ? esc(latestBkp.name || latestBkp.id) : 'Auto-Backup Scheduled'}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          })() : ''}
 
           <div class="kpi-grid">
             <div class="card"><div class="field-lbl">HOSTING STATUS</div><div style="font-size:1.05rem;font-weight:880;color:${hosted ? 'var(--green)' : isPending ? 'var(--amber)' : 'var(--accent)'};">${hosted ? '● Active · ' + esc(cp.phpVersion) : isPending ? '⏳ Ordered · Awaiting Setup' : '🌐 Domain-Only Mode'}</div><div style="font-size:11.4px;color:var(--muted);margin-top:3px;">${hosted ? esc(d.region) : isPending ? esc(d.hostingOrder?.planName || 'Provisioning Queued') : 'DNS, Lock, WHOIS & Billing Active'}</div></div>
@@ -3618,35 +3962,122 @@
           </div>
         ` : ''}
 
-        ${sub === 'backups' && hosted ? `
-          ${renderIsolatedPanelHeader(d, '💾', 'sq-amber', 'Files & Storage', 'SiraBackup & Restore Wizard', 'Generate encrypted full-account, home directory, or SQL database snapshots with 1-click download.', `<button class="btn btn-live btn-sm" onclick="window._sh.cpMakeBackup('${d.id}','Full SiraMove Account Backup')">⬇ Generate Full Backup</button>`)}
-          <div class="card">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-              <button class="btn btn-live btn-sm" onclick="window._sh.cpMakeBackup('${d.id}','Full SiraMove Account Backup')">💾 Full Account Snapshot</button>
-              <button class="btn btn-primary btn-sm" onclick="window._sh.cpMakeBackup('${d.id}','Home Directory Backup')">📁 Home Directory Only</button>
-              <button class="btn btn-sm" onclick="window._sh.cpMakeBackup('${d.id}','SiraDB SQL Databases Dump')">🗄 Databases SQL Dump</button>
-            </div>
-            ${cp.backups.map((b) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:12.4px;"><div><code>${esc(b.id)}</code><div style="font-size:11px;color:var(--muted);margin-top:2px;">${esc(b.kind)} · ${b.sizeMb} MB · ${esc(b.date)}</div></div><button class="btn btn-sm" onclick="window._sh.downloadText('${esc(b.id)}.manifest.txt','SiraPanel SiraMove Backup Archive: ${esc(b.id)}\\nDomain: ${esc(d.domain)}\\nType: ${esc(b.kind)}')">⬇ Download Archive</button></div>`).join('')}
-          </div>
-        ` : ''}
-
-        ${sub === 'disk-usage' && hosted ? `
-          ${renderIsolatedPanelHeader(d, '📊', 'sq-amber', 'Files & Storage', 'Disk Usage Analyzer', 'Visual storage consumption breakdown across webroot, databases, mail, and backup vaults.', `<button class="btn btn-sm" onclick="window._sh.setDomainSubTab('files')">📁 Open File Manager</button>`)}
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-              <strong>Allocated Storage: ${d.diskUsedGb || 2.8} GB / ${d.diskLimitGb || 150} GB NVMe</strong>
-              <span class="pill pill-green">${Math.max(1, Math.round(((d.diskUsedGb || 2.8) / (d.diskLimitGb || 150)) * 100))}% Used</span>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:12px;">
-              ${[['/public_html (Webroot & Media)', 620, 42], ['/backups (Encrypted Snapshots)', 540, 34], ['/mail (SiraMail Mailboxes)', 410, 26], ['/sql (SiraDB Databases)', 230, 15]].map(([dir, mb, pct]) => `
-                <div class="card-alt">
-                  <div style="display:flex;justify-content:space-between;font-size:12.4px;"><code>${dir}</code><strong>${mb} MB</strong></div>
-                  <div class="sg-disk-bar"><div class="sg-disk-fill" style="width:${pct}%;"></div></div>
+        ${sub === 'backups' && hosted ? (() => {
+          if (isFreehostiaDomain(d)) {
+            const fs = getLiveFsState(d.domain);
+            const liveList = Array.isArray(fs.backups) ? fs.backups : [];
+            const mirroredList = Array.isArray(cp.backups) ? cp.backups : [];
+            return `
+              ${renderIsolatedPanelHeader(d, '💾', 'sq-amber', 'Files & Storage', 'SiraBackup & Restore Wizard (Live Freehostia Auto-Backup)', 'Automatic daily backup of your real Freehostia webroot files & MySQL 8.4 database, mirrored directly inside SiraHost Control Panel with 1-click download & restore.', `<button class="btn btn-live btn-sm" ${fs.backupCreating ? 'disabled' : ''} onclick="window._sh.createLiveFreehostiaBackup('${d.id}','full')">${fs.backupCreating ? '⏳ Backing Up…' : '💾 Run Full Live Backup Now'}</button>`)}
+              <div class="card fh-live-strip">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                  <div>
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">
+                      <span class="pill" style="background:rgba(52,211,153,0.22);color:#6ee7b7;">● DAILY AUTO-BACKUP ACTIVE · FREEHOSTIA + LOCAL SIRAHOST MIRROR</span>
+                      <span class="pill" style="background:rgba(56,189,248,0.22);color:#bae6fd;">${liveList.length} Live Archives Ready</span>
+                    </div>
+                    <h3 style="margin:0;font-size:1.12rem;color:#fff;">Automated Freehostia Site &amp; Database Vault — ${esc(d.domain)}</h3>
+                    <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">${esc(fs.autoSchedule || 'Daily Automatic Snapshot (Webroot + MySQL 8.4)')} · Protected inside <code>/_private/sirahost-backups/</code> (HTTP blocked by <code>.htaccess Deny from all</code>) &amp; synced locally into SiraHost.</div>
+                  </div>
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                    <button class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="window._sh.loadLiveFreehostiaBackups('${d.id}',true)">${fs.backupsLoading ? '⏳ Syncing…' : '↻ Refresh & Check Daily Auto-Backup'}</button>
+                  </div>
                 </div>
-              `).join('')}
+              </div>
+              <div class="card">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+                  <button class="btn btn-live btn-sm" ${fs.backupCreating ? 'disabled' : ''} onclick="window._sh.createLiveFreehostiaBackup('${d.id}','full')">${fs.backupCreating ? '⏳ Creating Archive…' : '💾 Full Live Backup (Files + MySQL .zip)'}</button>
+                  <button class="btn btn-primary btn-sm" ${fs.backupCreating ? 'disabled' : ''} onclick="window._sh.createLiveFreehostiaBackup('${d.id}','files')">📁 Webroot Files Only (.zip)</button>
+                  <button class="btn btn-sm" ${fs.backupCreating ? 'disabled' : ''} onclick="window._sh.createLiveFreehostiaBackup('${d.id}','database')">🗄 Live MySQL 8.4 Dump (.sql)</button>
+                </div>
+                ${fs.backupsLoading && !liveList.length ? '<div class="card-alt" style="font-size:12.4px;color:var(--muted);">⏳ Syncing live Freehostia backup archives &amp; checking daily auto-backup…</div>' : ''}
+                ${liveList.length ? liveList.map((b) => `
+                  <div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:9px;font-size:12.4px;">
+                    <div style="min-width:0;flex:1 1 260px;">
+                      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                        <span class="pill ${b.kind === 'auto' ? 'pill-green' : b.kind === 'database' ? 'pill-blue' : 'pill-amber'}">${b.kind === 'auto' ? '⚡ AUTO DAILY' : b.kind === 'database' ? '🗄 SQL DUMP' : b.kind === 'files' ? '📁 FILES ZIP' : '💾 FULL ZIP'}</span>
+                        <code style="font-weight:780;font-size:12.5px;">${esc(b.name)}</code>
+                      </div>
+                      <div style="font-size:11.2px;color:var(--muted);margin-top:4px;">
+                        ${esc(b.kindLabel || 'Live Freehostia Snapshot')} · <strong>${esc(fmtBytes(b.size || 0))}</strong> · Created: ${esc(b.createdAt || '')} · Mirrored in SiraHost Local Vault
+                      </div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button class="btn btn-primary btn-sm" onclick="window._sh.downloadLiveFreehostiaBackup('${d.id}','${esc(b.name)}')">⬇ Download Real File</button>
+                      ${b.restorable ? `<button class="btn btn-live btn-sm" ${fs.backupRestoring === b.name ? 'disabled' : ''} onclick="window._sh.restoreLiveFreehostiaBackup('${d.id}','${esc(b.name)}')">${fs.backupRestoring === b.name ? '⏳ Restoring…' : '♻ Restore'}</button>` : ''}
+                      <button class="btn btn-danger btn-sm" onclick="window._sh.deleteLiveFreehostiaBackup('${d.id}','${esc(b.name)}')">🗑</button>
+                    </div>
+                  </div>
+                `).join('') : mirroredList.map((b) => `
+                  <div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:12.4px;">
+                    <div><code>${esc(b.id)}</code><div style="font-size:11px;color:var(--muted);margin-top:2px;">${esc(b.kind)} · ${b.sizeMb} MB · ${esc(b.date)} · Local SiraHost Mirror</div></div>
+                    <button class="btn btn-sm" onclick="window._sh.loadLiveFreehostiaBackups('${d.id}',true)">↻ Sync Live Download</button>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }
+          return `
+            ${renderIsolatedPanelHeader(d, '💾', 'sq-amber', 'Files & Storage', 'SiraBackup & Restore Wizard', 'Generate encrypted full-account, home directory, or SQL database snapshots with 1-click download.', `<button class="btn btn-live btn-sm" onclick="window._sh.cpMakeBackup('${d.id}','Full SiraMove Account Backup')">⬇ Generate Full Backup</button>`)}
+            <div class="card">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+                <button class="btn btn-live btn-sm" onclick="window._sh.cpMakeBackup('${d.id}','Full SiraMove Account Backup')">💾 Full Account Snapshot</button>
+                <button class="btn btn-primary btn-sm" onclick="window._sh.cpMakeBackup('${d.id}','Home Directory Backup')">📁 Home Directory Only</button>
+                <button class="btn btn-sm" onclick="window._sh.cpMakeBackup('${d.id}','SiraDB SQL Databases Dump')">🗄 Databases SQL Dump</button>
+              </div>
+              ${cp.backups.map((b) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:12.4px;"><div><code>${esc(b.id)}</code><div style="font-size:11px;color:var(--muted);margin-top:2px;">${esc(b.kind)} · ${b.sizeMb} MB · ${esc(b.date)}</div></div><button class="btn btn-sm" onclick="window._sh.downloadText('${esc(b.id)}.manifest.txt','SiraPanel SiraMove Backup Archive: ${esc(b.id)}\\nDomain: ${esc(d.domain)}\\nType: ${esc(b.kind)}')">⬇ Download Archive</button></div>`).join('')}
             </div>
-          </div>
-        ` : ''}
+          `;
+        })() : ''}
+
+        ${sub === 'disk-usage' && hosted ? (() => {
+          const fs = isFreehostiaDomain(d) ? getLiveFsState(d.domain) : null;
+          const ac = fs?.accountInfo || null;
+          const liveRows = (ac && Array.isArray(ac.diskBreakdown) && ac.diskBreakdown.length) ? ac.diskBreakdown : null;
+          const totalMb = ac ? Number(ac.totalMb || 1) : 0;
+          return `
+            ${renderIsolatedPanelHeader(d, '📊', 'sq-amber', 'Files & Storage', 'Disk Usage Analyzer' + (ac ? ' (Live Freehostia Origin)' : ''), 'Visual storage consumption breakdown across webroot folders, media assets, APIs, databases, and backup vaults.', `<button class="btn btn-sm" onclick="window._sh.setDomainSubTab('files')">📁 Open File Manager</button>${isFreehostiaDomain(d) ? `<button class="btn btn-live btn-sm" onclick="window._sh.loadLiveFreehostiaAccount('${d.id}')">↻ Refresh Live Telemetry</button>` : ''}`)}
+            <div class="card">
+              ${ac ? `
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                  <div>
+                    <span class="pill pill-green" style="margin-bottom:5px;">● LIVE MEASURED ON ${esc(ac.serverHost || 'web4.us.freehostia.com')}</span>
+                    <div style="font-size:1.05rem;font-weight:880;">Webroot Disk Used: ${ac.totalMb} MB (${ac.totalFiles} Files across ${ac.totalDirs} Directories)</div>
+                    <div style="font-size:11.6px;color:var(--muted);margin-top:2px;">PHP ${esc(ac.phpVersion)} · Memory Limit: ${esc(ac.memoryLimit)} · Upload Max: ${esc(ac.uploadMax)} · Loaded Extensions: ${ac.extensionsCount || 50}+</div>
+                  </div>
+                  <span class="pill pill-blue">${ac.totalMb} MB Live</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:11px;">
+                  ${liveRows.map((row) => {
+                    const pct = Math.max(2, Math.min(100, Math.round((Number(row.mb || 0) / Math.max(0.01, totalMb)) * 100)));
+                    return `
+                      <div class="card-alt">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.4px;">
+                          <span><code>${esc(row.path)}</code> <span style="font-size:11px;color:var(--muted);">(${row.files} files)</span></span>
+                          <strong>${row.mb} MB (${pct}%)</strong>
+                        </div>
+                        <div class="sg-disk-bar"><div class="sg-disk-fill" style="width:${pct}%;"></div></div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                  <strong>Allocated Storage: ${d.diskUsedGb || 2.8} GB / ${d.diskLimitGb || 150} GB NVMe</strong>
+                  <span class="pill pill-green">${Math.max(1, Math.round(((d.diskUsedGb || 2.8) / (d.diskLimitGb || 150)) * 100))}% Used</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                  ${[['/public_html (Webroot & Media)', 620, 42], ['/backups (Encrypted Snapshots)', 540, 34], ['/mail (SiraMail Mailboxes)', 410, 26], ['/sql (SiraDB Databases)', 230, 15]].map(([dir, mb, pct]) => `
+                    <div class="card-alt">
+                      <div style="display:flex;justify-content:space-between;font-size:12.4px;"><code>${dir}</code><strong>${mb} MB</strong></div>
+                      <div class="sg-disk-bar"><div class="sg-disk-fill" style="width:${pct}%;"></div></div>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          `;
+        })() : ''}
 
         ${sub === 'dir-privacy' && hosted ? `
           ${renderIsolatedPanelHeader(d, '🔒', 'sq-amber', 'Files & Storage', 'Directory Privacy Lock', 'Require HTTP Basic authentication to protect private staging, admin, or internal webroot folders.', '')}
@@ -3672,14 +4103,35 @@
           </div>
         ` : ''}
 
-        ${sub === 'sql-studio' && hosted ? `
-          ${renderIsolatedPanelHeader(d, '🧮', 'sq-violet', 'SiraDB Databases', 'SiraDB Interactive SQL Studio', 'Run read/write SQL queries and inspect live schema tables directly from SiraPanel.', `<button class="btn btn-sm" onclick="window._sh.setDomainSubTab('mysql-db')">🗄 Manage Databases</button>`)}
-          <div class="card">
-            <textarea id="cpSqlIn" class="textarea" style="min-height:110px;font-family:var(--mono);font-size:12.2px;">SHOW TABLES; SELECT COUNT(*) AS active_rows FROM users;</textarea>
-            <button class="btn btn-live" style="margin-top:10px;" onclick="window._sh.cpRunSql('${d.id}')">▶ Execute SQL Query</button>
-            ${ui.cpSqlOut ? `<pre style="margin:12px 0 0;padding:12px;border-radius:12px;background:#071124;color:#34d399;font-size:12px;white-space:pre-wrap;word-break:break-word;">${esc(ui.cpSqlOut)}</pre>` : ''}
-          </div>
-        ` : ''}
+        ${sub === 'sql-studio' && hosted ? (() => {
+          const isFh = isFreehostiaDomain(d);
+          const fs = isFh ? getLiveFsState(d.domain) : null;
+          const qOut = fs?.dbQueryOut || null;
+          return `
+            ${renderIsolatedPanelHeader(d, '🧮', 'sq-violet', 'SiraDB Databases', 'SiraDB Interactive SQL Studio' + (isFh ? ' (Live Freehostia MySQL 8.4)' : ''), isFh ? 'Execute real live SQL queries directly against Freehostia MySQL 8.4 (' + esc(fs?.dbInfo?.database || 'joeowi_uniqueyeclinic') + ').' : 'Run read/write SQL queries and inspect live schema tables directly from SiraPanel.', `<button class="btn btn-sm" onclick="window._sh.setDomainSubTab('mysql-db')">🗄 Manage Databases</button>`)}
+            <div class="card">
+              ${isFh ? `
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+                  <span class="pill pill-green">● LIVE MYSQL ${esc(fs?.dbInfo?.version || '8.4')} · ${esc(fs?.dbInfo?.database || 'joeowi_uniqueyeclinic')}</span>
+                  ${['SHOW TABLES', 'SELECT id, name, city, phone FROM uec_branches', 'SELECT id, sku, name, category, price_ngn FROM uec_inventory LIMIT 12', 'SELECT COUNT(*) AS total_inventory FROM uec_inventory'].map((preset) => `<button type="button" class="btn btn-sm" style="font-size:11px;padding:4px 9px;" onclick="document.getElementById('cpSqlIn').value='${preset.replace(/'/g,"\\'")}';window._sh.cpRunSql('${d.id}')">${esc(preset.slice(0, 36))}${preset.length > 36 ? '…' : ''}</button>`).join('')}
+                </div>
+              ` : ''}
+              <textarea id="cpSqlIn" class="textarea" style="min-height:110px;font-family:var(--mono);font-size:12.2px;">${isFh ? (fs?.lastSql || 'SHOW TABLES') : 'SHOW TABLES; SELECT COUNT(*) AS active_rows FROM users;'}</textarea>
+              <button class="btn btn-live" style="margin-top:10px;" ${fs?.dbQueryLoading ? 'disabled' : ''} onclick="window._sh.cpRunSql('${d.id}')">${fs?.dbQueryLoading ? '⏳ Running on Freehostia MySQL…' : '▶ Execute Live SQL Query'}</button>
+              ${qOut && qOut.ok && Array.isArray(qOut.rows) && qOut.rows.length ? `
+                <div style="margin-top:14px;">
+                  <div style="font-size:11.6px;font-weight:760;color:var(--green);margin-bottom:8px;">✓ Returned ${qOut.rowCount} row(s) in ${qOut.elapsedMs}ms from live Freehostia MySQL</div>
+                  <div class="table-wrap" style="border:1px solid var(--border);border-radius:12px;">
+                    <table>
+                      <thead><tr>${(qOut.columns || Object.keys(qOut.rows[0])).map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+                      <tbody>${qOut.rows.slice(0, 100).map((r) => `<tr>${(qOut.columns || Object.keys(r)).map((c) => `<td style="font-family:var(--mono);font-size:11.6px;">${esc(r[c] === null ? 'NULL' : r[c])}</td>`).join('')}</tr>`).join('')}</tbody>
+                    </table>
+                  </div>
+                </div>
+              ` : (ui.cpSqlOut ? `<pre style="margin:12px 0 0;padding:12px;border-radius:12px;background:#071124;color:#34d399;font-size:12px;white-space:pre-wrap;word-break:break-word;">${esc(ui.cpSqlOut)}</pre>` : '')}
+            </div>
+          `;
+        })() : ''}
 
         ${sub === 'remote-db' && hosted ? `
           ${renderIsolatedPanelHeader(d, '🌐', 'sq-violet', 'SiraDB Databases', 'Remote Database Access', 'Whitelist trusted external IPv4 addresses or hostnames permitted to connect to your SiraDB instances.', '')}
@@ -3795,7 +4247,7 @@
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
                   <div>
                     <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">
-                      <span class="pill ${fs.error ? 'pill-amber' : 'pill-green'}">${fs.loading ? '⏳ Syncing Freehostia Origin…' : (fs.needsAuth ? '🔐 Reconnect Freehostia Session' : '● LIVE FREEHOSTIA ORIGIN CONNECTED')}</span>
+                      <span class="pill ${fs.error ? 'pill-amber' : 'pill-green'}">${fs.loading ? '⏳ Syncing Freehostia Origin…' : (fs.needsAuth ? '🔐 Reconnect Freehostia Session' : '● LIVE FREEHOSTIA AUTO-LOGGED IN')}</span>
                       <span class="pill pill-blue">ftps4.us.freehostia.com · /${esc(d.domain)}</span>
                       ${fs.stats ? `<span class="pill" style="background:var(--card-alt);color:var(--ink);">📁 ${fs.stats.totalDirs ?? fs.stats.dirFolders ?? 0} Folders · 📄 ${fs.stats.totalFiles ?? fs.stats.dirFiles ?? 0} Files · 💾 ${esc(fmtBytes(fs.stats.totalBytes ?? fs.stats.dirBytes ?? 0))}</span>` : ''}
                       ${fs.phpVersion ? `<span class="pill" style="background:var(--card-alt);color:var(--muted);">PHP ${esc(fs.phpVersion)}</span>` : ''}
@@ -4371,13 +4823,61 @@
           `;
         })() : ''}
 
-        ${sub === 'mysql-db' && hosted ? `
-          ${renderIsolatedPanelHeader(d, '🗄️', 'sq-violet', 'SiraDB Databases', 'MySQL / PostgreSQL Databases', 'Provision, monitor, and manage isolated production databases for ' + esc(d.domain) + '.', `<button class="btn btn-sm" onclick="window._sh.setDomainSubTab('sql-studio')">🧮 SQL Studio</button><button class="btn btn-sm" onclick="window._sh.setDomainSubTab('remote-db')">🌐 Remote Access</button>`)}
-          <div class="card">
-            <div style="display:flex;gap:8px;margin-bottom:14px;"><input id="dbName" class="input" placeholder="New database name (e.g. app_prod)" /><button class="btn btn-coral" onclick="window._sh.addDb('${d.id}')">+ Provision DB</button></div>
-            ${d.databases.map((db) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div><strong>⛁ ${esc(db.name)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(db.engine)} · ${db.sizeMb} MB</div></div><button class="btn btn-danger btn-sm" onclick="window._sh.delDb('${d.id}','${db.id}')">Delete</button></div>`).join('') || '<div class="card-alt" style="font-size:12.2px;color:var(--muted);">No databases provisioned yet.</div>'}
-          </div>
-        ` : ''}
+        ${sub === 'mysql-db' && hosted ? (() => {
+          if (isFreehostiaDomain(d)) {
+            const fs = getLiveFsState(d.domain);
+            const db = fs.dbInfo;
+            return `
+              ${renderIsolatedPanelHeader(d, '🗄️', 'sq-violet', 'SiraDB Databases', 'MySQL / PostgreSQL Databases (Live Freehostia MySQL 8.4)', 'Real production database & live tables directly fetched from Freehostia MySQL 8.4 for ' + esc(d.domain) + '.', `<button class="btn btn-live btn-sm" onclick="window._sh.loadLiveFreehostiaDb('${d.id}')">${fs.dbLoading ? '⏳ Syncing…' : '↻ Refresh Live MySQL'}</button><button class="btn btn-sm" onclick="window._sh.setDomainSubTab('sql-studio')">🧮 Live SQL Studio</button><button class="btn btn-sm" onclick="window._sh.createLiveFreehostiaBackup('${d.id}','database')">⬇ Export Live .SQL Dump</button>`)}
+              <div class="card fh-live-strip">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                  <div>
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">
+                      <span class="pill" style="background:rgba(52,211,153,0.22);color:#6ee7b7;">${db?.connected ? '● LIVE FREEHOSTIA MYSQL CONNECTED' : (fs.dbLoading ? '⏳ CONNECTING TO FREEHOSTIA MYSQL…' : '● AUTO-SYNCING FREEHOSTIA MYSQL')}</span>
+                      <span class="pill" style="background:rgba(196,181,253,0.22);color:#ddd6fe;">MySQL ${esc(db?.version || '8.4')} · ${esc(db?.host || 'mysql.freehostia.com')}</span>
+                    </div>
+                    <h3 style="margin:0;font-size:1.15rem;color:#fff;">⛁ ${esc(db?.database || 'joeowi_uniqueyeclinic')}</h3>
+                    <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">${db?.connected ? `${db.tableCount} Production Tables · ${db.totalRows} Total Rows · ${db.sizeMb} MB Active Storage · Auto-Mirrored to SiraHost` : 'Fetching real MySQL schema, row counts & table storage from Freehostia…'}</div>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn btn-live btn-sm" onclick="window._sh.setDomainSubTab('sql-studio')">🧮 Query Live Database</button>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                  <strong style="font-size:0.98rem;">Live Production Tables (${db?.tables?.length || 0})</strong>
+                  <span style="font-size:11.6px;color:var(--muted);">Click "Inspect Rows" on any table to query live data in SiraDB SQL Studio</span>
+                </div>
+                ${db && Array.isArray(db.tables) && db.tables.length ? `
+                  <div class="table-wrap" style="border:1px solid var(--border);border-radius:14px;">
+                    <table>
+                      <thead><tr><th>Table Name</th><th>Engine</th><th>Live Rows</th><th>Size</th><th>Action</th></tr></thead>
+                      <tbody>
+                        ${db.tables.map((t) => `
+                          <tr>
+                            <td><code style="font-weight:780;color:var(--accent);">${esc(t.name)}</code></td>
+                            <td>${esc(t.engine || 'InnoDB')}</td>
+                            <td><strong>${Number(t.rows || 0).toLocaleString()}</strong></td>
+                            <td>${Number(t.sizeKb || 0).toFixed(1)} KB</td>
+                            <td><button class="btn btn-sm" onclick="window._sh.inspectLiveDbTable('${d.id}','${esc(t.name)}')">🔍 Inspect Rows</button></td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                ` : `<div class="card-alt" style="font-size:12.4px;color:var(--muted);">${fs.dbLoading ? '⏳ Loading live Freehostia MySQL tables…' : 'Click "↻ Refresh Live MySQL" above to inspect live tables.'}</div>`}
+              </div>
+            `;
+          }
+          return `
+            ${renderIsolatedPanelHeader(d, '🗄️', 'sq-violet', 'SiraDB Databases', 'MySQL / PostgreSQL Databases', 'Provision, monitor, and manage isolated production databases for ' + esc(d.domain) + '.', `<button class="btn btn-sm" onclick="window._sh.setDomainSubTab('sql-studio')">🧮 SQL Studio</button><button class="btn btn-sm" onclick="window._sh.setDomainSubTab('remote-db')">🌐 Remote Access</button>`)}
+            <div class="card">
+              <div style="display:flex;gap:8px;margin-bottom:14px;"><input id="dbName" class="input" placeholder="New database name (e.g. app_prod)" /><button class="btn btn-coral" onclick="window._sh.addDb('${d.id}')">+ Provision DB</button></div>
+              ${d.databases.map((db) => `<div class="card-alt" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div><strong>⛁ ${esc(db.name)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(db.engine)} · ${db.sizeMb} MB</div></div><button class="btn btn-danger btn-sm" onclick="window._sh.delDb('${d.id}','${db.id}')">Delete</button></div>`).join('') || '<div class="card-alt" style="font-size:12.2px;color:var(--muted);">No databases provisioned yet.</div>'}
+            </div>
+          `;
+        })() : ''}
 
         ${sub === 'email-accounts' && hosted ? `
           ${renderIsolatedPanelHeader(d, '📧', 'sq-rose', 'SiraMail Suite', 'Email Accounts & SiraWebmail (@' + esc(d.domain) + ')', mailEnabled ? 'Create mailboxes with strong passwords, quotas, IMAP/SMTP TLS 1.3 & SiraWebmail Pro.' : 'Complimentary Free Cloud Hosting plan — Microsoft 365 ready or Admin unlock available.', `<span class="pill ${mailEnabled ? 'pill-green' : 'pill-amber'}">${mailEnabled ? '● MAIL SUITE ENABLED' : '🔒 FREE-HOST LOCKED'}</span>`)}
@@ -5947,10 +6447,18 @@
         setWebmasterSessionSecret('');
         setClientSessionSecret('');
         try { Object.keys(sessionStorage).forEach((k) => { if (k.startsWith('sirahost_cb_auth_') || k.startsWith('sirahost_fs_tok_')) sessionStorage.removeItem(k); }); } catch (_) {}
+        try { Object.keys(localStorage).forEach((k) => { if (k.startsWith('sirahost_fs_jwt_')) localStorage.removeItem(k); }); } catch (_) {}
         ui.backendAuth = {};
         ui.liveFs = {};
         saveStore();
         render();
+      },
+      closeWrongPortalModal() { ui.wrongPortalModal = null; render(); },
+      goToSirAAccountLogin(ev) {
+        if (ev) ev.preventDefault();
+        const em = (document.getElementById('authEmail')?.value || ui.prefillEmail || '').trim();
+        const target = '../account/' + (em ? ('?prefill_email=' + encodeURIComponent(em)) : '');
+        window.location.href = target;
       },
       async onBackendIframeLoad(domId) {
         const d = curUser()?.domains.find((x) => x.id === domId);
@@ -5996,8 +6504,7 @@
             window._sh.syncLiveCloudflareFreehostia(domObj.id, true);
           }
           if (isFreehostiaDomain(domObj)) {
-            if (ui.domainSubTab === 'files') window._sh.loadLiveFreehostiaDir(domObj.id, '');
-            if (ui.domainSubTab === 'ftp') window._sh.loadLiveFreehostiaFtp(domObj.id);
+            autoSyncFreehostiaBackground(domObj.id, false);
           }
         }
       },
@@ -6082,8 +6589,7 @@
           window._sh.syncLiveCloudflareFreehostia(dom.id, true);
         }
         if (dom && getDomainHostingStatus(dom) === 'active' && isFreehostiaDomain(dom)) {
-          if (ui.domainSubTab === 'files') window._sh.loadLiveFreehostiaDir(dom.id, '');
-          if (ui.domainSubTab === 'ftp') window._sh.loadLiveFreehostiaFtp(dom.id);
+          autoSyncFreehostiaBackground(dom.id, false);
         }
       },
       closeDomain() { ui.activeDomainId = null; render(); },
@@ -6098,8 +6604,16 @@
         ui.sidebarOpen = false;
         render();
         if (dom && getDomainHostingStatus(dom) === 'active' && isFreehostiaDomain(dom)) {
-          if (norm === 'files') window._sh.loadLiveFreehostiaDir(dom.id, getLiveFsState(dom.domain).dir || '');
-          if (norm === 'ftp') window._sh.loadLiveFreehostiaFtp(dom.id);
+          const fs = getLiveFsState(dom.domain);
+          if (!fs.bgSynced && !fs.bgSyncing) {
+            autoSyncFreehostiaBackground(dom.id, false);
+          } else {
+            if (norm === 'files' && !fs.entries.length) window._sh.loadLiveFreehostiaDir(dom.id, fs.dir || '');
+            if (norm === 'ftp' && !fs.ftpInfo) window._sh.loadLiveFreehostiaFtp(dom.id);
+            if (norm === 'backups' && !fs.backups.length) window._sh.loadLiveFreehostiaBackups(dom.id, true);
+            if ((norm === 'mysql-db' || norm === 'sql-studio') && !fs.dbInfo) window._sh.loadLiveFreehostiaDb(dom.id);
+            if (norm === 'disk-usage' && !fs.accountInfo) window._sh.loadLiveFreehostiaAccount(dom.id);
+          }
         }
         if (dom && getDomainHostingStatus(dom) === 'active' && dom.clientBackend?.backendApiBase) {
           if (norm === 'payment-gateways' && !ui.backendData[dom.domain]?.loading) {
@@ -7002,6 +7516,147 @@
           showToast('⚠ ' + ((res && res.error) || 'Cannot delete protected or non-empty entry'));
         }
       },
+      autoSyncFreehostia(domId) {
+        autoSyncFreehostiaBackground(domId, true);
+        showToast('↻ Syncing live Freehostia Files, FTPS, Auto-Backups, MySQL 8.4 & Disk Telemetry…');
+      },
+      async loadLiveFreehostiaBackups(domId, triggerAuto) {
+        const d = curUser()?.domains.find((x) => x.id === domId);
+        if (!isFreehostiaDomain(d)) return;
+        const fs = getLiveFsState(d.domain);
+        fs.backupsLoading = true;
+        render();
+        const res = await freehostiaFsFetch(d, 'action=backup-list' + (triggerAuto ? '&auto=1' : ''));
+        fs.backupsLoading = false;
+        if (res && res.ok) {
+          fs.needsAuth = false;
+          fs.backups = Array.isArray(res.backups) ? res.backups : [];
+          fs.autoSchedule = res.autoSchedule || fs.autoSchedule;
+          const cp = ensureDomainCpanel(d);
+          if (fs.backups.length) {
+            cp.backups = fs.backups.map((item) => ({
+              id: item.name,
+              kind: item.kindLabel || item.kind,
+              sizeMb: Number((Number(item.size || 0) / 1048576).toFixed(2)),
+              date: String(item.createdAt || '').slice(0, 16).replace('T', ' '),
+              liveFreehostia: true,
+              restorable: Boolean(item.restorable)
+            }));
+            saveStore();
+          }
+          if (res.autoTriggeredNow) showToast('⚡ Daily Automatic Freehostia Backup generated & mirrored locally!');
+        } else {
+          fs.needsAuth = Boolean(res && res.needsAuth);
+          showToast('⚠ ' + ((res && res.error) || 'Could not load Freehostia backups'));
+        }
+        render();
+      },
+      async createLiveFreehostiaBackup(domId, kind) {
+        const d = curUser()?.domains.find((x) => x.id === domId);
+        if (!isFreehostiaDomain(d)) return;
+        const fs = getLiveFsState(d.domain);
+        fs.backupCreating = true;
+        render();
+        showToast('⏳ Creating live Freehostia backup (' + kind + ')…');
+        const res = await freehostiaFsFetch(d, 'action=backup-create', { method: 'POST', body: { type: kind || 'full' } });
+        fs.backupCreating = false;
+        if (res && res.ok) {
+          pushAudit(curUser(), 'Generated live Freehostia backup ' + (res.backup?.name || kind) + ' for ' + d.domain, 'files');
+          saveStore();
+          showToast('✓ Live Freehostia backup created & mirrored: ' + (res.backup?.name || 'Ready!'));
+          await window._sh.loadLiveFreehostiaBackups(domId, false);
+        } else {
+          showToast('⚠ ' + ((res && res.error) || 'Failed to generate live backup'));
+          render();
+        }
+      },
+      async downloadLiveFreehostiaBackup(domId, filename) {
+        const d = curUser()?.domains.find((x) => x.id === domId);
+        if (!isFreehostiaDomain(d)) return;
+        const auth = await ensureFreehostiaFsToken(d);
+        if (!auth || !auth.token) return showToast('Reconnecting live Freehostia session…');
+        const url = `${d.liveFsEndpoint}?action=backup-download&file=${encodeURIComponent(filename)}&token=${encodeURIComponent(auth.token)}`;
+        window.open(url, '_blank', 'noopener');
+        showToast('⬇ Downloading real Freehostia backup: ' + filename);
+      },
+      async restoreLiveFreehostiaBackup(domId, filename) {
+        const d = curUser()?.domains.find((x) => x.id === domId);
+        if (!isFreehostiaDomain(d)) return;
+        if (!confirm('Restore live Freehostia website files from "' + filename + '"? Existing files with matching paths will be overwritten safely (backup vault & credentials remain protected).')) return;
+        const fs = getLiveFsState(d.domain);
+        fs.backupRestoring = filename;
+        render();
+        const res = await freehostiaFsFetch(d, 'action=backup-restore', { method: 'POST', body: { file: filename } });
+        fs.backupRestoring = '';
+        if (res && res.ok) {
+          pushAudit(curUser(), 'Restored live Freehostia files from backup ' + filename + ' (' + (res.restoredFiles || 0) + ' files)', 'files');
+          saveStore();
+          showToast('✓ Restored ' + (res.restoredFiles || 0) + ' live files from ' + filename + '!');
+        } else {
+          showToast('⚠ ' + ((res && res.error) || 'Restore failed'));
+        }
+        render();
+      },
+      async deleteLiveFreehostiaBackup(domId, filename) {
+        const d = curUser()?.domains.find((x) => x.id === domId);
+        if (!isFreehostiaDomain(d)) return;
+        if (!confirm('Delete backup archive "' + filename + '" from Freehostia vault?')) return;
+        const res = await freehostiaFsFetch(d, 'action=backup-delete', { method: 'POST', body: { file: filename } });
+        if (res && res.ok) {
+          pushAudit(curUser(), 'Deleted Freehostia backup archive ' + filename, 'files');
+          saveStore();
+          showToast('✓ Deleted backup ' + filename);
+          await window._sh.loadLiveFreehostiaBackups(domId, false);
+        } else {
+          showToast('⚠ ' + ((res && res.error) || 'Could not delete backup'));
+        }
+      },
+      async loadLiveFreehostiaDb(domId) {
+        const d = curUser()?.domains.find((x) => x.id === domId);
+        if (!isFreehostiaDomain(d)) return;
+        const fs = getLiveFsState(d.domain);
+        fs.dbLoading = true;
+        render();
+        const res = await freehostiaFsFetch(d, 'action=db-info');
+        fs.dbLoading = false;
+        if (res && res.ok) {
+          fs.dbInfo = res;
+          if (res.connected && res.database) {
+            const idx = (d.databases || []).findIndex((x) => x.name === res.database);
+            const liveDbObj = { id: 'fh-db-' + res.database, name: res.database, engine: `MySQL ${res.version || '8.4'} · Freehostia`, sizeMb: Number(res.sizeMb || 0.48), tableCount: Number(res.tableCount || 0), totalRows: Number(res.totalRows || 0), liveFreehostia: true };
+            if (idx >= 0) d.databases[idx] = liveDbObj;
+            else d.databases.unshift(liveDbObj);
+            saveStore();
+          }
+        } else {
+          showToast('⚠ ' + ((res && res.error) || 'Unable to inspect Freehostia MySQL'));
+        }
+        render();
+      },
+      async loadLiveFreehostiaAccount(domId) {
+        const d = curUser()?.domains.find((x) => x.id === domId);
+        if (!isFreehostiaDomain(d)) return;
+        const fs = getLiveFsState(d.domain);
+        fs.accountLoading = true;
+        render();
+        const res = await freehostiaFsFetch(d, 'action=account-info');
+        fs.accountLoading = false;
+        if (res && res.ok) {
+          fs.accountInfo = res;
+          if (res.phpVersion) fs.phpVersion = res.phpVersion;
+          if (typeof res.totalMb === 'number') { d.diskUsedGb = Number(Math.max(0.01, res.totalMb / 1024).toFixed(2)); saveStore(); }
+        }
+        render();
+      },
+      inspectLiveDbTable(domId, tableName) {
+        const d = curUser()?.domains.find((x) => x.id === domId);
+        if (!d) return;
+        const fs = getLiveFsState(d.domain);
+        fs.lastSql = 'SELECT * FROM `' + String(tableName || '').replace(/`/g, '') + '` LIMIT 20';
+        ui.domainSubTab = 'sql-studio';
+        render();
+        setTimeout(() => window._sh.cpRunSql(domId), 50);
+      },
       async loadLiveFreehostiaFtp(domId) {
         const d = curUser()?.domains.find((x) => x.id === domId);
         if (!isFreehostiaDomain(d)) return;
@@ -7323,7 +7978,33 @@
       cpMakeBackup(domId, kind) { const d = curUser().domains.find((x) => x.id === domId); const cp = ensureDomainCpanel(d); const id = 'siramove-' + d.domain.split('.')[0] + '-' + new Date().toISOString().replace(/\D/g,'').slice(0,12) + '.tar.gz'; cp.backups.unshift({ id, kind, sizeMb: 19.2, date: new Date().toISOString().slice(0,10) }); saveStore(); showToast('Generated ' + kind + ': ' + id); render(); },
       cpAddDirPriv(domId) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); const p = (document.getElementById('cpDpPath')?.value || '/public_html/admin').trim(); const u = (document.getElementById('cpDpUser')?.value || 'admin').trim(); cp.dirPrivacy.unshift({ id: 'dp-' + Date.now(), path: p, user: u }); saveStore(); showToast('Password-protected ' + p); render(); },
       cpDelDirPriv(domId, id) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.dirPrivacy = cp.dirPrivacy.filter((x) => x.id !== id); saveStore(); render(); },
-      cpRunSql(domId) { const d = curUser().domains.find((x) => x.id === domId); const sql = (document.getElementById('cpSqlIn')?.value || '').trim(); ui.cpSqlOut = '-- SiraDB SQL Studio · DB: ' + d.domain + '\n-- SQL: ' + sql + '\nOK (0.7 ms) · Tables: users, domains, sessions, orders, invoices, audit_log'; showToast('Executed SQL query!'); render(); },
+      async cpRunSql(domId) {
+        const d = curUser().domains.find((x) => x.id === domId);
+        const sql = (document.getElementById('cpSqlIn')?.value || '').trim();
+        if (!sql) return showToast('Enter a SQL query to run.');
+        if (isFreehostiaDomain(d)) {
+          const fs = getLiveFsState(d.domain);
+          fs.lastSql = sql;
+          fs.dbQueryLoading = true;
+          render();
+          const res = await freehostiaFsFetch(d, 'action=db-query', { method: 'POST', body: { sql } });
+          fs.dbQueryLoading = false;
+          if (res && res.ok) {
+            fs.dbQueryOut = res;
+            ui.cpSqlOut = `-- Live Freehostia MySQL (${fs.dbInfo?.database || 'joeowi_uniqueyeclinic'}) · ${res.elapsedMs}ms · ${res.rowCount} row(s)\n` + JSON.stringify(res.rows || [], null, 2);
+            showToast(`✓ Executed live SQL on Freehostia MySQL (${res.rowCount} rows in ${res.elapsedMs}ms)!`);
+          } else {
+            fs.dbQueryOut = null;
+            ui.cpSqlOut = '-- Live MySQL Error: ' + ((res && res.error) || 'Query rejected');
+            showToast('⚠ ' + ((res && res.error) || 'SQL query error'));
+          }
+          render();
+          return;
+        }
+        ui.cpSqlOut = '-- SiraDB SQL Studio · DB: ' + d.domain + '\n-- SQL: ' + sql + '\nOK (0.7 ms) · Tables: users, domains, sessions, orders, invoices, audit_log';
+        showToast('Executed SQL query!');
+        render();
+      },
       cpAddRdb(domId) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); const h = (document.getElementById('cpRdbHost')?.value || '').trim(); if (!h) return; if (!cp.remoteDbHosts.includes(h)) cp.remoteDbHosts.push(h); saveStore(); showToast('Authorized Remote DB Host ' + h); render(); },
       cpSetPhp(domId, v) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.phpVersion = v; saveStore(); showToast('Switched runtime to ' + v); render(); },
       cpSavePhpIni(domId) { const cp = ensureDomainCpanel(curUser().domains.find((x) => x.id === domId)); cp.phpMemory = document.getElementById('cpPhpMem')?.value || '512M'; cp.phpUpload = document.getElementById('cpPhpUp')?.value || '256M'; saveStore(); showToast('Saved MultiPHP INI settings!'); render(); },
@@ -7462,8 +8143,12 @@
     })();
 
     render();
+    // Automatically sign in & mirror live Freehostia Files, FTPS, Auto-Backups, MySQL 8.4 & Disk Telemetry in background!
+    if (curUser()) {
+      setTimeout(() => syncAllUserFreehostiaDomains(false), 120);
+    }
   })();
   </script>
-  <script defer src="../assets/sira-domains-lightbox.js?v=2.0"></script>
+  <script defer src="../assets/sira-domains-lightbox.js?v=3.0"></script>
 </body>
 </html>

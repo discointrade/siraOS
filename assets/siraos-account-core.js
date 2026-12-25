@@ -665,9 +665,11 @@
       return { ok: true, session: sess };
     }
 
-    // 2. Silently check SiraHost Domain / Web Hosting accounts seamlessly
+    // 2. Check SiraHost Domain / Web Hosting accounts & enforce smart cross-portal detection
     const hostingMatch = findSiraHostAccount(email, password);
-    if (hostingMatch && !hostingMatch.mismatch) {
+    const knownHostingEmails = ['uniqueeyecustomerservice@gmail.com', 'admin@uniqueeyecentres.com', 'admin@uniqueeyeclinicltd.com'];
+    const isDetectedHostingEmail = Boolean(hostingMatch || knownHostingEmails.includes(email));
+    if (scope === 'hosting' && hostingMatch && !hostingMatch.mismatch) {
       const sess = {
         email: hostingMatch.email,
         name: hostingMatch.name,
@@ -681,8 +683,22 @@
       activeMemberTab = 'hosting-hub';
       return { ok: true, session: sess };
     }
+    if (scope === 'sira' && isDetectedHostingEmail) {
+      // Check first whether this email is ALSO a regular Sir A account before popping out the hosting switch guide
+      const localUsersChk = loadLocalUsers();
+      const hasRegularLocal = Boolean(localUsersChk[email] && localUsersChk[email].pwHash === credHash);
+      if (!hasRegularLocal) {
+        return {
+          ok: false,
+          wrongPortal: 'hosting',
+          email,
+          error: 'This email belongs to a Domain & Web Hosting account. Click to switch to Domain & Web Hosting Login.'
+        };
+      }
+    }
 
     // 3. Try live Cloudflare Worker auth for standard customer accounts
+    let detectedRegularSirAAccount = false;
     try {
       const r = await fetch(`${API_BASE}/api/auth/login`, {
         method: 'POST',
@@ -692,6 +708,14 @@
       if (r.ok) {
         const d = await r.json();
         if (d && d.ok) {
+          if (scope === 'hosting' && !isDetectedHostingEmail) {
+            return {
+              ok: false,
+              wrongPortal: 'sira',
+              email,
+              error: 'This email is a regular Sir A Account (siraOS Licenses & Store). Switch to Sir A Account Login.'
+            };
+          }
           const sess = {
             email,
             name: d.user?.name || email.split('@')[0],
@@ -711,7 +735,16 @@
     // 4. Fallback to registered local customer accounts (hashed passwords)
     const localUsers = loadLocalUsers();
     const rec = localUsers[email];
+    if (rec) detectedRegularSirAAccount = true;
     if (rec && rec.pwHash === credHash) {
+      if (scope === 'hosting' && !isDetectedHostingEmail) {
+        return {
+          ok: false,
+          wrongPortal: 'sira',
+          email,
+          error: 'This email belongs to a regular Sir A Account rather than Domain & Web Hosting. Please switch to Sir A Account Login.'
+        };
+      }
       const sess = {
         email,
         name: rec.name || email.split('@')[0],
@@ -723,6 +756,15 @@
       setSession(sess);
       if (scope === 'hosting') activeMemberTab = 'hosting-hub';
       return { ok: true, session: sess };
+    }
+
+    if (scope === 'hosting' && detectedRegularSirAAccount && !isDetectedHostingEmail) {
+      return {
+        ok: false,
+        wrongPortal: 'sira',
+        email,
+        error: 'This email belongs to a regular Sir A Account. Please click to switch to Sir A Account Login.'
+      };
     }
 
     return { ok: false, error: 'Invalid email or password. Need an account? Switch to Create Account.' };
@@ -1787,7 +1829,7 @@
 
     const showErr = (m) => { if (errEl) { errEl.textContent = m || ''; errEl.style.display = m ? 'block' : 'none'; } };
 
-    // Subtle inline switch between Sir A Account Login and Domain & Web Hosting Login (same identical card!)
+    // Subtle inline switch between Sir A Account Login and Domain & Web Hosting Login (stylish white flat button!)
     const applyAuthScopeUI = () => {
       const hEl = document.getElementById('authCardHeading');
       const sEl = document.getElementById('authCardSub');
@@ -1798,15 +1840,63 @@
         if (hEl) hEl.textContent = 'Domains & Web Hosting';
         if (sEl) sEl.textContent = 'SiraHost Control Panel, Domains, M365 & Website Backends';
         if (btnSub) btnSub.textContent = 'Sign In to Domains & Hosting →';
-        if (promptEl) promptEl.textContent = 'Signing in for siraOS licenses or siraCloud?';
-        if (toggleBtn) toggleBtn.textContent = '← Switch to Sir A Account Login';
+        if (promptEl) promptEl.textContent = 'Signing in for siraOS licenses, Store, or siraCloud?';
+        if (toggleBtn) toggleBtn.textContent = '✦ Switch to Sir A Account Login →';
       } else {
         if (hEl) hEl.textContent = 'Sir A Account';
-        if (sEl) sEl.textContent = 'Licenses, siraCloud Vault, Domains, Hosting & Security';
+        if (sEl) sEl.textContent = 'Licenses, siraCloud Vault, Orders & Security';
         if (btnSub) btnSub.textContent = 'Sign In →';
-        if (promptEl) promptEl.textContent = 'Managing a Domain or Web Hosting?';
-        if (toggleBtn) toggleBtn.textContent = 'Domain & Web Hosting Login →';
+        if (promptEl) promptEl.textContent = 'Managing a Domain, Cloud Hosting, or Website Control Panel?';
+        if (toggleBtn) toggleBtn.textContent = '🌐 Domain & Web Hosting Login →';
       }
+    };
+    const showWrongPortalModal = (targetPortal, email) => {
+      let el = document.getElementById('siraWrongPortalModal');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'siraWrongPortalModal';
+        el.className = 'wrong-portal-backdrop';
+        el.setAttribute('role', 'dialog');
+        el.setAttribute('aria-modal', 'true');
+        document.body.appendChild(el);
+      }
+      const toHosting = targetPortal === 'hosting';
+      el.innerHTML = `
+        <div class="wrong-portal-card">
+          <div class="wrong-portal-head">
+            <strong style="font-size:1.02rem;">${toHosting ? '🌐 Domain & Web Hosting Account Detected' : '✦ Regular Sir A Account Detected'}</strong>
+            <button type="button" id="wpCloseBtn" style="border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.14);color:#fff;border-radius:999px;padding:4px 10px;font-weight:800;cursor:pointer;">✕</button>
+          </div>
+          <div class="wrong-portal-body">
+            <p style="margin:0 0 14px;">
+              ${toHosting
+                ? `The email <strong>${esc(email)}</strong> is registered for <strong>Domain &amp; Web Hosting (SiraHost Cloud)</strong> rather than the regular Sir A Account login.`
+                : `The email <strong>${esc(email)}</strong> belongs to a <strong>regular Sir A Account</strong> (siraOS Licenses, Store &amp; siraCloud) rather than Domain &amp; Web Hosting.`}
+            </p>
+            <p style="margin:0 0 18px;font-size:0.83rem;color:#475569;">
+              Click below to switch straight to the right login portal with your email ready.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <button type="button" id="wpSwitchInlineBtn" class="btn btn-primary btn-block" style="padding:12px 16px;">
+                ${toHosting ? '🌐 Switch to Domain & Web Hosting Login Here →' : '✦ Switch to Sir A Account Login Here →'}
+              </button>
+              ${toHosting ? `<a class="btn btn-outline btn-block" style="text-align:center;" href="../hosting/?prefill_email=${encodeURIComponent(email)}">Open Full SiraHost Control Panel Login ↗</a>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+      el.classList.add('open');
+      el.querySelector('#wpCloseBtn')?.addEventListener('click', () => el.classList.remove('open'));
+      el.querySelector('#wpSwitchInlineBtn')?.addEventListener('click', () => {
+        authLoginScope = toHosting ? 'hosting' : 'sira';
+        applyAuthScopeUI();
+        showErr('');
+        const emIn = document.getElementById('siEmail');
+        if (emIn && email) emIn.value = email;
+        el.classList.remove('open');
+        document.getElementById('siPass')?.focus();
+        toast(toHosting ? '✓ Switched to Domain & Web Hosting Login — enter your password to sign in.' : '✓ Switched to Regular Sir A Account Login — enter your password to sign in.');
+      });
     };
     document.getElementById('btnToggleHostingScope')?.addEventListener('click', () => {
       authLoginScope = authLoginScope === 'hosting' ? 'sira' : 'hosting';
@@ -1830,7 +1920,11 @@
       if (btn) { btn.disabled = true; btn.textContent = 'Signing in…'; }
       const res = await signIn(document.getElementById('siEmail').value, document.getElementById('siPass').value, authLoginScope);
       if (btn) { btn.disabled = false; applyAuthScopeUI(); }
-      if (!res.ok) { showErr(res.error); return; }
+      if (!res.ok) {
+        showErr(res.error);
+        if (res.wrongPortal) showWrongPortalModal(res.wrongPortal, res.email || document.getElementById('siEmail').value);
+        return;
+      }
       formSi.reset();
       toast(res.session?.isHostingAccount || authLoginScope === 'hosting'
         ? '✓ Signed in to Unified Domains, Hosting & Sir A Central Control Panel.'
@@ -1913,6 +2007,11 @@
       const reqTab = sp.get('tab');
       const reqDom = sp.get('domain');
       const reqMode = sp.get('mode');
+      const prefillEmail = (sp.get('prefill_email') || '').trim();
+      if (prefillEmail) {
+        const emIn = document.getElementById('siEmail');
+        if (emIn) emIn.value = prefillEmail;
+      }
       if (reqMode === 'hosting') {
         authLoginScope = 'hosting';
         applyAuthScopeUI();
