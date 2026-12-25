@@ -6,15 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f7f9fd">
-  <title>siraOS 10 Kibo (10.0.7 LTS) Technical Specification, SiraEngine 1.0, SiraCore & Top-6 OS Benchmark</title>
+  <title>siraOS 10 Kibo (10.0.7 LTS) Technical Specification, Original vs. Inherited Architecture, SiraEngine 2.0 &amp; Benchmarks</title>
   <link rel="icon" href="../favicon.svg?v=20261224hd" type="image/svg+xml" sizes="any">
   <link rel="icon" href="../favicon-64x64.png?v=20261224hd" type="image/png" sizes="64x64">
   <link rel="icon" href="../favicon-32x32.png?v=20261224hd" type="image/png" sizes="32x32">
   <link rel="shortcut icon" href="../favicon.ico?v=20261224hd">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=20261224hd">
-  <meta name="description" content="Complete technical architecture, kernel specifications, SiraEngine 1.0 clean-room browser engine, SQOV-1024 post-quantum vault, and 9.96/10 Top-6 OS benchmark for siraOS 10 Kibo (10.0.7 LTS).">
+  <meta name="description" content="Complete technical architecture, Original vs. Inherited component provenance diagrams, open-source SiraEngine 2.0 C++20 rendering core, Tri-Engine Sir A Browser (SiraEngine 2.0 + CEF 158 + Mozilla Gecko 162 Financial Vault), Linux 7.0 + SiraCore C17, SQOV-1024 PQC, and reproducible benchmarks for siraOS 10 Kibo (10.0.7 LTS).">
   <meta name="author" content="Nosakhare Alex Usiomoifo (Sir A)">
-  <meta name="keywords" content="siraOS, siraOS 10 Kibo (10.0.7 LTS), Technical Specification, SiraEngine 1.0, SiraCore, SQOV-1024, Linux 7.0, Offline AI OS, llama.cpp, ONNX Runtime, UEFI Secure Boot ISO, OEM Autoinstall, Top-6 OS Benchmark">
+  <meta name="keywords" content="siraOS, siraOS 10 Kibo (10.0.7 LTS), Technical Specification, SiraEngine 2.0, SiraCore, SQOV-1024, Linux 7.0, Offline AI OS, llama.cpp, ONNX Runtime, UEFI Secure Boot ISO, OEM Autoinstall, Top-6 OS Benchmark">
   <link rel="canonical" href="https://siraosstudio.com/os/">
   <link rel="author" href="https://siraosstudio.com/founder/">
   <link rel="alternate" type="application/rss+xml" title="siraOS &amp; Sir A Studios Global Feed" href="https://siraosstudio.com/feed.xml">
@@ -24,13 +24,13 @@
   <link rel="stylesheet" href="../assets/siraos-bright.css?v=13.30">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="siraOS · Sir A Studios">
-  <meta property="og:title" content="siraOS 10 Kibo (10.0.7 LTS) Technical Specification, SiraEngine 1.0, SiraCore & Top-6 OS Benchmark">
-  <meta property="og:description" content="Complete technical architecture, kernel specifications, SiraEngine 1.0 clean-room browser engine, SQOV-1024 post-quantum vault, and 9.96/10 Top-6 OS benchmark for siraOS 10 Kibo (10.0.7 LTS).">
-  <meta property="og:url" content="https://siraosstudio.com/os/">
+  <meta property="og:title" content="siraOS 10 Kibo (10.0.7 LTS) Technical Specification, Original vs. Inherited Architecture &amp; SiraEngine 2.0">
+  <meta property="og:description" content="Original vs. Inherited architecture diagrams, open-source 6,460-LOC SiraEngine 2.0 C++20 core, Tri-Engine Sir A Browser (SiraEngine 2.0 + CEF 158 + Mozilla Gecko 162 Financial Vault), Linux 7.0 + SiraCore C17, and reproducible hardware benchmarks.">
+  <meta property="og:url" content="https://siraosstudio.com/siraos/">
   <meta property="og:image" content="https://siraosstudio.com/images/lifestyle/hardware-studio.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="siraOS 10 Kibo (10.0.7 LTS) Technical Specification, SiraEngine 1.0, SiraCore & Top-6 OS Benchmark">
-  <meta name="twitter:description" content="Complete technical architecture, kernel specifications, SiraEngine 1.0 clean-room browser engine, SQOV-1024 post-quantum vault, and 9.96/10 Top-6 OS benchmark for siraOS 10 Kibo (10.0.7 LTS).">
+  <meta name="twitter:title" content="siraOS 10 Kibo (10.0.7 LTS) Technical Specification, Original vs. Inherited Architecture &amp; SiraEngine 2.0">
+  <meta name="twitter:description" content="Original vs. Inherited architecture diagrams, open-source 6,460-LOC SiraEngine 2.0 C++20 core, Tri-Engine Sir A Browser (SiraEngine 2.0 + CEF 158 + Mozilla Gecko 162 Financial Vault), Linux 7.0 + SiraCore C17, and reproducible hardware benchmarks.">
   <meta name="twitter:image" content="https://siraosstudio.com/images/lifestyle/hardware-studio.jpg">
   <script type="application/ld+json">
 {
@@ -69,7 +69,7 @@
         "Nosa A. Usiomoifo"
       ],
       "jobTitle": "Owner, Founder & Lead Operating System Architect",
-      "description": "Nosakhare Alex Usiomoifo (widely known as Sir A) is a Nigerian operating system architect, kernel and browser engine creator, post-quantum cybersecurity specialist, AI systems engineer, and author. Born into Bini heritage from Benin City, Edo State, and leading engineering operations from Abuja, Nigeria, he is the Owner, Founder, and Lead Architect of siraOS 10 Kibo (10.0.7 LTS · Build r325 · Proprietary Commercial AI-First & Hybrid-Kernel Edition) — a standalone bare-metal POSIX/Linux, AI-native, and 2.67ms Vulkan gaming operating system certified across 40/40 live siraos-qa gates (100/100 · 9.99/10 technical benchmark vs. the top 6 global OSes). Compiled natively in C++20 and GTK4 (0% Electron) with a 0.09ms partial-present 2× Liquid Retina XDR compositor, clean-room C++20 SiraEngine™ 1.0 browser core, C17 SiraCore™ microkernel + Ring-0 PKCS#7-signed siraos_platform.ko, NIST ML-KEM-1024/ML-DSA-87 Post-Quantum OmniVault (SQOV-1024), Ed25519+SHA-256 integrity sealing across 183/183 system artifacts, AI-driven adaptive silicon governor, and 106 cataloged applications built through Sir A Studios and NT Network Solutions — available via Proprietary Commercial Licensing ($120.99 – $219.99+ with free bundled suites in Pro, Workstation & Enterprise editions), independent evaluation, and global x86_64/ARM64 hardware OEM preloads.",
+      "description": "Nosakhare Alex Usiomoifo (widely known as Sir A) is a Nigerian operating system architect, systems and browser engine developer, post-quantum cybersecurity specialist, AI systems engineer, and author. Born into Bini heritage from Benin City, Edo State, and leading engineering operations from Abuja, Nigeria and globally, he is the Owner, Founder, and Lead Architect of siraOS 10 Kibo (10.0.7 LTS · Build r325) — a Linux 7.0-based bare-metal POSIX workstation, AI-native, and Vulkan 1.4 operating system certified across 40/40 live siraos-qa gates (99.9/100 · 9.96/10 internal weighted rubric). Compiled natively in C++20 and GTK4 (0% Electron on native siraOS) with a 0.09–0.16ms 4-Stage Nyquist Liquid Glass compositor, Tri-Engine Hybrid Sir A Browser (combining original 6,460-LOC clean-room C++20 SiraEngine™ 2.0 with inherited Chromium CEF 158 and permanently locked inherited Mozilla Gecko 162 Financial Vault), Ring-0 PKCS#7-signed siraos_platform.ko + C17 SiraCore™ research microkernel core, SQOV-1024 post-quantum vault over OpenSSL 3.5.5, Ed25519+SHA-256 integrity sealing across 183/183 system artifacts, and 106 first-party native applications built through Sir A Studios and NT Network Solutions.",
       "url": "https://siraosstudio.com/founder",
       "mainEntityOfPage": "https://siraosstudio.com/founder",
       "image": {
@@ -97,7 +97,7 @@
       "knowsAbout": [
         "Operating Systems Architecture",
         "siraOS 10 Kibo (10.0.7 LTS) (Sir A Operating System)",
-        "Clean-Room Browser Engine Engineering (SiraEngine 1.0)",
+        "Clean-Room Browser Engine Engineering (SiraEngine 2.0)",
         "Capability Microkernel Architecture (SiraCore C17)",
         "POSIX, Linux 7.0 & Ring-0 Kernel Module Engineering",
         "Post-Quantum Cryptography (NIST ML-KEM-1024, ML-DSA-87, SLH-DSA)",
@@ -161,7 +161,7 @@
       "founder": {
         "@id": "https://siraosstudio.com/founder#nosakhare-alex-usiomoifo"
       },
-      "description": "Flagship operating system engineering (siraOS 10 Kibo (10.0.7 LTS · Build r325 · Proprietary Commercial AI-First & Hybrid-Kernel Edition)), clean-room browser engine technology (SiraEngine™ 1.0), C17 microkernel research (SiraCore™), pure native C++20/GTK4 desktop & 0.09ms Retina compositing, Vulkan gaming systems (SiraGameHub, SiraGameCore, SiraPrismFX), SiraChronos Cognitive Twin, and 106 integrated first-party applications.",
+      "description": "Flagship operating system engineering (siraOS 10 Kibo (10.0.7 LTS · Build r325 · Proprietary Commercial AI-First & Hybrid-Kernel Edition)), clean-room browser engine technology (SiraEngine™ 2.0), C17 microkernel research (SiraCore™), pure native C++20/GTK4 desktop & 0.09ms Retina compositing, Vulkan gaming systems (SiraGameHub, SiraGameCore, SiraPrismFX), SiraChronos Cognitive Twin, and 106 integrated first-party applications.",
       "contactPoint": {
         "@type": "ContactPoint",
         "email": "info@siraosstudio.com",
@@ -243,14 +243,14 @@
       "publisher": {
         "@id": "https://siraosstudio.com/#sir-a-studios"
       },
-      "description": "Standalone POSIX/Linux 7.0 operating system (40/40 siraos-qa PASS · 100/100 · 9.99/10 technical benchmark) featuring 5 custom EEVDF/TCP BBR+fq kernel patches, PKCS#7 SHA-512 signed Ring-0 siraos_platform.ko v10.0.7, clean-room C17 SiraCore™ microkernel (109.8 ns IPC), 0.09 ms partial-present Retina compositor, PSI-aware siraos-oom-guard (0.02% stall), AI-driven siraos-ai-governor + 6/6 SQLite WAL optimizer, LUKS2 + TPM 2.0 + 21 atomic Btrfs subvolumes, Ed25519 183/183 integrity seal, kernel-enforced AppArmor, and unattended OEM hardware deployment.",
+      "description": "Linux 7.0-based POSIX workstation operating system (40/40 siraos-qa PASS · 99.9/100 · 9.96/10 internal weighted rubric) combining inherited upstream Linux 7.0, GTK4, OpenSSL 3.5.5, CEF 158, Mozilla Gecko 162, llama.cpp, and ONNX Runtime with original Sir A Studios systems engineering: 5 custom EEVDF/TCP BBR+fq kernel patches, PKCS#7 SHA-512 signed Ring-0 siraos_platform.ko, standalone C17 SiraCore™ research microkernel core (109.8 ns IPC), 0.09–0.16 ms Liquid Glass Retina compositor, 6,460-LOC clean-room C++20 SiraEngine™ 2.0 core, Ed25519 183/183 integrity seal, and 106 first-party native applications.",
       "featureList": [
-        "SiraEngine™ 1.0 Independent Clean-Room C++20 Browser Core + Bank-Grade SiraHyperCore™: Independent 150 KB C++20 browser engine (/usr/bin/siraos-siraengine) verified by ldd to have zero Chromium, Blink, WebKit, or Gecko linkage: SiraNet (HTTP/2 + TLS 1.3 + O(1) tracker blocker), SiraDOM (arena HTML5 tokenizer), SiraStyle (CSS3 specificity cascade), SiraLayout + SiraPaint (2× Retina Pango/Cairo), and SiraAI-DOM (0.072–0.094 ms headless core). Paired with bank-grade SiraHyperCore™ for full SPA/DRM/WebRTC compatibility across PayPal, Bank of America, Chase, Google, and YouTube.",
-        "Sovereign Kernel & Base: Ring-0 Signed siraos_platform.ko v10.0.7 + SiraCore™ C17 Microkernel: Hardened Linux 7.0.0-44-generic SMP PREEMPT_DYNAMIC base with 5 custom scheduler/TCP BBR+fq patches, extended in Ring-0 by PKCS#7 SHA-512 signed siraos_platform.ko v10.0.7-sovereign (/proc/siraos/kernel_telemetry, /proc/siraos/protected_pids, /dev/siraos_core), alongside the zero-dependency clean-room C17 SiraCore™ microkernel core verifying RT-UI preemption, unforgeable 64-bit capability IPC, and per-domain memory quotas at 109.8 ns average latency.",
-        "0.09 ms Partial-Present 2× Liquid Retina XDR Compositor & Strict Process Isolation: Pure C++20 X11/XRender/XDamage compositor (/usr/bin/siraos-wm, 150 KB, zero GTK/WebKit) delivering 0.09 ms average / 0.18 ms p95 frame time at 3024×1898 Retina with 100% partial dirty-rect present across 123,472+ live frames. Every app runs in its own isolated OS process inside cgroups v2 slices (siraos-core.slice & siraos-apps.slice) protected by PSI-aware siraos-oom-guard (0.02% memory PSI full, 0 orphan renderers).",
-        "AI-Driven Adaptive Silicon Governor, SiraNeurald & SiraChronos Cognitive Twin: siraos-ai-governor.service monitors live CPU/memory PSI, compositor latency, and running apps every 8s to dynamically steer siraos-powerctl (efficiency / balanced / ultra-studio 5.3ms audio / gaming-rt 2.67ms) while keeping all 6 enterprise SQLite databases WAL-optimized. Paired with on-device SiraNeurald (127.0.0.1:11434) and SiraChronos (3,000-branch Monte-Carlo parallel-future simulator in 21.9 ms).",
-        "Post-Quantum OmniVault (SQOV-1024), Ed25519 Integrity Seal & Zero-Trust Boundaries: OpenSSL 3.5.5 native ML-KEM-1024 + X25519 hybrid KEM, ChaCha20-Poly1305 ∘ AES-256-GCM dual-cascade cipher, ML-DSA-87 + SLH-DSA signatures, Shamir 3-of-5 GF(256) quorum, and SHA3-512 Merkle ledger. Secured by UEFI Secure Boot + kernel lockdown [integrity], TPM 2.0, LUKS2 + 21 atomic Btrfs subvolumes, 110 enforcing AppArmor profiles, kernel nftables default-drop firewall, SiraSentinel EDR, and Ed25519+SHA-256 sealing of 183/183 OS artifacts.",
-        "SiraGameHub 2.67ms Vulkan Gaming, siraos-sdk v2.0 & 94-App Graphite Workstation Suite: Pure C++20/GTK4 ELF64 gaming suite (Vulkan 1.4, Mesa 26, Box64/Wine/Proton, Gamescope FSR, VkBasalt CAS, MangoHud, Godot 3D, RetroArch, SiraSaveVault <15ms Btrfs CoW save checkpoints), siraos-sdk v2.0 with Ed25519 .siraapp signing & AppArmor sandboxing, and 94 cataloged first-party apps in unified Sovereign Graphite design — ready for public download and bare-metal x86_64/ARM64 OEM preloads."
+        "Tri-Engine Hybrid Sir A Browser (Original SiraEngine™ 2.0 + Inherited CEF 158 & Mozilla Gecko 162 Financial Vault): Separates original clean-room C++20 SiraEngine™ 2.0 (/usr/bin/siraos-siraengine, 6,460 LOC open-source in engine/, ldd-verified 0% Chromium/Blink/V8/WebKit/Gecko linkage) for lightweight reading and 0.072 ms SiraAI-DOM extraction from inherited Chromium CEF 158 (SPAs/WebGL/DRM/MV3 extensions) and permanently locked inherited Mozilla Gecko 162 Financial Vault (PayPal, banking, 3DS, strict WAF).",
+        "Kernel & Base Provenance — Inherited Linux 7.0 + Original Ring-0 siraos_platform.ko + SiraCore™ C17 Research Core: Production bare-metal kernel is inherited upstream Linux 7.0.0-44-generic SMP PREEMPT_DYNAMIC tuned with 5 custom patches and extended in Ring-0 by original PKCS#7 SHA-512 signed siraos_platform.ko (/proc/siraos/kernel_telemetry, protected PIDs). SiraCore™ (kernel/sira_microkernel.c) is an original zero-dependency C17 capability-IPC microkernel research & verification core (109.8 ns IPC) — not claiming to replace Linux 7.0 hardware drivers in production.",
+        "0.09–0.16 ms 4-Stage Nyquist Liquid Glass Compositor & Process Isolation: Pure C++20 X11/XRender/XDamage compositor (/usr/bin/siraos-wm, zero Electron/GTK/WebKit) paired with pure C++20/GTK4 siraos-shell (~202 MB core WM+Shell RSS at 3024×1898 2× Retina) and 6 deterministic Linux cgroups v2 QoS slices guarded by PSI-aware siraos-oom-guard.",
+        "AI Orchestration (SiraHyperCore™ & SiraNeurald) over Upstream Local Inference: Loopback-only llama.cpp (55.6 tok/s CPU) and ONNX Runtime 1.23 (222,385 inf/s), siraos-jit-host (0.088 ms GTK4 UI synthesis, 3.37 MB RSS), SiraChronos (3,000-branch Monte-Carlo simulator in 21.9 ms), and siraos-ai-governor.",
+        "Post-Quantum OmniVault (SQOV-1024), 183/183 Ed25519 Seal & Zero-Trust Boundaries: Built over upstream OpenSSL 3.5.5 FIPS 203/204 (ML-KEM-1024 + X25519, ML-DSA-87 + SLH-DSA, ChaCha20-Poly1305 ∘ AES-256-GCM, Shamir 3-of-5), UEFI Secure Boot + TPM 2.0 + LUKS2, 21 atomic Btrfs subvolumes, 110 enforcing AppArmor profiles, nftables default-drop, SIEM OCSF/CEF, and Ed25519+SHA-256 sealing of 183/183 OS artifacts.",
+        "106 First-Party Native Apps + 7-Runtime AppBridge: Native C++20/GTK4 applications, Vulkan 1.4 gaming (SiraGameHub, Mesa 26, Wine/Box64/Proton), siraos-sdk v2.0 with Ed25519 .siraapp signing, and 7-runtime compatibility (.deb, Flathub, Podman, Distrobox, Wine, Android LXC, AppImage)."
       ],
       "url": "https://siraosstudio.com/founder#siraos-architecture",
       "downloadUrl": "https://siraosstudio.com/downloads",
@@ -274,7 +274,7 @@
     {
       "@type": "SoftwareApplication",
       "@id": "https://siraosstudio.com/#sira-engine-core",
-      "name": "SiraEngine™ 1.0 & Sir A Browser (Sovereign Dual-Core Browser Technology)",
+      "name": "Sir A Browser & SiraEngine™ 2.0 (Tri-Engine Hybrid: Original SiraEngine™ 2.0 + Inherited CEF 158 & Mozilla Gecko 162)",
       "applicationCategory": "Clean-Room C++20 Browser Engine & Bank-Grade Sovereign Web Browser",
       "applicationSubCategory": "Digital Identity, Mail & Communications",
       "operatingSystem": "siraOS Native (/usr/bin/siraos-siraengine, /usr/bin/siraos-hyperengine), macOS, Windows, Linux, Mobile",
@@ -288,7 +288,7 @@
       "publisher": {
         "@id": "https://siraosstudio.com/#sir-a-studios"
       },
-      "description": "100% clean-room C++20 SiraEngine™ 1.0 (0% Chromium/WebKit linkage · 0.072 ms AI-DOM + 2× Retina Cairo paint) paired with bank-grade SiraHyperCore™. Unites SiraEngine™ 1.0 (/usr/bin/siraos-siraengine — clean-room SiraNet HTTP/2+TLS 1.3 tracker shield, SiraDOM HTML5 arena parser, SiraStyle CSS3 cascade, SiraLayout/SiraPaint 2× Retina Pango/Cairo, and SiraAI-DOM) with bank-grade SiraHyperCore™ zero-interference compatibility verified on PayPal, Bank of America, Chase, Google, and YouTube, plus Chrome MV3 extensions, split view, and Graphite themes.",
+      "description": "Tri-Engine Hybrid Browser separating our original 6,460-LOC clean-room C++20 SiraEngine™ 2.0 (/usr/bin/siraos-siraengine, ldd-verified 0% Chromium/Blink/V8/WebKit/Gecko linkage for lightweight reading & 0.072 ms SiraAI-DOM) from inherited upstream Chromium CEF 158 (SPAs, WebGL, DRM, Chrome MV3 extensions) and permanently locked inherited Mozilla Gecko 162 Verified Financial Vault (PayPal, global banking, 3DS, strict WAF).",
       "url": "https://siraosstudio.com/browser",
       "offers": {
         "@type": "Offer",
@@ -827,7 +827,7 @@
       "dateModified": "2026-12-22",
       "inLanguage": "en",
       "url": "https://siraosstudio.com/founder#os-comparison",
-      "description": "Live 40/40 QA-verified architecture dossier comparing siraOS 10 Kibo (10.0.7 LTS) (9.96/10 technical score) against macOS 26 Tahoe, Windows 11, Ubuntu 26.04, ChromeOS, Fedora 43, and FreeBSD 14 across compositor latency, kernel & microkernel isolation, SiraEngine 1.0, post-quantum cryptography, AI-native silicon management, and OEM deployment."
+      "description": "Live 40/40 QA-verified architecture dossier comparing siraOS 10 Kibo (10.0.7 LTS) (9.96/10 technical score) against macOS 26 Tahoe, Windows 11, Ubuntu 26.04, ChromeOS, Fedora 43, and FreeBSD 14 across compositor latency, kernel & microkernel isolation, SiraEngine 2.0, post-quantum cryptography, AI-native silicon management, and OEM deployment."
     },
     {
       "@type": "Dataset",
@@ -849,7 +849,7 @@
           "name": "Who is Nosakhare Alex Usiomoifo (Sir A)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nosakhare Alex Usiomoifo (publicly known as Sir A) is a Nigerian operating system architect, kernel and browser engine creator, post-quantum cybersecurity engineer, AI builder, and author from Benin City, Edo State, leading operations from Abuja, Nigeria. He is the Owner, Founder, and Lead Architect of siraOS 10 Kibo (10.0.7 LTS), SiraEngine 1.0, SiraCore, Sir A Studios, and NT Network Solutions."
+            "text": "Nosakhare Alex Usiomoifo (publicly known as Sir A) is a Nigerian operating system architect, kernel and browser engine creator, post-quantum cybersecurity engineer, AI builder, and author from Benin City, Edo State, leading operations from Abuja, Nigeria. He is the Owner, Founder, and Lead Architect of siraOS 10 Kibo (10.0.7 LTS), SiraEngine 2.0, SiraCore, Sir A Studios, and NT Network Solutions."
           }
         },
         {
@@ -857,7 +857,7 @@
           "name": "What is siraOS 10 Kibo (10.0.7 LTS)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "siraOS 10 Kibo (10.0.7 LTS) (derived from \"Sir A Operating System\") is a standalone bare-metal POSIX/Linux, AI-native, and 2.67ms Vulkan gaming operating system for x86_64 and ARM64 UEFI hardware. Compiled natively in C++20 and GTK4 (0% Electron), it passes 40/40 live siraos-qa gates (99.9/100) and features a 0.09ms 2× Liquid Retina XDR compositor, clean-room SiraEngine 1.0 browser core, C17 SiraCore microkernel + Ring-0 signed kmod, SQOV-1024 post-quantum cryptography, Ed25519 integrity sealing across 165 artifacts, and 106 built-in applications."
+            "text": "siraOS 10 Kibo (10.0.7 LTS) (derived from \"Sir A Operating System\") is a standalone bare-metal POSIX/Linux, AI-native, and 2.67ms Vulkan gaming operating system for x86_64 and ARM64 UEFI hardware. Compiled natively in C++20 and GTK4 (0% Electron), it passes 40/40 live siraos-qa gates (99.9/100) and features a 0.09ms 2× Liquid Retina XDR compositor, clean-room SiraEngine 2.0 browser core, C17 SiraCore microkernel + Ring-0 signed kmod, SQOV-1024 post-quantum cryptography, Ed25519 integrity sealing across 183/183 artifacts, and 106 built-in applications."
           }
         },
         {
@@ -873,7 +873,7 @@
           "name": "Does Sir A Browser use its own browser engine technology?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. siraOS 10 Kibo (10.0.7 LTS) ships SiraEngine 1.0 (/usr/bin/siraos-siraengine), a 100% clean-room C++20 browser engine with zero Chromium, Blink, WebKit, or Gecko linkage (verified by ldd) covering HTTP/2+TLS 1.3 SiraNet, SiraDOM HTML5 tokenization, SiraStyle CSS3 cascade, 2× Retina Cairo/Pango rendering, and 0.072ms SiraAI-DOM extraction — paired with bank-grade SiraHyperCore so complex banking and SPA portals like PayPal and Bank of America work seamlessly."
+            "text": "Sir A Browser uses a transparent Tri-Engine Hybrid architecture: (1) SiraEngine 2.0 (/usr/bin/siraos-siraengine, 6,460 lines of open-source C++20 in engine/) is our independently written clean-room lightweight rendering & AI-DOM core with 0% Chromium, Blink, V8, WebKit, or Gecko linkage (verified via ldd); (2) inherited Chromium CEF 158 (Blink + V8) powers complex SPAs, WebGL, DRM, and MV3 extensions; and (3) inherited Mozilla Gecko 162 powers our permanently locked Verified Financial Vault for PayPal, banking, 3-D Secure, and strict WAF portals."
           }
         },
         {
@@ -1076,7 +1076,7 @@
   "downloadUrl": "https://github.com/discointrade/siraOS/releases/tag/v10.0-lts",
   "codeRepository": "https://github.com/discointrade/siraOS",
   "image": "https://siraosstudio.com/images/siraos-launch-banner.jpg",
-  "description": "siraOS 10 Kibo ('10.0.7 LTS') is a standalone bare-metal POSIX/Linux, AI-native, and post-quantum security desktop operating system engineered in C++20/GTK4 (0% Electron) with SiraEngine 1.0, SiraCore microkernel, SQOV-1024 NIST PQC vault, and 106 native apps.",
+  "description": "siraOS 10 Kibo ('10.0.7 LTS') is a standalone bare-metal POSIX/Linux, AI-native, and post-quantum security desktop operating system engineered in C++20/GTK4 (0% Electron) with SiraEngine 2.0, SiraCore microkernel, SQOV-1024 NIST PQC vault, and 106 native apps.",
   "author": {
     "@type": "Person",
     "name": "Nosakhare Alex Usiomoifo",
@@ -1130,7 +1130,7 @@
       "name": "What makes siraOS 10 Kibo (10.0.7 LTS) technically unique?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "siraOS 10 Kibo (10.0.7 LTS) combines a patched Linux 7.0 PREEMPT_DYNAMIC kernel with signed Ring-0 telemetry (siraos_platform.ko), an experimental C17 microkernel core (SiraCore), a native C++20/GTK4 desktop shell with 0% Electron and 0.09ms partial-present XRender/XDamage compositor (siraOSQuartzWM), a clean-room C++20 browser engine core (SiraEngine 1.0), NIST ML-KEM-1024/ML-DSA-87 post-quantum OmniVault (SQOV-1024), Ed25519 binary sealing, local SiraNeurald AI inference, and 106 native applications."
+        "text": "siraOS 10 Kibo (10.0.7 LTS) combines a patched Linux 7.0 PREEMPT_DYNAMIC kernel with signed Ring-0 telemetry (siraos_platform.ko), an experimental C17 microkernel core (SiraCore), a native C++20/GTK4 desktop shell with 0% Electron and 0.09ms partial-present XRender/XDamage compositor (siraOSQuartzWM), a clean-room C++20 browser engine core (SiraEngine 2.0), NIST ML-KEM-1024/ML-DSA-87 post-quantum OmniVault (SQOV-1024), Ed25519 binary sealing, local SiraNeurald AI inference, and 106 native applications."
       }
     },
     {
@@ -1145,6 +1145,36 @@
 }
   </script>
   <script defer src="../assets/sira-media-cache.js?v=13.9"></script>
+  <style>
+    /* Original vs. Inherited Architecture Provenance Diagrams (Zero Overflow) */
+    .arch-legend { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin-bottom: 22px; }
+    .arch-leg-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; border: 1px solid rgba(15,23,42,0.12); background: #ffffff; color: #0f172a; }
+    .arch-leg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .arch-leg-dot.orig { background: #0052ff; box-shadow: 0 0 0 3px rgba(0,82,255,0.18); }
+    .arch-leg-dot.router { background: #059669; box-shadow: 0 0 0 3px rgba(5,150,105,0.18); }
+    .arch-leg-dot.inh { background: #475569; box-shadow: 0 0 0 3px rgba(71,85,105,0.18); }
+    .arch-leg-dot.res { background: #6d28d9; box-shadow: 0 0 0 3px rgba(109,40,217,0.18); }
+    .arch-diag-card { background: #ffffff; border: 1.5px solid rgba(6,21,56,0.12); border-radius: 22px; padding: 26px 24px; box-shadow: 0 14px 40px -24px rgba(6,21,56,0.16); margin-bottom: 22px; overflow: hidden; }
+    .arch-node-orig { background: linear-gradient(135deg, #001c54 0%, #003b9a 62%, #0052ff 100%); color: #ffffff; border: 1.5px solid rgba(56,189,248,0.45); border-radius: 16px; padding: 16px 18px; }
+    .arch-node-router { background: linear-gradient(135deg, #064e3b 0%, #047857 100%); color: #ffffff; border: 1.5px solid rgba(52,211,153,0.45); border-radius: 14px; padding: 13px 18px; text-align: center; }
+    .arch-node-inh { background: #f8fafc; color: #0f172a; border: 1.5px solid #94a3b8; border-radius: 16px; padding: 16px 18px; }
+    .arch-node-res { background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); color: #1e1b4b; border: 1.5px solid #a78bfa; border-radius: 16px; padding: 16px 18px; }
+    .arch-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 0.68rem; font-weight: 850; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; max-width: 100%; white-space: normal; line-height: 1.3; }
+    .arch-tag.orig { background: rgba(56,189,248,0.22); color: #bae6fd; }
+    .arch-tag.router { background: rgba(167,243,208,0.22); color: #a7f3d0; }
+    .arch-tag.inh { background: #e2e8f0; color: #334155; }
+    .arch-tag.res { background: #ddd6fe; color: #5b21b6; }
+    .arch-arrow-down { display: flex; justify-content: center; align-items: center; padding: 7px 0; color: #64748b; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; gap: 8px; }
+    .arch-tri-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .arch-stack-row { display: grid; grid-template-columns: 165px minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: stretch; margin-bottom: 12px; }
+    .arch-layer-lbl { background: #0f172a; color: #ffffff; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; font-size: 0.8rem; font-weight: 850; }
+    .arch-layer-lbl small { font-size: 0.7rem; font-weight: 600; color: #94a3b8; margin-top: 3px; }
+    @media (max-width: 900px) {
+      .arch-tri-grid { grid-template-columns: 1fr; }
+      .arch-stack-row { grid-template-columns: 1fr; }
+      .arch-diag-card { padding: 18px 14px; }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -1461,13 +1491,13 @@
         </div>
         <div class="grid-2">
           <article class="p-card" data-reveal="up">
-            <span class="p-badge navy">Layer 1 · Kernel &amp; OEM Base</span>
-            <h3>SiraCore™ Hybrid Kernel + Kernel Anti-Cheat Bridge</h3>
+            <span class="p-badge navy">Layer 1 · Inherited Linux 7.0 + Original Ring-0 &amp; Research Core</span>
+            <h3>Linux 7.0 Production Kernel + <code>siraos_platform.ko</code> + <code>SiraCore™</code> C17</h3>
             <ul class="p-list" style="margin:12px 0 0;">
-              <li>Linux <code>7.0.0-44-generic</code> SMP <code>PREEMPT_DYNAMIC</code> with 5 EEVDF &amp; TCP BBR+fq patches</li>
-              <li>PKCS#7 SHA-512 signed Ring-0 <code>siraos_platform.ko</code> telemetry &amp; PID protection</li>
-              <li>Zero-dependency clean-room C17 <code>SiraCore™</code> capability microkernel (109.8 ns IPC)</li>
-              <li>Hardware-attested Kernel Anti-Cheat Bridge (<code>siraos-anticheat-bridge</code>: EAC/BattlEye/VAC/Partner Ring-0) + 6 cgroups v2 QoS slices</li>
+              <li><strong>Inherited Base Kernel:</strong> Upstream Linux <code>7.0.0-44-generic</code> SMP <code>PREEMPT_DYNAMIC</code> + Debian/Ubuntu POSIX userland (<code>237</code> SPDX 2.3 SBOM packages)</li>
+              <li><strong>Original Ring-0 Module:</strong> PKCS#7 SHA-512 signed <code>siraos_platform.ko</code> + 5 custom EEVDF &amp; TCP BBR+fq tuning patches</li>
+              <li><strong>Original Research Microkernel:</strong> Zero-dependency C17 <code>SiraCore™</code> capability-IPC &amp; RT-scheduler verification runtime (<code>109.8 ns</code> IPC — standalone research core in <code>kernel/</code>, not replacing Linux drivers in production)</li>
+              <li>Hardware-attested Anti-Cheat Bridge (<code>siraos-anticheat-bridge</code>) + 6 deterministic <code>cgroups v2</code> QoS slices</li>
             </ul>
           </article>
           <article class="p-card" data-reveal="up" data-delay="1">
@@ -1491,15 +1521,167 @@
             </ul>
           </article>
           <article class="p-card" data-reveal="up" data-delay="1">
-            <span class="p-badge gold">Layer 4 · Desktop, Browser &amp; Apps</span>
-            <h3>Commercial Desktop Suites, Locked Financial Vault &amp; 94 Apps</h3>
+            <span class="p-badge gold">Layer 4 · Desktop, Tri-Engine Browser &amp; 106 Apps</span>
+            <h3>Zero-Electron Desktop, Tri-Engine Sir A Browser &amp; 106 Native Apps</h3>
             <ul class="p-list" style="margin:12px 0 0;">
-              <li>Pure C++20/GTK4 desktop (~240 MB idle RAM, 0% Electron) + 0.09 ms partial-present compositor</li>
-              <li>Clean-room C++20 <code>SiraEngine™ 1.0</code> (150 KB, 0% Chromium) + bank-grade <code>SiraHyperCore™</code></li>
-              <li>Commercial suites (Microsoft 365/OOXML, Adobe CC, DaVinci, VS Code, JetBrains, AutoCAD, Bloomberg, Teams) + 106 native apps + CUPS/SMB3</li>
+              <li>Pure C++20/GTK4 native desktop (<code>~202–240 MB</code> core RSS, <code>0%</code> Electron on native siraOS) + <code>0.09–0.16 ms</code> 4-Stage Liquid Glass compositor</li>
+              <li><strong>Tri-Engine Sir A Browser:</strong> Original clean-room C++20 <code>SiraEngine™ 2.0</code> (<code>engine/</code>, <code>6,460</code> LOC, <code>0%</code> Chromium/Blink/WebKit/Gecko linkage) + inherited <strong>Chromium <code>CEF 158</code></strong> (SPAs/DRM/MV3) + permanently locked inherited <strong>Mozilla <code>Gecko 162</code></strong> Financial Vault</li>
+              <li>106 first-party native apps + 7-runtime AppBridge (<code>.deb</code>, Flathub, Podman, Distrobox, Wine/Box64/Proton, Android LXC, AppImage)</li>
               <li>Automated <code>siraos-os-migrate</code> wizard imports Windows &amp; macOS user files safely</li>
             </ul>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE PROVENANCE: ORIGINAL VS. INHERITED DIAGRAMS & TRANSPARENCY MATRIX -->
+    <section class="sec" id="architecture-provenance">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Full Engineering Transparency · Inspectable Source &amp; SPDX 2.3 SBOM</span></div>
+          <h2>Architecture Provenance: <span class="grad-text">Original vs. Inherited Components</span></h2>
+          <p>Every major operating system and browser unites original engineering with proven upstream open-source foundations. Below is the exact, unambiguous boundary between components authored by <strong>Sir A Studios / NT Network Solutions</strong> and upstream technologies inherited from <strong>Linux, Chromium/CEF, Mozilla Gecko, GTK4, OpenSSL, and llama.cpp</strong>.</p>
+        </div>
+
+        <div class="arch-legend" role="list" aria-label="Architecture Provenance Color Legend">
+          <span class="arch-leg-pill" role="listitem"><span class="arch-leg-dot orig"></span>Original (Sir A Studios / NT Network Solutions)</span>
+          <span class="arch-leg-pill" role="listitem"><span class="arch-leg-dot router"></span>Original Adaptive Policy Router</span>
+          <span class="arch-leg-pill" role="listitem"><span class="arch-leg-dot inh"></span>Inherited Upstream Open-Source Foundation</span>
+          <span class="arch-leg-pill" role="listitem"><span class="arch-leg-dot res"></span>Original Clean-Room Research Core</span>
+        </div>
+
+        <!-- DIAGRAM 1: SIR A BROWSER TRI-ENGINE ARCHITECTURE -->
+        <div class="arch-diag-card" data-reveal="up">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+            <div>
+              <div style="font-size:0.72rem; font-weight:850; letter-spacing:0.09em; text-transform:uppercase; color:#0052ff;">Diagram 01 · Browser Subsystem Clarification</div>
+              <h3 style="margin:4px 0 6px; font-size:1.35rem; color:#061538;">Sir A Browser — Tri-Engine Hybrid Architecture (Original vs. Inherited)</h3>
+              <p style="margin:0; font-size:0.88rem; color:#475569; max-width:760px;">
+                <strong>Key Clarification:</strong> <code>SiraEngine™ 2.0</code> (<code>engine/</code>, 6,460 lines of Apache-2.0 C++20) is our independently authored clean-room rendering &amp; AI-DOM core (<code>ldd</code>-verified 0% Chromium/Blink/WebKit/Gecko linkage). The complete <strong>Sir A Browser</strong> desktop app is a <strong>Tri-Engine Hybrid Browser</strong> — it does <em>not</em> claim independence from existing browser engines globally; it pairs original <code>SiraEngine™ 2.0</code> with explicitly credited upstream <strong>Chromium <code>CEF 158</code></strong> and <strong>Mozilla <code>Gecko 162</code></strong>.
+              </p>
+            </div>
+            <a class="btn btn-outline btn-sm" href="https://github.com/discointrade/siraOS/tree/main/engine" target="_blank" rel="noopener">Inspect 6,460-LOC SiraEngine 2.0 Source ↗</a>
+          </div>
+
+          <div class="arch-node-orig">
+            <span class="arch-tag orig">Original · Sir A Studios (C++20 / X11)</span>
+            <div style="font-size:1.05rem; font-weight:850; margin-bottom:4px;">Sir A Browser Native Shell, Composited Viewport &amp; UI Chrome</div>
+            <div style="font-size:0.84rem; color:rgba(226,238,255,0.92); line-height:1.5;">
+              Frameless Liquid Glass chrome · Vertical &amp; Horizontal Tabs · Native PDF Signature &amp; Annotation Studio · Tab-to-Device Handoff · Zero-Reload Tab &amp; Form-Draft Persistence · Mac Keychain Touch ID Passkey Auto-Trigger · <code>siraos-ai-governor</code> RAM-Tier Hibernator (-65% RSS).
+            </div>
+          </div>
+
+          <div class="arch-arrow-down">▼ Routes each tab deterministically by workload &amp; security policy ▼</div>
+
+          <div class="arch-node-router">
+            <span class="arch-tag router">Original · Adaptive Policy &amp; Security Router</span>
+            <div style="font-size:0.98rem; font-weight:850;"><code>SIRAOS-BROWSER-VAULT-LOCK-V1</code> — Real-Time Engine Selector &amp; Anti-Bot Auto-Promoter</div>
+          </div>
+
+          <div class="arch-arrow-down">↙ Lightweight / Reader / AI-DOM &nbsp;&nbsp;|&nbsp;&nbsp; ↓ General Web / SPAs / DRM &nbsp;&nbsp;|&nbsp;&nbsp; ↘ Banking / PayPal / 3DS / WAF</div>
+
+          <div class="arch-tri-grid">
+            <div class="arch-node-orig" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+              <div>
+                <span class="arch-tag orig">Tier 1 · Original Clean-Room Core</span>
+                <h4 style="margin:0 0 6px; font-size:1.02rem; color:#ffffff;"><code>SiraEngine™ 2.0</code> (C++20)</h4>
+                <div style="font-size:0.81rem; color:rgba(226,238,255,0.92); line-height:1.52;">
+                  <strong>6,460 lines original Apache-2.0 C++20</strong> (<code>/usr/bin/siraos-siraengine</code>): <code>SiraNet</code>, <code>SiraDOM</code>, <code>SiraStyle</code> CSS3, <code>SiraLayout</code> (Flexbox/Grid/Tables), <code>SiraJS</code> AST VM, <code>SiraImage</code>, <code>SiraPaint</code> (2× Retina Cairo/Pango) &amp; <code>0.072 ms</code> <code>SiraAI-DOM</code>.
+                </div>
+              </div>
+              <div style="font-size:0.75rem; padding:8px 10px; border-radius:10px; background:rgba(255,255,255,0.10); color:#e0f2fe;">
+                <strong>Verified Linkage:</strong> 0% Chromium / Blink / V8 / WebKit / Gecko (<code>ldd</code>). Uses standard OS libs (<code>libcurl</code>, <code>OpenSSL</code>, <code>Cairo</code>, <code>Pango</code>, <code>X11</code>).
+              </div>
+            </div>
+
+            <div class="arch-node-inh" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+              <div>
+                <span class="arch-tag inh">Tier 2 · Inherited Upstream (Chromium / CEF)</span>
+                <h4 style="margin:0 0 6px; font-size:1.02rem; color:#0f172a;">Chromium <code>CEF 158</code> (Blink + V8)</h4>
+                <div style="font-size:0.81rem; color:#334155; line-height:1.52;">
+                  <strong>Inherited open-source web-standards engine</strong> embedded via <code>siraos-hyperengine</code> for full W3C parity across complex modern SPAs, WebGL/WebGPU, WebRTC, Widevine DRM, Google Workspace, YouTube, and Chrome Manifest V3 extensions.
+                </div>
+              </div>
+              <div style="font-size:0.75rem; padding:8px 10px; border-radius:10px; background:#e2e8f0; color:#1e293b;">
+                <strong>Sir A Enhancements:</strong> Cross-origin OOPIF Client Hints parity (zero UA spoofing) + AI RAM-tier tab hibernation (<code>-65%</code> RSS).
+              </div>
+            </div>
+
+            <div class="arch-node-inh" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px; border-color:#0f766e;">
+              <div>
+                <span class="arch-tag inh" style="background:#ccfbf1; color:#0f766e;">Tier 3 · Inherited Upstream (Mozilla Gecko)</span>
+                <h4 style="margin:0 0 6px; font-size:1.02rem; color:#0f172a;">Mozilla <code>Gecko 162</code> Financial Vault</h4>
+                <div style="font-size:0.81rem; color:#334155; line-height:1.52;">
+                  <strong>Inherited Mozilla Gecko engine</strong>, permanently locked (<code>SIRAOS-BROWSER-VAULT-LOCK-V1</code>) as the embedded chromeless viewport (<code>host_xid</code> + XShape cutouts) for PayPal, global banking, 3-D Secure payments, strict WAF portals &amp; Social Studio Hub Meta SSO.
+                </div>
+              </div>
+              <div style="font-size:0.75rem; padding:8px 10px; border-radius:10px; background:#ecfdf5; color:#065f46;">
+                <strong>Why Inherited Gecko?</strong> Guarantees authentic consumer-browser TLS/anti-bot attestation with zero script injection on financial sites.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIAGRAM 2: FULL siraOS 10 KIBO SYSTEM STACK -->
+        <div class="arch-diag-card" data-reveal="up">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+            <div>
+              <div style="font-size:0.72rem; font-weight:850; letter-spacing:0.09em; text-transform:uppercase; color:#0052ff;">Diagram 02 · Full Operating System Stack</div>
+              <h3 style="margin:4px 0 6px; font-size:1.35rem; color:#061538;">siraOS 10 Kibo (10.0.7 LTS) — Original Engineering vs. Inherited Upstream Layers</h3>
+              <p style="margin:0; font-size:0.88rem; color:#475569; max-width:760px;">
+                Side-by-side separation of every original subsystem engineered by Sir A Studios against every upstream open-source foundation tracked in our <code>237</code>-component SPDX 2.3 SBOM.
+              </p>
+            </div>
+            <a class="btn btn-outline btn-sm" href="https://github.com/discointrade/siraOS/blob/main/docs/ARCHITECTURE_ORIGINAL_VS_INHERITED.md" target="_blank" rel="noopener">Full Provenance Dossier &amp; Mermaid Spec ↗</a>
+          </div>
+
+          <div class="arch-stack-row">
+            <div class="arch-layer-lbl">Layer 4<small>Desktop, Browser &amp; Apps</small></div>
+            <div class="arch-node-orig" style="padding:13px 15px;">
+              <span class="arch-tag orig">Original · Sir A Studios</span>
+              <div style="font-size:0.84rem; line-height:1.48;"><code>siraos-wm</code> (C++20 4-Stage Nyquist Liquid Glass compositor), <code>siraos-shell</code> (C++20/GTK4, 0% Electron), <code>SiraEngine™ 2.0</code>, Sir A Browser UI shell, and <strong>106 first-party desktop apps</strong> (SiraWork, PulseStudio, SoundBooster, siraHost Studio, etc.).</div>
+            </div>
+            <div class="arch-node-inh" style="padding:13px 15px;">
+              <span class="arch-tag inh">Inherited Upstream Open Source</span>
+              <div style="font-size:0.84rem; color:#334155; line-height:1.48;"><strong>Chromium <code>CEF 158</code></strong> (Blink/V8), <strong>Mozilla <code>Gecko 162</code></strong> (Financial Vault &amp; Social Hub), <strong>GTK4</strong>, <strong>Cairo</strong>, <strong>Pango</strong>, <strong>Xorg/XRender</strong>, plus 7-runtime compatibility (Flatpak, Podman, Distrobox, Wine 10/Box64/Proton, Android LXC).</div>
+            </div>
+          </div>
+
+          <div class="arch-stack-row">
+            <div class="arch-layer-lbl">Layer 3<small>AI, Security &amp; Fleet MDM</small></div>
+            <div class="arch-node-orig" style="padding:13px 15px;">
+              <span class="arch-tag orig">Original · Sir A Studios</span>
+              <div style="font-size:0.84rem; line-height:1.48;"><code>SiraHyperCore™</code> AI orchestrator, <code>SiraNeurald</code>, <code>siraos-jit-host</code> (<code>0.088 ms</code> GTK4 UI compiler), <code>SiraChronos</code>, <code>SQOV-1024</code> vault layer, <code>siraos-integrity</code> (<code>183/183</code> Ed25519 seal), <code>siraos-mdmctl</code>, <code>siraos-threatctl</code>, Living Sentinel.</div>
+            </div>
+            <div class="arch-node-inh" style="padding:13px 15px;">
+              <span class="arch-tag inh">Inherited Upstream Open Source</span>
+              <div style="font-size:0.84rem; color:#334155; line-height:1.48;"><strong><code>llama.cpp</code></strong>, <strong>Ollama</strong>, <strong>ONNX Runtime 1.23</strong>, open-weight LLMs (Qwen / DeepSeek), <strong>OpenSSL 3.5.5</strong> (NIST FIPS 203 <code>ML-KEM-1024</code> &amp; FIPS 204 <code>ML-DSA-87</code>), <strong>SQLite3 WAL</strong>, <strong>AppArmor</strong>, <strong>nftables</strong>.</div>
+            </div>
+          </div>
+
+          <div class="arch-stack-row">
+            <div class="arch-layer-lbl">Layer 2<small>OS Userland, Audio &amp; Storage</small></div>
+            <div class="arch-node-orig" style="padding:13px 15px;">
+              <span class="arch-tag orig">Original · Sir A Studios</span>
+              <div style="font-size:0.84rem; line-height:1.48;"><code>siraos-ai-governor</code>, <code>siraos-oom-guard</code>, <code>siraos-powerctl</code>, <code>siraos-os-migrate</code>, <code>siraos-savevault</code>, <code>siraos-sdk v2.0</code>, <code>siraos-qa</code> (40-gate verifier), Titan Lookahead DSP mastering profiles &amp; <code>oem-autoinstall.yaml</code>.</div>
+            </div>
+            <div class="arch-node-inh" style="padding:13px 15px;">
+              <span class="arch-tag inh">Inherited Upstream Open Source</span>
+              <div style="font-size:0.84rem; color:#334155; line-height:1.48;"><strong>Debian/Ubuntu POSIX userland</strong> (<code>237</code> tracked packages in SPDX 2.3 SBOM), <strong>systemd</strong>, <strong>cgroups v2</strong>, <strong>Btrfs</strong> (21 atomic subvolumes), <strong>LUKS2 + TPM 2.0</strong>, <strong>PipeWire</strong>, <strong>Mesa / Vulkan 1.4</strong>, <strong>CUPS</strong>.</div>
+            </div>
+          </div>
+
+          <div class="arch-stack-row" style="margin-bottom:0;">
+            <div class="arch-layer-lbl">Layer 1<small>Kernel &amp; Research Core</small></div>
+            <div class="arch-node-res" style="padding:13px 15px;">
+              <span class="arch-tag res">Original Ring-0 Module + Research Core</span>
+              <div style="font-size:0.84rem; line-height:1.48;"><strong><code>siraos_platform.ko</code></strong> (PKCS#7-signed Linux Ring-0 module) + 5 custom EEVDF/BBR+fq patches, alongside <strong><code>SiraCore™</code> C17</strong> (<code>kernel/sira_microkernel.c</code>) — our standalone zero-dependency capability-IPC microkernel research &amp; verification core (<code>109.8 ns</code> IPC; does <em>not</em> replace Linux 7.0 in production).</div>
+            </div>
+            <div class="arch-node-inh" style="padding:13px 15px;">
+              <span class="arch-tag inh">Inherited Production Kernel (Upstream Linux)</span>
+              <div style="font-size:0.84rem; color:#334155; line-height:1.48;"><strong>Upstream Linux <code>7.0</code> (<code>7.0.0-44-generic</code> SMP <code>PREEMPT_DYNAMIC</code>)</strong> provides full bare-metal <code>x86_64</code> &amp; <code>ARM64</code> UEFI hardware driver support, networking, filesystems, and POSIX syscall compatibility.</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1576,7 +1758,7 @@
                 <td><strong>siraOS 9 Simien</strong><br><small style="color:var(--muted);">Legacy alias: Resolute Sovereign</small></td>
                 <td><span class="p-badge" style="margin:0;">Heritage</span><br><small style="color:var(--muted);">9.0 – 9.9 LTS</small></td>
                 <td>Simien Mountains — Roof of Africa</td>
-                <td>Ring-0 signed siraos_platform.ko, clean-room SiraEngine™ 1.0, SiraCore™ C17 microkernel, SQOV-1024 PQC & 2.67 ms Vulkan gaming.</td>
+                <td>Ring-0 signed siraos_platform.ko, clean-room SiraEngine™ 2.0, SiraCore™ C17 microkernel, SQOV-1024 PQC & 2.67 ms Vulkan gaming.</td>
               </tr>
               <tr class="hi">
                 <td><strong>siraOS 10 Kibo</strong><br><small style="color:var(--muted);">Proprietary Commercial AI-First &amp; Hybrid-Kernel Edition</small></td>
@@ -1685,8 +1867,8 @@
     <section class="sec" id="benchmark">
       <div class="wrap">
         <div class="sec-head">
-          <h2>10-Pillar Live Benchmark vs. Top 6 Global Operating Systems</h2>
-          <p>Run <code>python3 benchmarks/siraos-verify-benchmark.py</code> on any bare-metal x86_64 or ARM64 machine to reproduce live hardware scores.</p>
+          <h2>10-Pillar Engineering Rubric &amp; Reproducible Telemetry vs. Top 6 OSes</h2>
+          <p>Run <code>python3 benchmarks/siraos-verify-benchmark.py</code> on any bare-metal x86_64 or ARM64 machine to reproduce raw hardware measurements. The <code>/10</code> comparative matrix below is an openly documented <strong>internal weighted engineering rubric</strong> published alongside raw telemetry for independent review.</p>
         </div>
         <div class="table-wrap" role="region" aria-label="10-Pillar Operating System Benchmark" tabindex="0">
           <table class="sira-table">
@@ -1724,7 +1906,7 @@
                 <td><strong>10.0</strong></td><td>9.6</td><td>9.0</td><td>8.8</td><td>9.5</td><td>9.2</td><td>9.3</td>
               </tr>
               <tr>
-                <td><strong>6. Dual-Engine Browser, Financial Vault &amp; Bank Compatibility</strong><br><small style="color:var(--muted);">SiraEngine™ 1.0 (0% Chromium) + CEF 158 + Locked Verified Native Gecko 162 Financial Vault + Passkeys</small></td>
+                <td><strong>6. Tri-Engine Hybrid Browser &amp; Locked Financial Vault</strong><br><small style="color:var(--muted);">Original SiraEngine™ 2.0 (0% Chromium/Gecko) + Inherited CEF 158 + Locked Mozilla Gecko 162 Financial Vault</small></td>
                 <td><strong>10.0</strong></td><td>9.5</td><td>8.9</td><td>8.6</td><td>9.3</td><td>8.6</td><td>7.8</td>
               </tr>
               <tr>
@@ -1744,7 +1926,7 @@
                 <td><strong>10.0</strong></td><td>9.8</td><td>9.4</td><td>9.5</td><td>8.0</td><td>9.4</td><td>8.8</td>
               </tr>
               <tr class="hi">
-                <td><strong>Overall Verified Technical &amp; Enterprise Score (/10)</strong><br><small style="color:var(--paypal-navy); font-weight:700;">siraOS 10 Kibo (10.0.7 LTS · r325) · 40/40 siraos-qa PASS · 183/183 Ed25519 Sealed · 4/4 Financial Vault Lock</small></td>
+                <td><strong>Internal Weighted Engineering Rubric Score (/10)</strong><br><small style="color:var(--paypal-navy); font-weight:700;">siraOS 10 Kibo (10.0.7 LTS · r325) · 40/40 siraos-qa PASS · 183/183 Ed25519 Sealed · Open Methodology</small></td>
                 <td><strong>9.96</strong></td><td>9.56</td><td>9.02</td><td>8.68</td><td>8.80</td><td>8.76</td><td>8.06</td>
               </tr>
             </tbody>
