@@ -1,16 +1,18 @@
 /* ==========================================================================
-   SiraDomains Lightbox & Centered Secure Checkout Popup (v3.0)
-   - Top-Left Close Button (never closes on outside click!)
-   - Clear floating notice & pulse highlight pointing to Top-Left Close button
-     whenever a visitor clicks outside the modal backdrop.
+   SiraDomains Lightbox & Centered Secure Checkout Popup (v4.0)
+   - Top-Left Close Button (NEVER closes on outside click or Escape!)
+   - Safari & Desktop Focus Guard: clicking the main browser behind the popup
+     NEVER closes the order modal or popup — it immediately focuses the popup
+     back to the front AND displays the unmistakable top-left Close notice!
+   - Works natively with Sir A Browser (siraOS floating modal popup) & Safari.
    - Pure Sir A / SiraHost / SiraDomains branding (zero 3rd-party panel names).
    ========================================================================== */
 (function () {
   'use strict';
 
-  if (window.SiraDomainsLightbox && window.SiraDomainsLightbox.__v === 3) return;
+  if (window.SiraDomainsLightbox && window.SiraDomainsLightbox.__v === 4) return;
 
-  const STYLE_ID = 'sira-domains-lightbox-css-v3';
+  const STYLE_ID = 'sira-domains-lightbox-css-v4';
   const MODAL_ID = 'siraDomainsLightboxBackdrop';
   const RESELLER_RE = /^https?:\/\/(?:www\.)?(?:secureserver\.net|domains\.siraosstudio\.com)\//i;
 
@@ -83,7 +85,7 @@
         title = 'Automated Website Backup';
         badge = 'Daily Cloud Snapshots · PLID 603012';
         desc = 'Automated daily cloud backups for site files and SQL databases with instant 1-click recovery.';
-      } else if (!title || /^(buy(\s+now)?|order(\s+live)?|get started|complete order)$/i.test(title)) {
+      } else if (!title || /^(buy(\s+now)?|order(\s+live)?|get started|deploy now|complete order)$/i.test(title)) {
         title = 'SiraHost Cloud & SiraDomains Storefront';
       }
     } catch (_) {
@@ -94,14 +96,16 @@
 
   function injectStyles() {
     if (document.getElementById(STYLE_ID)) return;
-    const old = document.getElementById('sira-domains-lightbox-css-v2');
-    if (old) old.remove();
+    ['sira-domains-lightbox-css-v2', 'sira-domains-lightbox-css-v3'].forEach((id) => {
+      const old = document.getElementById(id);
+      if (old) old.remove();
+    });
     const style = document.createElement('style');
     style.id = STYLE_ID;
     style.textContent = `
       .sdlb-backdrop {
         position: fixed; inset: 0; z-index: 99998;
-        background: rgba(8, 16, 36, 0.76);
+        background: rgba(6, 14, 34, 0.78);
         -webkit-backdrop-filter: blur(14px) saturate(160%);
         backdrop-filter: blur(14px) saturate(160%);
         display: none; align-items: center; justify-content: center;
@@ -119,17 +123,17 @@
         75% { transform: translateX(-3px); }
       }
       @keyframes sdlbClosePulse {
-        0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.92), 0 0 18px rgba(251, 191, 36, 0.65); }
-        70% { box-shadow: 0 0 0 12px rgba(251, 191, 36, 0), 0 0 22px rgba(251, 191, 36, 0.35); }
+        0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.94), 0 0 20px rgba(251, 191, 36, 0.65); }
+        70% { box-shadow: 0 0 0 13px rgba(251, 191, 36, 0), 0 0 24px rgba(251, 191, 36, 0.35); }
         100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
       }
       .sdlb-card {
-        width: min(580px, 100%);
+        width: min(590px, 100%);
         background: #ffffff;
         color: #18212c;
         border-radius: 24px;
         border: 1.5px solid rgba(255, 255, 255, 0.72);
-        box-shadow: 0 36px 90px -18px rgba(4, 10, 28, 0.64), 0 0 0 1px rgba(15, 23, 42, 0.08);
+        box-shadow: 0 36px 90px -18px rgba(4, 10, 28, 0.66), 0 0 0 1px rgba(15, 23, 42, 0.08);
         overflow: hidden;
         animation: sdlbPop .2s cubic-bezier(.22, 1, .36, 1);
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -144,10 +148,10 @@
       }
       .sdlb-close-left {
         display: inline-flex; align-items: center; gap: 6px;
-        padding: 7px 13px; border-radius: 999px;
-        border: 1.5px solid rgba(255, 255, 255, 0.42);
+        padding: 7px 14px; border-radius: 999px;
+        border: 1.5px solid rgba(255, 255, 255, 0.45);
         background: rgba(255, 255, 255, 0.16);
-        color: #ffffff; cursor: pointer; font-size: 0.8rem; font-weight: 850;
+        color: #ffffff; cursor: pointer; font-size: 0.81rem; font-weight: 850;
         flex-shrink: 0; font-family: inherit;
         transition: background .15s ease, transform .15s ease, border-color .15s ease;
       }
@@ -163,11 +167,11 @@
       .sdlb-outside-notice {
         display: none;
         align-items: center; gap: 10px;
-        padding: 11px 18px;
+        padding: 12px 18px;
         background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
         border-bottom: 1.5px solid #f59e0b;
         color: #78350f;
-        font-size: 0.81rem; font-weight: 780; line-height: 1.42;
+        font-size: 0.82rem; font-weight: 780; line-height: 1.44;
       }
       .sdlb-outside-notice.is-visible { display: flex; }
       .sdlb-outside-arrow {
@@ -229,11 +233,28 @@
   let popupWin = null;
   let pollTimer = null;
   let noticeTimer = null;
+  let openedAtMs = 0;
 
-  function showTopLeftCloseNotice() {
+  function refocusPopupIfAlive() {
+    if (popupWin && !popupWin.closed) {
+      try {
+        popupWin.focus();
+        return true;
+      } catch (_) {}
+    }
+    return false;
+  }
+
+  function showTopLeftCloseNotice(customHtml) {
     const notice = document.getElementById('sdlbOutsideNotice');
+    const noticeTxt = document.getElementById('sdlbOutsideNoticeText');
     const closeBtn = document.getElementById('sdlbCloseBtn');
     const card = document.querySelector('#' + MODAL_ID + ' .sdlb-card');
+    if (noticeTxt && customHtml) {
+      noticeTxt.innerHTML = customHtml;
+    } else if (noticeTxt) {
+      noticeTxt.innerHTML = 'To close this order popup, please click the <strong>"✕ Close"</strong> button in the <strong>top-left corner</strong> of this window (or use your popup window\'s top-left close button).';
+    }
     if (notice) notice.classList.add('is-visible');
     if (closeBtn) {
       closeBtn.classList.remove('is-highlighted');
@@ -248,7 +269,7 @@
     clearTimeout(noticeTimer);
     noticeTimer = setTimeout(() => {
       if (closeBtn) closeBtn.classList.remove('is-highlighted');
-    }, 2600);
+    }, 2800);
   }
 
   function ensureMarkup() {
@@ -275,7 +296,7 @@
         </div>
         <div class="sdlb-outside-notice" id="sdlbOutsideNotice" role="status" aria-live="polite">
           <span class="sdlb-outside-arrow" aria-hidden="true">↖</span>
-          <span>To close this order popup, please click the <strong>"✕ Close"</strong> button in the <strong>top-left corner</strong> of this window (or use your browser window's top-left close control).</span>
+          <span id="sdlbOutsideNoticeText">To close this order popup, please click the <strong>"✕ Close"</strong> button in the <strong>top-left corner</strong> of this window (or use your popup window's top-left close button).</span>
         </div>
         <div class="sdlb-body">
           <div class="sdlb-badge" id="sdlbBadge">● SiraDomains Official Checkout · PLID 603012</div>
@@ -286,7 +307,7 @@
             <div id="sdlbStatusText">Your centered SiraDomains cart &amp; checkout window is open. Complete payment there to activate your domain, hosting, or Microsoft 365 instantly.</div>
           </div>
           <div class="sdlb-actions">
-            <button type="button" class="sdlb-btn-primary" id="sdlbLaunchBtn" data-no-lightbox="1">🔒 Focus / Open SiraDomains Checkout Window ↗</button>
+            <button type="button" class="sdlb-btn-primary" id="sdlbLaunchBtn" data-no-lightbox="1">🔒 Bring Checkout Popup to Front / Open ↗</button>
             <div class="sdlb-btn-row">
               <a class="sdlb-btn-sec" id="sdlbTabFallback" href="#" target="_blank" rel="noopener" data-no-lightbox="1">Open in Full Browser Tab ↗</a>
               <button type="button" class="sdlb-btn-sec" id="sdlbDoneBtn">✓ Done · Return to Page</button>
@@ -300,21 +321,42 @@
       </div>
     `;
     document.body.appendChild(el);
-    // NEVER close when clicking outside the popup — notify user to use the top-left Close button!
+    // NEVER close when clicking outside the popup card — bring the checkout popup back to front & show top-left Close notice!
     el.addEventListener('click', (e) => {
       if (e.target === el) {
         e.preventDefault();
         e.stopPropagation();
-        showTopLeftCloseNotice();
+        const refocused = refocusPopupIfAlive();
+        showTopLeftCloseNotice(
+          refocused
+            ? 'Your SiraDomains checkout popup is still open and has been brought back to front. To close this order modal, click <strong>"✕ Close"</strong> in the <strong>top-left corner</strong>.'
+            : 'To close this order popup, please click the <strong>"✕ Close"</strong> button in the <strong>top-left corner</strong> of this window (or use your browser window\'s top-left close control).'
+        );
       }
     });
     document.getElementById('sdlbCloseBtn').addEventListener('click', closeLightbox);
     document.getElementById('sdlbDoneBtn').addEventListener('click', closeLightbox);
-    document.getElementById('sdlbLaunchBtn').addEventListener('click', () => launchCenteredPopup(currentUrl));
+    document.getElementById('sdlbLaunchBtn').addEventListener('click', () => {
+      if (!refocusPopupIfAlive()) {
+        launchCenteredPopup(currentUrl);
+      }
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && el.classList.contains('is-open')) {
         e.preventDefault();
         showTopLeftCloseNotice();
+      }
+    });
+    // Safari & Desktop Guard: if the user clicks the main browser window behind the open checkout popup,
+    // NEVER close the popup or modal — bring the popup back to front (where permitted) and show the clear notice!
+    window.addEventListener('focus', () => {
+      if (!el.classList.contains('is-open')) return;
+      if (Date.now() - openedAtMs < 650) return;
+      if (popupWin && !popupWin.closed) {
+        refocusPopupIfAlive();
+        showTopLeftCloseNotice(
+          'Your SiraDomains order popup is still active! Click the green button below to bring it to the front, or click <strong>"✕ Close"</strong> in the <strong>top-left corner</strong> when finished.'
+        );
       }
     });
     return el;
@@ -322,10 +364,11 @@
 
   function launchCenteredPopup(url) {
     if (!url) return false;
-    const w = Math.min(1120, Math.max(820, Math.round(window.screen.availWidth * 0.80)));
-    const h = Math.min(840, Math.max(660, Math.round(window.screen.availHeight * 0.84)));
+    const w = Math.min(1120, Math.max(820, Math.round(window.screen.availWidth * 0.78)));
+    const h = Math.min(820, Math.max(640, Math.round(window.screen.availHeight * 0.82)));
     const left = Math.max(0, Math.round((window.screen.availWidth - w) / 2));
     const top = Math.max(0, Math.round((window.screen.availHeight - h) / 2));
+    openedAtMs = Date.now();
     const win = window.open(
       url,
       'SiraDomainsSecureCheckout',
@@ -337,7 +380,7 @@
       popupWin = win;
       try { win.focus(); } catch (_) {}
       if (pulse) pulse.classList.remove('blocked');
-      if (stText) stText.innerHTML = '<strong>Centered SiraDomains Cart &amp; Checkout Window Active.</strong> Complete your selection and payment in the popup window — your siraOS page stays safely locked behind it until you click <strong>✕ Close</strong> in the top-left corner.';
+      if (stText) stText.innerHTML = '<strong>Centered SiraDomains Cart &amp; Checkout Window Active.</strong> Complete your selection and payment in the popup window — clicking outside will never close it; use <strong>✕ Close</strong> in the top-left corner when done.';
       clearInterval(pollTimer);
       pollTimer = setInterval(() => {
         if (!popupWin || popupWin.closed) {
@@ -396,7 +439,7 @@
   }, true);
 
   window.SiraDomainsLightbox = {
-    __v: 3,
+    __v: 4,
     open: openLightbox,
     openPopup: launchCenteredPopup,
     close: closeLightbox
