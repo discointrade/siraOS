@@ -172,6 +172,8 @@ struct LayoutContext {
   double vp_h{800.0};
   bool dark_forced{false};
   bool sync_images{false};
+  int max_sync_images{6};
+  int sync_images_fetched{0};
   std::function<void()> on_async_image;
   std::vector<LayoutBoxPtr> fixed_overlays;
   size_t box_count{0};
@@ -285,9 +287,12 @@ inline LayoutBoxPtr layout_node(const DomNodePtr& node,
       box->img_url = resolve_url(ctx.base_url, src);
       DecodedImagePtr di;
       if (ctx.img_cache) {
-        di = ctx.sync_images
-                 ? ctx.img_cache->fetch_sync(box->img_url, ctx.net, ctx.base_url)
-                 : ctx.img_cache->request_async(box->img_url, ctx.net, ctx.base_url, ctx.on_async_image);
+        if (ctx.sync_images && ctx.sync_images_fetched < ctx.max_sync_images) {
+          ctx.sync_images_fetched++;
+          di = ctx.img_cache->fetch_sync(box->img_url, ctx.net, ctx.base_url);
+        } else if (!ctx.sync_images) {
+          di = ctx.img_cache->request_async(box->img_url, ctx.net, ctx.base_url, ctx.on_async_image);
+        }
       }
       double attr_w = -1.0, attr_h = -1.0;
       if (node->has_attr("width")) {

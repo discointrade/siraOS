@@ -521,7 +521,7 @@ class SiraViewportDaemon {
                "<div class='box'><h1>SiraEngine™ 2.0 Could Not Reach This Site</h1>"
                "<p>URL: " + url + "</p><p>Details: " + resp.error + "</p>"
                "<p><a href='sira://engine'>Open SiraEngine™ 2.0 Diagnostics</a> · "
-               "<a href='https://discointrade.github.io/siraOS/'>siraOS Home</a></p></div></body></html>";
+               "<a href='https://siraosstudio.com/'>siraOS Home</a></p></div></body></html>";
       }
 
       // Parse HTML5 DOM on worker thread

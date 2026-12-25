@@ -1,143 +1,86 @@
-# siraOS 10.0.0 LTS ("Sovereign Living Quartz") — Global Social, Community & Directory Promotion Kit
+# siraOS 10 Kibo (`10.0.7 LTS · Build r333`) — Global Community, Developer & Technical Review Outreach Kit
 
-**Author / Architect:** Nosakhare Alex Usiomoifo (Sir A) — Sir A Studios & NT Network Solutions  
-**Official Portal:** https://discointrade.github.io/siraOS/  
-**Direct Signed ISO (`233.5 MB` UEFI Secure Boot + SPDX 2.3 SBOM):** https://github.com/discointrade/siraOS/releases/tag/v10.0-lts  
-**10-Pillar Live Benchmark & Verification Harness:** https://discointrade.github.io/siraOS/#ten-pillar-benchmark  
-**Direct Contact:** `nosa.telecom@msn.com`
-
----
-
-## 1. LinkedIn / Enterprise & OEM Executive Launch Post
-
-**Title:** Introducing siraOS 10.0.0 LTS ("Sovereign Living Quartz") — 9.89/10 Across 10 Engineering Pillars, 35/35 Live QA, and 149/149 Ed25519-Sealed System Artifacts
-
-Modern desktop operating systems carry gigabytes of Electron overhead, forced cloud sign-ins, annual licensing taxes, and silent background telemetry.
-
-We built **siraOS 10.0.0 LTS ("Sovereign Living Quartz")** from bare metal up to prove an alternative standard:
-
-- **~240 MB idle RAM** — Pure C++20 and GTK4 desktop stack (0% Electron) with 94 native applications
-- **58–60 FPS HyperBoost™ v10.3 Compositor (`0.16 ms` WM average)** on Mesa 26.2.4 & Vulkan 1.4.354
-- **100% Offline CPU AI (`55.6 tok/s`) + `0.088 ms / 3.37 MB` C++20 JIT UI Compiler** — zero cloud dependency, zero mandatory 40-TOPS NPU tax
-- **NIST Post-Quantum Security by Default** — `SQOV-1024` (ML-KEM-1024 + ML-DSA-87), LUKS2 + TPM 2.0, PKCS#7-signed Ring-0 kernel module, and **`149/149` Ed25519+SHA-256 sealed system binaries**
-- **Living Sentinel GTK4 AI Self-Heal + Zero-Repeat Immunity DB** — automatic anomaly detection, instant one-click recovery, and atomic Btrfs snapshot rollbacks
-- **Dual-Engine Browser (`0.301 ms` SiraEngine™ 1.0 + Chrome 158 full-parity SiraHyperCore™)** verified across banking and payment security gates
-- **Sovereign Ecosystem Included** — ONE Passport v10.5 (8-digit PIN encrypted messaging & P2P HD VoIP/video, eIDAS 2.0, 996+ live TV), PulseStudio 4K Desktop & Mobile Pro APK, SiraWork Office, siraTrade, and Unique Eye Vision AI
-
-**10-Pillar Live Benchmark vs. Top 6 Global Operating Systems:**
-- **siraOS 10.0.0 LTS:** **9.89 / 10** (`35/35` `siraos-qa` PASS · `9.99/10` live QA)
-- macOS 15: 8.53 / 10 | Fedora 42: 8.51 / 10 | Ubuntu 25: 8.20 / 10 | FreeBSD 14: 8.19 / 10 | ChromeOS: 8.14 / 10 | Windows 11: 7.66 / 10
-
-Don't take marketing claims on faith — download the signed **233.5 MB UEFI Secure Boot ISO**, inspect the **SPDX 2.3 SBOM**, and run the open Apache-2.0 benchmark script on your own x86_64 or ARM64 hardware today:
-
-- Official Portal & Pricing: https://discointrade.github.io/siraOS/
-- Signed ISO & Open Audit Harness: https://github.com/discointrade/siraOS/releases/tag/v10.0-lts
-- OEM Factory Preloads, Enterprise Pilots & Investor Inquiries: `nosa.telecom@msn.com`
-
-`#siraOS #Linux #OperatingSystems #PostQuantum #CyberSecurity #LocalAI #OpenSource #OEM #SystemsEngineering #SirAStudios`
+**Author / Architect:** Nosakhare Alex Usiomoifo (Sir A) — Sir A Studios. & NT Network Solutions.  
+**Official Portal:** https://siraosstudio.com/  
+**Direct Signed Base ISO (`233.6 MB` UEFI Secure Boot) + `10.0.7 LTS (r333)` OTA + SPDX 2.3 SBOM:** https://github.com/discointrade/siraOS/releases/tag/v10.0-lts  
+**Complete Technical Audit & Independent Verification Harness:** https://github.com/discointrade/siraOS/blob/main/docs/TECHNICAL_AUDIT_10.0.7_r333.md  
+**Direct Contact:** `info@siraosstudio.com` · `nosa.telecom@msn.com`
 
 ---
 
-## 2. X / Twitter Launch Thread (5 Concise Posts)
+## 1. LinkedIn / Enterprise & OEM Engineering Announcement
 
-**Tweet 1/5:**
-We built a standalone bare-metal POSIX/Linux 7.0 desktop OS with 0% Electron, ~240 MB idle RAM, 58–60 FPS C++20/GTK4 compositing, 55.6 tok/s offline CPU AI, and NIST Post-Quantum encryption by default.
+**Title:** Introducing siraOS 10 Kibo (`10.0.7 LTS · Build r333`) — Transparent Architecture, Standalone `SiraEngine™ 2.0` (`8/8` ASan+UBSan PASS), `184/184` Ed25519 Integrity & Reproducible Benchmarks
 
-Meet **siraOS 10.0.0 LTS ("Sovereign Living Quartz")**.
+We are publishing the full engineering transparency pack and **`siraOS 10 Kibo (10.0.7 LTS · Build r333)`** release with complete source provenance, raw live workstation benchmarks, and one-command independent verification.
 
-Signed 233.5 MB ISO + SPDX 2.3 SBOM + open benchmark harness:
-https://discointrade.github.io/siraOS/
+**What is implemented and reproducibly verifiable today (`r333`):**
+- **Linux 7.0 Production Foundation + Pure C++20/GTK4 Desktop (`0%` Electron):** `387.6 MB` loaded 2× Retina core shell+WM+Xorg RSS (~240 MB minimal idle shell baseline), `24.64s` cold boot with LUKS2 + Btrfs.
+- **Tri-Engine Hybrid Sir A Browser (`0%` Electron):** Explicitly discloses all three engines — our standalone clean-room C++20 **`SiraEngine™ 2.0`** (`8/8` Release & ASan+UBSan conformance pass, `ldd`/`readelf -d` verified `0%` Chromium/WebKit/Gecko, rendering live HTTPS `example.com` in `0.52 ms` core time), transitional upstream **`CEF 158`** for general web SPAs/DRM, and policy-locked **Mozilla `Gecko 162`** (`SIRAOS-BROWSER-VAULT-LOCK-V1`) for banking/PayPal/3DS isolation.
+- **On-Device Offline AI (`llama.cpp` loopback `127.0.0.1:11435`):** Live measured `177.55` prompt tok/s & `62.69` decode tok/s with zero mandatory cloud accounts.
+- **Cryptographic Integrity & Open Supply Chain:** OpenSSL `3.5.5` (FIPS 203 `ML-KEM-1024` / FIPS 204 `ML-DSA-87`, `6,013 MB/s` AES-256-GCM), `184/184` Ed25519+SHA-256 sealed artifacts, `41/41` internal `siraos-qa` self-checks PASS, and a complete `237`-package SPDX 2.3 SBOM.
+- **Three-Track Engineering Clarity:** Clearly separates (1) stable Linux 7.0 **`siraOS 10 Kibo`**, (2) standalone **`SiraEngine™ 2.0`**, and (3) experimental C17 **`SiraCore™`** microkernel research (`130.1 ns` IPC, ASan+UBSan clean).
 
-**Tweet 2/5:**
-How it scores on our reproducible **10-Pillar Live Benchmark vs. the Top 6 Global OSes** (`35/35` `siraos-qa` PASS · `9.99/10` live QA):
+We do not ask anyone to take claims on faith — download the signed ISO, inspect the full 7-state Technical Audit and 106-App Readiness Report, and run `bash scripts/independent-auditor-verify.sh` yourself:
 
-• siraOS 10.0.0 LTS: **9.89 / 10**
-• macOS 15: 8.53 / 10
-• Fedora 42: 8.51 / 10
-• Ubuntu 25: 8.20 / 10
-• FreeBSD 14: 8.19 / 10
-• ChromeOS: 8.14 / 10
-• Windows 11: 7.66 / 10
+- Official Portal: https://siraosstudio.com/
+- Technical Audit & Open Core: https://github.com/discointrade/siraOS
+- OEM Pilots, Security Audits & Enterprise Inquiries: `info@siraosstudio.com` · `nosa.telecom@msn.com`
 
-Full breakdown: https://discointrade.github.io/siraOS/#ten-pillar-benchmark
+`#siraOS #Linux #OperatingSystems #BrowserEngine #PostQuantum #LocalAI #OpenSource #OEM #SystemsEngineering #SirAStudios`
 
-**Tweet 3/5:**
-Key verified numbers from live hardware:
-• `0.16 ms` WM average · `58–60 FPS` HyperBoost™ v10.3 (Mesa 26.2.4, Vulkan 1.4.354)
-• `109.8 ns` C17 SiraCore™ capability IPC
-• `0.088 ms / 3.37 MB` C++20/GTK4 JIT UI compiler
-• `0.301 ms` SiraEngine™ 1.0 + Chrome 158 full-parity SiraHyperCore™
-• `149/149` Ed25519+SHA-256 sealed artifacts
+---
 
-**Tweet 4/5:**
-New in v10.0.0 LTS: **Living Sentinel GTK4 AI Self-Heal + Zero-Repeat Immunity DB**.
-When any process hangs or misbehaves, siraOS offers one-click local AI remediation + Btrfs atomic recovery and syncs an anonymous fix signature so the issue never repeats.
+## 2. X / Twitter Launch Thread (4 Concise Posts)
 
-Plus **ONE Passport v10.5** (PIN messaging & P2P HD VoIP/video) and **PulseStudio 4K Mobile Pro APK**.
+**Post 1/4:**
+We just published **`siraOS 10 Kibo (10.0.7 LTS · Build r333)`** along with our complete 10-deliverable Technical Audit, raw live benchmarks, `237`-package SPDX 2.3 SBOM, and standalone `SiraEngine™ 2.0` rendering proof.
 
-**Tweet 5/5:**
-Free Community ISO is live right now (`233.5 MB`, UEFI Secure Boot, SHA-256 + GPG verified) for x86_64 and ARM64 laptops.
+Zero hidden upstream dependencies. Zero self-assigned comparative OS scores. Just verifiable engineering:
+https://siraosstudio.com/ · https://github.com/discointrade/siraOS
 
-Download & verify on your own machine:
-https://github.com/discointrade/siraOS/releases/tag/v10.0-lts
+**Post 2/4:**
+Verified live on booted ARM64 workstation (`r333`):
+• `24.64s` cold boot (LUKS2 + Btrfs) · `387.6 MB` loaded 2× Retina core shell+WM+Xorg RSS (`0%` Electron)
+• `6,013 MB/s` OpenSSL 3.5.5 AES-256-GCM · `788,227` rows/s SQLite3 WAL
+• `177.55` prompt / `62.69` decode tok/s offline `llama.cpp` (`0` cloud calls)
+• `184/184` Ed25519 sealed · `41/41` internal conformance PASS
 
-OEMs, CISOs & reviewers: `nosa.telecom@msn.com` | https://discointrade.github.io/siraOS/
+**Post 3/4:**
+Our browser architecture is now 100% transparent — a **Tri-Engine Hybrid**:
+1. **`SiraEngine™ 2.0`** (our clean-room C++20 engine, `0%` Chromium/WebKit/Gecko via `ldd`/`readelf`, `8/8` Release & ASan+UBSan PASS, live `example.com` in `0.52 ms`)
+2. Transitional **`CEF 158`** for modern SPAs/DRM
+3. Policy-locked **`Gecko 162`** for banking/PayPal isolation
+
+Full removal roadmap: https://github.com/discointrade/siraOS/blob/main/docs/SIRAENGINE_INDEPENDENCE_ROADMAP.md
+
+**Post 4/4:**
+Independent reviewers, kernel hackers, browser engineers, and security auditors: test the signed UEFI ISO + `r333` OTA and run `bash scripts/independent-auditor-verify.sh` on your own hardware.
+
+GitHub Release (`v10.0-lts`) & Audit Kit: https://github.com/discointrade/siraOS/releases/tag/v10.0-lts
 
 ---
 
 ## 3. Hacker News (`Show HN`) & Lobste.rs Submission
 
-**Title:** `Show HN: siraOS 10.0.0 LTS – Zero-Electron C++20/GTK4 Linux 7.0 Desktop (233 MB Signed ISO, Post-Quantum Vault, Offline CPU AI)`  
+**Title:** `Show HN: siraOS 10.0.7 LTS – Linux 7.0 C++20/GTK4 Workstation, Standalone SiraEngine 2.0 (ASan+UBSan), and Honest Provenance Audit`  
 **URL:** `https://github.com/discointrade/siraOS`
 
 **First Comment:**
-Hi HN — I'm Nosakhare Alex Usiomoifo (Sir A), architect of **siraOS 10.0.0 LTS**.
+Hi HN — I'm Nosakhare Alex Usiomoifo (Sir A), architect of **siraOS 10 Kibo (`10.0.7 LTS · Build r333`)**.
 
-I built siraOS to solve four things that frustrated me about mainstream desktops: multi-gigabyte Electron memory bloat, cloud-tethered AI telemetry, fragile desktop updates, and delayed post-quantum hardening.
+We separated our repository into three explicit engineering tracks so reviewers can verify what ships in production versus what is active R&D:
+1. **`siraOS 10 Kibo` (Shipping Production OS):** Built on Linux `7.0.0-44-generic` + pure C++20/GTK4 desktop shell (`siraos-wm`/`siraos-shell`, 0% Electron), Tri-Engine Hybrid Sir A Browser (`SiraEngine 2.0` + transitional `CEF 158` + policy-locked `Gecko 162`), loopback-only `llama.cpp` (`177.55` prompt / `62.69` decode tok/s), `184/184` Ed25519 sealing, and `106` cataloged apps honestly tiered by execution architecture.
+2. **`SiraEngine™ 2.0` (`engine/`, Apache-2.0 C++20):** Clean-room browser engine (`ldd`/`readelf -d` verified `0%` Chromium/WebKit/Gecko), passing `8/8` conformance tests under both Release and `-fsanitize=address,undefined` and rendering live HTTPS `example.com` standalone in `0.52 ms` core time. We explicitly keep `CEF 158` and `Gecko 162` as transitional compatibility engines until WPT and banking exit gates are met.
+3. **`SiraCore™` (`kernel/`, Apache-2.0 C17):** Experimental capability-based microkernel core (`130.1 ns` avg IPC/sched, ASan+UBSan clean). Does *not* replace Linux 7.0 in production today.
 
-What's actually verifiable in the repo and `v10.0-lts` release right now:
-- **Bootable 233.5 MB UEFI Secure Boot ISO** with SHA-256 checksums, GPG signature, and an **SPDX 2.3 SBOM** (`v10.0-lts` GitHub Release)
-- **Native C++20/GTK4 desktop stack**: `siraos-wm` (`0.16 ms` avg frame dispatch, 58–60 FPS HyperBoost™ v10.3 on Mesa 26.2.4 / Vulkan 1.4.354), `siraos-shell` (~240 MB total idle desktop RAM), `siraos-jit-host` (`0.088 ms / 3.37 MB`)
-- **Dual-engine browser**: clean-room C++20 `SiraEngine™ 1.0` (`0.301 ms` DOM benchmark) alongside Chrome 158 full-parity `SiraHyperCore™` for banking/payment portals
-- **Security & self-healing**: `SQOV-1024` (NIST ML-KEM-1024 + ML-DSA-87), `149/149` Ed25519+SHA-256 sealed artifacts, `siraos-heal-dialog` GTK4 Living Sentinel AI Self-Heal, and atomic Btrfs subvolume rollback
-- **Open audit harness**: `siraos-verify-benchmark.py` (Apache-2.0) and full live QA outputs (`35/35` PASS) in `audit/`
-
-Portal & 10-Pillar Benchmark: https://discointrade.github.io/siraOS/  
-Would love technical feedback, bare-metal x86_64/ARM64 test reports, and security review critiques!
+Would genuinely appreciate bare-metal x86_64/ARM64 hardware reports, browser engine critiques, and security feedback!
 
 ---
 
-## 4. Reddit (`r/linux`, `r/opensource`, `r/LocalLLaMA`, `r/selfhosted`)
+## 4. Product Hunt Listing Copy
 
-**Title:** `siraOS 10.0.0 LTS ("Sovereign Living Quartz") — 233.5 MB Secure Boot C++20/GTK4 Linux 7.0 Desktop (~240 MB RAM, 55.6 tok/s Offline CPU AI, Post-Quantum Vault, Open Benchmark Harness)`
-
-**Body:**
-Sharing the public release of **siraOS 10.0.0 LTS**, a bare-metal Linux 7.0 desktop distribution built around pure native C++20/GTK4 binaries (0% Electron) and open reproducibility.
-
-**Highlights & verifiable metrics (`35/35` `siraos-qa` PASS · `9.89/10` 10-pillar composite):**
-- **Memory & Speed:** ~240 MB idle RAM, `0.16 ms` WM average (58–60 FPS HyperBoost™ v10.3, Mesa 26.2.4, Vulkan 1.4.354), `109.8 ns` C17 SiraCore™ IPC
-- **100% Offline AI:** Native `llama.cpp` + ONNX Runtime (`55.6 tok/s` CPU) + `0.088 ms / 3.37 MB` C++20 JIT UI synthesis — zero cloud telemetry
-- **Security & Recovery:** NIST ML-KEM-1024 / ML-DSA-87 (`SQOV-1024`), `149/149` Ed25519+SHA-256 sealed artifacts, Living Sentinel GTK4 AI Self-Heal, and atomic Btrfs rollbacks
-- **7-Runtime Compatibility:** Native ELF64 + `.deb`, Flatpak/Flathub, Podman, Distrobox, Wine/Box64, Android LXC, and AppImage — plus automatic Windows/macOS user-file migration on install
-
-- **Official Website:** https://discointrade.github.io/siraOS/
-- **Direct ISO & SPDX 2.3 SBOM:** https://github.com/discointrade/siraOS/releases/tag/v10.0-lts
-- **SourceForge Mirror:** https://sourceforge.net/projects/siraos/
-- **Zenodo DOI Archive:** https://zenodo.org/records/25105582
-
----
-
-## 5. Product Hunt Listing Copy
-
-- **Tagline (58 chars):** `Zero-Electron C++20 Linux OS with Offline AI & PQ Security`
-- **Description:** `siraOS 10.0.0 LTS ("Sovereign Living Quartz") is a bare-metal Linux 7.0 desktop OS engineered in pure C++20 and GTK4. It idles at ~240 MB RAM, runs 55.6 tok/s offline CPU AI with zero cloud telemetry, protects every artifact with NIST Post-Quantum cryptography (SQOV-1024) and 149/149 Ed25519 signatures, auto-heals hangs via Living Sentinel, and bundles 94 native apps including ONE Passport v10.5 and PulseStudio 4K.`
-- **Website:** `https://discointrade.github.io/siraOS/`
+- **Tagline (59 chars):** `Linux 7.0 C++20 Desktop OS with Offline AI & SiraEngine 2.0`
+- **Description:** `siraOS 10 Kibo (10.0.7 LTS) is a Linux 7.0-based desktop workstation with a pure C++20/GTK4 Liquid Glass shell (0% Electron), a Tri-Engine Hybrid Browser (standalone SiraEngine 2.0 + CEF 158 + isolated Gecko 162 financial environment), offline loopback llama.cpp AI, OpenSSL 3.5.5 post-quantum primitives, 184/184 Ed25519 artifact sealing, and 106 cataloged applications.`
+- **Website:** `https://siraosstudio.com/`
 - **Topics:** `Operating Systems`, `Linux`, `Privacy`, `Artificial Intelligence`, `Developer Tools`, `Open Source`
-
----
-
-## 6. Dev.to & Medium Technical Article Teaser
-
-**Title:** `How We Engineered a 233.5 MB Zero-Electron C++20/GTK4 Desktop OS (siraOS 10.0.0 LTS) — Architecture, 10-Pillar Live Benchmarks & Open Verification`  
-**Canonical URL:** `https://discointrade.github.io/siraOS/siraos/`  
-**Tags:** `linux`, `cpp`, `ai`, `security`, `opensource`

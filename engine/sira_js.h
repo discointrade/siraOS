@@ -1144,7 +1144,12 @@ class SiraJsRuntime {
         }
         return JsValue::make_undef();
       }
-      case AstKind::Return: fl.ret = true; fl.val = n->a ? exec(n->a, env, fl) : JsValue::make_undef(); return fl.val;
+      case AstKind::Return: {
+        JsValPtr rv = n->a ? exec(n->a, env, fl) : JsValue::make_undef();
+        fl.ret = true;
+        fl.val = rv;
+        return fl.val;
+      }
       case AstKind::Break: fl.brk = true; return JsValue::make_undef();
       case AstKind::Continue: fl.cont = true; return JsValue::make_undef();
       case AstKind::TryCatch: {
