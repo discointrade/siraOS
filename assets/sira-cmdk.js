@@ -3,9 +3,11 @@
   'use strict';
 
   function getSiteRoot() {
-    const p = (window.location.pathname || '/').replace(/\/index\.html$/i, '/');
-    const m = p.match(/^(\/siraOS\/)/i);
-    if (m) return m[1];
+    if (window.location.hostname.endsWith('.github.io')) {
+      const p = (window.location.pathname || '/').replace(/\/index\.html$/i, '/');
+      const m = p.match(/^(\/siraOS\/)/);
+      if (m) return m[1];
+    }
     const scripts = document.getElementsByTagName('script');
     for (let i = 0; i < scripts.length; i++) {
       const src = scripts[i].getAttribute('src') || '';
@@ -75,8 +77,8 @@
     const ITEMS = [
       { ic: '⚡', title: 'siraOS 10 Kibo (10.0.7 LTS) — Official Flagship Home', sub: 'Sovereign bare-metal OS, live benchmarks & zero-loss migration', tag: 'Page', href: root },
       { ic: '🧩', title: '106 Native Built-In Apps Showcase', sub: 'Explore pure C++20/GTK4 apps + 65,950+ AppBridge runtime', tag: 'Page', href: root + 'apps/' },
-      { ic: '🛍️', title: 'siraOS Store, Sovereign Hardware & Cloud Suites', sub: 'siraOS Pro, Enterprise, SiraBook Pro, SiraBox & SiraStation', tag: 'Store', href: root + 'pricing/' },
-      { ic: '📐', title: 'Technical Specification & Audit Proof (v10.0 LTS)', sub: 'SiraCore™ C17, SiraEngine™ 1.0, SQOV-1024 & 40/40 QA Gates', tag: 'Specs', href: root + 'siraos/' },
+      { ic: '🛍️', title: 'siraOS Store, Software Suites & SiraDomains', sub: 'siraOS Home, Pro, Workstations, Enterprise 24/7 SLA & Sir A Suites', tag: 'Store', href: root + 'pricing/' },
+      { ic: '📐', title: 'Technical Specification & Original vs. Inherited Diagrams (10.0.7 LTS)', sub: 'Linux 7.0 + siraos_platform.ko, SiraEngine™ 2.0 Tri-Engine, SQOV-1024 & 40/40 QA', tag: 'Specs', href: root + 'siraos/#architecture-provenance' },
       { ic: '🛂', title: 'ONE Passport — Personal OS, PIN Messenger & Live TV', sub: 'Encrypted P2P Voice/Video, eIDAS 2.0 Digital ID & Life+ Toolkit', tag: 'App', href: root + 'one/' },
       { ic: '🤝', title: 'Partner, OEM Preload & Equity Shareholder Portal', sub: 'Apply as a hardware OEM, enterprise reseller, or strategic investor', tag: 'Partner', href: root + 'partners/' },
       { ic: '👤', title: 'Founder Profile — Nosakhare Alex Usiomoifo (Sir A)', sub: 'Chief Operating System Architect · Sir A Studios & NT Network Solutions', tag: 'Founder', href: root + 'founder/' },

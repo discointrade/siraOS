@@ -65,8 +65,9 @@
     if (window.SiraCommerce && typeof window.SiraCommerce.getSiteRoot === 'function') {
       return window.SiraCommerce.getSiteRoot();
     }
-    const p = location.pathname.replace(/^\/siraOS/i, '') || '/';
-    return /^\/(apps|pricing|partners|deck|checkout|founder|siraos|os|account|directory|ecosystem|onepassport|downloads|mobile-app|pulse-mobile|nosakhare-alex-usiomoifo)(\/|$)/i.test(p) ? '../' : './';
+    const isGhPages = location.hostname.endsWith('.github.io');
+    const p = isGhPages ? (location.pathname.replace(/^\/siraOS(?=\/|$)/, '') || '/') : (location.pathname || '/');
+    return /^\/(apps|pricing|partners|deck|checkout|product|cart|founder|siraos|os|account|directory|ecosystem|onepassport|one|downloads|mobile-app|pulse-mobile|nosakhare-alex-usiomoifo|hosting|domains)(\/|$)/i.test(p) ? '../' : './';
   }
 
   function waUrl(text) {
@@ -667,7 +668,7 @@
           <div class="sv-policy-pane" id="svLegalPane-licensing">
             <h4>Proprietary Commercial, Enterprise &amp; OEM Preload Licensing</h4>
             <ul>
-              <li><strong>siraOS Home Edition ($120.99 one-time):</strong> Permanent proprietary retail desktop license with SiraCore™ Hybrid Kernel, Locked Financial Vault Browser, Anti-Cheat Bridge &amp; SiraWork Standard.</li>
+              <li><strong>siraOS Home Edition ($120.99 one-time):</strong> Permanent commercial retail desktop license on Linux 7.0 + siraos_platform.ko, Tri-Engine Browser with Locked Financial Vault, 106 Native Apps &amp; SiraWork Standard.</li>
               <li><strong>siraOS Pro ($199.99) &amp; Pro for Workstations ($219.99):</strong> Permanent commercial workstation licenses bundling up to <strong>$380+ of flagship Sir A suites FREE</strong> (Sir A. Studio, SQOV-1024, PulseStudio 4K, SoundBooster 6ch, SiraWork Pro, ONE Passport Pro &amp; siraCloud 1-Yr).</li>
               <li><strong>siraOS Enterprise 24/7 ($219.99+/seat/yr):</strong> Centralized MDM/UEM fleet governance, &lt;4h zero-day patching, compliance profiles (CIS/NIST/SOC2/HIPAA), paid 99.99%–99.999% SLA &amp; all flagship suites included free.</li>
               <li><strong>Hardware OEM / ODM Factory Preload:</strong> Covers unattended <code>oem-autoinstall.yaml</code> imaging, Secure Boot MOK signing, and commercial volume licensing.</li>
@@ -1244,7 +1245,8 @@
         { k: 'store pricing buy cloud studio pro license suite', title: 'Enter siraOS Official Store & Proprietary Editions', desc: 'Home ($120.99), Pro ($199.99), Workstation ($219.99), Enterprise ($219.99/yr), All-Access ($299.99).', href: `${root}pricing/`, badge: 'LIVE STORE' },
         { k: 'apps 106 native office mail browser gamehub pulsestudio siratrade vision ai', title: 'Explore All 106 Native Built-In C++20/GTK4 Apps', desc: 'Zero Electron · 65,950+ AppPool 7-Runtime Commercial Desktop Suite Bridge.', href: `${root}apps/`, badge: '106 APPS' },
         { k: 'account orders invoices licenses renewals dashboard', title: 'My Sir A Account Dashboard', desc: 'Orders, printable tax invoices, license keys & billing.', href: `${root}account/`, badge: 'ACCOUNT' },
-        { k: 'founder nosakhare sir a bio profile wikidata', title: 'Founder Profile — Nosakhare Alex Usiomoifo (Sir A)', desc: 'Architect of siraOS 10 Kibo (10.0.7 LTS), SiraCore™ Hybrid Kernel & SiraEngine™ 1.0.', href: `${root}founder/`, badge: 'FOUNDER' },
+        { k: 'architecture original inherited gecko cef siraengine diagram provenance', title: 'Architecture Provenance — Original vs. Inherited Diagrams', desc: 'Tri-Engine Browser (Original SiraEngine™ 2.0 + Inherited CEF 158 & Gecko 162) & 4-Layer OS Stack.', href: `${root}siraos/#architecture-provenance`, badge: 'ARCHITECTURE' },
+        { k: 'founder nosakhare sir a bio profile wikidata', title: 'Founder Profile — Nosakhare Alex Usiomoifo (Sir A)', desc: 'Architect of siraOS 10 Kibo (10.0.7 LTS), SiraEngine™ 2.0 (Tri-Engine Browser) & SiraCore™ C17.', href: `${root}founder/`, badge: 'FOUNDER' },
       ];
       const matches = low
         ? catalog.filter(c => (c.k + ' ' + c.title + ' ' + c.desc).toLowerCase().includes(low))

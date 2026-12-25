@@ -98,8 +98,9 @@
   const API_BASE = IS_SAME_ORIGIN_WORKER ? '' : WORKER_ORIGIN;
 
   function getSiteRoot() {
-    const p = location.pathname.replace(/^\/siraOS/i, '') || '/';
-    if (/^\/(apps|pricing|partners|deck|checkout|product|cart|founder|siraos|os|account|directory|ecosystem|onepassport|downloads|mobile-app|pulse-mobile|nosakhare-alex-usiomoifo|hosting)(\/|$)/i.test(p)) {
+    const isGhPages = location.hostname.endsWith('.github.io');
+    const p = isGhPages ? (location.pathname.replace(/^\/siraOS(?=\/|$)/, '') || '/') : (location.pathname || '/');
+    if (/^\/(apps|pricing|partners|deck|checkout|product|cart|founder|siraos|os|account|directory|ecosystem|onepassport|one|downloads|mobile-app|pulse-mobile|nosakhare-alex-usiomoifo|hosting|domains)(\/|$)/i.test(p)) {
       return '../';
     }
     return './';
@@ -931,8 +932,8 @@
 
   // ---------- CENTRALIZED DATABASE STATE (Hydrated Live from data/siraos-db.json) ----------
   const CATALOG = {
-    'siraos-home': { id: 'siraos-home', cat: 'os', name: 'siraOS 10 Kibo — Home Edition', unit: 'one-time · Permanent License', priceUsd: 120.99, badge: 'Retail Standard', badgeClass: 'navy', logo: 'media/brand/sira-os-mark-black.svg', heroImage: 'images/hero/siraos-fullbleed-hero.jpg', desc: 'Proprietary commercial desktop OS with SiraCore™ Hybrid Kernel, 4-Stage Liquid Glass, Locked Financial Vault Browser, Anti-Cheat Bridge & SiraWork Standard Free.' },
-    'siraos-community': { id: 'siraos-home', cat: 'os', hiddenInGrid: true, name: 'siraOS 10 Kibo — Home Edition', unit: 'one-time · Permanent License', priceUsd: 120.99, badge: 'Retail Standard', badgeClass: 'navy', logo: 'media/brand/sira-os-mark-black.svg', heroImage: 'images/hero/siraos-fullbleed-hero.jpg', desc: 'Proprietary commercial desktop OS with SiraCore™ Hybrid Kernel & 94 Core Built-In Apps.' },
+    'siraos-home': { id: 'siraos-home', cat: 'os', name: 'siraOS 10 Kibo — Home Edition', unit: 'one-time · Permanent License', priceUsd: 120.99, badge: 'Retail Standard', badgeClass: 'navy', logo: 'media/brand/sira-os-mark-black.svg', heroImage: 'images/hero/siraos-fullbleed-hero.jpg', desc: 'Commercial desktop OS on Linux 7.0 + siraos_platform.ko + SiraCore™ C17, 4-Stage Liquid Glass, Tri-Engine Browser with Locked Financial Vault, 106 Native Apps & SiraWork Standard Free.' },
+    'siraos-community': { id: 'siraos-home', cat: 'os', hiddenInGrid: true, name: 'siraOS 10 Kibo — Home Edition', unit: 'one-time · Permanent License', priceUsd: 120.99, badge: 'Retail Standard', badgeClass: 'navy', logo: 'media/brand/sira-os-mark-black.svg', heroImage: 'images/hero/siraos-fullbleed-hero.jpg', desc: 'Commercial desktop OS on Linux 7.0 + siraos_platform.ko & 106 Native Built-In Apps.' },
     'siraos-pro': { id: 'siraos-pro', cat: 'os', featured: true, name: 'siraOS 10 Kibo — Pro Edition', unit: 'one-time · $175+ Apps FREE', priceUsd: 199.99, badge: '★ Most Popular', logo: 'media/brand/sira-os-mark-black.svg', heroImage: 'images/paypal-editorial/security-active-desk.jpg', desc: 'Flagship proprietary workstation OS. Includes FREE: SiraWork Pro ($29), PulseStudio 4K ($29), SoundBooster 6ch Core DSP, 1Passport Pro ($19) & siraCloud 1-Yr ($49).' },
     'siraos-workstation': { id: 'siraos-workstation', cat: 'os', featured: true, name: 'siraOS 10 Kibo — Pro for Workstations', unit: 'one-time · $380+ Suites FREE', priceUsd: 219.99, badge: '★ Best Value · Creators', badgeClass: 'gold', logo: 'media/apps/sira-core.svg', heroImage: 'images/lifestyle/hardware-studio.jpg', desc: 'Ultimate creator & engineering OS. Includes FREE: Sir A. Studio AI IDE ($149), SQOV-1024 PQC Vault ($59), PulseStudio 4K + Mobile Pro, SoundBooster 6ch, SiraWork Pro & siraCloud 1-Yr.' },
     'siraos-enterprise-seat': { id: 'siraos-enterprise-seat', cat: 'os', name: 'siraOS Enterprise 24/7 Volume & SLA', unit: '/ seat / year · All Suites FREE', priceUsd: 219.99, badge: 'Enterprise · 24/7 SLA', badgeClass: 'navy', logo: 'media/apps/sechvault-logo.svg', heroImage: 'images/lifestyle/enterprise-team.jpg', desc: 'MDM/UEM fleet control, <4h zero-day patching, CIS/NIST/SOC2/HIPAA compliance, SIEM OCSF/CEF, 99.99% SLA & ALL Sir A Suites included free.' },
