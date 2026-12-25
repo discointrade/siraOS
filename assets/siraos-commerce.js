@@ -2816,7 +2816,7 @@
       { ic: '📄', title: 'SiraWork Office & SiraVaultDB Pro ($29 One-Time)', sub: 'Quill, Ledger, Stage, Canvas, PDF Studio & SQLite WAL', tag: 'Product', href: root + 'product/?id=sirawork-enterprise' },
       { ic: '📈', title: 'siraTrade — 13-Agent Institutional Quant AI Suite ($49/mo)', sub: 'Autonomous multi-agent market analytics & risk guardrails', tag: 'Product', href: root + 'product/?id=trade-starter-monthly' },
       { ic: '🧭', title: 'Sir A. GPS Sovereign Navigation ($79 Lifetime)', sub: 'Private family/fleet map, offline routing & SiraOrbit mesh', tag: 'Product', href: root + 'product/?id=gps-lifetime' },
-      { ic: '📐', title: 'Technical Specification & Audit Proof (v10.0 LTS)', sub: 'SiraCore™ C17, SiraEngine™ 1.0, SQOV-1024 & 40/40 QA Gates', tag: 'Specs', href: root + 'siraos/' },
+      { ic: '📐', title: 'Technical Specification & Original vs. Inherited Diagrams (10.0.7 LTS)', sub: 'Linux 7.0 + siraos_platform.ko, SiraEngine™ 2.0 Tri-Engine, SQOV-1024 & 40/40 QA', tag: 'Specs', href: root + 'siraos/#architecture-provenance' },
       { ic: '🤝', title: 'Partner, OEM Preload & Equity Shareholder Portal', sub: 'Apply as a hardware OEM, enterprise reseller, or strategic investor', tag: 'Partner', href: root + 'partners/' },
       { ic: '👤', title: 'Founder Profile — Nosakhare Alex Usiomoifo (Sir A)', sub: 'Chief Operating System Architect · Sir A Studios & NT Network Solutions', tag: 'Founder', href: root + 'founder/' },
       { ic: '🔐', title: 'My Sir A Account Dashboard', sub: 'Manage licenses, subscriptions, orders, downloads & renewals', tag: 'Account', href: root + 'account/' },
