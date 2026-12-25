@@ -8,7 +8,7 @@
 
 **Created & Architected by [Nosakhare Alex Usiomoifo (Sir A)](https://siraosstudio.com/founder/)** — Founder of **Sir A Studios.** & **NT Network Solutions.** (Benin City heritage · Abuja, Nigeria · Global Operations)
 
-[![Reproducible CI Spec](https://img.shields.io/badge/CI_Audit_Spec-ci%2Frelease--audit.yml-1d4ed8?style=for-the-badge)](./ci/release-audit.yml)
+[![CI Build & Verify](https://github.com/discointrade/siraOS/actions/workflows/release-audit.yml/badge.svg)](https://github.com/discointrade/siraOS/actions/workflows/release-audit.yml)
 [![Official Website](https://img.shields.io/badge/Official_Website-siraosstudio.com-003087?style=for-the-badge)](https://siraosstudio.com/)
 [![Latest Release](https://img.shields.io/badge/Release-siraOS_10_Kibo_(10.0.7_LTS_r333)-15803d?style=for-the-badge)](./docs/REPRODUCIBLE_RC_BUILD_GUIDE.md)
 [![Technical Audit](https://img.shields.io/badge/Technical_Audit-10.0.7_r333-0f766e?style=for-the-badge)](./docs/TECHNICAL_AUDIT_10.0.7_r333.md)
