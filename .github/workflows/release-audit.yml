@@ -102,15 +102,15 @@ jobs:
 
       - name: Generate Reproducible SHA256SUMS.txt & GitHub Step Summary
         run: |
-          sha256sum \
-            dist/siraos-siraengine-linux-x86_64 \
-            dist/sira-standards-test-linux-x86_64 \
-            dist/siraos-siracore-linux-x86_64 \
-            dist/siraos-jit-host-linux-x86_64 \
-            audit/* \
-            benchmarks/* \
-            jit-ui/usr.bin.siraos-jit-host.apparmor \
-            > dist/SHA256SUMS.txt
+          {
+            sha256sum \
+              dist/siraos-siraengine-linux-x86_64 \
+              dist/sira-standards-test-linux-x86_64 \
+              dist/siraos-siracore-linux-x86_64 \
+              dist/siraos-jit-host-linux-x86_64 \
+              jit-ui/usr.bin.siraos-jit-host.apparmor
+            find audit benchmarks -maxdepth 1 -type f | sort | xargs sha256sum
+          } > dist/SHA256SUMS.txt
           {
             echo "## siraOS 10 Kibo — Independent GitHub Actions CI Verification Summary"
             echo ""
