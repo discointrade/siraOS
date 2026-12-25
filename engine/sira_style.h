@@ -224,7 +224,9 @@ inline bool eval_media_query(const std::string& mq, double vp_w, bool dark_mode)
   if (mp != std::string::npos) {
     size_t col = s.find(':', mp);
     if (col != std::string::npos) {
-      double mw = parse_css_length(s.substr(col + 1), 16.0, vp_w, 800.0);
+      size_t endp = s.find(')', col + 1);
+      std::string val = (endp == std::string::npos) ? s.substr(col + 1) : s.substr(col + 1, endp - col - 1);
+      double mw = parse_css_length(val, 16.0, vp_w, 800.0);
       if (mw > 0 && vp_w > mw) return false;
     }
   }
@@ -232,7 +234,9 @@ inline bool eval_media_query(const std::string& mq, double vp_w, bool dark_mode)
   if (mnp != std::string::npos) {
     size_t col = s.find(':', mnp);
     if (col != std::string::npos) {
-      double mnw = parse_css_length(s.substr(col + 1), 16.0, vp_w, 800.0);
+      size_t endp = s.find(')', col + 1);
+      std::string val = (endp == std::string::npos) ? s.substr(col + 1) : s.substr(col + 1, endp - col - 1);
+      double mnw = parse_css_length(val, 16.0, vp_w, 800.0);
       if (mnw > 0 && vp_w < mnw) return false;
     }
   }

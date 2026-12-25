@@ -8,10 +8,12 @@
 
 **Created & Architected by [Nosakhare Alex Usiomoifo (Sir A)](https://siraosstudio.com/founder/)** — Founder of **Sir A Studios.** & **NT Network Solutions.** (Benin City heritage · Abuja, Nigeria · Global Operations)
 
+[![Reproducible CI Spec](https://img.shields.io/badge/CI_Audit_Spec-ci%2Frelease--audit.yml-1d4ed8?style=for-the-badge)](./ci/release-audit.yml)
 [![Official Website](https://img.shields.io/badge/Official_Website-siraosstudio.com-003087?style=for-the-badge)](https://siraosstudio.com/)
-[![Latest Release](https://img.shields.io/badge/Release-siraOS_10_Kibo_(10.0.7_LTS_r333)-15803d?style=for-the-badge)](https://github.com/discointrade/siraOS/releases/tag/v10.0-lts)
+[![Latest Release](https://img.shields.io/badge/Release-siraOS_10_Kibo_(10.0.7_LTS_r333)-15803d?style=for-the-badge)](./docs/REPRODUCIBLE_RC_BUILD_GUIDE.md)
 [![Technical Audit](https://img.shields.io/badge/Technical_Audit-10.0.7_r333-0f766e?style=for-the-badge)](./docs/TECHNICAL_AUDIT_10.0.7_r333.md)
-[![SiraEngine 2.0](https://img.shields.io/badge/SiraEngine_2.0-8%2F8_ASan%2BUBSan_PASS-1d4ed8?style=for-the-badge)](./docs/SIRAENGINE_INDEPENDENCE_ROADMAP.md)
+[![SiraEngine 2.0](https://img.shields.io/badge/SiraEngine_2.0-23%2F23_Standards_%2B_ASan%2BUBSan-1d4ed8?style=for-the-badge)](./docs/SIRAENGINE_STANDARDS_AND_COMPATIBILITY.md)
+[![Public Trial & Known Issues](https://img.shields.io/badge/Public_Trial-Known_Issues_%26_Raw_Benchmarks-b45309?style=for-the-badge)](./docs/PUBLIC_TRIAL_AND_KNOWN_ISSUES.md)
 [![Internal Conformance](https://img.shields.io/badge/Internal_Self--Checks-41%2F41_PASS-059669?style=for-the-badge)](#independent-verification--reproducible-benchmarks)
 [![Ed25519 Sealed](https://img.shields.io/badge/Ed25519_Integrity-184%2F184_Verified-0f766e?style=for-the-badge)](#independent-verification--reproducible-benchmarks)
 

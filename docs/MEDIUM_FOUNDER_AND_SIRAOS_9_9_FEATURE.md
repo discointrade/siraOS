@@ -1,6 +1,6 @@
 > **Historical Archive Notice (v9.9 Era):** This document is preserved as a historical record from the `siraOS 9.9` era. For the current flagship **`siraOS 10 Kibo (10.0.7 LTS · Build r333)`** — including the transparent **Tri-Engine Hybrid Sir A Browser** (`SiraEngine™ 2.0` + upstream `CEF 158` + isolated Mozilla `Gecko 162` Financial Environment), honest Core Shell vs. Active Workstation RAM breakdown, 106-app directory, and reproducible raw hardware benchmarks — see [`README.md`](../README.md), [`docs/ARCHITECTURE_ORIGINAL_VS_INHERITED.md`](./ARCHITECTURE_ORIGINAL_VS_INHERITED.md), and [`docs/INDEPENDENT_VERIFICATION_AND_BENCHMARKS.md`](./INDEPENDENT_VERIFICATION_AND_BENCHMARKS.md).
 
-# Nosakhare Alex Usiomoifo (Sir A): Engineering siraOS 10 Kibo, SiraEngine™ 1.0, SiraCore™ & a Sovereign AI Ecosystem for Humanity
+# Nosakhare Alex Usiomoifo (Sir A): Engineering siraOS 10 Kibo, SiraEngine™ 2.0, SiraCore™ & a Sovereign AI Ecosystem for Humanity
 
 *How a Nigerian operating system architect from Benin City — equal parts kernel builder, post-quantum security engineer, acoustic mastering creator, and author — built a 35/35 QA-certified bare-metal OS scoring 9.91/10 in technical benchmarks alongside the world’s top 6 operating systems.*
 
@@ -10,7 +10,7 @@
 
 **Nosakhare Alex Usiomoifo** — widely known across systems architecture, cybersecurity, creative audio, and technical publishing as **Sir A** — hails from **Benin City, Edo State, Nigeria** (of proud Bini heritage) and directs global engineering operations from **Abuja, Nigeria**.
 
-He is the **Owner, Founder, and Lead Operating System Architect** of **siraOS** (*Sir A Operating System*), creator of the clean-room C++20 **`SiraEngine™ 1.0`** browser core and C17 **`SiraCore™`** sovereign microkernel, and founder of **Sir A Studios.** and **NT Network Solutions.**.
+He is the **Owner, Founder, and Lead Operating System Architect** of **siraOS** (*Sir A Operating System*), creator of the clean-room C++20 **`SiraEngine™ 2.0`** browser core and C17 **`SiraCore™`** sovereign microkernel, and founder of **Sir A Studios.** and **NT Network Solutions.**.
 
 Beyond low-level C++20 and Ring-0 kernel code, Usiomoifo brings a distinctly human, multi-disciplinary craft to computing:
 - **Author & Philosopher:** Writer of *The Path Within: Family, Love, and the Cosmic Way Forward*, blending Bini cultural wisdom, family grounding, and purposeful human advancement.
@@ -24,14 +24,14 @@ Beyond low-level C++20 and Ring-0 kernel code, Usiomoifo brings a distinctly hum
 
 Modern desktop operating systems have grown heavy with ad-driven telemetry, subscription lock-in, and sluggish browser-wrapper shells. **siraOS 10 Kibo (10.0.6 LTS)** was engineered from the ground up as a standalone bare-metal POSIX/Linux workstation, AI-native, and Vulkan gaming OS (`ID=siraos` · `x86_64` & `ARM64` UEFI · **0% Electron** across the shell and compositor), verified live across **30 / 30 automated `siraos-qa` certification gates (`99.9 / 100`)**.
 
-### 1. Independent Browser Engine Technology: `SiraEngine™ 1.0` + Bank-Grade `SiraHyperCore™`
-Instead of relying solely on third-party wrappers, siraOS 10 Kibo (10.0.6 LTS) introduces **`SiraEngine™ 1.0`** (`/usr/bin/siraos-siraengine`, `150 KB`) — a **100% clean-room C++20 browser engine core** verified via `ldd` to contain **zero Chromium, Blink, WebKit, or Gecko linkage**:
+### 1. Independent Browser Engine Technology: `SiraEngine™ 2.0` + Inherited `CEF 158` + Mozilla `Gecko 162` Financial Vault
+Instead of relying solely on third-party wrappers, siraOS 10 Kibo (10.0.6 LTS) introduces **`SiraEngine™ 2.0`** (`/usr/bin/siraos-siraengine`, `150 KB`) — a **100% clean-room C++20 browser engine core** verified via `ldd` to contain **zero Chromium, Blink, WebKit, or Gecko linkage**:
 - **`SiraNet™`**: Native HTTP/2 + TLS 1.3 fetcher with O(1) tracker interception.
 - **`SiraDOM™` & `SiraStyle™`**: Cache-friendly arena HTML5 tokenizer and CSS3 specificity cascade resolver.
 - **`SiraLayout™` & `SiraPaint™`**: 2× Liquid Retina Pango/Cairo native surface rasterizer.
 - **`SiraAI-DOM™`**: Sub-millisecond semantic intelligence extractor (**`0.072–0.094 ms`** headless DOM + CSS + AI-DOM pipeline).
 
-Alongside `SiraEngine™ 1.0`, **Sir A Browser** pairs bank-grade **`SiraHyperCore™`** with zero-interference financial protection verified live on PayPal, Bank of America, Chase, Google, and YouTube — delivering sovereign engine independence without breaking a single real-world website.
+Alongside `SiraEngine™ 2.0`, **Sir A Browser** pairs inherited upstream **Chromium `CEF 158` + Mozilla `Gecko 162` Financial Vault** with zero-interference financial protection verified live on PayPal, Bank of America, Chase, Google, and YouTube — delivering sovereign engine independence without breaking a single real-world website.
 
 ### 2. Sovereign Kernel & Base Layer: Ring-0 `siraos_platform.ko v10.0.0` + `SiraCore™` Microkernel
 - **Production Hardware Base:** Hardened Linux `7.0.0-44-generic` SMP `PREEMPT_DYNAMIC` with 5 custom scheduler & networking patches (EEVDF `sched_autogroup`, TCP `bbr` + `fq`), extended in Ring-0 by the DKMS-built, **PKCS#7 SHA-512 signed** `siraos_platform.ko v10.0.0-sovereign` (`/proc/siraos/kernel_telemetry`, `/proc/siraos/protected_pids`, `/dev/siraos_core`).

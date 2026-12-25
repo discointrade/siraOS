@@ -1,40 +1,58 @@
-name: Build, Verify & Sign siraOS Release
+name: Build, Verify & Sign siraOS Release Candidate
 
 on:
   push:
     branches: [main]
     tags:
       - 'v*'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build-verify-sign:
-    name: Build C17/C++20 Core, Enforce AppArmor & Sign Release
+  verify-siraos-rc:
+    name: Build & Verify SiraEngine 2.0, SiraCore C17, JIT-Host & Audit Suite
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout siraOS Repository
         uses: actions/checkout@v4
 
-      - name: Install Native Build Toolchains (GTK4, Cairo, Curl, nlohmann-json, OpenSSL)
+      - name: Install Native Linux Build Toolchains
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential pkg-config \
-            libgtk-4-dev libcairo2-dev libcurl4-openssl-dev \
-            nlohmann-json3-dev openssl gnupg
+            libgtk-4-dev libcairo2-dev libpango1.0-dev \
+            libgdk-pixbuf-2.0-dev librsvg2-dev \
+            libcurl4-openssl-dev libsqlite3-dev \
+            nlohmann-json3-dev openssl gnupg python3
 
       - name: Verify AppArmor Profile Is Strictly Enforced
         run: |
           grep -q 'flags=(enforce)' jit-ui/usr.bin.siraos-jit-host.apparmor
           ! grep -q 'flags=(complain)' jit-ui/usr.bin.siraos-jit-host.apparmor
-          echo "✓ AppArmor profile verified in strict flags=(enforce) mode."
+          echo "PASS: AppArmor profile verified in strict flags=(enforce) mode."
 
-      - name: Compile & Self-Test SiraCore™ C17 Microkernel (ZKP + Immune Bounds Guard)
+      - name: Compile SiraEngine 2.0 (Clean-Room C++20) & Verify 0% Chromium/Blink/WebKit/Gecko Linkage
         run: |
           mkdir -p dist
+          make -C engine all
+          cp engine/siraos-siraengine dist/siraos-siraengine-linux-x86_64
+          cp engine/sira-standards-test dist/sira-standards-test-linux-x86_64
+          ldd dist/siraos-siraengine-linux-x86_64 | tee dist/siraengine-ldd.txt
+          make -C engine verify-linkage
+          ./dist/siraos-siraengine-linux-x86_64 --self-test --render-png dist/siraengine-selftest.png | tee dist/siraengine-selftest.json
+          test -s dist/siraengine-selftest.png
+
+      - name: Run SiraEngine 2.0 Standards & Compatibility Conformance Suite (23 Tests)
+        run: |
+          ./dist/sira-standards-test-linux-x86_64 --json-out dist/siraengine-standards-report.json
+
+      - name: Compile & Self-Test SiraCore C17 Microkernel Research Core
+        run: |
           gcc -std=c17 -O3 -Wall -Wextra -fstack-protector-strong \
             kernel/sira_microkernel.c kernel/kernel_selftest.c \
             -Ikernel -o dist/siraos-siracore-linux-x86_64
@@ -47,9 +65,10 @@ jobs:
             $(pkg-config --cflags --libs gtk4 cairo libcurl) \
             -o dist/siraos-jit-host-linux-x86_64
           ./dist/siraos-jit-host-linux-x86_64 --self-test | tee dist/jit-host-selftest.json
-          ! ldd dist/siraos-jit-host-linux-x86_64 | grep -iE 'webkit|chromium|blink|electron'
+          ldd dist/siraos-jit-host-linux-x86_64 | tee dist/jit-host-ldd.txt
+          ! grep -iE 'webkit|chromium|blink|electron' dist/jit-host-ldd.txt
 
-      - name: Verify All Python 10.x Daemons & Verification Harness Syntax
+      - name: Verify All Python Daemons & Raw Cross-OS Benchmark Harness
         run: |
           python3 -m py_compile \
             scripts/siraos-neurald \
@@ -61,18 +80,67 @@ jobs:
             scripts/siraos-ai-governor \
             scripts/siraos-driver-hub \
             scripts/siraos-appbridge \
-            benchmarks/siraos-verify-benchmark.py
+            benchmarks/siraos-verify-benchmark.py \
+            benchmarks/siraos-raw-cross-os-benchmark.py
+          python3 benchmarks/siraos-raw-cross-os-benchmark.py --quick --label "github-ubuntu-24.04-baseline" --out-dir dist/ci-raw-benchmark
 
-      - name: Generate Reproducible SHA256SUMS.txt
+      - name: Validate JSON, SPDX SBOM & Metadata Integrity
+        run: |
+          python3 -c '
+          import glob, json
+          for p in sorted(glob.glob("*.json") + glob.glob("*.jsonld") + glob.glob("audit/*.json") + glob.glob("benchmarks/*.json")):
+              with open(p, "r", encoding="utf-8") as f:
+                  json.load(f)
+              print("JSON OK:", p)
+          '
+
+      - name: Generate Reproducible SHA256SUMS.txt & GitHub Step Summary
         run: |
           sha256sum \
+            dist/siraos-siraengine-linux-x86_64 \
+            dist/sira-standards-test-linux-x86_64 \
             dist/siraos-siracore-linux-x86_64 \
             dist/siraos-jit-host-linux-x86_64 \
             audit/* \
             benchmarks/* \
             jit-ui/usr.bin.siraos-jit-host.apparmor \
             > dist/SHA256SUMS.txt
-          cat dist/SHA256SUMS.txt
+          {
+            echo "## siraOS 10 Kibo — Independent GitHub Actions CI Verification Summary"
+            echo ""
+            echo "### 1. SiraEngine 2.0 Standards & Compatibility Conformance"
+            echo '```json'
+            cat dist/siraengine-standards-report.json
+            echo '```'
+            echo "### 2. SiraEngine 2.0 Shared Library Linkage (0% Chromium/Blink/V8/WebKit/Gecko)"
+            echo '```text'
+            cat dist/siraengine-ldd.txt
+            echo '```'
+            echo "### 3. SiraCore C17 Microkernel Research Core Self-Test"
+            echo '```json'
+            cat dist/siracore-selftest.json
+            echo '```'
+            echo "### 4. Raw Ubuntu 24.04 Baseline Telemetry (From This CI Runner)"
+            echo '```json'
+            cat dist/ci-raw-benchmark/raw-benchmark-result.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Public CI Verification Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: siraos-ci-verification-bundle
+          path: |
+            dist/siraengine-ldd.txt
+            dist/siraengine-selftest.json
+            dist/siraengine-selftest.png
+            dist/siraengine-standards-report.json
+            dist/siracore-selftest.json
+            dist/jit-host-selftest.json
+            dist/jit-host-ldd.txt
+            dist/ci-raw-benchmark/raw-benchmark-result.json
+            dist/SHA256SUMS.txt
+          retention-days: 90
 
       - name: GPG Detach-Sign Checksums & Audit Bundle (when GPG_PRIVATE_KEY secret is set)
         env:
@@ -87,9 +155,9 @@ jobs:
               [ -f "$f" ] && gpg --batch --yes --pinentry-mode loopback --passphrase "${GPG_PASSPHRASE:-}" \
                 --detach-sign --armor -o "dist/$(basename "$f").asc" "$f"
             done
-            echo "✓ GPG detached ASCII-armored signatures generated."
+            echo "PASS: GPG detached ASCII-armored signatures generated."
           else
-            echo "ℹ GPG_PRIVATE_KEY secret not configured; skipping CI GPG detach-sign step."
+            echo "INFO: GPG_PRIVATE_KEY secret not configured; skipping CI GPG detach-sign step."
           fi
 
       - name: Publish Verified Binaries & Checksums to GitHub Release (on v* tags)
@@ -97,8 +165,12 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
+            dist/siraos-siraengine-linux-x86_64
+            dist/sira-standards-test-linux-x86_64
             dist/siraos-siracore-linux-x86_64
             dist/siraos-jit-host-linux-x86_64
+            dist/siraengine-selftest.json
+            dist/siraengine-standards-report.json
             dist/siracore-selftest.json
             dist/jit-host-selftest.json
             dist/SHA256SUMS.txt
