@@ -1,25 +1,25 @@
-# siraOS 10 Kibo (10.0.6 LTS) — Flagship Suites & 94-Application Sovereign Catalog
+# siraOS 10 Kibo (`10.0.7 LTS`) — Flagship Suites & First-Party Sovereign Catalog
 
-## 1. siraOS 10 Kibo (10.0.6 LTS) ("Sovereign Living Quartz" · Owner's, Workstation & OEM Edition) (`10.0.0-LTS`)
+## 1. siraOS 10 Kibo (`10.0.7 LTS · Build r325`)
 - **Sector:** Operating Systems & Kernel
-- **Tagline:** 0% Electron C++20/GTK4 2× Liquid Retina XDR OS (0.09 ms compositor), Ring-0 kmod + SiraCore C17 microkernel, SiraEngine 1.0, SQOV-1024 PQC & 94 integrated apps.
-- **Overview:** Standalone POSIX/Linux 7.0 operating system (35/35 siraos-qa PASS · 100/100 · 9.99/10 technical benchmark) featuring 5 custom EEVDF/TCP BBR+fq kernel patches, PKCS#7 SHA-512 signed Ring-0 siraos_platform.ko v10.0.0, clean-room C17 SiraCore™ microkernel (131.5 ns IPC), 0.09 ms partial-present Retina compositor, PSI-aware siraos-oom-guard (0.02% stall), AI-driven siraos-ai-governor + 6/6 SQLite WAL optimizer, LUKS2 + TPM 2.0 + 21 atomic Btrfs subvolumes, Ed25519 140/140 integrity seal, and unattended OEM hardware deployment.
-- **Human Impact:** Delivers macOS-beating compositor fluidity, post-quantum security, zero telemetry, and 94 unified tools for individuals, creators, enterprises, and global hardware OEMs.
+- **Tagline:** Linux 7.0-based POSIX OS with 0% Electron C++20/GTK4 2× Liquid Retina desktop, Ring-0 `siraos_platform.ko` + `SiraCore™` C17 research core, Tri-Engine Sir A Browser (`SiraEngine™ 2.0` + `CEF 158` + Mozilla `Gecko 162`), `SQOV-1024` PQC & 106 native apps.
+- **Overview:** Bare-metal Linux 7.0 workstation OS (`40/40` `siraos-qa` PASS · `183/183` Ed25519+SHA-256 sealed · `237`-pkg SPDX 2.3 SBOM) combining inherited upstream foundations (Linux 7.0, GTK4, OpenSSL 3.5.5, `llama.cpp`, ONNX Runtime, CEF 158, Mozilla Gecko 162) with original Sir A Studios C++20/C17 systems components. See [`ARCHITECTURE_ORIGINAL_VS_INHERITED.md`](./ARCHITECTURE_ORIGINAL_VS_INHERITED.md).
+- **Human Impact:** Delivers smooth compositor fluidity, post-quantum security, zero telemetry, and 106 unified tools for individuals, creators, enterprises, and global hardware OEMs.
 - **Platforms:** Bare-Metal x86_64 UEFI, Bare-Metal ARM64 UEFI, Apple Silicon / Parallels / KVM / QEMU, OEM Preload
 
-## 2. SiraEngine™ 1.0 & Sir A Browser (Sovereign Dual-Core Browser Technology) (`1.0.0 / 10.0.0`)
+## 2. Sir A Browser (`v10.0.7` — Tri-Engine Hybrid) & `SiraEngine™ 2.0` Clean-Room Core
 - **Sector:** Digital Identity, Mail & Communications
-- **Tagline:** 100% clean-room C++20 SiraEngine™ 1.0 (0% Chromium/WebKit linkage · 0.072 ms AI-DOM + 2× Retina Cairo paint) paired with bank-grade SiraHyperCore™.
-- **Overview:** Unites SiraEngine™ 1.0 (/usr/bin/siraos-siraengine — clean-room SiraNet HTTP/2+TLS 1.3 tracker shield, SiraDOM HTML5 arena parser, SiraStyle CSS3 cascade, SiraLayout/SiraPaint 2× Retina Pango/Cairo, and SiraAI-DOM) with bank-grade SiraHyperCore™ zero-interference compatibility verified on PayPal, Bank of America, Chase, Google, and YouTube, plus Chrome MV3 extensions, split view, and Graphite themes.
-- **Human Impact:** Proves independent sovereign browser engine engineering while preserving 100% real-world banking, payment, and web-app reliability.
-- **Platforms:** siraOS Native (/usr/bin/siraos-siraengine, /usr/bin/siraos-hyperengine), macOS, Windows, Linux, Mobile
+- **Tagline:** Original clean-room C++20 `SiraEngine™ 2.0` (`engine/`, `6,460` LOC, `0%` Chromium/Blink/WebKit/Gecko linkage) + inherited Chromium `CEF 158` + permanently locked inherited Mozilla `Gecko 162` Verified Financial Vault.
+- **Overview:** Orchestrated by Sir A Browser's original C++20 native shell & policy router: **Tier 1 (`SiraEngine™ 2.0`, original)** handles fast lightweight reading, tracker-free rendering & `0.072 ms` `SiraAI-DOM`; **Tier 2 (`CEF 158`, inherited Chromium/Blink + V8)** handles complex SPAs, WebGL/WebGPU, Widevine DRM, WebRTC & Chrome MV3 extensions with AI RAM hibernation; **Tier 3 (Mozilla `Gecko 162`, inherited)** is permanently locked (`SIRAOS-BROWSER-VAULT-LOCK-V1`) as the chromeless Verified Financial Vault for PayPal, global banking, 3-D Secure & strict WAF portals.
+- **Human Impact:** Combines transparent original browser-engine R&D (`engine/`) with 100% real-world banking, payment, and web-app reliability.
+- **Platforms:** siraOS Native (`/usr/bin/siraos-siraengine`, `/usr/bin/siraos-hyperengine`), macOS, Windows, Linux, Mobile
 
-## 3. SiraCore™ Microkernel & Ring-0 siraos_platform.ko (v10.0.0-sovereign) (`1.0.0 / 10.0.0`)
+## 3. SiraCore™ C17 Research Microkernel & Ring-0 `siraos_platform.ko`
 - **Sector:** Operating Systems & Kernel
-- **Tagline:** 131.5 ns RT-UI preemptive scheduler, unforgeable 64-bit capability IPC, per-domain quotas & PKCS#7 SHA-512 signed Ring-0 Linux 7.0 module.
-- **Overview:** Zero-dependency C17 sovereign microkernel foundation (/usr/bin/siraos-kernel-selftest) paired with the production DKMS-built, PKCS#7 SHA-512 signed Ring-0 kernel driver siraos_platform.ko exposing live /proc/siraos/kernel_telemetry, CAP_SYS_ADMIN protected PID guards, and /dev/siraos_core.
-- **Human Impact:** Establishes true sovereign kernel-level engineering and real-time UI latency guarantees without sacrificing bare-metal hardware driver support.
-- **Platforms:** siraOS 10 Kibo (10.0.6 LTS) ARM64 & x86_64 UEFI
+- **Tagline:** `109.8 ns` C17 capability-IPC microkernel research core (`kernel/`) paired with PKCS#7 SHA-512 signed Ring-0 Linux 7.0 module `siraos_platform.ko`.
+- **Overview:** Zero-dependency C17 capability-IPC & RT-scheduler research core (`/usr/bin/siraos-kernel-selftest`, standalone verification runtime — does not replace the production Linux 7.0 driver kernel) paired with the production DKMS-built, PKCS#7 SHA-512 signed Ring-0 Linux kernel module `siraos_platform.ko` exposing `/proc/siraos/kernel_telemetry`, protected PID guards, and `/dev/siraos_core`.
+- **Human Impact:** Combines original kernel-level R&D and Ring-0 telemetry with full Linux 7.0 bare-metal hardware driver support.
+- **Platforms:** siraOS 10 Kibo (`10.0.7 LTS`) ARM64 & x86_64 UEFI
 
 ## 4. SiraQuantum OmniVault (SQOV-1024) Post-Quantum Security Bank (`10.0.0`)
 - **Sector:** Cybersecurity, Cloud & Networking
@@ -103,7 +103,7 @@
 - **Tagline:** ONE Pay $cashtag P2P transfers, multi-currency invoicing, and hardware-isolated Web3 vault security.
 - **Overview:** Unites everyday P2P payments, merchant invoicing (Stripe, PayPal, Square, Authorize.Net), and armored multi-chain cold-storage portfolio analytics.
 - **Human Impact:** Bridges global digital commerce and transparent financial custody for creators, freelancers, and businesses.
-- **Platforms:** siraOS Native, Web (sechvault.com), Mobile
+- **Platforms:** siraOS Native, Web (siraosstudio.com), Mobile
 
 ## 16. PulseStudio 4K Creator Pro & Sir A Media Pro DAW (`10.0.0`)
 - **Sector:** Creative Media, Cinema & Audio DSP
@@ -131,7 +131,7 @@
 - **Tagline:** Zero-Trust token-authenticated Continuity, Ed25519 140/140 OS integrity seal, 110 AppArmor profiles, nftables firewall & WireGuard/NordLynx.
 - **Overview:** Defense-in-depth security fabric spanning siraos-integrity (Ed25519+SHA-256), SiraSentinel real-time behavioral EDR + anti-hang self-healer, Sira KeyVault (WebAuthn passkeys & TOTP), TimeVault encrypted backups, Zero-Trust Continuity/SiraDrop, and 120Hz QUIC Remote Desktop.
 - **Human Impact:** Defends families, journalists, engineers, and enterprises against ransomware, supply-chain tampering, and network interception.
-- **Platforms:** siraOS Kernel & Cloud (sechvault.com)
+- **Platforms:** siraOS Kernel & Cloud (siraosstudio.com)
 
 ## 20. siraPhone Mobile Companion & Instant Mobile OTA Hub (`10.0.0`)
 - **Sector:** Mobile, Education & Geo-Navigation
