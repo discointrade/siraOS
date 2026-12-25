@@ -2637,7 +2637,7 @@
     if (!window.__siraPlatformUiLoaded && !document.querySelector('script[src*="siraos-platform-ui.js"]')) {
       window.__siraPlatformUiLoaded = true;
       const uiScript = document.createElement('script');
-      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=13.28`;
+      uiScript.src = `${getSiteRoot()}assets/siraos-platform-ui.js?v=13.29`;
       uiScript.async = true;
       document.body.appendChild(uiScript);
     }

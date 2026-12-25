@@ -11,8 +11,8 @@
     const scripts = document.getElementsByTagName('script');
     for (let i = 0; i < scripts.length; i++) {
       const src = scripts[i].getAttribute('src') || '';
-      if (src.includes('assets/sira-cmdk.js')) {
-        return src.split('assets/sira-cmdk.js')[0] || './';
+      if (src.includes('assets/sira-cmdk.js?v=13.29')) {
+        return src.split('assets/sira-cmdk.js?v=13.29')[0] || './';
       }
     }
     return './';
