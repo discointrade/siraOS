@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "10.0.7-r333-transparent",
+  "measurementType": "RAW_REPRODUCIBLE_LIVE_SYSTEM_TELEMETRY",
+  "disclaimer": "All figures below are raw, unedited hardware/VM measurements collected directly on a booted siraOS 10 Kibo (10.0.7 LTS \u00b7 Build r333) system. Internal conformance checks (41/41) are self-verification gates and are NOT presented as third-party certifications or comparative rankings against macOS/Windows.",
+  "collectedAtUtc": "2026-12-25T19:20:59Z",
+  "environment": {
+    "osPrettyName": "siraOS 10 Kibo (10.0.7 LTS \u00b7 Build r333)",
+    "osBuild": "r333",
+    "kernel": "7.0.0-44-generic",
+    "architecture": "aarch64",
+    "cpuCount": 6,
+    "hostClass": "Parallels ARM64 VM on Apple Silicon (6 vCPU, 12 GB RAM, LUKS2 AES-256-XTS + Btrfs)"
+  },
+  "bootTiming": {
+    "systemdAnalyze": "Startup finished in 9.790s (kernel) + 14.849s (userspace) = 24.639s \ngraphical.target reached after 14.607s in userspace."
+  },
+  "memoryBreakdownMB": {
+    "note": "Core desktop shell/compositor RSS is distinct from total system memory when local LLM, CEF 158 browser, Gecko 162 vault, and multiple native apps are actively running.",
+    "freeMinusM": [
+      "total        used        free      shared  buff/cache   available",
+      "Mem:           11920        7056         623        1736        6626        4864",
+      "Swap:           5960          10        5949"
+    ],
+    "processRssBySubsystem": {
+      "coreShellAndCompositorMB": 387.6,
+      "nativeOsDaemonsMB": 336.3,
+      "localAppEngineMB": 630.4,
+      "apphostWebKitUiMB": 2239.9,
+      "siraHyperCoreCef158MB": 1407.7,
+      "gecko162FinancialIsolationMB": 0.0,
+      "localLlmServerMB": 730.8,
+      "systemAndAudioPlumbingMB": 2691.6
+    }
+  },
+  "cryptography": {
+    "opensslVersion": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+    "aes256Gcm16kMBs": 6013.24,
+    "sha256_16kMBs": 1993.31,
+    "ed25519": {
+      "signPerSec": 25784.8,
+      "verifyPerSec": 11055.0
+    }
+  },
+  "storageSqliteWal": {
+    "bulkInsertRows": 100000,
+    "bulkInsertSec": 0.1269,
+    "bulkRowsPerSec": 788227,
+    "indexedScanMs": 4.12,
+    "matchedRows": 50000
+  },
+  "localOfflineAi": {
+    "ok": true,
+    "model": "sira-slm-qwen2.5-0.5b-q4_k_m.gguf (llama.cpp loopback 127.0.0.1:11435)",
+    "wallSeconds": 1.828,
+    "promptTokens": 51,
+    "completionTokens": 96,
+    "promptTokensPerSec": 177.55,
+    "decodeTokensPerSec": 62.69
+  },
+  "localAppServer": {
+    "ttfbMs": 8.55,
+    "staticChunksVerified": "13/13",
+    "nosniffMimeErrors": 0
+  },
+  "binaryLinkageAudit": {
+    "siraos-siraengine": {
+      "path": "/usr/bin/siraos-siraengine",
+      "sizeBytes": 664672,
+      "linksLibcef": false,
+      "linksWebKit": false,
+      "linksGecko": false,
+      "linksElectron": false
+    },
+    "siraos-wm": {
+      "path": "/usr/bin/siraos-wm",
+      "sizeBytes": 198776,
+      "linksLibcef": false,
+      "linksWebKit": false,
+      "linksGecko": false,
+      "linksElectron": false
+    },
+    "siraos-shell": {
+      "path": "/usr/bin/siraos-shell",
+      "sizeBytes": 2298504,
+      "linksLibcef": false,
+      "linksWebKit": false,
+      "linksGecko": false,
+      "linksElectron": false
+    },
+    "siraos-hyperengine": {
+      "path": "/usr/bin/siraos-hyperengine",
+      "sizeBytes": 2100376,
+      "linksLibcef": true,
+      "linksWebKit": false,
+      "linksGecko": false,
+      "linksElectron": false
+    },
+    "siraos-siracore": {
+      "path": "/usr/bin/siraos-siracore",
+      "sizeBytes": 71568,
+      "linksLibcef": false,
+      "linksWebKit": false,
+      "linksGecko": false,
+      "linksElectron": false
+    }
+  }
+}
