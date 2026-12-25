@@ -16,14 +16,20 @@ jobs:
   verify-siraos-rc:
     name: Build & Verify SiraEngine 2.0, SiraCore C17, JIT-Host & Audit Suite
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Checkout siraOS Repository
         uses: actions/checkout@v4
 
       - name: Install Native Linux Build Toolchains
+        env:
+          DEBIAN_FRONTEND: noninteractive
+          NEEDRESTART_MODE: l
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
+          sudo -E apt-get update -qq
+          sudo -E apt-get install -y -qq --no-install-recommends \
+            -o Dpkg::Options::="--force-confdef" \
+            -o Dpkg::Options::="--force-confold" \
             build-essential pkg-config \
             libgtk-4-dev libcairo2-dev libpango1.0-dev \
             libgdk-pixbuf-2.0-dev librsvg2-dev \
