@@ -1,12 +1,13 @@
-Pillar,siraOS 10 Kibo (10.0.7 LTS),macOS 26 Tahoe,Windows 11 25H2,Ubuntu 26.04,ChromeOS,Fedora 43,FreeBSD 14
-1. Compositor Speed 60 FPS & 4-Stage Liquid Glass,9.9,9.7,8.8,8.7,9.0,8.9,7.5
-2. Visual Craft & Liquid Retina Desktop Polish,9.9,9.8,8.9,8.7,8.5,8.8,6.8
-3. Process Isolation Living Sentinel & Zero-Reload Persistence,10.0,9.6,8.7,9.2,9.4,9.2,9.4
-4. SiraCore Hybrid Kernel Multitasking & Anti-Cheat Bridge,9.9,9.6,9.2,9.3,9.1,9.4,9.5
-5. Global High-Value Threat Defense Rapid Patching & PQC Seal,10.0,9.6,9.0,8.8,9.5,9.2,9.3
-6. Dual-Engine Browser Financial Vault & Bank Compatibility,10.0,9.5,8.9,8.6,9.3,8.6,7.8
-7. AI-First OS Core Offline Inference & Cloud Continuum,10.0,9.0,8.6,6.9,8.2,6.7,5.5
-8. Commercial Desktop Suites (7-Runtime) & 94 Native Apps,9.9,9.5,9.4,8.2,7.9,8.1,6.5
-9. Enterprise MDM/UEM Paid 24/7 SLAs & Atomic Btrfs,10.0,9.5,9.3,8.9,9.1,9.3,9.5
-10. Developer SDK SBOM & Incident Telemetry (OCSF/CEF),10.0,9.8,9.4,9.5,8.0,9.4,8.8
-Overall Verified Technical & Enterprise Score (/10),9.96,9.56,9.02,8.68,8.80,8.76,8.06
+Subsystem,Measured_Value_siraOS_10_0_7_r333,Verification_Tool,Notes
+Cold Boot Total (LUKS2 + Btrfs + Graphical),24.64 s (9.79s kernel + 14.85s userspace),systemd-analyze,ARM64 Parallels VM (6 vCPU / 12 GB RAM)
+Core Desktop RSS (siraos-wm + siraos-shell + Xorg),387.6 MB,ps -eo rss comm args,Loaded 2x Retina session (0% Electron; ~240 MB minimal idle shell baseline)
+Full Active Multi-App + Local LLM + Tri-Engine Browser RAM,7056 MB used / 4864 MB available,free -m,Includes llama.cpp (730.8 MB) + CEF 158 (1407.7 MB) + AppHost/WebKitGTK (2239.9 MB)
+OpenSSL 3.5.5 AES-256-GCM (16 KB),6013.24 MB/s,openssl speed -seconds 1 -evp aes-256-gcm,Raw throughput on live VM
+OpenSSL 3.5.5 SHA-256 (16 KB),1993.31 MB/s,openssl speed -seconds 1 -evp sha256,Raw throughput on live VM
+OpenSSL 3.5.5 Ed25519 Sign / Verify,25784.8 / 11055.0 ops/s,openssl speed -seconds 1 ed25519,Raw throughput on live VM
+SQLite3 WAL Bulk Write / Indexed Scan,788227 rows/s (4.12 ms scan),sqlite3 WAL,100000 inserts in 0.1269 s
+On-Device Offline LLM (Qwen 2.5 0.5B GGUF),177.55 prompt tok/s / 62.69 decode tok/s,127.0.0.1:11435 llama.cpp,0 cloud calls
+SiraEngine 2.0 Standalone Conformance & HTTPS Render,8/8 PASS (Release + ASan+UBSan) / 0.52 ms example.com,siraos-siraengine --conformance-suite,ldd/readelf verified 0% Chromium/CEF/WebKit/Gecko
+SiraCore C17 Experimental Microkernel Selftest,7/7 PASS / 130.1 ns avg IPC-sched (Release) / ASan+UBSan clean,siracore-selftest,Experimental research track (does not replace Linux 7.0 in production)
+Internal Integrity & Conformance,184/184 Ed25519 verified / 41/41 internal checks PASS,siraos-integrity verify && siraos-qa,External third-party audit still pending
+Application Readiness Audit (106 Cataloged Apps),106/106 HTTP 200 smoke (4 native / 7 dedicated / 12 enterprise / 80 modules / 3 wrappers),scripts/siraos-app-smoke-test.py,Comparative subjective 9.91/10 OS score intentionally retired

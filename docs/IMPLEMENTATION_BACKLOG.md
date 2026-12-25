@@ -1,0 +1,19 @@
+# siraOS 10 Kibo — Prioritized Engineering Implementation Backlog
+
+Ordered strictly by production engineering criticality: **Buildability & Boot → Security & Data Integrity → Browser Independence → Hardware Compatibility → Stability & Performance → Application Reliability → AI Integration → Visual Polish**.
+
+| Priority | Domain | Work Item | Current Status | Measurable Completion Gate |
+| :---: | :--- | :--- | :--- | :--- |
+| **P0** | Buildability & Boot | Atomic checksum-verified `.next` deploy + `siraos-apphost` cold-boot port/X11/hydration guards + SW `v333` loopback bypass | **DONE (`r333`)** | Zero blank windows across cold boot & OTA; Gate 41 HTTP JS/CSS MIME check `13/13` PASS |
+| **P0** | Buildability & Boot | Clean-room reproducible ISO build pipeline from source in CI (x86_64 + ARM64) | **IN PROGRESS** | Clean GitHub Actions / local container build produces identical SHA-256 ISO + SPDX SBOM + QEMU boot smoke pass |
+| **P1** | Security & Integrity | Ed25519 `184/184` artifact seal, Zero-Leak Public OTA audit, `SIRAOS-BROWSER-VAULT-LOCK-V1` | **DONE (`r333`)** | `siraos-integrity verify` `184/184` PASS; Zero-Leak audit `0` leaks |
+| **P1** | Security & Integrity | Independent third-party penetration test, ASan/libFuzzer harness for `SiraEngine™` & `SQOV-1024` crypto review | **QUEUED (External)** | Public third-party pen-test report & remediation ledger published in `audit/` |
+| **P2** | Browser Independence | Fix `SiraJS™ 2.0` `AstKind::Return` bug, add external CSS fetching, bounded image cap & `8/8` Release + ASan/UBSan conformance suite | **DONE (`r333`)** | `8/8` Release & ASan/UBSan PASS; `ldd`/`readelf -d` 0% CEF/WebKit/Gecko; real `example.com` rendered standalone |
+| **P2** | Browser Independence | Expand `SiraEngine™ 2.0` to full HTML5 parser spec, CSS Positioning/Stacking Contexts, ES2020+ JS + Promise/Fetch/EventLoop & WPT subset | **NEXT MILESTONE** | >= 75% pass rate on targeted WPT HTML/CSS/DOM suites + interactive rendering of top 25 real websites without CEF |
+| **P2** | Browser Independence | Process-isolated sandbox, WebAssembly, WebRTC & WebAuthn/Passkeys inside `SiraEngine™` to retire CEF 158 & Gecko 162 | **ROADMAP (Phase 3–4)** | Zero CEF/Gecko runtime processes on banking, streaming & SPA test matrix |
+| **P3** | Hardware Compatibility | Independent bare-metal boot & driver verification across 5+ real x86_64/ARM64 machines (Intel, AMD, NVIDIA, Wi-Fi, Sleep/Resume) | **OPEN (Evaluators Invited)** | Signed hardware test logs published in `docs/HARDWARE_COMPATIBILITY_MATRIX.md` |
+| **P4** | Stability & Performance | 72-hour soak test, RSS leak profiling (`valgrind`/ASan), power-loss Btrfs rollback drill & Speedometer 3.0 / JetStream 2 raw runs | **QUEUED** | 72h zero-crash soak + <2% RSS drift + documented crash/power-loss recovery log |
+| **P5** | Application Reliability | Full automated 106-app codebase & HTTP audit (`APPLICATION_READINESS_REPORT_106.md`) | **DONE (`r333`)** | Honest tiering of all 106 apps (`4` native binaries, `7` dedicated surfaces, `12` enterprise, `80` modules, `3` wrappers) |
+| **P5** | Application Reliability | Individual interactive E2E regression tests for all 80 integrated modules & prune/upgrade the 3 catalog wrappers | **IN PROGRESS** | Automated Playwright/WebKitGTK interactive pass/fail ledger for all 106 entries |
+| **P6** | AI Integration | Loopback `llama.cpp` inference verified (`177.6` prompt / `62.7` decode tok/s); add prompt-injection/permission boundary tests | **IN PROGRESS** | Verified offline accuracy, RAM cap enforcement & sensitive-file access guardrails |
+| **P7** | Experimental Kernel | `SiraCore™` C17 ASan/UBSan selftest (`130.1 ns` IPC) → freestanding UEFI `aarch64`/`x86_64` boot in QEMU | **EXPERIMENTAL TRACK** | QEMU freestanding boot to serial shell with real MMU paging (`docs/SIRACORE_PRODUCTION_ROADMAP.md`) |
