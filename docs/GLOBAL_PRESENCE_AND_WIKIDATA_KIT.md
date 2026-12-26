@@ -2,9 +2,19 @@
 
 ---
 
-## 1. Wikidata 1-Click QuickStatements Batch (`Q142464120`–`Q142464122`)
+## 1. Official Live Wiki Articles (GitHub Wiki)
 
-From any unblocked residential/mobile IP, open **https://quickstatements.toolforge.org/** (sign in with your Wikimedia account `Nosausiomoifo` → **New batch** → paste below → **Import V1 commands** → **Run**):
+- **Wiki Home:** https://github.com/discointrade/siraOS/wiki
+- **siraOS (`10.0.7 LTS · Build r333`):** https://github.com/discointrade/siraOS/wiki/siraOS
+- **Nosakhare Alex Usiomoifo (Founder):** https://github.com/discointrade/siraOS/wiki/Nosakhare-Alex-Usiomoifo
+- **NT Network Solutions:** https://github.com/discointrade/siraOS/wiki/NT-Network-Solutions
+- **Sir A Studios:** https://github.com/discointrade/siraOS/wiki/Sir-A-Studios
+
+---
+
+## 2. Wikidata 1-Click QuickStatements Batch (`Q142464119`–`Q142464122`)
+
+Open **https://quickstatements.toolforge.org/**, sign in with your Wikimedia account (`Nosausiomoifo`), click **New batch**, paste the block below, click **Import V1 commands**, and click **Run** (all P-IDs, Q-IDs, and format constraints verified against the live Wikidata API):
 
 ```text
 Q142464120|Den|"Linux-based, local-first AI desktop operating system by Sir A Studios"
@@ -23,6 +33,9 @@ Q142464120|P1414|Q189464|S854|"https://github.com/discointrade/siraOS/blob/main/
 Q142464120|P348|"10.0.7 LTS"|S854|"https://github.com/discointrade/siraOS/releases/tag/v10.0-lts"
 Q142464120|P275|Q13785927|S854|"https://github.com/discointrade/siraOS/tree/main/engine"
 Q142464120|P356|"10.5281/zenodo.25105582"
+Q142464120|P11245|"siraOS_official"
+Q142464120|P2013|"61575120080253"
+Q142464120|P973|"https://github.com/discointrade/siraOS/wiki/siraOS"
 Q142464120|P973|"https://sourceforge.net/projects/siraos/"
 
 Q142464121|Aen|"Sir A"
@@ -41,6 +54,7 @@ Q142464121|P856|"https://siraosstudio.com/founder/"
 Q142464121|P2037|"discointrade"
 Q142464121|P6634|"nosakhare-alex-usiomoifo-sir-a-9aa158101"
 Q142464121|P11245|"siraOS_official"
+Q142464121|P973|"https://github.com/discointrade/siraOS/wiki/Nosakhare-Alex-Usiomoifo"
 
 Q142464119|P31|Q1058914|S854|"https://siraosstudio.com/"
 Q142464119|P112|Q142464121|S854|"https://siraosstudio.com/founder/"
@@ -48,26 +62,29 @@ Q142464119|P17|Q1033|S854|"https://siraosstudio.com/"
 Q142464119|P856|"https://siraosstudio.com/"
 Q142464119|P1056|Q142464120|S854|"https://siraosstudio.com/"
 Q142464119|P2037|"discointrade"
+Q142464119|P11245|"siraOS_official"
+Q142464119|P973|"https://github.com/discointrade/siraOS/wiki/Sir-A-Studios"
 
 Q142464122|P31|Q1058914|S854|"https://siraosstudio.com/"
 Q142464122|P112|Q142464121|S854|"https://siraosstudio.com/founder/"
 Q142464122|P17|Q1033|S854|"https://siraosstudio.com/"
 Q142464122|P856|"https://siraosstudio.com/"
+Q142464122|P2013|"61575120080253"
+Q142464122|P973|"https://github.com/discointrade/siraOS/wiki/NT-Network-Solutions"
 ```
 
 ---
 
-## 2. Priority Global Directories & Coverage Channels (Builds Independent Press Needed for Wikipedia)
+## 3. Priority Global Directories & Coverage Channels
 
 | Channel | URL | Why It Matters | Status / Action |
 |---|---|---|---|
-| **GitHub + Live CI** | https://github.com/discointrade/siraOS | Primary technical proof (`23/23` CI standards tests, `ldd` 0% Blink/Gecko) | **Live & Verified Green** |
-| **SourceForge** | https://sourceforge.net/projects/siraos/ | Major global open-source OS directory (YouTube video + homepage + troves) | **Live** (add Facebook URL once confirmed) |
-| **Wikidata (`Q142464120`–`Q142464122`)** | https://www.wikidata.org/wiki/Q142464120 | Powers Google Knowledge Graph & structured search worldwide | **Ready** (run QuickStatements or retry from non-VPN/unblocked IP) |
+| **GitHub + Live CI + Official Wiki** | https://github.com/discointrade/siraOS/wiki | Primary technical proof (`23/23` CI standards tests, `ldd` 0% Blink/Gecko) + 5 structured Wiki pages | **Live & Verified Green** |
+| **Facebook (NT Network Solutions)** | https://www.facebook.com/profile.php?id=61575120080253 | Complete brand profile, cover, founder portrait, HD showcase posts & 4K walkthrough | **Live & Verified** |
+| **SourceForge** | https://sourceforge.net/projects/siraos/ | Major global open-source OS directory (YouTube video + homepage + troves) | **Live** (complete Cloudflare check to add Facebook link & mirror Wiki) |
+| **Wikidata (`Q142464119`–`Q142464122`)** | https://www.wikidata.org/wiki/Q142464120 | Powers Google Knowledge Graph & structured search worldwide | **Partially Live** (`Q142464120` has 4 core claims; run QuickStatements batch above to complete all 4 entities) |
 | **DistroWatch Waiting List** | https://distrowatch.com/dwres.php?resource=submit | #1 global Linux/BSD OS directory; triggers independent reviewer testing | Copy ready in `docs/DISTROWATCH_SUBMISSION_ENTRY.md` |
-| **AlternativeTo** | https://alternativeto.net/manage-apps/ | High-ranking global software discovery (list as alternative to Ubuntu/Fedora/macOS) | Submit with `https://siraosstudio.com/` & `https://github.com/discointrade/siraOS` |
-| **Open Hub (Black Duck)** | https://openhub.net/p/new | Independently indexes C++/C/Python LOC & commit history for global credibility | Add `https://github.com/discointrade/siraOS` |
-| **Hacker News (Show HN)** | https://news.ycombinator.com/submit | Reaches senior kernel/browser engineers — lead with `SiraEngine 2.0` (`6,460` LOC C++20) + CI proof | Lead with honest engineering & `engine/` source |
-| **OSNews / Phoronix / LWN Tips** | `docs/PRESS_SUBMISSION_PHORONIX_LWN_DISTROWATCH.md` | Independent tech journalism = exact citations required for English Wikipedia `WP:NSOFT` | Send after full x86_64 live ISO is downloadable |
+| **AlternativeTo** | https://alternativeto.net/manage-apps/ | High-ranking global software discovery | Submit with `https://siraosstudio.com/` & `https://github.com/discointrade/siraOS` |
+| **Open Hub (Black Duck)** | https://openhub.net/p/new | Independently indexes C++/C/Python LOC & commit history | Add `https://github.com/discointrade/siraOS` |
+| **OSNews / Phoronix / LWN Tips** | `docs/PRESS_SUBMISSION_PHORONIX_LWN_DISTROWATCH.md` | Independent tech journalism = exact citations required for English Wikipedia `WP:NSOFT` / `WP:NBIO` | Send once full x86_64 live ISO is downloadable |
 | **Product Hunt** | https://www.producthunt.com/posts/new | Global creator/developer launch traffic | Launch with 4K YouTube demo (`https://youtu.be/d1kIfgESVk4`) |
-| **YouTube, LinkedIn, Medium, Facebook** | `@siraOS_official`, LinkedIn, `@alexnosaalex` | Sync all About/Bio fields to canonical `10.0.7 LTS · Build r333` & `https://siraosstudio.com/` | Update bios + pin GitHub CI & Architecture Provenance links |

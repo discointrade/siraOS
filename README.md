@@ -16,7 +16,7 @@
 [![Public Trial & Known Issues](https://img.shields.io/badge/Public_Trial-Known_Issues_%26_Raw_Benchmarks-b45309?style=for-the-badge)](./docs/PUBLIC_TRIAL_AND_KNOWN_ISSUES.md)
 [![Internal Conformance](https://img.shields.io/badge/Internal_Self--Checks-41%2F41_PASS-059669?style=for-the-badge)](#independent-verification--reproducible-benchmarks)
 [![Ed25519 Sealed](https://img.shields.io/badge/Ed25519_Integrity-184%2F184_Verified-0f766e?style=for-the-badge)](#independent-verification--reproducible-benchmarks)
-[![SourceForge Wiki](https://img.shields.io/badge/Wiki-SourceForge_siraOS_Wiki-FF6600?style=for-the-badge)](https://sourceforge.net/p/siraos/wiki/Home/)
+[![Official Wiki](https://img.shields.io/badge/Official_Wiki-siraOS_%7C_Founder_%7C_NT_Network-2563eb?style=for-the-badge)](https://github.com/discointrade/siraOS/wiki)
 [![Wikidata siraOS](https://img.shields.io/badge/Wikidata_siraOS-Q142464120-006699?style=for-the-badge)](https://www.wikidata.org/wiki/Q142464120)
 [![Wikidata Founder](https://img.shields.io/badge/Wikidata_Founder-Q142464121-006699?style=for-the-badge)](https://www.wikidata.org/wiki/Q142464121)
 [![Wikidata NT Network Solutions](https://img.shields.io/badge/Wikidata_NT_Network-Q142464122-006699?style=for-the-badge)](https://www.wikidata.org/wiki/Q142464122)
