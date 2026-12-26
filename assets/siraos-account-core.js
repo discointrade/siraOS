@@ -473,7 +473,7 @@
         buildTag: 'r325-kibo-lts',
         channel: 'general-stable',
         headline: 'siraOS 10 Kibo — 10.0.7 LTS',
-        changelog: 'Native C++20/GTK4 compositor, SoundBooster Pro 6ch Studio DSP, SiraEngine 1.0 browser, Universal Clipboard, Native Trash, IP Mentor & SQOV-1024 Post-Quantum Vault.',
+        changelog: 'Native C++20/GTK4 compositor, SoundBooster Pro 6ch Studio DSP, SiraEngine 2.0 browser, Universal Clipboard, Native Trash, IP Mentor & SQOV-1024 Post-Quantum Vault.',
         domains: {
           appWindowDefaults: true,
           wallpapers: true,

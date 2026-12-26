@@ -208,7 +208,7 @@ def collect_hardware_capabilities() -> dict[str, Any]:
 
 
 def verify_dual_engine_and_hybrid_kernel() -> dict[str, Any]:
-    # 1. Clean-room SiraEngine 1.0 check
+    # 1. Clean-room SiraEngine 2.0 check
     rc1, se_out, _ = sh(["/usr/bin/siraos-siraengine", "--self-test", "--no-render"], timeout=8)
     se_json = json.loads(se_out) if rc1 == 0 and se_out.startswith("{") else {}
     rc2, ldd_out, _ = sh(["ldd", "/usr/bin/siraos-siraengine"], timeout=5)
@@ -236,7 +236,7 @@ def verify_dual_engine_and_hybrid_kernel() -> dict[str, Any]:
 
     return {
         "browserDualEngine": {
-            "architecture": "Dual-Engine Sovereign Browser + Verified Financial Vault (SiraEngine 1.0 Clean-Room C++20 + SiraHyperCore CEF 158 + Locked Embedded Native Gecko 162 Financial Vault)",
+            "architecture": "Tri-Engine Hybrid Sir A Browser + Locked Verified Financial Vault (SiraEngine 2.0 Clean-Room C++20 + SiraHyperCore CEF 158 + Locked Embedded Native Gecko 162 Financial Vault)",
             "verifiedFinancialVaultLock": vault_json,
             "siraEngineCleanRoom": {
                 "binaryPath": "/usr/bin/siraos-siraengine",
@@ -559,7 +559,7 @@ def main() -> None:
 ## 2. Transparent Dual-Engine Browser & Hybrid Kernel Architecture
 
 1. **Dual-Engine Sovereign Browser (Sir A Browser):**
-   - **`SiraEngine™ 1.0` (Clean-Room C++20):** `{arch['browserDualEngine']['siraEngineCleanRoom']['binarySizeBytes']}` bytes, `ldd` verified **0% Chromium/WebKit/Gecko linkage** (`{arch['browserDualEngine']['siraEngineCleanRoom']['zeroChromiumWebKitLinkage']}`), DOM+CSS+Tracker-Shield in **`{arch['browserDualEngine']['siraEngineCleanRoom']['engineCoreTotalMs']} ms`** — powers hardened zero-JS reader mode, O(1) tracker blocking, and offline MHTML vaulting.
+   - **`SiraEngine™ 2.0` (Clean-Room C++20):** `{arch['browserDualEngine']['siraEngineCleanRoom']['binarySizeBytes']}` bytes, `ldd` verified **0% Chromium/WebKit/Gecko linkage** (`{arch['browserDualEngine']['siraEngineCleanRoom']['zeroChromiumWebKitLinkage']}`), DOM+CSS+Tracker-Shield in **`{arch['browserDualEngine']['siraEngineCleanRoom']['engineCoreTotalMs']} ms`** — powers hardened zero-JS reader mode, O(1) tracker blocking, and offline MHTML vaulting.
    - **`SiraHyperCore` (Isolated Multi-Process CEF 158 / Blink + V8 + BoringSSL):** Active (`{arch['browserDualEngine']['siraHyperCoreStandards']['isolatedProcessesRunning']}` isolated processes, IPC socket active=`{arch['browserDualEngine']['siraHyperCoreStandards']['ipcSocketActive']}`) — guarantees **100% modern web compatibility** (banking, PayPal, WebGL, WebAssembly, SPAs) without Electron bloat.
 2. **Hybrid Sovereign Kernel Stack:**
    - **Linux `{arch['hybridKernel']['linuxRelease']}` LTS** (`TCP={arch['hybridKernel']['tcpCongestion']}`) + 5 custom EEVDF/BBR/lockdown patches + signed Ring-0 `siraos_platform.ko` — guarantees **100% bare-metal hardware/driver compatibility** across x86_64 & ARM64 (Intel, AMD, NVIDIA, Wi-Fi 7 MLO, PipeWire, LVFS).
