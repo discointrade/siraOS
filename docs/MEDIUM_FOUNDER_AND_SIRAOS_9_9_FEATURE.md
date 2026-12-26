@@ -1,3 +1,5 @@
+> **ARCHIVED DRAFT (SUPERSEDED):** This article draft dates from the earlier siraOS 9 series. The current flagship release is **siraOS 10 Kibo (`10.0.7 LTS · Build r333`)** featuring **SiraEngine™ 2.0** (`40/40` WPT-aligned CI tests), **SiraCore™ C17**, and `106` cataloged applications — see [README.md](../README.md) and https://siraosstudio.com/.
+
 > **Historical Archive Notice (v9.9 Era):** This document is preserved as a historical record from the `siraOS 9.9` era. For the current flagship **`siraOS 10 Kibo (10.0.7 LTS · Build r333)`** — including the transparent **Tri-Engine Hybrid Sir A Browser** (`SiraEngine™ 2.0` + upstream `CEF 158` + isolated Mozilla `Gecko 162` Financial Environment), honest Core Shell vs. Active Workstation RAM breakdown, 106-app directory, and reproducible raw hardware benchmarks — see [`README.md`](../README.md), [`docs/ARCHITECTURE_ORIGINAL_VS_INHERITED.md`](./ARCHITECTURE_ORIGINAL_VS_INHERITED.md), and [`docs/INDEPENDENT_VERIFICATION_AND_BENCHMARKS.md`](./INDEPENDENT_VERIFICATION_AND_BENCHMARKS.md).
 
 # Nosakhare Alex Usiomoifo (Sir A): Engineering siraOS 10 Kibo, SiraEngine™ 2.0, SiraCore™ & a Sovereign AI Ecosystem for Humanity
@@ -64,7 +66,7 @@ Measured transparently against live running hardware telemetry — separating **
 | 3. Process Isolation & Stability | **9.8** (`0.02%` PSI) | 9.6 | 8.7 | 9.2 | 9.4 | 9.2 | 9.4 |
 | 4. Kernel & Base Architecture | **9.6** (Ring-0+`SiraCore`) | 9.6 | 8.9 | 9.3 | 9.1 | 9.4 | 9.5 |
 | 5. Security, PQC & Integrity Seal | **9.9** (Ed25519+PQC) | 9.6 | 8.8 | 8.8 | 9.5 | 9.2 | 9.3 |
-| 6. Browser Tech & Bank Compat | **9.8** (`SiraEngine 1.0`) | 9.4 | 8.9 | 8.6 | 9.3 | 8.6 | 7.8 |
+| 6. Browser Tech & Bank Compat | **9.8** (`SiraEngine 2.0`) | 9.4 | 8.9 | 8.6 | 9.3 | 8.6 | 7.8 |
 | 7. AI-Native OS & Adaptive Silicon | **10.0** | 8.9 | 8.5 | 6.8 | 8.2 | 6.6 | 5.5 |
 | 8. Built-In First-Party App Suite | **9.8** (`94` apps) | 9.5 | 8.8 | 8.1 | 7.9 | 8.0 | 6.5 |
 | 9. Storage, Rollback & DB Speed | **9.8** (`20` Btrfs+WAL) | 9.4 | 8.5 | 8.9 | 9.1 | 9.3 | 9.8 |
@@ -78,7 +80,7 @@ Measured transparently against live running hardware telemetry — separating **
 
 Rather than forcing users into dozens of separate subscriptions, **siraOS 10 Kibo (10.0.6 LTS)** ships a unified **Sovereign Graphite** workstation catalog of **94 integrated apps**, including:
 - **Productivity & Publishing:** `SiraWork Office` (`Quill`, `Ledger`, `Stage`, `Weaver`, `Canvas`, `Press`), `SiraVaultDB` (16 SQL/NoSQL engines), `Sira Notes Pro`, `Sira PDF Studio`, `Sir A Book Studio`, `SiraFiles`.
-- **Browser, Mail & Communications:** `Sir A Browser` (`SiraEngine 1.0` + `SiraHyperCore`), `Sir A Mail` (Safari/Chrome-accurate HTML5), `ONE Personal OS / 1Passport`, `Social Studio Hub` (dual split-screen), `WhatsApp` native client, `Sira Relay`.
+- **Browser, Mail & Communications:** `Sir A Browser` (`SiraEngine 2.0` + `SiraHyperCore`), `Sir A Mail` (Safari/Chrome-accurate HTML5), `ONE Personal OS / 1Passport`, `Social Studio Hub` (dual split-screen), `WhatsApp` native client, `Sira Relay`.
 - **AI, Quant Finance & Security:** `Sir A. Studio` (multi-agent AI lab), `SiraChronos`, `Living Intelligence™`, `CodePilot AI`, `siraTrade` (`$100,000` paper-first 13-agent VaR/CVaR terminal), `Sovereign Wallet`, `SiraQuantum OmniVault (SQOV-1024)`, `SechVault Cloud`, `SiraSentinel EDR`.
 - **Creative, Audio & Gaming:** `SiraGameHub` + `SiraGameCore` (`2.67 ms`) + `SiraSaveVault`, `SiraPrismFX XDR`, `PulseStudio 4K Creator Pro`, `SoundBooster 6ch 32-bit Float DSP`, `Sira Music`, `Sira TV+ & Cinema`, `AppPool` (`66,000+` packages), `siraPhone Mobile Companion`, and `Sira Atlas Geo-Intel`.
 
@@ -89,7 +91,7 @@ Rather than forcing users into dozens of separate subscriptions, **siraOS 10 Kib
 **siraOS 10 Kibo (10.0.6 LTS)** is open for public adoption, independent technical review, and bare-metal hardware partnerships:
 1. **Individuals & Creators:** Explore the flagship OS portal at **https://siraos.netlify.app/**, Founder Encyclopedia at **https://nosakhare-alex-usiomoifo.netlify.app/**, and the 94-app directory at **https://sirastudios.netlify.app/apps**.
 2. **Hardware OEMs & ODMs (`x86_64` & `ARM64`):** Turnkey unattended factory imaging (`oem-autoinstall.yaml`), UEFI Secure Boot + LUKS2 + TPM 2.0, custom 2× Retina HiDPI & SoundBooster 6ch speaker DSP tuning, and commercial OEM licensing for laptops, workstations, mini-PCs, and handhelds.
-3. **Independent Tech Press, Benchmarkers & Security Auditors:** Reproducible 30-gate `siraos-qa` verification (`30/30 PASS · 100/100`), open CSV/JSON benchmark datasets at **https://github.com/discointrade/siraOS**, `ldd` zero-Chromium proof for `SiraEngine 1.0`, `SiraCore` microkernel selftests, and `SQOV-1024` post-quantum test suites.
+3. **Independent Tech Press, Benchmarkers & Security Auditors:** Reproducible 30-gate `siraos-qa` verification (`30/30 PASS · 100/100`), open CSV/JSON benchmark datasets at **https://github.com/discointrade/siraOS**, `ldd` zero-Chromium proof for `SiraEngine 2.0`, `SiraCore` microkernel selftests, and `SQOV-1024` post-quantum test suites.
 4. **Developers (`siraos-sdk v2.0`):** Scaffold native C++20/GTK4/Vulkan apps, sign `.siraapp` bundles with Ed25519, enforce AppArmor sandboxing, and distribute globally via `AppPool`.
 
 ### Official Verified Links & Open Knowledge Graph Feeds

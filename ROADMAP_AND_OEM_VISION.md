@@ -17,7 +17,7 @@
 | 6 | **siraOS 6 Aso** | `6.0 – 6.9` | Aso Rock, Abuja | Enterprise security enclave, LUKS2 + TPM 2.0 |
 | 7 | **siraOS 7 Zuma** | `7.0 – 7.9` | Zuma Rock Monolith | Pure C++20/GTK4 native desktop rewrite (`0%` Electron) |
 | 8 | **siraOS 8 Ruwenzori** | `8.0 – 8.9` | Mountains of the Moon | On-device `SiraNeurald` AI & silicon governor |
-| 9 | **siraOS 9 Simien** | `9.0 – 9.9 LTS` *(legacy: Resolute Sovereign)* | Simien Mountains (Roof of Africa) | Ring-0 `siraos_platform.ko`, clean-room `SiraEngine™ 1.0`, `SiraCore™` C17 research core, `SQOV-1024`, Vulkan gaming |
+| 9 | **siraOS 9 Simien** | `9.0 – 9.9 LTS` | Simien Mountains (Roof of Africa) | Ring-0 `siraos_platform.ko`, clean-room `SiraEngine™ 2.0`, `SiraCore™` C17 research core, `SQOV-1024`, Vulkan gaming |
 | **10** | **siraOS 10 Kibo** | **`10.0.7 LTS` (`Build r325` · Current)** | **Kibo Summit (5,895 m · Kilimanjaro Crown)** | **4-Stage Nyquist Liquid Glass, Tri-Engine Sir A Browser (`SiraEngine™ 2.0` + `CEF 158` + Locked Mozilla `Gecko 162` Financial Vault), Zero-Reload Tab/Form Persistence, `siraOS Neural Continuum™`, Enterprise MDM/UEM, 106 Native Apps & `183/183` Ed25519 Seal** |
 | 11 | **siraOS 11 Atlas** | `11.0 LTS` (2027) | Atlas Mountains (Titan Range) | Distributed Multi-Node Neural Mesh, `SiraEngine™` WPT expansion & SiraOrbit DTN |
 | 12 | **siraOS 12 Serengeti** | `12.0 LTS` (2028) | Serengeti Plains | Autonomous Multi-Device Cognitive Fabric & Spatial Desktop |

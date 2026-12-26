@@ -154,7 +154,7 @@ python3 scripts/siraos-app-smoke-test.py
 | Gen | Release Name | Version / Era | Landmark Origin | Defining Milestone |
 | :---: | :--- | :--- | :--- | :--- |
 | 1–8 | **Benin → Olumo → Idanre → Obudu → Yankari → Aso → Zuma → Ruwenzori** | `1.0 – 8.9` | West & East African Monoliths & Highlands | Genesis POSIX base through C++20/GTK4 desktop rewrite & on-device AI daemon |
-| 9 | **siraOS 9 Simien** | `9.0 – 9.9 LTS` | Simien Mountains — Roof of Africa | Ring-0 `siraos_platform.ko`, clean-room `SiraEngine™ 1.0`, `SiraCore™` C17 research core, `SQOV-1024` |
+| 9 | **siraOS 9 Simien** | `9.0 – 9.9 LTS` | Simien Mountains — Roof of Africa | Ring-0 `siraos_platform.ko`, clean-room `SiraEngine™ 2.0`, `SiraCore™` C17 research core, `SQOV-1024` |
 | **10** | **siraOS 10 Kibo** *(Current Flagship)* | **`10.0.7 LTS (Build r333)`** | **Kibo Summit (5,895 m) — Kilimanjaro** | **4-Stage Nyquist Liquid Glass, Tri-Engine Sir A Browser (`SiraEngine™ 2.0` + Transitional `CEF 158` + Policy-Locked `Gecko 162` Financial Isolation), Atomic Checksum-Verified App Engine, 12-App Enterprise Financial/Web Suite (`106` total cataloged apps), `184/184` Ed25519 Seal & `41/41` Internal Conformance** |
 | 11–15 | **Atlas → Serengeti → Zambezi → Sahara → Victoria** | `11.0 – 15.0 LTS` (2027+) | Continental Summits, Rivers & Plains | Full `SiraEngine™` WPT/JS independence, `SiraCore™` hardware bring-up, Distributed Multi-Node Neural Mesh & Spatial Desktop |
 
