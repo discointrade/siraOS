@@ -1,7 +1,10 @@
 # siraOS 10 Kibo (10.0.7 LTS · Build r333) — Authoritative Technical Summary
 
 > Official Portal: https://siraosstudio.com/
-> GitHub Repository: https://github.com/discointrade/siraOS
+> GitHub Repository & Live CI: https://github.com/discointrade/siraOS
+> Official GitHub Wiki: https://github.com/discointrade/siraOS/wiki
+> SourceForge Project & Wiki: https://sourceforge.net/projects/siraos/ · https://sourceforge.net/p/siraos/wiki/Home/
+> Official YouTube & Facebook: https://www.youtube.com/@siraOS_official · https://www.facebook.com/profile.php?id=61575120080253
 > Official Release & ISO: https://github.com/discointrade/siraOS/releases/tag/v10.0-lts
 > Founder: Nosakhare Alex Usiomoifo (Sir A) — Sir A Studios. & NT Network Solutions. (Benin City heritage · Abuja, Nigeria · Global Operations)
 > Wikidata: siraOS (Q142464120) · Founder (Q142464121) · Sir A Studios (Q142464119) · NT Network Solutions (Q142464122) · Zenodo DOI: 10.5281/zenodo.25105582
@@ -11,10 +14,11 @@
 siraOS 10 Kibo (10.0.7 LTS · Build r333) combines original systems engineering by Sir A Studios / NT Network Solutions with explicitly credited upstream open-source foundations:
 
 - **Kernel Layer:** Inherited upstream Linux 7.0 (`7.0.0-44-generic` SMP PREEMPT_DYNAMIC) with 5 Sir A EEVDF/BBR+fq patches + original PKCS#7-signed Ring-0 module (`siraos_platform.ko`) + standalone C17 `SiraCore™` microkernel research core (`kernel/sira_microkernel.c`; does not replace Linux in production).
-- **Desktop & Applications:** Original C++20/GTK4 compositor (`siraos-wm`, 4-Stage Nyquist Liquid Glass), desktop shell (`siraos-shell`, 0% Electron), native app host (`siraos-apphost`, over GTK4/WebKitGTK 6.0), and 106 cataloged applications including the 12-app Enterprise Financial & Web Hosting Suite (`siraHost Studio`, `siraBank Core`, `siraBooks Pro`, `siraLedger Vault`, `siraPay Network`, `siraCompliance Desk`, `siraAudit Studio`, `siraBranch Ops`, `siraPOS Enterprise`, `siraDevice Center`, `siraDocs Intelligence`, `siraCommand AI`), plus 7-runtime `siraos-appbridge`.
+- **Desktop & Applications:** Original C++20/GTK4 compositor (`siraos-wm`, 4-Stage Nyquist Liquid Glass), desktop shell (`siraos-shell`, 0% Electron), native app host (`siraos-apphost`), and 106 cataloged applications (`4` compiled native binaries, `7` dedicated app surfaces, `12` enterprise suite apps, `80` integrated workspace modules, `3` external bridges).
+- **Third-Party Software & Gaming Compatibility (`siraos-appbridge` + `SiraGameHub`):** Supports 7 runtimes totaling `65,950+` installable packages — Debian/Ubuntu APT `.deb`, Flathub Flatpak, AppImage, Podman/Distrobox containers, Windows desktop & Vulkan 1.4/DXVK/VKD3D gaming via Wine/Proton/Box64 (`SiraGameHub` + Btrfs CoW `SiraSaveVault`), and Android LXC packages. *(Honest limitation: as a Linux-based OS, Windows-only Ring-0 anti-cheat titles whose publishers explicitly block Linux kernels remain platform-restricted.)*
 - **Sir A Browser — Tri-Engine Hybrid Architecture (0% Electron):**
   Sir A Browser as a complete product is NOT independent of Chromium or Gecko and is NOT a "dual-engine" browser. It coordinates three engines under an original C++20/X11 native shell & policy router:
-  1. **Original `SiraEngine™ 2.0`** (`engine/`, 6,460 LOC Apache-2.0 C++20): clean-room lightweight rendering & `SiraAI-DOM` core (`ldd` confirms `siraos-siraengine` itself links 0% Chromium/Blink/WebKit/Gecko).
+  1. **Original `SiraEngine™ 2.0`** (`engine/`, 6,460+ LOC Apache-2.0 C++20): clean-room lightweight rendering, ECMAScript & `SiraAI-DOM` core (`ldd` confirms `0%` Chromium/Blink/WebKit/Gecko linkage; `40/40` WPT-aligned, JS & security/fuzzing tests passing live in GitHub Actions CI).
   2. **Inherited `CEF 158`** (Chromium `158.0.8127.108` — Blink + V8) inside `siraos-hyperengine` for modern SPAs, WebGL, DRM, WebRTC, and MV3 extensions.
   3. **Inherited Mozilla `Gecko 162` Isolated Financial Environment (`SIRAOS-BROWSER-VAULT-LOCK-V1`)**: chromeless policy-locked profile with zero script injection for PayPal, banking, 3-D Secure, and strict WAF sites. Internally Ed25519 binary-integrity verified; pending formal external banking/SOC 2 third-party certification.
 - **Offline Local AI:** Original `SiraHyperCore™` / `SiraNeurald` / `SiraChronos` orchestration over upstream `llama.cpp` (loopback `127.0.0.1:11435`), Ollama, and ONNX Runtime 1.23.
