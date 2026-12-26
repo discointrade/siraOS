@@ -179,6 +179,42 @@ int main(int argc, char** argv) {
     return lead != nullptr && lead->text_content() == "First" && all_li.size() == 2;
   });
 
+  run_test(results, "HTML-06", "HTML5 & DOM", "WPT HTML comments & doctype excluded from visible text", [](std::string& d) {
+    auto root = parse_html_fragment("<!DOCTYPE html><div>Before<!-- hidden comment <b>not tag</b> -->After</div>");
+    auto div = dom_find_tag(root, "div");
+    std::string txt = div ? div->text_content() : "";
+    d = "text='" + txt + "'";
+    return div && txt.find("Before") != std::string::npos && txt.find("After") != std::string::npos &&
+           txt.find("hidden") == std::string::npos && dom_find_tag(root, "b") == nullptr;
+  });
+
+  run_test(results, "HTML-07", "HTML5 & DOM", "Deeply nested DOM stress resilience (120 nested divs)", [](std::string& d) {
+    std::string html;
+    for (int i = 0; i < 120; ++i) html += "<div>";
+    html += "<span id='deep'>ok</span>";
+    for (int i = 0; i < 120; ++i) html += "</div>";
+    size_t nodes = 0;
+    auto root = parse_html_fragment(html, &nodes);
+    auto leaf = dom_get_element_by_id(root, "deep");
+    d = "nodes=" + std::to_string(nodes) + " leaf=" + (leaf ? leaf->text_content() : "null");
+    return nodes >= 120 && leaf && leaf->text_content() == "ok";
+  });
+
+  run_test(results, "HTML-08", "HTML5 & DOM", "Malformed & mismatched end-tag error recovery", [](std::string& d) {
+    auto root = parse_html_fragment("<div id='wrap'><p><b>Bold text</div></span><section id='after'>Clean</section>");
+    auto wrap = dom_get_element_by_id(root, "wrap");
+    auto after = dom_get_element_by_id(root, "after");
+    d = "wrap=" + std::string(wrap ? "ok" : "null") + " after='" + (after ? after->text_content() : "null") + "'";
+    return wrap != nullptr && after != nullptr && after->text_content() == "Clean";
+  });
+
+  run_test(results, "HTML-09", "HTML5 & DOM", "Double-quoted, single-quoted, unquoted & boolean attributes", [](std::string& d) {
+    auto root = parse_html_fragment("<input id=\"f1\" name='email' type=email disabled data-k=\"a=b\">");
+    auto inp = dom_get_element_by_id(root, "f1");
+    d = "name='" + (inp ? inp->attr("name") : "") + "' type='" + (inp ? inp->attr("type") : "") + "'";
+    return inp && inp->attr("name") == "email" && inp->attr("type") == "email" && inp->attr("data-k") == "a=b";
+  });
+
   // =========================================================================
   // Category B: CSS3 Cascade, Specificity, Custom Properties & Media Queries
   // =========================================================================
@@ -237,6 +273,40 @@ int main(int argc, char** argv) {
     d = "grid_cols='" + sg.grid_template_cols + "' gap_x=" + std::to_string(sg.gap_x);
     return sg.display == DisplayMode::Grid && sg.grid_template_cols.find("repeat(3") != std::string::npos &&
            std::fabs(sg.gap_x - 16.0) < 0.1 && sf.display == DisplayMode::Flex;
+  });
+
+  run_test(results, "CSS-06", "CSS3 Cascade", "CSS comment stripping across rules & declarations", [](std::string& d) {
+    std::string cleaned = strip_css_comments("/* header */ body { /* pad */ padding: 12px; /* end */ }");
+    d = "cleaned='" + trim_str(cleaned) + "'";
+    return cleaned.find("header") == std::string::npos && cleaned.find("padding: 12px;") != std::string::npos;
+  });
+
+  run_test(results, "CSS-07", "CSS3 Cascade", "CSS box-model 4-value & 2-value shorthand expansion", [](std::string& d) {
+    double t = 0, r = 0, b = 0, l = 0;
+    parse_box_shorthand("10px 20px 30px 40px", 16.0, 1280.0, 800.0, t, r, b, l);
+    double t2 = 0, r2 = 0, b2 = 0, l2 = 0;
+    parse_box_shorthand("8px 16px", 16.0, 1280.0, 800.0, t2, r2, b2, l2);
+    d = "4v=[" + std::to_string(int(t)) + "," + std::to_string(int(r)) + "," + std::to_string(int(b)) + "," + std::to_string(int(l)) + "]";
+    return std::fabs(t - 10) < 0.1 && std::fabs(r - 20) < 0.1 && std::fabs(b - 30) < 0.1 && std::fabs(l - 40) < 0.1 &&
+           std::fabs(t2 - 8) < 0.1 && std::fabs(r2 - 16) < 0.1 && std::fabs(b2 - 8) < 0.1 && std::fabs(l2 - 16) < 0.1;
+  });
+
+  run_test(results, "CSS-08", "CSS3 Cascade", "CSS display:none hides elements from computed layout mode", [](std::string& d) {
+    auto root = parse_html_fragment("<div id='h' style='display: none;'>Hidden</div>");
+    std::vector<CssRule> rules;
+    auto st = compute_node_style(dom_get_element_by_id(root, "h"), nullptr, rules, 1280, 800, "");
+    d = "is_none=" + std::to_string(st.display == DisplayMode::None);
+    return st.display == DisplayMode::None;
+  });
+
+  run_test(results, "CSS-09", "CSS3 Cascade", "CSS var() fallback values & cyclic reference termination", [](std::string& d) {
+    std::unordered_map<std::string, std::string> vars = {
+        {"--a", "var(--b)"}, {"--b", "var(--a)"}, {"--accent", "#003087"}};
+    std::string fb = resolve_css_vars("var(--missing, #112233)", vars);
+    std::string okv = resolve_css_vars("var(--accent, #000000)", vars);
+    std::string cyc = resolve_css_vars("var(--a)", vars);
+    d = "fb='" + fb + "' okv='" + okv + "' cyc_len=" + std::to_string(cyc.size());
+    return fb == "#112233" && okv == "#003087" && !cyc.empty();
   });
 
   // =========================================================================
@@ -386,6 +456,55 @@ int main(int argc, char** argv) {
     return v && std::fabs(v->to_num() - 123.0) < 0.001;
   });
 
+  run_test(results, "JS-06", "SiraJS 2.0 VM", "Recursive functions & nested return propagation (fib(8) == 21)", [](std::string& d) {
+    SiraJsRuntime js;
+    auto root = parse_html_fragment("<body></body>");
+    SiraNetClient net;
+    js.reset_for_page(root, "sira://js-rec", "Rec", &net);
+    auto v = js.eval("function fib(n) { if (n <= 1) { return n; } return fib(n - 1) + fib(n - 2); } fib(8);");
+    d = "fib8=" + (v ? v->to_str() : "null");
+    return v && std::fabs(v->to_num() - 21.0) < 0.001;
+  });
+
+  run_test(results, "JS-07", "SiraJS 2.0 VM", "While loops, if/else branching & boolean operators", [](std::string& d) {
+    SiraJsRuntime js;
+    auto root = parse_html_fragment("<body></body>");
+    SiraNetClient net;
+    js.reset_for_page(root, "sira://js-ctrl", "Ctrl", &net);
+    auto v = js.eval(
+        "let i = 0; let acc = 0; while (i < 6) { i = i + 1; if (i > 2 && i < 6) { acc = acc + i; } }"
+        "acc;");
+    d = "acc=" + (v ? v->to_str() : "null");
+    return v && std::fabs(v->to_num() - 12.0) < 0.001;
+  });
+
+  run_test(results, "JS-08", "SiraJS 2.0 VM", "Arithmetic operator precedence & comparisons", [](std::string& d) {
+    SiraJsRuntime js;
+    auto root = parse_html_fragment("<body></body>");
+    SiraNetClient net;
+    js.reset_for_page(root, "sira://js-math", "Math", &net);
+    auto v = js.eval("2 + 3 * 4 - 6 / 2;");
+    d = "expr=" + (v ? v->to_str() : "null");
+    return v && std::fabs(v->to_num() - 11.0) < 0.001;
+  });
+
+  run_test(results, "JS-09", "SiraJS 2.0 VM", "Dynamic DOM createElement, appendChild & setAttribute/getAttribute", [](std::string& d) {
+    SiraJsRuntime js;
+    auto root = parse_html_fragment("<body><div id='host'></div></body>");
+    SiraNetClient net;
+    js.reset_for_page(root, "sira://js-create", "Create", &net);
+    auto v = js.eval(
+        "const host = document.getElementById('host');"
+        "const item = document.createElement('span');"
+        "item.setAttribute('data-state', 'ready');"
+        "item.textContent = 'dynamic';"
+        "host.appendChild(item);"
+        "item.getAttribute('data-state');");
+    auto host = dom_get_element_by_id(root, "host");
+    d = "attr='" + (v ? v->to_str() : "null") + "' host_txt='" + (host ? host->text_content() : "") + "'";
+    return v && v->to_str() == "ready" && host && host->text_content().find("dynamic") != std::string::npos;
+  });
+
   // =========================================================================
   // Category E: Networking Utilities & ZeroTrack Shield (SiraNet 2.0)
   // =========================================================================
@@ -431,6 +550,72 @@ int main(int argc, char** argv) {
            r_spa == "chromium-cef-158" &&
            r_pp == "mozilla-gecko-162-financial-vault" &&
            r_bnk == "mozilla-gecko-162-financial-vault";
+  });
+
+  // =========================================================================
+  // Category G: Browser Security, URL Normalization & Parser Fuzz Resilience
+  // =========================================================================
+  run_test(results, "SEC-01", "Security & Fuzzing", "Escaped HTML script payload never spawns <script> element", [](std::string& d) {
+    auto root = parse_html_fragment("<p id='safe'>&lt;script&gt;alert(1)&lt;/script&gt;</p>");
+    auto sc = dom_find_tag(root, "script");
+    auto p = dom_get_element_by_id(root, "safe");
+    d = "script_found=" + std::to_string(sc != nullptr) + " text='" + (p ? p->text_content() : "") + "'";
+    return sc == nullptr && p != nullptr && p->text_content().find("<script>") != std::string::npos;
+  });
+
+  run_test(results, "SEC-02", "Security & Fuzzing", "URL parser & dot-segment path traversal normalization", [](std::string& d) {
+    auto pu = parse_url("HTTPS://user:pass@Example.COM:8443/a/b/../../secret?q=1#top");
+    std::string np = normalize_path(pu.path);
+    d = "scheme=" + pu.scheme + " host=" + pu.host + " port=" + pu.port + " norm=" + np;
+    return pu.scheme == "https" && pu.host == "example.com" && pu.port == "8443" &&
+           np == "/secret" && pu.query == "q=1" && pu.fragment == "top";
+  });
+
+  run_test(results, "SEC-03", "Security & Fuzzing", "Malformed CSS fuzz inputs survive without crash or OOB", [](std::string& d) {
+    std::vector<std::string> fuzz = {
+        "{{{:::;;;)))(((",
+        "@media (min-width: 999999999999px) { .a { color: var(--x, var(--y, var(--z))); ",
+        "/* unclosed comment forever .x { color: red; }",
+        "body { margin: ; padding: 1px 2px 3px 4px 5px 6px; width: calc(100% / 0); }",
+        std::string(2048, '{') + "div{color:red}" + std::string(2048, '}')
+    };
+    size_t total_rules = 0;
+    for (const auto& css : fuzz) {
+      std::vector<CssRule> r;
+      parse_stylesheet(css, r, 1280, false, false);
+      total_rules += r.size();
+    }
+    d = "fuzz_cases=" + std::to_string(fuzz.size()) + " parsed_rules=" + std::to_string(total_rules);
+    return true;
+  });
+
+  run_test(results, "SEC-04", "Security & Fuzzing", "Malformed HTML fuzz inputs survive without crash or OOB", [](std::string& d) {
+    std::vector<std::string> fuzz = {
+        "<<<<<>>>>>>",
+        "<div a=\"unterminated><span b='also_unterminated",
+        "</p></div></html><body><script>/* unclosed",
+        "<!-- unclosed comment <div id='x'>",
+        "<a href=javascript:alert(1) onclick='x'>link</a>"
+    };
+    size_t total_nodes = 0;
+    for (const auto& html : fuzz) {
+      size_t n = 0;
+      auto root = parse_html_fragment(html, &n);
+      if (!root) return false;
+      total_nodes += n;
+    }
+    d = "fuzz_cases=" + std::to_string(fuzz.size()) + " total_nodes=" + std::to_string(total_nodes);
+    return total_nodes > 0;
+  });
+
+  run_test(results, "SEC-05", "Security & Fuzzing", "Financial Vault suffix boundary prevents lookalike domain spoofing", [](std::string& d) {
+    std::string real_sub = classify_tri_engine_route("checkout.paypal.com", false);
+    std::string spoof    = classify_tri_engine_route("evilpaypal.com", false);
+    std::string spoof2   = classify_tri_engine_route("paypal.com.attacker.test", false);
+    d = "real=" + real_sub + " spoof=" + spoof + " spoof2=" + spoof2;
+    return real_sub == "mozilla-gecko-162-financial-vault" &&
+           spoof == "siraengine-2.0-native" &&
+           spoof2 == "siraengine-2.0-native";
   });
 
   int passed = 0;

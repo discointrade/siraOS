@@ -53,16 +53,26 @@ jobs:
           ./dist/siraos-siraengine-linux-x86_64 --self-test --render-png dist/siraengine-selftest.png | tee dist/siraengine-selftest.json
           test -s dist/siraengine-selftest.png
 
-      - name: Run SiraEngine 2.0 Standards & Compatibility Conformance Suite (23 Tests)
+      - name: Run SiraEngine 2.0 WPT-Aligned Standards, JS & Security/Fuzzing Suite (40 Tests — Release + ASan/UBSan)
         run: |
           ./dist/sira-standards-test-linux-x86_64 --json-out dist/siraengine-standards-report.json
+          g++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wno-unused-parameter \
+            engine/sira_standards_test.cpp -o dist/sira-standards-test-asan \
+            $(pkg-config --cflags --libs libcurl sqlite3 pangocairo cairo gdk-pixbuf-2.0 librsvg-2.0) -lpthread
+          ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1 \
+            ./dist/sira-standards-test-asan --json-out dist/siraengine-standards-asan-report.json
 
-      - name: Compile & Self-Test SiraCore C17 Microkernel Research Core
+      - name: Compile & Self-Test SiraCore C17 Microkernel Research Core (Release + ASan/UBSan)
         run: |
           gcc -std=c17 -O3 -Wall -Wextra -fstack-protector-strong \
             kernel/sira_microkernel.c kernel/kernel_selftest.c \
             -Ikernel -o dist/siraos-siracore-linux-x86_64
           ./dist/siraos-siracore-linux-x86_64 | tee dist/siracore-selftest.json
+          gcc -std=c17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra \
+            kernel/sira_microkernel.c kernel/kernel_selftest.c \
+            -Ikernel -o dist/siraos-siracore-asan
+          ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1 \
+            ./dist/siraos-siracore-asan | tee dist/siracore-asan-selftest.json
 
       - name: Compile & Self-Test siraos-jit-host (Pure C++20/GTK4/Cairo, Zero Electron/WebKit)
         run: |
